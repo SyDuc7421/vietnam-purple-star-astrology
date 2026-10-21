@@ -214,7 +214,6 @@ Quy tắc:
 | `Card` | nền `--paper-raised`, border `--wood`; variant `ornate` có `HoiVanBorder` |
 | `Input`, `Select` | cao 44px, bo tròn dạng viên thuốc (`rounded-full`), nền `--paper-raised`, border `--wood`; hover viền `--gilt`; focus và lỗi: viền + ring `--cinnabar` (ring 20%). Icon lucide 16px màu `--gilt-text` ở đầu mỗi ô. Dropdown và popover: `rounded-xl`, border `--wood`, mục đã chọn đánh dấu son. Select giờ sinh hiển thị "Tý (23:00–00:59)". Giới tính, nơi sinh (Bắc/Nam), mối quan hệ cũng dùng Select |
 | `Calendar` (ngày sinh) | vẫn gõ tay dd/mm/yyyy; icon lịch ở đầu ô mở popover. Locale `vi`, thứ viết "T2…CN", dropdown tháng/năm dạng chip (Playfair, số lining) từ 1900 đến hôm nay, không chọn được ngày tương lai. Ô ngày tròn 36px: ngày chọn nền `--cinnabar`, hôm nay viền `--gilt`, Chủ nhật chữ `--cinnabar-text`, hàng thứ `--gilt-text`. Popover không có tiêu đề (chỉ `aria-label`); gõ ngày hợp lệ khi lịch đang mở thì lịch nhảy tới tháng đó |
-| `Sheet` | panel giải thích cung khi màn hình < 1280px: bottom sheet (`side="bottom"`, cao tối đa 85dvh), mở khi chạm vào cung; animation "mở cuộn giấy" (scaleY từ mép). Từ 1280px không dùng Sheet (xem §9) |
 | `Tabs` | chuyển "Bàn lá số / Danh sách cung" khi màn hình < 640px |
 | `Accordion` | danh sách 12 cung (từ Mệnh đến Huynh Đệ) trong tab "Danh sách cung"; mỗi mục mở ra nội dung panel giải thích cung, đồng bộ với cung đang chọn trên board |
 | `Tooltip` | tên hành, nghĩa ký hiệu M/V/Đ/B/H |
@@ -261,11 +260,12 @@ Quy tắc:
 ## 9. Layout & responsive
 
 - Container tối đa 1200px, gutter 16px (mobile) / 24px (desktop).
-- `/la-so` (container tối đa 1440px):
-  - Trên cùng: dải **Tóm tắt nhanh** (Mệnh + chính tinh, Thân cư, Cục · Bản mệnh, Mệnh chủ · Thân chủ, Âm Dương, Cách cục).
-  - **≥ 1280px**: bàn lá số chiếm phần còn lại, panel giải thích cung rộng 360px đứng yên bên phải (sticky, cuộn riêng). Click cung chỉ đổi nội dung panel, không mở overlay. (Ở 1024px panel ~40% làm chữ trên board chỉ còn ~10px nên đẩy breakpoint lên 1280.)
-  - **640–1279px**: bàn lá số full width, tối đa 960px; chạm vào cung mở panel dạng bottom sheet (`Sheet`).
-  - **< 640px**: thêm tab "Bàn lá số / Danh sách cung". Tab bàn lá số giữ board scale-to-fit (có thể pinch-zoom), chạm cung mở bottom sheet; tab danh sách là `Accordion` 12 cung.
+- `/la-so`: một cột ở giữa trang, rộng tối đa 1024px (đúng canvas `board-mask`), từ trên xuống:
+  1. Tiêu đề + nút "Lưu lá số".
+  2. Dải **Tóm tắt nhanh** (Mệnh + chính tinh, Thân cư, Cục · Bản mệnh, Mệnh chủ · Thân chủ, Âm Dương, Cách cục).
+  3. **Bàn lá số** scale-to-fit (ở 1024px chữ gốc ~16px).
+  4. **Giải thích cung** đang chọn, ngay dưới bàn lá số; chọn cung khác thì nội dung đổi theo. Không dùng panel bên cạnh hay overlay.
+  - **< 640px**: thêm tab "Bàn lá số / Danh sách cung". Tab bàn lá số có thể pinch-zoom; tab danh sách là `Accordion` 12 cung.
 - Không có scroll ngang ở mọi breakpoint ≥ 320px.
 
 ---

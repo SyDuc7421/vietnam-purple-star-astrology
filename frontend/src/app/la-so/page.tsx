@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Lá số" };
 
 export default function ChartPage() {
   return (
-    <section className="mx-auto max-w-[1440px] space-y-4 px-4 py-8 md:px-6">
+    <section className="mx-auto max-w-[1072px] space-y-6 px-4 py-8 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-serif text-h1 font-bold">Lá số</h1>
         {/* useSearchParams cần Suspense khi prerender */}

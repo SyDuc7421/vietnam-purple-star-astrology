@@ -140,7 +140,7 @@ Layout 4×4, 12 cung theo địa chi cố định, ô trung tâm 2×2 là **Thi�
 **Responsive**: desktop render canvas cố định rồi scale-to-fit container; mobile (< 640px) cho phép pinch-zoom board **và** có view dạng list 12 cung (accordion) để đọc.
 
 ### 3.4 Panel giải thích cung
-- Mở khi click cung: desktop (≥ 1280px) là panel cố định bên phải bàn lá số, màn hình nhỏ hơn là bottom sheet (chi tiết: DESIGN.md §9).
+- Hiện ngay bên dưới bàn lá số, đổi theo cung đang chọn (chi tiết: DESIGN.md §9).
 - Nội dung theo thứ tự:
   1. **Facts** (deterministic): chính tinh + đắc tính, phụ tinh quan trọng, Tứ Hóa, sát tinh hội chiếu, Tuần/Triệt, tam phương tứ chính.
   2. **Cách cục liên quan** (rule engine) + giải thích ngắn từ KB.
