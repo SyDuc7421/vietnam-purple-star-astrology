@@ -212,8 +212,8 @@ Quy tắc:
 |---|---|
 | `Button` | **CTA chính**: `variant="gilded" size="cta"`, nền `button-bg.svg` (vàng), chữ `#5c3d0a` cố định cả light/dark (≥ 7.9:1). `default` nền son, chữ ngà cho hành động thường; `outline` viền `--gilt`; `ghost` cho hành động phụ. Focus ring 2px `--ring` + offset 2px |
 | `Card` | nền `--paper-raised`, border `--wood`; variant `ornate` có `HoiVanBorder` |
-| `Input`, `Select` | nền `--paper-raised`, border `--wood`, focus viền son. Select giờ sinh hiển thị "Tý (23:00–00:59)" |
-| `RadioGroup` | giới tính, nơi sinh (Bắc/Nam) |
+| `Input`, `Select` | cao 44px, bo tròn dạng viên thuốc (`rounded-full`), nền `--paper-raised`, border `--wood`; hover viền `--gilt`; focus và lỗi: viền + ring `--cinnabar` (ring 20%). Icon lucide 16px màu `--gilt-text` ở đầu mỗi ô. Dropdown và popover: `rounded-xl`, border `--wood`, mục đã chọn đánh dấu son. Select giờ sinh hiển thị "Tý (23:00–00:59)". Giới tính, nơi sinh (Bắc/Nam), mối quan hệ cũng dùng Select |
+| `Calendar` (ngày sinh) | vẫn gõ tay dd/mm/yyyy; icon lịch ở đầu ô mở popover. Locale `vi`, thứ viết "T2…CN", dropdown tháng/năm dạng chip (Playfair, số lining) từ 1900 đến hôm nay, không chọn được ngày tương lai. Ô ngày tròn 36px: ngày chọn nền `--cinnabar`, hôm nay viền `--gilt`, Chủ nhật chữ `--cinnabar-text`, hàng thứ `--gilt-text`. Popover không có tiêu đề (chỉ `aria-label`); gõ ngày hợp lệ khi lịch đang mở thì lịch nhảy tới tháng đó |
 | `Sheet` | panel giải thích cung khi màn hình < 1024px: bottom sheet (`side="bottom"`, cao tối đa 85dvh), mở khi chạm vào cung; animation "mở cuộn giấy" (scaleY từ mép). Từ 1024px không dùng Sheet (xem §9) |
 | `Tabs` | chuyển "Bàn lá số / Danh sách cung" khi màn hình < 640px |
 | `Accordion` | danh sách 12 cung (từ Mệnh đến Huynh Đệ) trong tab "Danh sách cung"; mỗi mục mở ra nội dung panel giải thích cung, đồng bộ với cung đang chọn trên board |
