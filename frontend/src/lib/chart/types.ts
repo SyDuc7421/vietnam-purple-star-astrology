@@ -1,0 +1,64 @@
+// Chart JSON canonical — SPEC §5.4. Engine trả ID ASCII; nhãn tiếng Việt ở labels.ts.
+
+// Thứ tự địa chi (ty = Tý, ti = Tỵ)
+export const BRANCHES = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"] as const;
+export type Branch = (typeof BRANCHES)[number];
+
+export const STEMS = ["giap", "at", "binh", "dinh", "mau", "ky", "canh", "tan", "nham", "quy"] as const;
+export type Stem = (typeof STEMS)[number];
+
+export type Element = "kim" | "moc" | "thuy" | "hoa" | "tho";
+// Đắc tính: Miếu / Vượng / Đắc / Bình / Hãm
+export type Brightness = "M" | "V" | "D" | "B" | "H";
+
+export type Star = {
+  id: string;
+  kind: "chinh" | "phu";
+  brightness?: Brightness;
+  element: Element;
+  polarity: "tot" | "xau" | null;
+  luu?: boolean;
+};
+
+export type Palace = {
+  branch: Branch;
+  stem: Stem;
+  name: string;
+  is_than: boolean;
+  dai_han: number;
+  tieu_han: Branch;
+  trang_sinh: string;
+  stars: Star[];
+};
+
+export type ChartInput = {
+  name: string;
+  dob: string;
+  hour: number;
+  gender: "male" | "female";
+  region: "bac" | "nam";
+  view_year: number;
+};
+
+export type ThienBan = {
+  solar: string;
+  lunar: { y: number; m: number; d: number; leap: boolean };
+  can_chi: { year: string; month: string; day: string; hour: string };
+  am_duong: string;
+  ban_menh: string;
+  cuc: { id: string; so: number };
+  menh_chu: string;
+  than_chu: string;
+  cung_menh: Branch;
+  cung_than: Branch;
+  thuan_nghich: string;
+  tuan: [Branch, Branch];
+  triet: [Branch, Branch];
+  view_year: number;
+};
+
+export type Chart = {
+  meta: { engine_version: string; input: ChartInput };
+  thien_ban: ThienBan;
+  palaces: Palace[];
+};

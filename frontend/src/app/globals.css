@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-serif);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-serif: var(--font-playfair-display), ui-serif, Georgia, serif;
+  --font-reading: var(--font-literata), ui-serif, Georgia, serif;
+
+  /* brand + ngũ hành → bg-paper, text-cinnabar-text, text-el-hoa… */
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-text: var(--cinnabar-text);
+  --color-gilt: var(--gilt);
+  --color-gilt-text: var(--gilt-text);
+  --color-wood: var(--wood);
+  --color-jade: var(--jade);
+  --color-el-kim: var(--el-kim);
+  --color-el-moc: var(--el-moc);
+  --color-el-thuy: var(--el-thuy);
+  --color-el-hoa: var(--el-hoa);
+  --color-el-tho: var(--el-tho);
+
+  /* type scale — DESIGN.md §4.2 */
+  --text-display: 3rem;      --text-display--line-height: 3.5rem;
+  --text-h1: 2.25rem;        --text-h1--line-height: 2.75rem;
+  --text-h2: 1.75rem;        --text-h2--line-height: 2.25rem;
+  --text-h3: 1.375rem;       --text-h3--line-height: 1.875rem;
+  --text-body: 1rem;         --text-body--line-height: 1.625rem;
+  --text-ui: 0.9375rem;      --text-ui--line-height: 1.375rem;
+  --text-star-major: 0.9375rem; --text-star-major--line-height: 1.125rem;
+  --text-star-minor: 0.75rem;   --text-star-minor--line-height: 1rem;
+  --text-caption: 0.75rem;   --text-caption--line-height: 1rem;
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+  --tracking-normal: var(--tracking-normal);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-md: var(--shadow-md);
+  --shadow: var(--shadow);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-2xs: var(--shadow-2xs);
+  --spacing: var(--spacing);
+  --letter-spacing: var(--letter-spacing);
+  --shadow-offset-y: var(--shadow-offset-y);
+  --shadow-offset-x: var(--shadow-offset-x);
+  --shadow-spread: var(--shadow-spread);
+  --shadow-blur: var(--shadow-blur);
+  --shadow-opacity: var(--shadow-opacity);
+  --color-shadow-color: var(--shadow-color);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+/* Tokens theo DESIGN.md §3 (base: tweakcn Elegant Luxury, đã override màu + font) */
+:root {
+  /* brand */
+  --paper: #f7f1e3; --paper-raised: #fbf7ee; --ink: #1f1a17; --ink-soft: #5c4f43;
+  --cinnabar: #9b2c2c; --cinnabar-text: #9b2c2c; --gilt: #b8893b; --gilt-text: #8a6116;
+  --wood: #d9c49a; --jade: #2f6b3a;
+  --el-kim: #59636b; --el-moc: #2f6b3a; --el-thuy: #1f3a5f; --el-hoa: #b42318; --el-tho: #8a5a12;
+
+  /* shadcn */
+  --background: var(--paper);          --foreground: var(--ink);
+  --card: var(--paper-raised);         --card-foreground: var(--ink);
+  --popover: var(--paper-raised);      --popover-foreground: var(--ink);
+  --primary: var(--cinnabar);          --primary-foreground: #fff8e7;
+  --secondary: #f3e3b8;                --secondary-foreground: #6b4a0a;
+  --muted: #efe6d4;                    --muted-foreground: var(--ink-soft);
+  --accent: #f6e7c1;                   --accent-foreground: #7f1d1d;
+  --destructive: #991b1b;              --destructive-foreground: #ffffff;
+  --border: var(--wood);               --input: var(--wood);
+  --ring: var(--cinnabar);
+  --chart-1: var(--el-kim); --chart-2: var(--el-moc); --chart-3: var(--el-thuy);
+  --chart-4: var(--el-hoa); --chart-5: var(--el-tho);
+  --sidebar: var(--muted);             --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--cinnabar);  --sidebar-primary-foreground: #fff8e7;
+  --sidebar-accent: var(--accent);     --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--wood);       --sidebar-ring: var(--cinnabar);
+  --radius: 0.25rem;
+
+  --shadow-color: hsl(20 40% 18%);
+  --shadow-opacity: 0.12;
+  --shadow-blur: 16px;
+  --shadow-spread: -2px;
+  --shadow-offset-x: 1px;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+  --shadow-2xs: 1px 1px 16px -2px hsl(20 40% 18% / 0.06);
+  --shadow-xs: 1px 1px 16px -2px hsl(20 40% 18% / 0.06);
+  --shadow-sm: 1px 1px 16px -2px hsl(20 40% 18% / 0.12), 1px 1px 2px -3px hsl(20 40% 18% / 0.12);
+  --shadow: 1px 1px 16px -2px hsl(20 40% 18% / 0.12), 1px 1px 2px -3px hsl(20 40% 18% / 0.12);
+  --shadow-md: 1px 1px 16px -2px hsl(20 40% 18% / 0.12), 1px 2px 4px -3px hsl(20 40% 18% / 0.12);
+  --shadow-lg: 1px 1px 16px -2px hsl(20 40% 18% / 0.12), 1px 4px 6px -3px hsl(20 40% 18% / 0.12);
+  --shadow-xl: 1px 1px 16px -2px hsl(20 40% 18% / 0.12), 1px 8px 10px -3px hsl(20 40% 18% / 0.12);
+  --shadow-2xl: 1px 1px 16px -2px hsl(20 40% 18% / 0.30);
+  --tracking-normal: 0em;
+}
+
+.dark {
+  --paper: #16110f; --paper-raised: #221a16; --ink: #f3e9d2; --ink-soft: #b9a990;
+  --cinnabar: #c8322b; --cinnabar-text: #e8695c; --gilt: #c9a24a; --gilt-text: #d4ad55;
+  --wood: #4a3a2a; --jade: #86c493;
+  --el-kim: #d6d3cc; --el-moc: #86c493; --el-thuy: #93b8e6; --el-hoa: #f2786d; --el-tho: #e3b65e;
+
+  --secondary: #3a2a1a;  --secondary-foreground: #e9c97a;
+  --muted: #1f1915;      --muted-foreground: var(--ink-soft);
+  --accent: #4a2a12;     --accent-foreground: #f6d58a;
+  --destructive: #b91c1c;
+
+  --shadow-color: hsl(0 0% 3%);
+  --shadow-2xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
+  --shadow-xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
+  --shadow-sm: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
+  --shadow: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
+  --shadow-md: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 2px 4px -3px hsl(0 0% 3% / 0.12);
+  --shadow-lg: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 4px 6px -3px hsl(0 0% 3% / 0.12);
+  --shadow-xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 8px 10px -3px hsl(0 0% 3% / 0.12);
+  --shadow-2xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.30);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-normal);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* DESIGN.md §8 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
