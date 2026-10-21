@@ -1,6 +1,6 @@
 # Tử Vi — `purple-star-astrology`
 
-Lập lá số Tử Vi Đẩu Số (Nam phái) và giải thích lá số có căn cứ. Đặc tả: [`SPEC.md`](SPEC.md) · thiết kế: [`frontend/DESIGN.md`](frontend/DESIGN.md) · quyết định: [`docs/decisions/`](docs/decisions/). · **câu hỏi cần quyết định: [`docs/open-questions.md`](docs/open-questions.md)**
+Lập lá số Tử Vi Đẩu Số (Nam phái) và giải thích lá số có căn cứ. Đặc tả: [`SPEC.md`](SPEC.md) · thiết kế: [`frontend/DESIGN.md`](frontend/DESIGN.md) · quyết định: [`docs/decisions/`](docs/decisions/) · **câu hỏi cần quyết định: [`docs/open-questions.md`](docs/open-questions.md)**
 
 ```
 engine/     Python (FastAPI): lập lá số, FactSheet, rule cách cục — cổng 8000
