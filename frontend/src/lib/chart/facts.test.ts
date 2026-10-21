@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import { palaceFacts, palacesFromMenh, tamPhuong } from "./facts";
+import { MOCK_CHART } from "./mock";
+import type { Chart } from "./types";
+
+const ids = (stars: { id: string }[]) => stars.map((s) => s.id);
+
+describe("tamPhuong", () => {
+  it("tam hợp ±4 và xung chiếu +6", () => {
+    expect(tamPhuong("than")).toEqual({ tamHop: ["ty", "thin"], xung: "dan" });
+    expect(tamPhuong("hoi")).toEqual({ tamHop: ["mao", "mui"], xung: "ti" });
+  });
+});
+
+describe("palacesFromMenh", () => {
+  it("12 cung theo thứ tự Mệnh → Huynh Đệ", () => {
+    expect(palacesFromMenh(MOCK_CHART).map((p) => p.name)).toEqual([
+      "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
+      "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
+    ]);
+  });
+});
+
+describe("palaceFacts", () => {
+  it("tách chính tinh, sao tốt, sao xấu (không gồm sao lưu niên)", () => {
+    const f = palaceFacts(MOCK_CHART, "than");
+    expect(ids(f.majors)).toEqual(["that_sat"]);
+    expect(ids(f.good)).toEqual(["thien_ma", "thien_y"]);
+    expect(ids(f.bad)).toEqual(["thien_dieu", "co_than", "tieu_hao", "tang_mon"]);
+    expect(f.luu.map((s) => s.id)).toEqual(["van_tinh", "thien_ma", "tang_mon"]);
+  });
+
+  it("tam phương tứ chính kèm vai trò", () => {
+    const f = palaceFacts(MOCK_CHART, "than");
+    expect(f.tamPhuong.map((t) => [t.role, t.palace.name])).toEqual([
+      ["tam_hop", "quan_loc"],
+      ["tam_hop", "tai_bach"],
+      ["xung_chieu", "thien_di"],
+    ]);
+  });
+
+  it("sát tinh trong tam phương tứ chính (gồm chính cung)", () => {
+    const f = palaceFacts(MOCK_CHART, "than");
+    expect(f.satHoi.map((s) => [s.star.id, s.branch])).toEqual([
+      ["dia_kiep", "ty"],
+      ["da_la", "thin"],
+      ["linh_tinh", "dan"],
+      ["hoa_tinh", "dan"],
+    ]);
+  });
+
+  it("Tứ Hóa nằm trong cung", () => {
+    expect(ids(palaceFacts(MOCK_CHART, "dau").tuHoa)).toEqual(["hoa_khoa", "hoa_loc"]);
+    expect(palaceFacts(MOCK_CHART, "than").tuHoa).toEqual([]);
+  });
+
+  it("Tuần / Triệt án ngữ", () => {
+    expect(palaceFacts(MOCK_CHART, "mao").tuanTriet).toEqual(["tuan"]);
+    expect(palaceFacts(MOCK_CHART, "ti").tuanTriet).toEqual(["triet"]);
+    expect(palaceFacts(MOCK_CHART, "than").tuanTriet).toEqual([]);
+  });
+
+  it("Vô Chính Diệu mượn chính tinh cung xung chiếu", () => {
+    const chart: Chart = {
+      ...MOCK_CHART,
+      palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "chinh") } : p)),
+    };
+    const f = palaceFacts(chart, "than");
+    expect(f.majors).toEqual([]);
+    expect(f.vcd).toEqual({ from: "dan", stars: MOCK_CHART.palaces.find((p) => p.branch === "dan")!.stars.filter((s) => s.kind === "chinh") });
+    expect(palaceFacts(MOCK_CHART, "than").vcd).toBeNull();
+  });
+
+  it("khoảng tuổi đại hạn 10 năm", () => {
+    expect(palaceFacts(MOCK_CHART, "than").daiHan).toEqual([6, 15]);
+  });
+});

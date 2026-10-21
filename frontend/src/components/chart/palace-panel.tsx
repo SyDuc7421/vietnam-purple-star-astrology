@@ -1,0 +1,172 @@
+import { SparklesIcon } from "lucide-react";
+import { StarName } from "@/components/chart/palace-cell";
+import { SealBadge } from "@/components/ornaments/seal-badge";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { palaceFacts } from "@/lib/chart/facts";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, PALACE_TOPIC, STEM_LABEL, starLabel } from "@/lib/chart/labels";
+import type { Branch, Chart, Star } from "@/lib/chart/types";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2 border-t border-wood pt-4">
+      <h3 className="font-serif text-lg font-semibold">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function StarList({ stars, empty = "Không có" }: { stars: Star[]; empty?: string }) {
+  if (!stars.length) return <span className="text-ink-soft">{empty}</span>;
+  return (
+    <span className="flex flex-wrap gap-x-3 gap-y-1">
+      {stars.map((s, i) => (
+        <StarName key={`${s.id}-${i}`} star={s} />
+      ))}
+    </span>
+  );
+}
+
+const Pending = ({ children }: { children: React.ReactNode }) => <p className="text-ui text-ink-soft italic">{children}</p>;
+
+/** Giải thích một cung (SPEC §3.4): facts → cách cục → ý nghĩa → luận giải AI. */
+export function PalacePanel({
+  chart,
+  branch,
+  onSelect,
+  hideHeader,
+}: {
+  chart: Chart;
+  branch: Branch;
+  onSelect?: (branch: Branch) => void;
+  hideHeader?: boolean;
+}) {
+  const f = palaceFacts(chart, branch);
+  const { palace } = f;
+
+  return (
+    <div className="space-y-4 text-ui">
+      {!hideHeader && (
+        <header className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-serif text-h2 font-bold text-cinnabar-text">Cung {PALACE_LABEL[palace.name]}</h2>
+            {palace.is_than && <Badge variant="outline">Thân cư</Badge>}
+          </div>
+          <p className="text-ink-soft">
+            {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi · Tiểu hạn{" "}
+            {BRANCH_LABEL[palace.tieu_han]}
+          </p>
+        </header>
+      )}
+
+      <p className="font-reading text-body">{PALACE_TOPIC[palace.name]}</p>
+
+      <Section title="Chính tinh">
+        {f.majors.length ? (
+          <ul className="space-y-1">
+            {f.majors.map((s) => (
+              <li key={s.id} className="text-base font-semibold">
+                <StarName star={s} />
+                {s.brightness && <span className="font-normal text-ink-soft"> · {BRIGHTNESS_LABEL[s.brightness].name}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            Vô Chính Diệu. Mượn chính tinh cung xung chiếu ({BRANCH_LABEL[f.vcd!.from]}):{" "}
+            <StarList stars={f.vcd!.stars} empty="cũng không có chính tinh" />
+          </p>
+        )}
+      </Section>
+
+      <Section title="Phụ tinh">
+        <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
+          <dt className="text-ink-soft">Sao tốt</dt>
+          <dd>
+            <StarList stars={f.good} />
+          </dd>
+          <dt className="text-ink-soft">Sao xấu</dt>
+          <dd>
+            <StarList stars={f.bad} />
+          </dd>
+          {f.luu.length > 0 && (
+            <>
+              <dt className="text-ink-soft">Lưu niên</dt>
+              <dd>
+                <StarList stars={f.luu} />
+              </dd>
+            </>
+          )}
+        </dl>
+      </Section>
+
+      <Section title="Tứ Hóa, Tuần, Triệt">
+        <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
+          <dt className="text-ink-soft">Tứ Hóa</dt>
+          <dd>
+            <StarList stars={f.tuHoa} />
+          </dd>
+          <dt className="text-ink-soft">Tuần / Triệt</dt>
+          <dd className="flex gap-2">
+            {f.tuanTriet.length ? (
+              f.tuanTriet.map((t) => (
+                <SealBadge key={t} className="text-sm">
+                  {t === "tuan" ? "Tuần" : "Triệt"}
+                </SealBadge>
+              ))
+            ) : (
+              <span className="text-ink-soft">Không bị án ngữ</span>
+            )}
+          </dd>
+        </dl>
+      </Section>
+
+      <Section title="Tam phương tứ chính">
+        <ul className="space-y-1">
+          {f.tamPhuong.map(({ role, palace: p }) => {
+            const majors = p.stars.filter((s) => s.kind === "chinh");
+            return (
+              <li key={p.branch}>
+                <button
+                  type="button"
+                  onClick={() => onSelect?.(p.branch)}
+                  className="grid w-full grid-cols-[6rem_1fr] gap-2 rounded-[var(--radius)] px-1 py-0.5 text-left hover:bg-muted"
+                >
+                  <span className="text-ink-soft">{role === "tam_hop" ? "Tam hợp" : "Xung chiếu"}</span>
+                  <span>
+                    <span className="font-medium">
+                      {PALACE_LABEL[p.name]} ({BRANCH_LABEL[p.branch]})
+                    </span>
+                    {": "}
+                    {majors.length ? majors.map((s) => starLabel(s)).join(", ") : "VCD"}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-caption text-ink-soft">
+          Sát tinh hội chiếu:{" "}
+          {f.satHoi.length
+            ? f.satHoi.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
+            : "không có"}
+        </p>
+      </Section>
+
+      <Section title="Cách cục">
+        <Pending>Chưa có. Cần rule engine (M3).</Pending>
+      </Section>
+
+      <Section title="Ý nghĩa sao trong cung">
+        <Pending>Chưa có. Cần knowledge base (M4).</Pending>
+      </Section>
+
+      <div className="border-t border-wood pt-4">
+        <Button variant="outline" disabled className="w-full">
+          <SparklesIcon />
+          Luận giải AI cho cung này (sắp có)
+        </Button>
+      </div>
+    </div>
+  );
+}

@@ -214,8 +214,9 @@ Quy tắc:
 | `Card` | nền `--paper-raised`, border `--wood`; variant `ornate` có `HoiVanBorder` |
 | `Input`, `Select` | nền `--paper-raised`, border `--wood`, focus viền son. Select giờ sinh hiển thị "Tý (23:00–00:59)" |
 | `RadioGroup` | giới tính, nơi sinh (Bắc/Nam) |
-| `Sheet` | panel giải thích cung: desktop từ phải, mobile từ dưới; animation "mở cuộn giấy" (scaleY từ mép) |
-| `Tabs` | chuyển "Bàn lá số / Danh sách cung" trên mobile |
+| `Sheet` | panel giải thích cung khi màn hình < 1024px: bottom sheet (`side="bottom"`, cao tối đa 85dvh), mở khi chạm vào cung; animation "mở cuộn giấy" (scaleY từ mép). Từ 1024px không dùng Sheet (xem §9) |
+| `Tabs` | chuyển "Bàn lá số / Danh sách cung" khi màn hình < 640px |
+| `Accordion` | danh sách 12 cung (từ Mệnh đến Huynh Đệ) trong tab "Danh sách cung"; mỗi mục mở ra nội dung panel giải thích cung, đồng bộ với cung đang chọn trên board |
 | `Tooltip` | tên hành, nghĩa ký hiệu M/V/Đ/B/H |
 | `Badge` | cách cục (nền `--secondary`), trạng thái `disputed` |
 | `Skeleton` | 12 ô cung lúc loading |
@@ -260,7 +261,10 @@ Quy tắc:
 ## 9. Layout & responsive
 
 - Container tối đa 1200px, gutter 16px (mobile) / 24px (desktop).
-- `/la-so` desktop: bàn lá số chiếm ~60%, panel luận giải ~40% (sticky). Mobile: tab "Bàn lá số / Danh sách cung", luận giải xếp bên dưới.
+- `/la-so` (container tối đa 1440px):
+  - **≥ 1024px**: bàn lá số ~60%, panel giải thích cung ~40% đứng yên bên phải (sticky, cuộn riêng). Click cung chỉ đổi nội dung panel, không mở overlay.
+  - **640–1023px**: bàn lá số full width; chạm vào cung mở panel dạng bottom sheet (`Sheet`).
+  - **< 640px**: thêm tab "Bàn lá số / Danh sách cung". Tab bàn lá số giữ board scale-to-fit (có thể pinch-zoom), chạm cung mở bottom sheet; tab danh sách là `Accordion` 12 cung.
 - Không có scroll ngang ở mọi breakpoint ≥ 320px.
 
 ---

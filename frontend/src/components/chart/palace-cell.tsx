@@ -22,7 +22,7 @@ const ELEMENT_CLASS: Record<Element, string> = {
 
 export type PalaceState = "default" | "selected" | "tam-phuong";
 
-function StarName({ star }: { star: Star }) {
+export function StarName({ star }: { star: Star }) {
   return (
     <span className={cn(ELEMENT_CLASS[star.element], star.luu && "italic")} title={`Hành ${ELEMENT_LABEL[star.element]}`}>
       {starLabel(star)}

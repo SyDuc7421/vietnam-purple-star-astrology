@@ -1,0 +1,43 @@
+import { PalacePanel } from "@/components/chart/palace-panel";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { palacesFromMenh } from "@/lib/chart/facts";
+import { BRANCH_LABEL, PALACE_LABEL, starLabel } from "@/lib/chart/labels";
+import type { Branch, Chart } from "@/lib/chart/types";
+
+/** Danh sách 12 cung dạng accordion cho mobile (SPEC §3.3). */
+export function PalaceList({
+  chart,
+  selected,
+  onSelect,
+}: {
+  chart: Chart;
+  selected: Branch;
+  onSelect: (branch: Branch) => void;
+}) {
+  return (
+    <Accordion type="single" collapsible value={selected} onValueChange={(v) => v && onSelect(v as Branch)}>
+      {palacesFromMenh(chart).map((p) => {
+        const majors = p.stars.filter((s) => s.kind === "chinh");
+        return (
+          <AccordionItem key={p.branch} value={p.branch}>
+            <AccordionTrigger>
+              <span className="flex flex-col gap-0.5">
+                <span className="font-serif text-lg font-bold text-cinnabar-text">
+                  {PALACE_LABEL[p.name]}
+                  <span className="ml-2 font-sans text-caption font-normal text-ink-soft">
+                    {BRANCH_LABEL[p.branch]}
+                    {p.is_than && " · Thân cư"}
+                  </span>
+                </span>
+                <span className="text-ui font-medium">{majors.length ? majors.map((s) => starLabel(s)).join(", ") : "Vô Chính Diệu"}</span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent>
+              <PalacePanel chart={chart} branch={p.branch} onSelect={onSelect} hideHeader />
+            </AccordionContent>
+          </AccordionItem>
+        );
+      })}
+    </Accordion>
+  );
+}

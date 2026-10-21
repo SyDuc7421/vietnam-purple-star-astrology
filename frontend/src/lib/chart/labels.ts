@@ -18,6 +18,22 @@ export const PALACE_LABEL: Record<string, string> = {
   tai_bach: "Tài Bạch", tu_tuc: "Tử Tức", phu_the: "Phu Thê", huynh_de: "Huynh Đệ",
 };
 
+// Chủ đề của từng cung — nháp, chưa review (KB `palace`, SPEC §7.1)
+export const PALACE_TOPIC: Record<string, string> = {
+  menh: "Bản chất, tính cách, năng lực và hướng đi chung của đời người.",
+  phu_mau: "Cha mẹ, bề trên, quan hệ với người dẫn dắt mình.",
+  phuc_duc: "Phúc phần dòng họ, đời sống tinh thần, sự an vui trong lòng.",
+  dien_trach: "Nhà cửa, đất đai, tài sản cố định và môi trường sống.",
+  quan_loc: "Công danh, sự nghiệp và cách làm việc.",
+  no_boc: "Bạn bè, đồng nghiệp, cấp dưới và các mối quan hệ xã giao.",
+  thien_di: "Ra ngoài, đi xa, cơ hội bên ngoài và cách người khác nhìn mình.",
+  tat_ach: "Sức khỏe, thể chất và những điểm cần giữ gìn.",
+  tai_bach: "Tiền bạc: cách kiếm, giữ và tiêu.",
+  tu_tuc: "Con cái và khả năng sáng tạo.",
+  phu_the: "Hôn nhân, người bạn đời và đời sống tình cảm.",
+  huynh_de: "Anh chị em và những người ngang hàng thân thiết.",
+};
+
 export const TRANG_SINH_LABEL: Record<string, string> = {
   truong_sinh: "Trường Sinh", moc_duc: "Mộc Dục", quan_doi: "Quan Đới", lam_quan: "Lâm Quan",
   de_vuong: "Đế Vượng", suy: "Suy", benh: "Bệnh", tu: "Tử", mo: "Mộ", tuyet: "Tuyệt",

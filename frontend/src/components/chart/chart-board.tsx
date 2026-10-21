@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import { PalaceCell, type PalaceState } from "@/components/chart/palace-cell";
 import { ThienBan } from "@/components/chart/thien-ban";
 import { SealBadge } from "@/components/ornaments/seal-badge";
-import { BRANCHES, type Branch, type Chart } from "@/lib/chart/types";
+import { tamPhuong } from "@/lib/chart/facts";
+import type { Branch, Chart } from "@/lib/chart/types";
 
 // Vị trí cố định của 12 địa chi trên lưới 4×4 (SPEC §3.3): [hàng, cột]
 const GRID: Record<Branch, [number, number]> = {
@@ -24,13 +25,6 @@ const CELL_H = (H - 5 * GAP) / 4;
 function center(b: Branch) {
   const [r, c] = GRID[b];
   return { x: GAP + c * (CELL_W + GAP) + CELL_W / 2, y: GAP + r * (CELL_H + GAP) + CELL_H / 2 };
-}
-
-const shift = (b: Branch, n: number) => BRANCHES[(BRANCHES.indexOf(b) + n) % 12];
-
-// Tam hợp (±4) + xung chiếu (+6)
-function tamPhuong(b: Branch) {
-  return { tamHop: [shift(b, 4), shift(b, 8)], xung: shift(b, 6) };
 }
 
 // Điểm giữa đường biên chung của hai cung kề nhau
@@ -55,8 +49,15 @@ const MOVES: Record<string, [number, number]> = {
 };
 
 /** Bàn lá số 12 cung, tỉ lệ 3:4, scale theo bề ngang container (DESIGN.md §7). */
-export function ChartBoard({ chart }: { chart: Chart }) {
-  const [selected, setSelected] = useState<Branch>(chart.thien_ban.cung_menh);
+export function ChartBoard({
+  chart,
+  selected,
+  onSelect,
+}: {
+  chart: Chart;
+  selected: Branch;
+  onSelect: (branch: Branch) => void;
+}) {
   const [showLines, setShowLines] = useState(true);
   const refs = useRef(new Map<Branch, HTMLButtonElement>());
 
@@ -75,7 +76,7 @@ export function ChartBoard({ chart }: { chart: Chart }) {
       if (r < 0 || r > 3 || c < 0 || c > 3) return;
       const next = BRANCH_AT.get(`${r},${c}`);
       if (next) {
-        setSelected(next);
+        onSelect(next);
         refs.current.get(next)?.focus();
         return;
       }
@@ -149,7 +150,7 @@ export function ChartBoard({ chart }: { chart: Chart }) {
                   state={state}
                   tabIndex={p.branch === selected ? 0 : -1}
                   style={{ gridRow: r + 1, gridColumn: c + 1 }}
-                  onClick={() => setSelected(p.branch)}
+                  onClick={() => onSelect(p.branch)}
                   onKeyDown={(e) => onKeyDown(e, p.branch)}
                 />
               );
