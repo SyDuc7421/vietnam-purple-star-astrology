@@ -27,9 +27,9 @@ Cập nhật 2026-10-22, sau M1–M3. Mỗi câu có phương án **đề xuất
 
 | # | Câu hỏi | Bối cảnh | Phương án | Ảnh hưởng |
 |---|---|---|---|---|
-| K1 🔴 | Ai viết knowledge base, theo nguồn nào? | M4 cần khoảng 14 chính tinh × 12 cung × 3 nhóm đắc tính ≈ 500 mục `star_palace` + mô tả 30 cách cục + 12 cung + Tứ Hóa + glossary. SPEC: tự biên soạn hoặc LLM nháp rồi người duyệt, không chép nguyên văn sách/web. | **(a) LLM nháp từ danh sách sách bạn chọn, Reviewer Agent kiểm, người đọc mẫu** · (b) tự viết tay · (c) thuê người viết | khối lượng lớn nhất còn lại |
+| K1 🔴 | Ai duyệt knowledge base? | M4 đã có 665 entry **bản nháp do AI viết** (`kb/`, `status: draft`), chưa có nguồn sách. SPEC: LLM nháp rồi người duyệt, không chép nguyên văn sách/web. | **(a) Reviewer Agent kiểm trước (M5), người đọc mẫu** · (b) bạn/chuyên gia đọc toàn bộ · (c) viết lại theo sách ở K2 | độ tin cậy nội dung hiển thị và luận giải |
 | K2 🔴 | Danh sách sách/nguồn tham khảo được ghi trong `sources` | KB cần ghi nguồn tham khảo cho từng mục. | bạn cung cấp danh sách | M4 |
-| K3 🟡 | Câu chủ đề 12 cung đang là nháp mình viết (`PALACE_TOPIC`) | Đang hiện ở panel. | **(a) giữ tới khi KB `palace` thay** · (b) bạn sửa ngay | nội dung đang hiển thị |
+| K3 ✅ | ~~Câu chủ đề 12 cung (`PALACE_TOPIC`)~~ | Đã thay bằng KB `cung.*` (M4). | — | — |
 | AI1 🔴 | OpenAI: model, ngân sách token, ai cấp key? | SPEC §7.4: OpenAI qua adapter, `OPENAI_MODEL`, `OPENAI_REVIEW_MODEL`, model rẻ cho dev. | chọn model + mức chi/tháng; cấp key qua `.env.local` (không commit) | M5, Reviewer Agent |
 | AI2 🟡 | Postgres cho cache luận giải chạy ở đâu? | SPEC §9: một bảng `interpretation_cache`. | **(a) Docker local khi dev + dịch vụ managed khi deploy** · (b) SQLite khi dev | M5 |
 

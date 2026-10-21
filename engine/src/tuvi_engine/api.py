@@ -1,4 +1,4 @@
-"""Engine service nội bộ (SPEC §8): POST /v1/chart, /v1/facts, /v1/rules/match.
+"""Engine service nội bộ (SPEC §8): POST /v1/chart, /v1/facts, /v1/rules/match; KB: GET /v1/kb/{key}, POST /v1/kb/lookup.
 
 Lỗi chuẩn {"error": {"code", "message"}}.
 """
@@ -14,10 +14,15 @@ from pydantic import BaseModel, Field
 from tuvi_engine import ENGINE_VERSION
 from tuvi_engine.chart import build_chart
 from tuvi_engine.facts import build_facts
+from tuvi_engine.kb import load_kb
 from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import match_rules
 
 app = FastAPI(title="Tử Vi engine", version=ENGINE_VERSION)
+
+
+class KbLookupRequest(BaseModel):
+    keys: list[str] = Field(max_length=500)
 
 
 class ChartRequest(BaseModel):
@@ -68,3 +73,22 @@ def facts(req: ChartRequest):
 @app.post("/v1/rules/match")
 def rules_match(req: ChartRequest):
     return _with_chart(req, match_rules)
+
+
+@app.get("/v1/kb/{key}")
+def kb_get(key: str):
+    entries, version = load_kb()
+    if key not in entries:
+        return _error(404, "KB_NOT_FOUND", f"Không có entry {key}")
+    return {"kb_version": version, "entry": entries[key]}
+
+
+@app.post("/v1/kb/lookup")
+def kb_lookup(req: KbLookupRequest):
+    """Tra nhiều key một lần (panel cung cần ~30 key cho một lá số)."""
+    entries, version = load_kb()
+    return {
+        "kb_version": version,
+        "entries": {k: entries[k] for k in req.keys if k in entries},
+        "missing": [k for k in req.keys if k not in entries],
+    }

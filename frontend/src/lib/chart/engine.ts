@@ -1,5 +1,6 @@
 // Gọi engine service (SPEC §4, §8). Chỉ dùng phía server.
 import type { ChartQuery } from "./input";
+import type { KbMap } from "./kb";
 import type { Chart, FactsResult } from "./types";
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -7,9 +8,10 @@ const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
 export type EngineError = { code: string; message: string };
 export type EngineResult<T> = { ok: true; data: T } | { ok: false; status: number; error: EngineError };
 
-async function post<T>(path: string, q: ChartQuery): Promise<EngineResult<T>> {
-  // Không gửi họ tên, công việc, mối quan hệ sang engine (SPEC §9)
-  const body = { dob: q.dob, hour: q.hour, gender: q.gender, region: q.region ?? "bac", ty_muon: q.ty_muon ?? false };
+// Không gửi họ tên, công việc, mối quan hệ sang engine (SPEC §9)
+const engineInput = (q: ChartQuery) => ({ dob: q.dob, hour: q.hour, gender: q.gender, region: q.region ?? "bac", ty_muon: q.ty_muon ?? false });
+
+async function post<T>(path: string, body: unknown): Promise<EngineResult<T>> {
   let res: Response;
   try {
     res = await fetch(`${ENGINE_URL}${path}`, {
@@ -28,6 +30,9 @@ async function post<T>(path: string, q: ChartQuery): Promise<EngineResult<T>> {
   return { ok: true, data: json as T };
 }
 
-export const fetchChart = (q: ChartQuery) => post<Chart>("/v1/chart", q);
+export const fetchChart = (q: ChartQuery) => post<Chart>("/v1/chart", engineInput(q));
 // FactSheet + cách cục khớp (SPEC §6)
-export const fetchFacts = (q: ChartQuery) => post<FactsResult>("/v1/facts", q);
+export const fetchFacts = (q: ChartQuery) => post<FactsResult>("/v1/facts", engineInput(q));
+// Tra nhiều key knowledge base một lần (SPEC §7.1)
+export const fetchKb = (keys: string[]) =>
+  post<{ kb_version: string; entries: KbMap; missing: string[] }>("/v1/kb/lookup", { keys });

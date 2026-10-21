@@ -3,8 +3,9 @@
 Lập lá số Tử Vi Đẩu Số (Nam phái) và giải thích lá số có căn cứ. Đặc tả: [`SPEC.md`](SPEC.md) · thiết kế: [`frontend/DESIGN.md`](frontend/DESIGN.md) · quyết định: [`docs/decisions/`](docs/decisions/) · **câu hỏi cần quyết định: [`docs/open-questions.md`](docs/open-questions.md)**
 
 ```
-engine/     Python (FastAPI): lập lá số, FactSheet, rule cách cục — cổng 8000
+engine/     Python (FastAPI): lập lá số, FactSheet, rule cách cục, tra KB — cổng 8000
 frontend/   Next.js (App Router): giao diện + BFF /api/* — cổng 3000
+kb/         knowledge base (Markdown): ý nghĩa sao theo cung, cung, cách cục, glossary
 docs/       quyết định kỹ thuật / thuật ngữ
 ```
 
@@ -78,6 +79,7 @@ cd frontend && pnpm lint && pnpm build
 | Thêm lá số golden từ JSON tham chiếu | `cd engine && uv run python tools/import_reference.py ref.json --source "<nguồn>" > tests/golden/<id>.json` |
 | Lấy lại lá số tham chiếu từ tuvidaiviet.com | `cd engine && uv run python tools/fetch_reference.py <thư_mục_ngoài_repo>` (docs/decisions/005) |
 | Sửa / thêm cách cục | `engine/src/tuvi_engine/rules/<id>.yaml` (cú pháp: docstring `rules.py`), thêm nhãn ở `frontend/src/lib/chart/labels.ts` (`CACH_LABEL`) |
+| Sửa nội dung giải thích (sao, cung, cách cục) | `kb/` — định dạng và quy tắc: `kb/README.md`; kiểm bằng `cd engine && uv run pytest tests/test_kb.py` |
 | Đổi địa chỉ engine | `ENGINE_URL` trong `frontend/.env.local` |
 
 ## Sự cố

@@ -40,3 +40,14 @@ describe("tên cách cục", () => {
     expect(ids.filter((id) => !CACH_LABEL[id])).toEqual([]);
   });
 });
+
+describe("nhãn khớp glossary (SPEC §7.1: glossary là nguồn của label)", () => {
+  it("sao, cung, cách cục, Tràng Sinh", () => {
+    const text = readFileSync(join(__dirname, "../../../../kb/glossary.yaml"), "utf-8");
+    const terms = [...text.matchAll(/^- id: (\S+)\n {2}kind: (\S+)\n {2}label: (.+)$/gm)].map(([, id, kind, label]) => ({ id, kind, label }));
+    expect(terms.length).toBeGreaterThan(100);
+    const maps: Record<string, Record<string, string>> = { star: STAR_LABEL, palace: PALACE_LABEL, cach: CACH_LABEL, trang_sinh: TRANG_SINH_LABEL };
+    const diff = terms.filter((t) => maps[t.kind]?.[t.id] !== t.label).map((t) => `${t.kind}:${t.id} ${maps[t.kind]?.[t.id]} ≠ ${t.label}`);
+    expect(diff).toEqual([]);
+  });
+});

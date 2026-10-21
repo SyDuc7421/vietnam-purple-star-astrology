@@ -1,10 +1,12 @@
 import { SparklesIcon } from "lucide-react";
 import { StarName } from "@/components/chart/palace-cell";
+import { KbBody } from "@/components/chart/kb-body";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { palaceFacts } from "@/lib/chart/facts";
-import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, PALACE_TOPIC, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
+import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
 import type { Branch, Chart, RuleMatch, Star } from "@/lib/chart/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -29,34 +31,43 @@ function StarList({ stars, empty = "Không có" }: { stars: Star[]; empty?: stri
 
 const Pending = ({ children }: { children: React.ReactNode }) => <p className="text-ui text-ink-soft italic">{children}</p>;
 
-function CachCucList({ matches }: { matches: RuleMatch[] }) {
+function CachCucList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }) {
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-4">
       {matches.map((m) => (
-        <li key={m.rule_id} className="flex flex-wrap items-center gap-2">
-          <span className="font-medium">{cachLabel(m.rule_id)}</span>
-          {m.effects.map((e) => (
-            <Badge key={e.note_key} variant={e.effect === "tang" ? "secondary" : "outline"}>
-              {e.effect === "tang" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
-            </Badge>
-          ))}
-          {m.status === "draft" && <span className="text-caption text-ink-soft">(định nghĩa nháp)</span>}
+        <li key={m.rule_id} className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{cachLabel(m.rule_id)}</span>
+            {m.effects.map((e) => (
+              <Badge key={e.note_key} variant={e.effect === "tang" ? "secondary" : "outline"}>
+                {e.effect === "tang" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
+              </Badge>
+            ))}
+            {m.status === "draft" && <span className="text-caption text-ink-soft">(định nghĩa nháp)</span>}
+          </div>
+          {kb?.[m.name_key] && <KbBody body={kb[m.name_key].body} className="text-ui" />}
+          {m.effects.map((e) => kb?.[e.note_key] && <KbBody key={e.note_key} body={kb[e.note_key].body} className="text-ui text-ink-soft" />)}
         </li>
       ))}
     </ul>
   );
 }
 
+// Nội dung KB đang là bản nháp chưa duyệt (docs/open-questions.md K1)
+const DraftNote = () => <p className="text-caption text-ink-soft italic">Nội dung tham khảo, bản nháp chưa được duyệt.</p>;
+
 /** Giải thích một cung (SPEC §3.4): facts → cách cục → ý nghĩa → luận giải AI. */
 export function PalacePanel({
   chart,
   matches,
+  kb,
   branch,
   onSelect,
   hideHeader,
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
+  kb: KbMap | null;
   branch: Branch;
   onSelect?: (branch: Branch) => void;
   hideHeader?: boolean;
@@ -79,7 +90,7 @@ export function PalacePanel({
         </header>
       )}
 
-      <p className="font-reading text-body">{PALACE_TOPIC[palace.name]}</p>
+      {kb?.[`cung.${palace.name}`] && <KbBody body={kb[`cung.${palace.name}`].body} />}
 
       <Section title="Chính tinh">
         {f.majors.length ? (
@@ -179,13 +190,28 @@ export function PalacePanel({
         ) : (
           (() => {
             const here = matches.filter((m) => m.branch === palace.branch);
-            return here.length ? <CachCucList matches={here} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
+            return here.length ? <CachCucList matches={here} kb={kb} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
           })()
         )}
       </Section>
 
       <Section title="Ý nghĩa sao trong cung">
-        <Pending>Chưa có. Cần knowledge base (M4).</Pending>
+        {kb === null ? (
+          <Pending>Không tải được nội dung.</Pending>
+        ) : (
+          <div className="space-y-4">
+            {starPalaceKeys(chart, branch).map(({ star, key, borrowed }) => (
+              <div key={key} className="space-y-1">
+                <h4 className="font-semibold">
+                  {STAR_LABEL[star]}
+                  {borrowed && <span className="font-normal text-ink-soft"> (mượn từ cung xung chiếu)</span>}
+                </h4>
+                {kb[key] ? <KbBody body={kb[key].body} /> : <Pending>Chưa có nội dung.</Pending>}
+              </div>
+            ))}
+            <DraftNote />
+          </div>
+        )}
       </Section>
 
       <div className="border-t border-wood pt-4">

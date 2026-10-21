@@ -346,8 +346,8 @@ Structured content, tra theo key (không dùng vector search cho luận giải l
 | Collection | Key | Ước lượng số entry |
 |---|---|---|
 | `star_palace` | `{star}.{palace}.{brightness_group}` | 14 chính tinh × 12 cung × {miếu-vượng, đắc-bình, hãm} |
-| `star_general` | `{star}` | tất cả sao (ý nghĩa chung, tính chất, ngũ hành) |
-| `palace` | `{palace}` | 12 cung: chủ đề, câu hỏi cung trả lời |
+| `star_general` | `sao.{star}` | tất cả sao (ý nghĩa chung, tính chất, ngũ hành) |
+| `palace` | `cung.{palace}` | 12 cung: chủ đề, câu hỏi cung trả lời |
 | `cach_cuc` | `cach.{id}[.{modifier}]` | ~30 cách cục + biến thể |
 | `tu_hoa` | `hoa_{x}.{palace}` | 4 × 12 |
 | `han` | `dai_han.{palace}`, `tieu_han.*` | hướng dẫn luận hạn |
@@ -363,7 +363,7 @@ sources: ["tự biên soạn", "tham khảo: <sách/tác giả>"]
 **Tính chất:** …  **Thuận lợi:** …  **Cần lưu ý:** …
 ```
 - **Nguồn nội dung**: tự biên soạn hoặc LLM nháp → người review. **Không chép nguyên văn** sách/web có bản quyền; chỉ ghi nguồn tham khảo.
-- Lưu trong repo (`kb/`), build thành JSON index lúc deploy.
+- Lưu trong repo (`kb/`, xem `kb/README.md`). Engine đọc trực tiếp lúc khởi động; `kb_version` = hash nội dung. `sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
 - **Glossary** `kb/glossary.yaml`: mọi thuật ngữ Hán Việt (sao, cung, cách cục, vòng sao, can chi), gồm `id`, `label` (chuẩn chính tả, viết hoa từng âm tiết: "Tham Lang"), `aliases` (Tham lang, Tham-Lang…), `gloss` (tính chất một dòng), và `forbidden_literal` (vd `["sói tham lam", "con sói"]`). Glossary là nguồn cho i18n label, prompt và validator.
 - Vector search (pgvector) chỉ dùng cho Phase 2 chat tự do.
 

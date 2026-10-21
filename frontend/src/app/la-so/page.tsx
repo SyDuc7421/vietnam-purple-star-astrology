@@ -5,8 +5,9 @@ import { ChartSkeleton } from "@/components/chart/chart-skeleton";
 import { ChartView } from "@/components/chart/chart-view";
 import { QuickSummary } from "@/components/chart/quick-summary";
 import { SaveChartButton } from "@/components/chart/save-chart-button";
-import { fetchChart, fetchFacts } from "@/lib/chart/engine";
+import { fetchChart, fetchFacts, fetchKb } from "@/lib/chart/engine";
 import { parseChartQuery, queryToFormValues } from "@/lib/chart/input";
+import { kbKeysFor } from "@/lib/chart/kb";
 
 export const metadata: Metadata = { title: "Lá số" };
 
@@ -44,10 +45,12 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchPa
   }
   // Facts lỗi vẫn hiện lá số; phần cách cục báo không tải được
   const matches = facts.ok ? facts.data.matches : null;
+  // Nội dung knowledge base cho toàn bộ cung + cách cục của lá số, tra một lần (SPEC §7.1)
+  const kb = await fetchKb(kbKeysFor(result.data, matches));
   return (
     <>
       <QuickSummary chart={result.data} matches={matches} />
-      <ChartView chart={result.data} name={query.name} matches={matches} />
+      <ChartView chart={result.data} name={query.name} matches={matches} kb={kb.ok ? kb.data.entries : null} />
     </>
   );
 }

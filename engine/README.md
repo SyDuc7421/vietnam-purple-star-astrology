@@ -5,7 +5,7 @@ Engine lập lá số Tử Vi Nam phái (SPEC §4–§6): fork [doanguyen/lasotu
 ```bash
 uv sync
 uv run pytest                                   # unit + golden
-uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, /v1/facts, /v1/rules/match; GET /health
+uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, /v1/facts, /v1/rules/match, /v1/kb/lookup; GET /v1/kb/{key}, /health
 ```
 
 ```bash
@@ -20,6 +20,10 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 - `tuvi_engine/facts.py`: `Chart → FactSheet` (SPEC §6.1). Id ổn định: `f.<cung>.<sao>[.luu]`, `f.<cung>.tam_phuong|sat_hoi|giap|vcd|tuan|triet`, `f.tu_hoa.<loc|quyen|khoa|ky>`, `f.han.dai_han_hien_tai|tieu_han`, `f.than_cu`.
 - `tuvi_engine/rules/*.yaml`: 30 cách cục (SPEC §6.2), `status: draft`. Primitive và cú pháp ở docstring `tuvi_engine/rules.py`. Test dương/âm khai báo trong từng file (`tests:`), chạy bởi `tests/test_rules.py`.
 - `rules_version` = hash nội dung các file rule; `POST /v1/facts` trả FactSheet + `matches` (RuleMatch: `rule_id`, `palace`, `effects`, `evidence_fact_ids`).
+
+## Knowledge base (M4)
+
+`tuvi_engine/kb.py` đọc `../kb/` (đổi bằng `TUVI_KB_DIR`), kiểm front-matter, `kb_version` = hash nội dung. `GET /v1/kb/{key}`, `POST /v1/kb/lookup {"keys": [...]}`. `tests/test_kb.py` kiểm độ phủ key (mọi `name_key`/`note_key` của rule, đủ 14×12×3 `star_palace`) và quy tắc ngôn ngữ. Chi tiết: `../kb/README.md`.
 
 ## Patch so với lasotuvi gốc
 
