@@ -82,7 +82,12 @@ function IconSelect({
   );
 }
 
-const HOUR_OPTIONS = HOURS.map((h, i) => ({ value: String(i), label: `${h.label} (${h.range})` }));
+// Giờ Tý tách sớm / muộn: Tý muộn (23:00–23:59) tính sang ngày hôm sau (docs/decisions/004)
+const HOUR_OPTIONS = [
+  { value: "ty_muon", label: "Tý muộn (23:00–23:59)" },
+  { value: "0", label: "Tý sớm (00:00–00:59)" },
+  ...HOURS.slice(1).map((h, i) => ({ value: String(i + 1), label: `${h.label} (${h.range})` })),
+];
 const GENDER_OPTIONS = [
   { value: "male", label: "Nam" },
   { value: "female", label: "Nữ" },
@@ -93,9 +98,9 @@ const REGION_OPTIONS = [
 ] as const;
 
 /** Form lập lá số (SPEC §2). Submit hợp lệ → /la-so?name&dob&hour&gender[&region]. */
-export function ChartForm() {
+export function ChartForm({ initial = INITIAL }: { initial?: ChartFormValues }) {
   const router = useRouter();
-  const [values, setValues] = useState(INITIAL);
+  const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<ChartFormErrors>({});
 
   // chỉ cần năm để quyết định hiện "Nơi sinh"; kiểm tra đầy đủ chạy lúc blur / submit
@@ -168,7 +173,7 @@ export function ChartForm() {
           {...invalid("hour")}
         />
         <FieldError id="field-hour-error" message={errors.hour} />
-        <p className="text-caption text-ink-soft">Sinh 23:00–23:59 (Tý muộn) được tính sang ngày hôm sau. Vẫn nhập ngày như trên giấy tờ.</p>
+        <p className="text-caption text-ink-soft">Sinh 23:00–23:59 chọn Tý muộn: lá số tính sang ngày hôm sau. Vẫn nhập ngày như trên giấy tờ.</p>
       </div>
 
       <div className="grid content-start gap-2">

@@ -25,9 +25,9 @@ describe("palaceFacts", () => {
   it("tách chính tinh, sao tốt, sao xấu (không gồm sao lưu niên)", () => {
     const f = palaceFacts(MOCK_CHART, "than");
     expect(ids(f.majors)).toEqual(["that_sat"]);
-    expect(ids(f.good)).toEqual(["thien_ma", "thien_y"]);
+    expect(ids(f.good)).toEqual(["thien_ma", "thien_y", "luu_nien_van_tinh"]);
     expect(ids(f.bad)).toEqual(["thien_dieu", "co_than", "tieu_hao", "tang_mon"]);
-    expect(f.luu.map((s) => s.id)).toEqual(["van_tinh", "thien_ma", "tang_mon"]);
+    expect(f.luu.map((s) => s.id)).toEqual(["thien_ma", "tang_mon"]);
   });
 
   it("tam phương tứ chính kèm vai trò", () => {

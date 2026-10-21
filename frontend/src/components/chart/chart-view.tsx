@@ -8,10 +8,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Branch, Chart } from "@/lib/chart/types";
 
 /** Bàn lá số ở giữa, giải thích cung đang chọn ở ngay bên dưới (DESIGN.md §9). */
-export function ChartView({ chart }: { chart: Chart }) {
+export function ChartView({ chart, name }: { chart: Chart; name: string }) {
   const [selected, setSelected] = useState<Branch>(chart.thien_ban.cung_menh);
 
-  const board = <ChartBoard chart={chart} selected={selected} onSelect={setSelected} />;
+  const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
 
   return (
     <div className="space-y-6">

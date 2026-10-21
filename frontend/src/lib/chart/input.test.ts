@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ChartFormValues, chartHref, formatDobInput, needsRegion, parseChartQuery, parseDob, validateChartForm } from "./input";
+import { type ChartFormValues, chartHref, formatDobInput, needsRegion, parseChartQuery, parseDob, queryToFormValues, validateChartForm } from "./input";
 
 const TODAY = new Date(2026, 9, 21); // 21/10/2026
 
@@ -106,5 +106,34 @@ describe("parseChartQuery / chartHref", () => {
     ["region lạ", "name=A&dob=1960-01-01&hour=1&gender=male&region=trung"],
   ])("trả null khi %s", (_, qs) => {
     expect(parseChartQuery(new URLSearchParams(qs))).toBeNull();
+  });
+});
+
+describe("Tý muộn", () => {
+  it("form chọn Tý muộn → hour=0&ty_muon=1", () => {
+    const res = validateChartForm({ ...valid, hour: "ty_muon" }, TODAY);
+    expect(res.ok && res.href).toBe("/la-so?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=0&gender=male&ty_muon=1");
+  });
+
+  it("đọc lại ty_muon từ URL", () => {
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=0&gender=male&ty_muon=1"))).toEqual({
+      name: "A",
+      dob: "2000-01-01",
+      hour: 0,
+      gender: "male",
+      ty_muon: true,
+    });
+  });
+
+  it("ty_muon chỉ hợp lệ với giờ Tý", () => {
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=3&gender=male&ty_muon=1"))).toBeNull();
+  });
+});
+
+describe("queryToFormValues", () => {
+  it("điền lại form từ URL để sửa khi lỗi", () => {
+    expect(
+      queryToFormValues({ name: "A", dob: "1968-01-30", hour: 0, gender: "female", region: "nam", ty_muon: true, cong_viec: "Kỹ sư" })
+    ).toEqual({ name: "A", dob: "30/01/1968", hour: "ty_muon", gender: "female", region: "nam", congViec: "Kỹ sư", moiQuanHe: "" });
   });
 });

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ChartError } from "@/components/chart/chart-error";
+import { ChartSkeleton } from "@/components/chart/chart-skeleton";
 import { ChartView } from "@/components/chart/chart-view";
 import { QuickSummary } from "@/components/chart/quick-summary";
 import { SaveChartButton } from "@/components/chart/save-chart-button";
-import { MOCK_CHART } from "@/lib/chart/mock";
+import { fetchChart } from "@/lib/chart/engine";
+import { parseChartQuery, queryToFormValues } from "@/lib/chart/input";
 
 export const metadata: Metadata = { title: "Lá số" };
 
-export default function ChartPage() {
+export default function ChartPage({ searchParams }: PageProps<"/la-so">) {
   return (
     <section className="mx-auto max-w-[1072px] space-y-6 px-4 py-8 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -17,10 +20,32 @@ export default function ChartPage() {
           <SaveChartButton />
         </Suspense>
       </div>
-      {/* TODO(M1): thay MOCK_CHART bằng /api/chart theo query trên URL — SPEC §2 */}
-      <p className="text-ui text-ink-soft">Dữ liệu mẫu, chưa nối engine.</p>
-      <QuickSummary chart={MOCK_CHART} />
-      <ChartView chart={MOCK_CHART} />
+      {/* URL là nguồn sự thật (SPEC §2); đọc searchParams trong Suspense (cacheComponents) */}
+      <Suspense fallback={<ChartSkeleton />}>
+        <ChartResult searchParams={searchParams} />
+      </Suspense>
     </section>
+  );
+}
+
+async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchParams">) {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(await searchParams)) {
+    if (typeof v === "string") params.set(k, v);
+  }
+  const query = parseChartQuery(params);
+  if (!query) {
+    return <ChartError title="Chưa có thông tin lá số" message="Nhập ngày giờ sinh để lập lá số." />;
+  }
+
+  const result = await fetchChart(query);
+  if (!result.ok) {
+    return <ChartError title="Không lập được lá số" message={result.error.message} initial={queryToFormValues(query)} />;
+  }
+  return (
+    <>
+      <QuickSummary chart={result.chart} />
+      <ChartView chart={result.chart} name={query.name} />
+    </>
   );
 }

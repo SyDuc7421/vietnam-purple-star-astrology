@@ -33,7 +33,7 @@ export function SavedChartList() {
             <Link href={href} className="min-w-0 flex-1 hover:text-cinnabar-text">
               <span className="block truncate font-serif text-lg font-semibold">{q.name}</span>
               <span className="text-ui text-ink-soft">
-                {formatDate(q.dob)} · giờ {HOURS[q.hour].label} · {q.gender === "male" ? "Nam" : "Nữ"}
+                {formatDate(q.dob)} · giờ {HOURS[q.hour].label}{q.ty_muon && " muộn"} · {q.gender === "male" ? "Nam" : "Nữ"}
                 {q.region && ` · miền ${q.region === "bac" ? "Bắc" : "Nam"}`}
               </span>
             </Link>

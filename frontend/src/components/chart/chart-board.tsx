@@ -51,10 +51,12 @@ const MOVES: Record<string, [number, number]> = {
 /** Bàn lá số 12 cung, tỉ lệ 3:4, scale theo bề ngang container (DESIGN.md §7). */
 export function ChartBoard({
   chart,
+  name,
   selected,
   onSelect,
 }: {
   chart: Chart;
+  name: string;
   selected: Branch;
   onSelect: (branch: Branch) => void;
 }) {
@@ -84,10 +86,15 @@ export function ChartBoard({
   }
 
   const sel = center(selected);
-  const seals = [
-    { label: "Tuần", pair: chart.thien_ban.tuan },
-    { label: "Triệt", pair: chart.thien_ban.triet },
-  ];
+  const { tuan, triet } = chart.thien_ban;
+  // Tuần và Triệt có thể án cùng một cặp cung (vd năm Giáp Tuất: Thân–Dậu) → gộp một ấn
+  const samePair = [...tuan].sort().join() === [...triet].sort().join();
+  const seals = samePair
+    ? [{ label: "Tuần · Triệt", pair: tuan }]
+    : [
+        { label: "Tuần", pair: tuan },
+        { label: "Triệt", pair: triet },
+      ];
 
   return (
     <div className="space-y-3">
@@ -136,7 +143,7 @@ export function ChartBoard({
           )}
 
           <div role="group" aria-label="Bàn lá số 12 cung" className="relative grid size-full grid-cols-4 grid-rows-4 gap-[0.9375em] p-[0.9375em]">
-            <ThienBan chart={chart} />
+            <ThienBan chart={chart} name={name} />
             {chart.palaces.map((p) => {
               const [r, c] = GRID[p.branch];
               const state: PalaceState = p.branch === selected ? "selected" : related.has(p.branch) ? "tam-phuong" : "default";

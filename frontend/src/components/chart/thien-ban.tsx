@@ -2,7 +2,7 @@ import { BRANCH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, canChiLabel } from 
 import type { Chart } from "@/lib/chart/types";
 
 /** Ô 2×2 giữa bàn lá số (SPEC §3.3, DESIGN.md §7). */
-export function ThienBan({ chart }: { chart: Chart }) {
+export function ThienBan({ chart, name }: { chart: Chart; name: string }) {
   const tb = chart.thien_ban;
   const { input } = chart.meta;
   const [y, m, d] = tb.solar.split("-");
@@ -14,7 +14,7 @@ export function ThienBan({ chart }: { chart: Chart }) {
     ["Năm", canChiLabel(tb.can_chi.year)],
     ["Tháng", canChiLabel(tb.can_chi.month)],
     ["Ngày", canChiLabel(tb.can_chi.day)],
-    ["Giờ", canChiLabel(tb.can_chi.hour)],
+    ["Giờ", `${canChiLabel(tb.can_chi.hour)}${input.ty_muon ? " (Tý muộn)" : ""}`],
     ["Âm Dương", MISC_LABEL[tb.am_duong]],
     ["Năm xem", String(tb.view_year)],
     ["Bản mệnh", MISC_LABEL[tb.ban_menh]],
@@ -31,7 +31,7 @@ export function ThienBan({ chart }: { chart: Chart }) {
         aria-hidden="true"
         className="absolute inset-0 bg-gilt opacity-[0.12] mask-[url(/assets/profile-bg.svg)] mask-size-[100%_100%] mask-no-repeat"
       />
-      <h2 className="relative text-center font-serif text-[2em] leading-tight font-bold text-gilt-text">{input.name}</h2>
+      <h2 className="relative text-center font-serif text-[2em] leading-tight font-bold text-gilt-text">{name}</h2>
       <p className="relative mt-[0.2em] text-[1em] text-ink-soft">{input.gender === "male" ? "Nam" : "Nữ"} · lá số Tử Vi</p>
       <dl className="relative mt-[1em] grid w-full grid-cols-2 gap-x-[1.25em] gap-y-[0.55em]">
         {rows.map(([label, value]) => (

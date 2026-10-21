@@ -26,7 +26,7 @@ export const RELATIONSHIPS = [
 export type ChartFormValues = {
   name: string;
   dob: string; // dd/mm/yyyy
-  hour: string; // "" | "0".."11"
+  hour: string; // "" | "0".."11" | "ty_muon" (giờ Tý, sinh 23:00–23:59)
   gender: "" | "male" | "female";
   region: "bac" | "nam";
   congViec: string;
@@ -40,6 +40,7 @@ export type ChartQuery = {
   hour: number;
   gender: "male" | "female";
   region?: "bac" | "nam";
+  ty_muon?: boolean; // chỉ đi với hour = 0 (docs/decisions/004)
   cong_viec?: string;
   moi_quan_he?: string;
 };
@@ -97,8 +98,9 @@ export function validateChartForm(
     href: chartHref({
       name,
       dob: dob.iso,
-      hour: Number(values.hour),
+      hour: values.hour === "ty_muon" ? 0 : Number(values.hour),
       gender: values.gender,
+      ...(values.hour === "ty_muon" && { ty_muon: true }),
       ...(needsRegion(dob.year) && { region: values.region }),
       ...(congViec && { cong_viec: congViec }),
       ...(values.moiQuanHe && { moi_quan_he: values.moiQuanHe }),
@@ -109,6 +111,7 @@ export function validateChartForm(
 export function chartHref(q: ChartQuery) {
   const params = new URLSearchParams({ name: q.name, dob: q.dob, hour: String(q.hour), gender: q.gender });
   if (q.region) params.set("region", q.region);
+  if (q.ty_muon) params.set("ty_muon", "1");
   if (q.cong_viec) params.set("cong_viec", q.cong_viec);
   if (q.moi_quan_he) params.set("moi_quan_he", q.moi_quan_he);
   return `/la-so?${params}`;
@@ -130,6 +133,8 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   if (!name || !dobValid || !/^\d{1,2}$/.test(hourRaw) || hour > 11) return null;
   if (gender !== "male" && gender !== "female") return null;
   if (region !== null && region !== "bac" && region !== "nam") return null;
+  const tyMuon = params.get("ty_muon") === "1";
+  if (tyMuon && hour !== 0) return null;
 
   const congViec = params.get("cong_viec")?.trim();
   const moiQuanHe = params.get("moi_quan_he");
@@ -139,7 +144,21 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
     hour,
     gender,
     ...(region && { region }),
+    ...(tyMuon && { ty_muon: true }),
     ...(congViec && { cong_viec: congViec }),
     ...(moiQuanHe && { moi_quan_he: moiQuanHe }),
+  };
+}
+
+// Điền lại form từ URL (khi lá số lỗi, cho người dùng sửa — SPEC §3.5)
+export function queryToFormValues(q: ChartQuery): ChartFormValues {
+  return {
+    name: q.name,
+    dob: q.dob.split("-").reverse().join("/"),
+    hour: q.ty_muon ? "ty_muon" : String(q.hour),
+    gender: q.gender,
+    region: q.region ?? "bac",
+    congViec: q.cong_viec ?? "",
+    moiQuanHe: q.moi_quan_he ?? "",
   };
 }

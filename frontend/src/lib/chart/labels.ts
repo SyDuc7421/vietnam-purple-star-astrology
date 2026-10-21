@@ -55,7 +55,17 @@ export const ELEMENT_LABEL: Record<Element, string> = {
 export const MISC_LABEL: Record<string, string> = {
   duong_nam: "Dương Nam", am_nam: "Âm Nam", duong_nu: "Dương Nữ", am_nu: "Âm Nữ",
   thuan_ly: "Âm Dương thuận lý", nghich_ly: "Âm Dương nghịch lý",
-  thien_ha_thuy: "Thiên Hà Thủy",
+  // nạp âm (id theo engine, docs/decisions/003)
+  hai_trung_kim: "Hải Trung Kim", kim_bach_kim: "Kim Bạch Kim", bach_lap_kim: "Bạch Lạp Kim",
+  sa_trung_kim: "Sa Trung Kim", kiem_phong_kim: "Kiếm Phong Kim", thoa_xuyen_kim: "Thoa Xuyến Kim",
+  tang_do_moc: "Tang Đố Mộc", tung_bach_moc: "Tùng Bách Mộc", dai_lam_moc: "Đại Lâm Mộc",
+  duong_lieu_moc: "Dương Liễu Mộc", thach_luu_moc: "Thạch Lựu Mộc", binh_dia_moc: "Bình Địa Mộc",
+  gian_ha_thuy: "Giản Hạ Thủy", dai_khe_thuy: "Đại Khê Thủy", truong_luu_thuy: "Trường Lưu Thủy",
+  thien_ha_thuy: "Thiên Hà Thủy", tuyen_trung_thuy: "Tuyền Trung Thủy", dai_hai_thuy: "Đại Hải Thủy",
+  tich_lich_hoa: "Tích Lịch Hỏa", lu_trung_hoa: "Lư Trung Hỏa", phu_dang_hoa: "Phú Đăng Hỏa",
+  thien_thuong_hoa: "Thiên Thượng Hỏa", son_ha_hoa: "Sơn Hạ Hỏa", son_dau_hoa: "Sơn Đầu Hỏa",
+  bich_thuong_tho: "Bích Thượng Thổ", thanh_dau_tho: "Thành Đầu Thổ", sa_trung_tho: "Sa Trung Thổ",
+  lo_bang_tho: "Lộ Bàng Thổ", dai_trach_tho: "Đại Trạch Thổ", oc_thuong_tho: "Ốc Thượng Thổ",
   thuy_nhi_cuc: "Thủy Nhị Cục", moc_tam_cuc: "Mộc Tam Cục", kim_tu_cuc: "Kim Tứ Cục",
   tho_ngu_cuc: "Thổ Ngũ Cục", hoa_luc_cuc: "Hỏa Lục Cục",
 };
@@ -91,15 +101,13 @@ export const STAR_LABEL: Record<string, string> = {
   luu_ha: "Lưu Hà", pha_toai: "Phá Toái", quoc_an: "Quốc Ấn", duong_phu: "Đường Phù",
   thien_tru: "Thiên Trù", thai_phu: "Thai Phụ", phong_cao: "Phong Cáo", dau_quan: "Đẩu Quân",
   thien_quan: "Thiên Quan", thien_phuc: "Thiên Phúc", thien_tho: "Thiên Thọ", thien_tai: "Thiên Tài",
-  van_tinh: "Văn Tinh",
+  luu_nien_van_tinh: "LN Văn Tinh",
 };
 
-// Sao lưu niên mặc định prefix "L."; riêng Văn Tinh lưu niên viết "LN"
-const LUU_PREFIX: Record<string, string> = { van_tinh: "LN " };
-
+// Sao lưu niên của năm xem có prefix "L."
 export function starLabel(star: Pick<Star, "id" | "luu">) {
   const label = STAR_LABEL[star.id] ?? star.id;
-  return star.luu ? `${LUU_PREFIX[star.id] ?? "L."}${label}` : label;
+  return star.luu ? `L.${label}` : label;
 }
 
 // "mau_than" → "Mậu Thân"

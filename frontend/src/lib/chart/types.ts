@@ -18,6 +18,7 @@ export type Star = {
   element: Element;
   polarity: "tot" | "xau" | null;
   luu?: boolean;
+  hoa_of?: string; // Tứ Hóa: sao mà Hóa đi kèm
 };
 
 export type Palace = {
@@ -31,12 +32,13 @@ export type Palace = {
   stars: Star[];
 };
 
+// Input engine nhận (không có họ tên — SPEC §9)
 export type ChartInput = {
-  name: string;
   dob: string;
   hour: number;
   gender: "male" | "female";
   region: "bac" | "nam";
+  ty_muon: boolean;
   view_year: number;
 };
 
@@ -58,7 +60,7 @@ export type ThienBan = {
 };
 
 export type Chart = {
-  meta: { engine_version: string; input: ChartInput };
+  meta: { engine_version: string; input: ChartInput; normalized?: { solar: string; tz: number } };
   thien_ban: ThienBan;
   palaces: Palace[];
 };

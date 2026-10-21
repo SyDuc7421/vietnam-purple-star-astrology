@@ -1,6 +1,7 @@
 import type { Brightness, Chart, Element, Star } from "./types";
 
-// Lá số mẫu để dựng UI khi chưa có engine (M1). Chép tay từ một lá số tham chiếu;
+// Fixture cho unit test FE (cùng lá số với engine/tests/golden/2026-10-01_suu_duong_nam.json).
+// Chép tay từ một lá số tham chiếu;
 // ngũ hành sao là tạm, chưa đối chiếu (SPEC §5.3 P7).
 
 const c = (id: string, brightness: Brightness, element: Element): Star => ({ id, kind: "chinh", brightness, element, polarity: null });
@@ -10,7 +11,7 @@ const xau = (id: string, element: Element, brightness?: Brightness, luu?: boolea
 export const MOCK_CHART: Chart = {
   meta: {
     engine_version: "mock",
-    input: { name: "Nguyễn Văn A", dob: "2026-10-01", hour: 1, gender: "male", region: "bac", view_year: 2026 },
+    input: { dob: "2026-10-01", hour: 1, gender: "male", region: "bac", ty_muon: false, view_year: 2026 },
   },
   thien_ban: {
     solar: "2026-10-01",
@@ -103,7 +104,7 @@ export const MOCK_CHART: Chart = {
       branch: "than", stem: "binh", name: "menh", is_than: false, dai_han: 6, tieu_han: "tuat", trang_sinh: "benh",
       stars: [
         c("that_sat", "M", "kim"),
-        tot("thien_ma", "hoa", "H"), tot("thien_y", "thuy"), tot("van_tinh", "hoa", undefined, true), tot("thien_ma", "hoa", undefined, true),
+        tot("thien_ma", "hoa", "H"), tot("thien_y", "thuy"), tot("luu_nien_van_tinh", "hoa"), tot("thien_ma", "hoa", undefined, true),
         xau("thien_dieu", "thuy", "H"), xau("co_than", "tho"), xau("tieu_hao", "hoa", "D"), xau("tang_mon", "moc", "D"),
         xau("tang_mon", "moc", undefined, true),
       ],

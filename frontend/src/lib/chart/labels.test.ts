@@ -1,0 +1,31 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL } from "./labels";
+
+// Mọi id engine trả về trong golden phải có nhãn tiếng Việt
+const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
+const charts = readdirSync(GOLDEN)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => JSON.parse(readFileSync(join(GOLDEN, f), "utf-8")));
+
+describe("nhãn cho id của engine", () => {
+  it("có golden để kiểm", () => {
+    expect(charts.length).toBeGreaterThan(0);
+  });
+
+  it("sao, cung, Tràng Sinh, thiên bàn", () => {
+    const missing = new Set<string>();
+    for (const g of charts) {
+      const tb = g.expected.thien_ban;
+      for (const id of [tb.ban_menh, tb.cuc, tb.am_duong, tb.thuan_nghich].filter(Boolean)) if (!MISC_LABEL[id]) missing.add(`misc:${id}`);
+      for (const id of [tb.menh_chu, tb.than_chu]) if (!STAR_LABEL[id]) missing.add(`star:${id}`);
+      for (const p of Object.values<{ name: string; trang_sinh: string; stars: { id: string }[] }>(g.expected.palaces)) {
+        if (!PALACE_LABEL[p.name]) missing.add(`palace:${p.name}`);
+        if (!TRANG_SINH_LABEL[p.trang_sinh]) missing.add(`ts:${p.trang_sinh}`);
+        for (const s of p.stars) if (!STAR_LABEL[s.id]) missing.add(`star:${s.id}`);
+      }
+    }
+    expect([...missing]).toEqual([]);
+  });
+});
