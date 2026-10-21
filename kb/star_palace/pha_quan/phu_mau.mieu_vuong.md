@@ -1,0 +1,11 @@
+---
+key: pha_quan.phu_mau.mieu_vuong
+version: 1
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+---
+**Tính chất:** Phá Quân ở cung Phụ Mẫu (miếu, vượng). Cha mẹ có nhiều biến động.
+
+**Thuận lợi:** Được rèn khả năng thích nghi.
+
+**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.

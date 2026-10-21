@@ -1,0 +1,11 @@
+---
+key: sao.thanh_long
+version: 1
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+---
+**Tính chất:** Thanh Long chủ về hỷ sự và may mắn.
+
+**Thuận lợi:** Có tin vui, việc thuận.
+
+**Cần lưu ý:** Ít tác động khi đứng một mình.

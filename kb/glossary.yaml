@@ -1,0 +1,908 @@
+# Glossary thuật ngữ Hán Việt (SPEC §7.1): nguồn cho label, prompt và validator.
+# forbidden_literal: cụm dịch nghĩa đen không được xuất hiện trong nội dung (SPEC §1.3, §7.5).
+- id: tu_vi
+  kind: star
+  label: Tử Vi
+  aliases: [Tử vi, Tử-Vi]
+  gloss: đế tinh, chủ về uy nghi, tự trọng, khả năng lãnh đạo
+  forbidden_literal: [sao tím, ngôi sao màu tím]
+- id: thien_co
+  kind: star
+  label: Thiên Cơ
+  aliases: [Thiên cơ, Thiên-Cơ]
+  gloss: thiện tinh, chủ về mưu trí, linh hoạt, khéo tính toán
+  forbidden_literal: [cơ hội trời cho, máy móc trời]
+- id: thai_duong
+  kind: star
+  label: Thái Dương
+  aliases: [Thái dương, Thái-Dương]
+  gloss: quý tinh, chủ về nhiệt huyết, sự cởi mở, danh tiếng
+  forbidden_literal: []
+- id: vu_khuc
+  kind: star
+  label: Vũ Khúc
+  aliases: [Vũ khúc, Vũ-Khúc]
+  gloss: tài tinh, chủ về sự quyết đoán, thực tế, tài chính
+  forbidden_literal: [khúc nhạc võ]
+- id: thien_dong
+  kind: star
+  label: Thiên Đồng
+  aliases: [Thiên đồng, Thiên-Đồng]
+  gloss: phúc tinh, chủ về sự hiền hòa, an nhàn, hưởng thụ
+  forbidden_literal: [trời giống nhau, đồng trời]
+- id: liem_trinh
+  kind: star
+  label: Liêm Trinh
+  aliases: [Liêm trinh, Liêm-Trinh]
+  gloss: tù tinh, chủ về nguyên tắc, cầu toàn, tính chính trực
+  forbidden_literal: [liêm khiết trinh tiết]
+- id: thien_phu
+  kind: star
+  label: Thiên Phủ
+  aliases: [Thiên phủ, Thiên-Phủ]
+  gloss: tài khố tinh, chủ về sự ôn hòa, giữ gìn, tích lũy
+  forbidden_literal: [phủ của trời, dinh thự trời]
+- id: thai_am
+  kind: star
+  label: Thái Âm
+  aliases: [Thái âm, Thái-Âm]
+  gloss: phú tinh, chủ về sự dịu dàng, tinh tế, tích lũy
+  forbidden_literal: []
+- id: tham_lang
+  kind: star
+  label: Tham Lang
+  aliases: [Tham lang, Tham-Lang]
+  gloss: đào hoa tinh, chủ về dục vọng, giao tế, tài nghệ
+  forbidden_literal: [sói tham lam, con sói, chó sói]
+- id: cu_mon
+  kind: star
+  label: Cự Môn
+  aliases: [Cự môn, Cự-Môn]
+  gloss: ám tinh, chủ về ngôn ngữ, sự phân tích, thị phi
+  forbidden_literal: [cửa lớn, cánh cổng khổng lồ]
+- id: thien_tuong
+  kind: star
+  label: Thiên Tướng
+  aliases: [Thiên tướng, Thiên-Tướng]
+  gloss: ấn tinh, chủ về sự chính trực, công bằng, phụ giúp
+  forbidden_literal: [tướng trời, vị tướng trên trời]
+- id: thien_luong
+  kind: star
+  label: Thiên Lương
+  aliases: [Thiên lương, Thiên-Lương]
+  gloss: ấm tinh, chủ về sự che chở, nhân hậu, nguyên tắc
+  forbidden_literal: [lương thực trời, cây cột trời]
+- id: that_sat
+  kind: star
+  label: Thất Sát
+  aliases: [Thất sát, Thất-Sát]
+  gloss: tướng tinh, chủ về sự quyết liệt, can đảm, độc lập
+  forbidden_literal: [bảy lần giết, bảy sát, sát thủ]
+- id: pha_quan
+  kind: star
+  label: Phá Quân
+  aliases: [Phá quân, Phá-Quân]
+  gloss: hao tinh, chủ về sự phá cũ lập mới, cải cách, thay đổi
+  forbidden_literal: [phá quân đội, đội quân phá hoại, phá hoại quân đội]
+- id: hoa_loc
+  kind: star
+  label: Hóa Lộc
+  aliases: [Hóa lộc, Hóa-Lộc]
+  gloss: chủ về lộc, sự hanh thông, nguồn lợi
+  forbidden_literal: []
+- id: hoa_quyen
+  kind: star
+  label: Hóa Quyền
+  aliases: [Hóa quyền, Hóa-Quyền]
+  gloss: chủ về quyền lực, sự chủ động, năng lực
+  forbidden_literal: []
+- id: hoa_khoa
+  kind: star
+  label: Hóa Khoa
+  aliases: [Hóa khoa, Hóa-Khoa]
+  gloss: chủ về học vấn, danh tiếng, sự giải nguy
+  forbidden_literal: []
+- id: hoa_ky
+  kind: star
+  label: Hóa Kỵ
+  aliases: [Hóa kỵ, Hóa-Kỵ]
+  gloss: chủ về trở ngại, vướng mắc, sự ám ảnh
+  forbidden_literal: []
+- id: loc_ton
+  kind: star
+  label: Lộc Tồn
+  aliases: [Lộc tồn, Lộc-Tồn]
+  gloss: chủ về lộc tích lũy, sự giữ gìn
+  forbidden_literal: []
+- id: kinh_duong
+  kind: star
+  label: Kình Dương
+  aliases: [Kình dương, Kình-Dương]
+  gloss: sát tinh, chủ về sự quyết liệt, cạnh tranh
+  forbidden_literal: []
+- id: da_la
+  kind: star
+  label: Đà La
+  aliases: [Đà la, Đà-La]
+  gloss: sát tinh, chủ về sự trì trệ, dai dẳng
+  forbidden_literal: []
+- id: thien_ma
+  kind: star
+  label: Thiên Mã
+  aliases: [Thiên mã, Thiên-Mã]
+  gloss: chủ về sự di chuyển, thay đổi, năng động
+  forbidden_literal: []
+- id: dia_khong
+  kind: star
+  label: Địa Không
+  aliases: [Địa không, Địa-Không]
+  gloss: sát tinh, chủ về sự hao hụt, ý tưởng khác thường
+  forbidden_literal: []
+- id: dia_kiep
+  kind: star
+  label: Địa Kiếp
+  aliases: [Địa kiếp, Địa-Kiếp]
+  gloss: sát tinh, chủ về biến cố, hao tổn
+  forbidden_literal: []
+- id: hoa_tinh
+  kind: star
+  label: Hỏa Tinh
+  aliases: [Hỏa tinh, Hỏa-Tinh]
+  gloss: sát tinh, chủ về sự nóng vội, bột phát
+  forbidden_literal: []
+- id: linh_tinh
+  kind: star
+  label: Linh Tinh
+  aliases: [Linh tinh, Linh-Tinh]
+  gloss: sát tinh, chủ về sự âm ỉ, bất an
+  forbidden_literal: []
+- id: van_xuong
+  kind: star
+  label: Văn Xương
+  aliases: [Văn xương, Văn-Xương]
+  gloss: văn tinh, chủ về học vấn, văn chương
+  forbidden_literal: []
+- id: van_khuc
+  kind: star
+  label: Văn Khúc
+  aliases: [Văn khúc, Văn-Khúc]
+  gloss: văn tinh, chủ về tài nghệ, ăn nói
+  forbidden_literal: []
+- id: thien_khoi
+  kind: star
+  label: Thiên Khôi
+  aliases: [Thiên khôi, Thiên-Khôi]
+  gloss: quý nhân, chủ về sự giúp đỡ của bề trên
+  forbidden_literal: []
+- id: thien_viet
+  kind: star
+  label: Thiên Việt
+  aliases: [Thiên việt, Thiên-Việt]
+  gloss: quý nhân, chủ về sự giúp đỡ ngầm
+  forbidden_literal: []
+- id: ta_phu
+  kind: star
+  label: Tả Phù
+  aliases: [Tả phù, Tả-Phù]
+  gloss: trợ tinh, chủ về sự phụ giúp
+  forbidden_literal: []
+- id: huu_bat
+  kind: star
+  label: Hữu Bật
+  aliases: [Hữu bật, Hữu-Bật]
+  gloss: trợ tinh, chủ về sự phụ giúp
+  forbidden_literal: []
+- id: long_tri
+  kind: star
+  label: Long Trì
+  aliases: [Long trì, Long-Trì]
+  gloss: chủ về danh giá, sự thanh nhã
+  forbidden_literal: []
+- id: phuong_cac
+  kind: star
+  label: Phượng Các
+  aliases: [Phượng các, Phượng-Các]
+  gloss: chủ về danh giá, vẻ đẹp
+  forbidden_literal: []
+- id: tam_thai
+  kind: star
+  label: Tam Thai
+  aliases: [Tam thai, Tam-Thai]
+  gloss: chủ về địa vị, sự thăng tiến
+  forbidden_literal: []
+- id: bat_toa
+  kind: star
+  label: Bát Tọa
+  aliases: [Bát tọa, Bát-Tọa]
+  gloss: chủ về địa vị, sự vững vàng
+  forbidden_literal: []
+- id: an_quang
+  kind: star
+  label: Ân Quang
+  aliases: [Ân quang, Ân-Quang]
+  gloss: chủ về ân huệ, sự giúp đỡ
+  forbidden_literal: []
+- id: thien_quy
+  kind: star
+  label: Thiên Quý
+  aliases: [Thiên quý, Thiên-Quý]
+  gloss: chủ về sự quý trọng, đức độ
+  forbidden_literal: []
+- id: quoc_an
+  kind: star
+  label: Quốc Ấn
+  aliases: [Quốc ấn, Quốc-Ấn]
+  gloss: chủ về chức vị, quyền hành
+  forbidden_literal: []
+- id: duong_phu
+  kind: star
+  label: Đường Phù
+  aliases: [Đường phù, Đường-Phù]
+  gloss: chủ về chức vị, nhà cửa
+  forbidden_literal: []
+- id: thai_phu
+  kind: star
+  label: Thai Phụ
+  aliases: [Thai phụ, Thai-Phụ]
+  gloss: chủ về danh dự, văn chương
+  forbidden_literal: []
+- id: phong_cao
+  kind: star
+  label: Phong Cáo
+  aliases: [Phong cáo, Phong-Cáo]
+  gloss: chủ về danh dự, sự khen thưởng
+  forbidden_literal: []
+- id: luu_nien_van_tinh
+  kind: star
+  label: LN Văn Tinh
+  aliases: [LN văn tinh, LN-Văn-Tinh]
+  gloss: Lưu Niên Văn Tinh, chủ về học hành, thi cử
+  forbidden_literal: []
+- id: thien_quan
+  kind: star
+  label: Thiên Quan
+  aliases: [Thiên quan, Thiên-Quan]
+  gloss: quý tinh, chủ về sự che chở, phúc lành
+  forbidden_literal: []
+- id: thien_phuc
+  kind: star
+  label: Thiên Phúc
+  aliases: [Thiên phúc, Thiên-Phúc]
+  gloss: quý tinh, chủ về phúc lộc
+  forbidden_literal: []
+- id: thien_tai
+  kind: star
+  label: Thiên Tài
+  aliases: [Thiên tài, Thiên-Tài]
+  gloss: chủ về tài năng, sự khéo léo
+  forbidden_literal: []
+- id: thien_tho
+  kind: star
+  label: Thiên Thọ
+  aliases: [Thiên thọ, Thiên-Thọ]
+  gloss: chủ về sự bền lâu, hiền hòa
+  forbidden_literal: []
+- id: thien_tru
+  kind: star
+  label: Thiên Trù
+  aliases: [Thiên trù, Thiên-Trù]
+  gloss: chủ về ăn uống, sự đầy đủ
+  forbidden_literal: []
+- id: thien_duc
+  kind: star
+  label: Thiên Đức
+  aliases: [Thiên đức, Thiên-Đức]
+  gloss: phúc tinh, chủ về sự giải nguy
+  forbidden_literal: []
+- id: nguyet_duc
+  kind: star
+  label: Nguyệt Đức
+  aliases: [Nguyệt đức, Nguyệt-Đức]
+  gloss: phúc tinh, chủ về sự giải nguy
+  forbidden_literal: []
+- id: thien_giai
+  kind: star
+  label: Thiên Giải
+  aliases: [Thiên giải, Thiên-Giải]
+  gloss: giải thần, chủ về sự hóa giải
+  forbidden_literal: []
+- id: dia_giai
+  kind: star
+  label: Địa Giải
+  aliases: [Địa giải, Địa-Giải]
+  gloss: giải thần, chủ về sự hóa giải
+  forbidden_literal: []
+- id: giai_than
+  kind: star
+  label: Giải Thần
+  aliases: [Giải thần, Giải-Thần]
+  gloss: giải thần, chủ về sự hóa giải
+  forbidden_literal: []
+- id: thien_y
+  kind: star
+  label: Thiên Y
+  aliases: [Thiên y, Thiên-Y]
+  gloss: chủ về sự chữa lành, chăm sóc
+  forbidden_literal: []
+- id: dao_hoa
+  kind: star
+  label: Đào Hoa
+  aliases: [Đào hoa, Đào-Hoa]
+  gloss: đào hoa tinh, chủ về sức hút, duyên
+  forbidden_literal: [hoa đào]
+- id: hong_loan
+  kind: star
+  label: Hồng Loan
+  aliases: [Hồng loan, Hồng-Loan]
+  gloss: đào hoa tinh, chủ về hôn nhân, duyên
+  forbidden_literal: []
+- id: thien_hy
+  kind: star
+  label: Thiên Hỷ
+  aliases: [Thiên hỷ, Thiên-Hỷ]
+  gloss: chủ về niềm vui, hỷ sự
+  forbidden_literal: []
+- id: thien_dieu
+  kind: star
+  label: Thiên Diêu
+  aliases: [Thiên diêu, Thiên-Diêu]
+  gloss: chủ về sự quyến rũ, dục vọng
+  forbidden_literal: []
+- id: hoa_cai
+  kind: star
+  label: Hoa Cái
+  aliases: [Hoa cái, Hoa-Cái]
+  gloss: chủ về sự trang nhã, nghệ thuật
+  forbidden_literal: []
+- id: thien_hinh
+  kind: star
+  label: Thiên Hình
+  aliases: [Thiên hình, Thiên-Hình]
+  gloss: chủ về kỷ luật, sự nghiêm khắc
+  forbidden_literal: []
+- id: thien_khoc
+  kind: star
+  label: Thiên Khốc
+  aliases: [Thiên khốc, Thiên-Khốc]
+  gloss: chủ về nỗi buồn, sự lo âu
+  forbidden_literal: []
+- id: thien_hu
+  kind: star
+  label: Thiên Hư
+  aliases: [Thiên hư, Thiên-Hư]
+  gloss: chủ về sự trống trải, hư hao
+  forbidden_literal: []
+- id: thien_thuong
+  kind: star
+  label: Thiên Thương
+  aliases: [Thiên thương, Thiên-Thương]
+  gloss: chủ về tổn thương, sự vất vả
+  forbidden_literal: []
+- id: thien_su
+  kind: star
+  label: Thiên Sứ
+  aliases: [Thiên sứ, Thiên-Sứ]
+  gloss: chủ về sự trắc trở, báo hiệu
+  forbidden_literal: []
+- id: thien_la
+  kind: star
+  label: Thiên La
+  aliases: [Thiên la, Thiên-La]
+  gloss: chủ về sự ràng buộc, vướng mắc
+  forbidden_literal: [lưới trời]
+- id: dia_vong
+  kind: star
+  label: Địa Võng
+  aliases: [Địa võng, Địa-Võng]
+  gloss: chủ về sự ràng buộc, vướng mắc
+  forbidden_literal: [lưới đất]
+- id: co_than
+  kind: star
+  label: Cô Thần
+  aliases: [Cô thần, Cô-Thần]
+  gloss: chủ về sự cô độc
+  forbidden_literal: []
+- id: qua_tu
+  kind: star
+  label: Quả Tú
+  aliases: [Quả tú, Quả-Tú]
+  gloss: chủ về sự cô quạnh
+  forbidden_literal: []
+- id: pha_toai
+  kind: star
+  label: Phá Toái
+  aliases: [Phá toái, Phá-Toái]
+  gloss: chủ về sự đổ vỡ, hao tổn nhỏ
+  forbidden_literal: []
+- id: kiep_sat
+  kind: star
+  label: Kiếp Sát
+  aliases: [Kiếp sát, Kiếp-Sát]
+  gloss: sát tinh, chủ về biến cố
+  forbidden_literal: []
+- id: luu_ha
+  kind: star
+  label: Lưu Hà
+  aliases: [Lưu hà, Lưu-Hà]
+  gloss: chủ về sự trôi nổi, rủi ro
+  forbidden_literal: []
+- id: thien_khong
+  kind: star
+  label: Thiên Không
+  aliases: [Thiên không, Thiên-Không]
+  gloss: chủ về sự trống rỗng, ảo tưởng
+  forbidden_literal: []
+- id: dau_quan
+  kind: star
+  label: Đẩu Quân
+  aliases: [Đẩu quân, Đẩu-Quân]
+  gloss: chủ về sự nghiêm khắc, kỷ luật
+  forbidden_literal: []
+- id: bac_sy
+  kind: star
+  label: Bác Sỹ
+  aliases: [Bác sỹ, Bác-Sỹ]
+  gloss: chủ về trí tuệ, sự thông thái
+  forbidden_literal: []
+- id: luc_si
+  kind: star
+  label: Lực Sĩ
+  aliases: [Lực sĩ, Lực-Sĩ]
+  gloss: chủ về sức mạnh, quyền lực
+  forbidden_literal: []
+- id: thanh_long
+  kind: star
+  label: Thanh Long
+  aliases: [Thanh long, Thanh-Long]
+  gloss: chủ về hỷ sự, may mắn
+  forbidden_literal: [rồng xanh]
+- id: tieu_hao
+  kind: star
+  label: Tiểu Hao
+  aliases: [Tiểu hao, Tiểu-Hao]
+  gloss: chủ về hao tổn nhỏ
+  forbidden_literal: []
+- id: tuong_quan
+  kind: star
+  label: Tướng Quân
+  aliases: [Tướng quân, Tướng-Quân]
+  gloss: chủ về uy lực, sự cứng rắn
+  forbidden_literal: []
+- id: tau_thu
+  kind: star
+  label: Tấu Thư
+  aliases: [Tấu thư, Tấu-Thư]
+  gloss: chủ về văn thư, lời nói
+  forbidden_literal: []
+- id: phi_liem
+  kind: star
+  label: Phi Liêm
+  aliases: [Phi liêm, Phi-Liêm]
+  gloss: chủ về sự nhanh nhẹn, thị phi
+  forbidden_literal: []
+- id: hy_than
+  kind: star
+  label: Hỷ Thần
+  aliases: [Hỷ thần, Hỷ-Thần]
+  gloss: chủ về niềm vui, hỷ sự
+  forbidden_literal: []
+- id: benh_phu
+  kind: star
+  label: Bệnh Phù
+  aliases: [Bệnh phù, Bệnh-Phù]
+  gloss: chủ về sự mệt mỏi, trì trệ
+  forbidden_literal: []
+- id: dai_hao
+  kind: star
+  label: Đại Hao
+  aliases: [Đại hao, Đại-Hao]
+  gloss: chủ về hao tổn lớn
+  forbidden_literal: []
+- id: phuc_binh
+  kind: star
+  label: Phục Binh
+  aliases: [Phục binh, Phục-Binh]
+  gloss: chủ về sự ngấm ngầm, cạnh tranh ngầm
+  forbidden_literal: [quân mai phục]
+- id: quan_phu_bs
+  kind: star
+  label: Quan Phủ
+  aliases: [Quan phủ, Quan-Phủ]
+  gloss: chủ về giấy tờ, thủ tục, tranh chấp
+  forbidden_literal: []
+- id: thai_tue
+  kind: star
+  label: Thái Tuế
+  aliases: [Thái tuế, Thái-Tuế]
+  gloss: chủ về uy quyền, lời nói, thị phi
+  forbidden_literal: []
+- id: thieu_duong
+  kind: star
+  label: Thiếu Dương
+  aliases: [Thiếu dương, Thiếu-Dương]
+  gloss: chủ về sự thông minh, vui vẻ
+  forbidden_literal: []
+- id: tang_mon
+  kind: star
+  label: Tang Môn
+  aliases: [Tang môn, Tang-Môn]
+  gloss: chủ về nỗi buồn, sự mất mát
+  forbidden_literal: []
+- id: thieu_am
+  kind: star
+  label: Thiếu Âm
+  aliases: [Thiếu âm, Thiếu-Âm]
+  gloss: chủ về sự hiền hòa, kín đáo
+  forbidden_literal: []
+- id: quan_phu
+  kind: star
+  label: Quan Phù
+  aliases: [Quan phù, Quan-Phù]
+  gloss: chủ về giấy tờ, kiện tụng
+  forbidden_literal: []
+- id: tu_phu
+  kind: star
+  label: Tử Phù
+  aliases: [Tử phù, Tử-Phù]
+  gloss: chủ về nỗi buồn, sự lo lắng
+  forbidden_literal: []
+- id: tue_pha
+  kind: star
+  label: Tuế Phá
+  aliases: [Tuế phá, Tuế-Phá]
+  gloss: chủ về sự xung đột, phá vỡ
+  forbidden_literal: []
+- id: long_duc
+  kind: star
+  label: Long Đức
+  aliases: [Long đức, Long-Đức]
+  gloss: phúc tinh, chủ về sự giải nguy
+  forbidden_literal: []
+- id: bach_ho
+  kind: star
+  label: Bạch Hổ
+  aliases: [Bạch hổ, Bạch-Hổ]
+  gloss: chủ về sự dũng mãnh, tai nạn
+  forbidden_literal: [hổ trắng, con hổ trắng]
+- id: phuc_duc
+  kind: star
+  label: Phúc Đức
+  aliases: [Phúc đức, Phúc-Đức]
+  gloss: phúc tinh, chủ về phúc lành
+  forbidden_literal: []
+- id: dieu_khach
+  kind: star
+  label: Điếu Khách
+  aliases: [Điếu khách, Điếu-Khách]
+  gloss: chủ về lời nói, sự phô trương
+  forbidden_literal: []
+- id: truc_phu
+  kind: star
+  label: Trực Phù
+  aliases: [Trực phù, Trực-Phù]
+  gloss: chủ về sự trắc trở, cản trở
+  forbidden_literal: []
+- id: menh
+  kind: palace
+  label: Mệnh
+  aliases: []
+  gloss: bản chất, tính cách, năng lực
+  forbidden_literal: []
+- id: phu_mau
+  kind: palace
+  label: Phụ Mẫu
+  aliases: [Phụ mẫu, Phụ-Mẫu]
+  gloss: cha mẹ, bề trên
+  forbidden_literal: []
+- id: phuc_duc
+  kind: palace
+  label: Phúc Đức
+  aliases: [Phúc đức, Phúc-Đức]
+  gloss: phúc phần, đời sống tinh thần
+  forbidden_literal: []
+- id: dien_trach
+  kind: palace
+  label: Điền Trạch
+  aliases: [Điền trạch, Điền-Trạch]
+  gloss: nhà cửa, tài sản cố định
+  forbidden_literal: []
+- id: quan_loc
+  kind: palace
+  label: Quan Lộc
+  aliases: [Quan lộc, Quan-Lộc]
+  gloss: sự nghiệp, công danh
+  forbidden_literal: []
+- id: no_boc
+  kind: palace
+  label: Nô Bộc
+  aliases: [Nô bộc, Nô-Bộc]
+  gloss: bạn bè, đồng nghiệp, cấp dưới
+  forbidden_literal: []
+- id: thien_di
+  kind: palace
+  label: Thiên Di
+  aliases: [Thiên di, Thiên-Di]
+  gloss: ra ngoài, đi xa, môi trường bên ngoài
+  forbidden_literal: []
+- id: tat_ach
+  kind: palace
+  label: Tật Ách
+  aliases: [Tật ách, Tật-Ách]
+  gloss: sức khỏe, thể chất
+  forbidden_literal: []
+- id: tai_bach
+  kind: palace
+  label: Tài Bạch
+  aliases: [Tài bạch, Tài-Bạch]
+  gloss: tiền bạc
+  forbidden_literal: []
+- id: tu_tuc
+  kind: palace
+  label: Tử Tức
+  aliases: [Tử tức, Tử-Tức]
+  gloss: con cái, sáng tạo
+  forbidden_literal: []
+- id: phu_the
+  kind: palace
+  label: Phu Thê
+  aliases: [Phu thê, Phu-Thê]
+  gloss: hôn nhân, bạn đời
+  forbidden_literal: []
+- id: huynh_de
+  kind: palace
+  label: Huynh Đệ
+  aliases: [Huynh đệ, Huynh-Đệ]
+  gloss: anh chị em, người ngang hàng
+  forbidden_literal: []
+- id: truong_sinh
+  kind: trang_sinh
+  label: Trường Sinh
+  aliases: [Trường sinh, Trường-Sinh]
+  gloss: giai đoạn khởi sinh, sức sống mới
+  forbidden_literal: []
+- id: moc_duc
+  kind: trang_sinh
+  label: Mộc Dục
+  aliases: [Mộc dục, Mộc-Dục]
+  gloss: giai đoạn non nớt, đa cảm
+  forbidden_literal: []
+- id: quan_doi
+  kind: trang_sinh
+  label: Quan Đới
+  aliases: [Quan đới, Quan-Đới]
+  gloss: giai đoạn trưởng thành, bắt đầu gánh vác
+  forbidden_literal: []
+- id: lam_quan
+  kind: trang_sinh
+  label: Lâm Quan
+  aliases: [Lâm quan, Lâm-Quan]
+  gloss: giai đoạn vững vàng, có vị thế
+  forbidden_literal: []
+- id: de_vuong
+  kind: trang_sinh
+  label: Đế Vượng
+  aliases: [Đế vượng, Đế-Vượng]
+  gloss: giai đoạn cực thịnh
+  forbidden_literal: []
+- id: suy
+  kind: trang_sinh
+  label: Suy
+  aliases: []
+  gloss: giai đoạn bắt đầu suy giảm
+  forbidden_literal: []
+- id: benh
+  kind: trang_sinh
+  label: Bệnh
+  aliases: []
+  gloss: giai đoạn yếu đi, cần giữ sức
+  forbidden_literal: []
+- id: tu
+  kind: trang_sinh
+  label: Tử
+  aliases: []
+  gloss: giai đoạn kết thúc một chu kỳ
+  forbidden_literal: []
+- id: mo
+  kind: trang_sinh
+  label: Mộ
+  aliases: []
+  gloss: giai đoạn tích lũy, cất giữ
+  forbidden_literal: []
+- id: tuyet
+  kind: trang_sinh
+  label: Tuyệt
+  aliases: []
+  gloss: giai đoạn đứt đoạn, chuyển tiếp
+  forbidden_literal: []
+- id: thai
+  kind: trang_sinh
+  label: Thai
+  aliases: []
+  gloss: giai đoạn thai nghén, chuẩn bị
+  forbidden_literal: []
+- id: duong
+  kind: trang_sinh
+  label: Dưỡng
+  aliases: []
+  gloss: giai đoạn nuôi dưỡng, chờ thời
+  forbidden_literal: []
+- id: co_nguyet_dong_luong
+  kind: cach
+  label: Cơ Nguyệt Đồng Lương
+  aliases: []
+  gloss: Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: cu_co_mao_dau
+  kind: cach
+  label: Cự Cơ Mão Dậu
+  aliases: []
+  gloss: Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu.
+  forbidden_literal: []
+- id: cu_nhat
+  kind: cach
+  label: Cự Nhật
+  aliases: []
+  gloss: Cự Môn và Thái Dương cùng thủ Mệnh (Dần, Thân).
+  forbidden_literal: []
+- id: hoa_ky_thu_menh
+  kind: cach
+  label: Hóa Kỵ thủ Mệnh
+  aliases: []
+  gloss: Hóa Kỵ thủ Mệnh.
+  forbidden_literal: []
+- id: hoa_linh_giap_menh
+  kind: cach
+  label: Hỏa Linh Giáp Mệnh
+  aliases: []
+  gloss: 'Hỏa Tinh, Linh Tinh giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []
+- id: khoi_viet_giap_menh
+  kind: cach
+  label: Khôi Việt Giáp Mệnh
+  aliases: []
+  gloss: 'Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []
+- id: khong_kiep_giap_menh
+  kind: cach
+  label: Không Kiếp Giáp Mệnh
+  aliases: []
+  gloss: 'Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []
+- id: kinh_da_giap_menh
+  kind: cach
+  label: Kình Đà Giáp Mệnh
+  aliases: []
+  gloss: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []
+- id: kinh_duong_thu_menh
+  kind: cach
+  label: Kình Dương thủ Mệnh
+  aliases: []
+  gloss: Kình Dương thủ Mệnh.
+  forbidden_literal: []
+- id: linh_xuong_da_vu
+  kind: cach
+  label: Linh Xương Đà Vũ
+  aliases: []
+  gloss: Linh Tinh, Văn Xương, Đà La, Vũ Khúc hội ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: loc_ma_giao_tri
+  kind: cach
+  label: Lộc Mã Giao Trì
+  aliases: []
+  gloss: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: loc_ton_thu_menh
+  kind: cach
+  label: Lộc Tồn thủ Mệnh
+  aliases: []
+  gloss: Lộc Tồn thủ Mệnh.
+  forbidden_literal: []
+- id: menh_vo_chinh_dieu
+  kind: cach
+  label: Mệnh Vô Chính Diệu
+  aliases: []
+  gloss: Cung Mệnh không có chính tinh (mượn chính tinh cung xung chiếu).
+  forbidden_literal: []
+- id: minh_chau_xuat_hai
+  kind: cach
+  label: Minh Châu Xuất Hải
+  aliases: []
+  gloss: Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu.
+  forbidden_literal: [ngọc trai ra biển]
+- id: nguyet_lang_thien_mon
+  kind: cach
+  label: Nguyệt Lãng Thiên Môn
+  aliases: []
+  gloss: Thái Âm thủ Mệnh tại Hợi.
+  forbidden_literal: []
+- id: nhat_nguyet_tinh_minh
+  kind: cach
+  label: Nhật Nguyệt Tịnh Minh
+  aliases: []
+  gloss: Thái Dương và Thái Âm đều sáng (miếu, vượng, đắc) và hội ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: nhat_xuat_phu_tang
+  kind: cach
+  label: Nhật Xuất Phù Tang
+  aliases: []
+  gloss: Thái Dương thủ Mệnh tại Mão.
+  forbidden_literal: []
+- id: phu_tuong_trieu_vien
+  kind: cach
+  label: Phủ Tướng Triều Viên
+  aliases: []
+  gloss: Thiên Phủ và Thiên Tướng từ tam phương chiếu về Mệnh (không đóng tại Mệnh).
+  forbidden_literal: []
+- id: sat_pha_tham
+  kind: cach
+  label: Sát Phá Tham
+  aliases: []
+  gloss: Thất Sát, Phá Quân, Tham Lang hội ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: song_loc
+  kind: cach
+  label: Song Lộc
+  aliases: []
+  gloss: Lộc Tồn và Hóa Lộc cùng hội ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: ta_huu_giap_menh
+  kind: cach
+  label: Tả Hữu Giáp Mệnh
+  aliases: []
+  gloss: 'Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []
+- id: tam_hoa_lien_chau
+  kind: cach
+  label: Tam Hóa Liên Châu
+  aliases: []
+  gloss: Hóa Lộc, Hóa Quyền, Hóa Khoa hội đủ ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: thach_trung_an_ngoc
+  kind: cach
+  label: Thạch Trung Ẩn Ngọc
+  aliases: []
+  gloss: Cự Môn thủ Mệnh tại Tý hoặc Ngọ.
+  forbidden_literal: [viên đá có ngọc]
+- id: tham_vu_dong_hanh
+  kind: cach
+  label: Tham Vũ Đồng Hành
+  aliases: []
+  gloss: Tham Lang và Vũ Khúc cùng thủ Mệnh (Sửu, Mùi).
+  forbidden_literal: []
+- id: than_menh_dong_cung
+  kind: cach
+  label: Thân Mệnh Đồng Cung
+  aliases: []
+  gloss: Thân cư cùng cung với Mệnh.
+  forbidden_literal: []
+- id: tu_phu_dong_cung
+  kind: cach
+  label: Tử Phủ Đồng Cung
+  aliases: []
+  gloss: Tử Vi và Thiên Phủ cùng thủ Mệnh (chỉ ở Dần, Thân).
+  forbidden_literal: []
+- id: tu_phu_vu_tuong
+  kind: cach
+  label: Tử Phủ Vũ Tướng
+  aliases: []
+  gloss: Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội đủ ở tam phương tứ chính Mệnh.
+  forbidden_literal: []
+- id: tuan_triet_an_menh
+  kind: cach
+  label: Tuần/Triệt án Mệnh
+  aliases: []
+  gloss: Tuần hoặc Triệt án ngữ cung Mệnh.
+  forbidden_literal: []
+- id: van_que_van_hoa
+  kind: cach
+  label: Văn Quế Văn Hoa
+  aliases: []
+  gloss: Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi.
+  forbidden_literal: []
+- id: xuong_khuc_giap_menh
+  kind: cach
+  label: Xương Khúc Giáp Mệnh
+  aliases: []
+  gloss: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  forbidden_literal: []

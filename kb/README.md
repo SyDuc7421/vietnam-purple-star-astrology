@@ -1,0 +1,41 @@
+# Knowledge base (SPEC §7.1)
+
+Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt luận giải AI. Engine đọc thư mục này (`engine/src/tuvi_engine/kb.py`, đổi đường dẫn bằng `TUVI_KB_DIR`); `kb_version` = hash toàn bộ nội dung.
+
+| Thư mục | Key | Số entry |
+|---|---|---|
+| `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × 3 = 504 |
+| `star_general/<sao>.md` | `sao.<sao>` | 97 |
+| `palace/<cung>.md` | `cung.<cung>` | 12 |
+| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 30 + 22 |
+| `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 151 |
+
+`sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
+
+## Định dạng entry
+
+```markdown
+---
+key: that_sat.menh.mieu_vuong
+version: 1
+status: draft            # draft | agent_reviewed | expert_reviewed
+sources: ['…']
+---
+**Tính chất:** …
+
+**Thuận lợi:** …
+
+**Cần lưu ý:** …
+```
+
+Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt, ghi nguồn tham khảo vào `sources`. Không chép nguyên văn sách/web có bản quyền.
+
+## Quy tắc ngôn ngữ (SPEC §1.3, §7.5) — kiểm bởi `engine/tests/test_kb.py`
+
+- Tên sao, cung, cách cục giữ nguyên Hán Việt đúng `label` trong glossary; không dịch nghĩa đen (cụm trong `forbidden_literal` bị cấm).
+- Không có chữ Hán trong nội dung.
+- Giọng văn tham khảo: không phán định mệnh tuyệt đối, không hù dọa, không lời khuyên y tế / tài chính / pháp lý cụ thể. Cung Tật Ách chỉ nhắc thói quen sinh hoạt, không nêu bệnh cụ thể.
+
+## Trạng thái hiện tại
+
+Toàn bộ 665 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
