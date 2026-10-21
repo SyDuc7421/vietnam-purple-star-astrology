@@ -54,7 +54,7 @@ export function useSavedCharts() {
 
   return {
     list,
-    save: (q: ChartQuery) => mutate((s) => saveChart(q, s)),
+    save: (q: ChartQuery, savedAt?: string) => mutate((s) => saveChart(q, s, savedAt)),
     remove: (q: ChartQuery) => mutate((s) => removeSaved(q, s)),
   };
 }

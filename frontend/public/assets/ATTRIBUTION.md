@@ -5,6 +5,7 @@ Mọi asset trong thư mục này do dự án tự vẽ, lấy cảm hứng từ
 | File | Nguồn cảm hứng | Cách làm |
 |---|---|---|
 | `animals/*.svg` | 12 con giáp, nét silhouette | tự vẽ |
+| `animals/cat.svg` | mèo ngồi, đuôi cong (cung Mão) | vẽ tay bằng path SVG theo phong cách bộ con giáp |
 | `board-mask.svg`, `card-mask.svg` | khung lá số / ô cung giấy dó | tự vẽ |
 | `profile-bg.svg` | hoa văn góc, khung mây, chữ 大越 (Đại Việt) làm watermark trang trí | tự vẽ |
 | `button-bg.svg` | thẻ bài kim nhũ | tự vẽ |

@@ -9,8 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BRANCH_LABEL, PALACE_LABEL } from "@/lib/chart/labels";
 import type { Branch, Chart } from "@/lib/chart/types";
 
-// lg: panel sticky bên phải; nhỏ hơn: panel mở dạng bottom sheet (DESIGN.md §9)
-const DESKTOP_QUERY = "(min-width: 1024px)";
+// xl: panel sticky bên phải; nhỏ hơn: panel mở dạng bottom sheet (DESIGN.md §9)
+const DESKTOP_QUERY = "(min-width: 1280px)";
 
 function useIsDesktop() {
   return useSyncExternalStore(
@@ -36,10 +36,15 @@ export function ChartView({ chart }: { chart: Chart }) {
   }
 
   const palace = chart.palaces.find((p) => p.branch === selected)!;
-  const board = <ChartBoard chart={chart} selected={selected} onSelect={selectFromBoard} />;
+  // dưới xl board chiếm cả hàng nên giới hạn bề ngang để không quá cao
+  const board = (
+    <div className="mx-auto w-full max-w-[960px] xl:max-w-none">
+      <ChartBoard chart={chart} selected={selected} onSelect={selectFromBoard} />
+    </div>
+  );
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6">
+    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start xl:gap-6">
       {/* < sm: tab Bàn lá số / Danh sách cung */}
       <Tabs defaultValue="board" className="sm:hidden">
         <TabsList className="w-full">

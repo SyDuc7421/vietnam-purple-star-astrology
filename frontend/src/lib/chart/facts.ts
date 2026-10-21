@@ -68,3 +68,19 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
     daiHan: [palace.dai_han, palace.dai_han + 9],
   };
 }
+
+// Tóm tắt nhanh đầu trang /la-so (SPEC §2), không gọi AI
+export function quickSummary(chart: Chart) {
+  const tb = chart.thien_ban;
+  const menh = palaceAt(chart, tb.cung_menh);
+  return {
+    menh: { branch: menh.branch, stem: menh.stem, majors: menh.stars.filter((s) => s.kind === "chinh" && !s.luu) },
+    than: { branch: tb.cung_than, palace: palaceAt(chart, tb.cung_than).name },
+    cuc: tb.cuc.id,
+    banMenh: tb.ban_menh,
+    menhChu: tb.menh_chu,
+    thanChu: tb.than_chu,
+    amDuong: tb.am_duong,
+    thuanNghich: tb.thuan_nghich,
+  };
+}

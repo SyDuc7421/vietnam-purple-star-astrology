@@ -214,7 +214,7 @@ Quy tắc:
 | `Card` | nền `--paper-raised`, border `--wood`; variant `ornate` có `HoiVanBorder` |
 | `Input`, `Select` | cao 44px, bo tròn dạng viên thuốc (`rounded-full`), nền `--paper-raised`, border `--wood`; hover viền `--gilt`; focus và lỗi: viền + ring `--cinnabar` (ring 20%). Icon lucide 16px màu `--gilt-text` ở đầu mỗi ô. Dropdown và popover: `rounded-xl`, border `--wood`, mục đã chọn đánh dấu son. Select giờ sinh hiển thị "Tý (23:00–00:59)". Giới tính, nơi sinh (Bắc/Nam), mối quan hệ cũng dùng Select |
 | `Calendar` (ngày sinh) | vẫn gõ tay dd/mm/yyyy; icon lịch ở đầu ô mở popover. Locale `vi`, thứ viết "T2…CN", dropdown tháng/năm dạng chip (Playfair, số lining) từ 1900 đến hôm nay, không chọn được ngày tương lai. Ô ngày tròn 36px: ngày chọn nền `--cinnabar`, hôm nay viền `--gilt`, Chủ nhật chữ `--cinnabar-text`, hàng thứ `--gilt-text`. Popover không có tiêu đề (chỉ `aria-label`); gõ ngày hợp lệ khi lịch đang mở thì lịch nhảy tới tháng đó |
-| `Sheet` | panel giải thích cung khi màn hình < 1024px: bottom sheet (`side="bottom"`, cao tối đa 85dvh), mở khi chạm vào cung; animation "mở cuộn giấy" (scaleY từ mép). Từ 1024px không dùng Sheet (xem §9) |
+| `Sheet` | panel giải thích cung khi màn hình < 1280px: bottom sheet (`side="bottom"`, cao tối đa 85dvh), mở khi chạm vào cung; animation "mở cuộn giấy" (scaleY từ mép). Từ 1280px không dùng Sheet (xem §9) |
 | `Tabs` | chuyển "Bàn lá số / Danh sách cung" khi màn hình < 640px |
 | `Accordion` | danh sách 12 cung (từ Mệnh đến Huynh Đệ) trong tab "Danh sách cung"; mỗi mục mở ra nội dung panel giải thích cung, đồng bộ với cung đang chọn trên board |
 | `Tooltip` | tên hành, nghĩa ký hiệu M/V/Đ/B/H |
@@ -262,8 +262,9 @@ Quy tắc:
 
 - Container tối đa 1200px, gutter 16px (mobile) / 24px (desktop).
 - `/la-so` (container tối đa 1440px):
-  - **≥ 1024px**: bàn lá số ~60%, panel giải thích cung ~40% đứng yên bên phải (sticky, cuộn riêng). Click cung chỉ đổi nội dung panel, không mở overlay.
-  - **640–1023px**: bàn lá số full width; chạm vào cung mở panel dạng bottom sheet (`Sheet`).
+  - Trên cùng: dải **Tóm tắt nhanh** (Mệnh + chính tinh, Thân cư, Cục · Bản mệnh, Mệnh chủ · Thân chủ, Âm Dương, Cách cục).
+  - **≥ 1280px**: bàn lá số chiếm phần còn lại, panel giải thích cung rộng 360px đứng yên bên phải (sticky, cuộn riêng). Click cung chỉ đổi nội dung panel, không mở overlay. (Ở 1024px panel ~40% làm chữ trên board chỉ còn ~10px nên đẩy breakpoint lên 1280.)
+  - **640–1279px**: bàn lá số full width, tối đa 960px; chạm vào cung mở panel dạng bottom sheet (`Sheet`).
   - **< 640px**: thêm tab "Bàn lá số / Danh sách cung". Tab bàn lá số giữ board scale-to-fit (có thể pinch-zoom), chạm cung mở bottom sheet; tab danh sách là `Accordion` 12 cung.
 - Không có scroll ngang ở mọi breakpoint ≥ 320px.
 
@@ -284,7 +285,7 @@ Quy tắc:
 
 ## 11. Việc tiếp theo
 - [x] Bộ asset con giáp, khung board/ô cung, Thiên bàn, hero, nút (§5) + `ATTRIBUTION.md`.
-- [ ] Sửa `animals/cat.svg`: đang trùng hệt `tiger.svg` (cùng md5), cung Mão chưa có hình Mèo.
+- [x] Vẽ lại `animals/cat.svg` (mèo ngồi) cho cung Mão; trước đó file trùng hệt `tiger.svg`.
 - [ ] Vẽ phần còn thiếu ở §5: `HoiVanBorder`, `CloudCorner`, `LotusDivider`, `LotusBullet`, `SealBadge`, `BranchGlyph`.
 - [ ] Mockup `/` và `/la-so` (light và dark) để chốt mức độ trang trí trước khi code.
 - [ ] Nếu tìm được theme Community trên tweakcn phù hợp hơn: so lại bằng bảng §1 và contrast §3.3, rồi chỉ thay base. Token brand ở §3.1 giữ nguyên.

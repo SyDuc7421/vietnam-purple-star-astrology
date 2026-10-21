@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { palaceFacts, palacesFromMenh, tamPhuong } from "./facts";
+import { palaceFacts, palacesFromMenh, quickSummary, tamPhuong } from "./facts";
 import { MOCK_CHART } from "./mock";
 import type { Chart } from "./types";
 
@@ -73,5 +73,20 @@ describe("palaceFacts", () => {
 
   it("khoảng tuổi đại hạn 10 năm", () => {
     expect(palaceFacts(MOCK_CHART, "than").daiHan).toEqual([6, 15]);
+  });
+});
+
+describe("quickSummary", () => {
+  it("tóm tắt nhanh theo SPEC §2 (rule-based)", () => {
+    expect(quickSummary(MOCK_CHART)).toEqual({
+      menh: { branch: "than", stem: "binh", majors: MOCK_CHART.palaces.find((p) => p.branch === "than")!.stars.filter((s) => s.kind === "chinh") },
+      than: { branch: "tuat", palace: "phuc_duc" },
+      cuc: "hoa_luc_cuc",
+      banMenh: "thien_ha_thuy",
+      menhChu: "pha_quan",
+      thanChu: "hoa_tinh",
+      amDuong: "duong_nam",
+      thuanNghich: "thuan_ly",
+    });
   });
 });

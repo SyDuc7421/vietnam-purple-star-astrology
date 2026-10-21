@@ -2,6 +2,7 @@
 
 import { Trash2Icon } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSavedCharts } from "@/hooks/use-saved-charts";
 import { HOURS, chartHref } from "@/lib/chart/input";
@@ -10,7 +11,7 @@ const formatDate = (iso: string) => iso.split("-").reverse().join("/");
 
 /** Danh sách lá số đã lưu trong trình duyệt này. */
 export function SavedChartList() {
-  const { list, remove } = useSavedCharts();
+  const { list, save, remove } = useSavedCharts();
 
   if (!list.length) {
     return (
@@ -25,7 +26,7 @@ export function SavedChartList() {
 
   return (
     <ul className="divide-y divide-wood rounded-[var(--radius)] border border-wood bg-card">
-      {list.map(({ query: q }) => {
+      {list.map(({ query: q, savedAt }) => {
         const href = chartHref(q);
         return (
           <li key={href} className="flex items-center gap-3 px-4 py-3">
@@ -36,7 +37,13 @@ export function SavedChartList() {
                 {q.region && ` · miền ${q.region === "bac" ? "Bắc" : "Nam"}`}
               </span>
             </Link>
-            <Button variant="ghost" size="icon" aria-label={`Xóa lá số ${q.name}`} onClick={() => remove(q)}>
+            <Button variant="ghost" size="icon" aria-label={`Xóa lá số ${q.name}`} onClick={() => {
+                remove(q);
+                toast(`Đã xóa lá số ${q.name}`, {
+                  // lưu lại với savedAt cũ → về đúng vị trí trong danh sách
+                  action: { label: "Hoàn tác", onClick: () => save(q, savedAt) },
+                });
+              }}>
               <Trash2Icon />
             </Button>
           </li>

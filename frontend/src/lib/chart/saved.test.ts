@@ -38,6 +38,16 @@ describe("saved charts", () => {
     expect(readSaved(storage).map((s) => s.query.name)).toEqual(["B"]);
   });
 
+  it("hoàn tác xóa: lưu lại với savedAt cũ thì về đúng vị trí", () => {
+    saveChart(A, storage, "2026-10-22T01:00:00.000Z");
+    saveChart(B, storage, "2026-10-22T02:00:00.000Z");
+    removeSaved(B, storage);
+    saveChart(B, storage, "2026-10-22T02:00:00.000Z");
+    removeSaved(A, storage);
+    saveChart(A, storage, "2026-10-22T01:00:00.000Z");
+    expect(readSaved(storage).map((s) => s.query.name)).toEqual(["B", "A"]);
+  });
+
   it("bỏ qua dữ liệu hỏng", () => {
     storage.setItem("tuvi:saved-charts", "{not json");
     expect(readSaved(storage)).toEqual([]);

@@ -19,7 +19,9 @@ export function readSaved(storage: StorageLike): SavedChart[] {
       if (!item?.query || typeof item.savedAt !== "string") return [];
       const query = parseChartQuery(new URLSearchParams(chartHref(item.query).split("?")[1]));
       return query ? [{ query, savedAt: item.savedAt }] : [];
-    });
+    })
+      // mới lưu lên đầu; hoàn tác xóa (lưu lại với savedAt cũ) trả lá số về đúng chỗ
+      .sort((a, b) => b.savedAt.localeCompare(a.savedAt));
   } catch {
     return [];
   }
