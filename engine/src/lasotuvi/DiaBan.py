@@ -3,6 +3,8 @@
 (c) 2016 doanguyen <dungnv2410@gmail.com>.
 """
 
+import copy
+
 from lasotuvi.AmDuong import diaChi, dichCung, khoangCachCung
 
 
@@ -20,6 +22,10 @@ class cungDiaBan(object):
         self.cungThan = False
 
     def themSao(self, sao):
+        # PATCH P12 (tuvi-engine): sao là object dùng chung cấp module; an đắc tính trên
+        # bản sao để đắc tính không rò sang cung/lá số khác (và an toàn khi chạy song song)
+        sao = copy.copy(sao)
+        sao.saoDacTinh = None
         dacTinhSao(self.cungSo, sao)
         self.cungSao.append(sao.__dict__)
         return self

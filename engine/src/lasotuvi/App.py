@@ -220,10 +220,11 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriTuyet = dichCung(viTriTrangSinh, amDuongNamNu * 9)
     diaBan.nhapSao(viTriTuyet, saoTuyet)
 
-    viTriThai = dichCung(viTriTrangSinh, amDuongNamNu * (-1))
+    # PATCH P11 (tuvi-engine): sau Tuyệt là Thai rồi Dưỡng (gốc đảo hai sao này)
+    viTriThai = dichCung(viTriTrangSinh, amDuongNamNu * (-2))
     diaBan.nhapSao(viTriThai, saoThai)
 
-    viTriDuong = dichCung(viTriTrangSinh, amDuongNamNu * (-2))
+    viTriDuong = dichCung(viTriTrangSinh, amDuongNamNu * (-1))
     diaBan.nhapSao(viTriDuong, saoDuong)
 
     # An sao đôi
@@ -355,7 +356,8 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     #    Theo cụ Thiên Lương: Lấy cung Thân làm tháng Giêng, đếm thuận nhưng
     #    nhảy cung là Thiên giải. Một số trang web đếm nhưng không nhảy cung???
     #    Liệu phương cách nào đúng?
-    viTriThienGiai = dichCung(9, (2 * tt) - 2)
+    # PATCH P4 (tuvi-engine): khởi Thân là tháng Giêng, đếm thuận theo tháng, không nhảy cung
+    viTriThienGiai = dichCung(9, tt - 1)
     diaBan.nhapSao(viTriThienGiai, saoThienGiai)
 
     viTriDiaGiai = dichCung(viTriTaPhu, 3)

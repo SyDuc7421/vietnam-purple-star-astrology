@@ -1,0 +1,49 @@
+"""Engine service nội bộ (SPEC §8): POST /v1/chart. Lỗi chuẩn {"error": {"code", "message"}}."""
+
+from datetime import date
+from typing import Literal
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+
+from tuvi_engine import ENGINE_VERSION
+from tuvi_engine.chart import build_chart
+from tuvi_engine.normalize import ChartInput
+
+app = FastAPI(title="Tử Vi engine", version=ENGINE_VERSION)
+
+
+class ChartRequest(BaseModel):
+    dob: date
+    hour: int = Field(ge=0, le=11)
+    gender: Literal["male", "female"]
+    region: Literal["bac", "nam"] = "bac"
+    ty_muon: bool = False
+    view_year: int | None = Field(default=None, ge=1900, le=2100)
+
+
+def _error(status: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
+
+
+@app.exception_handler(RequestValidationError)
+async def _validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    first = exc.errors()[0]
+    field = ".".join(str(p) for p in first["loc"][1:])
+    return _error(422, "INVALID_INPUT", f"{field}: {first['msg']}")
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"ok": True, "engine_version": ENGINE_VERSION}
+
+
+@app.post("/v1/chart")
+def chart(req: ChartRequest):
+    try:
+        return build_chart(ChartInput(**req.model_dump()))
+    except ValueError as e:
+        code, _, message = str(e).partition(": ")
+        return _error(422, code, message)

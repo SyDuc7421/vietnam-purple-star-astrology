@@ -1,0 +1,64 @@
+"""Patch trong fork lasotuvi (SPEC §5.3). Mỗi patch có test trước khi sửa."""
+
+import warnings
+from pathlib import Path
+
+import lasotuvi
+import pytest
+from lasotuvi.AmDuong import timPhaToai
+from lasotuvi.App import lapDiaBan
+from lasotuvi.DiaBan import diaBan
+
+TY, SUU, DAN, MAO, THIN, TI, NGO, MUI, THAN, DAU, TUAT, HOI = range(1, 13)
+
+
+def cung_cua(db, ten_sao: str) -> list[int]:
+    return [c.cungSo for c in db.thapNhiCung[1:] for s in c.cungSao if s["saoTen"] == ten_sao]
+
+
+# P3: Phá Toái an theo chi năm — Tý Ngọ Mão Dậu → Tỵ; Dần Thân Tỵ Hợi → Dậu; Thìn Tuất Sửu Mùi → Sửu
+@pytest.mark.parametrize(
+    ("chi_nam", "expected"),
+    [(TY, TI), (NGO, TI), (MAO, TI), (DAU, TI), (DAN, DAU), (THAN, DAU), (TI, DAU), (HOI, DAU),
+     (THIN, SUU), (TUAT, SUU), (SUU, SUU), (MUI, SUU)],
+)
+def test_p3_pha_toai(chi_nam, expected):
+    assert timPhaToai(chi_nam) == expected
+
+
+# P4: Thiên Giải khởi Thân là tháng Giêng, đếm thuận theo tháng (không nhảy cung)
+@pytest.mark.parametrize(("thang_am", "expected"), [(1, THAN), (2, DAU), (8, MAO), (12, MUI)])
+def test_p4_thien_giai(thang_am, expected):
+    # duongLich=False: truyền thẳng ngày/tháng âm
+    db = lapDiaBan(diaBan, 15, thang_am, 2026, 1, 1, False, 7)
+    assert cung_cua(db, "Thiên giải") == [expected]
+
+
+# P10: không còn so sánh int bằng "is"
+def test_p10_khong_dung_is_voi_int_literal():
+    pkg = Path(lasotuvi.__file__).parent
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", SyntaxWarning)
+        for f in pkg.glob("*.py"):
+            compile(f.read_text("utf-8"), str(f), "exec")
+
+
+# P11: vòng Tràng Sinh — sau Tuyệt là Thai rồi Dưỡng (lasotuvi gốc đảo Thai/Dưỡng)
+def test_p11_thai_duong():
+    # 21/8 âm năm Bính Ngọ, giờ Sửu, nam: Hỏa Lục Cục, Dương Nam → Tràng Sinh ở Dần, đi thuận
+    db = lapDiaBan(diaBan, 21, 8, 2026, 2, 1, False, 7)
+    assert cung_cua(db, "Tràng sinh") == [DAN]
+    assert cung_cua(db, "Tuyệt") == [HOI]
+    assert cung_cua(db, "Thai") == [TY]
+    assert cung_cua(db, "Dưỡng") == [SUU]
+
+
+# P12: Sao là object dùng chung; an đắc tính không được rò từ lá số này sang lá số khác
+def test_p12_dac_tinh_khong_ro_giua_cac_la_so():
+    def dieu(db):
+        return [(c.cungSo, s["saoDacTinh"]) for c in db.thapNhiCung[1:] for s in c.cungSao if s["saoTen"] == "Thiên riêu"]
+
+    # 13/3 âm Giáp Tuất giờ Thân nam: Thiên Riêu ở Mão (Đ)
+    lapDiaBan(diaBan, 13, 3, 1994, 9, 1, False, 7)
+    # 21/8 âm Bính Ngọ giờ Sửu nam: Thiên Riêu ở Thân — bảng gốc để trống
+    assert dieu(lapDiaBan(diaBan, 21, 8, 2026, 2, 1, False, 7)) == [(THAN, None)]

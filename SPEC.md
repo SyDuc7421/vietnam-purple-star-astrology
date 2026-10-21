@@ -41,7 +41,7 @@
   [Lập lá số]
         │
         ▼
-[/la-so?name=…&dob=YYYY-MM-DD&hour=0..11&gender=male|female&region=bac|nam]
+[/la-so?name=…&dob=YYYY-MM-DD&hour=0..11&gender=male|female&region=bac|nam&ty_muon=1]
   ├─ Bàn lá số 12 cung (render ngay, < 1s)
   ├─ Tóm tắt nhanh (rule-based, không gọi AI): Mệnh/Thân/Cục/Mệnh chủ/Thân chủ, chính tinh cung Mệnh, cách cục phát hiện được
   ├─ Click 1 cung → panel "Giải thích cung" (KB lookup ngay; nút "Luận giải AI" → stream)
@@ -186,10 +186,11 @@ Interpretation worker (trong Next.js hoặc service riêng)
 
 ### 5.1 Input contract
 ```json
-{ "name": "string", "dob": "YYYY-MM-DD", "hour": 0, "gender": "male|female",
-  "region": "bac|nam", "view_year": 2026 }
+{ "dob": "YYYY-MM-DD", "hour": 0, "gender": "male|female",
+  "region": "bac|nam", "ty_muon": false, "view_year": 2026 }
 ```
 - `hour`: 0=Tý (23:00–00:59), 1=Sửu, …, 11=Hợi. Chuyển sang lasotuvi: `gioSinh = hour + 1`.
+- `ty_muon`: chỉ đi với `hour = 0`; sinh 23:00–23:59 (xem docs/decisions/004). Họ tên không gửi sang engine (§9).
 - `view_year`: mặc định năm hiện tại; dùng cho tiểu hạn, sao lưu niên.
 
 ### 5.2 Normalization
@@ -212,7 +213,7 @@ Interpretation worker (trong Next.js hoặc service riêng)
 
   - Nguồn: IANA tzdata (`Asia/Ho_Chi_Minh`); mốc miền Bắc 08/08/1967 theo thread IANA tz mailing list 05/2011. Các ô "cần xác minh" giữ giống miền Nam cho đến khi có nguồn tốt hơn.
   - Golden test bắt buộc: **Tết Mậu Thân 1968** phải ra hai ngày khác nhau cho `bac` và `nam`.
-- **Giờ Tý muộn (23:00–23:59): tính sang ngày hôm sau** (cả ngày âm lẫn can chi ngày). UI ghi chú cạnh field giờ sinh.
+- **Giờ Tý muộn (23:00–23:59): tính sang ngày hôm sau** (cả ngày âm lẫn can chi ngày). Form tách "Tý sớm" / "Tý muộn", gửi `ty_muon=1` (docs/decisions/004).
 - Validate: năm 1900–2100, ngày hợp lệ.
 
 ### 5.3 Base engine & patches
@@ -221,15 +222,17 @@ Fork [`doanguyen/lasotuvi`](https://github.com/doanguyen/lasotuvi) (MIT, giữ L
 | ID | Hạng mục | lasotuvi gốc | Đúng (theo tham chiếu) |
 |---|---|---|---|
 | P1 | Can chi tháng | Đinh Mùi | Đinh Dậu (tháng 8 âm = Dậu) |
-| P2 | Mệnh chủ / Thân chủ | Lộc Tồn / Thiên Lương | Mệnh chủ theo **chi cung Mệnh**, Thân chủ theo **chi năm sinh** |
+| P2 | Mệnh chủ / Thân chủ | Lộc Tồn / Thiên Lương (tra bảng bằng can) | Cả hai theo **chi năm sinh** — khớp 3 lá số tham chiếu, còn tranh cãi (docs/decisions/001) |
 | P3 | Phá Toái | Dậu | an theo chi năm (Tý Ngọ Mão Dậu → Tỵ) |
 | P4 | Thiên Giải | Tuất | khởi Thân tháng 1, thuận theo tháng |
 | P5 | Âm Dương thuận/nghịch lý | "nghịch lý" | kiểm lại quy tắc so âm dương năm sinh với âm dương cung Mệnh |
 | P6 | Trùng tên Quan Phù | 2 sao "Quan phù" | vòng Bác Sĩ → "Quan Phủ", vòng Thái Tuế → "Quan Phù" |
 | P7 | Ngũ hành sao | bảng gốc | rà lại bảng (Hóa Quyền/Khoa, Thiên La/Địa Võng, Thiên Khốc, Hữu Bật, Tam Thai/Bát Tọa, Trực Phù/Tử Phù…) — **cần chuyên gia chốt** |
-| P8 | Sao lưu niên | không có | thêm L.Thái Tuế, L.Lộc Tồn, L.Kình Dương, L.Đà La, L.Thiên Mã, L.Tang Môn, L.Bạch Hổ, L.Thiên Khốc, L.Thiên Hư, LN Văn Tinh |
-| P9 | Đắc tính | thiếu cho Tứ Hóa, nhiều phụ tinh | bổ sung bảng miếu/vượng/đắc/hãm cho phụ tinh |
+| P8 | Sao lưu niên | không có | thêm L.Thái Tuế, L.Lộc Tồn, L.Kình Dương, L.Đà La, L.Thiên Mã, L.Tang Môn, L.Bạch Hổ, L.Thiên Khốc, L.Thiên Hư theo năm xem. "LN Văn Tinh" là sao gốc theo can năm sinh, không phải sao lưu (docs/decisions/003) |
+| P9 | Đắc tính | thiếu cho Tứ Hóa, nhiều phụ tinh | bổ sung bảng miếu/vượng/đắc/hãm cho phụ tinh — hiện chỉ một phần, suy từ golden (docs/decisions/002) |
 | P10 | Bug Python | `is` với int literal | đổi sang `==` |
+| P11 | Vòng Tràng Sinh | Thai/Dưỡng bị đảo | sau Tuyệt là Thai rồi Dưỡng |
+| P12 | Bug Python | object Sao dùng chung, đắc tính rò giữa các lá số | an đắc tính trên bản sao |
 
 > Mọi patch phải có test case trước khi sửa (§10.1).
 
