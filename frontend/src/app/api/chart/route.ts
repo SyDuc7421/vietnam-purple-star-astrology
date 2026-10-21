@@ -9,5 +9,5 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: { code: "INVALID_INPUT", message: "Thiếu hoặc sai thông tin lá số." } }, { status: 400 });
   }
   const result = await fetchChart(query);
-  return result.ok ? Response.json(result.chart) : Response.json({ error: result.error }, { status: result.status });
+  return result.ok ? Response.json(result.data) : Response.json({ error: result.error }, { status: result.status });
 }

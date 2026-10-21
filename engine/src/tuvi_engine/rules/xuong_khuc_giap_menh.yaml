@@ -1,0 +1,30 @@
+id: xuong_khuc_giap_menh
+name_key: cach.xuong_khuc_giap_menh
+definition: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+scope: menh
+when:
+  giap: [van_xuong, van_khuc]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    hoi: [van_xuong]
+    suu: [van_khuc]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [van_khuc]
+    suu: [van_xuong]
+  note: đổi bên vẫn là giáp
+- expect: false
+  menh: ty
+  stars:
+    hoi: [van_xuong, van_khuc]
+  note: cùng một bên không phải giáp
+- expect: false
+  menh: ty
+  stars:
+    ty: [van_xuong]
+    suu: [van_khuc]

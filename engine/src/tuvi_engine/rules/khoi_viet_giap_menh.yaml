@@ -1,0 +1,30 @@
+id: khoi_viet_giap_menh
+name_key: cach.khoi_viet_giap_menh
+definition: 'Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+scope: menh
+when:
+  giap: [thien_khoi, thien_viet]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_khoi]
+    suu: [thien_viet]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_viet]
+    suu: [thien_khoi]
+  note: đổi bên vẫn là giáp
+- expect: false
+  menh: ty
+  stars:
+    hoi: [thien_khoi, thien_viet]
+  note: cùng một bên không phải giáp
+- expect: false
+  menh: ty
+  stars:
+    ty: [thien_khoi]
+    suu: [thien_viet]

@@ -5,10 +5,10 @@ import { ChartBoard } from "@/components/chart/chart-board";
 import { PalaceList } from "@/components/chart/palace-list";
 import { PalacePanel } from "@/components/chart/palace-panel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { Branch, Chart } from "@/lib/chart/types";
+import type { Branch, Chart, RuleMatch } from "@/lib/chart/types";
 
 /** Bàn lá số ở giữa, giải thích cung đang chọn ở ngay bên dưới (DESIGN.md §9). */
-export function ChartView({ chart, name }: { chart: Chart; name: string }) {
+export function ChartView({ chart, name, matches }: { chart: Chart; name: string; matches: RuleMatch[] | null }) {
   const [selected, setSelected] = useState<Branch>(chart.thien_ban.cung_menh);
 
   const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
@@ -26,14 +26,14 @@ export function ChartView({ chart, name }: { chart: Chart; name: string }) {
           <p className="mt-2 text-caption text-ink-soft">Chạm vào một cung, phần giải thích hiện bên dưới. Có thể phóng to bằng hai ngón tay.</p>
         </TabsContent>
         <TabsContent value="list">
-          <PalaceList chart={chart} selected={selected} onSelect={setSelected} />
+          <PalaceList chart={chart} matches={matches} selected={selected} onSelect={setSelected} />
         </TabsContent>
       </Tabs>
 
       <div className="hidden sm:block">{board}</div>
 
       <section aria-label="Giải thích cung" className="rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
-        <PalacePanel chart={chart} branch={selected} onSelect={setSelected} />
+        <PalacePanel chart={chart} matches={matches} branch={selected} onSelect={setSelected} />
       </section>
     </div>
   );

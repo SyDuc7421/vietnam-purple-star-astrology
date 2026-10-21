@@ -1,11 +1,11 @@
 # tuvi-engine
 
-Engine lập lá số Tử Vi Nam phái (SPEC §4–§5): fork [doanguyen/lasotuvi](https://github.com/doanguyen/lasotuvi) (MIT, `src/lasotuvi/LICENSE`) + chuẩn hóa input + Chart JSON + API.
+Engine lập lá số Tử Vi Nam phái (SPEC §4–§6): fork [doanguyen/lasotuvi](https://github.com/doanguyen/lasotuvi) (MIT, `src/lasotuvi/LICENSE`) + chuẩn hóa input + Chart JSON + FactSheet + rule cách cục + API.
 
 ```bash
 uv sync
 uv run pytest                                   # unit + golden
-uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, GET /health
+uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, /v1/facts, /v1/rules/match; GET /health
 ```
 
 ```bash
@@ -14,6 +14,12 @@ curl -s localhost:8000/v1/chart -H 'content-type: application/json' \
 ```
 
 Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gender` (`male|female`), `region` (`bac|nam`, mặc định `bac`, chỉ ảnh hưởng năm sinh < 1976), `ty_muon` (sinh 23:00–23:59, tính sang ngày hôm sau), `view_year` (mặc định năm hiện tại).
+
+## FactSheet và cách cục (M3)
+
+- `tuvi_engine/facts.py`: `Chart → FactSheet` (SPEC §6.1). Id ổn định: `f.<cung>.<sao>[.luu]`, `f.<cung>.tam_phuong|sat_hoi|giap|vcd|tuan|triet`, `f.tu_hoa.<loc|quyen|khoa|ky>`, `f.han.dai_han_hien_tai|tieu_han`, `f.than_cu`.
+- `tuvi_engine/rules/*.yaml`: 30 cách cục (SPEC §6.2), `status: draft`. Primitive và cú pháp ở docstring `tuvi_engine/rules.py`. Test dương/âm khai báo trong từng file (`tests:`), chạy bởi `tests/test_rules.py`.
+- `rules_version` = hash nội dung các file rule; `POST /v1/facts` trả FactSheet + `matches` (RuleMatch: `rule_id`, `palace`, `effects`, `evidence_fact_ids`).
 
 ## Patch so với lasotuvi gốc
 

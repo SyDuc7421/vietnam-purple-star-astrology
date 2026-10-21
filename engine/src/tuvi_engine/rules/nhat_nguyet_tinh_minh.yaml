@@ -1,0 +1,29 @@
+id: nhat_nguyet_tinh_minh
+name_key: cach.nhat_nguyet_tinh_minh
+definition: Thái Dương và Thái Âm đều sáng (miếu, vượng, đắc) và hội ở tam phương tứ chính Mệnh.
+scope: menh
+when:
+  all:
+  - brightness_in:
+      star: thai_duong
+      levels: [M, V, D]
+      where: tam_phuong
+  - brightness_in:
+      star: thai_am
+      levels: [M, V, D]
+      where: tam_phuong
+evidence: [tam_phuong]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    thin: ['thai_duong:V']
+    than: ['thai_am:V']
+- expect: false
+  menh: ty
+  stars:
+    thin: ['thai_duong:V']
+    than: ['thai_am:H']
+  note: Thái Âm hãm

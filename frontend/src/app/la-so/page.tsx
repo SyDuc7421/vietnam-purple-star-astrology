@@ -5,7 +5,7 @@ import { ChartSkeleton } from "@/components/chart/chart-skeleton";
 import { ChartView } from "@/components/chart/chart-view";
 import { QuickSummary } from "@/components/chart/quick-summary";
 import { SaveChartButton } from "@/components/chart/save-chart-button";
-import { fetchChart } from "@/lib/chart/engine";
+import { fetchChart, fetchFacts } from "@/lib/chart/engine";
 import { parseChartQuery, queryToFormValues } from "@/lib/chart/input";
 
 export const metadata: Metadata = { title: "Lá số" };
@@ -38,14 +38,16 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchPa
     return <ChartError title="Chưa có thông tin lá số" message="Nhập ngày giờ sinh để lập lá số." />;
   }
 
-  const result = await fetchChart(query);
+  const [result, facts] = await Promise.all([fetchChart(query), fetchFacts(query)]);
   if (!result.ok) {
     return <ChartError title="Không lập được lá số" message={result.error.message} initial={queryToFormValues(query)} />;
   }
+  // Facts lỗi vẫn hiện lá số; phần cách cục báo không tải được
+  const matches = facts.ok ? facts.data.matches : null;
   return (
     <>
-      <QuickSummary chart={result.chart} />
-      <ChartView chart={result.chart} name={query.name} />
+      <QuickSummary chart={result.data} matches={matches} />
+      <ChartView chart={result.data} name={query.name} matches={matches} />
     </>
   );
 }

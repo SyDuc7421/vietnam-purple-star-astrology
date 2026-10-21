@@ -329,7 +329,8 @@ evidence: [tam_phuong]                # fact types dùng làm căn cứ
 status: draft                         # draft | agent_reviewed | expert_reviewed
 review: { by: null, at: null, notes: null }
 ```
-- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `tam_phuong_has_all/any`, `doi_cung_has`, `giap`, `brightness_in`, `branch_in`, `is_vcd`, `not`, `all/any`.
+- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `tam_phuong_has_all/any`, `doi_cung_has`, `giap`, `brightness_in`, `branch_in`, `is_vcd`, `not`, `all/any`. Bản cài đặt thêm `is_than`, `tuan_triet`, `star_at` (engine/src/tuvi_engine/rules.py).
+- Test dương/âm khai báo ngay trong file rule (`tests:` — lá số tổng hợp theo `menh`, `stars`, `than`, `tuan`, `triet`).
 - Output: `RuleMatch { rule_id, palace, effect[], evidence_fact_ids[] }`.
 
 **Danh sách cách cục khởi đầu (~30, điều kiện cần được Reviewer Agent đối chiếu — §7.7):**

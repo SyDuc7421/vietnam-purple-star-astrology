@@ -1,0 +1,30 @@
+id: khong_kiep_giap_menh
+name_key: cach.khong_kiep_giap_menh
+definition: 'Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+scope: menh
+when:
+  giap: [dia_khong, dia_kiep]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    hoi: [dia_khong]
+    suu: [dia_kiep]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [dia_kiep]
+    suu: [dia_khong]
+  note: đổi bên vẫn là giáp
+- expect: false
+  menh: ty
+  stars:
+    hoi: [dia_khong, dia_kiep]
+  note: cùng một bên không phải giáp
+- expect: false
+  menh: ty
+  stars:
+    ty: [dia_khong]
+    suu: [dia_kiep]

@@ -1,0 +1,28 @@
+id: hoa_ky_thu_menh
+name_key: cach.hoa_ky_thu_menh
+definition: Hóa Kỵ thủ Mệnh.
+scope: menh
+when: {palace_has: hoa_ky}
+modifiers:
+- if: {tuan_triet: any}
+  effect: tang
+  note_key: cach.hoa_ky_thu_menh.gap_tuan_triet
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    ty: [hoa_ky]
+  effects: []
+- expect: true
+  menh: ty
+  stars:
+    ty: [hoa_ky]
+  tuan: [ty, suu]
+  effects: [tang]
+  note: gặp Tuần giảm xấu
+- expect: false
+  menh: ty
+  stars:
+    ngo: [hoa_ky]

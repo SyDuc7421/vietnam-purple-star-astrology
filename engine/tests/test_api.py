@@ -35,3 +35,18 @@ def test_chart_ty_muon_sai_gio():
     r = client.post("/v1/chart", json={"dob": "1994-04-23", "hour": 3, "gender": "male", "ty_muon": True})
     assert r.status_code == 422
     assert r.json()["error"]["code"] == "INVALID_HOUR"
+
+
+def test_facts_kem_cach_cuc():
+    r = client.post("/v1/facts", json={"dob": "1994-04-23", "hour": 8, "gender": "male", "view_year": 2026})
+    assert r.status_code == 200
+    body = r.json()
+    assert any(f["id"] == "f.menh.that_sat" for f in body["facts"])
+    assert len(body["rules_version"]) == 12
+    assert "sat_pha_tham" in {m["rule_id"] for m in body["matches"]}
+
+
+def test_rules_match():
+    r = client.post("/v1/rules/match", json={"dob": "1994-04-23", "hour": 8, "gender": "male", "view_year": 2026})
+    assert r.status_code == 200
+    assert "sat_pha_tham" in {m["rule_id"] for m in r.json()["matches"]}

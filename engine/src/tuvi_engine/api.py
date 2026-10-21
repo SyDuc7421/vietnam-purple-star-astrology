@@ -1,4 +1,7 @@
-"""Engine service nội bộ (SPEC §8): POST /v1/chart. Lỗi chuẩn {"error": {"code", "message"}}."""
+"""Engine service nội bộ (SPEC §8): POST /v1/chart, /v1/facts, /v1/rules/match.
+
+Lỗi chuẩn {"error": {"code", "message"}}.
+"""
 
 from datetime import date
 from typing import Literal
@@ -10,7 +13,9 @@ from pydantic import BaseModel, Field
 
 from tuvi_engine import ENGINE_VERSION
 from tuvi_engine.chart import build_chart
+from tuvi_engine.facts import build_facts
 from tuvi_engine.normalize import ChartInput
+from tuvi_engine.rules import match_rules
 
 app = FastAPI(title="Tử Vi engine", version=ENGINE_VERSION)
 
@@ -40,10 +45,26 @@ def health() -> dict:
     return {"ok": True, "engine_version": ENGINE_VERSION}
 
 
-@app.post("/v1/chart")
-def chart(req: ChartRequest):
+def _with_chart(req: ChartRequest, fn):
     try:
-        return build_chart(ChartInput(**req.model_dump()))
+        chart = build_chart(ChartInput(**req.model_dump()))
     except ValueError as e:
         code, _, message = str(e).partition(": ")
         return _error(422, code, message)
+    return fn(chart)
+
+
+@app.post("/v1/chart")
+def chart(req: ChartRequest):
+    return _with_chart(req, lambda c: c)
+
+
+@app.post("/v1/facts")
+def facts(req: ChartRequest):
+    """FactSheet + cách cục khớp (cho panel cung và luận giải)."""
+    return _with_chart(req, lambda c: {**build_facts(c), **match_rules(c)})
+
+
+@app.post("/v1/rules/match")
+def rules_match(req: ChartRequest):
+    return _with_chart(req, match_rules)

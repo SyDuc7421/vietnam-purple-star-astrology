@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL } from "./labels";
+import { CACH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL } from "./labels";
 
 // Mọi id engine trả về trong golden phải có nhãn tiếng Việt
 const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
@@ -27,5 +27,16 @@ describe("nhãn cho id của engine", () => {
       }
     }
     expect([...missing]).toEqual([]);
+  });
+});
+
+describe("tên cách cục", () => {
+  it("mọi rule của engine có nhãn", () => {
+    const dir = join(__dirname, "../../../../engine/src/tuvi_engine/rules");
+    const ids = readdirSync(dir)
+      .filter((f) => f.endsWith(".yaml"))
+      .map((f) => /^id: (\S+)$/m.exec(readFileSync(join(dir, f), "utf-8"))![1]);
+    expect(ids.length).toBeGreaterThanOrEqual(30);
+    expect(ids.filter((id) => !CACH_LABEL[id])).toEqual([]);
   });
 });

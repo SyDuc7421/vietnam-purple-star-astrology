@@ -4,8 +4,8 @@ import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { palaceFacts } from "@/lib/chart/facts";
-import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, PALACE_TOPIC, STEM_LABEL, starLabel } from "@/lib/chart/labels";
-import type { Branch, Chart, Star } from "@/lib/chart/types";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, PALACE_TOPIC, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
+import type { Branch, Chart, RuleMatch, Star } from "@/lib/chart/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -29,14 +29,34 @@ function StarList({ stars, empty = "Không có" }: { stars: Star[]; empty?: stri
 
 const Pending = ({ children }: { children: React.ReactNode }) => <p className="text-ui text-ink-soft italic">{children}</p>;
 
+function CachCucList({ matches }: { matches: RuleMatch[] }) {
+  return (
+    <ul className="space-y-2">
+      {matches.map((m) => (
+        <li key={m.rule_id} className="flex flex-wrap items-center gap-2">
+          <span className="font-medium">{cachLabel(m.rule_id)}</span>
+          {m.effects.map((e) => (
+            <Badge key={e.note_key} variant={e.effect === "tang" ? "secondary" : "outline"}>
+              {e.effect === "tang" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
+            </Badge>
+          ))}
+          {m.status === "draft" && <span className="text-caption text-ink-soft">(định nghĩa nháp)</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Giải thích một cung (SPEC §3.4): facts → cách cục → ý nghĩa → luận giải AI. */
 export function PalacePanel({
   chart,
+  matches,
   branch,
   onSelect,
   hideHeader,
 }: {
   chart: Chart;
+  matches: RuleMatch[] | null;
   branch: Branch;
   onSelect?: (branch: Branch) => void;
   hideHeader?: boolean;
@@ -154,7 +174,14 @@ export function PalacePanel({
       </Section>
 
       <Section title="Cách cục">
-        <Pending>Chưa có. Cần rule engine (M3).</Pending>
+        {matches === null ? (
+          <Pending>Không tải được cách cục.</Pending>
+        ) : (
+          (() => {
+            const here = matches.filter((m) => m.branch === palace.branch);
+            return here.length ? <CachCucList matches={here} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
+          })()
+        )}
       </Section>
 
       <Section title="Ý nghĩa sao trong cung">

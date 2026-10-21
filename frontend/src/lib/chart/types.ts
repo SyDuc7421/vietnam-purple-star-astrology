@@ -64,3 +64,20 @@ export type Chart = {
   thien_ban: ThienBan;
   palaces: Palace[];
 };
+
+// Cách cục khớp (SPEC §6.2)
+export type RuleMatch = {
+  rule_id: string;
+  name_key: string;
+  palace: string;
+  branch: Branch;
+  effects: { effect: "tang" | "giam"; note_key: string }[];
+  evidence_fact_ids: string[];
+  status: "draft" | "agent_reviewed" | "expert_reviewed";
+};
+
+export type FactsResult = {
+  facts: ({ id: string; type: string } & Record<string, unknown>)[];
+  rules_version: string;
+  matches: RuleMatch[];
+};

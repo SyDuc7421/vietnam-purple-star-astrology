@@ -1,0 +1,21 @@
+id: linh_xuong_da_vu
+name_key: cach.linh_xuong_da_vu
+definition: Linh Tinh, Văn Xương, Đà La, Vũ Khúc hội ở tam phương tứ chính Mệnh.
+scope: menh
+when:
+  tam_phuong_has_all: [linh_tinh, van_xuong, da_la, vu_khuc]
+evidence: [tam_phuong]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: thin
+  stars:
+    thin: [vu_khuc, linh_tinh]
+    ty: [van_xuong]
+    tuat: [da_la]
+- expect: false
+  menh: thin
+  stars:
+    thin: [vu_khuc, linh_tinh]
+    ty: [van_xuong]

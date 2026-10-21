@@ -1,0 +1,30 @@
+id: kinh_da_giap_menh
+name_key: cach.kinh_da_giap_menh
+definition: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+scope: menh
+when:
+  giap: [kinh_duong, da_la]
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ty
+  stars:
+    hoi: [kinh_duong]
+    suu: [da_la]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [da_la]
+    suu: [kinh_duong]
+  note: đổi bên vẫn là giáp
+- expect: false
+  menh: ty
+  stars:
+    hoi: [kinh_duong, da_la]
+  note: cùng một bên không phải giáp
+- expect: false
+  menh: ty
+  stars:
+    ty: [kinh_duong]
+    suu: [da_la]
