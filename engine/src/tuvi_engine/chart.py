@@ -55,7 +55,8 @@ NAP_AM_FIX = {
 # "Mệnh chủ theo chi cung Mệnh" — xem docs/decisions/001-menh-chu-than-chu.md)
 MENH_CHU = ["tham_lang", "cu_mon", "loc_ton", "van_khuc", "liem_trinh", "vu_khuc",
             "pha_quan", "vu_khuc", "liem_trinh", "van_khuc", "loc_ton", "cu_mon"]
-THAN_CHU = ["linh_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co",
+# Thân chủ năm Tý là Hỏa Tinh (cặp Tý–Ngọ); lasotuvi gốc ghi Linh Tinh
+THAN_CHU = ["hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co",
             "hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co"]
 
 # id → hành theo bảng lasotuvi (dùng cho sao lưu niên)

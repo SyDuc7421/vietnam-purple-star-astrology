@@ -47,7 +47,8 @@ def star(label: str, polarity: str | None) -> dict:
 def palace_name(label: str) -> tuple[str, bool]:
     is_than = "<Thân>" in label or "‹Thân›" in label
     name = slug(re.sub(r"[<‹]Thân[>›]", "", label))
-    name = {"quan": "quan_loc"}.get(name, name)
+    # Nguồn viết tắt tên cung khi kèm <Thân>. Thân chỉ cư Mệnh/Phúc/Quan/Di/Tài/Phu Thê nên "Phu" là Phu Thê
+    name = {"quan": "quan_loc", "di": "thien_di", "phuc": "phuc_duc", "tai": "tai_bach", "phu": "phu_the", "the": "phu_the"}.get(name, name)
     if name not in PALACES:
         raise SystemExit(f"Không nhận ra tên cung: {label!r}")
     return name, is_than
@@ -64,6 +65,7 @@ def convert(ref: dict, source: str, region: str) -> dict:
     solar_d, lunar_d = re.fullmatch(r"(\d+)\s*\((\d+)\)", tb["Ngày sinh"]).groups()
     hh = int(re.match(r"(\d+)", tb["Giờ sinh"]).group(1))
     hour = ((hh + 1) // 2) % 12
+    ty_muon = hh == 23
     am_duong = slug(tb["Giới tính âm dương"])  # duong_nam …
     dob = f"{int(tb['Năm sinh']):04d}-{int(solar_m):02d}-{int(solar_d):02d}"
 
@@ -101,7 +103,7 @@ def convert(ref: dict, source: str, region: str) -> dict:
             "hour": hour,
             "gender": "male" if am_duong.endswith("nam") else "female",
             "region": region,
-            "ty_muon": hh == 23,
+            "ty_muon": ty_muon,
             "view_year": int(tb["Năm xem"]),
         },
         "expected": {
@@ -110,8 +112,12 @@ def convert(ref: dict, source: str, region: str) -> dict:
                 "can_chi": {
                     "year": can_chi(tb["Năm sinh can chi"]),
                     "month": can_chi(tb["Tháng sinh can chi"]),
-                    "day": can_chi(tb["Ngày sinh can chi"]),
-                    "hour": can_chi(tb["Giờ sinh can chi"]),
+                    # Tý muộn: nguồn không đổi can chi ngày/giờ sang hôm sau, SPEC §5.2 thì đổi
+                    # (docs/decisions/004) → không so hai trường này
+                    **({} if ty_muon else {
+                        "day": can_chi(tb["Ngày sinh can chi"]),
+                        "hour": can_chi(tb["Giờ sinh can chi"]),
+                    }),
                 },
                 "am_duong": am_duong,
                 "ban_menh": slug(tb["Mệnh"]),

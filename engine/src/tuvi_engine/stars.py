@@ -46,7 +46,8 @@ POLARITY_OVERRIDE = {
     "hoa_cai": "tot",
 }
 
-# Tứ Hóa theo can năm (giữ bảng lasotuvi — "10 câu của cụ Thiên Lương"): (Lộc, Quyền, Khoa, Kỵ)
+# Tứ Hóa theo can năm: (Lộc, Quyền, Khoa, Kỵ). Bảng lasotuvi, riêng Canh và Nhâm theo
+# tham chiếu (P16, docs/decisions/005)
 TU_HOA: dict[int, tuple[str, str, str, str]] = {
     1: ("liem_trinh", "pha_quan", "vu_khuc", "thai_duong"),
     2: ("thien_co", "thien_luong", "tu_vi", "thai_am"),
@@ -54,23 +55,32 @@ TU_HOA: dict[int, tuple[str, str, str, str]] = {
     4: ("thai_am", "thien_dong", "thien_co", "cu_mon"),
     5: ("tham_lang", "thai_am", "huu_bat", "thien_co"),
     6: ("vu_khuc", "tham_lang", "thien_luong", "van_khuc"),
-    7: ("thai_duong", "vu_khuc", "thien_dong", "thai_am"),
+    7: ("thai_duong", "vu_khuc", "thai_am", "thien_dong"),
     8: ("cu_mon", "thai_duong", "van_khuc", "van_xuong"),
-    9: ("thien_luong", "tu_vi", "thien_phu", "vu_khuc"),
+    9: ("thien_luong", "tu_vi", "ta_phu", "vu_khuc"),
     10: ("pha_quan", "cu_mon", "thai_am", "tham_lang"),
 }
 
 # P9: đắc tính bổ sung cho sao mà bảng lasotuvi để trống: id → {cung: M|V|D|B|H}.
-# Chỉ điền các ô thấy được trên lá số tham chiếu (tests/golden), chưa đủ bảng —
-# xem docs/decisions/002-dac-tinh-bo-sung.md.
+# Lập từ 30 lá số tham chiếu (tests/golden): cùng sao, cùng cung luôn cùng đắc tính.
+# Ô không có trong bảng = chưa gặp, không đoán — xem docs/decisions/002-dac-tinh-bo-sung.md.
+_TANG_HO = {b: ("D" if b in ("dan", "mao", "than", "dau") else "H") for b in
+            ("ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi")}
 BRIGHTNESS_EXTRA: dict[str, dict[str, str]] = {
-    "thien_phu": {"dan": "M"},
-    "loc_ton": {"dan": "M", "ti": "D"},
-    "tang_mon": {"than": "D", "ty": "H"},
-    "bach_ho": {"dan": "D", "ngo": "H"},
-    "hoa_loc": {"ngo": "H", "dau": "H"},
-    "hoa_quyen": {"ty": "H", "suu": "D"},
-    "hoa_khoa": {"tuat": "V", "dau": "H"},
+    "thien_phu": {"ty": "M", "suu": "B", "dan": "M", "mao": "B", "thin": "V", "ti": "D",
+                  "ngo": "M", "mui": "D", "dau": "B", "tuat": "V", "hoi": "D"},
+    # Lộc Tồn chỉ đóng ở 8 cung này
+    "loc_ton": {"ty": "M", "dan": "M", "mao": "M", "ti": "D", "ngo": "M", "than": "B", "dau": "B", "hoi": "D"},
+    # Tang Môn, Bạch Hổ: đắc Dần Mão Thân Dậu, hãm nơi khác (khớp mọi ô quan sát)
+    "tang_mon": _TANG_HO,
+    "bach_ho": _TANG_HO,
+    "hoa_loc": {"ty": "H", "suu": "D", "dan": "V", "mao": "B", "thin": "V", "ti": "D",
+                "ngo": "H", "mui": "B", "than": "D", "dau": "H", "tuat": "V", "hoi": "H"},
+    "hoa_quyen": {"ty": "H", "suu": "D", "dan": "V", "mao": "V", "thin": "B", "ti": "B",
+                  "ngo": "B", "mui": "V", "than": "H", "dau": "H", "hoi": "B"},
+    # Hóa Khoa ở Ngọ: nguồn không ghi đắc tính
+    "hoa_khoa": {"ty": "B", "suu": "D", "dan": "V", "mao": "V", "thin": "V", "mui": "V",
+                 "than": "D", "dau": "H", "tuat": "V", "hoi": "B"},
 }
 
 # Sao chỉ có đắc/hãm: ngoài các ô "Đ" trong bảng lasotuvi thì là hãm. Suy ra từ lá số

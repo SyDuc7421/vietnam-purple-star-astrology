@@ -513,8 +513,9 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
         khoiCungHoaTinh = 3
         khoiCungLinhTinh = 11
     elif chiNamSinh in [6, 10, 2]:
-        khoiCungHoaTinh = 11
-        khoiCungLinhTinh = 4
+        # PATCH P13 (tuvi-engine): Tị Dậu Sửu — Hỏa khởi Mão, Linh khởi Tuất (gốc đảo)
+        khoiCungHoaTinh = 4
+        khoiCungLinhTinh = 11
     elif chiNamSinh in [12, 4, 8]:
         khoiCungHoaTinh = 10
         khoiCungLinhTinh = 11
@@ -533,7 +534,9 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
 
 
 def timThienKhoi(canNam):
-    khoiViet = [None, 2, 1, 12, 10, 8, 1, 8, 7, 6, 4]
+    # PATCH P14 (tuvi-engine): theo lá số tham chiếu Nam phái — Giáp Mậu Sửu, Ất Kỷ Tý,
+    # Bính Đinh Hợi, Canh Tân Dần, Nhâm Quý Mão (Việt đối xứng qua trục Sửu–Mùi)
+    khoiViet = [None, 2, 1, 12, 12, 2, 1, 3, 3, 4, 4]
     try:
         return khoiViet[canNam]
     except:
@@ -619,7 +622,8 @@ def timTriet(canNam):
 
 
 def timLuuTru(canNam):
-    maTranLuuHa = [None, 10, 11, 8, 5, 6, 7, 9, 4, 12, 3]
+    # PATCH P15 (tuvi-engine): Đinh ở Thân, Canh ở Thìn theo tham chiếu (gốc đảo hai can này)
+    maTranLuuHa = [None, 10, 11, 8, 9, 6, 7, 5, 4, 12, 3]
     maTranThienTru = [None, 6, 7, 1, 6, 7, 9, 3, 7, 10, 11]
     try:
         return maTranLuuHa[canNam], maTranThienTru[canNam]

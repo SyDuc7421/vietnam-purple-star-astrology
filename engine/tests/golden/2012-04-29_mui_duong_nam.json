@@ -1,0 +1,632 @@
+{
+  "id": "2012-04-29_mui_duong_nam",
+  "source": "tuvidaiviet.com /api/board (được phép dùng), lấy 2026-10-22",
+  "input": {
+    "dob": "2012-04-29",
+    "hour": 7,
+    "gender": "male",
+    "region": "bac",
+    "ty_muon": false,
+    "view_year": 2026
+  },
+  "expected": {
+    "thien_ban": {
+      "lunar": {
+        "m": 4,
+        "d": 9
+      },
+      "can_chi": {
+        "year": "nham_thin",
+        "month": "at_ti",
+        "day": "canh_than",
+        "hour": "quy_mui"
+      },
+      "am_duong": "duong_nam",
+      "ban_menh": "truong_luu_thuy",
+      "cuc": "kim_tu_cuc",
+      "menh_chu": "liem_trinh",
+      "than_chu": "van_xuong",
+      "thuan_nghich": "thuan_ly",
+      "cung_menh": "tuat",
+      "cung_than": "ty",
+      "tuan": [
+        "ngo",
+        "mui"
+      ],
+      "triet": [
+        "dan",
+        "mao"
+      ]
+    },
+    "palaces": {
+      "ty": {
+        "name": "phuc_duc",
+        "stem": "nham",
+        "is_than": true,
+        "dai_han": 24,
+        "tieu_han": "ngo",
+        "trang_sinh": "tu",
+        "stars": [
+          {
+            "id": "bach_ho",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "kinh_duong",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "luc_si",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_co",
+            "polarity": null,
+            "brightness": "D"
+          },
+          {
+            "id": "thien_hinh",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_hu",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "thien_khoc",
+            "polarity": "xau",
+            "luu": true
+          }
+        ]
+      },
+      "suu": {
+        "name": "dien_trach",
+        "stem": "quy",
+        "is_than": false,
+        "dai_han": 34,
+        "tieu_han": "mui",
+        "trang_sinh": "mo",
+        "stars": [
+          {
+            "id": "hoa_quyen",
+            "polarity": "tot",
+            "brightness": "D"
+          },
+          {
+            "id": "pha_quan",
+            "polarity": null,
+            "brightness": "V"
+          },
+          {
+            "id": "pha_toai",
+            "polarity": "xau"
+          },
+          {
+            "id": "phuc_duc",
+            "polarity": "tot"
+          },
+          {
+            "id": "thai_phu",
+            "polarity": "tot"
+          },
+          {
+            "id": "thanh_long",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_duc",
+            "polarity": "tot"
+          },
+          {
+            "id": "tu_vi",
+            "polarity": null,
+            "brightness": "D"
+          }
+        ]
+      },
+      "dan": {
+        "name": "quan_loc",
+        "stem": "nham",
+        "is_than": false,
+        "dai_han": 44,
+        "tieu_han": "than",
+        "trang_sinh": "tuyet",
+        "stars": [
+          {
+            "id": "bach_ho",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "dieu_khach",
+            "polarity": "xau"
+          },
+          {
+            "id": "luu_nien_van_tinh",
+            "polarity": "tot"
+          },
+          {
+            "id": "qua_tu",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_khoc",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "thien_ma",
+            "polarity": "tot",
+            "brightness": "D"
+          },
+          {
+            "id": "thien_tai",
+            "polarity": "tot"
+          },
+          {
+            "id": "tieu_hao",
+            "polarity": "xau",
+            "brightness": "D"
+          }
+        ]
+      },
+      "mao": {
+        "name": "no_boc",
+        "stem": "quy",
+        "is_than": false,
+        "dai_han": 54,
+        "tieu_han": "dau",
+        "trang_sinh": "thai",
+        "stars": [
+          {
+            "id": "linh_tinh",
+            "polarity": "xau",
+            "brightness": "D"
+          },
+          {
+            "id": "tam_thai",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_khoi",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_phu",
+            "polarity": null,
+            "brightness": "B"
+          },
+          {
+            "id": "thien_thuong",
+            "polarity": "xau"
+          },
+          {
+            "id": "truc_phu",
+            "polarity": "xau"
+          },
+          {
+            "id": "tuong_quan",
+            "polarity": "xau"
+          },
+          {
+            "id": "van_xuong",
+            "polarity": "tot",
+            "brightness": "H"
+          }
+        ]
+      },
+      "thin": {
+        "name": "thien_di",
+        "stem": "giap",
+        "is_than": false,
+        "dai_han": 64,
+        "tieu_han": "tuat",
+        "trang_sinh": "duong",
+        "stars": [
+          {
+            "id": "co_than",
+            "polarity": "xau"
+          },
+          {
+            "id": "da_la",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "dia_khong",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "duong_phu",
+            "polarity": "tot"
+          },
+          {
+            "id": "hoa_cai",
+            "polarity": "tot"
+          },
+          {
+            "id": "tau_thu",
+            "polarity": "tot"
+          },
+          {
+            "id": "thai_am",
+            "polarity": null,
+            "brightness": "H"
+          },
+          {
+            "id": "thai_tue",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_dieu",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "thien_la",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_quy",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_tho",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_y",
+            "polarity": "tot"
+          }
+        ]
+      },
+      "ti": {
+        "name": "tat_ach",
+        "stem": "at",
+        "is_than": false,
+        "dai_han": 74,
+        "tieu_han": "hoi",
+        "trang_sinh": "truong_sinh",
+        "stars": [
+          {
+            "id": "kiep_sat",
+            "polarity": "xau"
+          },
+          {
+            "id": "liem_trinh",
+            "polarity": null,
+            "brightness": "H"
+          },
+          {
+            "id": "loc_ton",
+            "polarity": "tot",
+            "luu": true
+          },
+          {
+            "id": "phi_liem",
+            "polarity": "xau"
+          },
+          {
+            "id": "tham_lang",
+            "polarity": null,
+            "brightness": "H"
+          },
+          {
+            "id": "thien_hy",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_khong",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_su",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_viet",
+            "polarity": "tot"
+          },
+          {
+            "id": "thieu_duong",
+            "polarity": "tot"
+          }
+        ]
+      },
+      "ngo": {
+        "name": "tai_bach",
+        "stem": "binh",
+        "is_than": false,
+        "dai_han": 84,
+        "tieu_han": "ty",
+        "trang_sinh": "moc_duc",
+        "stars": [
+          {
+            "id": "cu_mon",
+            "polarity": null,
+            "brightness": "V"
+          },
+          {
+            "id": "dia_kiep",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "giai_than",
+            "polarity": "tot"
+          },
+          {
+            "id": "hy_than",
+            "polarity": "tot"
+          },
+          {
+            "id": "kinh_duong",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "phuong_cac",
+            "polarity": "tot"
+          },
+          {
+            "id": "tang_mon",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "thai_tue",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "thien_phuc",
+            "polarity": "tot"
+          }
+        ]
+      },
+      "mui": {
+        "name": "tu_tuc",
+        "stem": "dinh",
+        "is_than": false,
+        "dai_han": 94,
+        "tieu_han": "suu",
+        "trang_sinh": "quan_doi",
+        "stars": [
+          {
+            "id": "benh_phu",
+            "polarity": "xau"
+          },
+          {
+            "id": "hoa_khoa",
+            "polarity": "tot",
+            "brightness": "V"
+          },
+          {
+            "id": "huu_bat",
+            "polarity": "tot"
+          },
+          {
+            "id": "quoc_an",
+            "polarity": "tot"
+          },
+          {
+            "id": "ta_phu",
+            "polarity": "tot"
+          },
+          {
+            "id": "thien_tuong",
+            "polarity": null,
+            "brightness": "D"
+          },
+          {
+            "id": "thieu_am",
+            "polarity": "tot"
+          }
+        ]
+      },
+      "than": {
+        "name": "phu_the",
+        "stem": "mau",
+        "is_than": false,
+        "dai_han": 104,
+        "tieu_han": "dan",
+        "trang_sinh": "lam_quan",
+        "stars": [
+          {
+            "id": "dai_hao",
+            "polarity": "xau",
+            "brightness": "D"
+          },
+          {
+            "id": "dau_quan",
+            "polarity": "xau"
+          },
+          {
+            "id": "hoa_loc",
+            "polarity": "tot",
+            "brightness": "D"
+          },
+          {
+            "id": "long_tri",
+            "polarity": "tot"
+          },
+          {
+            "id": "quan_phu",
+            "polarity": "xau"
+          },
+          {
+            "id": "tang_mon",
+            "polarity": "xau",
+            "luu": true
+          },
+          {
+            "id": "thien_dong",
+            "polarity": null,
+            "brightness": "M"
+          },
+          {
+            "id": "thien_luong",
+            "polarity": null,
+            "brightness": "V"
+          },
+          {
+            "id": "thien_ma",
+            "polarity": "tot",
+            "luu": true
+          }
+        ]
+      },
+      "dau": {
+        "name": "huynh_de",
+        "stem": "ky",
+        "is_than": false,
+        "dai_han": 114,
+        "tieu_han": "mao",
+        "trang_sinh": "de_vuong",
+        "stars": [
+          {
+            "id": "dao_hoa",
+            "polarity": "tot"
+          },
+          {
+            "id": "hoa_ky",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "hoa_tinh",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "nguyet_duc",
+            "polarity": "tot"
+          },
+          {
+            "id": "phong_cao",
+            "polarity": "tot"
+          },
+          {
+            "id": "phuc_binh",
+            "polarity": "xau"
+          },
+          {
+            "id": "that_sat",
+            "polarity": null,
+            "brightness": "H"
+          },
+          {
+            "id": "thien_tru",
+            "polarity": "tot"
+          },
+          {
+            "id": "tu_phu",
+            "polarity": "xau"
+          },
+          {
+            "id": "vu_khuc",
+            "polarity": null,
+            "brightness": "D"
+          }
+        ]
+      },
+      "tuat": {
+        "name": "menh",
+        "stem": "canh",
+        "is_than": false,
+        "dai_han": 4,
+        "tieu_han": "thin",
+        "trang_sinh": "suy",
+        "stars": [
+          {
+            "id": "an_quang",
+            "polarity": "tot"
+          },
+          {
+            "id": "da_la",
+            "polarity": "xau",
+            "brightness": "D"
+          },
+          {
+            "id": "dia_giai",
+            "polarity": "tot"
+          },
+          {
+            "id": "dia_vong",
+            "polarity": "xau"
+          },
+          {
+            "id": "quan_phu_bs",
+            "polarity": "xau"
+          },
+          {
+            "id": "thai_duong",
+            "polarity": null,
+            "brightness": "H"
+          },
+          {
+            "id": "thien_hu",
+            "polarity": "xau",
+            "brightness": "H"
+          },
+          {
+            "id": "thien_quan",
+            "polarity": "tot"
+          },
+          {
+            "id": "tue_pha",
+            "polarity": "xau"
+          }
+        ]
+      },
+      "hoi": {
+        "name": "phu_mau",
+        "stem": "tan",
+        "is_than": false,
+        "dai_han": 14,
+        "tieu_han": "ti",
+        "trang_sinh": "benh",
+        "stars": [
+          {
+            "id": "bac_sy",
+            "polarity": "tot"
+          },
+          {
+            "id": "bat_toa",
+            "polarity": "tot"
+          },
+          {
+            "id": "hong_loan",
+            "polarity": "tot"
+          },
+          {
+            "id": "loc_ton",
+            "polarity": "tot",
+            "brightness": "D"
+          },
+          {
+            "id": "long_duc",
+            "polarity": "tot"
+          },
+          {
+            "id": "luu_ha",
+            "polarity": "xau"
+          },
+          {
+            "id": "thien_giai",
+            "polarity": "tot"
+          },
+          {
+            "id": "van_khuc",
+            "polarity": "tot",
+            "brightness": "D"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -31,10 +31,20 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 | P10 | `lasotuvi/AmDuong.py` | `is` → `==` với số |
 | P11 | `lasotuvi/App.py` | Vòng Tràng Sinh: Thai rồi Dưỡng (gốc đảo) |
 | P12 | `lasotuvi/DiaBan.py` | Đắc tính an trên bản sao của sao, không rò giữa các lá số |
+| P13 | `lasotuvi/AmDuong.py` | Năm Tị Dậu Sửu: Hỏa khởi Mão, Linh khởi Tuất |
+| P14 | `lasotuvi/AmDuong.py` | Bảng Thiên Khôi / Thiên Việt |
+| P15 | `lasotuvi/AmDuong.py` | Lưu Hà năm Đinh, Canh |
+| P16 | `lasotuvi/App.py` | Tứ Hóa năm Canh, Nhâm |
+| P17 | `lasotuvi/DiaBan.py` | Đắc tính Văn Xương/Khúc ở Mão, Thìn |
+| P18 | `lasotuvi/App.py` | Năm Thìn: Cô Thần ở Thìn, Quả Tú ở Dần (theo nguồn) |
+
+Ngoài ra Thân chủ năm Tý là Hỏa Tinh (`chart.py`). P13–P18 rút từ đối chiếu 36 lá số: docs/decisions/005.
 
 ## Golden test
 
-`tests/golden/*.json`: lá số tham chiếu nhập tay (SPEC §10.1). Thêm lá số mới:
+`tests/golden/*.json`: 36 lá số tham chiếu (SPEC §10.1), đều từ tuvidaiviet.com — 2 nhập tay, 34 lấy
+bằng `tools/fetch_reference.py` (docs/decisions/005). `known_diffs` trong file = chỗ nguồn được đánh giá là sai.
+Thêm lá số mới từ JSON cùng định dạng:
 
 ```bash
 uv run python tools/import_reference.py ref.json --source "<nguồn>, nhập tay <ngày>" [--region nam] \

@@ -73,3 +73,17 @@ def test_nap_am_id_chuan():
     assert chart(dob=date(1996, 6, 1))["thien_ban"]["ban_menh"] == "gian_ha_thuy"
     # Giáp Thân / Ất Dậu: Tuyền Trung Thủy
     assert chart(dob=date(2004, 6, 1))["thien_ban"]["ban_menh"] == "tuyen_trung_thuy"
+
+
+def test_than_chu_nam_ty_la_hoa_tinh():
+    # Tý–Ngọ: Hỏa Tinh (lasotuvi gốc ghi Tý: Linh Tinh)
+    assert chart(dob=date(1984, 6, 1))["thien_ban"]["than_chu"] == "hoa_tinh"
+
+
+def test_tu_hoa_canh_nham_ghi_sao_di_kem():
+    def hoa(c):
+        return {s["id"]: s["hoa_of"] for p in c["palaces"] for s in p["stars"] if "hoa_of" in s}
+
+    assert hoa(chart(dob=date(1990, 6, 1)))["hoa_khoa"] == "thai_am"
+    assert hoa(chart(dob=date(1990, 6, 1)))["hoa_ky"] == "thien_dong"
+    assert hoa(chart(dob=date(1992, 9, 9)))["hoa_khoa"] == "ta_phu"

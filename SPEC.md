@@ -233,6 +233,14 @@ Fork [`doanguyen/lasotuvi`](https://github.com/doanguyen/lasotuvi) (MIT, giữ L
 | P10 | Bug Python | `is` với int literal | đổi sang `==` |
 | P11 | Vòng Tràng Sinh | Thai/Dưỡng bị đảo | sau Tuyệt là Thai rồi Dưỡng |
 | P12 | Bug Python | object Sao dùng chung, đắc tính rò giữa các lá số | an đắc tính trên bản sao |
+| P13 | Hỏa / Linh | năm Tị Dậu Sửu đảo cung khởi | Hỏa khởi Mão, Linh khởi Tuất |
+| P14 | Khôi / Việt | đảo ở Đinh, Mậu, Tân, Nhâm; Canh ở Mùi | Giáp Mậu Sửu · Ất Kỷ Tý · Bính Đinh Hợi · Canh Tân Dần · Nhâm Quý Mão |
+| P15 | Lưu Hà | Đinh Thìn, Canh Thân | Đinh Thân, Canh Thìn (theo tham chiếu, còn tranh cãi) |
+| P16 | Tứ Hóa | Canh: Khoa Đồng Kỵ Âm; Nhâm: Khoa Phủ | Canh: Khoa Âm Kỵ Đồng; Nhâm: Khoa Tả Phù (biến thể trường phái) |
+| P17 | Đắc tính Xương/Khúc | Mão Đ, Thìn H | Mão H, Thìn Đ |
+| P18 | Cô Thần / Quả Tú năm Thìn | Tị / Sửu (bảng truyền thống) | Thìn / Dần — theo nguồn tham chiếu, người dùng chốt |
+
+> P13–P18 và Thân chủ năm Tý (Hỏa Tinh) rút từ đối chiếu 36 lá số tuvidaiviet.com — docs/decisions/005.
 
 > Mọi patch phải có test case trước khi sửa (§10.1).
 
@@ -451,7 +459,8 @@ Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 ## 10. Chất lượng & đánh giá
 
 ### 10.1 Golden tests (engine)
-- `tests/golden/*.json`: input + chart kỳ vọng, nguồn từ lá số reference (sách, chuyên gia, hoặc site đối chiếu nhập **thủ công**, số lượng nhỏ — không crawl hàng loạt).
+- `tests/golden/*.json`: input + chart kỳ vọng, nguồn từ lá số reference (sách, chuyên gia, hoặc site đối chiếu). Nhập thủ công, hoặc gọi API của site **có quyền dùng** với danh sách case chọn trước, số lượng nhỏ, tên giả, gọi tuần tự — không crawl hàng loạt (`engine/tools/fetch_reference.py`, docs/decisions/005).
+- Chỗ nguồn được đánh giá là sai ghi trong `known_diffs` của file golden, kèm lý do.
 - Tối thiểu 30 case, phủ: mỗi can năm (10), giờ Tý sớm/muộn, tháng nhuận, đổi năm âm quanh Tết, nam/nữ × âm/dương.
 - Metric: % vị trí sao khớp; CI fail nếu < 100% trên bộ golden đã khóa.
 

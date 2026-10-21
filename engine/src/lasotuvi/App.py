@@ -331,9 +331,13 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     diaBan.nhapSao(viTriThienRieu, saoThienRieu, saoThienY)
 
     viTriCoThan = timCoThan(chiNam)
-    diaBan.nhapSao(viTriCoThan, saoCoThan)
 
     viTriQuaTu = dichCung(viTriCoThan, -4)
+    # PATCH P18 (tuvi-engine): năm Thìn theo nguồn tham chiếu — Cô Thần ở Thìn, Quả Tú ở Dần
+    # (bảng truyền thống "Dần Mão Thìn: Tị/Sửu"; người dùng chọn theo nguồn, docs/decisions/005)
+    if chiNam == 5:
+        viTriCoThan, viTriQuaTu = 5, 3
+    diaBan.nhapSao(viTriCoThan, saoCoThan)
     diaBan.nhapSao(viTriQuaTu, saoQuaTu)
 
     viTriVanTinh = dichCung(viTriKinhDuong, 2)
@@ -432,19 +436,21 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
         viTriHoaKhoa = viTriThienLuong
         viTriHoaKy = viTriVanKhuc
     elif canNam == 7:
+        # PATCH P16 (tuvi-engine): Canh — Nhật Vũ Âm Đồng (Khoa Thái Âm, Kỵ Thiên Đồng)
         viTriHoaLoc = vitriThaiDuong
         viTriHoaQuyen = viTriVuKhuc
-        viTriHoaKhoa = viTriThienDong
-        viTriHoaKy = viTriThaiAm
+        viTriHoaKhoa = viTriThaiAm
+        viTriHoaKy = viTriThienDong
     elif canNam == 8:
         viTriHoaLoc = viTriCuMon
         viTriHoaQuyen = vitriThaiDuong
         viTriHoaKhoa = viTriVanKhuc
         viTriHoaKy = viTriVanXuong
     elif canNam == 9:
+        # PATCH P16 (tuvi-engine): Nhâm — Lương Tử Tả Vũ (Khoa Tả Phù)
         viTriHoaLoc = viTriThienLuong
         viTriHoaQuyen = viTriTuVi
-        viTriHoaKhoa = viTriThienPhu
+        viTriHoaKhoa = viTriTaPhu
         viTriHoaKy = viTriVuKhuc
     elif canNam == 10:
         viTriHoaLoc = viTriPhaQuan

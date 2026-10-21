@@ -1,6 +1,8 @@
 """Golden test (SPEC §10.1): lá số tham chiếu nhập tay. Metric: % vị trí sao khớp; yêu cầu 100%.
 
 Không so ngũ hành sao (P7 chưa chốt). Thiên bàn chỉ so các trường có trong nguồn.
+`known_diffs` trong file golden: chỗ nguồn được đánh giá là sai, bỏ qua khi so (kèm lý do):
+    {"thien_ban": ["tuan"], "stars": ["co_than"], "reason": "..."}
 """
 
 import json
@@ -65,7 +67,11 @@ def test_golden(path: Path):
         )
     )
     tb, palaces = _actual(chart)
-    exp_tb = g["expected"]["thien_ban"]
+    known = g.get("known_diffs", {})
+    skip_stars = set(known.get("stars", []))
+    exp_tb = {k: v for k, v in g["expected"]["thien_ban"].items() if k not in known.get("thien_ban", [])}
+    # can chi: chỉ so các trường nguồn có (Tý muộn bỏ ngày/giờ)
+    tb["can_chi"] = {k: tb["can_chi"][k] for k in exp_tb.get("can_chi", {})}
     assert {k: tb[k] for k in exp_tb} == exp_tb
 
     errors, total, ok = [], 0, 0
@@ -74,7 +80,8 @@ def test_golden(path: Path):
         for field in ("name", "stem", "is_than", "dai_han", "tieu_han", "trang_sinh"):
             if got[field] != exp[field]:
                 errors.append(f"{b}.{field}: {got[field]!r} != {exp[field]!r}")
-        exp_stars = sorted(map(_key, exp["stars"]))
+        got["stars"] = [s for s in got["stars"] if s[0] not in skip_stars]
+        exp_stars = sorted(_key(s) for s in exp["stars"] if s["id"] not in skip_stars)
         total += len(exp_stars)
         ok += sum(1 for s in exp_stars if s in got["stars"])
         missing = sorted(set(exp_stars) - set(got["stars"]))
