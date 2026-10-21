@@ -8,6 +8,8 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_general/<sao>.md` | `sao.<sao>` | 97 |
 | `palace/<cung>.md` | `cung.<cung>` | 12 |
 | `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 30 + 22 |
+| `tu_hoa/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
+| `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md`, `han/huong_dan.md` | `dai_han.<cung>`, `tieu_han.<cung>`, `han.huong_dan` | 12 + 12 + 1 |
 | `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 151 |
 
 `sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
@@ -38,4 +40,4 @@ Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt,
 
 ## Trạng thái hiện tại
 
-Toàn bộ 665 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 738 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.

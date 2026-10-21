@@ -1,4 +1,4 @@
-import { quickSummary } from "@/lib/chart/facts";
+import { hanInfo, quickSummary } from "@/lib/chart/facts";
 import { BRANCH_LABEL, BRIGHTNESS_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, starLabel } from "@/lib/chart/labels";
 import type { Chart, RuleMatch } from "@/lib/chart/types";
 
@@ -15,6 +15,15 @@ export function QuickSummary({ chart, matches }: { chart: Chart; matches: RuleMa
     ["Cục · Bản mệnh", `${MISC_LABEL[s.cuc]} · ${MISC_LABEL[s.banMenh]}`],
     ["Mệnh chủ · Thân chủ", `${STAR_LABEL[s.menhChu]} · ${STAR_LABEL[s.thanChu]}`],
     ["Âm Dương", `${MISC_LABEL[s.amDuong]} · ${MISC_LABEL[s.thuanNghich]}`],
+    [
+      `Hạn năm ${chart.thien_ban.view_year}`,
+      (() => {
+        const han = hanInfo(chart);
+        const name = (b: string) => PALACE_LABEL[chart.palaces.find((p) => p.branch === b)!.name];
+        const dai = han.daiHan ? `Đại hạn ${name(han.daiHan.branch)} (${han.daiHan.range[0]}–${han.daiHan.range[1]})` : "Chưa vào đại hạn đầu";
+        return `${han.age} tuổi · ${dai} · Tiểu hạn ${name(han.tieuHan.branch)}`;
+      })(),
+    ],
     [
       "Cách cục",
       matches === null ? (

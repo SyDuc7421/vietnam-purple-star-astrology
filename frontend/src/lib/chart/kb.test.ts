@@ -47,6 +47,12 @@ describe("kbKeysFor", () => {
     expect(keys).toContain("that_sat.menh.mieu_vuong");
     expect(keys).toContain("cach.sat_pha_tham");
     expect(keys).toContain("cach.sat_pha_tham.gap_sat");
+    // Tứ Hóa theo cung (fixture: Hóa Kỵ ở Phu Thê, Hóa Khoa/Lộc ở Phụ Mẫu) và hạn
+    expect(keys).toContain("hoa_ky.phu_the");
+    expect(keys).toContain("hoa_loc.phu_mau");
+    expect(keys).toContain("dai_han.menh");
+    expect(keys).toContain("tieu_han.tai_bach");
+    expect(keys).toContain("han.huong_dan");
     expect(new Set(keys).size).toBe(keys.length);
   });
 });

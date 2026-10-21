@@ -88,3 +88,9 @@ def test_api_kb_lookup():
     body = r.json()
     assert set(body["entries"]) == {"cung.menh", "cach.sat_pha_tham"}
     assert body["missing"] == ["khong_co"]
+
+
+def test_tu_hoa_theo_cung_va_luan_han():
+    hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
+    han = [f"{k}.{p}" for k in ("dai_han", "tieu_han") for p in PALACE_NAMES] + ["han.huong_dan"]
+    assert [k for k in hoa + han if k not in KB] == []

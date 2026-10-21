@@ -84,3 +84,17 @@ export function quickSummary(chart: Chart) {
     thuanNghich: tb.thuan_nghich,
   };
 }
+
+// Hạn tại năm xem (cùng quy ước với engine facts.py): tuổi âm = năm xem − năm âm sinh + 1
+export function hanInfo(chart: Chart) {
+  const tb = chart.thien_ban;
+  const age = tb.view_year - tb.lunar.y + 1;
+  const dai = chart.palaces.find((p) => p.dai_han <= age && age <= p.dai_han + 9);
+  const yearBranch = BRANCHES[(tb.view_year + 8) % 12];
+  const tieu = chart.palaces.find((p) => p.tieu_han === yearBranch)!;
+  return {
+    age,
+    daiHan: dai ? { branch: dai.branch, range: [dai.dai_han, dai.dai_han + 9] as [number, number] } : null,
+    tieuHan: { branch: tieu.branch, yearBranch },
+  };
+}

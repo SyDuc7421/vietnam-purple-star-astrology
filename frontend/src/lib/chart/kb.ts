@@ -1,5 +1,5 @@
 // Key knowledge base cần cho một lá số (SPEC §7.1, cùng quy ước với engine/src/tuvi_engine/kb.py).
-import { tamPhuong } from "./facts";
+import { hanInfo, tamPhuong } from "./facts";
 import type { Branch, Brightness, Chart, RuleMatch } from "./types";
 
 export type KbEntry = { key: string; version: number; status: string; sources: string[]; body: string };
@@ -20,12 +20,19 @@ export function starPalaceKeys(chart: Chart, branch: Branch) {
     .map((s) => ({ star: s.id, key: `${s.id}.${palace.name}.${brightnessGroup(s.brightness)}`, borrowed }));
 }
 
+const HOA = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
+
 export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null) {
-  const keys = new Set<string>();
+  const keys = new Set<string>(["han.huong_dan"]);
   for (const p of chart.palaces) {
     keys.add(`cung.${p.name}`);
+    keys.add(`dai_han.${p.name}`);
     for (const { key } of starPalaceKeys(chart, p.branch)) keys.add(key);
+    // Tứ Hóa theo cung
+    for (const s of p.stars) if (HOA.has(s.id) && !s.luu) keys.add(`${s.id}.${p.name}`);
   }
+  const tieu = chart.palaces.find((p) => p.branch === hanInfo(chart).tieuHan.branch)!;
+  keys.add(`tieu_han.${tieu.name}`);
   for (const m of matches ?? []) {
     keys.add(m.name_key);
     for (const e of m.effects) keys.add(e.note_key);

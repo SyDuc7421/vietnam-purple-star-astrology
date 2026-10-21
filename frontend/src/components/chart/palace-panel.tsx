@@ -4,7 +4,7 @@ import { KbBody } from "@/components/chart/kb-body";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { palaceFacts } from "@/lib/chart/facts";
+import { hanInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
 import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
 import type { Branch, Chart, RuleMatch, Star } from "@/lib/chart/types";
@@ -150,6 +150,10 @@ export function PalacePanel({
             )}
           </dd>
         </dl>
+        {f.tuHoa.map((s) => {
+          const entry = kb?.[`${s.id}.${palace.name}`];
+          return entry && <KbBody key={s.id} body={entry.body} className="text-ui" />;
+        })}
       </Section>
 
       <Section title="Tam phương tứ chính">
@@ -182,6 +186,33 @@ export function PalacePanel({
             ? f.satHoi.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
             : "không có"}
         </p>
+      </Section>
+
+      <Section title="Vận hạn">
+        {(() => {
+          const han = hanInfo(chart);
+          const current = han.daiHan?.branch === palace.branch;
+          const tieu = han.tieuHan.branch === palace.branch;
+          const dai = kb?.[`dai_han.${palace.name}`];
+          const tieuEntry = kb?.[`tieu_han.${palace.name}`];
+          return (
+            <div className="space-y-3">
+              <p className="font-medium">
+                Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
+                {current && <Badge className="ml-2">Đang chạy · {han.age} tuổi</Badge>}
+                {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.thien_ban.view_year}</Badge>}
+              </p>
+              {dai && <KbBody body={dai.body} className="text-ui" />}
+              {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}
+              {kb?.["han.huong_dan"] && (
+                <details className="text-ui">
+                  <summary className="cursor-pointer text-ink-soft">Cách luận hạn</summary>
+                  <KbBody body={kb["han.huong_dan"].body} className="mt-2 text-ui" />
+                </details>
+              )}
+            </div>
+          );
+        })()}
       </Section>
 
       <Section title="Cách cục">

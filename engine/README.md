@@ -23,7 +23,7 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 ## Knowledge base (M4)
 
-`tuvi_engine/kb.py` đọc `../kb/` (đổi bằng `TUVI_KB_DIR`), kiểm front-matter, `kb_version` = hash nội dung. `GET /v1/kb/{key}`, `POST /v1/kb/lookup {"keys": [...]}`. `tests/test_kb.py` kiểm độ phủ key (mọi `name_key`/`note_key` của rule, đủ 14×12×3 `star_palace`) và quy tắc ngôn ngữ. Chi tiết: `../kb/README.md`.
+`tuvi_engine/kb.py` đọc `../kb/` (đổi bằng `TUVI_KB_DIR`), kiểm front-matter, `kb_version` = hash nội dung. `GET /v1/kb/{key}`, `POST /v1/kb/lookup {"keys": [...]}`. `tests/test_kb.py` kiểm độ phủ key (mọi `name_key`/`note_key` của rule, đủ 14×12×3 `star_palace`, 4×12 `tu_hoa`, 12+12 đại/tiểu hạn) và quy tắc ngôn ngữ. Chi tiết: `../kb/README.md`.
 
 ## Patch so với lasotuvi gốc
 

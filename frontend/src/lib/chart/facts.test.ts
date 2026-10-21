@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { palaceFacts, palacesFromMenh, quickSummary, tamPhuong } from "./facts";
+import { hanInfo, palaceFacts, palacesFromMenh, quickSummary, tamPhuong } from "./facts";
 import { MOCK_CHART } from "./mock";
 import type { Chart } from "./types";
 
@@ -88,5 +88,15 @@ describe("quickSummary", () => {
       amDuong: "duong_nam",
       thuanNghich: "thuan_ly",
     });
+  });
+});
+
+describe("hanInfo", () => {
+  it("tuổi âm, đại hạn hiện tại, tiểu hạn năm xem", () => {
+    // Fixture: năm âm 2026, năm xem 2026 → 1 tuổi, chưa vào đại hạn đầu (Mệnh khởi 6)
+    expect(hanInfo(MOCK_CHART)).toEqual({ age: 1, daiHan: null, tieuHan: { branch: "thin", yearBranch: "ngo" } });
+    const later = { ...MOCK_CHART, thien_ban: { ...MOCK_CHART.thien_ban, view_year: 2035 } };
+    // 10 tuổi → đại hạn Mệnh (6–15); năm Ất Mão → tiểu hạn cung có tiểu hạn Mão
+    expect(hanInfo(later)).toEqual({ age: 10, daiHan: { branch: "than", range: [6, 15] }, tieuHan: { branch: "suu", yearBranch: "mao" } });
   });
 });
