@@ -33,6 +33,17 @@ export type ChartFormValues = {
   moiQuanHe: string;
 };
 
+// Input lá số trên URL /la-so — nguồn sự thật (SPEC §2)
+export type ChartQuery = {
+  name: string;
+  dob: string; // YYYY-MM-DD
+  hour: number;
+  gender: "male" | "female";
+  region?: "bac" | "nam";
+  cong_viec?: string;
+  moi_quan_he?: string;
+};
+
 export type ChartFormErrors = Partial<Record<keyof ChartFormValues, string>>;
 
 const MIN_YEAR = 1900;
@@ -78,12 +89,57 @@ export function validateChartForm(
   if (!dob.ok) errors.dob = dob.error;
   if (values.hour === "") errors.hour = "Chọn giờ sinh.";
   if (!values.gender) errors.gender = "Chọn giới tính.";
-  if (Object.keys(errors).length || !dob.ok) return { ok: false, errors };
+  if (Object.keys(errors).length || !dob.ok || !values.gender) return { ok: false, errors };
 
-  const params = new URLSearchParams({ name, dob: dob.iso, hour: values.hour, gender: values.gender });
-  if (needsRegion(dob.year)) params.set("region", values.region);
   const congViec = values.congViec.trim();
-  if (congViec) params.set("cong_viec", congViec);
-  if (values.moiQuanHe) params.set("moi_quan_he", values.moiQuanHe);
-  return { ok: true, href: `/la-so?${params}` };
+  return {
+    ok: true,
+    href: chartHref({
+      name,
+      dob: dob.iso,
+      hour: Number(values.hour),
+      gender: values.gender,
+      ...(needsRegion(dob.year) && { region: values.region }),
+      ...(congViec && { cong_viec: congViec }),
+      ...(values.moiQuanHe && { moi_quan_he: values.moiQuanHe }),
+    }),
+  };
+}
+
+export function chartHref(q: ChartQuery) {
+  const params = new URLSearchParams({ name: q.name, dob: q.dob, hour: String(q.hour), gender: q.gender });
+  if (q.region) params.set("region", q.region);
+  if (q.cong_viec) params.set("cong_viec", q.cong_viec);
+  if (q.moi_quan_he) params.set("moi_quan_he", q.moi_quan_he);
+  return `/la-so?${params}`;
+}
+
+// Đọc query /la-so; sai bất kỳ trường bắt buộc nào → null
+export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
+  const name = params.get("name")?.trim();
+  const dob = params.get("dob") ?? "";
+  const hourRaw = params.get("hour") ?? "";
+  const hour = Number(hourRaw);
+  const gender = params.get("gender");
+  const region = params.get("region");
+
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob);
+  const date = m && new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const dobValid = !!m && !!date && date.getDate() === Number(m[3]) && date.getMonth() === Number(m[2]) - 1;
+
+  if (!name || !dobValid || !/^\d{1,2}$/.test(hourRaw) || hour > 11) return null;
+  if (gender !== "male" && gender !== "female") return null;
+  if (region !== null && region !== "bac" && region !== "nam") return null;
+
+  const congViec = params.get("cong_viec")?.trim();
+  const moiQuanHe = params.get("moi_quan_he");
+  return {
+    name,
+    dob,
+    hour,
+    gender,
+    ...(region && { region }),
+    ...(congViec && { cong_viec: congViec }),
+    ...(moiQuanHe && { moi_quan_he: moiQuanHe }),
+  };
 }

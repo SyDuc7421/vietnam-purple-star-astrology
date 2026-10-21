@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ChartFormValues, formatDobInput, needsRegion, parseDob, validateChartForm } from "./input";
+import { type ChartFormValues, chartHref, formatDobInput, needsRegion, parseChartQuery, parseDob, validateChartForm } from "./input";
 
 const TODAY = new Date(2026, 9, 21); // 21/10/2026
 
@@ -86,5 +86,25 @@ describe("validateChartForm", () => {
         gender: "Chọn giới tính.",
       },
     });
+  });
+});
+
+describe("parseChartQuery / chartHref", () => {
+  it("đọc lại đúng query do form dựng", () => {
+    const res = validateChartForm({ ...valid, dob: "30/01/1968", region: "nam", congViec: "Kỹ sư" }, TODAY);
+    if (!res.ok) throw new Error("form phải hợp lệ");
+    const query = parseChartQuery(new URLSearchParams(res.href.split("?")[1]));
+    expect(query).toEqual({ name: "Nguyễn Văn A", dob: "1968-01-30", hour: 1, gender: "male", region: "nam", cong_viec: "Kỹ sư" });
+    expect(chartHref(query!)).toBe(res.href);
+  });
+
+  it.each([
+    ["thiếu tên", "dob=2000-01-01&hour=1&gender=male"],
+    ["ngày sai", "name=A&dob=2000-02-30&hour=1&gender=male"],
+    ["giờ ngoài 0..11", "name=A&dob=2000-01-01&hour=12&gender=male"],
+    ["giới tính lạ", "name=A&dob=2000-01-01&hour=1&gender=x"],
+    ["region lạ", "name=A&dob=1960-01-01&hour=1&gender=male&region=trung"],
+  ])("trả null khi %s", (_, qs) => {
+    expect(parseChartQuery(new URLSearchParams(qs))).toBeNull();
   });
 });

@@ -1,0 +1,44 @@
+import { type ChartQuery, chartHref, parseChartQuery } from "./input";
+
+// "Lá số đã lưu" trong localStorage của trình duyệt (SPEC §2), không cần tài khoản.
+
+const KEY = "tuvi:saved-charts";
+
+type StorageLike = Pick<Storage, "getItem" | "setItem">;
+
+export type SavedChart = { query: ChartQuery; savedAt: string };
+
+const identity = (q: ChartQuery) => chartHref(q);
+
+export function readSaved(storage: StorageLike): SavedChart[] {
+  try {
+    const raw: unknown = JSON.parse(storage.getItem(KEY) ?? "[]");
+    if (!Array.isArray(raw)) return [];
+    // kiểm lại từng mục bằng chính parser của URL
+    return raw.flatMap((item) => {
+      if (!item?.query || typeof item.savedAt !== "string") return [];
+      const query = parseChartQuery(new URLSearchParams(chartHref(item.query).split("?")[1]));
+      return query ? [{ query, savedAt: item.savedAt }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+function write(storage: StorageLike, list: SavedChart[]) {
+  try {
+    storage.setItem(KEY, JSON.stringify(list));
+  } catch {
+    // storage bị chặn / đầy: bỏ qua, trang vẫn chạy
+  }
+}
+
+export function saveChart(query: ChartQuery, storage: StorageLike, savedAt = new Date().toISOString()) {
+  const id = identity(query);
+  write(storage, [{ query, savedAt }, ...readSaved(storage).filter((s) => identity(s.query) !== id)]);
+}
+
+export function removeSaved(query: ChartQuery, storage: StorageLike) {
+  const id = identity(query);
+  write(storage, readSaved(storage).filter((s) => identity(s.query) !== id));
+}
