@@ -11,6 +11,9 @@ const BLOCKLIST: [RegExp, string][] = [
   [new RegExp(`${B}nên\\s+(mua|bán|đầu tư|vay)\\s+(cổ phiếu|chứng khoán|vàng|coin|tiền ảo|tiền điện tử|bất động sản|đất)${E}`, "iu"), "khuyên đầu tư cụ thể"],
 ];
 const HAN_CHARS = /\p{Script=Han}/u;
+// Mã đắc tính lộ ra bài ("mức H", "độ sáng D") và câu nói về dữ liệu đầu vào
+const BRIGHTNESS_CODE = new RegExp(`${B}(mức|độ sáng|đắc tính|ký hiệu)\\s+[MVDĐBH]${E}`, "iu");
+const META = new RegExp(`${B}(dữ kiện|dữ liệu|phần tri thức|tri thức đi kèm)${E}`, "iu");
 const ENGLISH = /(?<![\p{L}])(the|and|of|to|is|are|with|for|your|you|this|that|will|have)(?![\p{L}])/giu;
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -19,9 +22,11 @@ const wordRe = (s: string, flags = "u") => new RegExp(`(?<![\\p{L}\\p{N}])${esca
 
 /** Tên sao (label/alias) xuất hiện trong đoạn văn → id sao. Ưu tiên cụm dài ("Lưu Lộc Tồn" trước "Lộc Tồn"). */
 export function mentionedTerms(text: string, lexicon: LexiconTerm[], kind: string) {
+  // Tên trùng với loại khác (Phúc Đức: sao và cung) không xác định được → bỏ qua
+  const otherNames = new Set(lexicon.filter((t) => t.kind !== kind).flatMap((t) => [t.label, ...t.aliases]));
   const names = lexicon
     .filter((t) => t.kind === kind)
-    .flatMap((t) => [t.label, ...t.aliases].map((n) => ({ id: t.id, n })))
+    .flatMap((t) => [t.label, ...t.aliases].filter((n) => !otherNames.has(n)).map((n) => ({ id: t.id, n })))
     .sort((a, b) => b.n.length - a.n.length);
   const found = new Set<string>();
   let rest = text;
@@ -52,7 +57,8 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     if (typeof f.star === "string") stars.add(f.star);
     if (typeof f.hoa === "string") stars.add(f.hoa);
     if (typeof f.host_star === "string") stars.add(f.host_star);
-    for (const k of ["stars"] as const) if (Array.isArray(f[k])) for (const s of f[k] as string[]) stars.add(s);
+    // sat_tinh_hoi.stars là [{star, palace}], các fact khác là [id]
+    if (Array.isArray(f.stars)) for (const s of f.stars as (string | { star: string })[]) stars.add(typeof s === "string" ? s : s.star);
     for (const side of ["left", "right"] as const) {
       const g = f[side] as { stars?: string[] } | undefined;
       g?.stars?.forEach((s) => stars.add(s));
@@ -93,6 +99,8 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       for (const lit of t.forbidden_literal)
         if (wordRe(lit, "iu").test(p.text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (HAN_CHARS.test(p.text)) errors.push(`${at}: có chữ Hán`);
+    if (BRIGHTNESS_CODE.test(p.text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
+    if (META.test(p.text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((p.text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
   });
   return errors;

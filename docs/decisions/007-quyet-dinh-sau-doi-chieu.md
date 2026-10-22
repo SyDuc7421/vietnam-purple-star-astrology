@@ -31,7 +31,7 @@ Tam Hóa Liên Châu — hai dạng có nguồn:
 
 | Mã | Quyết định |
 |---|---|
-| AI1 | Model `gpt6-luna`, cấu hình bằng env (`OPENAI_MODEL`, `OPENAI_REVIEW_MODEL`) để đổi sau — mẫu ở `frontend/.env.example` |
+| AI1 | Model `gpt-6-luna`, cấu hình bằng env (`OPENAI_MODEL`, `OPENAI_REVIEW_MODEL`) để đổi sau — mẫu ở `frontend/.env.example` |
 | AI2 | Postgres chạy bằng **Docker** khi dev (M5) |
 | K2 | Nguồn tham khảo cho KB: ngoài sách, được tham khảo các site tử vi (ghi vào `sources`, không chép nguyên văn) |
 | P3 | Đã xóa `frontend/public/assets/trong_dong.svg` (PNG bọc SVG, không dùng) |

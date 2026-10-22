@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import type { InterpretContext, SectionId, UserContext } from "./types";
 
-export const PROMPT_VERSION = "p1";
+export const PROMPT_VERSION = "p2";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -14,6 +14,8 @@ Nguyên tắc:
 - Không tiên đoán chết chóc, bệnh cụ thể, tai nạn; không khuyên y tế, tài chính, đầu tư hay pháp lý cụ thể.
 - Thuật ngữ: viết đúng label trong glossary (vd "Tham Lang", "Quan Lộc"). Không dịch nghĩa đen tên sao, cung, cách cục; muốn giải thích thì dùng gloss. Không chen tiếng Anh hay chữ Hán.
 - Mốc tuổi và năm chỉ được nằm trong khoảng hạn đã cho.
+- Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
+- Chọn lọc: mỗi đoạn nêu tối đa 3–4 phụ tinh quan trọng nhất, không liệt kê dàn trải. Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
 - 3–5 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.`;
 
 const SECTION_BRIEF: Record<string, string> = {
@@ -30,8 +32,15 @@ export function sectionBrief(section: SectionId, ctx: InterpretContext) {
   return SECTION_BRIEF[section];
 }
 
-const omit = <T extends Record<string, unknown>>(o: T, keys: string[]) =>
-  Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
+const BRIGHTNESS: Record<string, string> = { M: "miếu", V: "vượng", D: "đắc", B: "bình", H: "hãm" };
+
+// Bỏ branch (trùng với palace), đổi mã đắc tính sang chữ để model không chép mã vào bài
+function compactFact(fact: Record<string, unknown>) {
+  const f = { ...fact };
+  delete f.branch;
+  if (typeof f.brightness === "string") f.brightness = BRIGHTNESS[f.brightness] ?? f.brightness;
+  return f;
+}
 
 export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
   const data = {
@@ -46,7 +55,7 @@ export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
       ...(user.moi_quan_he && { moi_quan_he: user.moi_quan_he }),
     },
     gioi_han: ctx.limits,
-    facts: ctx.facts.map((f) => omit(f, ["branch"])),
+    facts: ctx.facts.map(compactFact),
     matches: ctx.matches.map((m) => ({ rule_id: m.rule_id, name_key: m.name_key, effects: m.effects, evidence: m.evidence_fact_ids })),
     kb: ctx.kb,
     glossary: ctx.glossary.map(({ id, kind, label, gloss }) => ({ id, kind, label, gloss })),

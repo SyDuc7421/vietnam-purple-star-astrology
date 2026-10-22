@@ -43,7 +43,7 @@ docker compose up -d db
 ```
 
 Luận giải AI (nút "Luận giải tổng quan" và "Luận giải AI cho cung này"):
-- Có `OPENAI_API_KEY` trong `frontend/.env.local` → gọi model `OPENAI_MODEL` (mặc định `gpt6-luna`).
+- Có `OPENAI_API_KEY` trong `frontend/.env.local` → gọi model `OPENAI_MODEL` (mặc định `gpt-6-luna`).
 - Không có key → hiện bản tóm lược ghép từ knowledge base, ghi rõ "chưa có luận giải AI".
 - `DATABASE_URL` trỏ tới Postgres → cache bền (bảng `interpretation_cache` tự tạo); bỏ trống → cache trong bộ nhớ, mất khi tắt server.
 

@@ -11,7 +11,7 @@ export function llmConfig(): LlmConfig | null {
   const t = process.env.OPENAI_TEMPERATURE;
   return {
     apiKey,
-    model: process.env.OPENAI_MODEL ?? "gpt6-luna",
+    model: process.env.OPENAI_MODEL ?? "gpt-6-luna",
     // Một số model không nhận temperature: chỉ gửi khi cấu hình (SPEC: ≤ 0.3)
     ...(t && { temperature: Math.min(Number(t), 0.3) }),
     baseUrl: process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1",

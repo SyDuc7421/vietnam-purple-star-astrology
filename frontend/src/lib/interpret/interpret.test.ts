@@ -31,6 +31,8 @@ const ctx: InterpretContext = {
     { id: "luu_loc_ton", kind: "star", label: "Lưu Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "kinh_duong", kind: "star", label: "Kình Dương", aliases: [], forbidden_literal: [] },
     { id: "sat_pha_tham", kind: "cach", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
+    { id: "phuc_duc", kind: "star", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
+    { id: "phuc_duc", kind: "palace", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
   ],
 };
 
@@ -82,6 +84,22 @@ describe("validateOutput", () => {
 
   it("không bắt nhầm chữ có dấu chứa từ cấm (\"chếtt\" không có; \"Tử Vi\" không phải tử vong)", () => {
     expect(validateOutput(withText("Tử Vi Đẩu Số cho thấy Mệnh vững."), ctx)).toEqual([]);
+  });
+
+  it("tên vừa là sao vừa là cung (Phúc Đức) không bị coi là nhắc sao lạ", () => {
+    expect(validateOutput(withText("Cung Phúc Đức xung chiếu Tài Bạch."), ctx)).toEqual([]);
+  });
+
+  it("sao trong sat_tinh_hoi ({star, palace}) được tính là có trong dữ kiện", () => {
+    const withSat = { ...ctx, facts: [...ctx.facts, { id: "f.menh.sat_hoi", type: "sat_tinh_hoi", stars: [{ star: "kinh_duong", palace: "tai_bach" }] }] };
+    expect(validateOutput(withText("Kình Dương hội chiếu."), withSat)).toEqual([]);
+  });
+
+  it("lộ mã đắc tính hoặc nói về dữ liệu đầu vào", () => {
+    expect(validateOutput(withText("Phá Quân ở mức H."), ctx)[0]).toMatch(/mã đắc tính/);
+    expect(validateOutput(withText("Tham Lang độ sáng D."), ctx)[0]).toMatch(/mã đắc tính/);
+    expect(validateOutput(withText("Dữ kiện không ghi nhận Tứ Hóa ở đây."), ctx)[0]).toMatch(/dữ liệu đầu vào/);
+    expect(validateOutput(withText("Theo phần tri thức đi kèm, Mệnh vững."), ctx)[0]).toMatch(/dữ liệu đầu vào/);
   });
 
   it("chuẩn hóa alias về label", () => {
