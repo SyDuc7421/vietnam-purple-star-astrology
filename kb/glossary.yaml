@@ -11,7 +11,7 @@
   label: Thiên Cơ
   aliases: [Thiên cơ, Thiên-Cơ]
   gloss: thiện tinh, chủ về mưu trí, linh hoạt, khéo tính toán
-  forbidden_literal: [cơ hội trời cho, máy móc trời]
+  forbidden_literal: []
 - id: thai_duong
   kind: star
   label: Thái Dương
@@ -23,7 +23,7 @@
   label: Vũ Khúc
   aliases: [Vũ khúc, Vũ-Khúc]
   gloss: tài tinh, chủ về sự quyết đoán, thực tế, tài chính
-  forbidden_literal: [khúc nhạc võ]
+  forbidden_literal: []
 - id: thien_dong
   kind: star
   label: Thiên Đồng
@@ -35,7 +35,7 @@
   label: Liêm Trinh
   aliases: [Liêm trinh, Liêm-Trinh]
   gloss: tù tinh, chủ về nguyên tắc, cầu toàn, tính chính trực
-  forbidden_literal: [liêm khiết trinh tiết]
+  forbidden_literal: []
 - id: thien_phu
   kind: star
   label: Thiên Phủ
@@ -59,7 +59,7 @@
   label: Cự Môn
   aliases: [Cự môn, Cự-Môn]
   gloss: ám tinh, chủ về ngôn ngữ, sự phân tích, thị phi
-  forbidden_literal: [cửa lớn, cánh cổng khổng lồ]
+  forbidden_literal: []
 - id: thien_tuong
   kind: star
   label: Thiên Tướng
@@ -77,7 +77,7 @@
   label: Thất Sát
   aliases: [Thất sát, Thất-Sát]
   gloss: tướng tinh, chủ về sự quyết liệt, can đảm, độc lập
-  forbidden_literal: [bảy lần giết, bảy sát, sát thủ]
+  forbidden_literal: [bảy lần giết, bảy sát]
 - id: pha_quan
   kind: star
   label: Phá Quân
@@ -255,7 +255,7 @@
 - id: luu_nien_van_tinh
   kind: star
   label: LN Văn Tinh
-  aliases: [LN văn tinh, LN-Văn-Tinh]
+  aliases: [LN văn tinh, LN-Văn-Tinh, Lưu Niên Văn Tinh]
   gloss: Lưu Niên Văn Tinh, chủ về học hành, thi cử
   forbidden_literal: []
 - id: thien_quan
@@ -329,7 +329,7 @@
   label: Đào Hoa
   aliases: [Đào hoa, Đào-Hoa]
   gloss: đào hoa tinh, chủ về sức hút, duyên
-  forbidden_literal: [hoa đào]
+  forbidden_literal: []
 - id: hong_loan
   kind: star
   label: Hồng Loan
@@ -376,7 +376,7 @@
   kind: star
   label: Thiên Thương
   aliases: [Thiên thương, Thiên-Thương]
-  gloss: chủ về tổn thương, sự vất vả
+  gloss: chủ về hao hụt, sự vất vả
   forbidden_literal: []
 - id: thien_su
   kind: star
@@ -440,8 +440,8 @@
   forbidden_literal: []
 - id: bac_sy
   kind: star
-  label: Bác Sỹ
-  aliases: [Bác sỹ, Bác-Sỹ]
+  label: Bác Sĩ
+  aliases: [Bác sĩ, Bác-Sĩ, Bác Sỹ, Bác sỹ]
   gloss: chủ về trí tuệ, sự thông thái
   forbidden_literal: []
 - id: luc_si
@@ -562,7 +562,7 @@
   kind: star
   label: Bạch Hổ
   aliases: [Bạch hổ, Bạch-Hổ]
-  gloss: chủ về sự dũng mãnh, tai nạn
+  gloss: chủ về sự dũng mãnh, biến động, thị phi
   forbidden_literal: [hổ trắng, con hổ trắng]
 - id: phuc_duc
   kind: star
@@ -790,7 +790,7 @@
   kind: cach
   label: Lộc Mã Giao Trì
   aliases: []
-  gloss: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh; Mã và Lộc đồng cung là cách mạnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47).
+  gloss: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh; Mã và Lộc đồng cung là cách mạnh
   forbidden_literal: []
 - id: loc_ton_thu_menh
   kind: cach
@@ -820,7 +820,7 @@
   kind: cach
   label: Nhật Nguyệt Tịnh Minh
   aliases: []
-  gloss: Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142).
+  gloss: Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh
   forbidden_literal: []
 - id: nhat_xuat_phu_tang
   kind: cach
@@ -832,7 +832,7 @@
   kind: cach
   label: Phủ Tướng Triều Viên
   aliases: []
-  gloss: Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.31).
+  gloss: Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh
   forbidden_literal: []
 - id: sat_pha_tham
   kind: cach
@@ -856,7 +856,7 @@
   kind: cach
   label: Tam Hóa Liên Châu
   aliases: []
-  gloss: Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu). docs/decisions/007.
+  gloss: Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu).
   forbidden_literal: []
 - id: thach_trung_an_ngoc
   kind: cach
@@ -891,7 +891,7 @@
 - id: tuan_triet_an_menh
   kind: cach
   label: Tuần/Triệt án Mệnh
-  aliases: []
+  aliases: [Tuần án Mệnh, Triệt án Mệnh, Tuần Triệt án Mệnh]
   gloss: Tuần hoặc Triệt án ngữ cung Mệnh.
   forbidden_literal: []
 - id: van_que_van_hoa

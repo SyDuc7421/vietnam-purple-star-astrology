@@ -1,6 +1,6 @@
 ---
 key: sao.thien_giai
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Làm nhẹ tác động của sao xấu.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Hóa giải mạnh nhất trong ba sao Giải nhưng vẫn chỉ giảm nhẹ; khó khăn vẫn cần tự mình xử lý.

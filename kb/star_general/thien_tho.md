@@ -1,6 +1,6 @@
 ---
 key: sao.thien_tho
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Sống điềm đạm, bền bỉ.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Tính điềm đạm có lúc thành chậm chạp, ngại đổi mới.

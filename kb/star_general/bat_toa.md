@@ -1,6 +1,6 @@
 ---
 key: sao.bat_toa
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có vị trí ổn định.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Đi cặp với Tam Thai mới rõ thế đứng; gặp sát tinh dễ thành bảo thủ, ngại thay đổi.

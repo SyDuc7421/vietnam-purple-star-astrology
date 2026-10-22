@@ -1,6 +1,6 @@
 ---
 key: sao.duong_phu
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có cơ hội thăng chức, an cư.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Rõ nét khi hội cát tinh ở Quan Lộc, Điền Trạch; gặp sát tinh hay Tuần, Triệt thì chức vị, nhà cửa đến chậm.

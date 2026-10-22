@@ -4,7 +4,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 
 | Thư mục | Key | Số entry |
 |---|---|---|
-| `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × 3 = 504 |
+| `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × 3, trừ nhóm `ham` của Tử Vi, Thiên Phủ (engine không có hãm) = 480 |
 | `star_general/<sao>.md` | `sao.<sao>` | 97 |
 | `palace/<cung>.md` | `cung.<cung>` | 12 |
 | `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 30 + 22 |
@@ -49,4 +49,4 @@ Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo
 
 ## Trạng thái hiện tại
 
-Toàn bộ 738 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 714 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.

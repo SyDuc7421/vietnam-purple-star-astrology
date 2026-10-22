@@ -1,6 +1,6 @@
 ---
 key: sao.giai_than
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Làm nhẹ tác động của sao xấu.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Chỉ làm nhẹ chứ không xóa được tác động của sát tinh, Hóa Kỵ; không nên vì thế mà bớt cẩn trọng.

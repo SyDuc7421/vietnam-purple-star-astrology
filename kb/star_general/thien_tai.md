@@ -1,6 +1,6 @@
 ---
 key: sao.thien_tai
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có tài năng riêng, dễ được ghi nhận.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Tài năng cần chính tinh sáng hoặc cát tinh để thành việc; gặp sát tinh dễ thành tự phụ, khó hợp tác.

@@ -92,7 +92,7 @@ export const STAR_LABEL: Record<string, string> = {
   dia_khong: "Địa Không", dia_kiep: "Địa Kiếp", thien_ma: "Thiên Mã",
   hoa_loc: "Hóa Lộc", hoa_quyen: "Hóa Quyền", hoa_khoa: "Hóa Khoa", hoa_ky: "Hóa Kỵ",
   // vòng Bác Sĩ
-  bac_sy: "Bác Sỹ", luc_si: "Lực Sĩ", thanh_long: "Thanh Long", tieu_hao: "Tiểu Hao",
+  bac_sy: "Bác Sĩ", luc_si: "Lực Sĩ", thanh_long: "Thanh Long", tieu_hao: "Tiểu Hao",
   tuong_quan: "Tướng Quân", tau_thu: "Tấu Thư", phi_liem: "Phi Liêm", hy_than: "Hỷ Thần",
   benh_phu: "Bệnh Phù", dai_hao: "Đại Hao", phuc_binh: "Phục Binh", quan_phu_bs: "Quan Phủ",
   // vòng Thái Tuế

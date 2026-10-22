@@ -1,6 +1,6 @@
 ---
 key: sao.thien_duc
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Gặp khó hóa lành.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Che chở nhẹ, hợp với người sống hiền hòa; sát tinh tụ nhiều thì chỉ giảm nhẹ chứ không hóa giải hết.

@@ -1,6 +1,6 @@
 ---
 key: sao.hy_than
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có tin vui.
 
-**Cần lưu ý:** Ít tác động khi đứng một mình.
+**Cần lưu ý:** Niềm vui đến nhanh cũng dễ qua nhanh; gặp Đà La, Hóa Kỵ thì chuyện vui dễ kèm phiền toái nhỏ.

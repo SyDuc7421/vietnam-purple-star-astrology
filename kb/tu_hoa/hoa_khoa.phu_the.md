@@ -1,6 +1,6 @@
 ---
 key: hoa_khoa.phu_the
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Hôn nhân êm ấm, tôn trọng nhau.
 
-**Cần lưu ý:** Ít ảnh hưởng xấu.
+**Cần lưu ý:** Dễ đặt nặng sĩ diện, hình thức trong quan hệ; sự chân thành mới giữ được êm ấm.

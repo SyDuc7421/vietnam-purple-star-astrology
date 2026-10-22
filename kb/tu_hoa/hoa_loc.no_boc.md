@@ -1,6 +1,6 @@
 ---
 key: hoa_loc.no_boc
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Quan hệ rộng, được người dưới, bạn bè giúp đỡ.
 
-**Cần lưu ý:** Nên rõ ràng chuyện tiền bạc với bạn bè.
+**Cần lưu ý:** Lộc dễ về phía người khác hơn là về mình; sách cho rằng Quyền, Lộc ở Nô Bộc thì dù có địa vị vẫn phải bôn ba, lo toan cho người dưới.

@@ -1,13 +1,17 @@
 """Knowledge base (SPEC §7.1): độ phủ key, glossary, quy tắc ngôn ngữ (§1.3, §7.5)."""
 
+import json
 import re
+from datetime import date
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from tuvi_engine.api import app
-from tuvi_engine.chart import PALACE_NAMES
+from tuvi_engine.chart import PALACE_NAMES, build_chart
 from tuvi_engine.kb import brightness_group, load_glossary, load_kb
+from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import load_rules
 from tuvi_engine.stars import CHINH_TINH, STAR_ID, TRANG_SINH_ID
 
@@ -30,10 +34,15 @@ def test_moi_key_rule_tham_chieu_deu_co_entry():
     assert sorted(keys - KB.keys()) == []
 
 
+# Bảng đắc tính của engine (lasotuvi, theo tuvidaiviet) không có hãm cho hai sao này → không có entry .ham
+KHONG_HAM = {"tu_vi", "thien_phu"}
+
+
 def test_du_star_palace_star_general_palace():
     groups = ("mieu_vuong", "dac_binh", "ham")
-    missing = [f"{s}.{p}.{g}" for s in CHINH_TINH for p in PALACE_NAMES for g in groups if f"{s}.{p}.{g}" not in KB]
-    assert missing == []
+    want = {f"{s}.{p}.{g}" for s in CHINH_TINH for p in PALACE_NAMES for g in groups if not (g == "ham" and s in KHONG_HAM)}
+    assert sorted(want - KB.keys()) == []
+    assert [k for k in KB if k.endswith(".ham") and k.split(".")[0] in KHONG_HAM] == []
     assert [s for s in STAR_ID.values() if f"sao.{s}" not in KB] == []
     assert [p for p in PALACE_NAMES if f"cung.{p}" not in KB] == []
 
@@ -94,3 +103,13 @@ def test_tu_hoa_theo_cung_va_luan_han():
     hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
     han = [f"{k}.{p}" for k in ("dai_han", "tieu_han") for p in PALACE_NAMES] + ["han.huong_dan"]
     assert [k for k in hoa + han if k not in KB] == []
+
+
+def test_khong_ham_dung_voi_engine():
+    for path in sorted((Path(__file__).parent / "golden").glob("*.json")):
+        i = json.loads(path.read_text("utf-8"))["input"]
+        chart = build_chart(ChartInput(dob=date.fromisoformat(i["dob"]), hour=i["hour"], gender=i["gender"],
+                                       region=i["region"], ty_muon=i["ty_muon"], view_year=i["view_year"]))
+        for p in chart["palaces"]:
+            for st in p["stars"]:
+                assert not (st["id"] in KHONG_HAM and st.get("brightness") == "H"), (path.stem, st)
