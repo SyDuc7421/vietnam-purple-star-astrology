@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import type { InterpretContext, SectionId, UserContext } from "./types";
 
-export const PROMPT_VERSION = "p2";
+export const PROMPT_VERSION = "p3";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -16,7 +16,13 @@ Nguyên tắc:
 - Mốc tuổi và năm chỉ được nằm trong khoảng hạn đã cho.
 - Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
 - Chọn lọc: mỗi đoạn nêu tối đa 3–4 phụ tinh quan trọng nhất, không liệt kê dàn trải. Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
-- 3–5 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.`;
+- 3–5 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.
+
+Cổ thư luận (co_thu):
+- Danh sách co_thu là các câu phú trong Tử Vi Đẩu Số Toàn Thư khớp với lá số này, mỗi câu kèm gloss (nghĩa khái quát).
+- Chọn 1–3 câu sát nhất với lá số, ghi verse_id đúng id. Danh sách rỗng thì trả co_thu = [].
+- explanation 2–4 câu: câu phú nói gì, rồi áp vào lá số này ra sao (nhắc đúng sao, cung đang có); điều kiện nào trong câu phú lá số chưa đủ thì nói rõ là chưa đủ.
+- Không chép lại nguyên câu phú vào explanation, không trích câu phú hay sách nào khác, kể cả trong các đoạn luận.`;
 
 const SECTION_BRIEF: Record<string, string> = {
   tong_quan: "Luận tổng quan bản mệnh: khí chất, điểm mạnh, điểm cần lưu ý, dựa trên cung Mệnh, tam phương Mệnh, cung Thân và cách cục.",
@@ -58,6 +64,7 @@ export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
     facts: ctx.facts.map(compactFact),
     matches: ctx.matches.map((m) => ({ rule_id: m.rule_id, name_key: m.name_key, effects: m.effects, evidence: m.evidence_fact_ids })),
     kb: ctx.kb,
+    co_thu: ctx.verses.map(({ id, text, gloss }) => ({ id, text, gloss })),
     glossary: ctx.glossary.map(({ id, kind, label, gloss }) => ({ id, kind, label, gloss })),
   };
   return JSON.stringify(data);
@@ -96,8 +103,17 @@ export const OUTPUT_SCHEMA = {
         additionalProperties: false,
       },
     },
+    co_thu: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { verse_id: { type: "string" }, explanation: { type: "string" } },
+        required: ["verse_id", "explanation"],
+        additionalProperties: false,
+      },
+    },
     summary_one_line: { type: "string" },
   },
-  required: ["section", "paragraphs", "summary_one_line"],
+  required: ["section", "paragraphs", "co_thu", "summary_one_line"],
   additionalProperties: false,
 } as const;

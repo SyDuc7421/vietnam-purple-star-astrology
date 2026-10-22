@@ -22,6 +22,14 @@ const ctx: InterpretContext = {
     { key: "tham_lang.menh.mieu_vuong", body: "**Tính chất:** Tham Lang miếu vượng tại Mệnh. Đa tài.\n\n**Cần lưu ý:** dễ ham vui." },
     { key: "cung.menh", body: "Cung Mệnh nói về bản chất." },
   ],
+  verses: [
+    {
+      id: "tham_hoa_linh_tu_mo",
+      text: "Tham Lang ngộ Hỏa Linh tứ mộ cung, hào phú gia tư hầu bá quý",
+      source: "Tử Vi Đẩu Số Toàn Thư, tr. 33",
+      gloss: "Tham Lang ở tứ mộ gặp Hỏa Tinh hoặc Linh Tinh là cách phát mạnh.",
+    },
+  ],
   glossary: [],
   lexicon: [
     { id: "tham_lang", kind: "star", label: "Tham Lang", aliases: ["Tham lang"], forbidden_literal: ["sói tham lam"] },
@@ -30,6 +38,7 @@ const ctx: InterpretContext = {
     { id: "loc_ton", kind: "star", label: "Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "luu_loc_ton", kind: "star", label: "Lưu Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "kinh_duong", kind: "star", label: "Kình Dương", aliases: [], forbidden_literal: [] },
+    { id: "hoa_tinh", kind: "star", label: "Hỏa Tinh", aliases: ["Hoả Tinh"], forbidden_literal: [] },
     { id: "sat_pha_tham", kind: "cach", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
     { id: "phuc_duc", kind: "star", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
     { id: "phuc_duc", kind: "palace", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
@@ -44,8 +53,15 @@ const good: SectionOutput = {
       claims: [{ statement: "Tham Lang miếu tại Mệnh", fact_ids: ["f.menh.tham_lang"], kb_keys: ["tham_lang.menh.mieu_vuong"] }],
     },
   ],
+  co_thu: [
+    {
+      verse_id: "tham_hoa_linh_tu_mo",
+      explanation: "Câu phú nói Tham Lang gặp Hỏa Tinh ở tứ mộ thì phát mạnh. Lá số này có Tham Lang miếu vượng tại Mệnh nhưng chưa có Hỏa Tinh đồng cung.",
+    },
+  ],
   summary_one_line: "Đa tài, năng động.",
 };
+const withCoThu = (co_thu: SectionOutput["co_thu"]): SectionOutput => ({ ...good, co_thu });
 
 const withText = (text: string, claims = good.paragraphs[0].claims): SectionOutput => ({ ...good, paragraphs: [{ text, claims }] });
 
@@ -102,6 +118,20 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Theo phần tri thức đi kèm, Mệnh vững."), ctx)[0]).toMatch(/dữ liệu đầu vào/);
   });
 
+  it("cổ thư luận: câu phú phải có trong danh sách, không trùng, có câu khớp thì phải chọn", () => {
+    expect(validateOutput(withCoThu([]), ctx)[0]).toMatch(/chưa chọn câu phú/);
+    expect(validateOutput(withCoThu([{ verse_id: "bia", explanation: "Câu phú bịa." }]), ctx)[0]).toMatch(/verse_id "bia"/);
+    expect(validateOutput(withCoThu([good.co_thu[0], good.co_thu[0]]), ctx)[0]).toMatch(/trùng/);
+    expect(validateOutput(withCoThu([]), { ...ctx, verses: [] })).toEqual([]);
+  });
+
+  it("lời giải câu phú được nhắc sao trong câu phú, đoạn luận thì không; vẫn qua blocklist", () => {
+    expect(validateOutput(good, ctx)).toEqual([]);
+    expect(validateOutput(withText("Mệnh gặp Hỏa Tinh."), ctx)[0]).toMatch(/Hỏa Tinh/);
+    const bad = withCoThu([{ verse_id: "tham_hoa_linh_tu_mo", explanation: "Gặp Hỏa Tinh thì dễ chết." }]);
+    expect(validateOutput(bad, ctx)).toEqual(["câu phú 1: tiên đoán chết chóc"]);
+  });
+
   it("chuẩn hóa alias về label", () => {
     expect(normalizeTerms("Tham lang gặp Hoá Lộc", ctx.lexicon)).toBe("Tham Lang gặp Hóa Lộc");
   });
@@ -132,6 +162,10 @@ describe("interpretSection", () => {
     expect(done(first).source).toBe("ai");
     const p = first.find((e) => e.event === "paragraph")!.data as { paragraph: { text: string } };
     expect(p.paragraph.text.startsWith("Tham Lang")).toBe(true);
+    // nguyên văn câu phú lấy từ KB, lời giải từ model
+    expect((done(first) as unknown as { co_thu: unknown }).co_thu).toEqual([
+      { id: "tham_hoa_linh_tu_mo", text: ctx.verses[0].text, source: ctx.verses[0].source, explanation: good.co_thu[0].explanation },
+    ]);
     expect(done(await run(d)).source).toBe("cache");
     expect(d.generate).toHaveBeenCalledTimes(1);
   });
@@ -170,6 +204,7 @@ describe("fallbackOutput", () => {
     const out = fallbackOutput(ctx);
     expect(out.paragraphs[0].text).toBe("Tính chất: Tham Lang miếu vượng tại Mệnh. Đa tài. Cần lưu ý: dễ ham vui.");
     expect(out.paragraphs[0].claims[0].kb_keys).toEqual(["tham_lang.menh.mieu_vuong"]);
+    expect(out.co_thu).toEqual([{ verse_id: "tham_hoa_linh_tu_mo", explanation: ctx.verses[0].gloss }]);
   });
 });
 

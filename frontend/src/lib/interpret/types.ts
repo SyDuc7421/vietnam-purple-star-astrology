@@ -16,6 +16,8 @@ export const isSectionId = (s: unknown): s is SectionId =>
 export type Fact = { id: string; type: string } & Record<string, unknown>;
 export type GlossaryTerm = { id: string; kind: string; label: string; aliases: string[]; gloss: string; forbidden_literal: string[] };
 export type LexiconTerm = Omit<GlossaryTerm, "gloss">;
+// Câu phú cổ thư khớp với lá số (engine kb/phu): text nguyên văn Hán Việt, gloss tự biên soạn
+export type Verse = { id: string; text: string; source: string; gloss: string };
 
 export type InterpretContext = {
   section: SectionId;
@@ -36,6 +38,7 @@ export type InterpretContext = {
   facts: Fact[];
   matches: RuleMatch[];
   kb: { key: string; body: string }[];
+  verses: Verse[];
   glossary: GlossaryTerm[];
   lexicon: LexiconTerm[];
 };
@@ -45,7 +48,10 @@ export type UserContext = { cong_viec?: string; moi_quan_he?: string };
 // Output contract (SPEC §7.4)
 export type Claim = { statement: string; fact_ids: string[]; kb_keys: string[] };
 export type Paragraph = { text: string; claims: Claim[] };
-export type SectionOutput = { section: string; paragraphs: Paragraph[]; summary_one_line: string };
+export type VerseNote = { verse_id: string; explanation: string };
+export type SectionOutput = { section: string; paragraphs: Paragraph[]; co_thu: VerseNote[]; summary_one_line: string };
+// Mục "Cổ thư luận" gửi cho client: câu phú lấy từ KB, lời giải từ model (hoặc gloss khi fallback)
+export type CoThu = Omit<Verse, "gloss"> & { explanation: string };
 
 // ai: model sinh và qua validator · fallback: ghép từ KB (không có key, lỗi, hoặc validator trượt)
 export type OutputSource = "ai" | "cache" | "fallback";
@@ -55,5 +61,5 @@ export type InterpretEvent =
   | { event: "section_start"; data: { section: SectionId } }
   | { event: "validating"; data: { attempt: number; errors: string[] } }
   | { event: "paragraph"; data: { index: number; paragraph: Paragraph } }
-  | { event: "section_done"; data: { section: SectionId; summary_one_line: string; source: OutputSource } }
+  | { event: "section_done"; data: { section: SectionId; summary_one_line: string; co_thu: CoThu[]; source: OutputSource } }
   | { event: "error"; data: { code: string; message: string } };

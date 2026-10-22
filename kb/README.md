@@ -11,6 +11,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `tu_hoa/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md`, `han/huong_dan.md` | `dai_han.<cung>`, `tieu_han.<cung>`, `han.huong_dan` | 12 + 12 + 1 |
 | `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 151 |
+| `phu/*.yaml` | câu phú cổ thư (mục "Cổ thư luận"): `id`, `text`, `source`, `scope`, `when`, `gloss` — xem dưới | 71 |
 
 `sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
 
@@ -37,6 +38,14 @@ Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt,
 - Tên sao, cung, cách cục giữ nguyên Hán Việt đúng `label` trong glossary; không dịch nghĩa đen (cụm trong `forbidden_literal` bị cấm).
 - Không có chữ Hán trong nội dung.
 - Giọng văn tham khảo: không phán định mệnh tuyệt đối, không hù dọa, không lời khuyên y tế / tài chính / pháp lý cụ thể. Cung Tật Ách chỉ nhắc thói quen sinh hoạt, không nêu bệnh cụ thể.
+
+## Câu phú cổ thư (`phu/`)
+
+Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo `when` (DSL của rule, xét tại cung `scope`). Có test dương/âm trong file (`engine/tests/test_phu.py`). Context `tong_quan` và `cung.<cung>` trả tối đa 5 câu. Model chọn 1–3 câu và viết lời giải gắn với lá số; nguyên văn câu luôn lấy từ file này, model không tự sinh.
+
+- `text` chỉ chép nguyên văn câu Hán Việt (cổ văn), sửa lỗi dấu do chuyển mã. Không chép lời dịch, bình chú của bản Vũ Tài Lục.
+- `gloss` tự biên soạn: dùng làm gợi ý nghĩa cho model và làm lời giải khi fallback.
+- Không đưa câu nặng lời (chết chóc, tù tội, dâm…), câu mà bản chuyển mã lỗi không đọc chắc được, và câu chỉ đúng theo can năm sinh hay giới tính (DSL chưa có điều kiện này). Bài quyết bốn câu thì giữ nguyên, gloss ghi rõ tuổi mà sách cho là hợp.
 
 ## Trạng thái hiện tại
 

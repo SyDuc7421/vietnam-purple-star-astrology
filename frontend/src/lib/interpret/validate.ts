@@ -69,6 +69,36 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
   if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
   if (!out.paragraphs.length) errors.push("không có đoạn nào");
 
+  // Kiểm tra chung cho đoạn luận và lời giải câu phú (mục 2–5). Lời giải được nhắc sao, cách có trong chính câu phú.
+  const checkText = (text: string, at: string, extra?: { stars: Set<string>; cach: Set<string> }) => {
+    // 2. sao, cách cục được nhắc phải có trong dữ kiện
+    for (const s of mentionedTerms(text, ctx.lexicon, "star")) {
+      if (!stars.has(s) && !extra?.stars.has(s)) errors.push(`${at}: nhắc sao ${label(ctx, s)} không có trong dữ kiện`);
+    }
+    for (const r of mentionedTerms(text, ctx.lexicon, "cach")) {
+      if (!cach.has(r) && !extra?.cach.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
+    }
+    // 3. mốc tuổi, năm
+    for (const m of text.matchAll(/(\d{1,3})\s*tuổi/gu)) {
+      const age = Number(m[1]);
+      if (age < ctx.limits.ages[0] || age > ctx.limits.ages[1]) errors.push(`${at}: tuổi ${age} ngoài khoảng hạn`);
+    }
+    for (const m of text.matchAll(/(?<!\d)(1[89]\d\d|2[01]\d\d)(?!\d)/gu)) {
+      const y = Number(m[1]);
+      if (y < ctx.limits.years[0] || y > ctx.limits.years[1]) errors.push(`${at}: năm ${y} ngoài khoảng hạn`);
+    }
+    // 4. blocklist
+    for (const [re, why] of BLOCKLIST) if (re.test(text)) errors.push(`${at}: ${why}`);
+    // 5. ngôn ngữ
+    for (const t of ctx.lexicon)
+      for (const lit of t.forbidden_literal)
+        if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
+    if (HAN_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
+    if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
+    if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
+    if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
+  };
+
   out.paragraphs.forEach((p, i) => {
     const at = `đoạn ${i + 1}`;
     // 1. căn cứ phải có trong context
@@ -76,32 +106,26 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       for (const id of c.fact_ids) if (!factIds.has(id)) errors.push(`${at}: fact_id "${id}" không có trong dữ kiện`);
       for (const k of c.kb_keys) if (!kbKeys.has(k)) errors.push(`${at}: kb_key "${k}" không có trong tri thức`);
     }
-    // 2. sao, cách cục được nhắc phải có trong dữ kiện
-    for (const s of mentionedTerms(p.text, ctx.lexicon, "star")) {
-      if (!stars.has(s)) errors.push(`${at}: nhắc sao ${label(ctx, s)} không có trong dữ kiện`);
-    }
-    for (const r of mentionedTerms(p.text, ctx.lexicon, "cach")) {
-      if (!cach.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
-    }
-    // 3. mốc tuổi, năm
-    for (const m of p.text.matchAll(/(\d{1,3})\s*tuổi/gu)) {
-      const age = Number(m[1]);
-      if (age < ctx.limits.ages[0] || age > ctx.limits.ages[1]) errors.push(`${at}: tuổi ${age} ngoài khoảng hạn`);
-    }
-    for (const m of p.text.matchAll(/(?<!\d)(1[89]\d\d|2[01]\d\d)(?!\d)/gu)) {
-      const y = Number(m[1]);
-      if (y < ctx.limits.years[0] || y > ctx.limits.years[1]) errors.push(`${at}: năm ${y} ngoài khoảng hạn`);
-    }
-    // 4. blocklist
-    for (const [re, why] of BLOCKLIST) if (re.test(p.text)) errors.push(`${at}: ${why}`);
-    // 5. ngôn ngữ
-    for (const t of ctx.lexicon)
-      for (const lit of t.forbidden_literal)
-        if (wordRe(lit, "iu").test(p.text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
-    if (HAN_CHARS.test(p.text)) errors.push(`${at}: có chữ Hán`);
-    if (BRIGHTNESS_CODE.test(p.text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
-    if (META.test(p.text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
-    if ((p.text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
+    checkText(p.text, at);
+  });
+
+  // 6. cổ thư luận: chỉ câu phú có trong context, không trùng, tối đa 3; có câu khớp thì phải chọn ít nhất một
+  const coThu = out.co_thu ?? [];
+  if (ctx.verses.length && !coThu.length) errors.push("co_thu: chưa chọn câu phú nào");
+  if (coThu.length > 3) errors.push("co_thu: chọn tối đa 3 câu");
+  const seen = new Set<string>();
+  coThu.forEach((n, i) => {
+    const at = `câu phú ${i + 1}`;
+    const verse = ctx.verses.find((v) => v.id === n.verse_id);
+    if (!verse) return errors.push(`${at}: verse_id "${n.verse_id}" không có trong danh sách co_thu`);
+    if (seen.has(verse.id)) errors.push(`${at}: chọn trùng câu "${verse.id}"`);
+    seen.add(verse.id);
+    if (!n.explanation.trim()) errors.push(`${at}: thiếu lời giải`);
+    const source = `${verse.text} ${verse.gloss}`;
+    checkText(n.explanation, at, {
+      stars: mentionedTerms(source, ctx.lexicon, "star"),
+      cach: mentionedTerms(source, ctx.lexicon, "cach"),
+    });
   });
   return errors;
 }

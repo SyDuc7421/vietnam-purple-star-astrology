@@ -3,7 +3,7 @@ import { buildUserPrompt } from "./prompt";
 import type { InterpretContext } from "./types";
 
 describe("buildUserPrompt", () => {
-  it("đổi mã đắc tính sang chữ, bỏ branch", () => {
+  it("đổi mã đắc tính sang chữ, bỏ branch; câu phú gửi kèm gloss, không kèm nguồn", () => {
     const ctx = {
       section: "tong_quan",
       focus: { palace: "menh", branch: "suu", vcd_from: null },
@@ -12,9 +12,11 @@ describe("buildUserPrompt", () => {
       facts: [{ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", branch: "suu", star: "vu_khuc", brightness: "M" }],
       matches: [],
       kb: [],
+      verses: [{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", source: "Tử Vi Đẩu Số Toàn Thư, tr. 27", gloss: "…" }],
       glossary: [],
     } as unknown as InterpretContext;
     const data = JSON.parse(buildUserPrompt(ctx, {}));
+    expect(data.co_thu).toEqual([{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", gloss: "…" }]);
     expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu" });
   });
 });

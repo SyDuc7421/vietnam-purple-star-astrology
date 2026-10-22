@@ -27,7 +27,7 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 ## Context luận giải AI (M5)
 
-`tuvi_engine/context.py`, `POST /v1/context` (input lá số + `section`: `tong_quan` · `cung.<cung>` · `dai_han_hien_tai` · `luu_nien`): facts và cách cục của cung trọng tâm + tam phương, đoạn KB theo ưu tiên (chính tinh > cách cục > Tứ Hóa > còn lại, tối đa ~9000 ký tự), glossary của thuật ngữ liên quan, `lexicon` (toàn bộ glossary cho validator), khoảng tuổi/năm hợp lệ, `chart_hash` và các version cho cache key (SPEC §7.2, §7.6). Prompt, gọi model, validator, cache ở `frontend/src/lib/interpret/`.
+`tuvi_engine/context.py`, `POST /v1/context` (input lá số + `section`: `tong_quan` · `cung.<cung>` · `dai_han_hien_tai` · `luu_nien`): facts và cách cục của cung trọng tâm + tam phương, đoạn KB theo ưu tiên (chính tinh > cách cục > Tứ Hóa > còn lại, tối đa ~9000 ký tự), câu phú cổ thư khớp cung trọng tâm (`verses`, chỉ `tong_quan` và `cung.<cung>`, `tuvi_engine/phu.py`, nội dung `../kb/phu/`), glossary của thuật ngữ liên quan, `lexicon` (toàn bộ glossary cho validator), khoảng tuổi/năm hợp lệ, `chart_hash` và các version cho cache key (SPEC §7.2, §7.6). Prompt, gọi model, validator, cache ở `frontend/src/lib/interpret/`.
 
 ## Patch so với lasotuvi gốc
 

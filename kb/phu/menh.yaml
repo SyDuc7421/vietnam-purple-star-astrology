@@ -1,0 +1,786 @@
+# Câu phú về chính tinh và cách cục thủ Mệnh — Tử Vi Đẩu Số Toàn Thư (bản Vũ Tài Lục, Ngân Hà Thư Xã).
+# text: nguyên văn Hán Việt (cổ văn), đã sửa lỗi chuyển mã hiển nhiên. gloss: tự biên soạn, không chép lời dịch của sách.
+# Sát tinh: kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh. Cát tinh: Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Hóa Lộc/Quyền/Khoa.
+# Test: at = địa chi của cung scope; stars = {chi: ["sao", "sao:M"]}.
+
+# --- Tử Vi ---
+- id: tu_vi_ty_ngo_khoa_quyen_loc
+  text: Tử Vi cư Tí Ngọ, Khoa Quyền Lộc chiếu, tối vi kỳ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 21
+  scope: menh
+  when:
+    all:
+    - palace_has: tu_vi
+    - branch_in: [ty, ngo]
+    - tam_phuong_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
+  gloss: Tử Vi ở Tý hoặc Ngọ, tam phương hội đủ Hóa Khoa, Hóa Quyền, Hóa Lộc là thế đẹp hiếm có, chủ danh vọng và địa vị.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [tu_vi, hoa_khoa], dan: [hoa_quyen], tuat: [hoa_loc]}}
+  - {expect: false, at: ngo, stars: {ngo: [tu_vi, hoa_khoa], dan: [hoa_quyen]}}
+
+- id: tu_phu_y_phu_bat
+  text: Tử Vi Thiên Phủ toàn y Phụ Bật chi công
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    palace_has_any: [tu_vi, thien_phu]
+  gloss: Tử Vi, Thiên Phủ là hai sao chủ, muốn phát huy cần có Tả Phụ, Hữu Bật trợ lực; có người giúp thì dễ thành việc lớn, thiếu thì phải tự gánh vác nhiều.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [tu_vi, thien_phu]}}
+  - {expect: false, at: dan, stars: {ngo: [tu_vi]}}
+
+- id: tu_vi_phu_bat_dong_cung
+  text: Tử Vi Phụ Bật đồng cung, nhất hô bách nặc
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    palace_has_all: [tu_vi, ta_phu, huu_bat]
+  gloss: Tử Vi cùng Tả Phụ, Hữu Bật ở ngay cung Mệnh, ví như một lời gọi trăm người thưa, chủ có uy tín và được nhiều người theo giúp.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [tu_vi, ta_phu, huu_bat]}}
+  - {expect: false, at: ngo, stars: {ngo: [tu_vi, ta_phu], dan: [huu_bat]}}
+
+- id: tu_phu_giap_menh
+  text: Tử Phủ hiệp mệnh vi quý cách
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    giap: [tu_vi, thien_phu]
+  gloss: Tử Vi và Thiên Phủ đứng hai bên kẹp cung Mệnh là cách quý, chủ được người trên che chở, nâng đỡ.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {suu: [tu_vi], mao: [thien_phu]}}
+  - {expect: false, at: dan, stars: {suu: [tu_vi], thin: [thien_phu]}}
+
+- id: tu_vi_xuong_khuc
+  text: Tử Vi Xương Khúc, phú quý khả kỳ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    all:
+    - palace_has: tu_vi
+    - tam_phuong_has_all: [van_xuong, van_khuc]
+  gloss: Tử Vi hội đủ Văn Xương, Văn Khúc thì có học vấn, tài văn chương, đường công danh và tiền bạc đều có triển vọng.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [tu_vi], thin: [van_xuong], than: [van_khuc]}}
+  - {expect: false, at: ty, stars: {ty: [tu_vi], thin: [van_xuong]}}
+
+- id: tu_loc_nhat_nguyet
+  text: Tử Lộc đồng cung, Nhật Nguyệt chiếu, quý bất khả ngôn
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    all:
+    - palace_has: tu_vi
+    - palace_has_any: [loc_ton, hoa_loc]
+    - tam_phuong_has_all: [thai_duong, thai_am]
+  gloss: Tử Vi cùng Lộc ở Mệnh, lại được Thái Dương, Thái Âm chiếu về là cách rất quý, vừa có lộc vừa có danh.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [tu_vi, loc_ton], tuat: [thai_duong], dan: [thai_am]}}
+  - {expect: false, at: ngo, stars: {ngo: [tu_vi], tuat: [thai_duong], dan: [thai_am]}}
+
+- id: tu_sat_hoa_quyen
+  text: Tử Vi Thất Sát Hóa Quyền, phản tác trinh tường
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [tu_vi, that_sat]
+    - tam_phuong_has_any: [hoa_quyen]
+  gloss: Tử Vi chế ngự được tính cương của Thất Sát, thêm Hóa Quyền thì cái mạnh mẽ ấy hóa thành uy quyền, dễ nắm vai trò lãnh đạo.
+  status: draft
+  tests:
+  - {expect: true, at: ti, stars: {ti: [tu_vi, that_sat], dau: [hoa_quyen]}}
+  - {expect: false, at: ti, stars: {ti: [tu_vi, that_sat]}}
+
+- id: tu_sat_khong_vong
+  text: Tử Vi Thất Sát gia Không Vong, hư danh thụ ấm
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [tu_vi, that_sat]
+    - tuan_triet: any
+  gloss: Tử Vi, Thất Sát gặp Tuần hoặc Triệt thì uy thế bị giảm, danh nhiều hơn thực, nên dựa vào nền tảng sẵn có và làm việc chắc chắn.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, triet: [hoi], stars: {hoi: [tu_vi, that_sat]}}
+  - {expect: false, at: hoi, stars: {hoi: [tu_vi, that_sat]}}
+
+- id: tu_pha_tu_mo_cat
+  text: Tử Phá lâm mệnh ư Thìn Tuất Sửu Mùi, tái gia cát diệu, phú quý kham kỳ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [tu_vi, pha_quan]
+    - branch_in: [thin, tuat, suu, mui]
+    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+  gloss: Tử Vi, Phá Quân thủ Mệnh ở tứ mộ mà có thêm cát tinh thì tính phá cách được dẫn dắt thành sức đổi mới, có thể làm nên.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {suu: [tu_vi, pha_quan], ti: [van_xuong]}}
+  - {expect: false, at: suu, stars: {suu: [tu_vi, pha_quan]}}
+
+# --- Thiên Cơ ---
+- id: co_luong_gia_cat
+  text: Cơ Lương thủ mệnh, gia cát diệu, phú quý từ tường
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [thien_co, thien_luong]
+    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+  gloss: Thiên Cơ, Thiên Lương cùng thủ Mệnh lại có cát tinh hội thì người hiền lành, mưu trí, sung túc và được nể trọng.
+  status: draft
+  tests:
+  - {expect: true, at: thin, stars: {thin: [thien_co, thien_luong], ty: [hoa_loc]}}
+  - {expect: false, at: thin, stars: {thin: [thien_co, thien_luong]}}
+
+- id: co_luong_dam_binh
+  text: Cơ Lương hội hợp thiện đàm binh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  scope: menh
+  when:
+    all:
+    - palace_has_any: [thien_co, thien_luong]
+    - tam_phuong_has_all: [thien_co, thien_luong]
+  gloss: Thiên Cơ gặp Thiên Lương thì giỏi bàn luận, phân tích, có tài mưu lược và hoạch định.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: [thien_co, thien_luong]}}
+  - {expect: false, at: tuat, stars: {tuat: [thien_co]}}
+
+- id: co_nguyet_dong_luong
+  text: Cơ Nguyệt Đồng Lương tác lại nhân
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  scope: menh
+  when:
+    tam_phuong_has_all: [thien_co, thai_am, thien_dong, thien_luong]
+  gloss: Tam phương hội đủ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương thì hợp việc hành chính, chuyên môn trong tổ chức, ổn định hơn là mạo hiểm.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [thien_co, thai_am], than: [thien_dong], ngo: [thien_luong]}}
+  - {expect: false, at: dan, stars: {dan: [thien_co, thai_am], than: [thien_dong]}}
+
+- id: thien_co_mao
+  text: Thiên Cơ tọa Mão quý
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 146
+  scope: menh
+  when:
+    all:
+    - palace_has: thien_co
+    - branch_in: [mao]
+  gloss: Thiên Cơ thủ Mệnh ở Mão được xem là vị trí quý, chủ thông minh, linh hoạt và nhiều sáng kiến.
+  status: draft
+  tests:
+  - {expect: true, at: mao, stars: {mao: [thien_co, cu_mon]}}
+  - {expect: false, at: dau, stars: {dau: [thien_co, cu_mon]}}
+
+# --- Thái Dương ---
+- id: kim_xan_quang_huy
+  text: Kim xán quang huy
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Phú cách)
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_duong
+    - branch_in: [ngo]
+  gloss: Thái Dương thủ Mệnh ở Ngọ là mặt trời giữa trưa, ánh sáng rực rỡ nhất, chủ người cởi mở, hào phóng, có danh tiếng.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thai_duong]}}
+  - {expect: false, at: ty, stars: {ty: [thai_duong]}}
+
+- id: nhat_xuat_phu_tang
+  text: Nhật xuất phù tang
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_duong
+    - branch_in: [mao]
+  gloss: Thái Dương ở Mão như mặt trời vừa mọc, khí thế đang lên, chủ người năng động, sự nghiệp càng về sau càng sáng.
+  status: draft
+  tests:
+  - {expect: true, at: mao, stars: {mao: [thai_duong, thien_luong]}}
+  - {expect: false, at: dau, stars: {dau: [thai_duong, thien_luong]}}
+
+- id: nhat_lac_mui_than
+  text: Nhật lạc Mùi Thân tại mệnh vị, vi nhân tiên cần hậu lãn
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 26
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_duong
+    - branch_in: [mui, than]
+  gloss: Thái Dương ở Mùi, Thân là mặt trời đã ngả về chiều, chủ dễ hăng hái lúc đầu rồi giảm nhiệt; giữ được sự bền bỉ là điểm cần rèn.
+  status: draft
+  tests:
+  - {expect: true, at: mui, stars: {mui: [thai_duong, thai_am]}}
+  - {expect: false, at: ngo, stars: {ngo: [thai_duong]}}
+
+- id: nhat_nguyet_giap_menh
+  text: Nhật Nguyệt hiệp mệnh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  scope: menh
+  when:
+    giap: [thai_duong, thai_am]
+  gloss: Thái Dương và Thái Âm đứng hai bên kẹp cung Mệnh là quý cách, chủ được cả hai phía nâng đỡ; bản cung có sao tốt thì càng đẹp.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {suu: [thai_am], mao: [thai_duong]}}
+  - {expect: false, at: dan, stars: {suu: [thai_am], thin: [thai_duong]}}
+
+# --- Vũ Khúc ---
+- id: vu_khuc_mieu_vien
+  text: Vũ Khúc miếu viên, uy danh hách hách
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: menh
+  when:
+    brightness_in: {star: vu_khuc, levels: [M, V]}
+  gloss: Vũ Khúc miếu vượng tại Mệnh chủ người quyết đoán, giỏi việc tài chính, có uy tín và tiếng tăm.
+  status: draft
+  tests:
+  - {expect: true, at: thin, stars: {thin: ['vu_khuc:M']}}
+  - {expect: false, at: mao, stars: {mao: ['vu_khuc:H']}}
+
+- id: vu_tuong_xuong_khuc
+  text: Vũ Khúc Tướng ngộ Xương Khúc phùng, thông minh xảo nghệ định vô cùng
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [vu_khuc, thien_tuong]
+    - tam_phuong_has_any: [van_xuong, van_khuc]
+  gloss: Vũ Khúc, Thiên Tướng gặp Văn Xương hoặc Văn Khúc thì thông minh, khéo tay, giỏi tay nghề và kỹ thuật.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [vu_khuc, thien_tuong], ngo: [van_khuc]}}
+  - {expect: false, at: dan, stars: {dan: [vu_khuc, thien_tuong]}}
+
+- id: vu_loc_ma
+  text: Vũ Khúc Lộc Mã giao trì, phát tài viễn quận
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: menh
+  when:
+    all:
+    - palace_has: vu_khuc
+    - tam_phuong_has_any: [loc_ton, hoa_loc]
+    - tam_phuong_has_any: [thien_ma]
+  gloss: Vũ Khúc gặp Lộc và Thiên Mã thì tài lộc gắn với di chuyển, làm ăn xa quê hoặc mở rộng ra bên ngoài thì dễ phát.
+  status: draft
+  tests:
+  - {expect: true, at: than, stars: {than: [vu_khuc, loc_ton], dan: [thien_ma]}}
+  - {expect: false, at: than, stars: {than: [vu_khuc, loc_ton]}}
+
+- id: vu_khoi_viet
+  text: Vũ Khúc Khôi Việt cư miếu vượng, tài phú chi quan
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: menh
+  when:
+    all:
+    - brightness_in: {star: vu_khuc, levels: [M, V]}
+    - tam_phuong_has_any: [thien_khoi, thien_viet]
+  gloss: Vũ Khúc miếu vượng gặp Thiên Khôi, Thiên Việt thì hợp nắm việc tiền bạc, tài chính trong tổ chức, có quý nhân giúp đỡ.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M'], dan: [thien_khoi]}}
+  - {expect: false, at: tuat, stars: {tuat: ['vu_khuc:M']}}
+
+- id: vu_pha_lao_bac
+  text: Vũ Khúc Phá Quân, phá tổ phá gia lao bác
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: menh
+  when:
+    palace_has_all: [vu_khuc, pha_quan]
+  gloss: Vũ Khúc đồng cung Phá Quân chủ tự lập, khó dựa vào nền tảng gia đình, phải tự tay gây dựng nên vất vả hơn người.
+  status: draft
+  tests:
+  - {expect: true, at: ti, stars: {ti: [vu_khuc, pha_quan]}}
+  - {expect: false, at: ti, stars: {ti: [vu_khuc]}}
+
+- id: tham_vu_tien_ban_hau_phu
+  text: Tham Vũ tiên bần hậu phú
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 33
+  scope: menh
+  when:
+    palace_has_all: [tham_lang, vu_khuc]
+  gloss: Tham Lang, Vũ Khúc đồng hành thủ Mệnh chủ thành đạt muộn; thời trẻ lận đận, về sau tích lũy dần mà khá giả.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {suu: [tham_lang, vu_khuc]}}
+  - {expect: false, at: suu, stars: {suu: [tham_lang], mui: [vu_khuc]}}
+
+# --- Liêm Trinh ---
+- id: liem_sat_mieu_vuong
+  text: Liêm Trinh Thất Sát cư miếu vượng, phản vi tích phú vi nhân
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 29
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [liem_trinh, that_sat]
+    - any:
+      - brightness_in: {star: liem_trinh, levels: [M, V]}
+      - brightness_in: {star: that_sat, levels: [M, V]}
+  gloss: Liêm Trinh gặp Thất Sát vốn là bộ sao cương mãnh, nhưng ở nơi miếu vượng thì sức mạnh ấy chuyển thành khả năng tích lũy, làm giàu.
+  status: draft
+  tests:
+  - {expect: true, at: mui, stars: {mui: ['liem_trinh:D', 'that_sat:V']}}
+  - {expect: false, at: mui, stars: {mui: ['liem_trinh:D', 'that_sat:D']}}
+
+- id: liem_tuong_mieu
+  text: Trọng Do uy mãnh, Liêm Trinh nhập miếu hội tướng quân
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 29
+  scope: menh
+  when:
+    all:
+    - palace_has_all: [liem_trinh, thien_tuong]
+    - brightness_in: {star: liem_trinh, levels: [M, V]}
+  gloss: Liêm Trinh miếu vượng đi cùng Thiên Tướng chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: ['liem_trinh:V', thien_tuong]}}
+  - {expect: false, at: ty, stars: {ty: ['liem_trinh:B', thien_tuong]}}
+
+# --- Thiên Phủ ---
+- id: phu_tuong_trieu_vien
+  text: Phủ Tướng triều viên, thiên chung thực lộc
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: menh
+  when:
+    all:
+    - branch_in: [dan, than]
+    - tam_phuong_has_all: [thien_phu, thien_tuong]
+    - not:
+        palace_has_any: [thien_phu, thien_tuong]
+    - not:
+        doi_cung_has_any: [thien_phu, thien_tuong]
+  gloss: Thiên Phủ, Thiên Tướng từ Tài Bạch và Quan Lộc chầu về Mệnh là thượng cách, chủ bổng lộc ổn định, đời sống đầy đủ.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [liem_trinh], ngo: [thien_phu], tuat: [thien_tuong]}}
+  - {expect: false, at: dan, stars: {ngo: [thien_phu], than: [thien_tuong]}}
+
+- id: phu_loc_xuong_khuc
+  text: Thiên Phủ Lộc Tồn Xương Khúc, cự vạn chi tư
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: menh
+  when:
+    all:
+    - palace_has: thien_phu
+    - tam_phuong_has_any: [loc_ton]
+    - tam_phuong_has_any: [van_xuong, van_khuc]
+  gloss: Thiên Phủ là kho, gặp Lộc Tồn và Xương Khúc thì kho đầy, chủ tiền của dư dả nhờ tài năng và sự chắt chiu.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: [thien_phu, loc_ton], ngo: [van_xuong]}}
+  - {expect: false, at: tuat, stars: {tuat: [thien_phu, loc_ton]}}
+
+- id: phu_xuong_khuc_ta_huu
+  text: Thiên Phủ Xương Khúc Tả Hữu, cao đệ ân vinh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: menh
+  when:
+    all:
+    - palace_has: thien_phu
+    - tam_phuong_has_any: [van_xuong, van_khuc]
+    - tam_phuong_has_any: [ta_phu, huu_bat]
+  gloss: Thiên Phủ gặp Xương Khúc và Tả Hữu chủ học hành đỗ đạt, được trọng dụng và vinh hiển.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {suu: [thien_phu, van_khuc], dau: [huu_bat]}}
+  - {expect: false, at: suu, stars: {suu: [thien_phu, van_khuc]}}
+
+# --- Thái Âm ---
+- id: nguyet_lang_thien_mon
+  text: Nguyệt lãng Thiên Môn ư Hợi địa, đăng vân chức chưởng đại quyền
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 32
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_am
+    - branch_in: [hoi]
+  gloss: Thái Âm ở Hợi là trăng sáng nơi cửa trời, chủ thanh cao, có tài tổ chức và cơ hội nắm giữ vị trí quan trọng.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, stars: {hoi: [thai_am]}}
+  - {expect: false, at: ti, stars: {ti: [thai_am]}}
+
+- id: am_vu_loc_ta_huu
+  text: Thái Âm Vũ Khúc Lộc Tồn đồng, Tả Hữu tương phùng phú quý ông
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_am
+    - tam_phuong_has_all: [vu_khuc, loc_ton]
+    - tam_phuong_has_any: [ta_phu, huu_bat]
+  gloss: Thái Âm hội Vũ Khúc, Lộc Tồn lại có Tả Hữu thì tài sản vững, được người giúp, dễ thành người giàu có.
+  status: draft
+  tests:
+  - {expect: true, at: dau, stars: {dau: [thai_am, loc_ton], ti: [vu_khuc], suu: [ta_phu]}}
+  - {expect: false, at: dau, stars: {dau: [thai_am, loc_ton], ti: [vu_khuc]}}
+
+- id: am_duong_da
+  text: Thái Âm Dương Đà, tất chủ nhân ly tài sản
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: menh
+  when:
+    all:
+    - palace_has: thai_am
+    - palace_has_any: [kinh_duong, da_la]
+  gloss: Thái Âm đồng cung Kình Dương hoặc Đà La chủ tiền bạc dễ hao, tình cảm dễ xa cách; nên giữ của và vun đắp quan hệ.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, stars: {hoi: [thai_am, da_la]}}
+  - {expect: false, at: hoi, stars: {hoi: [thai_am], mao: [kinh_duong]}}
+
+# --- Tham Lang ---
+- id: tham_hoa_linh_tu_mo
+  text: Tham Lang ngộ Hỏa Linh tứ mộ cung, hào phú gia tư hầu bá quý
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 33
+  scope: menh
+  when:
+    all:
+    - palace_has: tham_lang
+    - branch_in: [thin, tuat, suu, mui]
+    - palace_has_any: [hoa_tinh, linh_tinh]
+  gloss: Tham Lang ở tứ mộ gặp Hỏa Tinh hoặc Linh Tinh là cách phát mạnh, chủ có cơ hội bứt phá về tiền tài và địa vị.
+  status: draft
+  tests:
+  - {expect: true, at: thin, stars: {thin: [tham_lang, hoa_tinh]}}
+  - {expect: false, at: ty, stars: {ty: [tham_lang, hoa_tinh]}}
+
+# --- Cự Môn ---
+- id: cu_nhat_menh_dan
+  text: Cự Nhật mệnh cung Dần vị, thực lộc trì danh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - branch_in: [dan]
+    - palace_has_all: [cu_mon, thai_duong]
+  gloss: Cự Môn, Thái Dương thủ Mệnh ở Dần là mặt trời buổi sớm soi sáng Cự Môn, chủ có lộc ăn và danh tiếng, hợp nghề dùng lời nói.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [cu_mon, thai_duong]}}
+  - {expect: false, at: than, stars: {than: [cu_mon, thai_duong]}}
+
+- id: cu_nhat_than_menh_dan
+  text: Cự Nhật Thân, lập mệnh Dần, trì danh thực lộc
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - branch_in: [dan]
+    - is_vcd: true
+    - doi_cung_has_any: [cu_mon]
+    - doi_cung_has_any: [thai_duong]
+  gloss: Mệnh ở Dần không có chính tinh, mượn Cự Môn, Thái Dương từ Thân chiếu sang, vẫn được xem là cách có danh có lộc.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {than: [cu_mon, thai_duong]}}
+  - {expect: false, at: dan, stars: {dan: [thien_luong], than: [cu_mon, thai_duong]}}
+
+- id: cu_hoi_nhat_ti
+  text: Cự tại Hợi, Nhật mệnh Tị, thực lộc trì danh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - branch_in: [ti]
+    - palace_has: thai_duong
+    - doi_cung_has_any: [cu_mon]
+  gloss: Thái Dương thủ Mệnh ở Tị đang sáng, Cự Môn ở Hợi chiếu về bị ánh sáng ấy hóa giải, chủ có danh tiếng và bổng lộc.
+  status: draft
+  tests:
+  - {expect: true, at: ti, stars: {ti: [thai_duong], hoi: [cu_mon]}}
+  - {expect: false, at: ti, stars: {ti: [thai_duong]}}
+
+- id: cu_ti_nhat_hoi
+  text: Cự tại Tị cung, Nhật mệnh Hợi, phản vi bất giai
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - branch_in: [hoi]
+    - palace_has: thai_duong
+    - doi_cung_has_any: [cu_mon]
+  gloss: Thái Dương ở Hợi đã lặn, không đủ sáng để hóa giải Cự Môn từ Tị chiếu sang, nên dễ gặp thị phi, việc thành chậm; cần kiên nhẫn và cẩn trọng lời nói.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, stars: {hoi: [thai_duong], ti: [cu_mon]}}
+  - {expect: false, at: hoi, stars: {hoi: [thai_duong]}}
+
+- id: thach_trung_an_ngoc
+  text: Cự Môn Tí Ngọ, Khoa Quyền Lộc, thạch trung ẩn ngọc phúc hưng long
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - palace_has: cu_mon
+    - branch_in: [ty, ngo]
+    - tam_phuong_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
+  gloss: Cự Môn ở Tý Ngọ gặp Khoa, Quyền hoặc Lộc là ngọc ẩn trong đá, tài năng lúc đầu chưa lộ, càng mài giũa càng sáng, phúc về sau.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [cu_mon], thin: [hoa_quyen]}}
+  - {expect: false, at: ty, stars: {ty: [cu_mon]}}
+
+- id: cu_mon_tu_sat
+  text: Cự Môn Tứ Sát hãm nhi hung
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  scope: menh
+  when:
+    all:
+    - brightness_in: {star: cu_mon, levels: [H]}
+    - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
+  gloss: Cự Môn hãm địa lại gặp sát tinh thì tính đa nghi, dễ vướng tranh cãi, kiện cáo; cần thận trọng lời nói và giấy tờ.
+  status: draft
+  tests:
+  - {expect: true, at: thin, stars: {thin: ['cu_mon:H'], ty: [da_la]}}
+  - {expect: false, at: thin, stars: {thin: ['cu_mon:H']}}
+
+# --- Thiên Tướng ---
+- id: tuong_huu_bat
+  text: Hữu Bật Thiên Tướng phúc lai lâm
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 36
+  scope: menh
+  when:
+    palace_has_all: [thien_tuong, huu_bat]
+  gloss: Thiên Tướng đi cùng Hữu Bật chủ được giúp đỡ, việc tốt tìm đến, dễ có cơ hội thăng tiến.
+  status: draft
+  tests:
+  - {expect: true, at: mao, stars: {mao: [thien_tuong, huu_bat]}}
+  - {expect: false, at: mao, stars: {mao: [thien_tuong], mui: [huu_bat]}}
+
+# --- Thiên Lương ---
+- id: luong_thu_chieu_cat
+  text: Thiên Lương thủ chiếu, cát tương phùng, bình sinh phúc thọ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  scope: menh
+  when:
+    all:
+    - any:
+      - palace_has: thien_luong
+      - doi_cung_has_any: [thien_luong]
+    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+  gloss: Thiên Lương là sao ấm che chở, thủ hoặc chiếu Mệnh mà gặp cát tinh thì một đời nhiều phúc, gặp nạn có người giúp.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thien_luong], dan: [ta_phu]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_luong]}}
+
+- id: luong_cu_ngo
+  text: Thiên Lương cư Ngọ vị, quan tư thanh hiển triều đường
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  scope: menh
+  when:
+    all:
+    - palace_has: thien_luong
+    - branch_in: [ngo]
+  gloss: Thiên Lương thủ Mệnh ở Ngọ là vị trí đẹp nhất của sao này, chủ thanh liêm, có tiếng tốt trong công việc và được tín nhiệm.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thien_luong]}}
+  - {expect: false, at: ty, stars: {ty: [thien_luong]}}
+
+- id: co_nguyet_dong_luong_dan_than
+  text: Lương Đồng Cơ Nguyệt Dần Thân vị, nhất sinh lợi nghiệp thông minh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  scope: menh
+  when:
+    all:
+    - branch_in: [dan, than]
+    - tam_phuong_has_all: [thien_co, thai_am, thien_dong, thien_luong]
+  gloss: Bộ Cơ Nguyệt Đồng Lương hội Mệnh ở Dần Thân chủ người sáng suốt, làm ăn trôi chảy, hợp công việc cần sự tỉ mỉ, ổn định.
+  status: draft
+  tests:
+  - {expect: true, at: than, stars: {than: [thien_co, thai_am], dan: [thien_dong], ty: [thien_luong]}}
+  - {expect: false, at: mao, stars: {mao: [thien_co, thai_am], hoi: [thien_dong], mui: [thien_luong]}}
+
+- id: duong_luong_xuong_loc
+  text: Thiên Lương Thái Dương Xương Lộc hội, lô truyền đệ nhất danh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  scope: menh
+  when:
+    all:
+    - palace_has_any: [thien_luong, thai_duong]
+    - tam_phuong_has_all: [thien_luong, thai_duong, van_xuong]
+    - tam_phuong_has_any: [loc_ton, hoa_loc]
+  gloss: Thái Dương, Thiên Lương hội Văn Xương và Lộc là cách học hành thi cử xuất sắc, dễ đứng đầu trong lĩnh vực mình theo.
+  status: draft
+  tests:
+  - {expect: true, at: mao, stars: {mao: [thai_duong, thien_luong], mui: [van_xuong], hoi: [loc_ton]}}
+  - {expect: false, at: mao, stars: {mao: [thai_duong, thien_luong], mui: [van_xuong]}}
+
+- id: luong_xuong_mieu_vuong
+  text: Thiên Lương Văn Xương cư miếu vượng, vị chí đài cương
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  scope: menh
+  when:
+    all:
+    - brightness_in: {star: thien_luong, levels: [M, V]}
+    - tam_phuong_has_any: [van_xuong]
+  gloss: Thiên Lương miếu vượng gặp Văn Xương chủ có học thức, chính trực, dễ được giao chức vụ có trách nhiệm.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: ['thien_luong:M'], ngo: [van_xuong]}}
+  - {expect: false, at: tuat, stars: {tuat: ['thien_luong:M']}}
+
+- id: luong_ma
+  text: Thiên Lương Thiên Mã, vi nhân phiêu đãng phong lưu
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  scope: menh
+  when:
+    all:
+    - palace_has: thien_luong
+    - tam_phuong_has_any: [thien_ma]
+  gloss: Thiên Lương gặp Thiên Mã chủ thích đi đây đi đó, tính phóng khoáng, khó ở yên một chỗ; hợp công việc di chuyển nhiều.
+  status: draft
+  tests:
+  - {expect: true, at: ti, stars: {ti: [thien_luong, thien_ma]}}
+  - {expect: false, at: ti, stars: {ti: [thien_luong]}}
+
+# --- Thất Sát ---
+- id: that_sat_tu_chinh
+  text: Thất Sát Dần Thân Tí Ngọ, nhất sinh tước lộc vinh xương
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 39
+  scope: menh
+  when:
+    all:
+    - palace_has: that_sat
+    - branch_in: [dan, than, ty, ngo]
+  gloss: Thất Sát tọa Mệnh ở Dần, Thân, Tý, Ngọ là vị trí mạnh, chủ người có chí lớn, dám làm, dễ đạt địa vị và bổng lộc.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [that_sat]}}
+  - {expect: false, at: thin, stars: {thin: [that_sat]}}
+
+- id: that_sat_ty_ngo_ta_huu
+  text: |-
+    Thất Sát Tí Ngọ phùng Tả Hữu
+    Văn Khúc gia chi cách tối thanh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 146
+  scope: menh
+  when:
+    all:
+    - palace_has: that_sat
+    - branch_in: [ty, ngo]
+    - tam_phuong_has_any: [ta_phu, huu_bat]
+  gloss: Thất Sát ở Tý Ngọ có Tả Phụ, Hữu Bật trợ giúp thì sức mạnh có người cùng gánh vác; thêm Văn Khúc thì cách càng thanh nhã.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [that_sat], than: [huu_bat]}}
+  - {expect: false, at: ty, stars: {ty: [that_sat]}}
+
+- id: sat_pha_xuat_ngoai
+  text: Thất Sát Phá Quân nghi xuất ngoại
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  scope: menh
+  when:
+    all:
+    - palace_has_any: [that_sat, pha_quan]
+    - tam_phuong_has_all: [that_sat, pha_quan]
+  gloss: Thất Sát và Phá Quân đều là sao biến động, hợp ra ngoài lập nghiệp, đi xa hoặc làm việc nhiều thay đổi hơn là ở yên một chỗ.
+  status: draft
+  tests:
+  - {expect: true, at: than, stars: {than: [that_sat], ty: [pha_quan]}}
+  - {expect: false, at: than, stars: {than: [that_sat]}}
+
+# --- Phá Quân ---
+- id: pha_quan_ty_ngo_vo_sat
+  text: Phá Quân Tí Ngọ cung, vô sát, quan tư thanh hiển chí tam công
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  scope: menh
+  when:
+    all:
+    - palace_has: pha_quan
+    - branch_in: [ty, ngo]
+    - not:
+        tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
+  gloss: Phá Quân ở Tý Ngọ là miếu địa, không bị sát tinh quấy nhiễu thì tính đổi mới thành tài khai phá, có thể lên địa vị cao.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [pha_quan]}}
+  - {expect: false, at: ngo, stars: {ngo: [pha_quan], tuat: [hoa_tinh]}}
+
+- id: pha_quan_hoa_linh
+  text: Phá Quân Hỏa Linh, bôn ba lao bác
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  scope: menh
+  when:
+    all:
+    - palace_has: pha_quan
+    - palace_has_any: [hoa_tinh, linh_tinh]
+  gloss: Phá Quân đồng cung Hỏa Tinh hoặc Linh Tinh chủ cuộc sống nhiều xê dịch, vất vả; thành quả đến từ sự bền bỉ.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [pha_quan, linh_tinh]}}
+  - {expect: false, at: dan, stars: {dan: [pha_quan], ngo: [linh_tinh]}}
+
+- id: pha_quan_nhat_dieu
+  text: Phá Quân nhất diệu tính nan minh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 41
+  scope: menh
+  when:
+    all:
+    - palace_has: pha_quan
+    - not:
+        palace_has_any: [tu_vi, thien_co, thai_duong, vu_khuc, thien_dong, liem_trinh, thien_phu, thai_am, tham_lang, cu_mon, thien_tuong, thien_luong, that_sat]
+  gloss: Phá Quân đứng một mình ở Mệnh chủ tính cách khó đoán, ít bộc lộ, suy nghĩ nhiều tầng; người ngoài khó hiểu hết.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [pha_quan]}}
+  - {expect: false, at: suu, stars: {suu: [pha_quan, tu_vi]}}
+
+# --- Phụ tinh ---
+- id: toa_quy_huong_quy
+  text: Tọa quý hướng quý
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  scope: menh
+  when:
+    any:
+    - all:
+      - palace_has: thien_khoi
+      - doi_cung_has_any: [thien_viet]
+    - all:
+      - palace_has: thien_viet
+      - doi_cung_has_any: [thien_khoi]
+  gloss: Thiên Khôi, Thiên Việt một sao ở Mệnh, một sao ở Thiên Di chiếu về là cách được quý nhân phù trợ cả trong lẫn ngoài.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {suu: [thien_khoi], mui: [thien_viet]}}
+  - {expect: false, at: suu, stars: {suu: [thien_khoi], ti: [thien_viet]}}
+
+- id: kinh_duong_nhap_mieu
+  text: Kình Dương nhập miếu
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  scope: menh
+  when:
+    all:
+    - palace_has: kinh_duong
+    - branch_in: [thin, tuat, suu, mui]
+  gloss: Kình Dương ở tứ mộ là đắc địa, tính cương quyết được dùng đúng chỗ, chủ người can đảm, dám đương đầu.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: [kinh_duong]}}
+  - {expect: false, at: ngo, stars: {ngo: [kinh_duong]}}
+
+- id: khoa_quyen_loc_cung
+  text: Khoa Quyền Lộc củng
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  scope: menh
+  when:
+    tam_phuong_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
+  gloss: Hóa Khoa, Hóa Quyền, Hóa Lộc cùng hội về tam phương Mệnh là quý cách, chủ danh tiếng, quyền hành và tài lộc đều có.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen], ngo: [hoa_loc]}}
+  - {expect: false, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen]}}

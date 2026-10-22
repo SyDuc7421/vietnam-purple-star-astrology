@@ -1,0 +1,89 @@
+# Câu phú về chính tinh ở các cung ngoài Mệnh — Tử Vi Đẩu Số Toàn Thư (bản Vũ Tài Lục). Quy ước như menh.yaml.
+
+- id: duong_xuong_quan_loc
+  text: Thái Dương Văn Xương tại Quan Lộc, hoàng điện triều ban
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 26
+  scope: quan_loc
+  when:
+    palace_has_all: [thai_duong, van_xuong]
+  gloss: Thái Dương cùng Văn Xương ở Quan Lộc chủ sự nghiệp gắn với học vấn, dễ được trọng dụng ở nơi có danh tiếng.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thai_duong, van_xuong]}}
+  - {expect: false, at: ngo, stars: {ngo: [thai_duong], dan: [van_xuong]}}
+
+- id: vu_khuc_thien_di
+  text: Vũ Khúc Thiên Di, cự thương cao cổ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: thien_di
+  when:
+    palace_has: vu_khuc
+  gloss: Vũ Khúc ở Thiên Di chủ ra ngoài làm ăn buôn bán lớn, tài lộc đến từ giao thương và các mối quan hệ bên ngoài.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [vu_khuc, thien_phu]}}
+  - {expect: false, at: ty, stars: {ngo: [vu_khuc]}}
+
+- id: vu_tham_tai_bach
+  text: Vũ Khúc Tham Lang Tài Trạch vị, hoạnh phát tư tài
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: tai_bach
+  when:
+    palace_has_all: [vu_khuc, tham_lang]
+  gloss: Vũ Khúc, Tham Lang ở Tài Bạch chủ tiền bạc có lúc đến nhanh và nhiều; nên biết giữ để không tán nhanh như khi đến.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {suu: [vu_khuc, tham_lang]}}
+  - {expect: false, at: suu, stars: {suu: [vu_khuc]}}
+
+- id: vu_tham_dien_trach
+  text: Vũ Khúc Tham Lang Tài Trạch vị, hoạnh phát tư tài
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  scope: dien_trach
+  when:
+    palace_has_all: [vu_khuc, tham_lang]
+  gloss: Vũ Khúc, Tham Lang ở Điền Trạch chủ có lúc tạo dựng nhà đất, tài sản nhanh và nhiều; nên giữ gìn để bền.
+  status: draft
+  tests:
+  - {expect: true, at: mui, stars: {mui: [vu_khuc, tham_lang]}}
+  - {expect: false, at: mui, stars: {mui: [tham_lang]}}
+
+- id: phu_vu_tai_bach_quyen_loc
+  text: Thiên Phủ Vũ Khúc cư Tài Trạch, cánh kiêm Quyền Lộc phú xa ông
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: tai_bach
+  when:
+    all:
+    - palace_has_all: [thien_phu, vu_khuc]
+    - tam_phuong_has_any: [hoa_quyen, hoa_loc]
+  gloss: Thiên Phủ, Vũ Khúc ở Tài Bạch là hai tài tinh gặp nhau, thêm Hóa Quyền hoặc Hóa Lộc thì tiền của sung túc, giỏi quản lý tài sản.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thien_phu, vu_khuc, hoa_loc]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_phu, vu_khuc]}}
+
+- id: am_khuc_the_cung
+  text: Thái Âm đồng Văn Khúc ư Thê cung, thiềm cung chiết quế
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  scope: phu_the
+  when:
+    palace_has_all: [thai_am, van_khuc]
+  gloss: Thái Âm cùng Văn Khúc ở Phu Thê như lên cung trăng bẻ cành quế, chủ người phối ngẫu thanh nhã, có học, hôn nhân đem lại vinh dự.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, stars: {hoi: [thai_am, van_khuc]}}
+  - {expect: false, at: hoi, stars: {hoi: [thai_am]}}
+
+- id: luong_thien_di_cat
+  text: Thiên Lương gia cát tọa Thiên Di, cự thương cao cổ
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  scope: thien_di
+  when:
+    all:
+    - palace_has: thien_luong
+    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+  gloss: Thiên Lương ở Thiên Di có cát tinh hội chủ ra ngoài gặp nhiều may mắn, hợp buôn bán, giao thương lớn.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thien_luong], dan: [hoa_khoa]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_luong]}}

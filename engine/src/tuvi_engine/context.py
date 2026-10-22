@@ -2,6 +2,7 @@
 
 Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
 KB cắt theo ngân sách ký tự, ưu tiên: chính tinh > cách cục > Tứ Hóa > còn lại.
+Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
 """
 
 import hashlib
@@ -9,6 +10,7 @@ import json
 
 from tuvi_engine.facts import build_facts, tam_phuong_branches
 from tuvi_engine.kb import brightness_group, load_glossary, load_kb
+from tuvi_engine.phu import match_phu
 from tuvi_engine.rules import match_rules
 
 SECTIONS = ("tong_quan", "dai_han_hien_tai", "luu_nien")
@@ -18,6 +20,7 @@ PALACES = (
 )
 KB_BUDGET = 9000  # ký tự
 HOA = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
+MAX_VERSES = 5
 
 
 def chart_hash(chart: dict) -> str:
@@ -128,6 +131,7 @@ def build_context(chart: dict, section: str) -> dict:
         "facts": facts,
         "matches": matches,
         "kb": kb,
+        "verses": match_phu(chart, focus_palace)[:MAX_VERSES] if section not in ("dai_han_hien_tai", "luu_nien") else [],
         "glossary": [g for g in glossary if g["id"] in mentioned],
         "lexicon": [
             {k: g[k] for k in ("id", "kind", "label", "aliases", "forbidden_literal")} for g in glossary

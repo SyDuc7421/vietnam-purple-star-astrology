@@ -74,6 +74,18 @@ export function InterpretationBlock({
           <Skeleton className="h-4 w-2/3" />
         </div>
       )}
+      {state.status === "done" && state.coThu.length > 0 && (
+        <div className="space-y-4 border-t border-wood pt-4">
+          <h4 className="font-serif font-semibold">Cổ thư luận</h4>
+          {state.coThu.map((c) => (
+            <figure key={c.id} className="space-y-2">
+              <blockquote className="border-l-2 border-gilt pl-4 font-serif italic whitespace-pre-line">{c.text}</blockquote>
+              <figcaption className="pl-4 text-caption text-ink-soft">— {c.source}</figcaption>
+              <p className="font-reading text-body">{c.explanation}</p>
+            </figure>
+          ))}
+        </div>
+      )}
       {state.status === "done" && (
         <div className="space-y-1 border-t border-wood pt-3">
           {state.summary && <p className="font-medium">{state.summary}</p>}

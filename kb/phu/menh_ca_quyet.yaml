@@ -1,0 +1,195 @@
+# "Thập nhị cung chư tinh đắc địa hợp cách quyết" — Tử Vi Đẩu Số Toàn Thư, tr. 143–145. Bài quyết bốn câu theo cung an Mệnh.
+# Câu nói tuổi (can năm sinh) giữ nguyên trong text; điều kiện chỉ xét sao và cung, gloss nhắc rằng sách nêu thêm tuổi hợp.
+# Chỉ lấy các bài có sao và vị trí khớp được với bảng an sao; bài phá cách nặng lời (yểu chiết…) không đưa vào.
+
+- id: quyet_menh_ty
+  text: |-
+    Tí cung Tham Lang Sát Âm tinh
+    Cơ Lương tương củng phúc phi khinh
+    Canh Tân Ất Quý sinh nhân mỹ
+    Nhất sinh phú quý túc phong vinh
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 143
+  scope: menh
+  when:
+    all:
+    - branch_in: [ty]
+    - palace_has_any: [tham_lang, that_sat, thai_am]
+  gloss: Mệnh ở Tý có Tham Lang, Thất Sát hoặc Thái Âm, thêm Thiên Cơ, Thiên Lương củng chiếu thì phúc không nhỏ; sách cho rằng người tuổi Canh, Tân, Ất, Quý hợp cách hơn cả.
+  status: draft
+  tests:
+  - {expect: true, at: ty, stars: {ty: [thai_am, thien_dong]}}
+  - {expect: false, at: ty, stars: {ty: [tu_vi]}}
+
+- id: quyet_menh_suu
+  text: |-
+    Sửu cung lập mệnh Nhật Nguyệt triều
+    Bính Tuất sinh nhân phúc lộc nghiêu
+    Chính tọa bình thường trung cục luận
+    Đối chiếu phú quý họa giai tiêu
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 143
+  scope: menh
+  when:
+    all:
+    - branch_in: [suu]
+    - any:
+      - palace_has_all: [thai_duong, thai_am]
+      - all:
+        - doi_cung_has_any: [thai_duong]
+        - doi_cung_has_any: [thai_am]
+  gloss: Mệnh ở Sửu có Thái Dương, Thái Âm thì Nhật Nguyệt ngồi ngay tại Mệnh chỉ là cách trung bình, còn nếu từ Mùi chiếu sang thì đẹp hơn, giàu sang mà ít tai họa.
+  status: draft
+  tests:
+  - {expect: true, at: suu, stars: {mui: [thai_duong, thai_am]}}
+  - {expect: false, at: suu, stars: {suu: [thai_duong], ti: [thai_am]}}
+
+- id: quyet_menh_dan
+  text: |-
+    Dần cung Cự Nhật túc phong long
+    Thất Sát Thiên Lương bách sự thông
+    Thân Tị Canh nhân giai vi cát
+    Nam tử vi quan nữ thụ phong
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 143–144
+  scope: menh
+  when:
+    all:
+    - branch_in: [dan]
+    - any:
+      - palace_has_all: [cu_mon, thai_duong]
+      - palace_has_any: [that_sat, thien_luong]
+  gloss: Mệnh ở Dần có Cự Môn, Thái Dương, hoặc Thất Sát, hoặc Thiên Lương thì mọi việc dễ thông suốt, có địa vị; sách nêu người tuổi Thân, Tỵ, Canh là hợp nhất.
+  status: draft
+  tests:
+  - {expect: true, at: dan, stars: {dan: [that_sat]}}
+  - {expect: false, at: dan, stars: {dan: [cu_mon]}}
+
+- id: quyet_menh_mao
+  text: |-
+    Mão cung Cơ Cự Vũ Khúc phùng
+    Tân Ất sinh nhân phúc khí long
+    Nam tử đương vi mi lẫm lộc
+    Nữ nhân hưởng phúc thụ bao phong
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 144
+  scope: menh
+  when:
+    all:
+    - branch_in: [mao]
+    - any:
+      - palace_has_all: [thien_co, cu_mon]
+      - palace_has: vu_khuc
+  gloss: Mệnh ở Mão có Thiên Cơ, Cự Môn hoặc Vũ Khúc là cách tốt, phúc lộc đầy đủ; sách nêu người tuổi Tân, Ất hợp cách hơn cả.
+  status: draft
+  tests:
+  - {expect: true, at: mao, stars: {mao: [thien_co, cu_mon]}}
+  - {expect: false, at: dau, stars: {dau: [thien_co, cu_mon]}}
+
+- id: quyet_menh_thin_tuat
+  text: |-
+    Thìn vị Cơ Lương tọa Mệnh cung
+    Thiên Phủ Tuất địa tối doanh phong
+    Yêu kim y tử chân vinh hiển
+    Phú hoa quý huy trực đáo chung
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 144
+  scope: menh
+  when:
+    any:
+    - all:
+      - branch_in: [thin]
+      - palace_has_all: [thien_co, thien_luong]
+    - all:
+      - branch_in: [tuat]
+      - palace_has: thien_phu
+  gloss: Mệnh ở Thìn có Thiên Cơ, Thiên Lương, hoặc Mệnh ở Tuất có Thiên Phủ thì sung túc, vinh hiển, phú quý bền đến cuối đời.
+  status: draft
+  tests:
+  - {expect: true, at: tuat, stars: {tuat: [thien_phu, liem_trinh]}}
+  - {expect: false, at: thin, stars: {thin: [thien_phu, liem_trinh]}}
+
+- id: quyet_menh_ti
+  text: |-
+    Tị vị Thiên Cơ Thiên Tướng lâm
+    Tử Phủ triều viên phúc cánh thâm
+    Mậu Tân Nhâm Bính giai vi quý
+    Nhất sinh thuận toại thiểu tai xâm
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 144
+  scope: menh
+  when:
+    all:
+    - branch_in: [ti]
+    - palace_has_any: [thien_co, thien_tuong, tu_vi]
+  gloss: Mệnh ở Tỵ có Thiên Cơ, Thiên Tướng, hoặc Tử Vi với Thiên Phủ chiếu về thì phúc dày, một đời thuận lợi, ít tai ương; sách nêu tuổi Mậu, Tân, Nhâm, Bính hợp nhất.
+  status: draft
+  tests:
+  - {expect: true, at: ti, stars: {ti: [tu_vi, that_sat]}}
+  - {expect: false, at: ti, stars: {ti: [thai_duong]}}
+
+- id: quyet_menh_ngo
+  text: |-
+    Ngọ cung Tử Vi Thái Dương đồng
+    Thiên Cơ Phá Sát hỉ tương phùng
+    Giáp Đinh Kỷ Quý nhân sinh phúc
+    Nhất thế phong quang bổng lộc phong
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 144
+  scope: menh
+  when:
+    all:
+    - branch_in: [ngo]
+    - palace_has_any: [tu_vi, thai_duong, thien_co, pha_quan, that_sat]
+  gloss: Mệnh ở Ngọ có Tử Vi, Thái Dương, Thiên Cơ, Phá Quân hoặc Thất Sát đều là đắc địa, một đời vẻ vang, bổng lộc dồi dào; sách nêu tuổi Giáp, Đinh, Kỷ, Quý hợp nhất.
+  status: draft
+  tests:
+  - {expect: true, at: ngo, stars: {ngo: [thai_duong]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_dong, thai_am]}}
+
+- id: quyet_menh_than
+  text: |-
+    Thân cung Tử Đế Trinh Lương đồng
+    Vũ Khúc Cự Môn hỉ tương phùng
+    Giáp Canh Quý nhân như đắc hỉ
+    Nhất sinh phú quý sính anh hùng
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 145
+  scope: menh
+  when:
+    all:
+    - branch_in: [than]
+    - palace_has_any: [tu_vi, liem_trinh, thien_luong, vu_khuc, cu_mon]
+  gloss: Mệnh ở Thân có Tử Vi, Liêm Trinh, Thiên Lương, Vũ Khúc hoặc Cự Môn thì phú quý, có đất dụng võ cho chí lớn; sách nêu tuổi Giáp, Canh, Quý hợp nhất.
+  status: draft
+  tests:
+  - {expect: true, at: than, stars: {than: [cu_mon, thai_duong]}}
+  - {expect: false, at: than, stars: {than: [that_sat]}}
+
+- id: quyet_menh_dau
+  text: |-
+    Dậu cung tối hỉ Thái Âm phùng
+    Cự Nhật hựu phùng đương diện xung
+    Tân Ất sinh nhân vi quý cách
+    Nhất sinh phúc lộc vĩnh hanh thông
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 145
+  scope: menh
+  when:
+    all:
+    - branch_in: [dau]
+    - palace_has: thai_am
+  gloss: Thái Âm ở Dậu là trăng đã lên, sáng sủa và thuận lợi, chủ phúc lộc hanh thông lâu dài; sách nêu tuổi Tân, Ất là quý cách.
+  status: draft
+  tests:
+  - {expect: true, at: dau, stars: {dau: [thai_am]}}
+  - {expect: false, at: mao, stars: {mao: [thai_am]}}
+
+- id: quyet_menh_hoi
+  text: |-
+    Hợi cung tối hỉ Thái Âm phùng
+    Nhược nhân tri thử phúc lộc long
+    Nam nữ phùng chi giai xứng ý
+    Phú quý vinh hoa trực đáo chung
+  source: Tử Vi Đẩu Số Toàn Thư, tr. 145
+  scope: menh
+  when:
+    all:
+    - branch_in: [hoi]
+    - palace_has: thai_am
+  gloss: Thái Âm ở Hợi là vị trí đẹp nhất của sao này, nam hay nữ gặp đều được như ý, phú quý vinh hoa bền lâu.
+  status: draft
+  tests:
+  - {expect: true, at: hoi, stars: {hoi: [thai_am]}}
+  - {expect: false, at: ti, stars: {ti: [thai_am]}}

@@ -3,7 +3,7 @@
 Nội dung ở <repo>/kb/ (Markdown + front-matter), đổi bằng biến môi trường TUVI_KB_DIR.
 Key: <sao>.<cung>.<nhóm đắc tính> · sao.<sao> · cung.<cung> · cach.<id>[.<ghi chú>]
 (sao.* / cung.* có tiền tố vì "phuc_duc" vừa là sao vừa là cung.)
-kb_version = hash nội dung toàn bộ entry + glossary.
+kb_version = hash nội dung toàn bộ entry + glossary + câu phú (phu/*.yaml).
 """
 
 import hashlib
@@ -53,6 +53,8 @@ def load_kb() -> tuple[dict[str, dict], str]:
         if entry["key"] in entries:
             raise ValueError(f"{path}: key trùng {entry['key']}")
         entries[entry["key"]] = entry
+    for path in sorted(root.glob("phu/*.yaml")):
+        digest.update(str(path.relative_to(root)).encode() + b"\0" + path.read_bytes())
     digest.update((root / "glossary.yaml").read_bytes())
     return entries, digest.hexdigest()[:12]
 

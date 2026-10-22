@@ -1,17 +1,18 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import type { InterpretEvent, OutputSource, Paragraph, SectionId } from "@/lib/interpret/types";
+import type { CoThu, InterpretEvent, OutputSource, Paragraph, SectionId } from "@/lib/interpret/types";
 
 export type InterpretState = {
   status: "idle" | "loading" | "validating" | "done" | "error";
   paragraphs: Paragraph[];
   summary: string | null;
+  coThu: CoThu[];
   source: OutputSource | null;
   error: string | null;
 };
 
-const IDLE: InterpretState = { status: "idle", paragraphs: [], summary: null, source: null, error: null };
+const IDLE: InterpretState = { status: "idle", paragraphs: [], summary: null, coThu: [], source: null, error: null };
 
 // Đọc luồng SSE "event: …\ndata: …\n\n" từ POST /api/interpret
 async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
@@ -54,7 +55,8 @@ export function useInterpretation(input: string, section: SectionId) {
       for await (const e of readEvents(res)) {
         if (e.event === "validating") setState((s) => ({ ...s, status: "validating", paragraphs: [] }));
         if (e.event === "paragraph") setState((s) => ({ ...s, status: "loading", paragraphs: [...s.paragraphs, e.data.paragraph] }));
-        if (e.event === "section_done") setState((s) => ({ ...s, status: "done", summary: e.data.summary_one_line, source: e.data.source }));
+        if (e.event === "section_done")
+          setState((s) => ({ ...s, status: "done", summary: e.data.summary_one_line, coThu: e.data.co_thu, source: e.data.source }));
         if (e.event === "error") setState((s) => ({ ...s, status: "error", error: e.data.message }));
       }
     } catch (err) {

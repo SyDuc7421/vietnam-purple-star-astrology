@@ -3,7 +3,7 @@ import { cacheKey, cacheStore } from "./cache";
 import { fallbackOutput } from "./fallback";
 import { complete, llmConfig, type Message } from "./llm";
 import { buildUserPrompt, OUTPUT_SCHEMA, retryPrompt, SYSTEM_PROMPT } from "./prompt";
-import type { InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
+import type { CoThu, InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
 import { normalizeTerms, validateOutput } from "./validate";
 
 const MAX_RETRIES = 2;
@@ -25,9 +25,16 @@ export function defaultDeps(allowCall: () => boolean): Deps {
   };
 }
 
+// Nguyên văn câu phú luôn lấy từ KB theo verse_id, model chỉ viết lời giải
+const coThu = (ctx: InterpretContext, out: SectionOutput): CoThu[] =>
+  (out.co_thu ?? []).flatMap((n) => {
+    const v = ctx.verses.find((v) => v.id === n.verse_id);
+    return v ? [{ id: v.id, text: v.text, source: v.source, explanation: n.explanation }] : [];
+  });
+
 function* emit(ctx: InterpretContext, out: SectionOutput, source: OutputSource): Generator<InterpretEvent> {
   for (const [index, paragraph] of out.paragraphs.entries()) yield { event: "paragraph", data: { index, paragraph } };
-  yield { event: "section_done", data: { section: ctx.section, summary_one_line: out.summary_one_line, source } };
+  yield { event: "section_done", data: { section: ctx.section, summary_one_line: out.summary_one_line, co_thu: coThu(ctx, out), source } };
 }
 
 function parse(raw: string): SectionOutput | null {
@@ -70,6 +77,7 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
       const normalized = {
         ...out,
         paragraphs: out.paragraphs.map((p) => ({ ...p, text: normalizeTerms(p.text, ctx.lexicon) })),
+        co_thu: out.co_thu.map((n) => ({ ...n, explanation: normalizeTerms(n.explanation, ctx.lexicon) })),
       };
       await deps.cache.set(key, ctx.section, normalized, { ...ctx.versions, model: deps.model }).catch((e) => {
         console.warn(`[interpret] ${key.slice(0, 12)}: không ghi được cache`, (e as Error).message);
