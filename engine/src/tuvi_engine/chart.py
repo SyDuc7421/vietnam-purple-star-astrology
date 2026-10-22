@@ -24,6 +24,7 @@ from lasotuvi.Lich_HND import jdFromDate
 from tuvi_engine import ENGINE_VERSION
 from tuvi_engine.normalize import ChartInput, normalize
 from tuvi_engine.stars import (
+    BRIGHTNESS_BOOK,
     BRIGHTNESS_EXTRA,
     HAM_NGOAI_DAC,
     CHINH_TINH,
@@ -152,7 +153,8 @@ def build_chart(inp: ChartInput) -> dict:
                 "polarity": _polarity(sid, s["saoLoai"]),
             }
             brightness = (
-                BRIGHTNESS.get(s["saoDacTinh"])
+                BRIGHTNESS_BOOK.get(sid, {}).get(b)
+                or BRIGHTNESS.get(s["saoDacTinh"])
                 or BRIGHTNESS_EXTRA.get(sid, {}).get(b)
                 or ("H" if sid in HAM_NGOAI_DAC else None)
             )

@@ -1,0 +1,28 @@
+# 008 — Đắc tính chính tinh theo Tử Vi Đẩu Số Toàn Thư ở ranh giới hãm (P19)
+
+- Trạng thái: **đã chốt** · 2026-10-23
+
+## Bối cảnh
+Engine lấy đắc tính chính tinh từ bảng lasotuvi, đã khớp lá số tuvidaiviet (docs/decisions/005, 007). Đợt review nội dung đối chiếu bảng này với danh sách miếu/vượng/bình/hãm ở phần phú từng sao trong Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch, part-02): 35 ô lệch bậc (tốt M,V · giữa Đ,B · hãm H) trên 14 chính tinh. Phần lớn lệch giữa tốt và giữa; ảnh hưởng luận giải nhiều nhất là ô lệch qua ranh giới hãm, vì chọn đoạn KB nhóm `ham` và đổi giọng luận.
+
+Sách không đủ làm chuẩn toàn bộ: không có lá số mẫu; khoảng 26 ô không nêu; vài dòng lỗi chuyển mã hoặc tự mâu thuẫn; gần như không có bậc "đắc".
+
+## Quyết định
+Giữ bảng lasotuvi/tuvidaiviet làm nền. Chỉ đè các ô sách nói rõ và lệch ở ranh giới hãm (`BRIGHTNESS_BOOK` trong `engine/src/tuvi_engine/stars.py`, ưu tiên trên bảng lasotuvi):
+
+| Sao | Cung | tuvidaiviet | Theo sách | Nguồn |
+|---|---|---|---|---|
+| Tham Lang | Tý, Ngọ | hãm | vượng | tr. 32 "vượng địa Tí, Ngọ" (danh sách hãm ghi "Tí" lần nữa — đọc là Tị, lỗi chuyển mã) |
+| Vũ Khúc | Tỵ, Hợi | hãm | bình | tr. 27 "bình thường Tị Hợi" |
+| Thiên Cơ | Sửu, Mùi | đắc | hãm | tr. 24, lời giải bài ca Ngọc Thiềm: "hãm địa là Sửu, Mùi" |
+| Thiên Cơ | Hợi | hãm | bình | tr. 24: "Bình thường Tị Hợi" |
+
+**Không đổi:**
+- Thất Sát ở Mão, Dậu (engine hãm, phú ghi "vô hãm"): sách tự mâu thuẫn — lời chú cùng trang nói Trần Đoàn có nêu hãm địa. Giữ engine.
+- Các ô lệch giữa tốt và giữa (vd Tử Vi Tý: sách vượng, engine bình; Thiên Phủ Thân: sách bình, engine miếu; Liêm Trinh Thìn Tuất: sách bình, engine miếu).
+- Ô sách không nêu.
+- Đắc tính phụ tinh (sách có bảng riêng cho Văn Xương, Văn Khúc, Đà La… — chưa đối chiếu).
+
+## Hệ quả
+- Golden test vẫn so với tuvidaiviet, riêng đắc tính các ô trong `BRIGHTNESS_BOOK` lấy theo bảng này (`tests/test_golden.py`). Bộ golden có đủ 7 ô (18 lần xuất hiện). `tests/test_chart.py::test_dac_tinh_theo_sach` kiểm bảng có hiệu lực.
+- KB, rule, câu phú không đổi nội dung; entry KB được chọn theo đắc tính mới (vd Tham Lang Tý Ngọ dùng nhóm `mieu_vuong`).

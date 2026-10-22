@@ -95,6 +95,14 @@ BRIGHTNESS_EXTRA: dict[str, dict[str, str]] = {
                  "than": "D", "dau": "H", "tuat": "V", "hoi": "B"},
 }
 
+# Đắc tính chính tinh theo Tử Vi Đẩu Số Toàn Thư ở các ô lệch tuvidaiviet tại ranh giới hãm,
+# ưu tiên trên bảng lasotuvi (docs/decisions/008). Golden test đổi giá trị nguồn theo bảng này.
+BRIGHTNESS_BOOK: dict[str, dict[str, str]] = {
+    "tham_lang": {"ty": "V", "ngo": "V"},  # tr. 32: vượng Tý Ngọ
+    "vu_khuc": {"ti": "B", "hoi": "B"},  # tr. 27: bình thường Tị Hợi
+    "thien_co": {"suu": "H", "mui": "H", "hoi": "B"},  # tr. 24: hãm Sửu Mùi, bình Tị Hợi
+}
+
 # Sao chỉ có đắc/hãm: ngoài các ô "Đ" trong bảng lasotuvi thì là hãm. Suy ra từ lá số
 # tham chiếu (mỗi sao có ≥ 1 ô hãm quan sát được, chưa có ô trống nào). Thiên Hình
 # KHÔNG theo quy tắc này (tham chiếu để trống ở Thìn, Hợi).

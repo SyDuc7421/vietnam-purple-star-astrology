@@ -102,3 +102,19 @@ def test_e1_ngu_hanh_theo_da_so_nguon():
         for s in p["stars"]:
             if s["id"] in expected:
                 assert s["element"] == expected[s["id"]], s
+
+
+def test_dac_tinh_theo_sach():
+    # docs/decisions/008: các ô trong BRIGHTNESS_BOOK đè bảng lasotuvi
+    from tuvi_engine.stars import BRIGHTNESS_BOOK
+
+    want = {(sid, b): v for sid, cells in BRIGHTNESS_BOOK.items() for b, v in cells.items()}
+    seen = {}
+    for month in range(1, 13):
+        for hour in range(12):
+            chart = build_chart(ChartInput(dob=date(1990, month, 15), hour=hour, gender="male", view_year=2026))
+            for p in chart["palaces"]:
+                for s in p["stars"]:
+                    if (s["id"], p["branch"]) in want and not s.get("luu"):
+                        seen[(s["id"], p["branch"])] = s["brightness"]
+    assert seen == want
