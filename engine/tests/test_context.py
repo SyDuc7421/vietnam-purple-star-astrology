@@ -78,3 +78,13 @@ def test_la_so_co_sat_tinh_hoi(section):
     ids = {g["id"] for g in ctx["glossary"]}
     for f in sat:
         assert {s["star"] for s in f["stars"]} <= ids
+
+
+def test_kb_co_phu_tinh_dong_cung_truoc(chart):
+    ctx = build_context(chart, "tong_quan")
+    keys = [e["key"] for e in ctx["kb"]]
+    phu = [k for k in keys if k.startswith("sao.") and k != "sao.that_sat"]
+    # Mệnh Thân có Hữu Bật, Thiên Mã đồng cung → có KB, xếp trước phụ tinh ở cung khác
+    assert {"sao.huu_bat", "sao.thien_ma"} <= set(phu)
+    assert phu.index("sao.huu_bat") < 3
+    assert sum(len(e["body"]) for e in ctx["kb"]) <= KB_BUDGET

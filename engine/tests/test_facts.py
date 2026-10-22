@@ -70,3 +70,24 @@ def test_han_dai_han_tieu_han():
 
 def test_than_cu():
     assert (FACTS["f.than_cu"]["palace"], FACTS["f.than_cu"]["branch"]) == ("quan_loc", "ty")
+
+
+def test_group_phu_tinh():
+    from tuvi_engine.facts import STAR_GROUP
+    from tuvi_engine.stars import STAR_ID
+
+    assert set(STAR_GROUP) <= set(STAR_ID.values())
+    chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
+    by_id = {f["id"]: f for f in build_facts(chart)["facts"]}
+    assert by_id["f.menh.that_sat"]["group"] == "chinh"
+    assert by_id["f.menh.huu_bat"]["group"] == "luc_cat"
+    assert by_id["f.menh.thien_ma"]["group"] == "loc_ma"
+
+
+def test_phu_tinh_quanh_cung():
+    chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
+    f = next(f for f in build_facts(chart)["facts"] if f["id"] == "f.menh.phu_tinh")
+    assert [c["star"] for c in f["chinh"]] == ["that_sat"] and f["chinh"][0]["brightness"] == "M"
+    assert "huu_bat" in f["dong_cung"]["luc_cat"] and "thien_ma" in f["dong_cung"]["loc_ma"]
+    assert "loc_ton" in f["xung_chieu"]["loc_ma"]
+    assert "khac" not in f["xung_chieu"] and "khac" not in f["tam_hop"]

@@ -1,6 +1,6 @@
 """[3] facts: Chart → FactSheet (SPEC §6.1). Pure function; mỗi fact có id ổn định để AI trích dẫn.
 
-Id: f.<cung>.<sao>[.luu] · f.<cung>.tam_phuong · f.<cung>.sat_hoi · f.<cung>.giap · f.<cung>.vcd
+Id: f.<cung>.<sao>[.luu] · f.<cung>.tam_phuong · f.<cung>.sat_hoi · f.<cung>.giap · f.<cung>.vcd · f.<cung>.phu_tinh
     f.<cung>.tuan · f.<cung>.triet · f.tu_hoa.<loc|quyen|khoa|ky> · f.han.dai_han_hien_tai
     f.han.tieu_han · f.than_cu
 """
@@ -9,6 +9,25 @@ from tuvi_engine.chart import BRANCHES
 
 SAT_TINH = ("kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh")
 HOA = {"hoa_loc": "loc", "hoa_quyen": "quyen", "hoa_khoa": "khoa", "hoa_ky": "ky"}
+# Nhóm phụ tinh để luận tác động lên chính tinh (fact star_in_palace.group); sao không có trong bảng → "khac"
+STAR_GROUP = {
+    **dict.fromkeys(("ta_phu", "huu_bat", "van_xuong", "van_khuc", "thien_khoi", "thien_viet"), "luc_cat"),
+    **dict.fromkeys(SAT_TINH, "luc_sat"),
+    **dict.fromkeys(("loc_ton", "thien_ma"), "loc_ma"),
+    **dict.fromkeys(HOA, "tu_hoa"),
+    **dict.fromkeys(("dao_hoa", "hong_loan", "thien_hy", "thien_dieu"), "dao_hoa"),
+    **dict.fromkeys(
+        ("thien_hinh", "thien_khoc", "thien_hu", "dai_hao", "tieu_hao", "tang_mon", "bach_ho", "kiep_sat",
+         "pha_toai", "co_than", "qua_tu", "thien_la", "dia_vong", "luu_ha", "thien_khong"),
+        "hinh_hao",
+    ),
+    **dict.fromkeys(
+        ("long_tri", "phuong_cac", "tam_thai", "bat_toa", "an_quang", "thien_quy", "thien_quan", "thien_phuc",
+         "thien_duc", "nguyet_duc", "giai_than", "thien_giai", "dia_giai", "quoc_an", "thai_phu", "phong_cao",
+         "thien_tho", "thien_tai", "thien_y", "hoa_cai"),
+        "cat_phu",
+    ),
+}
 # Cặp sao giáp cung (mỗi bên một sao)
 GIAP_PAIRS = {
     "ta_huu": ("ta_phu", "huu_bat"),
@@ -19,6 +38,10 @@ GIAP_PAIRS = {
     "hoa_linh": ("hoa_tinh", "linh_tinh"),
     "nhat_nguyet": ("thai_duong", "thai_am"),
 }
+
+
+def star_group(star: dict) -> str:
+    return "chinh" if star["kind"] == "chinh" else STAR_GROUP.get(star["id"], "khac")
 
 
 def shift(branch: str, n: int) -> str:
@@ -54,6 +77,7 @@ def build_facts(chart: dict) -> dict:
                     "branch": b,
                     "star": s["id"],
                     "kind": s["kind"],
+                    "group": star_group(s),
                     "brightness": s.get("brightness"),
                     "polarity": s["polarity"],
                     "luu": bool(s.get("luu")),
@@ -113,6 +137,37 @@ def build_facts(chart: dict) -> dict:
                     "stars": [s["id"] for s in borrowed["stars"] if s["kind"] == "chinh"],
                 }
             )
+
+        # Phụ tinh quanh cung theo vị trí và nhóm, kèm chính tinh (Vô Chính Diệu thì mượn xung chiếu),
+        # để luận phụ tinh tác động lên chính tinh. Nhóm "khac" chỉ tính khi đồng cung.
+        def phu(branches: list[str], with_khac: bool) -> dict[str, list[str]]:
+            out: dict[str, list[str]] = {}
+            for g in branches:
+                for st in by_branch[g]["stars"]:
+                    grp = star_group(st)
+                    if st.get("luu") or grp == "chinh" or (grp == "khac" and not with_khac):
+                        continue
+                    out.setdefault(grp, []).append(st["id"])
+            return out
+
+        host = p if any(s["kind"] == "chinh" for s in p["stars"]) else by_branch[xung]
+        facts.append(
+            {
+                "id": f"f.{name}.phu_tinh",
+                "type": "phu_tinh",
+                "palace": name,
+                "branch": b,
+                "chinh": [
+                    {"star": s["id"], "brightness": s.get("brightness"), **ref(host["branch"])}
+                    for s in host["stars"]
+                    if s["kind"] == "chinh" and not s.get("luu")
+                ],
+                "dong_cung": phu([b], True),
+                "xung_chieu": phu([xung], False),
+                "tam_hop": phu([th1, th2], False),
+                "giap": phu([shift(b, -1), shift(b, 1)], False),
+            }
+        )
 
         for kind in ("tuan", "triet"):
             if b in tb[kind]:

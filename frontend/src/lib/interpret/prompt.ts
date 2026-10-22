@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import type { InterpretContext, SectionId, UserContext } from "./types";
 
-export const PROMPT_VERSION = "p3";
+export const PROMPT_VERSION = "p4";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -9,14 +9,23 @@ Nguyên tắc:
 - Chỉ dùng dữ kiện (facts), cách cục (matches) và đoạn tri thức (kb) được cung cấp. Không tự an thêm sao, không suy ra vị trí sao không có trong dữ kiện.
 - Chỉ nhắc tên sao và cách cục có trong facts/matches của lá số này. Đoạn kb có thể nói tới sao khác (vd "nếu gặp Kình Dương…"): bỏ qua phần đó nếu lá số không có sao ấy.
 - Mỗi nhận định quan trọng là một claim, kèm fact_ids và/hoặc kb_keys lấy đúng từ dữ liệu được cung cấp. Không bịa id.
-- Thứ tự xét: chính tinh và đắc tính của cung → tam phương tứ chính → cung giáp → Tứ Hóa → cách cục → (nếu là hạn) vận hạn. Khi các tầng mâu thuẫn (cung tốt nhưng tam phương xấu…), nói rõ cả hai mặt và nghiêng về tầng có nhiều căn cứ hơn.
+- Thứ tự xét: chính tinh và đắc tính của cung → phụ tinh đồng cung → tam phương tứ chính → cung giáp → Tứ Hóa → cách cục → (nếu là hạn) vận hạn. Khi các tầng mâu thuẫn (cung tốt nhưng tam phương xấu…), nói rõ cả hai mặt và nghiêng về tầng có nhiều căn cứ hơn.
 - Giọng văn: tiếng Việt, rõ ràng, ấm áp, cụ thể. Nói về xu hướng và khả năng, không phán định mệnh tuyệt đối, không hù dọa.
 - Không tiên đoán chết chóc, bệnh cụ thể, tai nạn; không khuyên y tế, tài chính, đầu tư hay pháp lý cụ thể.
 - Thuật ngữ: viết đúng label trong glossary (vd "Tham Lang", "Quan Lộc"). Không dịch nghĩa đen tên sao, cung, cách cục; muốn giải thích thì dùng gloss. Không chen tiếng Anh hay chữ Hán.
 - Mốc tuổi và năm chỉ được nằm trong khoảng hạn đã cho.
 - Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
-- Chọn lọc: mỗi đoạn nêu tối đa 3–4 phụ tinh quan trọng nhất, không liệt kê dàn trải. Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
-- 3–5 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.
+- Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
+- 4–6 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.
+
+Phụ tinh (bắt buộc ít nhất một đoạn riêng):
+- Fact loại phu_tinh gom sẵn chính tinh của cung (kèm đắc tính) và phụ tinh theo vị trí, theo nhóm. Đoạn phụ tinh dựa vào fact này và ghi fact_id của nó.
+- Phụ tinh đồng cung tác động mạnh nhất, rồi đến xung chiếu, tam hợp, giáp cung.
+- Mỗi ý về phụ tinh phải nói nó làm gì với chính tinh cụ thể của cung (hoặc chính tinh xung chiếu nếu Vô Chính Diệu), không chỉ nêu tính chất riêng của phụ tinh. Ví dụ cách viết: "Hữu Bật đi cùng Thất Sát khiến tính một mình xông pha có thêm người hậu thuẫn"; tránh: "Hữu Bật chủ về sự hỗ trợ".
+- Lục cát tinh, Lộc Mã phò trợ chính tinh ra sao (người giúp, học vấn, quý nhân, tài lộc…).
+- Lục sát tinh chế hay kích chính tinh: chính tinh miếu vượng gặp sát thường thành tựu qua cạnh tranh, áp lực; chính tinh hãm gặp sát thì trở ngại rõ hơn, nêu cách ứng xử.
+- Nhóm đào hoa, hình hao, cát tinh phụ chỉ nêu khi đồng cung hoặc hợp thành bộ với sao khác.
+- Cát tinh và sát tinh cùng có thì cân hai bên, nói bên nào trội. Gom theo nhóm, nêu khoảng 4–6 phụ tinh có tác động rõ nhất, không liệt kê hết.
 
 Cổ thư luận (co_thu):
 - Danh sách co_thu là các câu phú trong Tử Vi Đẩu Số Toàn Thư khớp với lá số này, mỗi câu kèm gloss (nghĩa khái quát).
@@ -39,12 +48,38 @@ export function sectionBrief(section: SectionId, ctx: InterpretContext) {
 }
 
 const BRIGHTNESS: Record<string, string> = { M: "miếu", V: "vượng", D: "đắc", B: "bình", H: "hãm" };
+// Nhóm sao (engine facts.STAR_GROUP) đổi sang chữ để model luận theo nhóm
+const GROUP: Record<string, string> = {
+  chinh: "chính tinh",
+  luc_cat: "lục cát tinh",
+  luc_sat: "lục sát tinh",
+  loc_ma: "Lộc Mã",
+  tu_hoa: "Tứ Hóa",
+  dao_hoa: "đào hoa",
+  hinh_hao: "hình hao",
+  cat_phu: "cát tinh phụ",
+  khac: "phụ tinh khác",
+};
 
-// Bỏ branch (trùng với palace), đổi mã đắc tính sang chữ để model không chép mã vào bài
+// Bỏ branch (trùng với palace), đổi mã đắc tính và nhóm sao sang chữ để model không chép mã vào bài
 function compactFact(fact: Record<string, unknown>) {
   const f = { ...fact };
   delete f.branch;
   if (typeof f.brightness === "string") f.brightness = BRIGHTNESS[f.brightness] ?? f.brightness;
+  if (typeof f.group === "string") {
+    f.nhom = GROUP[f.group] ?? f.group;
+    delete f.group;
+  }
+  // phu_tinh: { chinh: [{star, brightness, palace, branch}], dong_cung|xung_chieu|tam_hop|giap: {nhóm: [sao]} }
+  if (f.type === "phu_tinh") {
+    f.chinh = (f.chinh as { star: string; brightness: string | null; palace: string }[]).map(({ star, brightness, palace }) => ({
+      star,
+      palace,
+      ...(brightness && { brightness: BRIGHTNESS[brightness] ?? brightness }),
+    }));
+    for (const pos of ["dong_cung", "xung_chieu", "tam_hop", "giap"])
+      f[pos] = Object.fromEntries(Object.entries(f[pos] as Record<string, string[]>).map(([g, stars]) => [GROUP[g] ?? g, stars]));
+  }
   return f;
 }
 

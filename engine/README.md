@@ -17,7 +17,7 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 ## FactSheet và cách cục (M3)
 
-- `tuvi_engine/facts.py`: `Chart → FactSheet` (SPEC §6.1). Id ổn định: `f.<cung>.<sao>[.luu]`, `f.<cung>.tam_phuong|sat_hoi|giap|vcd|tuan|triet`, `f.tu_hoa.<loc|quyen|khoa|ky>`, `f.han.dai_han_hien_tai|tieu_han`, `f.than_cu`.
+- `tuvi_engine/facts.py`: `Chart → FactSheet` (SPEC §6.1). Id ổn định: `f.<cung>.<sao>[.luu]`, `f.<cung>.tam_phuong|sat_hoi|giap|vcd|tuan|triet|phu_tinh` (`phu_tinh`: chính tinh của cung + phụ tinh theo vị trí đồng cung/xung chiếu/tam hợp/giáp và nhóm `facts.STAR_GROUP`; fact sao có `group`), `f.tu_hoa.<loc|quyen|khoa|ky>`, `f.han.dai_han_hien_tai|tieu_han`, `f.than_cu`.
 - `tuvi_engine/rules/*.yaml`: 30 cách cục (SPEC §6.2), `status: draft`. Primitive và cú pháp ở docstring `tuvi_engine/rules.py`. Test dương/âm khai báo trong từng file (`tests:`), chạy bởi `tests/test_rules.py`.
 - `rules_version` = hash nội dung các file rule; `POST /v1/facts` trả FactSheet + `matches` (RuleMatch: `rule_id`, `palace`, `effects`, `evidence_fact_ids`).
 
@@ -27,7 +27,7 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 ## Context luận giải AI (M5)
 
-`tuvi_engine/context.py`, `POST /v1/context` (input lá số + `section`: `tong_quan` · `cung.<cung>` · `dai_han_hien_tai` · `luu_nien`): facts và cách cục của cung trọng tâm + tam phương, đoạn KB theo ưu tiên (chính tinh > cách cục > Tứ Hóa > còn lại, tối đa ~9000 ký tự), câu phú cổ thư khớp cung trọng tâm (`verses`, chỉ `tong_quan` và `cung.<cung>`, `tuvi_engine/phu.py`, nội dung `../kb/phu/`), glossary của thuật ngữ liên quan, `lexicon` (toàn bộ glossary cho validator), khoảng tuổi/năm hợp lệ, `chart_hash` và các version cho cache key (SPEC §7.2, §7.6). Prompt, gọi model, validator, cache ở `frontend/src/lib/interpret/`.
+`tuvi_engine/context.py`, `POST /v1/context` (input lá số + `section`: `tong_quan` · `cung.<cung>` · `dai_han_hien_tai` · `luu_nien`): facts và cách cục của cung trọng tâm + tam phương, đoạn KB theo ưu tiên (chính tinh > cách cục > Tứ Hóa > cung, sao chính > tối đa 10 phụ tinh xếp theo vị trí + nhóm, tối đa ~9000 ký tự), câu phú cổ thư khớp cung trọng tâm (`verses`, chỉ `tong_quan` và `cung.<cung>`, `tuvi_engine/phu.py`, nội dung `../kb/phu/`), glossary của thuật ngữ liên quan, `lexicon` (toàn bộ glossary cho validator), khoảng tuổi/năm hợp lệ, `chart_hash` và các version cho cache key (SPEC §7.2, §7.6). Prompt, gọi model, validator, cache ở `frontend/src/lib/interpret/`.
 
 ## Patch so với lasotuvi gốc
 

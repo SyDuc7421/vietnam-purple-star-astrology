@@ -3,20 +3,42 @@ import { buildUserPrompt } from "./prompt";
 import type { InterpretContext } from "./types";
 
 describe("buildUserPrompt", () => {
-  it("đổi mã đắc tính sang chữ, bỏ branch; câu phú gửi kèm gloss, không kèm nguồn", () => {
+  it("đổi mã đắc tính, nhóm sao sang chữ, bỏ branch; câu phú gửi kèm gloss, không kèm nguồn", () => {
     const ctx = {
       section: "tong_quan",
       focus: { palace: "menh", branch: "suu", vcd_from: null },
       subject: { gender: "male", age: 25, view_year: 2026 },
       limits: { ages: [1, 120], years: [2002, 2122] },
-      facts: [{ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", branch: "suu", star: "vu_khuc", brightness: "M" }],
+      facts: [{ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", branch: "suu", star: "vu_khuc", brightness: "M", group: "chinh" },
+        {
+          id: "f.menh.phu_tinh",
+          type: "phu_tinh",
+          palace: "menh",
+          branch: "suu",
+          chinh: [{ star: "vu_khuc", brightness: "M", palace: "menh", branch: "suu" }],
+          dong_cung: { luc_cat: ["ta_phu"] },
+          xung_chieu: {},
+          tam_hop: { luc_sat: ["kinh_duong"] },
+          giap: {},
+        },
+      ],
       matches: [],
       kb: [],
       verses: [{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", source: "Tử Vi Đẩu Số Toàn Thư, tr. 27", gloss: "…" }],
       glossary: [],
     } as unknown as InterpretContext;
     const data = JSON.parse(buildUserPrompt(ctx, {}));
+    expect(data.facts[1]).toEqual({
+      id: "f.menh.phu_tinh",
+      type: "phu_tinh",
+      palace: "menh",
+      chinh: [{ star: "vu_khuc", palace: "menh", brightness: "miếu" }],
+      dong_cung: { "lục cát tinh": ["ta_phu"] },
+      xung_chieu: {},
+      tam_hop: { "lục sát tinh": ["kinh_duong"] },
+      giap: {},
+    });
     expect(data.co_thu).toEqual([{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", gloss: "…" }]);
-    expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu" });
+    expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu", nhom: "chính tinh" });
   });
 });

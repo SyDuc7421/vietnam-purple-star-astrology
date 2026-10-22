@@ -1,7 +1,8 @@
 """Context assembly cho luận giải AI (SPEC §7.2): Chart → facts + cách cục + KB + glossary theo section.
 
 Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
-KB cắt theo ngân sách ký tự, ưu tiên: chính tinh > cách cục > Tứ Hóa > còn lại.
+KB cắt theo ngân sách ký tự, ưu tiên: chính tinh > cách cục > Tứ Hóa > cung, sao chính > phụ tinh.
+Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
 """
 
@@ -21,6 +22,9 @@ PALACES = (
 KB_BUDGET = 9000  # ký tự
 HOA = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
 MAX_VERSES = 5
+MAX_PHU_KB = 10
+# Thứ tự ưu tiên nhóm phụ tinh khi nạp KB; tu_hoa đã có KB riêng theo cung
+PHU_GROUP_RANK = {"luc_sat": 0, "luc_cat": 0, "loc_ma": 0, "dao_hoa": 1, "hinh_hao": 1, "cat_phu": 2, "khac": 3}
 
 
 def chart_hash(chart: dict) -> str:
@@ -59,7 +63,7 @@ def build_context(chart: dict, section: str) -> dict:
     def keep(f: dict) -> bool:
         if f["type"] == "star_in_palace":
             return f["palace"] in names and (not f["luu"] or luu)
-        if f["type"] in ("tam_phuong", "sat_tinh_hoi", "giap_cung", "vcd", "tuan_triet"):
+        if f["type"] in ("tam_phuong", "sat_tinh_hoi", "giap_cung", "vcd", "tuan_triet", "phu_tinh"):
             return f["palace"] == focus_palace or (f["type"] == "tuan_triet" and f["palace"] in names)
         if f["type"] == "han":
             return (f["id"] == "f.han.dai_han_hien_tai") == (section == "dai_han_hien_tai") and section in (
@@ -93,6 +97,17 @@ def build_context(chart: dict, section: str) -> dict:
     if section == "luu_nien":
         keys += [f"tieu_han.{focus_palace}", "han.huong_dan"]
     keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
+    # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2)
+    position = {focus: 0, tam_phuong_branches(focus)[2]: 1, tam_phuong_branches(focus)[0]: 2, tam_phuong_branches(focus)[1]: 2}
+    phu = sorted(
+        (
+            (pos + PHU_GROUP_RANK[f["group"]], pos, f["star"])
+            for f in facts
+            if f["type"] == "star_in_palace" and not f["luu"] and f["group"] not in ("chinh", "tu_hoa")
+            and (pos := position.get(f["branch"])) is not None and (f["group"] != "khac" or pos == 0)
+        )
+    )
+    keys += list(dict.fromkeys(f"sao.{star}" for _, _, star in phu))[:MAX_PHU_KB]
 
     kb, used = [], 0
     for k in dict.fromkeys(keys):
