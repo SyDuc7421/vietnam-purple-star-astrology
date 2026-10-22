@@ -1,7 +1,7 @@
 # 006 — Đối chiếu thêm nguồn cho các điểm tranh cãi (E1, P14–P16, P18, R2)
 
-- Trạng thái: **đề xuất, chờ người dùng chốt** · 2026-10-22
-- Chưa sửa engine. Engine hiện khớp tuvidaiviet 100% (golden); mỗi đề xuất "khác site" sẽ phải thêm `known_diffs` vào golden.
+- Trạng thái: **đã chốt phần lớn** ở docs/decisions/007 (còn 3 sao ngũ hành) · 2026-10-22
+- Khi viết file này engine khớp tuvidaiviet 100% (golden). Các đề xuất "khác site" đã áp dụng ở 007, kèm `known_diffs` trong golden.
 
 ## Nguồn
 

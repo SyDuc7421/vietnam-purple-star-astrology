@@ -14,4 +14,3 @@ Mọi asset trong thư mục này do dự án tự vẽ, lấy cảm hứng từ
 | `stars/*.avif` | 14 chính tinh nhân cách hóa | tự vẽ |
 | `trong_dong_dong_son.svg` | mặt trống đồng Đông Sơn (mặt trời 14 cánh, chim Lạc, vành người/thú) | vector; metadata C2PA ghi tạo/chỉnh trong Recraft (AI) |
 | `trong-dong-mask.svg` | — | sinh tự động từ `trong_dong_dong_son.svg` (đảo sáng/tối thành alpha mask, bỏ metadata, làm tròn toạ độ 0.1) |
-| `trong_dong.svg` | mặt trống đồng | PNG nhúng trong SVG; không dùng |

@@ -197,7 +197,6 @@ SVG có màu fix cứng (con giáp, trống đồng) được dùng làm **CSS `
 | `feature-bg.png` | 2878×1569 | nền section |
 | `button-bg.svg` | 213×56 | nút CTA chính (`Button variant="gilded" size="cta"`) |
 | `stars/*.avif` | 240×240 | minh họa 14 chính tinh (panel cung, KB) |
-| `trong_dong.svg` | 600×600 | PNG nhúng trong SVG, **không dùng** (đã có bản vector) |
 
 Quy tắc:
 - Stroke 1–1.5px ở kích thước hiển thị; hoa văn dưới 12px thì bỏ chi tiết.

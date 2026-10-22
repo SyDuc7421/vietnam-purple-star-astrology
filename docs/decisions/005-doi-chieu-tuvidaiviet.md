@@ -1,6 +1,6 @@
 # 005 — Đối chiếu 36 lá số tuvidaiviet.com: patch P13–P17, Tứ Hóa, lỗi nguồn
 
-- Trạng thái: **đã áp dụng** · 2026-10-22
+- Trạng thái: **đã áp dụng** · 2026-10-22 — P14 (Canh, Tân) và P18 được chốt lại ở docs/decisions/007
 - Nguồn: `tuvidaiviet.com/api/board` (người dùng xác nhận có quyền dùng). Lấy bằng `engine/tools/fetch_reference.py`: 34 lá số chọn trước theo độ phủ SPEC §10.1, tên giả, gọi tuần tự cách 3 giây. Không lưu dữ liệu thô vào repo.
 
 ## Kết quả

@@ -35,25 +35,24 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 | P4 | `lasotuvi/App.py` | Thiên Giải khởi Thân tháng Giêng, đếm thuận |
 | P5 | `chart.py` | Thuận/nghịch lý: âm dương năm sinh so với cung Mệnh |
 | P6 | `tuvi_engine/stars.py` | `quan_phu_bs` (Quan Phủ, vòng Bác Sĩ) ≠ `quan_phu` (Quan Phù, vòng Thái Tuế) |
-| P7 | — | Ngũ hành sao giữ bảng gốc, chờ chuyên gia chốt |
+| P7 | `tuvi_engine/stars.py` | Ngũ hành: `ELEMENT_OVERRIDE` cho 6 sao theo đa số nguồn, còn lại giữ bảng gốc |
 | P8 | `chart.py` | Sao lưu niên theo năm xem |
 | P9 | `stars.py` | Đắc tính bổ sung (docs/decisions/002) |
 | P10 | `lasotuvi/AmDuong.py` | `is` → `==` với số |
 | P11 | `lasotuvi/App.py` | Vòng Tràng Sinh: Thai rồi Dưỡng (gốc đảo) |
 | P12 | `lasotuvi/DiaBan.py` | Đắc tính an trên bản sao của sao, không rò giữa các lá số |
 | P13 | `lasotuvi/AmDuong.py` | Năm Tị Dậu Sửu: Hỏa khởi Mão, Linh khởi Tuất |
-| P14 | `lasotuvi/AmDuong.py` | Bảng Thiên Khôi / Thiên Việt |
+| P14 | `lasotuvi/AmDuong.py` | Bảng Thiên Khôi / Thiên Việt (Canh Tân: Khôi Ngọ, Việt Dần — câu phú Việt Nam) |
 | P15 | `lasotuvi/AmDuong.py` | Lưu Hà năm Đinh, Canh |
 | P16 | `lasotuvi/App.py` | Tứ Hóa năm Canh, Nhâm |
 | P17 | `lasotuvi/DiaBan.py` | Đắc tính Văn Xương/Khúc ở Mão, Thìn |
-| P18 | `lasotuvi/App.py` | Năm Thìn: Cô Thần ở Thìn, Quả Tú ở Dần (theo nguồn) |
 
-Ngoài ra Thân chủ năm Tý là Hỏa Tinh (`chart.py`). P13–P18 rút từ đối chiếu 36 lá số: docs/decisions/005.
+Ngoài ra Thân chủ năm Tý là Hỏa Tinh (`chart.py`). P13–P17 rút từ đối chiếu lá số tuvidaiviet; P14, P7 chốt lại sau đối chiếu thêm nguồn, P18 đã bỏ (docs/decisions/005–007): docs/decisions/005.
 
 ## Golden test
 
-`tests/golden/*.json`: 36 lá số tham chiếu (SPEC §10.1), đều từ tuvidaiviet.com — 2 nhập tay, 34 lấy
-bằng `tools/fetch_reference.py` (docs/decisions/005). `known_diffs` trong file = chỗ nguồn được đánh giá là sai.
+`tests/golden/*.json`: 39 lá số tham chiếu (SPEC §10.1), đều từ tuvidaiviet.com — 2 nhập tay, 37 lấy
+bằng `tools/fetch_reference.py` (docs/decisions/005). `known_diffs` trong file = chỗ engine cố ý khác nguồn (P14 Canh/Tân, Cô Quả năm Thìn) hoặc nguồn gõ sai, kèm lý do.
 Thêm lá số mới từ JSON cùng định dạng:
 
 ```bash

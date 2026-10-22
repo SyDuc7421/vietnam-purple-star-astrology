@@ -227,20 +227,20 @@ Fork [`doanguyen/lasotuvi`](https://github.com/doanguyen/lasotuvi) (MIT, giữ L
 | P4 | Thiên Giải | Tuất | khởi Thân tháng 1, thuận theo tháng |
 | P5 | Âm Dương thuận/nghịch lý | "nghịch lý" | kiểm lại quy tắc so âm dương năm sinh với âm dương cung Mệnh |
 | P6 | Trùng tên Quan Phù | 2 sao "Quan phù" | vòng Bác Sĩ → "Quan Phủ", vòng Thái Tuế → "Quan Phù" |
-| P7 | Ngũ hành sao | bảng gốc | rà lại bảng (Hóa Quyền/Khoa, Thiên La/Địa Võng, Thiên Khốc, Hữu Bật, Tam Thai/Bát Tọa, Trực Phù/Tử Phù…) — **cần chuyên gia chốt** |
+| P7 | Ngũ hành sao | bảng gốc | theo đa số nguồn cho 6 sao (Bát Tọa, Hữu Bật, Tam Thai, Thiên Không, Thiên Phúc, Trực Phù); Phượng Các, Tử Phù, LN Văn Tinh còn chờ (docs/decisions/006, 007) |
 | P8 | Sao lưu niên | không có | thêm L.Thái Tuế, L.Lộc Tồn, L.Kình Dương, L.Đà La, L.Thiên Mã, L.Tang Môn, L.Bạch Hổ, L.Thiên Khốc, L.Thiên Hư theo năm xem. "LN Văn Tinh" là sao gốc theo can năm sinh, không phải sao lưu (docs/decisions/003) |
 | P9 | Đắc tính | thiếu cho Tứ Hóa, nhiều phụ tinh | bổ sung bảng miếu/vượng/đắc/hãm cho phụ tinh — hiện chỉ một phần, suy từ golden (docs/decisions/002) |
 | P10 | Bug Python | `is` với int literal | đổi sang `==` |
 | P11 | Vòng Tràng Sinh | Thai/Dưỡng bị đảo | sau Tuyệt là Thai rồi Dưỡng |
 | P12 | Bug Python | object Sao dùng chung, đắc tính rò giữa các lá số | an đắc tính trên bản sao |
 | P13 | Hỏa / Linh | năm Tị Dậu Sửu đảo cung khởi | Hỏa khởi Mão, Linh khởi Tuất |
-| P14 | Khôi / Việt | đảo ở Đinh, Mậu, Tân, Nhâm; Canh ở Mùi | Giáp Mậu Sửu · Ất Kỷ Tý · Bính Đinh Hợi · Canh Tân Dần · Nhâm Quý Mão |
+| P14 | Khôi / Việt | đảo ở Đinh, Mậu, Tân, Nhâm; Canh ở Mùi | Giáp Mậu Sửu · Ất Kỷ Tý · Bính Đinh Hợi · Nhâm Quý Mão · Canh Tân Ngọ (câu phú Việt Nam "Canh Tân phùng Mã Hổ"; khác tuvidaiviet — docs/decisions/007) |
 | P15 | Lưu Hà | Đinh Thìn, Canh Thân | Đinh Thân, Canh Thìn (theo tham chiếu, còn tranh cãi) |
 | P16 | Tứ Hóa | Canh: Khoa Đồng Kỵ Âm; Nhâm: Khoa Phủ | Canh: Khoa Âm Kỵ Đồng; Nhâm: Khoa Tả Phù (biến thể trường phái) |
 | P17 | Đắc tính Xương/Khúc | Mão Đ, Thìn H | Mão H, Thìn Đ |
-| P18 | Cô Thần / Quả Tú năm Thìn | Tị / Sửu (bảng truyền thống) | Thìn / Dần — theo nguồn tham chiếu, người dùng chốt |
+| ~~P18~~ | Cô Thần / Quả Tú năm Thìn | Tị / Sửu (bảng truyền thống) | **Đã bỏ** — giữ Tị / Sửu theo đa số nguồn (docs/decisions/007) |
 
-> P13–P18 và Thân chủ năm Tý (Hỏa Tinh) rút từ đối chiếu 36 lá số tuvidaiviet.com — docs/decisions/005.
+> P13–P17 và Thân chủ năm Tý (Hỏa Tinh) rút từ đối chiếu lá số tuvidaiviet.com (docs/decisions/005); P14, P18, P7 chốt lại sau đối chiếu thêm nguồn (docs/decisions/006, 007).
 
 > Mọi patch phải có test case trước khi sửa (§10.1).
 
@@ -329,7 +329,7 @@ evidence: [tam_phuong]                # fact types dùng làm căn cứ
 status: draft                         # draft | agent_reviewed | expert_reviewed
 review: { by: null, at: null, notes: null }
 ```
-- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `tam_phuong_has_all/any`, `doi_cung_has`, `giap`, `brightness_in`, `branch_in`, `is_vcd`, `not`, `all/any`. Bản cài đặt thêm `is_than`, `tuan_triet`, `star_at` (engine/src/tuvi_engine/rules.py).
+- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `tam_phuong_has_all/any`, `doi_cung_has`, `giap`, `brightness_in`, `branch_in`, `is_vcd`, `not`, `all/any`. Bản cài đặt thêm `is_than`, `tuan_triet`, `star_at`, `moi_cung_mot`, `dong_cung` (engine/src/tuvi_engine/rules.py).
 - Test dương/âm khai báo ngay trong file rule (`tests:` — lá số tổng hợp theo `menh`, `stars`, `than`, `tuan`, `triet`).
 - Output: `RuleMatch { rule_id, palace, effect[], evidence_fact_ids[] }`.
 
