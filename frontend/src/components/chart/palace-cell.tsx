@@ -31,21 +31,22 @@ export function StarName({ star }: { star: Star }) {
   );
 }
 
-function ariaLabel(palace: Palace, majors: Star[]) {
+function ariaLabel(palace: Palace, majors: Star[], currentDaiHan: boolean) {
   const name = `Cung ${PALACE_LABEL[palace.name]}${palace.is_than ? " (Thân cư)" : ""}`;
   const where = `${STEM_LABEL[palace.stem]} ${BRANCH_LABEL[palace.branch]}`;
   const stars = majors.length
     ? majors.map((s) => `${starLabel(s)}${s.brightness ? ` ${BRIGHTNESS_LABEL[s.brightness].name}` : ""}`).join(", ")
     : "Vô Chính Diệu";
-  return `${name}, ${where}, ${stars}, đại hạn ${palace.dai_han}`;
+  return `${name}, ${where}, ${stars}, đại hạn ${palace.dai_han}${currentDaiHan ? " (đang chạy)" : ""}`;
 }
 
 /** Một ô cung trên bàn lá số (SPEC §3.3, DESIGN.md §7). Kích thước theo em của board. */
 export function PalaceCell({
   palace,
   state,
+  currentDaiHan = false,
   ...props
-}: { palace: Palace; state: PalaceState } & React.ComponentProps<"button">) {
+}: { palace: Palace; state: PalaceState; currentDaiHan?: boolean } & React.ComponentProps<"button">) {
   const majors = palace.stars.filter((s) => s.kind === "chinh");
   const good = palace.stars.filter((s) => s.kind === "phu" && s.polarity !== "xau");
   const bad = palace.stars.filter((s) => s.kind === "phu" && s.polarity === "xau");
@@ -53,7 +54,7 @@ export function PalaceCell({
   return (
     <button
       type="button"
-      aria-label={ariaLabel(palace, majors)}
+      aria-label={ariaLabel(palace, majors, currentDaiHan)}
       aria-pressed={state === "selected"}
       className={cn(
         "group relative text-left outline-none focus-visible:z-10",
@@ -95,7 +96,13 @@ export function PalaceCell({
           <span className="text-center font-serif text-[1.3em] leading-tight font-bold whitespace-nowrap text-cinnabar-text uppercase">
             {PALACE_LABEL[palace.name]}
           </span>
-          <span className="text-[0.95em] text-ink-soft tabular-nums">{palace.dai_han}</span>
+          {currentDaiHan ? (
+            <span className="rounded-[0.2em] bg-cinnabar px-[0.3em] text-[0.95em] font-semibold text-card tabular-nums" title="Đại hạn đang chạy">
+              {palace.dai_han}
+            </span>
+          ) : (
+            <span className="text-[0.95em] text-ink-soft tabular-nums">{palace.dai_han}</span>
+          )}
         </span>
 
         <span className="mt-[0.35em] mb-[0.4em] flex min-h-[1.4em] flex-col items-center text-[1.3em] leading-[1.2] font-bold">

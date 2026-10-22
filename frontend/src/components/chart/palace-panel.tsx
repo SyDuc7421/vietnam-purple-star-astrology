@@ -53,6 +53,13 @@ function CachCucList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }
   );
 }
 
+// So đại hạn của cung với tuổi âm ở năm xem
+function daiHanStatus(age: number, [from, to]: [number, number]) {
+  if (age < from) return " (chưa tới)";
+  if (age > to) return " (đã qua)";
+  return ` (đang chạy, ${age} tuổi)`;
+}
+
 // Nội dung KB đang là bản nháp chưa duyệt (docs/open-questions.md K1)
 const DraftNote = () => <p className="text-caption text-ink-soft italic">Nội dung tham khảo, bản nháp chưa được duyệt.</p>;
 
@@ -86,8 +93,8 @@ export function PalacePanel({
             {palace.is_than && <Badge variant="outline">Thân cư</Badge>}
           </div>
           <p className="text-ink-soft">
-            {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi · Tiểu hạn{" "}
-            {BRANCH_LABEL[palace.tieu_han]}
+            {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
+            {daiHanStatus(hanInfo(chart).age, f.daiHan)} · Tiểu hạn {BRANCH_LABEL[palace.tieu_han]}
           </p>
         </header>
       )}
