@@ -101,7 +101,8 @@ def build_context(chart: dict, section: str) -> dict:
     glossary = load_glossary()
     mentioned = {f.get("star") for f in facts} | {m["rule_id"] for m in matches} | names
     for f in facts:
-        mentioned.update(f.get("stars", []))
+        # sat_tinh_hoi.stars là [{star, palace, branch}], các fact khác là [id]
+        mentioned.update(s["star"] if isinstance(s, dict) else s for s in f.get("stars", []))
     tb = chart["thien_ban"]
     age = tb["view_year"] - tb["lunar"]["y"] + 1
     return {

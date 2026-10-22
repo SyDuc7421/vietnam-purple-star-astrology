@@ -66,3 +66,15 @@ def test_api_context():
     assert ok.status_code == 200 and ok.json()["section"] == "tong_quan"
     bad = c.post("/v1/context", json={"dob": "1994-04-23", "hour": 8, "gender": "male", "section": "xyz"})
     assert bad.status_code == 422 and bad.json()["error"]["code"] == "INVALID_SECTION"
+
+
+@pytest.mark.parametrize("section", ["tong_quan", "dai_han_hien_tai", "luu_nien", "cung.tai_bach"])
+def test_la_so_co_sat_tinh_hoi(section):
+    # sat_tinh_hoi.stars là danh sách {star, palace, branch}, không phải id
+    c = build_chart(ChartInput(dob=date(2002, 4, 24), hour=3, gender="male", view_year=2026))
+    ctx = build_context(c, section)
+    sat = [f for f in ctx["facts"] if f["type"] == "sat_tinh_hoi" and f["stars"]]
+    assert sat or section != "luu_nien"
+    ids = {g["id"] for g in ctx["glossary"]}
+    for f in sat:
+        assert {s["star"] for s in f["stars"]} <= ids
