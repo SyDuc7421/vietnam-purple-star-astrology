@@ -1,9 +1,13 @@
 id: tam_hoa_lien_chau
 name_key: cach.tam_hoa_lien_chau
-definition: Hóa Lộc, Hóa Quyền, Hóa Khoa hội đủ ở tam phương tứ chính Mệnh.
+definition: >-
+  Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh
+  (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu). docs/decisions/007.
 scope: menh
 when:
-  tam_phuong_has_all: [hoa_loc, hoa_quyen, hoa_khoa]
+  any:
+  - moi_cung_mot: {stars: [hoa_loc, hoa_quyen, hoa_khoa], cung: tam_hop}
+  - moi_cung_mot: {stars: [hoa_loc, hoa_quyen, hoa_khoa], cung: lien_ke}
 modifiers:
 - if:
     tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
@@ -16,9 +20,30 @@ tests:
 - expect: true
   menh: ty
   stars:
-    ty: [hoa_loc]
+    ty: [hoa_khoa]
     thin: [hoa_quyen]
-    than: [hoa_khoa]
+    than: [hoa_loc]
+  note: dạng cùng Mệnh — Mệnh, Quan, Tài
+- expect: true
+  menh: ty
+  stars:
+    hoi: [hoa_loc]
+    ty: [hoa_khoa]
+    suu: [hoa_quyen]
+  note: dạng liên châu — Huynh Đệ, Mệnh, Phụ Mẫu
+- expect: false
+  menh: ty
+  stars:
+    thin: [hoa_quyen, hoa_khoa]
+    than: [hoa_loc]
+  note: hai Hóa chung một cung
+- expect: false
+  menh: ty
+  stars:
+    ty: [hoa_khoa]
+    thin: [hoa_quyen]
+    ngo: [hoa_loc]
+  note: Hóa Lộc ở Thiên Di, không phải Tài Bạch
 - expect: false
   menh: ty
   stars:

@@ -99,6 +99,16 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     if op == "star_at":
         bs = ctx.find(arg["star"], arg["branch_in"])
         return bool(bs), {ctx.fid(b, arg["star"]) for b in bs}
+    if op == "moi_cung_mot":
+        # mỗi sao một cung, phủ đủ ba cung: tam_hop = Mệnh, Quan, Tài · lien_ke = Huynh Đệ, Mệnh, Phụ Mẫu
+        b = ctx.branch
+        cung = [b, _shift(b, 4), _shift(b, 8)] if arg["cung"] == "tam_hop" else [_shift(b, -1), b, _shift(b, 1)]
+        found = {s: ctx.find(s, cung) for s in arg["stars"]}
+        ok = all(len(bs) == 1 for bs in found.values()) and {bs[0] for bs in found.values() if bs} == set(cung)
+        return ok, {ctx.fid(bs[0], s) for s, bs in found.items()} if ok else set()
+    if op == "dong_cung":
+        bs = [x for x in ctx.find(arg["star"], ctx.tam_phuong) if set(arg["with_any"]) & ctx.stars(x).keys()]
+        return bool(bs), {ctx.fid(x, arg["star"]) for x in bs}
     if op in ("all", "any"):
         results = [evaluate(c, ctx) for c in arg]
         ok = all(r[0] for r in results) if op == "all" else any(r[0] for r in results)

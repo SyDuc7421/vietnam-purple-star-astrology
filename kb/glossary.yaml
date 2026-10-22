@@ -790,7 +790,7 @@
   kind: cach
   label: Lộc Mã Giao Trì
   aliases: []
-  gloss: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh.
+  gloss: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh; Mã và Lộc đồng cung là cách mạnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47).
   forbidden_literal: []
 - id: loc_ton_thu_menh
   kind: cach
@@ -820,7 +820,7 @@
   kind: cach
   label: Nhật Nguyệt Tịnh Minh
   aliases: []
-  gloss: Thái Dương và Thái Âm đều sáng (miếu, vượng, đắc) và hội ở tam phương tứ chính Mệnh.
+  gloss: Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142).
   forbidden_literal: []
 - id: nhat_xuat_phu_tang
   kind: cach
@@ -832,7 +832,7 @@
   kind: cach
   label: Phủ Tướng Triều Viên
   aliases: []
-  gloss: Thiên Phủ và Thiên Tướng từ tam phương chiếu về Mệnh (không đóng tại Mệnh).
+  gloss: Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.31).
   forbidden_literal: []
 - id: sat_pha_tham
   kind: cach
@@ -856,7 +856,7 @@
   kind: cach
   label: Tam Hóa Liên Châu
   aliases: []
-  gloss: Hóa Lộc, Hóa Quyền, Hóa Khoa hội đủ ở tam phương tứ chính Mệnh.
+  gloss: Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu). docs/decisions/007.
   forbidden_literal: []
 - id: thach_trung_an_ngoc
   kind: cach

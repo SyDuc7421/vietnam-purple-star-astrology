@@ -36,7 +36,7 @@ export const CACH_LABEL: Record<string, string> = {
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
 export const CACH_NOTE_LABEL: Record<string, string> = {
-  gap_sat: "gặp sát tinh", gap_loc: "gặp Lộc", gap_cat: "gặp cát tinh", gap_tuan_triet: "gặp Tuần/Triệt",
+  gap_sat: "gặp sát tinh", gap_loc: "gặp Lộc", gap_cat: "gặp cát tinh", gap_tuan_triet: "gặp Tuần/Triệt", gap_ky: "gặp Hóa Kỵ", dong_cung: "Mã, Lộc đồng cung",
   dac_dia: "đắc địa", ham_dia: "hãm địa",
 };
 

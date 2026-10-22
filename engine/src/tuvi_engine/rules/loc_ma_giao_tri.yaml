@@ -1,12 +1,18 @@
 id: loc_ma_giao_tri
 name_key: cach.loc_ma_giao_tri
-definition: Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh.
+definition: >-
+  Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh; Mã và Lộc đồng cung là
+  cách mạnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47).
 scope: menh
 when:
   all:
   - tam_phuong_has_all: [thien_ma]
   - tam_phuong_has_any: [hoa_loc, loc_ton]
 modifiers:
+- if:
+    dong_cung: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
+  effect: tang
+  note_key: cach.loc_ma_giao_tri.dong_cung
 - if:
     tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
   effect: giam
@@ -19,11 +25,13 @@ tests:
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
+  effects: [tang]
 - expect: true
   menh: dan
   stars:
     ngo: [thien_ma]
     than: [hoa_loc]
+  effects: []
 - expect: false
   menh: dan
   stars:
