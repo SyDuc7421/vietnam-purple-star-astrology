@@ -333,10 +333,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriCoThan = timCoThan(chiNam)
 
     viTriQuaTu = dichCung(viTriCoThan, -4)
-    # PATCH P18 (tuvi-engine): năm Thìn theo nguồn tham chiếu — Cô Thần ở Thìn, Quả Tú ở Dần
-    # (bảng truyền thống "Dần Mão Thìn: Tị/Sửu"; người dùng chọn theo nguồn, docs/decisions/005)
-    if chiNam == 5:
-        viTriCoThan, viTriQuaTu = 5, 3
     diaBan.nhapSao(viTriCoThan, saoCoThan)
     diaBan.nhapSao(viTriQuaTu, saoQuaTu)
 

@@ -87,3 +87,18 @@ def test_tu_hoa_canh_nham_ghi_sao_di_kem():
     assert hoa(chart(dob=date(1990, 6, 1)))["hoa_khoa"] == "thai_am"
     assert hoa(chart(dob=date(1990, 6, 1)))["hoa_ky"] == "thien_dong"
     assert hoa(chart(dob=date(1992, 9, 9)))["hoa_khoa"] == "ta_phu"
+
+
+def test_e1_ngu_hanh_theo_da_so_nguon():
+    # docs/decisions/006 E1: 6 sao theo đa số nguồn khác lasotuvi
+    from tuvi_engine.chart import _ELEMENT_OF
+    expected = {"bat_toa": "moc", "huu_bat": "thuy", "tam_thai": "thuy", "thien_khong": "hoa",
+                "thien_phuc": "tho", "truc_phu": "hoa",
+                # giữ lasotuvi
+                "dia_vong": "tho", "thien_la": "tho", "thien_khoc": "thuy", "hoa_khoa": "thuy", "hoa_quyen": "thuy"}
+    assert {k: _ELEMENT_OF[k] for k in expected} == expected
+    c = chart()
+    for p in c["palaces"]:
+        for s in p["stars"]:
+            if s["id"] in expected:
+                assert s["element"] == expected[s["id"]], s

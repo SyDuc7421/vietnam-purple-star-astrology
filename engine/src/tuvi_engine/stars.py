@@ -38,6 +38,17 @@ CHINH_TINH = {STAR_ID[i] for i in range(1, 15)}
 
 ELEMENT = {"K": "kim", "M": "moc", "T": "thuy", "H": "hoa", "O": "tho"}
 
+# E1 (P7): ngũ hành theo đa số nguồn khi khác bảng lasotuvi (docs/decisions/006, 007).
+# Phượng Các, Tử Phù, LN Văn Tinh chưa đủ nguồn — giữ lasotuvi.
+ELEMENT_OVERRIDE = {
+    "bat_toa": "moc", "huu_bat": "thuy", "tam_thai": "thuy",
+    "thien_khong": "hoa", "thien_phuc": "tho", "truc_phu": "hoa",
+}
+
+
+def element_of(sid: str, nguhanh: str) -> str:
+    return ELEMENT_OVERRIDE.get(sid, ELEMENT[nguhanh])
+
 # saoLoai < 10 tốt, > 10 xấu (SPEC §5.4). Override theo lá số tham chiếu.
 POLARITY_OVERRIDE = {
     "tuong_quan": "xau",
@@ -62,13 +73,14 @@ TU_HOA: dict[int, tuple[str, str, str, str]] = {
 }
 
 # P9: đắc tính bổ sung cho sao mà bảng lasotuvi để trống: id → {cung: M|V|D|B|H}.
-# Lập từ 30 lá số tham chiếu (tests/golden): cùng sao, cùng cung luôn cùng đắc tính.
-# Ô không có trong bảng = chưa gặp, không đoán — xem docs/decisions/002-dac-tinh-bo-sung.md.
+# Lập từ lá số tham chiếu (tests/golden): cùng sao, cùng cung luôn cùng đắc tính. Đã đủ mọi ô
+# có thể gặp (E2: 3 lá số chọn riêng cho Thiên Phủ–Thân, Hóa Quyền–Tuất, Hóa Khoa–Tị).
+# Riêng Hóa Khoa ở Ngọ nguồn không ghi đắc tính — docs/decisions/002-dac-tinh-bo-sung.md.
 _TANG_HO = {b: ("D" if b in ("dan", "mao", "than", "dau") else "H") for b in
             ("ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi")}
 BRIGHTNESS_EXTRA: dict[str, dict[str, str]] = {
     "thien_phu": {"ty": "M", "suu": "B", "dan": "M", "mao": "B", "thin": "V", "ti": "D",
-                  "ngo": "M", "mui": "D", "dau": "B", "tuat": "V", "hoi": "D"},
+                  "ngo": "M", "mui": "D", "than": "M", "dau": "B", "tuat": "V", "hoi": "D"},
     # Lộc Tồn chỉ đóng ở 8 cung này
     "loc_ton": {"ty": "M", "dan": "M", "mao": "M", "ti": "D", "ngo": "M", "than": "B", "dau": "B", "hoi": "D"},
     # Tang Môn, Bạch Hổ: đắc Dần Mão Thân Dậu, hãm nơi khác (khớp mọi ô quan sát)
@@ -77,9 +89,9 @@ BRIGHTNESS_EXTRA: dict[str, dict[str, str]] = {
     "hoa_loc": {"ty": "H", "suu": "D", "dan": "V", "mao": "B", "thin": "V", "ti": "D",
                 "ngo": "H", "mui": "B", "than": "D", "dau": "H", "tuat": "V", "hoi": "H"},
     "hoa_quyen": {"ty": "H", "suu": "D", "dan": "V", "mao": "V", "thin": "B", "ti": "B",
-                  "ngo": "B", "mui": "V", "than": "H", "dau": "H", "hoi": "B"},
+                  "ngo": "B", "mui": "V", "than": "H", "dau": "H", "tuat": "V", "hoi": "B"},
     # Hóa Khoa ở Ngọ: nguồn không ghi đắc tính
-    "hoa_khoa": {"ty": "B", "suu": "D", "dan": "V", "mao": "V", "thin": "V", "mui": "V",
+    "hoa_khoa": {"ty": "B", "suu": "D", "dan": "V", "mao": "V", "thin": "V", "ti": "D", "mui": "V",
                  "than": "D", "dau": "H", "tuat": "V", "hoi": "B"},
 }
 

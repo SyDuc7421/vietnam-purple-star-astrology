@@ -628,5 +628,12 @@
         ]
       }
     }
+  },
+  "known_diffs": {
+    "stars": [
+      "co_than",
+      "qua_tu"
+    ],
+    "reason": "Bỏ P18 (người dùng chốt 2026-10-22): engine theo bảng truyền thống 'Dần Mão Thìn: Cô Tị, Quả Sửu' (iztro, tuvi-api, tuvisonkhiem, tracuutuvi…); nguồn đặt Thìn/Dần. docs/decisions/006, 007."
   }
 }

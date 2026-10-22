@@ -55,6 +55,10 @@ CASES = [
     ("29-04-2012", 7, "male", "held-out, năm Thìn"),
     ("06-10-2019", 3, "female", "held-out"),
     ("21-03-1995", 0, "male", "held-out, Tý sớm"),
+    # Đợt 3 (E2): lấp ô đắc tính chưa gặp — engine dò ngày giờ cho đúng vị trí
+    ("09-12-1985", 6, "male", "Thiên Phủ ở Thân"),
+    ("02-11-1985", 2, "male", "Hóa Quyền ở Tuất"),
+    ("10-01-1985", 2, "male", "Hóa Khoa ở Tị"),
 ]
 
 API = "https://tuvidaiviet.com/api/board"

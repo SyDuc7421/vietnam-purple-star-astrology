@@ -629,5 +629,12 @@
         ]
       }
     }
+  },
+  "known_diffs": {
+    "stars": [
+      "thien_khoi",
+      "thien_viet"
+    ],
+    "reason": "P14 theo câu phú Việt Nam 'Canh Tân phùng Mã Hổ' (Khôi Ngọ, Việt Dần; người dùng chốt 2026-10-22); nguồn đặt Khôi Dần, Việt Ngọ. docs/decisions/006, 007."
   }
 }

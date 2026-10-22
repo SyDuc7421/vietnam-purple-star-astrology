@@ -27,7 +27,7 @@ from tuvi_engine.stars import (
     BRIGHTNESS_EXTRA,
     HAM_NGOAI_DAC,
     CHINH_TINH,
-    ELEMENT,
+    element_of,
     POLARITY_OVERRIDE,
     STAR_ID,
     TRANG_SINH_ID,
@@ -61,7 +61,7 @@ THAN_CHU = ["hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong",
 
 # id → hành theo bảng lasotuvi (dùng cho sao lưu niên)
 _ELEMENT_OF = {
-    STAR_ID[o.saoID]: ELEMENT[o.saoNguHanh]
+    STAR_ID[o.saoID]: element_of(STAR_ID[o.saoID], o.saoNguHanh)
     for o in vars(lasotuvi_sao).values()
     if isinstance(o, lasotuvi_sao.Sao) and o.saoID in STAR_ID
 }
@@ -148,7 +148,7 @@ def build_chart(inp: ChartInput) -> dict:
             star = {
                 "id": sid,
                 "kind": "chinh" if sid in CHINH_TINH else "phu",
-                "element": ELEMENT[s["saoNguHanh"]],
+                "element": element_of(sid, s["saoNguHanh"]),
                 "polarity": _polarity(sid, s["saoLoai"]),
             }
             brightness = (

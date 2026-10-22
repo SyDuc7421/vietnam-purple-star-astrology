@@ -534,9 +534,10 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
 
 
 def timThienKhoi(canNam):
-    # PATCH P14 (tuvi-engine): theo lá số tham chiếu Nam phái — Giáp Mậu Sửu, Ất Kỷ Tý,
-    # Bính Đinh Hợi, Canh Tân Dần, Nhâm Quý Mão (Việt đối xứng qua trục Sửu–Mùi)
-    khoiViet = [None, 2, 1, 12, 12, 2, 1, 3, 3, 4, 4]
+    # PATCH P14 (tuvi-engine): câu phú Việt Nam — Giáp Mậu Sửu, Ất Kỷ Tý, Bính Đinh Hợi,
+    # Nhâm Quý Mão, Canh Tân phùng Mã Hổ: Khôi Ngọ (Việt đối xứng qua trục Sửu–Mùi → Dần)
+    # docs/decisions/006, 007
+    khoiViet = [None, 2, 1, 12, 12, 2, 1, 7, 7, 4, 4]
     try:
         return khoiViet[canNam]
     except:

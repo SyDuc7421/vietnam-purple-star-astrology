@@ -72,11 +72,11 @@ def test_p13_khoi_hoa_linh_ti_dau_suu():
     assert timHoaLinh(SUU, 6, -1, -1) == [THAN, TI]
 
 
-# P14: Khôi/Việt theo tham chiếu: Giáp Mậu Sửu/Mùi · Ất Kỷ Tý/Thân · Bính Đinh Hợi/Dậu
-# · Nhâm Quý Mão/Tỵ · Canh Tân Dần/Ngọ
+# P14: Khôi/Việt theo câu phú Việt Nam: Giáp Mậu Sửu/Mùi · Ất Kỷ Tý/Thân · Bính Đinh Hợi/Dậu
+# · Nhâm Quý Mão/Tỵ · Canh Tân phùng Mã Hổ: Khôi Ngọ, Việt Dần (docs/decisions/006, 007)
 @pytest.mark.parametrize(
     ("can", "khoi"),
-    [(1, SUU), (2, TY), (3, HOI), (4, HOI), (5, SUU), (6, TY), (7, DAN), (8, DAN), (9, MAO), (10, MAO)],
+    [(1, SUU), (2, TY), (3, HOI), (4, HOI), (5, SUU), (6, TY), (7, NGO), (8, NGO), (9, MAO), (10, MAO)],
 )
 def test_p14_thien_khoi(can, khoi):
     from lasotuvi.AmDuong import timThienKhoi
@@ -115,11 +115,8 @@ def test_p17_dac_tinh_xuong_khuc(sao_id):
     assert (bri(MAO), bri(THIN)) == ("H", "Đ")
 
 
-# P18: Cô Thần / Quả Tú năm Thìn theo nguồn tham chiếu: Cô Thìn, Quả Dần (bảng truyền thống Tị/Sửu)
-def test_p18_co_than_qua_tu_nam_thin():
+# Cô Thần / Quả Tú: bảng truyền thống, kể cả năm Thìn (bỏ P18 — docs/decisions/007)
+def test_co_than_qua_tu_nam_thin_theo_bang_truyen_thong():
     thin = lapDiaBan(diaBan, 10, 3, 2012, 8, 1, False, 7)  # năm Nhâm Thìn
-    assert cung_cua(thin, "Cô thần") == [THIN]
-    assert cung_cua(thin, "Quả tú") == [DAN]
-    mao = lapDiaBan(diaBan, 10, 3, 2011, 8, 1, False, 7)  # năm Tân Mão: giữ Tị/Sửu
-    assert cung_cua(mao, "Cô thần") == [TI]
-    assert cung_cua(mao, "Quả tú") == [SUU]
+    assert cung_cua(thin, "Cô thần") == [TI]
+    assert cung_cua(thin, "Quả tú") == [SUU]
