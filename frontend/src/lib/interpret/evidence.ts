@@ -13,6 +13,7 @@ const ASPECT: Record<string, string> = {
   vcd: "Vô Chính Diệu",
   tuan: "Tuần",
   triet: "Triệt",
+  phu_tinh: "Phụ tinh",
 };
 
 const star = (id: string) => STAR_LABEL[id] ?? id;
