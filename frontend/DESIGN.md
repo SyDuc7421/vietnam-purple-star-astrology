@@ -247,8 +247,9 @@ Quy tắc:
 
 | Hiệu ứng | Thời lượng / easing | Ghi chú |
 |---|---|---|
-| Mây trôi ở hero | 30–40s loop, linear, dịch 8px | rất nhẹ |
-| Drum spinner | 6s / vòng | |
+| Mây trôi ở hero | 18–30s mỗi chiều, ease-in-out, qua lại ±24px | `Cloud`, mỗi đám lệch thời lượng và độ trễ |
+| Drum spinner | 6s / vòng | `DrumLoader`: chờ lập lá số, chờ luận giải AI |
+| Trống đồng hero lúc vào trang | hiện + xoay vào 1.6s `cubic-bezier(.2,.8,.2,1)`, rồi 180s / vòng | |
 | Mở panel cung | 280ms `cubic-bezier(.2,.8,.2,1)` | "mở cuộn" |
 | Section AI xuất hiện | fade + translateY 4px, 200ms | khi stream |
 

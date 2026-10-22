@@ -5,6 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Trống đồng (DESIGN.md §8): spinner 6s/vòng; hero hiện vào rồi quay rất chậm */
+  --animate-drum-spin: drum-spin 6s linear infinite;
+  --animate-drum-intro: drum-enter 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, drum-spin 180s linear 1.6s infinite;
+  /* Mây hero: trôi qua lại; thời lượng, độ trễ đặt riêng từng đám */
+  --animate-cloud-drift: cloud-drift 22s ease-in-out infinite alternate;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
@@ -179,6 +184,27 @@
   }
   html {
     @apply font-sans;
+  }
+}
+@keyframes drum-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Không khai báo `to`: opacity về đúng giá trị của phần tử (watermark 10%) */
+@keyframes drum-enter {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    rotate: -60deg;
+  }
+}
+@keyframes cloud-drift {
+  from {
+    translate: -24px 0;
+  }
+  to {
+    translate: 24px -6px;
   }
 }
 /* DESIGN.md §8 */

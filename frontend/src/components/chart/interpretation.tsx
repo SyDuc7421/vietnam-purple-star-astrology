@@ -3,6 +3,7 @@
 import { RotateCcwIcon, SparklesIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { DrumLoader } from "@/components/ornaments/drum-watermark";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInterpretation } from "@/hooks/use-interpretation";
@@ -69,6 +70,7 @@ export function InterpretationBlock({
       ))}
       {(state.status === "loading" || state.status === "validating") && (
         <div className="space-y-2">
+          {state.status === "loading" && !state.paragraphs.length && <DrumLoader label="Đang luận giải…" />}
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-5/6" />
           <Skeleton className="h-4 w-2/3" />
