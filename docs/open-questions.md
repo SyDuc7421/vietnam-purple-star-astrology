@@ -1,6 +1,6 @@
 # Câu hỏi cần quyết định
 
-Cập nhật 2026-10-22, sau M1–M3. Mỗi câu có phương án **đề xuất** (in đậm). Trả lời bằng mã câu (vd `E1: theo site`). Khi chốt thì ghi vào `docs/decisions/` và xóa khỏi đây.
+Cập nhật 2026-10-22, sau M1–M4. Kết quả đối chiếu nguồn cho E1, P14, P15, P16, P18, R2: **docs/decisions/006** (mỗi điểm có bảng nguồn và đề xuất). Mỗi câu có phương án **đề xuất** (in đậm). Trả lời bằng mã câu (vd `E1: theo site`). Khi chốt thì ghi vào `docs/decisions/` và xóa khỏi đây.
 
 Ưu tiên: 🔴 chặn milestone kế · 🟡 ảnh hưởng độ đúng lá số / nội dung · ⚪ có thể để sau.
 
@@ -8,7 +8,7 @@ Cập nhật 2026-10-22, sau M1–M3. Mỗi câu có phương án **đề xuất
 
 | # | Câu hỏi | Bối cảnh | Phương án | Ảnh hưởng |
 |---|---|---|---|---|
-| E1 🟡 | Ngũ hành của sao (P7) theo nguồn nào? | Bảng lasotuvi khác tuvidaiviet ở 14/83 sao: Bát Tọa, Địa Võng, Hóa Khoa, Hóa Quyền, Hữu Bật, LN Văn Tinh, Phượng Các, Tam Thai, Thiên Khốc, Thiên Không, Thiên La, Thiên Phúc, Trực Phù, Tử Phù — gần trùng danh sách "cần chuyên gia chốt" của SPEC P7. Nguồn ghi hành nhất quán trên 34 lá số. | **(a) theo tuvidaiviet** (đồng bộ với các quyết định khác) · (b) giữ lasotuvi · (c) chờ chuyên gia | màu chữ sao; nội dung KB/AI nói về ngũ hành |
+| E1 🟡 | Ngũ hành của sao (P7) theo nguồn nào? → **006: đề xuất theo đa số 4 nguồn** (6 sao theo site, 5 giữ lasotuvi, 3 chưa rõ) | Bảng lasotuvi khác tuvidaiviet ở 14/83 sao: Bát Tọa, Địa Võng, Hóa Khoa, Hóa Quyền, Hữu Bật, LN Văn Tinh, Phượng Các, Tam Thai, Thiên Khốc, Thiên Không, Thiên La, Thiên Phúc, Trực Phù, Tử Phù — gần trùng danh sách "cần chuyên gia chốt" của SPEC P7. Nguồn ghi hành nhất quán trên 34 lá số. | **(a) theo tuvidaiviet** (đồng bộ với các quyết định khác) · (b) giữ lasotuvi · (c) chờ chuyên gia | màu chữ sao; nội dung KB/AI nói về ngũ hành |
 | E2 🟡 | Lấp 3 ô đắc tính chưa gặp? | Thiên Phủ ở Thân, Hóa Quyền ở Tuất, Hóa Khoa ở Tị chưa xuất hiện trong 36 golden nên đang để trống. | **(a) lấy thêm vài lá số chọn đúng các vị trí này từ tuvidaiviet** · (b) điền theo sách · (c) để trống | thiếu ký hiệu (M/V/Đ/B/H) ở vài lá số |
 | E3 🟡 | Năm sinh 1943–1975 lấy gì làm chuẩn? | tuvidaiviet không có tham số miền Bắc/Nam nên golden chưa phủ giai đoạn múi giờ lệch. Engine theo bảng IANA (SPEC §5.2). | **(a) nhập tay 2–3 lá số có nguồn rõ miền** (vd Tết Mậu Thân 1968) · (b) dò xem site dùng múi giờ nào rồi theo site · (c) giữ IANA, chưa kiểm | lá số người sinh 1943–1975 |
 | E4 ⚪ | Múi giờ miền Bắc 1947–1959 | SPEC ghi "cần xác minh"; đang tạm giống miền Nam. | **(a) giữ tạm, chờ nguồn** · (b) +7 cả giai đoạn | rất ít lá số |
