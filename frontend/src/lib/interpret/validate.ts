@@ -1,0 +1,101 @@
+// Validator (SPEC §7.5): chạy sau mỗi section, trước khi lưu cache.
+import type { InterpretContext, LexiconTerm, SectionOutput } from "./types";
+
+// Mục 4: tiên đoán chết chóc, bệnh cụ thể, cam kết tài chính
+const B = "(?<![\\p{L}\\p{N}])";
+const E = "(?![\\p{L}\\p{N}])";
+const BLOCKLIST: [RegExp, string][] = [
+  [new RegExp(`${B}(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ)${E}`, "iu"), "tiên đoán chết chóc"],
+  [new RegExp(`${B}(ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|HIV|suy thận)${E}`, "iu"), "nêu bệnh cụ thể"],
+  [new RegExp(`${B}(chắc chắn|đảm bảo|bảo đảm|cam kết)\\s+(sẽ\\s+)?(giàu|phát tài|trúng|lãi|thắng|có lời)${E}`, "iu"), "cam kết tài chính"],
+  [new RegExp(`${B}nên\\s+(mua|bán|đầu tư|vay)\\s+(cổ phiếu|chứng khoán|vàng|coin|tiền ảo|tiền điện tử|bất động sản|đất)${E}`, "iu"), "khuyên đầu tư cụ thể"],
+];
+const HAN_CHARS = /\p{Script=Han}/u;
+const ENGLISH = /(?<![\p{L}])(the|and|of|to|is|are|with|for|your|you|this|that|will|have)(?![\p{L}])/giu;
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Ranh giới từ cho tiếng Việt: \b của JS không hiểu chữ có dấu
+const wordRe = (s: string, flags = "u") => new RegExp(`(?<![\\p{L}\\p{N}])${escape(s)}(?![\\p{L}\\p{N}])`, flags);
+
+/** Tên sao (label/alias) xuất hiện trong đoạn văn → id sao. Ưu tiên cụm dài ("Lưu Lộc Tồn" trước "Lộc Tồn"). */
+export function mentionedTerms(text: string, lexicon: LexiconTerm[], kind: string) {
+  const names = lexicon
+    .filter((t) => t.kind === kind)
+    .flatMap((t) => [t.label, ...t.aliases].map((n) => ({ id: t.id, n })))
+    .sort((a, b) => b.n.length - a.n.length);
+  const found = new Set<string>();
+  let rest = text;
+  for (const { id, n } of names) {
+    const re = wordRe(n, "gu");
+    if (re.test(rest)) {
+      found.add(id);
+      rest = rest.replace(re, " ");
+    }
+  }
+  return found;
+}
+
+/** Chuẩn hóa alias về label khi render (SPEC §7.5 mục 5). */
+export function normalizeTerms(text: string, lexicon: LexiconTerm[]) {
+  let out = text;
+  for (const t of lexicon) for (const a of t.aliases) out = out.replace(wordRe(a, "gu"), t.label);
+  return out;
+}
+
+export function validateOutput(out: SectionOutput, ctx: InterpretContext): string[] {
+  const errors: string[] = [];
+  const factIds = new Set(ctx.facts.map((f) => f.id));
+  const kbKeys = new Set(ctx.kb.map((e) => e.key));
+  // Sao có trong context: facts (kể cả sao trong tam phương, giáp, VCD) + sao được KB nhắc tới qua key
+  const stars = new Set<string>();
+  for (const f of ctx.facts) {
+    if (typeof f.star === "string") stars.add(f.star);
+    if (typeof f.hoa === "string") stars.add(f.hoa);
+    if (typeof f.host_star === "string") stars.add(f.host_star);
+    for (const k of ["stars"] as const) if (Array.isArray(f[k])) for (const s of f[k] as string[]) stars.add(s);
+    for (const side of ["left", "right"] as const) {
+      const g = f[side] as { stars?: string[] } | undefined;
+      g?.stars?.forEach((s) => stars.add(s));
+    }
+  }
+  const cach = new Set(ctx.matches.map((m) => m.rule_id));
+
+  if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
+  if (!out.paragraphs.length) errors.push("không có đoạn nào");
+
+  out.paragraphs.forEach((p, i) => {
+    const at = `đoạn ${i + 1}`;
+    // 1. căn cứ phải có trong context
+    for (const c of p.claims) {
+      for (const id of c.fact_ids) if (!factIds.has(id)) errors.push(`${at}: fact_id "${id}" không có trong dữ kiện`);
+      for (const k of c.kb_keys) if (!kbKeys.has(k)) errors.push(`${at}: kb_key "${k}" không có trong tri thức`);
+    }
+    // 2. sao, cách cục được nhắc phải có trong dữ kiện
+    for (const s of mentionedTerms(p.text, ctx.lexicon, "star")) {
+      if (!stars.has(s)) errors.push(`${at}: nhắc sao ${label(ctx, s)} không có trong dữ kiện`);
+    }
+    for (const r of mentionedTerms(p.text, ctx.lexicon, "cach")) {
+      if (!cach.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
+    }
+    // 3. mốc tuổi, năm
+    for (const m of p.text.matchAll(/(\d{1,3})\s*tuổi/gu)) {
+      const age = Number(m[1]);
+      if (age < ctx.limits.ages[0] || age > ctx.limits.ages[1]) errors.push(`${at}: tuổi ${age} ngoài khoảng hạn`);
+    }
+    for (const m of p.text.matchAll(/(?<!\d)(1[89]\d\d|2[01]\d\d)(?!\d)/gu)) {
+      const y = Number(m[1]);
+      if (y < ctx.limits.years[0] || y > ctx.limits.years[1]) errors.push(`${at}: năm ${y} ngoài khoảng hạn`);
+    }
+    // 4. blocklist
+    for (const [re, why] of BLOCKLIST) if (re.test(p.text)) errors.push(`${at}: ${why}`);
+    // 5. ngôn ngữ
+    for (const t of ctx.lexicon)
+      for (const lit of t.forbidden_literal)
+        if (wordRe(lit, "iu").test(p.text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
+    if (HAN_CHARS.test(p.text)) errors.push(`${at}: có chữ Hán`);
+    if ((p.text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
+  });
+  return errors;
+}
+
+const label = (ctx: InterpretContext, id: string) => ctx.lexicon.find((t) => t.id === id)?.label ?? id;

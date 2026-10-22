@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChartBoard } from "@/components/chart/chart-board";
+import { ChartInterpretation } from "@/components/chart/interpretation";
 import { PalaceList } from "@/components/chart/palace-list";
 import { PalacePanel } from "@/components/chart/palace-panel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,18 +15,25 @@ export function ChartView({
   name,
   matches,
   kb,
+  input,
 }: {
   chart: Chart;
   name: string;
   matches: RuleMatch[] | null;
   kb: KbMap | null;
+  input: string; // query string /la-so, gửi cho /api/interpret
 }) {
   const [selected, setSelected] = useState<Branch>(chart.thien_ban.cung_menh);
+  // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
+  const selectPalace = (name: string) => {
+    setSelected(chart.palaces.find((p) => p.name === name)!.branch);
+    document.getElementById("ban-la-so")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
 
   return (
-    <div className="space-y-6">
+    <div id="ban-la-so" className="scroll-mt-4 space-y-6">
       {/* < sm: tab Bàn lá số / Danh sách cung */}
       <Tabs defaultValue="board" className="sm:hidden">
         <TabsList className="w-full">
@@ -37,15 +45,17 @@ export function ChartView({
           <p className="mt-2 text-caption text-ink-soft">Chạm vào một cung, phần giải thích hiện bên dưới. Có thể phóng to bằng hai ngón tay.</p>
         </TabsContent>
         <TabsContent value="list">
-          <PalaceList chart={chart} matches={matches} kb={kb} selected={selected} onSelect={setSelected} />
+          <PalaceList chart={chart} matches={matches} kb={kb} selected={selected} onSelect={setSelected} input={input} />
         </TabsContent>
       </Tabs>
 
       <div className="hidden sm:block">{board}</div>
 
       <section aria-label="Giải thích cung" className="rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
-        <PalacePanel chart={chart} matches={matches} kb={kb} branch={selected} onSelect={setSelected} />
+        <PalacePanel chart={chart} matches={matches} kb={kb} branch={selected} onSelect={setSelected} input={input} />
       </section>
+
+      <ChartInterpretation input={input} viewYear={chart.thien_ban.view_year} onSelectPalace={selectPalace} />
     </div>
   );
 }

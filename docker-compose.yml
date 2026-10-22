@@ -1,0 +1,16 @@
+# Postgres cho cache luận giải AI khi dev (SPEC §7.6, §9; docs/decisions/007 AI2).
+# Bảng interpretation_cache được tạo tự động ở lần dùng đầu.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tuvi
+      POSTGRES_PASSWORD: tuvi
+      POSTGRES_DB: tuvi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

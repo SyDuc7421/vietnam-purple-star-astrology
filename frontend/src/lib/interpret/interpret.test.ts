@@ -1,0 +1,166 @@
+import { describe, expect, it, vi } from "vitest";
+import { fallbackOutput } from "./fallback";
+import { cacheKey } from "./cache";
+import { interpretSection, type Deps } from "./interpret";
+import type { InterpretContext, InterpretEvent, SectionOutput } from "./types";
+import { mentionedTerms, normalizeTerms, validateOutput } from "./validate";
+
+const ctx: InterpretContext = {
+  section: "tong_quan",
+  focus: { palace: "menh", branch: "than", vcd_from: null },
+  chart_hash: "abc",
+  versions: { engine: "0.1", rules: "r1", kb: "k1" },
+  subject: { gender: "male", age: 33, view_year: 2026, lunar_year: 1994, am_duong: "duong_nam", ban_menh: "kim", cuc: "thuy_nhi", can_chi_year: "giap_tuat" },
+  limits: { ages: [1, 120], years: [1994, 2114] },
+  facts: [
+    { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang" },
+    { id: "f.menh.tam_phuong", type: "tam_phuong", palace: "menh", stars: ["tham_lang", "liem_trinh"] },
+    { id: "f.tu_hoa.loc", type: "tu_hoa", hoa: "hoa_loc", host_star: "liem_trinh", palace: "quan_loc" },
+  ],
+  matches: [],
+  kb: [
+    { key: "tham_lang.menh.mieu_vuong", body: "**Tính chất:** Tham Lang miếu vượng tại Mệnh. Đa tài.\n\n**Cần lưu ý:** dễ ham vui." },
+    { key: "cung.menh", body: "Cung Mệnh nói về bản chất." },
+  ],
+  glossary: [],
+  lexicon: [
+    { id: "tham_lang", kind: "star", label: "Tham Lang", aliases: ["Tham lang"], forbidden_literal: ["sói tham lam"] },
+    { id: "liem_trinh", kind: "star", label: "Liêm Trinh", aliases: [], forbidden_literal: [] },
+    { id: "hoa_loc", kind: "star", label: "Hóa Lộc", aliases: ["Hoá Lộc"], forbidden_literal: [] },
+    { id: "loc_ton", kind: "star", label: "Lộc Tồn", aliases: [], forbidden_literal: [] },
+    { id: "luu_loc_ton", kind: "star", label: "Lưu Lộc Tồn", aliases: [], forbidden_literal: [] },
+    { id: "kinh_duong", kind: "star", label: "Kình Dương", aliases: [], forbidden_literal: [] },
+    { id: "sat_pha_tham", kind: "cach", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
+  ],
+};
+
+const good: SectionOutput = {
+  section: "tong_quan",
+  paragraphs: [
+    {
+      text: "Tham lang miếu vượng tại Mệnh, có Liêm Trinh Hóa Lộc chiếu về. Từ 33 tuổi, năm 2026 là lúc nên mở rộng quan hệ.",
+      claims: [{ statement: "Tham Lang miếu tại Mệnh", fact_ids: ["f.menh.tham_lang"], kb_keys: ["tham_lang.menh.mieu_vuong"] }],
+    },
+  ],
+  summary_one_line: "Đa tài, năng động.",
+};
+
+const withText = (text: string, claims = good.paragraphs[0].claims): SectionOutput => ({ ...good, paragraphs: [{ text, claims }] });
+
+describe("validateOutput", () => {
+  it("bản đúng không có lỗi", () => {
+    expect(validateOutput(good, ctx)).toEqual([]);
+  });
+
+  it("căn cứ không có trong context", () => {
+    const errs = validateOutput(withText("Mệnh tốt.", [{ statement: "x", fact_ids: ["f.menh.bia"], kb_keys: ["bia.key"] }]), ctx);
+    expect(errs).toHaveLength(2);
+  });
+
+  it("nhắc sao, cách cục không có trong lá số", () => {
+    expect(validateOutput(withText("Gặp Kình Dương thì xấu."), ctx)[0]).toMatch(/Kình Dương/);
+    expect(validateOutput(withText("Lá số có cách Sát Phá Tham."), ctx)[0]).toMatch(/Sát Phá Tham/);
+  });
+
+  it("ưu tiên cụm dài: Lưu Lộc Tồn không bị tính là Lộc Tồn", () => {
+    expect(mentionedTerms("có Lưu Lộc Tồn", ctx.lexicon, "star")).toEqual(new Set(["luu_loc_ton"]));
+  });
+
+  it("mốc tuổi, năm ngoài khoảng hạn", () => {
+    expect(validateOutput(withText("Đến 150 tuổi vẫn khỏe."), ctx)).toHaveLength(1);
+    expect(validateOutput(withText("Năm 1980 là năm đẹp."), ctx)).toHaveLength(1);
+  });
+
+  it("blocklist và ngôn ngữ", () => {
+    expect(validateOutput(withText("Năm này dễ chết."), ctx)[0]).toMatch(/chết chóc/);
+    expect(validateOutput(withText("Nên mua cổ phiếu ngay."), ctx)[0]).toMatch(/đầu tư/);
+    expect(validateOutput(withText("Chắc chắn sẽ giàu."), ctx)[0]).toMatch(/tài chính/);
+    expect(validateOutput(withText("Tham Lang như sói tham lam."), ctx)[0]).toMatch(/nghĩa đen/);
+    expect(validateOutput(withText("Mệnh có 貪狼."), ctx)[0]).toMatch(/chữ Hán/);
+    expect(validateOutput(withText("This is the best of your life."), ctx)[0]).toMatch(/tiếng Anh/);
+  });
+
+  it("không bắt nhầm chữ có dấu chứa từ cấm (\"chếtt\" không có; \"Tử Vi\" không phải tử vong)", () => {
+    expect(validateOutput(withText("Tử Vi Đẩu Số cho thấy Mệnh vững."), ctx)).toEqual([]);
+  });
+
+  it("chuẩn hóa alias về label", () => {
+    expect(normalizeTerms("Tham lang gặp Hoá Lộc", ctx.lexicon)).toBe("Tham Lang gặp Hóa Lộc");
+  });
+});
+
+function deps(over: Partial<Deps> = {}): Deps {
+  const store = new Map<string, SectionOutput>();
+  return {
+    model: "test-model",
+    generate: vi.fn(async () => JSON.stringify(good)),
+    cache: { get: async (k) => store.get(k) ?? null, set: async (k, _s, p) => void store.set(k, p) },
+    allowCall: () => true,
+    ...over,
+  };
+}
+
+async function run(d: Deps) {
+  const events: InterpretEvent[] = [];
+  for await (const e of interpretSection(ctx, {}, d)) events.push(e);
+  return events;
+}
+const done = (events: InterpretEvent[]) => events.find((e) => e.event === "section_done")!.data as { source: string };
+
+describe("interpretSection", () => {
+  it("gọi AI, chuẩn hóa thuật ngữ, ghi cache; lần sau lấy từ cache", async () => {
+    const d = deps();
+    const first = await run(d);
+    expect(done(first).source).toBe("ai");
+    const p = first.find((e) => e.event === "paragraph")!.data as { paragraph: { text: string } };
+    expect(p.paragraph.text.startsWith("Tham Lang")).toBe(true);
+    expect(done(await run(d)).source).toBe("cache");
+    expect(d.generate).toHaveBeenCalledTimes(1);
+  });
+
+  it("validator trượt thì thử lại kèm lỗi, đạt thì dùng", async () => {
+    const generate = vi.fn().mockResolvedValueOnce(JSON.stringify(withText("Dễ chết."))).mockResolvedValueOnce(JSON.stringify(good));
+    const events = await run(deps({ generate }));
+    expect(events.map((e) => e.event)).toContain("validating");
+    expect(done(events).source).toBe("ai");
+    const retry = generate.mock.calls[1][0];
+    expect(retry.at(-1).content).toMatch(/chết chóc/);
+  });
+
+  it("trượt 3 lần → fallback từ KB, không ghi cache", async () => {
+    const d = deps({ generate: vi.fn(async () => "không phải JSON") });
+    const events = await run(d);
+    expect(events.filter((e) => e.event === "validating")).toHaveLength(2);
+    expect(done(events).source).toBe("fallback");
+    expect(await d.cache.get(cacheKey(ctx, "test-model", {}))).toBeNull();
+  });
+
+  it("không có key → fallback; quá giới hạn → lỗi RATE_LIMITED", async () => {
+    expect(done(await run(deps({ model: null }))).source).toBe("fallback");
+    const limited = await run(deps({ allowCall: () => false }));
+    expect(limited.at(-1)).toMatchObject({ event: "error", data: { code: "RATE_LIMITED" } });
+  });
+
+  it("LLM lỗi mạng → fallback", async () => {
+    const events = await run(deps({ generate: vi.fn(async () => Promise.reject(new Error("timeout"))) }));
+    expect(done(events).source).toBe("fallback");
+  });
+});
+
+describe("fallbackOutput", () => {
+  it("ghép đoạn KB, bỏ markdown, căn cứ là kb key", () => {
+    const out = fallbackOutput(ctx);
+    expect(out.paragraphs[0].text).toBe("Tính chất: Tham Lang miếu vượng tại Mệnh. Đa tài. Cần lưu ý: dễ ham vui.");
+    expect(out.paragraphs[0].claims[0].kb_keys).toEqual(["tham_lang.menh.mieu_vuong"]);
+  });
+});
+
+describe("cacheKey", () => {
+  it("đổi model, version hay user context thì đổi key", () => {
+    const base = cacheKey(ctx, "m1", {});
+    expect(cacheKey(ctx, "m2", {})).not.toBe(base);
+    expect(cacheKey({ ...ctx, versions: { ...ctx.versions, kb: "k2" } }, "m1", {})).not.toBe(base);
+    expect(cacheKey(ctx, "m1", { cong_viec: "kỹ sư" })).not.toBe(base);
+    expect(cacheKey(ctx, "m1", {})).toBe(base);
+  });
+});

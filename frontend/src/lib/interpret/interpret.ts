@@ -1,0 +1,87 @@
+// Luận giải một section (SPEC §7): cache → LLM → validator (thử lại tối đa 2 lần) → fallback.
+import { cacheKey, cacheStore } from "./cache";
+import { fallbackOutput } from "./fallback";
+import { complete, llmConfig, type Message } from "./llm";
+import { buildUserPrompt, OUTPUT_SCHEMA, retryPrompt, SYSTEM_PROMPT } from "./prompt";
+import type { InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
+import { normalizeTerms, validateOutput } from "./validate";
+
+const MAX_RETRIES = 2;
+
+export type Deps = {
+  model: string | null; // null = không có key → fallback
+  generate: (messages: Message[]) => Promise<string>;
+  cache: ReturnType<typeof cacheStore>;
+  allowCall: () => boolean;
+};
+
+export function defaultDeps(allowCall: () => boolean): Deps {
+  const cfg = llmConfig();
+  return {
+    model: cfg?.model ?? null,
+    generate: (messages) => complete(cfg!, messages, OUTPUT_SCHEMA, "luan_giai"),
+    cache: cacheStore(),
+    allowCall,
+  };
+}
+
+function* emit(ctx: InterpretContext, out: SectionOutput, source: OutputSource): Generator<InterpretEvent> {
+  for (const [index, paragraph] of out.paragraphs.entries()) yield { event: "paragraph", data: { index, paragraph } };
+  yield { event: "section_done", data: { section: ctx.section, summary_one_line: out.summary_one_line, source } };
+}
+
+function parse(raw: string): SectionOutput | null {
+  try {
+    const out = JSON.parse(raw) as SectionOutput;
+    return Array.isArray(out?.paragraphs) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function* interpretSection(ctx: InterpretContext, user: UserContext, deps: Deps): AsyncGenerator<InterpretEvent> {
+  yield { event: "section_start", data: { section: ctx.section } };
+  if (!deps.model) return yield* emit(ctx, fallbackOutput(ctx), "fallback");
+
+  const key = cacheKey(ctx, deps.model, user);
+  const hit = await deps.cache.get(key).catch(() => null);
+  if (hit) return yield* emit(ctx, hit, "cache");
+
+  if (!deps.allowCall()) {
+    yield { event: "error", data: { code: "RATE_LIMITED", message: "Bạn đã yêu cầu luận giải quá nhiều lần, vui lòng thử lại sau ít phút." } };
+    return;
+  }
+
+  const messages: Message[] = [
+    { role: "system", content: SYSTEM_PROMPT },
+    { role: "user", content: buildUserPrompt(ctx, user) },
+  ];
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    let raw: string;
+    try {
+      raw = await deps.generate(messages);
+    } catch (e) {
+      console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: LLM lỗi`, (e as Error).message);
+      return yield* emit(ctx, fallbackOutput(ctx), "fallback");
+    }
+    const out = parse(raw);
+    const errors = out ? validateOutput(out, ctx) : ["output không phải JSON đúng schema"];
+    if (out && !errors.length) {
+      const normalized = {
+        ...out,
+        paragraphs: out.paragraphs.map((p) => ({ ...p, text: normalizeTerms(p.text, ctx.lexicon) })),
+      };
+      await deps.cache.set(key, ctx.section, normalized, { ...ctx.versions, model: deps.model }).catch((e) => {
+        console.warn(`[interpret] ${key.slice(0, 12)}: không ghi được cache`, (e as Error).message);
+      });
+      return yield* emit(ctx, normalized, "ai");
+    }
+    if (attempt === MAX_RETRIES) {
+      console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: validator trượt sau ${attempt + 1} lần`, errors);
+      break;
+    }
+    yield { event: "validating", data: { attempt: attempt + 1, errors } };
+    messages.push({ role: "assistant", content: raw }, { role: "user", content: retryPrompt(errors) });
+  }
+  yield* emit(ctx, fallbackOutput(ctx), "fallback");
+}

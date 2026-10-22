@@ -1,6 +1,7 @@
 // Gọi engine service (SPEC §4, §8). Chỉ dùng phía server.
 import type { ChartQuery } from "./input";
 import type { KbMap } from "./kb";
+import type { InterpretContext } from "@/lib/interpret/types";
 import type { Chart, FactsResult } from "./types";
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8000";
@@ -36,3 +37,6 @@ export const fetchFacts = (q: ChartQuery) => post<FactsResult>("/v1/facts", engi
 // Tra nhiều key knowledge base một lần (SPEC §7.1)
 export const fetchKb = (keys: string[]) =>
   post<{ kb_version: string; entries: KbMap; missing: string[] }>("/v1/kb/lookup", { keys });
+// Context cho một section luận giải AI (SPEC §7.2)
+export const fetchContext = (q: ChartQuery, section: string) =>
+  post<InterpretContext>("/v1/context", { ...engineInput(q), section });

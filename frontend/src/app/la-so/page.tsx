@@ -6,7 +6,7 @@ import { ChartView } from "@/components/chart/chart-view";
 import { QuickSummary } from "@/components/chart/quick-summary";
 import { SaveChartButton } from "@/components/chart/save-chart-button";
 import { fetchChart, fetchFacts, fetchKb } from "@/lib/chart/engine";
-import { parseChartQuery, queryToFormValues } from "@/lib/chart/input";
+import { chartHref, parseChartQuery, queryToFormValues } from "@/lib/chart/input";
 import { kbKeysFor } from "@/lib/chart/kb";
 
 export const metadata: Metadata = { title: "Lá số" };
@@ -50,7 +50,13 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchPa
   return (
     <>
       <QuickSummary chart={result.data} matches={matches} />
-      <ChartView chart={result.data} name={query.name} matches={matches} kb={kb.ok ? kb.data.entries : null} />
+      <ChartView
+        chart={result.data}
+        name={query.name}
+        matches={matches}
+        kb={kb.ok ? kb.data.entries : null}
+        input={chartHref(query).split("?")[1]}
+      />
     </>
   );
 }

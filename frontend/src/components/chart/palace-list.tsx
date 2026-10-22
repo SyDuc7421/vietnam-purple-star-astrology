@@ -12,12 +12,14 @@ export function PalaceList({
   kb,
   selected,
   onSelect,
+  input,
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
   kb: KbMap | null;
   selected: Branch;
   onSelect: (branch: Branch) => void;
+  input?: string;
 }) {
   return (
     <Accordion type="single" collapsible value={selected} onValueChange={(v) => v && onSelect(v as Branch)}>
@@ -38,7 +40,7 @@ export function PalaceList({
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              <PalacePanel chart={chart} matches={matches} kb={kb} branch={p.branch} onSelect={onSelect} hideHeader />
+              <PalacePanel chart={chart} matches={matches} kb={kb} branch={p.branch} onSelect={onSelect} hideHeader input={input} />
             </AccordionContent>
           </AccordionItem>
         );

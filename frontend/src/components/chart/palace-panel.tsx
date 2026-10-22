@@ -1,13 +1,13 @@
-import { SparklesIcon } from "lucide-react";
+import { InterpretationBlock } from "@/components/chart/interpretation";
 import { StarName } from "@/components/chart/palace-cell";
 import { KbBody } from "@/components/chart/kb-body";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { hanInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
 import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
 import type { Branch, Chart, RuleMatch, Star } from "@/lib/chart/types";
+import type { SectionId } from "@/lib/interpret/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -64,6 +64,7 @@ export function PalacePanel({
   branch,
   onSelect,
   hideHeader,
+  input,
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
@@ -71,6 +72,7 @@ export function PalacePanel({
   branch: Branch;
   onSelect?: (branch: Branch) => void;
   hideHeader?: boolean;
+  input?: string; // query string /la-so — có thì hiện luận giải AI
 }) {
   const f = palaceFacts(chart, branch);
   const { palace } = f;
@@ -245,12 +247,17 @@ export function PalacePanel({
         )}
       </Section>
 
-      <div className="border-t border-wood pt-4">
-        <Button variant="outline" disabled className="w-full">
-          <SparklesIcon />
-          Luận giải AI cho cung này (sắp có)
-        </Button>
-      </div>
+      {input && (
+        <div className="border-t border-wood pt-4">
+          <InterpretationBlock
+            key={f.palace.name}
+            input={input}
+            section={`cung.${f.palace.name}` as SectionId}
+            startLabel="Luận giải AI cho cung này"
+            onSelectPalace={onSelect && ((name) => onSelect(chart.palaces.find((p) => p.name === name)!.branch))}
+          />
+        </div>
+      )}
     </div>
   );
 }
