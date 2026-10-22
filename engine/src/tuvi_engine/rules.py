@@ -7,6 +7,8 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   is_than: bool                    tuan_triet: any|tuan|triet
   brightness_in: {star, levels: [M,V,D,B,H], where: palace|tam_phuong}
   star_at: {star, branch_in: [chi]}
+  moi_cung_mot: {stars: [...], cung: tam_hop|lien_ke}   # mỗi sao một cung, phủ đủ Mệnh–Quan–Tài hoặc Huynh–Mệnh–Phụ
+  dong_cung: {star, with_any: [...]}                    # star đồng cung với một trong with_any, trong tam phương
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
 """

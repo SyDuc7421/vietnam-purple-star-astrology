@@ -5,7 +5,7 @@ Engine lập lá số Tử Vi Nam phái (SPEC §4–§6): fork [doanguyen/lasotu
 ```bash
 uv sync
 uv run pytest                                   # unit + golden
-uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, /v1/facts, /v1/rules/match, /v1/kb/lookup; GET /v1/kb/{key}, /health
+uv run uvicorn tuvi_engine.api:app --port 8000  # POST /v1/chart, /v1/facts, /v1/rules/match, /v1/context, /v1/kb/lookup; GET /v1/kb/{key}, /health
 ```
 
 ```bash
@@ -24,6 +24,10 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 ## Knowledge base (M4)
 
 `tuvi_engine/kb.py` đọc `../kb/` (đổi bằng `TUVI_KB_DIR`), kiểm front-matter, `kb_version` = hash nội dung. `GET /v1/kb/{key}`, `POST /v1/kb/lookup {"keys": [...]}`. `tests/test_kb.py` kiểm độ phủ key (mọi `name_key`/`note_key` của rule, đủ 14×12×3 `star_palace`, 4×12 `tu_hoa`, 12+12 đại/tiểu hạn) và quy tắc ngôn ngữ. Chi tiết: `../kb/README.md`.
+
+## Context luận giải AI (M5)
+
+`tuvi_engine/context.py`, `POST /v1/context` (input lá số + `section`: `tong_quan` · `cung.<cung>` · `dai_han_hien_tai` · `luu_nien`): facts và cách cục của cung trọng tâm + tam phương, đoạn KB theo ưu tiên (chính tinh > cách cục > Tứ Hóa > còn lại, tối đa ~9000 ký tự), glossary của thuật ngữ liên quan, `lexicon` (toàn bộ glossary cho validator), khoảng tuổi/năm hợp lệ, `chart_hash` và các version cho cache key (SPEC §7.2, §7.6). Prompt, gọi model, validator, cache ở `frontend/src/lib/interpret/`.
 
 ## Patch so với lasotuvi gốc
 

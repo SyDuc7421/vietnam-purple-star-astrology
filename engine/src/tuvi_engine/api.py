@@ -1,4 +1,5 @@
-"""Engine service nội bộ (SPEC §8): POST /v1/chart, /v1/facts, /v1/rules/match; KB: GET /v1/kb/{key}, POST /v1/kb/lookup.
+"""Engine service nội bộ (SPEC §8): POST /v1/chart, /v1/facts, /v1/rules/match, /v1/context;
+KB: GET /v1/kb/{key}, POST /v1/kb/lookup.
 
 Lỗi chuẩn {"error": {"code", "message"}}.
 """
@@ -13,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from tuvi_engine import ENGINE_VERSION
 from tuvi_engine.chart import build_chart
+from tuvi_engine.context import build_context
 from tuvi_engine.facts import build_facts
 from tuvi_engine.kb import load_kb
 from tuvi_engine.normalize import ChartInput
@@ -50,13 +52,17 @@ def health() -> dict:
     return {"ok": True, "engine_version": ENGINE_VERSION}
 
 
+class ContextRequest(ChartRequest):
+    section: str = Field(max_length=32)
+
+
 def _with_chart(req: ChartRequest, fn):
     try:
-        chart = build_chart(ChartInput(**req.model_dump()))
+        chart = build_chart(ChartInput(**req.model_dump(exclude={"section"})))
+        return fn(chart)
     except ValueError as e:
         code, _, message = str(e).partition(": ")
         return _error(422, code, message)
-    return fn(chart)
 
 
 @app.post("/v1/chart")
@@ -73,6 +79,12 @@ def facts(req: ChartRequest):
 @app.post("/v1/rules/match")
 def rules_match(req: ChartRequest):
     return _with_chart(req, match_rules)
+
+
+@app.post("/v1/context")
+def context(req: ContextRequest):
+    """Context cho một section luận giải AI (SPEC §7.2)."""
+    return _with_chart(req, lambda c: build_context(c, req.section))
 
 
 @app.get("/v1/kb/{key}")
