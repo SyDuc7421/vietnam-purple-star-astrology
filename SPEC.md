@@ -439,17 +439,17 @@ Thay cho chuyên gia ở MVP: một **LLM agent review offline** (không chạy 
 |---|---|---|
 | GET | `/api/chart?name&dob&hour&gender&view_year` | → Chart JSON + display labels. Cacheable. |
 | GET | `/api/facts?…` | → FactSheet + RuleMatch[] (debug + panel cung). |
-| POST | `/api/interpret` | body `{ input, section, user_context? }` → **SSE**: `section_start`, `paragraph`, `validating`, `section_done`, `error`. |
+| POST | `/api/interpret` | body `{ input, section }` (`input` = query string của `/la-so`; công việc, mối quan hệ lấy từ đó làm `user_context`) → **SSE**: `section_start`, `paragraph`, `validating`, `section_done` (`source: ai|cache|fallback`), `error`. |
 | GET | `/api/kb/{key}` | → KB entry (panel cung). |
 
-Engine service (internal): `POST /v1/chart`, `POST /v1/facts`, `POST /v1/rules/match`, `GET /v1/kb/{key}`.
+Engine service (internal): `POST /v1/chart`, `POST /v1/facts`, `POST /v1/rules/match`, `POST /v1/context` (context theo section, §7.2), `GET /v1/kb/{key}`, `POST /v1/kb/lookup`.
 
 Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 
 ---
 
 ## 9. Data & privacy
-- Postgres (Prisma) — chỉ một bảng chính ở MVP:
+- Postgres (thư viện `postgres`, không dùng ORM vì chỉ có một bảng; bảng tự tạo ở lần dùng đầu; dev chạy bằng `docker compose up -d db`) — chỉ một bảng chính ở MVP:
   - `interpretation_cache(key PK, section, payload JSONB, versions JSONB, created_at, hit_count)`.
 - **Không lưu họ tên** trong cache; tên chỉ dùng để hiển thị ở client. Chart canonical không chứa tên.
 - Log: không log họ tên/ngày sinh đầy đủ; dùng hash input.
