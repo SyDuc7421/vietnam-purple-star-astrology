@@ -1,11 +1,11 @@
 ---
 key: thien_tuong.tai_bach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.80–81; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Tướng ở cung Tài Bạch (đắc, bình). Tiền bạc đến từ sự tín nhiệm.
+**Tính chất:** Thiên Tướng ở cung Tài Bạch (đắc, bình). Tiền bạc đủ đầy, ổn định.
 
-**Thuận lợi:** Thu nhập ổn định, đều đặn. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có cát tinh thì khá giả.
 
-**Cần lưu ý:** Dễ bị lợi dụng lòng tốt, trọng hình thức.
+**Cần lưu ý:** Hay giúp người về tiền; nên cân nhắc trước khi cho vay hay đứng ra bảo lãnh.

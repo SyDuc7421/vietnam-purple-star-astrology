@@ -1,11 +1,11 @@
 ---
 key: thien_tuong.tat_ach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.35, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Tướng ở cung Tật Ách (đắc, bình). Thể chất nhìn chung ổn.
+**Tính chất:** Thiên Tướng ở cung Tật Ách (đắc, bình). Ít tai nạn; sách nhắc hay có chuyện về da.
 
-**Thuận lợi:** Sức khỏe tốt khi sống điều độ. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Sống điều độ thì giữ được sức.
 
-**Cần lưu ý:** Dễ bị lợi dụng lòng tốt, trọng hình thức.
+**Cần lưu ý:** Nên giữ da sạch, khô; đi khám khi da có dấu hiệu kéo dài.

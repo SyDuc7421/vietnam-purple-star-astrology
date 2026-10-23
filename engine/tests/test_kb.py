@@ -69,11 +69,11 @@ def test_khong_dich_nghia_den_va_khong_chu_han():
 
 # Mức cấm của lời khuyên (kb/README "Lời khuyên"): sinh mạng, bệnh hiểm nghèo, quyết định lớn thay người xem.
 CAM = re.compile(
-    r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận"
+    r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|sống lâu|trường thọ|tuổi thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận"
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
 )
 # Chính tinh đã viết lại entry star_palace theo sách, từng cung; thêm sao sau mỗi lô.
-DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am", "tham_lang", "cu_mon"}
+DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am", "tham_lang", "cu_mon", "thien_tuong"}
 
 
 def test_khong_sinh_menh_va_quyet_dinh_lon():

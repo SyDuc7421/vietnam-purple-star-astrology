@@ -1,11 +1,11 @@
 ---
 key: thien_tuong.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Tướng ở cung Phu Thê (đắc, bình). Người bạn đời đứng đắn, chu toàn.
+**Tính chất:** Thiên Tướng ở cung Phu Thê (đắc, bình). Người phối ngẫu hiền, chu đáo.
 
-**Thuận lợi:** Hôn nhân êm ấm, tôn trọng nhau. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Gia đình êm, người phối ngẫu biết vun vén.
 
-**Cần lưu ý:** Dễ bị lợi dụng lòng tốt, trọng hình thức.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh thì dễ xung khắc; nên nhường nhau lúc căng.

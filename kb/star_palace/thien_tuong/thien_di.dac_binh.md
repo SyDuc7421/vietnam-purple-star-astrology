@@ -1,11 +1,11 @@
 ---
 key: thien_tuong.thien_di.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Tướng ở cung Thiên Di (đắc, bình). Ra ngoài được tin tưởng.
+**Tính chất:** Thiên Tướng ở cung Thiên Di (đắc, bình). Ra ngoài có người giúp, dễ hòa nhập.
 
-**Thuận lợi:** Đi xa gặp quý nhân. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Đi xa thuận, được tin cậy.
 
-**Cần lưu ý:** Dễ bị lợi dụng lòng tốt, trọng hình thức.
+**Cần lưu ý:** Hay nhận việc thay người khi ở xa; nên biết giới hạn.
