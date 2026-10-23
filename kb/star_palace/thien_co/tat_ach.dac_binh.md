@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Sống điều độ thì ít chuyện lớn.
 
-**Cần lưu ý:** Hay thức khuya, nghĩ nhiều; nên giữ giờ giấc và nghỉ ngơi khi thấy căng thẳng kéo dài.
+**Cần lưu ý:** Cùng Thiên Lương (Thìn, Tuất) thì sách nhắc phần dưới cơ thể; hay thức khuya, nghĩ nhiều. Nên giữ giờ giấc và đi khám khi có dấu hiệu kéo dài.

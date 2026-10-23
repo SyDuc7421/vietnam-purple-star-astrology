@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Cùng Thiên Phủ thì trọn đời êm ấm; cùng Thiên Tướng thì vui vẻ, thư thái; cùng Thất Sát thì đầu đời nhiều gian nan, về sau nhẹ nhõm.
 
-**Cần lưu ý:** Coi trọng danh dự gia tộc, dễ tự đặt gánh nặng lên mình. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì phúc giảm, hay lo nghĩ.
+**Cần lưu ý:** Coi trọng danh dự gia tộc, dễ tự đặt gánh nặng lên mình. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì phúc giảm, hay lo nghĩ. Cùng Phá Quân (Sửu, Mùi) thì lúc an lúc lo.

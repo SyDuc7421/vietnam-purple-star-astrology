@@ -1,4 +1,4 @@
-# 008 — Đắc tính chính tinh theo Tử Vi Đẩu Số Toàn Thư ở ranh giới hãm (P19)
+# 008 — Đắc tính chính tinh theo Tử Vi Đẩu Số Toàn Thư (P19)
 
 - Trạng thái: **đã chốt** · 2026-10-23
 
@@ -27,3 +27,22 @@ Giữ bảng lasotuvi/tuvidaiviet làm nền. Chỉ đè các ô sách nói rõ 
 - Golden test vẫn so với tuvidaiviet, riêng đắc tính các ô trong `BRIGHTNESS_BOOK` lấy theo bảng này (`tests/test_golden.py`). Bộ golden có đủ 7 ô (18 lần xuất hiện). `tests/test_chart.py::test_dac_tinh_theo_sach` kiểm bảng có hiệu lực.
 - KB, rule, câu phú không đổi nội dung; entry KB được chọn theo đắc tính mới (vd Tham Lang Tý Ngọ dùng nhóm `mieu_vuong`).
 - Vũ Khúc không còn ô hãm nào (Tỵ, Hợi thành bình) → bỏ 12 entry `vu_khuc.*.ham`, thêm `vu_khuc` vào `KHONG_HAM`. `tests/test_kb.py::test_khong_ham_dung_voi_engine` kiểm hai chiều trên lá số thật để lần sau đổi bảng đắc tính không sót.
+
+## Mở rộng (2026-10-23): theo sách mọi ô sách nêu rõ, trừ Thất Sát
+Người dùng chốt: khi engine và sách lệch nhau, sách là chuẩn. `BRIGHTNESS_BOOK` thêm 26 ô lệch giữa tốt và giữa (tổng 33 ô):
+
+| Sao | Ô đổi | Nguồn |
+|---|---|---|
+| Tử Vi | Tý, Sửu, Mùi, Hợi → vượng | tr. 21 |
+| Thiên Cơ | Tý, Ngọ → miếu; Thìn, Tuất, Tỵ → bình | tr. 24 |
+| Thiên Đồng | Tỵ, Hợi → miếu | tr. 28 |
+| Liêm Trinh | Tý, Ngọ, Thìn, Tuất → bình | tr. 29 |
+| Thiên Phủ | Sửu, Mùi → miếu; Mão → vượng; Thân → bình | tr. 30 |
+| Thái Âm | Sửu → vượng | tr. 31 |
+| Cự Môn | Thân → miếu; Hợi → vượng | tr. 34 |
+| Thiên Lương | Sửu, Mùi → vượng | tr. 37 |
+| Phá Quân | Thìn, Tuất → vượng | tr. 40 |
+
+Thất Sát vẫn giữ engine (lý do ở trên). Bảng đắc tính trong `docs/references/rule-2.md` không dùng: 26 ô trái danh sách của chính sách.
+
+Hệ quả: Cự Môn, Thiên Lương, Phá Quân không còn ô đắc/bình → bỏ 36 entry `*.dac_binh`; KB của 9 sao viết lại theo nhóm mới (sao đồng cung đổi nhóm). `test_khong_ham_dung_voi_engine` được thay bằng `test_du_star_palace_star_general_palace`: KB star_palace có đúng các nhóm đắc tính xuất hiện trên lá số thật. Câu phú `liem_tuong_mieu` đổi điều kiện (Liêm Trinh miếu ở Dần, Thân, Thiên Tướng hội ở tam phương) vì Liêm Tướng đồng cung Tý Ngọ nay là bình.

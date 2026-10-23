@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Điền Trạch (đắc, bình). Nhà cửa ổn định, có tài sản riêng.
 
-**Thuận lợi:** Biết vun vén, giữ của.
+**Thuận lợi:** Biết vun vén, giữ của. Cùng Tử Vi ở Thân thì nhà cửa khá.
 
 **Cần lưu ý:** Gặp sát tinh thì nhà đất có lúc hao; nên cẩn thận khi đứng tên, bảo lãnh tài sản cho người khác.

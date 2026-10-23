@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Nô Bộc (đắc, bình). Người dưới, bạn bè chín chắn, giúp được việc.
 
-**Thuận lợi:** Quan hệ bền, ít đổi thay.
+**Thuận lợi:** Quan hệ bền, ít đổi thay. Cùng Tử Vi ở Thân thì người dưới vẫn giúp được việc.
 
 **Cần lưu ý:** Gặp sát tinh thì có người không thật lòng; nên rõ ràng quyền lợi.

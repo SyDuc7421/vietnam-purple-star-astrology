@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có Tả Phù, Hữu Bật thì con giỏi giang, có danh phận.
 
-**Cần lưu ý:** Tử Vi đứng một mình, không có Tả Phù, Hữu Bật, thì đường con cái hiếm hoặc con ít gần gũi. Cha mẹ dễ đặt kỳ vọng cao, áp đặt con.
+**Cần lưu ý:** Tử Vi đứng một mình, không có Tả Phù, Hữu Bật, thì đường con cái hiếm hoặc con ít gần gũi. Cha mẹ dễ đặt kỳ vọng cao, áp đặt con. Cùng Phá Quân thì con hay xa nhà.

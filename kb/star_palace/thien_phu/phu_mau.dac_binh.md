@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Phụ Mẫu (đắc, bình). Cha mẹ hiền, chu đáo.
 
-**Thuận lợi:** Quan hệ êm, được cha mẹ chăm lo.
+**Thuận lợi:** Quan hệ êm, được cha mẹ chăm lo. Cùng Tử Vi ở Thân thì cha mẹ tốt.
 
 **Cần lưu ý:** Gặp sát tinh thì quan hệ với cha mẹ có khoảng cách.

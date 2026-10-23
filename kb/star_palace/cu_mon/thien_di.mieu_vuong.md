@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Cùng Thiên Cơ (Mão, Dậu) thì ra ngoài nên năng động mới thuận; giao thiệp rộng.
 
-**Cần lưu ý:** Cùng Thái Dương (Dần) thì ra ngoài nhiều lo nghĩ. Gặp Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì càng nhiều chuyện; nên cẩn trọng lời nói nơi lạ.
+**Cần lưu ý:** Cùng Thái Dương (Dần, Thân) thì ra ngoài nhiều lo nghĩ. Gặp Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì càng nhiều chuyện; nên cẩn trọng lời nói nơi lạ.

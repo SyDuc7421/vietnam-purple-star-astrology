@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Tử Vi ở cung Phụ Mẫu (đắc, bình). Cha mẹ có cá tính, quan hệ có lúc gần lúc xa.
 
-**Thuận lợi:** Cùng Tham Lang mà không gặp sát tinh thì êm ấm. Tử Vi có sức giảm bớt cái khắc của Phá Quân.
+**Thuận lợi:** Cùng Tham Lang mà không gặp sát tinh thì êm ấm.
 
-**Cần lưu ý:** Cùng Phá Quân thì dễ sớm xa cha mẹ, sống tự lập. Gặp sát tinh thì dễ khác ý, xa cách.
+**Cần lưu ý:** Gặp sát tinh thì dễ khác ý, xa cách.

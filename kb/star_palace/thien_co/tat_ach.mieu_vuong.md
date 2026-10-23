@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Biết giữ tinh thần thoải mái, ngủ nghỉ đều thì thể trạng ổn định.
 
-**Cần lưu ý:** Hay lo nghĩ nên dễ mệt. Cùng Cự Môn thì sách nhắc về khí huyết; cùng Thiên Lương nhắc phần dưới cơ thể; cùng Thái Âm nhắc về da. Có thể để ý những phần này và đi khám khi thấy bất thường.
+**Cần lưu ý:** Hay lo nghĩ nên dễ mệt. Cùng Cự Môn thì sách nhắc về khí huyết; cùng Thái Âm nhắc về da. Có thể để ý những phần này và đi khám khi thấy bất thường.

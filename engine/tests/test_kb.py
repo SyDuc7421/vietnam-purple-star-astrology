@@ -32,15 +32,29 @@ def test_moi_key_rule_tham_chieu_deu_co_entry():
     assert sorted(keys - KB.keys()) == []
 
 
-# Chính tinh không bao giờ hãm trong engine (Vũ Khúc: Tỵ, Hợi là bình theo sách, P19) → không có entry .ham
-KHONG_HAM = {"tu_vi", "thien_phu", "vu_khuc"}
+
+
+def _nhom_tren_la_so_that() -> dict[str, set[str]]:
+    """Nhóm đắc tính mỗi chính tinh thực sự có trên lá số (bảng engine + BRIGHTNESS_BOOK)."""
+    seen = {s: set() for s in CHINH_TINH}
+    d = date(1984, 2, 2)
+    while d < date(1986, 2, 2):
+        for h in range(12):
+            for p in build_chart(ChartInput(dob=d, hour=h, gender="male"))["palaces"]:
+                for st in p["stars"]:
+                    if st["id"] in seen and not st.get("luu"):
+                        seen[st["id"]].add(brightness_group(st.get("brightness")))
+        d += timedelta(days=5)
+    return seen
 
 
 def test_du_star_palace_star_general_palace():
-    groups = ("mieu_vuong", "dac_binh", "ham")
-    want = {f"{s}.{p}.{g}" for s in CHINH_TINH for p in PALACE_NAMES for g in groups if not (g == "ham" and s in KHONG_HAM)}
-    assert sorted(want - KB.keys()) == []
-    assert [k for k in KB if k.endswith(".ham") and k.split(".")[0] in KHONG_HAM] == []
+    """star_palace có đúng các nhóm đắc tính xuất hiện trên lá số: không thiếu, không thừa entry không bao giờ dùng."""
+    groups = _nhom_tren_la_so_that()
+    want = {f"{s}.{p}.{g}" for s, gs in groups.items() for g in gs for p in PALACE_NAMES}
+    have = {k for k in KB if k.split(".")[0] in CHINH_TINH and k.count(".") == 2}
+    assert sorted(want - have) == []
+    assert sorted(have - want) == []
     assert [s for s in STAR_ID.values() if f"sao.{s}" not in KB] == []
     assert [p for p in PALACE_NAMES if f"cung.{p}" not in KB] == []
 
@@ -121,20 +135,6 @@ def test_tu_hoa_theo_cung_va_luan_han():
     hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
     han = [f"{k}.{p}" for k in ("dai_han", "tieu_han") for p in PALACE_NAMES] + ["han.huong_dan"]
     assert [k for k in hoa + han if k not in KB] == []
-
-
-def test_khong_ham_dung_voi_engine():
-    """Hai chiều: sao trong KHONG_HAM không bao giờ hãm, sao ngoài KHONG_HAM có ít nhất một ô hãm."""
-    seen = {s: set() for s in CHINH_TINH}
-    d = date(1984, 2, 2)
-    while d < date(1986, 2, 2):
-        for h in range(12):
-            for p in build_chart(ChartInput(dob=d, hour=h, gender="male"))["palaces"]:
-                for st in p["stars"]:
-                    if st["id"] in seen and not st.get("luu"):
-                        seen[st["id"]].add(st.get("brightness"))
-        d += timedelta(days=5)
-    assert {s for s, b in seen.items() if "H" not in b} == KHONG_HAM
 
 
 def test_book_notes_khong_lo_ra_api():

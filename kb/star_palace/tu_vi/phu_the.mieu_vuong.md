@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Đi cùng Thiên Phủ (Dần, Thân) là đôi xứng hợp; cùng Thiên Tướng (Thìn, Tuất) thì gắn bó lâu dài. Người phối ngẫu có thể là chỗ dựa về vị thế.
 
-**Cần lưu ý:** Cả hai đều coi trọng thể diện, ai cũng muốn quyết, nên cần biết nhường nhau. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì dễ xung khắc.
+**Cần lưu ý:** Cả hai đều coi trọng thể diện, ai cũng muốn quyết, nên cần biết nhường nhau. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì dễ xung khắc. Cùng Phá Quân (Sửu, Mùi) thì dễ va chạm, xa cách; sách cho rằng hợp người lớn tuổi hơn.

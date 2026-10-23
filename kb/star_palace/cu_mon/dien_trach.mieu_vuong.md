@@ -10,4 +10,4 @@ book_notes:
 
 **Thuận lợi:** Nhạy với cơ hội nhà đất.
 
-**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì khó giữ của cũ. Dễ có tranh chấp về ranh giới; giao dịch nhà đất nên xem kỹ giấy tờ.
+**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì khó giữ của cũ. Dễ có tranh chấp về ranh giới; giao dịch nhà đất nên xem kỹ giấy tờ. Cùng Thái Dương ở Thân thì sách cho là đỡ hại.

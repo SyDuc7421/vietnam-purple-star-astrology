@@ -4,7 +4,7 @@ version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.80–81; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tử Vi ở cung Tài Bạch (miếu, vượng). Tài lộc vững, có của ăn của để. Cùng Thiên Phủ thì đủ đầy lâu dài; cùng Thiên Tướng hoặc Thất Sát thì có lúc tiền đến mạnh, bất ngờ.
+**Tính chất:** Tử Vi ở cung Tài Bạch (miếu, vượng). Tài lộc vững, có của tích lũy. Cùng Thiên Phủ thì đủ đầy lâu dài; cùng Thiên Tướng hoặc Thất Sát thì có lúc tiền đến mạnh, bất ngờ. Cùng Phá Quân (Sửu, Mùi) thì tiền vào nhiều mà hao cũng nhiều, lúc đầu chật vật, về sau thuận.
 
 **Thuận lợi:** Kiếm tiền nhờ vị thế, uy tín; có thêm Lộc Tồn, Tả Phù, Hữu Bật thì càng giàu.
 

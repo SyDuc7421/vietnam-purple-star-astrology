@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Cùng Thiên Cơ ở Mão thì công danh rất tốt.
 
-**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì hay nhưng khó bền; cùng Thái Dương (Dần) thì công danh lúc tiến lúc lùi. Dễ dính vào chuyện tranh chấp nơi làm việc; nên làm đúng quy định.
+**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì hay nhưng khó bền; cùng Thái Dương (Dần, Thân) thì công danh lúc tiến lúc lùi. Dễ dính vào chuyện tranh chấp nơi làm việc; nên làm đúng quy định.

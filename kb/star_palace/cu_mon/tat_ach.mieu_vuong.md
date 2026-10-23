@@ -6,7 +6,7 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 book_notes:
 - 'tr.34: Cự Môn ở Tật Ách gặp Hình Kỵ đau mắt, sát tinh xung phá nặng thì tàn tật.'
 ---
-**Tính chất:** Cự Môn ở cung Tật Ách (miếu, vượng). Sách nhắc Cự Môn ở Tật Ách hay liên quan đến máu huyết từ nhỏ. Cùng Thái Dương (Dần) thì hay đau đầu; cùng Thiên Cơ (Mão, Dậu) thì nhắc về khí huyết.
+**Tính chất:** Cự Môn ở cung Tật Ách (miếu, vượng). Sách nhắc Cự Môn ở Tật Ách hay liên quan đến máu huyết từ nhỏ. Cùng Thái Dương (Dần, Thân) thì hay đau đầu; cùng Thiên Cơ (Mão, Dậu) thì nhắc về khí huyết.
 
 **Thuận lợi:** Biết giữ nhịp sinh hoạt thì thể trạng ổn.
 

@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Tài Bạch (đắc, bình). Tiền bạc đủ đầy, có của để dành.
 
-**Thuận lợi:** Gặp Lộc Tồn, Văn Xương, Văn Khúc thì dư dả.
+**Thuận lợi:** Gặp Lộc Tồn, Văn Xương, Văn Khúc thì dư dả. Cùng Tử Vi ở Thân thì tiền bạc khá, đủ dùng.
 
 **Cần lưu ý:** Thận trọng quá nên đôi khi bỏ lỡ cơ hội; gặp sát tinh thì tiền vào ra thất thường, cân nhắc khi cho vay.

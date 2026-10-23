@@ -10,4 +10,4 @@ book_notes:
 
 **Thuận lợi:** Biết an phận, chịu khó thì vẫn có cuộc sống ổn. Ở Tuất gặp Hóa Kỵ, sách cho người tuổi Đinh lại tốt.
 
-**Cần lưu ý:** Gặp Hỏa Tinh, Đà La và sát tinh hội về thì sách cho là rất xấu, dù có Thiên Lương, Thái Âm trợ cũng chỉ nên giữ mình, làm vừa sức. Cùng Cự Môn thì hay lo nghĩ, nói nhiều dễ lỡ lời.
+**Cần lưu ý:** Gặp Hỏa Tinh, Đà La và sát tinh hội về thì sách cho là rất xấu, dù có Thiên Lương, Thái Âm hội chiếu cũng chỉ nên giữ mình, làm vừa sức. Cùng Cự Môn thì hay lo nghĩ, nói nhiều dễ lỡ lời.

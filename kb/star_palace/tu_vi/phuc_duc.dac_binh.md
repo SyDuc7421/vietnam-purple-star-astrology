@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Tử Vi ở cung Phúc Đức (đắc, bình). Phúc ở mức vừa; càng về sau càng an.
 
-**Thuận lợi:** Cùng Tham Lang thì về già nhàn tản; cùng Thất Sát (Hợi) thì lúc trẻ nhiều việc phải lo, cuối đời mới toại ý.
+**Thuận lợi:** Cùng Tham Lang thì về già nhàn tản.
 
-**Cần lưu ý:** Cùng Phá Quân thì lúc an lúc lo, tâm hay xao động. Gặp sát tinh thì cuộc sống nhiều buồn lo.
+**Cần lưu ý:** Ham vui nhiều khi lấy hưởng thụ bù cho lo âu; gặp sát tinh thì nhiều buồn lo.

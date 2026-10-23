@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Quan Lộc (đắc, bình). Sự nghiệp ổn định, đi lên đều.
 
-**Thuận lợi:** Gặp Văn Xương, Văn Khúc thì vừa giàu vừa có danh.
+**Thuận lợi:** Gặp Văn Xương, Văn Khúc thì vừa giàu vừa có danh. Cùng Tử Vi ở Thân thì sự nghiệp vững, lên đều.
 
 **Cần lưu ý:** Ngại thay đổi nên đôi khi chậm nắm cơ hội; gặp sát tinh thì công việc trì trệ.

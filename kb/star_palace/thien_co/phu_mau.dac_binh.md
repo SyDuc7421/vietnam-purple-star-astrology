@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Cơ ở cung Phụ Mẫu (đắc, bình). Cha mẹ lanh lợi, hay lo toan; quan hệ có lúc gần lúc xa.
 
-**Thuận lợi:** Được cha mẹ góp ý, bày cách khi cần.
+**Thuận lợi:** Cùng Thiên Lương (Thìn, Tuất) mà không gặp sát tinh thì tốt; được cha mẹ góp ý, bày cách khi cần.
 
 **Cần lưu ý:** Cha mẹ con cái dễ khác quan điểm; gặp sát tinh thì xa cách hơn.

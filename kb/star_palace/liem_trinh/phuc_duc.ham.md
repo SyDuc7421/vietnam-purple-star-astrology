@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Liêm Trinh ở cung Phúc Đức (hãm). Đời sống tinh thần nhiều lo.
 
-**Thuận lợi:** Cùng Phá Quân (Mão, Dậu) thì siêng năng, bền bỉ.
+**Thuận lợi:** Cùng Phá Quân (Mão, Dậu) thì siêng năng, bền bỉ, dù lòng hay bất an.
 
-**Cần lưu ý:** Cùng Phá Quân thì lòng bất an, gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh thì vất vả lâu; cùng Tham Lang (Tỵ, Hợi) thì phận mỏng. Nên tìm chỗ dựa tinh thần, tránh tửu sắc.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh thì vất vả lâu; cùng Tham Lang (Tỵ, Hợi) thì phận mỏng. Nên tìm chỗ dựa tinh thần, tránh tửu sắc.

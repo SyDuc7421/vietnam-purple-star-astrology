@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Phu Thê (đắc, bình). Người phối ngẫu hiền, thực tế, biết lo kinh tế gia đình.
 
-**Thuận lợi:** Hôn nhân ổn định, ít sóng gió lớn.
+**Thuận lợi:** Hôn nhân ổn định, ít sóng gió lớn. Cùng Tử Vi ở Thân thì vẫn xứng đôi.
 
 **Cần lưu ý:** Dễ để công việc, tiền bạc lấn chuyện tình cảm; gặp sát tinh thì vợ chồng hay bất đồng chuyện tiền.

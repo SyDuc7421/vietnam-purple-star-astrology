@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Biết tiết chế thì nhịp sống ổn định.
 
-**Cần lưu ý:** Cùng Phá Quân thì nhịp sinh hoạt thất thường, sách cho là khí huyết dễ không điều hòa, nên để ý khi hay mệt, choáng; cùng Tham Lang dễ quá đà trong ăn uống, vui chơi. Gặp sát tinh thì càng cần sống điều độ.
+**Cần lưu ý:** Cùng Tham Lang dễ quá đà trong ăn uống, vui chơi; gặp sát tinh thì càng cần sống điều độ.

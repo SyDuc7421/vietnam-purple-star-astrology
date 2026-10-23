@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có khả năng gây dựng và giữ được nhà cửa; thêm Lộc Tồn, Tả Phù, Hữu Bật thì sản nghiệp lớn.
 
-**Cần lưu ý:** Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhà đất lúc thêm lúc bớt. Dễ chi lớn cho nhà cửa vì thể diện.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhà đất lúc thêm lúc bớt. Dễ chi lớn cho nhà cửa vì thể diện. Cùng Phá Quân (Sửu, Mùi) thì dễ hao của cha ông, tự lập mới bền.

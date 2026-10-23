@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Liêm Trinh ở cung Tật Ách (miếu, vượng). Sách cho Liêm Trinh ở Tật Ách là từ nhỏ hay ốm vặt, nổi mụn.
 
-**Thuận lợi:** Lớn lên thể trạng vững hơn; cùng Thiên Phủ (Thìn, Tuất) thì ít bệnh tật.
+**Thuận lợi:** Lớn lên thể trạng vững hơn.
 
-**Cần lưu ý:** Dễ căng thẳng, nóng trong; cùng Thiên Phủ gặp Địa Không, Địa Kiếp thì sách lưu ý thương tích, nên cẩn thận khi vận động mạnh.
+**Cần lưu ý:** Dễ căng thẳng, nóng trong; nên giữ nhịp sinh hoạt điều độ.

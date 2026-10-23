@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có người giúp những việc cần sự nhanh nhạy.
 
-**Cần lưu ý:** Quan hệ dễ đến rồi đi; việc quan trọng nên tự mình nắm.
+**Cần lưu ý:** Cùng Thiên Lương (Thìn, Tuất) thì người giúp kém bền lòng; việc quan trọng nên tự mình nắm.

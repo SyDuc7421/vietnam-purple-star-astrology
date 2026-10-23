@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Phu Thê (miếu, vượng). Người phối ngẫu chín chắn, đảm đang, biết vun vén.
 
-**Thuận lợi:** Cùng Tử Vi (Dần, Thân) thì sách cho là xứng đôi; cùng Liêm Trinh (Thìn, Tuất) thì có thể bên nhau đến già.
+**Thuận lợi:** Cùng Tử Vi (Dần) thì sách cho là xứng đôi; cùng Liêm Trinh (Thìn, Tuất) thì có thể bên nhau đến già.
 
 **Cần lưu ý:** Cả hai đều thận trọng nên ít bày tỏ tình cảm; gặp sát tinh thì dễ lạnh nhạt.

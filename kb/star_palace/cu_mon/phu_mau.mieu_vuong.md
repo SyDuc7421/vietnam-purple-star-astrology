@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Tự lập sớm, có chính kiến riêng.
 
-**Cần lưu ý:** Cùng Thái Dương (Dần) thì cha mẹ con cái hay bất hòa; gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp thì cha mẹ khó trọn vẹn.
+**Cần lưu ý:** Cùng Thái Dương (Dần, Thân) thì cha mẹ con cái hay bất hòa; gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp thì cha mẹ khó trọn vẹn.

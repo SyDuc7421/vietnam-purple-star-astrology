@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Tử Vi ở cung Nô Bộc (đắc, bình). Vị trí sái, uy quyền bị chia: người quanh mình có chủ kiến riêng, không dễ nghe theo.
 
-**Thuận lợi:** Cùng Phá Quân mà có cát tinh thì vẫn có người giúp được việc.
+**Thuận lợi:** Có cát tinh thì vẫn có người giúp.
 
-**Cần lưu ý:** Có giúp đỡ cũng khó thành phúc lớn. Gặp sát tinh dễ gặp người không thật, bị phụ lòng; nên chọn bạn, chọn cộng sự kỹ.
+**Cần lưu ý:** Cùng Tham Lang thì bạn vui nhiều hơn bạn thật; gặp sát tinh dễ gặp người không thật lòng, nên chọn bạn, chọn cộng sự kỹ.

@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Cùng Tham Lang (Mão, Dậu) mà có cát tinh trợ thì vợ chồng vẫn hòa thuận.
 
-**Cần lưu ý:** Cùng Phá Quân (Sửu, Mùi) thì dễ va chạm, xa cách; sách cho rằng nên chọn người lớn tuổi hơn mình. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì bất hòa nhiều.
+**Cần lưu ý:** Thiếu cát tinh thì hôn nhân nhiều thay đổi; sách cho rằng hợp người hơn tuổi. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì bất hòa nhiều.

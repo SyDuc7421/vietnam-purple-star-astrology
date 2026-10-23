@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Chịu khó tính toán thì nguồn thu đều hơn.
 
-**Cần lưu ý:** Thu chi thất thường, hay đổi cách làm ăn; có thể giữ một khoản dự phòng cho lúc trồi sụt.
+**Cần lưu ý:** Cùng Thiên Lương (Thìn, Tuất) thì tiền đến từ nhiều đường ngoài nghề chính, lúc nhiều lúc ít, hay biến đổi. Thu chi thất thường; có thể giữ một khoản dự phòng.

@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Phúc Đức (đắc, bình). Đời sống tinh thần yên ổn, biết đủ.
 
-**Thuận lợi:** Biết tận hưởng niềm vui giản dị.
+**Thuận lợi:** Biết tận hưởng niềm vui giản dị. Cùng Tử Vi ở Thân thì đời sống yên ổn.
 
 **Cần lưu ý:** Gặp sát tinh thì đời nhiều lao khổ; nên có chỗ để nghỉ ngơi tinh thần.

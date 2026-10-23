@@ -12,4 +12,4 @@ book_notes:
 
 **Thuận lợi:** Ở Tý, Ngọ gặp Hóa Khoa, Hóa Quyền, Hóa Lộc là thế ngọc ẩn trong đá, có thể lên cao. Cùng Thái Dương (Dần) thì có tiếng, có lộc; cùng Thiên Cơ (Mão) thì có thể làm nên công danh.
 
-**Cần lưu ý:** Tính hay nghi, lời nói dễ làm mất lòng, quan hệ trước tốt sau dễ nhạt. Cùng Thiên Cơ ở Dậu thì có tiền, có chức nhưng khó bền. Gặp Kình Dương, Linh Tinh, Hỏa Tinh thì tính nóng, việc dễ trắc trở.
+**Cần lưu ý:** Tính hay nghi, lời nói dễ làm mất lòng, quan hệ trước tốt sau dễ nhạt. Cùng Thiên Cơ ở Dậu thì có tiền, có chức nhưng khó bền. Gặp Kình Dương, Linh Tinh, Hỏa Tinh thì tính nóng, việc dễ trắc trở. Cùng Thái Dương ở Thân thì Thái Dương hãm, sức soi bớt thị phi yếu; nên cẩn trọng lời nói nơi đông người.

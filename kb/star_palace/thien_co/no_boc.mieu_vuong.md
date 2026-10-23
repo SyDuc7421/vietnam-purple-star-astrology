@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Có người góp kế, góp sức khi cần.
 
-**Cần lưu ý:** Cùng Thái Âm thì người dưới dễ lơ là, kém hiệu quả; cùng Thiên Lương thì người giúp kém bền lòng. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì dễ gặp người khó lường.
+**Cần lưu ý:** Cùng Thái Âm (Thân) thì người dưới dễ lơ là, kém hiệu quả. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì dễ gặp người khó lường.

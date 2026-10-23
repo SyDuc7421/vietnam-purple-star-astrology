@@ -6,11 +6,10 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 book_notes:
 - 'tr.64–65: Tử Vi thủ Mệnh gặp Địa Không, Địa Kiếp thì sách đoán không thọ; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì chỉ nên đi tu.'
 - 'tr.20: Tử Vi tụ toàn sao hung, lại hội Kình Dương, Hỏa Tinh, Linh Tinh, thì sách cho là người gian trá, du thủ du thực.'
-- 'tr.21–22: Tử Vi gặp Phá Quân ở tứ mộ thì sách đoán làm tôi bất trung, làm con bất hiếu; Tử Phá không có cát tinh là hạng ác bá.'
 - 'tr.22, tr.65: Tử Vi, Tham Lang (Mão, Dậu) sách đoán đa dâm, bất trung; gặp Không Kiếp, Tứ Sát thì nên đi tu.'
 ---
-**Tính chất:** Tử Vi ở cung Mệnh (đắc, bình). Vẫn tự trọng, muốn làm chủ, nhưng uy lực của Tử Vi ở mức vừa và pha theo sao đồng cung: cùng Phá Quân (Sửu, Mùi) thì thích đổi mới, phá khuôn cũ; cùng Tham Lang (Mão, Dậu) thì thiên về giao tế, hưởng thụ; cùng Thất Sát (Hợi) thì cứng rắn, quyết liệt.
+**Tính chất:** Tử Vi ở cung Mệnh (đắc, bình). Tử Vi cùng Tham Lang ở Mão, Dậu (bình): vẫn tự trọng, muốn làm chủ, nhưng thiên về giao tế, hưởng thụ, dễ đa tình.
 
-**Thuận lợi:** Có cát tinh hội về, nhất là Tả Phù, Hữu Bật, thì vẫn đứng được ở vị trí dẫn dắt, việc làm có kết quả.
+**Thuận lợi:** Có cát tinh hội về, nhất là Tả Phù, Hữu Bật, thì vẫn đứng được ở vị trí dẫn dắt.
 
-**Cần lưu ý:** Cùng Phá Quân thì lập trường dễ đổi, hay biến động; thiếu cát tinh thì khó trọn nghĩa với người trên, kẻ dưới. Cùng Tham Lang gặp sát tinh hoặc Địa Không, Địa Kiếp thì dễ chán cảnh đời, tìm về đường tu tập, tâm linh. Đứng một mình ở Tý thì cần người phò tá mới phát huy được.
+**Cần lưu ý:** Gặp sát tinh hoặc Địa Không, Địa Kiếp thì dễ chán cảnh đời, tìm về đường tu tập, tâm linh; ham vui dễ lơ là việc chính.

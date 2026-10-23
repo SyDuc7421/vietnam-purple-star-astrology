@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Liêm Trinh ở cung Phu Thê (miếu, vượng). Sách cho Liêm Trinh ở Phu Thê là hôn nhân nhiều trắc trở, có thể trải qua hơn một lần.
 
-**Thuận lợi:** Cùng Thiên Phủ (Thìn, Tuất) thì sách cho là có thể bên nhau đến già; người phối ngẫu có cá tính, biết giữ nếp nhà.
+**Thuận lợi:** Người phối ngẫu có cá tính, biết giữ nếp nhà.
 
 **Cần lưu ý:** Hai người đều mạnh tính, dễ căng thẳng. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sách cho là dễ xa nhau; nên nhường nhịn, nói chuyện thẳng thắn với nhau.

@@ -8,6 +8,6 @@ book_notes:
 ---
 **Tính chất:** Liêm Trinh ở cung Quan Lộc (miếu, vượng). Sách cho Liêm Trinh miếu ở Quan Lộc là có quyền bền lâu, nhất là ngành võ, ngành kỷ luật.
 
-**Thuận lợi:** Cùng Thiên Tướng (Tý, Ngọ) hoặc Thiên Phủ (Thìn, Tuất) thì quyền quý.
+**Thuận lợi:** Hợp việc quản lý, giám sát, cần quyền lệnh.
 
-**Cần lưu ý:** Cùng Thiên Phủ gặp Địa Không, Địa Kiếp thì chỉ ở mức bình thường. Tính cứng dễ va chạm cấp trên.
+**Cần lưu ý:** Tính cứng dễ va chạm cấp trên; gặp sát tinh thì sự nghiệp giảm sức.

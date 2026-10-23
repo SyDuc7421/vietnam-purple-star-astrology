@@ -294,13 +294,14 @@
   scope: menh
   when:
     all:
-    - palace_has_all: [liem_trinh, thien_tuong]
     - brightness_in: {star: liem_trinh, levels: [M, V]}
-  gloss: Liêm Trinh miếu vượng đi cùng Thiên Tướng chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
+    - tam_phuong_has_any: [thien_tuong]
+  gloss: Liêm Trinh ở đất miếu (Dần, Thân) có Thiên Tướng hội về chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
   status: draft
   tests:
-  - {expect: true, at: ty, stars: {ty: ['liem_trinh:V', thien_tuong]}}
-  - {expect: false, at: ty, stars: {ty: ['liem_trinh:B', thien_tuong]}}
+  - {expect: true, at: dan, stars: {dan: ['liem_trinh:M'], tuat: [thien_tuong]}}
+  - {expect: false, at: dan, stars: {dan: ['liem_trinh:M'], mao: [thien_tuong]}}
+  - {expect: false, at: ty, stars: {ty: ['liem_trinh:B', thien_tuong]}, note: Liêm Trinh ở Tý là bình theo sách}
 
 # --- Thiên Phủ ---
 - id: phu_tuong_trieu_vien
@@ -723,3 +724,4 @@
   tests:
   - {expect: true, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen], ngo: [hoa_loc]}}
   - {expect: false, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen]}}
+

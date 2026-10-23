@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Khi cần có thể nhờ cậy nhau; có cát tinh thì anh em đỡ đần nhau nhiều hơn.
 
-**Cần lưu ý:** Anh em ai cũng có chủ kiến, muốn mình là người quyết, nên dễ khó nhường nhau. Gặp sát tinh thì ít gần gũi.
+**Cần lưu ý:** Anh em ai cũng có chủ kiến, muốn mình là người quyết, nên dễ khó nhường nhau. Gặp sát tinh thì ít gần gũi. Cùng Phá Quân (Sửu, Mùi) thì anh em hay mỗi người một ngả.

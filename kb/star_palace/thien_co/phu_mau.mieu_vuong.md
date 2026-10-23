@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Cơ ở cung Phụ Mẫu (miếu, vượng). Sách cho Thiên Cơ miếu địa ở Phụ Mẫu là tốt: cha mẹ hiểu biết, quan hệ êm.
 
-**Thuận lợi:** Cùng Thiên Lương mà không gặp sát tinh thì càng tốt; được cha mẹ chỉ bảo.
+**Thuận lợi:** Được cha mẹ chỉ bảo.
 
 **Cần lưu ý:** Cùng Cự Môn thì dễ sớm xa cách cha mẹ, hay khác ý.

@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Phá Quân ở cung Phụ Mẫu (miếu, vượng). Sách cho Phá Quân ở Phụ Mẫu là dễ xung khắc, sống xa cha mẹ sớm thì đỡ hơn; Tử Vi đi cùng thì giảm được.
 
-**Thuận lợi:** Cùng Tử Vi (Sửu, Mùi) thì quan hệ với cha mẹ bớt căng.
+**Thuận lợi:** Được cha mẹ lo cho khi còn nhỏ.
 
-**Cần lưu ý:** Cha mẹ con cái đều cứng tính, dễ va chạm; tự lập sớm thường hợp hơn.
+**Cần lưu ý:** Cha mẹ và bản thân đều cứng tính, dễ va chạm; tự lập sớm thường hợp hơn.

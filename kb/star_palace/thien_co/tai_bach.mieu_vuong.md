@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Giỏi tìm nguồn thu, biết nắm cơ hội; có Lộc Tồn, Hóa Lộc thì nguồn thu rõ ràng, thuận lợi hơn.
 
-**Cần lưu ý:** Cùng Thiên Lương thì tiền đến từ nhiều đường ngoài nghề chính, lúc nhiều lúc ít, hay biến đổi. Lao tâm nhiều nên dễ mệt vì chuyện tiền.
+**Cần lưu ý:** Lao tâm nhiều nên dễ mệt vì chuyện tiền.

@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Bạn bè góp ý thẳng, có người hiểu chuyện.
 
-**Cần lưu ý:** Cùng Thái Dương (Dần) thì dễ bị người dưới oán trách; nên công bằng, rõ ràng khi giao việc.
+**Cần lưu ý:** Cùng Thái Dương (Dần, Thân) thì dễ bị người dưới oán trách; nên công bằng, rõ ràng khi giao việc.

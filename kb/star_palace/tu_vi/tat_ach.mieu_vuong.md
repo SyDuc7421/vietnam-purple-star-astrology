@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Khi có việc thường có người giúp đỡ.
 
-**Cần lưu ý:** Hay gồng gánh, giữ thể diện, ít nói ra lúc mệt. Nên giữ nhịp sinh hoạt điều độ, nghỉ ngơi đúng lúc. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sách lưu ý bệnh âm ỉ, khó thấy, có thể khám sức khỏe định kỳ; gặp Địa Không, Địa Kiếp thì sách nhắc về tim, nên để ý và đi khám khi thấy dấu hiệu bất thường.
+**Cần lưu ý:** Hay gồng gánh, giữ thể diện, ít nói ra lúc mệt. Nên giữ nhịp sinh hoạt điều độ, nghỉ ngơi đúng lúc. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sách lưu ý bệnh âm ỉ, khó thấy, có thể khám sức khỏe định kỳ; gặp Địa Không, Địa Kiếp thì sách nhắc về tim, nên để ý và đi khám khi thấy dấu hiệu bất thường. Cùng Phá Quân (Sửu, Mùi) thì sách cho là khí huyết dễ không điều hòa, nên để ý khi hay mệt, choáng.

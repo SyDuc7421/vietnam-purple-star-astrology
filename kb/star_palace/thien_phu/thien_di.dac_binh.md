@@ -6,6 +6,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 ---
 **Tính chất:** Thiên Phủ ở cung Thiên Di (đắc, bình). Ra ngoài được người giúp, quan hệ ổn.
 
-**Thuận lợi:** Đi xa, làm việc nơi khác vẫn giữ được vị thế.
+**Thuận lợi:** Đi xa, làm việc nơi khác vẫn giữ được vị thế. Cùng Tử Vi ở Thân thì ra ngoài vẫn có người giúp.
 
 **Cần lưu ý:** Thích ổn định nên ít đi xa; gặp sát tinh thì việc ngoài hay chậm.
