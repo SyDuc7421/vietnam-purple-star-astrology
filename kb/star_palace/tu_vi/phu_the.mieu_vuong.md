@@ -1,11 +1,11 @@
 ---
 key: tu_vi.phu_the.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82–83']
 ---
-**Tính chất:** Tử Vi ở cung Phu Thê (miếu, vượng). Người bạn đời có cá tính mạnh, coi trọng vai trò trong gia đình.
+**Tính chất:** Tử Vi ở cung Phu Thê (miếu, vượng). Người phối ngẫu có cá tính mạnh, cương nghị, có năng lực; thường lập gia đình muộn.
 
-**Thuận lợi:** Hôn nhân có nền tảng vững khi hai bên tôn trọng nhau.
+**Thuận lợi:** Đi cùng Thiên Phủ (Dần, Thân) là đôi xứng hợp; cùng Thiên Tướng (Thìn, Tuất) thì gắn bó lâu dài. Người phối ngẫu có thể là chỗ dựa về vị thế.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cả hai đều coi trọng thể diện, ai cũng muốn quyết, nên cần biết nhường nhau. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì dễ xung khắc.

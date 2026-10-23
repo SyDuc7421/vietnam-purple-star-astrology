@@ -1,11 +1,11 @@
 ---
 key: tu_vi.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82–83']
 ---
-**Tính chất:** Tử Vi ở cung Phu Thê (đắc, bình). Người bạn đời có cá tính mạnh, coi trọng vai trò trong gia đình.
+**Tính chất:** Tử Vi ở cung Phu Thê (đắc, bình). Người phối ngẫu cương nghị, tự trọng; kết hôn muộn thường hợp hơn.
 
-**Thuận lợi:** Hôn nhân có nền tảng vững khi hai bên tôn trọng nhau. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Cùng Tham Lang (Mão, Dậu) mà có cát tinh trợ thì vợ chồng vẫn hòa thuận.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cùng Phá Quân (Sửu, Mùi) thì dễ va chạm, xa cách; sách cho rằng nên chọn người lớn tuổi hơn mình. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì bất hòa nhiều.

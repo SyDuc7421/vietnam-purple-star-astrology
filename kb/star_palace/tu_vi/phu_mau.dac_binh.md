@@ -1,11 +1,11 @@
 ---
 key: tu_vi.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86–87']
 ---
-**Tính chất:** Tử Vi ở cung Phụ Mẫu (đắc, bình). Cha mẹ hoặc người dẫn dắt thường có vị thế, coi trọng nề nếp.
+**Tính chất:** Tử Vi ở cung Phụ Mẫu (đắc, bình). Cha mẹ có cá tính, quan hệ có lúc gần lúc xa.
 
-**Thuận lợi:** Được bề trên che chở, học được cách làm việc có tổ chức. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Cùng Tham Lang mà không gặp sát tinh thì êm ấm. Tử Vi có sức giảm bớt cái khắc của Phá Quân.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cùng Phá Quân thì dễ sớm xa cha mẹ, sống tự lập. Gặp sát tinh thì dễ khác ý, xa cách.

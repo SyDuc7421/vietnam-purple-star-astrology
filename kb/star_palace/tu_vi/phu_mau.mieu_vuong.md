@@ -1,11 +1,11 @@
 ---
 key: tu_vi.phu_mau.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86–87']
 ---
-**Tính chất:** Tử Vi ở cung Phụ Mẫu (miếu, vượng). Cha mẹ hoặc người dẫn dắt thường có vị thế, coi trọng nề nếp.
+**Tính chất:** Tử Vi ở cung Phụ Mẫu (miếu, vượng). Cha mẹ có vị thế, nề nếp; quan hệ với cha mẹ gắn bó.
 
-**Thuận lợi:** Được bề trên che chở, học được cách làm việc có tổ chức.
+**Thuận lợi:** Được cha mẹ nâng đỡ; cùng Thiên Phủ hoặc Thiên Tướng thì càng tốt.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cha mẹ nghiêm, kỳ vọng cao. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì dễ bất đồng, xa cách.

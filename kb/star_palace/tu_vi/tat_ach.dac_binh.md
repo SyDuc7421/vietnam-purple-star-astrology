@@ -1,11 +1,11 @@
 ---
 key: tu_vi.tat_ach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.90']
 ---
-**Tính chất:** Tử Vi ở cung Tật Ách (đắc, bình). Thể chất nhìn chung ổn định; điều quan trọng là giữ nhịp sinh hoạt điều độ.
+**Tính chất:** Tử Vi ở cung Tật Ách (đắc, bình). Vị trí không hợp với Tử Vi (sái), sức giải bớt điều xấu ở mức vừa.
 
-**Thuận lợi:** Sức bền tốt khi biết nghỉ ngơi đúng lúc. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết tiết chế thì nhịp sống ổn định.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cùng Phá Quân thì nhịp sinh hoạt thất thường, sách cho là khí huyết dễ không điều hòa, nên để ý khi hay mệt, choáng; cùng Tham Lang dễ quá đà trong ăn uống, vui chơi. Gặp sát tinh thì càng cần sống điều độ.

@@ -1,11 +1,11 @@
 ---
 key: tu_vi.quan_loc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.78–79']
 ---
-**Tính chất:** Tử Vi ở cung Quan Lộc (miếu, vượng). Hợp vai trò quản lý, điều hành, nơi cần người đứng ra quyết định.
+**Tính chất:** Tử Vi ở cung Quan Lộc (miếu, vượng). Vị trí đắc dụng của Tử Vi: sự nghiệp gắn với vai trò quản lý, điều hành, có tiếng nói.
 
-**Thuận lợi:** Thăng tiến nhờ năng lực tổ chức và uy tín cá nhân.
+**Thuận lợi:** Hội Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt thì dễ lên vị trí cao. Cùng Thiên Phủ thì danh lợi đều có; cùng Thiên Tướng thì trong ngoài đều nể; cùng Thất Sát thì hợp việc cần quyết đoán, kỷ luật.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sự nghiệp chỉ ở mức bình thường. Muốn nắm quyền nên dễ đụng chạm cấp trên, đồng sự.

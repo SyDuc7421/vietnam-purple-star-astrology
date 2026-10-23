@@ -1,11 +1,11 @@
 ---
 key: tu_vi.thien_di.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77']
 ---
-**Tính chất:** Tử Vi ở cung Thiên Di (đắc, bình). Ra ngoài dễ được chú ý, hay gặp người có thế.
+**Tính chất:** Tử Vi ở cung Thiên Di (đắc, bình). Ra ngoài vẫn có vị thế nhưng nhiều thay đổi. Cùng Phá Quân thì gần người quyền thế mà hay đổi chỗ; cùng Tham Lang thì giao du rộng.
 
-**Thuận lợi:** Đi xa, giao thiệp rộng mở ra nhiều cơ hội. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có cát tinh thì ra ngoài gặp người giúp, làm ăn xa có kết quả.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Gặp sát tinh thì bôn ba, đi nhiều mà ít yên; cùng Tham Lang dễ sa vào tiệc tùng, quan hệ xã giao tốn kém.

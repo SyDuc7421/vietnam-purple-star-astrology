@@ -1,11 +1,11 @@
 ---
 key: tu_vi.dien_trach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.88–89']
 ---
-**Tính chất:** Tử Vi ở cung Điền Trạch (miếu, vượng). Coi trọng nhà cửa, muốn nơi ở ổn định và có dáng dấp.
+**Tính chất:** Tử Vi ở cung Điền Trạch (miếu, vượng). Nhà cửa, đất đai khá. Cùng Thiên Phủ hoặc Thiên Tướng thì tài sản vững, dễ tích lũy.
 
-**Thuận lợi:** Có điều kiện gây dựng chỗ ở khang trang, giữ được tài sản.
+**Thuận lợi:** Có khả năng gây dựng và giữ được nhà cửa; thêm Lộc Tồn, Tả Phù, Hữu Bật thì sản nghiệp lớn.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhà đất lúc thêm lúc bớt. Dễ chi lớn cho nhà cửa vì thể diện.

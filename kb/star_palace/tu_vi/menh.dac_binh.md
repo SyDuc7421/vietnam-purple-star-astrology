@@ -1,11 +1,11 @@
 ---
 key: tu_vi.menh.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20–22, tr.64–65']
 ---
-**Tính chất:** Tử Vi ở cung Mệnh (đắc, bình). Người có phong thái đường hoàng, tự trọng, muốn giữ vai trò chủ động trong việc của mình.
+**Tính chất:** Tử Vi ở cung Mệnh (đắc, bình). Vẫn tự trọng, muốn làm chủ, nhưng uy lực của Tử Vi ở mức vừa và pha theo sao đồng cung: cùng Phá Quân (Sửu, Mùi) thì thích đổi mới, phá khuôn cũ; cùng Tham Lang (Mão, Dậu) thì thiên về giao tế, hưởng thụ; cùng Thất Sát (Hợi) thì cứng rắn, quyết liệt.
 
-**Thuận lợi:** Dễ được tin cậy giao việc lớn, có tầm nhìn và khả năng tổ chức. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có cát tinh hội về, nhất là Tả Phù, Hữu Bật, thì vẫn đứng được ở vị trí dẫn dắt, việc làm có kết quả.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Cùng Phá Quân thì lập trường dễ đổi, hay biến động; thiếu cát tinh thì khó trọn nghĩa với người trên, kẻ dưới. Cùng Tham Lang gặp sát tinh hoặc Địa Không, Địa Kiếp thì dễ chán cảnh đời, tìm về đường tu tập, tâm linh. Đứng một mình ở Tý thì cần người phò tá mới phát huy được.

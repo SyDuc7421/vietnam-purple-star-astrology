@@ -1,11 +1,11 @@
 ---
 key: tu_vi.tai_bach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.80–81']
 ---
-**Tính chất:** Tử Vi ở cung Tài Bạch (miếu, vượng). Tiền bạc gắn với vị thế và khả năng quản lý.
+**Tính chất:** Tử Vi ở cung Tài Bạch (miếu, vượng). Tài lộc vững, có của ăn của để. Cùng Thiên Phủ thì đủ đầy lâu dài; cùng Thiên Tướng hoặc Thất Sát thì có lúc tiền đến mạnh, bất ngờ.
 
-**Thuận lợi:** Có khả năng quản lý nguồn tiền lớn, kiếm tiền từ vai trò điều hành.
+**Thuận lợi:** Kiếm tiền nhờ vị thế, uy tín; có thêm Lộc Tồn, Tả Phù, Hữu Bật thì càng giàu.
 
-**Cần lưu ý:** Dễ tự cao, muốn mọi việc theo ý mình; thiếu người phụ tá đáng tin thì thành đơn độc.
+**Cần lưu ý:** Hay chi tiêu vì thể diện; có thể cân nhắc kỹ trước khi đứng ra bảo lãnh hay cho vay vì nể. Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì tiền không tụ, lúc lên lúc xuống.
