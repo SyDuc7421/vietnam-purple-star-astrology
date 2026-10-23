@@ -1,11 +1,11 @@
 ---
 key: thien_co.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Phụ Mẫu (đắc, bình). Cha mẹ là người chu đáo, hay lo toan.
+**Tính chất:** Thiên Cơ ở cung Phụ Mẫu (đắc, bình). Cha mẹ lanh lợi, hay lo toan; quan hệ có lúc gần lúc xa.
 
-**Thuận lợi:** Được cha mẹ định hướng học hành, khuyến khích suy nghĩ độc lập. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Được cha mẹ góp ý, bày cách khi cần.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Cha mẹ con cái dễ khác quan điểm; gặp sát tinh thì xa cách hơn.

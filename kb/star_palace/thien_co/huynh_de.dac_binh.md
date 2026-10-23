@@ -1,11 +1,11 @@
 ---
 key: thien_co.huynh_de.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23 (Thiên Cơ chủ về anh em); phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Huynh Đệ (đắc, bình). Anh chị em lanh lợi, mỗi người một ý.
+**Tính chất:** Thiên Cơ ở cung Huynh Đệ (đắc, bình). Anh chị em lanh lợi, có chủ kiến; tình cảm có nhưng không quá khăng khít.
 
-**Thuận lợi:** Anh chị em giúp nhau bằng lời khuyên, kinh nghiệm. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Lúc cần vẫn giúp được nhau bằng ý kiến, kinh nghiệm.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Dễ bất đồng vì ai cũng cho mình đúng; gặp Hóa Kỵ thì hay hiểu lầm.

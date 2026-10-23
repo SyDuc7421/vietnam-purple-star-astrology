@@ -1,11 +1,11 @@
 ---
 key: thien_co.phuc_duc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23, tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Phúc Đức (đắc, bình). Tinh thần hay suy tư, thích tìm hiểu ý nghĩa sự việc.
+**Tính chất:** Thiên Cơ ở cung Phúc Đức (đắc, bình). Phúc ở mức vừa, đời sống tinh thần hay thay đổi theo hoàn cảnh.
 
-**Thuận lợi:** Tâm trí linh hoạt, tìm được niềm vui trong học hỏi. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Dễ tìm niềm vui trong việc học, việc nghĩ.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Tâm dễ dao động, hay lo trước những điều chưa xảy ra.

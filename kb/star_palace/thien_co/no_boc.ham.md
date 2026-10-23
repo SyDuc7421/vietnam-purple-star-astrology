@@ -1,11 +1,11 @@
 ---
 key: thien_co.no_boc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Nô Bộc (hãm). Bạn bè đa dạng, thường là người thông minh, lanh lợi.
+**Tính chất:** Thiên Cơ ở cung Nô Bộc (hãm). Sách cho Thiên Cơ hãm ở Nô Bộc là người dưới hay sinh oán trách.
 
-**Thuận lợi:** Vẫn có óc quan sát và khả năng học hỏi nhanh.
+**Thuận lợi:** Chọn kỹ người cộng tác thì vẫn có vài người tin được.
 
-**Cần lưu ý:** Quan hệ bạn bè dễ đổi thay, ít bền.
+**Cần lưu ý:** Người dưới dễ bất mãn, quay lưng; gặp sát tinh thì gặp người khó chơi, nên rõ ràng quyền lợi ngay từ đầu.

@@ -1,11 +1,11 @@
 ---
 key: thien_co.thien_di.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Thiên Di (hãm). Hay di chuyển, ra ngoài linh hoạt, dễ thích nghi môi trường mới.
+**Tính chất:** Thiên Cơ ở cung Thiên Di (hãm). Ra ngoài nhiều bôn ba, việc hay thay đổi giữa chừng.
 
-**Thuận lợi:** Vẫn có óc quan sát và khả năng học hỏi nhanh.
+**Thuận lợi:** Chịu khó đi lại, học hỏi thì tích lũy được kinh nghiệm.
 
-**Cần lưu ý:** Đi lại nhiều mà kết quả chưa tương xứng; nên có mục tiêu rõ.
+**Cần lưu ý:** Dễ gặp người nói một đằng làm một nẻo; gặp sát tinh thì đi xa nên cẩn thận hơn, tính trước đường đi nước bước.

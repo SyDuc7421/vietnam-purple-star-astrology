@@ -1,11 +1,11 @@
 ---
 key: thien_co.dien_trach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.88; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Điền Trạch (miếu, vượng). Nơi ở hay thay đổi, thích sắp xếp lại không gian sống.
+**Tính chất:** Thiên Cơ ở cung Điền Trạch (miếu, vượng). Nhà cửa do tự lực tạo dựng, ít nhờ của cha ông. Cùng Cự Môn ở Mão thì nhiều nhà đất; cùng Thiên Lương thì đứng tuổi mới khá; cùng Thái Âm thì tốt.
 
-**Thuận lợi:** Biết tính toán khi mua bán, sửa sang nhà cửa.
+**Thuận lợi:** Có chí gây dựng nên sản nghiệp tăng dần.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Cùng Cự Môn ở Dậu thì khó giữ của cha ông, trước nhiều sau ít. Hay đổi chỗ ở.

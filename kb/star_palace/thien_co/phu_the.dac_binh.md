@@ -1,11 +1,11 @@
 ---
 key: thien_co.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82–83']
 ---
-**Tính chất:** Thiên Cơ ở cung Phu Thê (đắc, bình). Người bạn đời khéo léo, tinh tế, hay suy tính.
+**Tính chất:** Thiên Cơ ở cung Phu Thê (đắc, bình). Người phối ngẫu lanh lợi, nhanh nhẹn, có chủ kiến.
 
-**Thuận lợi:** Vợ chồng hợp nhau về trí tuệ, cùng bàn bạc việc nhà. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Hôn nhân có trao đổi, cùng bàn tính được việc nhà.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Tính hay đổi ý của một trong hai người dễ gây hụt hẫng; sách cho rằng chênh tuổi, chồng lớn hơn vợ, thì hợp hơn.

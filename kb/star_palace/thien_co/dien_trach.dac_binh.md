@@ -1,11 +1,11 @@
 ---
 key: thien_co.dien_trach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.88; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Điền Trạch (đắc, bình). Nơi ở hay thay đổi, thích sắp xếp lại không gian sống.
+**Tính chất:** Thiên Cơ ở cung Điền Trạch (đắc, bình). Nhà cửa do tự lực xây nên, ít nhờ của cha ông.
 
-**Thuận lợi:** Biết tính toán khi mua bán, sửa sang nhà cửa. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Càng chịu khó vun vén thì chỗ ở càng vững.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Khi mua bán nhà đất nên xem kỹ giấy tờ.

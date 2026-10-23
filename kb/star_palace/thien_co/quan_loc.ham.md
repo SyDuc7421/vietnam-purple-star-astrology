@@ -1,11 +1,11 @@
 ---
 key: thien_co.quan_loc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.78–79']
 ---
-**Tính chất:** Thiên Cơ ở cung Quan Lộc (hãm). Hợp công việc cần phân tích, lập kế hoạch, tư vấn hoặc kỹ thuật.
+**Tính chất:** Thiên Cơ ở cung Quan Lộc (hãm). Sự nghiệp lận đận, dễ gián đoạn, đổi chỗ làm.
 
-**Thuận lợi:** Vẫn có óc quan sát và khả năng học hỏi nhanh.
+**Thuận lợi:** Rèn chuyên môn sâu thì có chỗ đứng ổn định hơn.
 
-**Cần lưu ý:** Dễ đổi việc nhiều lần; nên chọn một hướng đủ lâu để tích lũy.
+**Cần lưu ý:** Sách cho Thiên Cơ hãm ở Quan Lộc dễ mất chức, mất việc; nếu định đổi việc thì nên cân nhắc kỹ.

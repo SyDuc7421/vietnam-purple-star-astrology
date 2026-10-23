@@ -1,11 +1,11 @@
 ---
 key: thien_co.thien_di.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Cơ ở cung Thiên Di (đắc, bình). Hay di chuyển, ra ngoài linh hoạt, dễ thích nghi môi trường mới.
+**Tính chất:** Thiên Cơ ở cung Thiên Di (đắc, bình). Hay di chuyển, đổi môi trường; ra ngoài vẫn có người giúp.
 
-**Thuận lợi:** Đi xa học hỏi được nhiều, gặp cơ hội nhờ sự lanh lợi. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Thích nghi nhanh với chỗ mới.
 
-**Cần lưu ý:** Hay lo nghĩ, dễ thay đổi ý định; cần kiên trì để biến ý tưởng thành kết quả.
+**Cần lưu ý:** Đi nhiều mà ít yên; ở gần người quen dễ có lời ra tiếng vào.
