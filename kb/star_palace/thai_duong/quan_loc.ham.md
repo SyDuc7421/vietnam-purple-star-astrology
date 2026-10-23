@@ -1,11 +1,11 @@
 ---
 key: thai_duong.quan_loc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25, tr.78–79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương ở cung Quan Lộc (hãm). Hợp công việc công khai, giao tiếp, giáo dục, tổ chức cộng đồng.
+**Tính chất:** Thái Dương ở cung Quan Lộc (hãm). Sự nghiệp vất vả, công sức nhiều mà danh chưa tương xứng.
 
-**Thuận lợi:** Vẫn giữ lòng tốt và tinh thần trách nhiệm với người xung quanh.
+**Thuận lợi:** Kiên trì với nghề, có cát tinh trợ thì vẫn có chỗ đứng.
 
-**Cần lưu ý:** Làm nhiều mà ít được ghi nhận; nên chọn nơi minh bạch.
+**Cần lưu ý:** Cùng Cự Môn (Thân) thì công danh lúc tiến lúc lùi, dễ vướng lời ra tiếng vào; nên để ý quan hệ nơi làm việc.

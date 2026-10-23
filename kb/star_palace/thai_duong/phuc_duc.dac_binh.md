@@ -1,11 +1,11 @@
 ---
 key: thai_duong.phuc_duc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương ở cung Phúc Đức (đắc, bình). Tinh thần hướng ngoại, thích làm việc có ích.
+**Tính chất:** Thái Dương ở cung Phúc Đức (đắc, bình). Cùng Thái Âm (Sửu, Mùi): sách cho là vui sướng, đời sống tinh thần đủ đầy.
 
-**Thuận lợi:** Được phúc từ việc thiện, lòng thanh thản. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết cân bằng giữa việc ngoài và việc nhà thì an lòng.
 
-**Cần lưu ý:** Dễ hao sức vì người khác, nóng vội; kém sáng thì vất vả mà danh chưa tương xứng.
+**Cần lưu ý:** Tâm trạng có lúc lên lúc xuống; gặp sát tinh thì hay lo nghĩ.

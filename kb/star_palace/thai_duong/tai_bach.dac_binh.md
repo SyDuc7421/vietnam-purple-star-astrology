@@ -1,11 +1,11 @@
 ---
 key: thai_duong.tai_bach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25, tr.80–81; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương ở cung Tài Bạch (đắc, bình). Tiền bạc đến từ danh tiếng và công việc công khai.
+**Tính chất:** Thái Dương ở cung Tài Bạch (đắc, bình). Cùng Thái Âm (Sửu, Mùi): tiền bạc lúc đầu ít, về sau khá hơn.
 
-**Thuận lợi:** Kiếm tiền khá, sẵn lòng chia sẻ. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có Tả Phù, Hữu Bật thì có dịp phát tài lớn.
 
-**Cần lưu ý:** Dễ hao sức vì người khác, nóng vội; kém sáng thì vất vả mà danh chưa tương xứng.
+**Cần lưu ý:** Thu nhập lên xuống theo giai đoạn; có thể giữ một khoản dự phòng cho lúc kém.

@@ -1,11 +1,11 @@
 ---
 key: thai_duong.quan_loc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25, tr.78–79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương ở cung Quan Lộc (đắc, bình). Hợp công việc công khai, giao tiếp, giáo dục, tổ chức cộng đồng.
+**Tính chất:** Thái Dương ở cung Quan Lộc (đắc, bình). Cùng Thái Âm (Sửu, Mùi): sự nghiệp có danh vị, sách xếp vào thế quý hiển khi có cát tinh.
 
-**Thuận lợi:** Được ghi nhận, có tiếng trong nghề, dễ thăng tiến. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có Văn Xương, Văn Khúc, Tả Phù, Hữu Bật thì dễ được trọng dụng.
 
-**Cần lưu ý:** Dễ hao sức vì người khác, nóng vội; kém sáng thì vất vả mà danh chưa tương xứng.
+**Cần lưu ý:** Cần Hóa Khoa, Hóa Quyền hoặc Hóa Lộc hội về thì sự nghiệp mới bứt lên; thiếu thì đi chậm.

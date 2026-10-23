@@ -1,11 +1,11 @@
 ---
 key: thai_duong.phu_the.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82–83; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương ở cung Phu Thê (hãm). Người bạn đời cởi mở, năng động.
+**Tính chất:** Thái Dương ở cung Phu Thê (hãm). Người phối ngẫu thẳng tính, có lòng nhưng ít khéo bày tỏ.
 
-**Thuận lợi:** Vẫn giữ lòng tốt và tinh thần trách nhiệm với người xung quanh.
+**Thuận lợi:** Biết nhường nhau trong lời nói thì vẫn giữ được hòa khí.
 
-**Cần lưu ý:** Dễ bất đồng vì cả hai đều nóng tính.
+**Cần lưu ý:** Cùng Cự Môn (Thân) thì hay tranh cãi; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì lập gia đình muộn thường hợp hơn.
