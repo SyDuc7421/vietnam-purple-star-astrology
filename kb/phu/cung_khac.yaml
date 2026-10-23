@@ -5,12 +5,15 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 26
   scope: quan_loc
   when:
-    palace_has_all: [thai_duong, van_xuong]
-  gloss: Thái Dương cùng Văn Xương ở Quan Lộc chủ sự nghiệp gắn với học vấn, dễ được trọng dụng ở nơi có danh tiếng.
+    all:
+    - palace_has_all: [thai_duong, van_xuong]
+    - brightness_in: {star: thai_duong, levels: [M, V, D]}
+  gloss: Thái Dương đắc địa cùng Văn Xương ở Quan Lộc chủ sự nghiệp gắn với học vấn, dễ được trọng dụng ở nơi có danh tiếng.
   status: draft
   tests:
-  - {expect: true, at: ngo, stars: {ngo: [thai_duong, van_xuong]}}
-  - {expect: false, at: ngo, stars: {ngo: [thai_duong], dan: [van_xuong]}}
+  - {expect: true, at: ngo, stars: {ngo: ['thai_duong:M', van_xuong]}}
+  - {expect: false, at: ngo, stars: {ngo: ['thai_duong:M'], dan: [van_xuong]}}
+  - {expect: false, at: ty, stars: {ty: ['thai_duong:H', van_xuong]}, note: Thái Dương hãm}
 
 - id: vu_khuc_thien_di
   text: Vũ Khúc Thiên Di, cự thương cao cổ
@@ -67,12 +70,15 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
   scope: phu_the
   when:
-    palace_has_all: [thai_am, van_khuc]
-  gloss: Thái Âm cùng Văn Khúc ở Phu Thê như lên cung trăng bẻ cành quế, chủ người phối ngẫu thanh nhã, có học, hôn nhân đem lại vinh dự.
+    all:
+    - palace_has_all: [thai_am, van_khuc]
+    - brightness_in: {star: thai_am, levels: [M, V, D]}
+  gloss: Thái Âm đắc địa cùng Văn Khúc ở Phu Thê là hình ảnh đỗ đạt, thành danh; chủ người phối ngẫu thanh nhã, có học, hôn nhân đem lại vinh dự.
   status: draft
   tests:
-  - {expect: true, at: hoi, stars: {hoi: [thai_am, van_khuc]}}
-  - {expect: false, at: hoi, stars: {hoi: [thai_am]}}
+  - {expect: true, at: hoi, stars: {hoi: ['thai_am:M', van_khuc]}}
+  - {expect: false, at: hoi, stars: {hoi: ['thai_am:M']}}
+  - {expect: false, at: mao, stars: {mao: ['thai_am:H', van_khuc]}, note: Thái Âm hãm}
 
 - id: luong_thien_di_cat
   text: Thiên Lương gia cát tọa Thiên Di, cự thương cao cổ

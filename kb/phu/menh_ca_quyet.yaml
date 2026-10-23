@@ -14,7 +14,7 @@
     all:
     - branch_in: [ty]
     - palace_has_any: [tham_lang, that_sat, thai_am]
-  gloss: Mệnh ở Tý có Tham Lang, Thất Sát hoặc Thái Âm, thêm Thiên Cơ, Thiên Lương củng chiếu thì phúc không nhỏ; sách cho rằng người tuổi Canh, Tân, Ất, Quý hợp cách hơn cả.
+  gloss: Mệnh ở Tý có Tham Lang, Thất Sát hoặc Thái Âm; nếu có thêm Thiên Cơ, Thiên Lương củng chiếu thì phúc không nhỏ; sách cho rằng người tuổi Canh, Tân, Ất, Quý hợp cách hơn cả.
   status: draft
   tests:
   - {expect: true, at: ty, stars: {ty: [thai_am, thien_dong]}}
@@ -98,7 +98,7 @@
     - all:
       - branch_in: [tuat]
       - palace_has: thien_phu
-  gloss: Mệnh ở Thìn có Thiên Cơ, Thiên Lương, hoặc Mệnh ở Tuất có Thiên Phủ thì sung túc, vinh hiển, phú quý bền đến cuối đời.
+  gloss: Mệnh ở Thìn có Thiên Cơ, Thiên Lương thì sung túc, vinh hiển, phú quý bền đến cuối đời. Mệnh ở Tuất có Thiên Phủ thì giàu có, tài sản dồi dào, nhưng danh tiếng chưa tương xứng với của cải; hợp buôn bán hơn đường quan chức.
   status: draft
   tests:
   - {expect: true, at: tuat, stars: {tuat: [thien_phu, liem_trinh]}}
@@ -188,7 +188,7 @@
     all:
     - branch_in: [hoi]
     - palace_has: thai_am
-  gloss: Thái Âm ở Hợi là vị trí đẹp nhất của sao này, nam hay nữ gặp đều được như ý, phú quý vinh hoa bền lâu.
+  gloss: Thái Âm ở Hợi là đất miếu của sao này, nam hay nữ gặp đều được như ý, phú quý vinh hoa bền lâu.
   status: draft
   tests:
   - {expect: true, at: hoi, stars: {hoi: [thai_am]}}

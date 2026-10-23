@@ -4,21 +4,6 @@
 # Test: at = địa chi của cung scope; stars = {chi: ["sao", "sao:M"]}.
 
 # --- Tử Vi ---
-- id: tu_vi_ty_ngo_khoa_quyen_loc
-  text: Tử Vi cư Tí Ngọ, Khoa Quyền Lộc chiếu, tối vi kỳ
-  source: Tử Vi Đẩu Số Toàn Thư, tr. 21
-  scope: menh
-  when:
-    all:
-    - palace_has: tu_vi
-    - branch_in: [ty, ngo]
-    - tam_phuong_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
-  gloss: Tử Vi ở Tý hoặc Ngọ, tam phương hội đủ Hóa Khoa, Hóa Quyền, Hóa Lộc là thế đẹp hiếm có, chủ danh vọng và địa vị.
-  status: draft
-  tests:
-  - {expect: true, at: ngo, stars: {ngo: [tu_vi, hoa_khoa], dan: [hoa_quyen], tuat: [hoa_loc]}}
-  - {expect: false, at: ngo, stars: {ngo: [tu_vi, hoa_khoa], dan: [hoa_quyen]}}
-
 - id: tu_phu_y_phu_bat
   text: Tử Vi Thiên Phủ toàn y Phụ Bật chi công
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
@@ -69,21 +54,6 @@
   - {expect: true, at: ty, stars: {ty: [tu_vi], thin: [van_xuong], than: [van_khuc]}}
   - {expect: false, at: ty, stars: {ty: [tu_vi], thin: [van_xuong]}}
 
-- id: tu_loc_nhat_nguyet
-  text: Tử Lộc đồng cung, Nhật Nguyệt chiếu, quý bất khả ngôn
-  source: Tử Vi Đẩu Số Toàn Thư, tr. 22
-  scope: menh
-  when:
-    all:
-    - palace_has: tu_vi
-    - palace_has_any: [loc_ton, hoa_loc]
-    - tam_phuong_has_all: [thai_duong, thai_am]
-  gloss: Tử Vi cùng Lộc ở Mệnh, lại được Thái Dương, Thái Âm chiếu về là cách rất quý, vừa có lộc vừa có danh.
-  status: draft
-  tests:
-  - {expect: true, at: ngo, stars: {ngo: [tu_vi, loc_ton], tuat: [thai_duong], dan: [thai_am]}}
-  - {expect: false, at: ngo, stars: {ngo: [tu_vi], tuat: [thai_duong], dan: [thai_am]}}
-
 - id: tu_sat_hoa_quyen
   text: Tử Vi Thất Sát Hóa Quyền, phản tác trinh tường
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
@@ -119,9 +89,9 @@
   when:
     all:
     - palace_has_all: [tu_vi, pha_quan]
-    - branch_in: [thin, tuat, suu, mui]
+    - branch_in: [suu, mui]
     - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
-  gloss: Tử Vi, Phá Quân thủ Mệnh ở tứ mộ mà có thêm cát tinh thì tính phá cách được dẫn dắt thành sức đổi mới, có thể làm nên.
+  gloss: Tử Vi, Phá Quân thủ Mệnh (chỉ đồng cung ở Sửu, Mùi) mà có thêm cát tinh thì tính phá cách được dẫn dắt thành sức đổi mới, có thể làm nên.
   status: draft
   tests:
   - {expect: true, at: suu, stars: {suu: [tu_vi, pha_quan], ti: [van_xuong]}}
@@ -318,22 +288,6 @@
   - {expect: false, at: suu, stars: {suu: [tham_lang], mui: [vu_khuc]}}
 
 # --- Liêm Trinh ---
-- id: liem_sat_mieu_vuong
-  text: Liêm Trinh Thất Sát cư miếu vượng, phản vi tích phú vi nhân
-  source: Tử Vi Đẩu Số Toàn Thư, tr. 29
-  scope: menh
-  when:
-    all:
-    - palace_has_all: [liem_trinh, that_sat]
-    - any:
-      - brightness_in: {star: liem_trinh, levels: [M, V]}
-      - brightness_in: {star: that_sat, levels: [M, V]}
-  gloss: Liêm Trinh gặp Thất Sát vốn là bộ sao cương mãnh, nhưng ở nơi miếu vượng thì sức mạnh ấy chuyển thành khả năng tích lũy, làm giàu.
-  status: draft
-  tests:
-  - {expect: true, at: mui, stars: {mui: ['liem_trinh:D', 'that_sat:V']}}
-  - {expect: false, at: mui, stars: {mui: ['liem_trinh:D', 'that_sat:D']}}
-
 - id: liem_tuong_mieu
   text: Trọng Do uy mãnh, Liêm Trinh nhập miếu hội tướng quân
   source: Tử Vi Đẩu Số Toàn Thư, tr. 29
@@ -412,21 +366,6 @@
   - {expect: true, at: hoi, stars: {hoi: [thai_am]}}
   - {expect: false, at: ti, stars: {ti: [thai_am]}}
 
-- id: am_vu_loc_ta_huu
-  text: Thái Âm Vũ Khúc Lộc Tồn đồng, Tả Hữu tương phùng phú quý ông
-  source: Tử Vi Đẩu Số Toàn Thư, tr. 31
-  scope: menh
-  when:
-    all:
-    - palace_has: thai_am
-    - tam_phuong_has_all: [vu_khuc, loc_ton]
-    - tam_phuong_has_any: [ta_phu, huu_bat]
-  gloss: Thái Âm hội Vũ Khúc, Lộc Tồn lại có Tả Hữu thì tài sản vững, được người giúp, dễ thành người giàu có.
-  status: draft
-  tests:
-  - {expect: true, at: dau, stars: {dau: [thai_am, loc_ton], ti: [vu_khuc], suu: [ta_phu]}}
-  - {expect: false, at: dau, stars: {dau: [thai_am, loc_ton], ti: [vu_khuc]}}
-
 - id: am_duong_da
   text: Thái Âm Dương Đà, tất chủ nhân ly tài sản
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
@@ -443,7 +382,7 @@
 
 # --- Tham Lang ---
 - id: tham_hoa_linh_tu_mo
-  text: Tham Lang ngộ Hỏa Linh tứ mộ cung, hào phú gia tư hầu bá quý
+  text: Tham Lang ngộ Linh Hỏa tứ mộ cung, hào phú gia tư hầu bá quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 33
   scope: menh
   when:

@@ -7,11 +7,11 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × 3, trừ nhóm `ham` của Tử Vi, Thiên Phủ (engine không có hãm) = 480 |
 | `star_general/<sao>.md` | `sao.<sao>` | 97 |
 | `palace/<cung>.md` | `cung.<cung>` | 12 |
-| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 30 + 22 |
+| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 30 + 28 |
 | `tu_hoa/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md`, `han/huong_dan.md` | `dai_han.<cung>`, `tieu_han.<cung>`, `han.huong_dan` | 12 + 12 + 1 |
 | `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 151 |
-| `phu/*.yaml` | câu phú cổ thư (mục "Cổ thư luận"): `id`, `text`, `source`, `scope`, `when`, `gloss` — xem dưới | 71 |
+| `phu/*.yaml` | câu phú cổ thư (mục "Cổ thư luận"): `id`, `text`, `source`, `scope`, `when`, `gloss` — xem dưới | 67 |
 
 `sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
 
@@ -43,10 +43,10 @@ Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt,
 
 Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo `when` (DSL của rule, xét tại cung `scope`). Có test dương/âm trong file (`engine/tests/test_phu.py`). Context `tong_quan` và `cung.<cung>` trả tối đa 5 câu. Model chọn 1–3 câu và viết lời giải gắn với lá số; nguyên văn câu luôn lấy từ file này, model không tự sinh.
 
-- `text` chỉ chép nguyên văn câu Hán Việt (cổ văn), sửa lỗi dấu do chuyển mã. Không chép lời dịch, bình chú của bản Vũ Tài Lục.
+- `text` chỉ chép nguyên văn câu Hán Việt (cổ văn), sửa lỗi dấu do chuyển mã. Sửa phụ âm hoặc thứ tự chữ chỉ khi chữ đúng có ở chỗ khác trong sách (vd "trạch trung ẩn ngọc" → "thạch trung ẩn ngọc" theo tr. 123, "triết quế" → "chiết quế" theo tr. 159). Không chép lời dịch, bình chú của bản Vũ Tài Lục.
 - `gloss` tự biên soạn: dùng làm gợi ý nghĩa cho model và làm lời giải khi fallback.
 - Không đưa câu nặng lời (chết chóc, tù tội, dâm…), câu mà bản chuyển mã lỗi không đọc chắc được, và câu chỉ đúng theo can năm sinh hay giới tính (DSL chưa có điều kiện này). Bài quyết bốn câu thì giữ nguyên, gloss ghi rõ tuổi mà sách cho là hợp.
 
 ## Trạng thái hiện tại
 
-Toàn bộ 714 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 720 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
