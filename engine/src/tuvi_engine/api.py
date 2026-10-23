@@ -16,7 +16,7 @@ from tuvi_engine import ENGINE_VERSION
 from tuvi_engine.chart import build_chart
 from tuvi_engine.context import build_context
 from tuvi_engine.facts import build_facts
-from tuvi_engine.kb import load_kb
+from tuvi_engine.kb import load_kb, public
 from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import match_rules
 
@@ -92,7 +92,7 @@ def kb_get(key: str):
     entries, version = load_kb()
     if key not in entries:
         return _error(404, "KB_NOT_FOUND", f"Không có entry {key}")
-    return {"kb_version": version, "entry": entries[key]}
+    return {"kb_version": version, "entry": public(entries[key])}
 
 
 @app.post("/v1/kb/lookup")
@@ -101,6 +101,6 @@ def kb_lookup(req: KbLookupRequest):
     entries, version = load_kb()
     return {
         "kb_version": version,
-        "entries": {k: entries[k] for k in req.keys if k in entries},
+        "entries": {k: public(entries[k]) for k in req.keys if k in entries},
         "missing": [k for k in req.keys if k not in entries],
     }

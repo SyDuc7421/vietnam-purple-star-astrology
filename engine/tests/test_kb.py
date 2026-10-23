@@ -135,3 +135,12 @@ def test_khong_ham_dung_voi_engine():
                         seen[st["id"]].add(st.get("brightness"))
         d += timedelta(days=5)
     assert {s for s, b in seen.items() if "H" not in b} == KHONG_HAM
+
+
+def test_book_notes_khong_lo_ra_api():
+    """Ý gốc của sách (tù tội, chết…) chỉ lưu trong KB, không trả qua API, không vào body."""
+    key = "liem_trinh.menh.ham"
+    assert KB[key]["book_notes"]
+    assert "book_notes" not in client.get(f"/v1/kb/{key}").json()["entry"]
+    assert "book_notes" not in client.post("/v1/kb/lookup", json={"keys": [key]}).json()["entries"][key]
+    assert not any(n in KB[key]["body"] for n in KB[key]["book_notes"])

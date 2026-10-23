@@ -38,6 +38,9 @@ def _parse(path: Path) -> dict:
         raise ValueError(f"{path}: thiếu {sorted(missing)}")
     if meta["status"] not in STATUSES:
         raise ValueError(f"{path}: status không hợp lệ")
+    notes = meta.get("book_notes", [])
+    if not all(isinstance(n, str) and n.startswith("tr.") for n in notes):
+        raise ValueError(f"{path}: book_notes phải là danh sách chuỗi 'tr.N: …'")
     return {**meta, "body": body.strip()}
 
 
@@ -57,6 +60,14 @@ def load_kb() -> tuple[dict[str, dict], str]:
         digest.update(str(path.relative_to(root)).encode() + b"\0" + path.read_bytes())
     digest.update((root / "glossary.yaml").read_bytes())
     return entries, digest.hexdigest()[:12]
+
+
+# Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách")
+PRIVATE = {"book_notes"}
+
+
+def public(entry: dict) -> dict:
+    return {k: v for k, v in entry.items() if k not in PRIVATE}
 
 
 @cache

@@ -2,7 +2,7 @@
 key: tu_vi.no_boc.mieu_vuong
 version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.87–88']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20, tr.87–88; phần còn lại theo thông lệ']
 ---
 **Tính chất:** Tử Vi ở cung Nô Bộc (miếu, vượng). Sách xếp Tử Vi ở Nô Bộc là sái: uy quyền của sao chủ bị chia ra ngoài. Bạn bè, cấp dưới thường là người có năng lực, cá tính, đôi khi vị thế lấn mình.
 

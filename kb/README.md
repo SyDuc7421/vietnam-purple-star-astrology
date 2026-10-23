@@ -31,6 +31,8 @@ sources: ['…']
 **Cần lưu ý:** …
 ```
 
+Trường tùy chọn `book_notes` (danh sách `'tr.N: …'`): ý gốc của sách mà nội dung đã nói giảm hoặc lược theo mục "Lời khuyên" (tù tội, chết, tàn tật, khắc, câu nặng về nữ mệnh…). Sách là nguồn gốc nên giữ lại để chuyên gia duyệt và tra cứu; diễn ý ngắn, không chép lời dịch. Trường này **không** trả qua API (`kb.PRIVATE`), không đưa vào context luận giải, không hiện trên UI.
+
 Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt, ghi nguồn tham khảo vào `sources`. Không chép nguyên văn sách/web có bản quyền.
 
 ## Quy tắc ngôn ngữ (SPEC §1.3, §7.5) — kiểm bởi `engine/tests/test_kb.py`
