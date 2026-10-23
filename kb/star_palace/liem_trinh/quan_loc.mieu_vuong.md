@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.quan_loc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Quan Lộc (miếu, vượng). Hợp công việc cần kỷ luật: quản lý, kỹ thuật, tổ chức.
+**Tính chất:** Liêm Trinh ở cung Quan Lộc (miếu, vượng). Sách cho Liêm Trinh miếu ở Quan Lộc là có quyền bền lâu, nhất là ngành võ, ngành kỷ luật.
 
-**Thuận lợi:** Thăng tiến nhờ sự nghiêm túc và năng lực.
+**Thuận lợi:** Cùng Thiên Tướng (Tý, Ngọ) hoặc Thiên Phủ (Thìn, Tuất) thì quyền quý.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Cùng Thiên Phủ gặp Địa Không, Địa Kiếp thì chỉ ở mức bình thường. Tính cứng dễ va chạm cấp trên.

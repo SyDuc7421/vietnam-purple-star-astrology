@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.tat_ach.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Tật Ách (hãm). Thể chất chịu ảnh hưởng của căng thẳng kéo dài.
+**Tính chất:** Liêm Trinh ở cung Tật Ách (hãm). Thể trạng hay có chuyện vặt, dễ mệt vì căng thẳng.
 
-**Thuận lợi:** Vẫn có ý thức kỷ luật và lòng tự trọng.
+**Thuận lợi:** Biết giữ an toàn, nghỉ ngơi đủ thì bớt chuyện.
 
-**Cần lưu ý:** Dễ căng thẳng, mất ngủ; nên cân bằng công việc và nghỉ ngơi.
+**Cần lưu ý:** Cùng Tham Lang (Tỵ, Hợi) thì sách nhắc về mắt; cùng Phá Quân gặp sát tinh thì dễ thương tích. Nên giữ an toàn khi làm việc nặng, đi khám khi mắt có dấu hiệu lạ.

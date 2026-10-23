@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.tai_bach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.80–81; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Tài Bạch (miếu, vượng). Tiền bạc đến từ năng lực chuyên môn.
+**Tính chất:** Liêm Trinh ở cung Tài Bạch (miếu, vượng). Ở Dần, Thân thì sách cho là giỏi kiếm lợi lúc thời cuộc rối ren. Cùng Thiên Tướng (Tý, Ngọ) thì dư ăn dư tiêu; cùng Thiên Phủ (Thìn, Tuất) có Hóa Quyền, Hóa Lộc thì giàu.
 
-**Thuận lợi:** Kiếm tiền chính đáng, có kế hoạch.
+**Thuận lợi:** Nhanh nhạy với cơ hội, dám làm.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Gặp Đại Hao, Tiểu Hao, Địa Không, Địa Kiếp thì sách cho là dễ hao nghiệp; nên giữ một khoản dự phòng, cân nhắc khi góp vốn.

@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.dien_trach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.89; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Điền Trạch (đắc, bình). Nhà cửa ngăn nắp, có quy củ.
+**Tính chất:** Liêm Trinh ở cung Điền Trạch (đắc, bình). Cùng Thất Sát (Sửu, Mùi): sách cho là tự tay gây dựng nhà cửa.
 
-**Thuận lợi:** Có thể sở hữu nhà đất nhờ tự lực. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Chịu khó thì có nhà đất riêng.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Ít được thừa hưởng; tài sản đến từ sức mình nên đừng mở rộng quá sức.

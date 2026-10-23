@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.phuc_duc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Phúc Đức (đắc, bình). Tinh thần nghiêm túc, đòi hỏi cao với bản thân.
+**Tính chất:** Liêm Trinh ở cung Phúc Đức (đắc, bình). Cùng Thất Sát (Sửu, Mùi): sách cho là đời nhiều vất vả.
 
-**Thuận lợi:** Biết giữ mình, sống có nguyên tắc. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Chịu khó nên dần có thành quả.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Ít khi thảnh thơi; nên có lúc buông việc để nghỉ.

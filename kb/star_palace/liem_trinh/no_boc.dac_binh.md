@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.no_boc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Nô Bộc (đắc, bình). Bạn bè ít mà chọn lọc.
+**Tính chất:** Liêm Trinh ở cung Nô Bộc (đắc, bình). Cùng Thất Sát (Sửu, Mùi): sách cho là người dưới khó trung thành, ít được việc.
 
-**Thuận lợi:** Có cộng sự trung thành, làm việc nghiêm túc. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Chọn ít người mà tin được thì vẫn có chỗ dựa.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp thì phải rất cẩn thận với người làm, người giúp việc.

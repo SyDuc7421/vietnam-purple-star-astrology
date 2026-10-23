@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.tat_ach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Tật Ách (miếu, vượng). Thể chất chịu ảnh hưởng của căng thẳng kéo dài.
+**Tính chất:** Liêm Trinh ở cung Tật Ách (miếu, vượng). Sách cho Liêm Trinh ở Tật Ách là từ nhỏ hay ốm vặt, nổi mụn.
 
-**Thuận lợi:** Sức khỏe ổn khi biết thư giãn.
+**Thuận lợi:** Lớn lên thể trạng vững hơn; cùng Thiên Phủ (Thìn, Tuất) thì ít bệnh tật.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Dễ căng thẳng, nóng trong; cùng Thiên Phủ gặp Địa Không, Địa Kiếp thì sách lưu ý thương tích, nên cẩn thận khi vận động mạnh.

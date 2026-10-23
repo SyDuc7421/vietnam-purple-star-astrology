@@ -1,11 +1,11 @@
 ---
 key: liem_trinh.thien_di.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Liêm Trinh ở cung Thiên Di (hãm). Ra ngoài giữ khuôn phép.
+**Tính chất:** Liêm Trinh ở cung Thiên Di (hãm). Ra ngoài vất vả, nhiều cám dỗ.
 
-**Thuận lợi:** Vẫn có ý thức kỷ luật và lòng tự trọng.
+**Thuận lợi:** Cùng Tham Lang (Tỵ, Hợi) thì biết chớp thời cơ lúc tình thế rối.
 
-**Cần lưu ý:** Ra ngoài dễ gặp thị phi; nên cẩn trọng lời nói.
+**Cần lưu ý:** Cùng Tham Lang gặp sát tinh thì ở ngoài cực nhọc; gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh, Địa Không, Địa Kiếp thì sách lưu ý đi xa nhiều rủi ro, nên cẩn thận đường sá, tránh nơi phức tạp.
