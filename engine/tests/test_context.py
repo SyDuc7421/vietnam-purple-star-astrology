@@ -99,3 +99,14 @@ def test_kb_thong_le_nghe_va_than_the(chart):
     keys = {e["key"] for e in build_context(chart, "cung.tat_ach")["kb"]}
     assert any(k.startswith("than_the.") for k in keys)
     assert not any(k.startswith("nghe.") for k in keys)
+
+
+def test_han_co_sao_nhap_han(chart):
+    """Đại hạn, lưu niên: thêm han_sao.<sao> (bài nhập hạn ca) cho chính tinh ở cung hạn."""
+    for section in ("dai_han_hien_tai", "luu_nien"):
+        ctx = build_context(chart, section)
+        focus = next(p for p in chart["palaces"] if p["branch"] == ctx["focus"]["branch"])
+        chinh = [s["id"] for s in focus["stars"] if s["kind"] == "chinh" and not s.get("luu")]
+        keys = {e["key"] for e in ctx["kb"]}
+        assert any(k.startswith("han_sao.") for k in keys)
+        assert all(f"han_sao.{s}" in keys for s in chinh)

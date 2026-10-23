@@ -11,6 +11,7 @@ describe("factEvidence", () => {
 describe("kbEvidence", () => {
   it("KB thông lệ nghề nghiệp và vùng cơ thể có nhãn đọc được", () => {
     expect(kbEvidence("nghe.vu_khuc")).toEqual({ id: "nghe.vu_khuc", label: "Nghề hợp Vũ Khúc", palace: null });
+    expect(kbEvidence("han_sao.tu_vi").label).toBe("Tử Vi vào hạn");
     expect(kbEvidence("than_the.kinh_duong")).toEqual({ id: "than_the.kinh_duong", label: "Kình Dương ở Tật Ách", palace: "tat_ach" });
   });
 });

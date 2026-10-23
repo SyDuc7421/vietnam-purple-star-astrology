@@ -96,6 +96,9 @@ def build_context(chart: dict, section: str) -> dict:
         keys += [f"dai_han.{focus_palace}", "han.huong_dan"]
     if section == "luu_nien":
         keys += [f"tieu_han.{focus_palace}", "han.huong_dan"]
+    if section in ("dai_han_hien_tai", "luu_nien"):
+        # Sao vào hạn (bài nhập hạn ca): chính tinh trước, rồi sao khác ở cung hạn
+        keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
     keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
     # KB thông lệ: nghề nghiệp theo chính tinh tam hợp Mệnh–Tài–Quan; vùng cơ thể theo mọi sao ở Tật Ách
     if focus_palace == "quan_loc":
