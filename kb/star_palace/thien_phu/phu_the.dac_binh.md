@@ -1,11 +1,11 @@
 ---
 key: thien_phu.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Phu Thê (đắc, bình). Người bạn đời chín chắn, biết lo toan.
+**Tính chất:** Thiên Phủ ở cung Phu Thê (đắc, bình). Người phối ngẫu hiền, thực tế, biết lo kinh tế gia đình.
 
-**Thuận lợi:** Hôn nhân bền, gia đình ổn định. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Hôn nhân ổn định, ít sóng gió lớn.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Dễ để công việc, tiền bạc lấn chuyện tình cảm; gặp sát tinh thì vợ chồng hay bất đồng chuyện tiền.

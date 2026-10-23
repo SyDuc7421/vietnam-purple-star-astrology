@@ -1,11 +1,11 @@
 ---
 key: thien_phu.no_boc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Nô Bộc (đắc, bình). Bạn bè đáng tin, quan hệ lâu dài.
+**Tính chất:** Thiên Phủ ở cung Nô Bộc (đắc, bình). Người dưới, bạn bè chín chắn, giúp được việc.
 
-**Thuận lợi:** Có người dưới trung thành. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Quan hệ bền, ít đổi thay.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Gặp sát tinh thì có người không thật lòng; nên rõ ràng quyền lợi.

@@ -1,11 +1,11 @@
 ---
 key: thien_phu.tai_bach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30–31, tr.80–81; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Tài Bạch (đắc, bình). Tiền bạc gắn với tích lũy, quản lý.
+**Tính chất:** Thiên Phủ ở cung Tài Bạch (đắc, bình). Tiền bạc đủ đầy, có của để dành.
 
-**Thuận lợi:** Giữ tiền tốt, của cải tăng dần. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Gặp Lộc Tồn, Văn Xương, Văn Khúc thì dư dả.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Thận trọng quá nên đôi khi bỏ lỡ cơ hội; gặp sát tinh thì tiền vào ra thất thường, cân nhắc khi cho vay.

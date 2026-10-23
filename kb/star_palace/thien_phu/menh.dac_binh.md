@@ -1,11 +1,11 @@
 ---
 key: thien_phu.menh.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30–31, tr.67; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Mệnh (đắc, bình). Người ôn hòa, chín chắn, có phong thái từ tốn.
+**Tính chất:** Thiên Phủ ở cung Mệnh (đắc, bình). Thiên Phủ đứng một mình (Sửu, Mùi, Tỵ, Hợi, Mão, Dậu): hiền, biết lo xa, sống thực tế; sức che chở của sao ở mức vừa.
 
-**Thuận lợi:** Biết tích lũy, quản lý tốt, được tin tưởng giao việc giữ gìn. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Gặp Lộc Tồn, Văn Xương, Văn Khúc thì tiền của dư dả; có Tả Phù, Hữu Bật thì đỗ đạt, có danh.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Không có chính tinh đi cùng nên phải tự lo nhiều; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc Tuần, Triệt thì sách cho là dễ bị cô lập, ít người giúp.

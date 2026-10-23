@@ -1,11 +1,11 @@
 ---
 key: thien_phu.tat_ach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Tật Ách (miếu, vượng). Thể chất ổn định, cần giữ chế độ ăn uống điều độ.
+**Tính chất:** Thiên Phủ ở cung Tật Ách (miếu, vượng). Thể trạng tốt, khi gặp trục trặc thường có người giúp qua khỏi. Cùng Tử Vi hoặc Liêm Trinh thì ít bệnh.
 
-**Thuận lợi:** Sức khỏe tốt, ít bệnh vặt.
+**Thuận lợi:** Sức khỏe ổn, hồi phục tốt khi biết nghỉ.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì sách nhắc về xương khớp, phong thấp; cùng Liêm Trinh gặp Địa Không, Địa Kiếp thêm Tuần, Triệt thì dễ có tổn thương ở thân thể. Có thể để ý và đi khám khi đau nhức kéo dài.

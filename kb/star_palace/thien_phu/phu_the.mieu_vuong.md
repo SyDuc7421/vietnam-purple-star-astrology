@@ -1,11 +1,11 @@
 ---
 key: thien_phu.phu_the.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Phủ ở cung Phu Thê (miếu, vượng). Người bạn đời chín chắn, biết lo toan.
+**Tính chất:** Thiên Phủ ở cung Phu Thê (miếu, vượng). Người phối ngẫu chín chắn, đảm đang, biết vun vén.
 
-**Thuận lợi:** Hôn nhân bền, gia đình ổn định.
+**Thuận lợi:** Cùng Tử Vi (Dần, Thân) thì sách cho là xứng đôi; cùng Liêm Trinh (Thìn, Tuất) thì có thể bên nhau đến già.
 
-**Cần lưu ý:** Dễ bảo thủ, thận trọng quá mức, ngại thay đổi.
+**Cần lưu ý:** Cả hai đều thận trọng nên ít bày tỏ tình cảm; gặp sát tinh thì dễ lạnh nhạt.
