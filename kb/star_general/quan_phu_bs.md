@@ -1,11 +1,11 @@
 ---
 key: sao.quan_phu_bs
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.57; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Quan Phủ (vòng Bác Sĩ) chủ về giấy tờ, thủ tục và tranh chấp.
+**Tính chất:** Quan Phủ (vòng Lộc Tồn) chủ về khẩu thiệt, việc quan.
 
-**Thuận lợi:** Rèn sự cẩn trọng giấy tờ.
+**Thuận lợi:** Hợp việc liên quan pháp lý nếu có cát tinh.
 
-**Cần lưu ý:** Nên rõ ràng thủ tục, tránh tranh chấp.
+**Cần lưu ý:** Dễ vướng chuyện giấy tờ, khẩu thiệt; nên làm đúng quy định.

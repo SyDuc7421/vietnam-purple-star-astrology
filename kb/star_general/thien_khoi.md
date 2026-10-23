@@ -1,11 +1,11 @@
 ---
 key: sao.thien_khoi
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.45–46; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Khôi là quý nhân, chủ về sự giúp đỡ của người trên.
+**Tính chất:** Thiên Khôi là quý nhân tinh (Thiên Ất quý nhân), chủ về sự hòa hợp, được người giúp.
 
-**Thuận lợi:** Dễ gặp người nâng đỡ, cơ hội thăng tiến.
+**Thuận lợi:** Ở Mệnh thì sang quý, học giỏi, có danh sớm; gặp Tả Phù, Hữu Bật thì phú quý. Gặp nạn có quý nhân giúp.
 
-**Cần lưu ý:** Ỷ lại quý nhân thì thiếu tự lực.
+**Cần lưu ý:** Gặp sát tinh vẫn khá nhưng dễ vướng chuyện tình cảm.

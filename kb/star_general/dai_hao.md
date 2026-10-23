@@ -1,11 +1,11 @@
 ---
 key: sao.dai_hao
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.57; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Đại Hao chủ về hao tổn lớn, chi tiêu mạnh.
+**Tính chất:** Đại Hao chủ về hao tổn lớn, phá tổ nghiệp.
 
-**Thuận lợi:** Đắc địa thì dám chi cho việc lớn.
+**Thuận lợi:** Theo thông lệ Việt (bản dịch tr.58), Song Hao ở Mão, Dậu (mỗi sao một cung), nhất là có Cự Môn, Thiên Cơ, thì lại giàu có.
 
-**Cần lưu ý:** Dễ hao tốn lớn; nên quản lý chi tiêu.
+**Cần lưu ý:** Đóng đâu hao đó; nên giữ một khoản dự phòng.

@@ -1,11 +1,13 @@
 ---
 key: sao.hoa_quyen
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.48; phần còn lại theo thông lệ']
+book_notes:
+- 'tr.48: Hóa Quyền bị Dương Đà, Hao, Kiếp Không xung phá thì vướng quan tụng, bị cất chức, lưu đày.'
 ---
-**Tính chất:** Hóa Quyền chủ về quyền hành và năng lực chủ động, làm mạnh thêm sao đi cùng.
+**Tính chất:** Hóa Quyền chủ về quyền hành, sự quyết đoán.
 
-**Thuận lợi:** Có tiếng nói, dễ nắm vai trò quyết định.
+**Thuận lợi:** Hội Hóa Khoa, Hóa Lộc ở Thân Mệnh thì có quyền lớn; Quyền đi cùng Khoa thì giỏi cả chữ nghĩa.
 
-**Cần lưu ý:** Dễ độc đoán, tranh quyền; nên mềm mỏng.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Đại Hao, Tiểu Hao, Địa Không, Địa Kiếp thì dễ vì nghe lời xu nịnh mà vướng quan tụng.

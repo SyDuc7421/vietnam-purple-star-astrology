@@ -1,11 +1,11 @@
 ---
 key: sao.bac_sy
-version: 3
+version: 5
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.57; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Bác Sĩ chủ về trí tuệ và sự thông thái.
+**Tính chất:** Bác Sĩ (vòng Lộc Tồn) chủ về sự thông minh.
 
-**Thuận lợi:** Học hỏi tốt, được tôn trọng.
+**Thuận lợi:** Ở Mệnh, Quan Lộc thì học hỏi nhanh, có tài.
 
-**Cần lưu ý:** Dễ thiên về lý thuyết, cầu toàn; cần chính tinh sáng hoặc cát tinh đi cùng thì hiểu biết mới thành việc.
+**Cần lưu ý:** Đứng một mình ít tác dụng; xem cùng chính tinh.

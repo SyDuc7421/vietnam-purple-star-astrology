@@ -1,11 +1,11 @@
 ---
 key: sao.giai_than
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không nói đến sao này']
 ---
-**Tính chất:** Giải Thần chủ về sự hóa giải khó khăn.
+**Tính chất:** Giải Thần chủ về sự hóa giải, hòa giải bất hòa, tranh chấp.
 
-**Thuận lợi:** Làm nhẹ tác động của sao xấu.
+**Thuận lợi:** Ở Phu Thê, Nô Bộc thì hòa giải được mâu thuẫn; gặp Hóa Kỵ thì bớt vướng mắc.
 
-**Cần lưu ý:** Chỉ làm nhẹ chứ không xóa được tác động của sát tinh, Hóa Kỵ; không nên vì thế mà bớt cẩn trọng.
+**Cần lưu ý:** Hòa giải cần cả hai bên chịu nhường.

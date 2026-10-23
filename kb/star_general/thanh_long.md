@@ -1,11 +1,11 @@
 ---
 key: sao.thanh_long
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.57; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thanh Long chủ về hỷ sự và may mắn.
+**Tính chất:** Thanh Long (vòng Lộc Tồn) chủ về hỷ khí, việc vui.
 
-**Thuận lợi:** Có tin vui, việc thuận.
+**Thuận lợi:** Gặp Hóa Kỵ thì sách Việt ví như mây che rồng, giải được bớt.
 
-**Cần lưu ý:** May mắn mang tính thời điểm; chính tinh hãm hoặc sát tinh tụ nhiều thì khó giữ lâu.
+**Cần lưu ý:** Vui thì dễ chủ quan; nên giữ nhịp làm việc.

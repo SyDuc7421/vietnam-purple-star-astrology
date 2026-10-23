@@ -1,11 +1,13 @@
 ---
 key: sao.liem_trinh
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.29–30; phần còn lại theo thông lệ']
+book_notes:
+- 'tr.29: Liêm Trinh không miếu vượng hóa khí thành tù; gặp Bạch Hổ thường tù tội; gặp Hỏa Tinh hãm vào Không Vong thì tự vẫn.'
 ---
-**Tính chất:** Liêm Trinh hành Hỏa, chủ về nguyên tắc, tính cầu toàn, sự nghiêm khắc và lòng tự trọng.
+**Tính chất:** Liêm Trinh hành Hỏa (sách ghi hành Mộc), chủ về quyền lệnh, kỷ cương; cũng mang tính đào hoa thứ phát.
 
-**Thuận lợi:** Có kỷ luật, làm việc nghiêm túc, giỏi tổ chức, có năng lực về kỹ thuật hoặc quản trị.
+**Thuận lợi:** Đắc địa gặp Lộc Tồn thì giàu, gặp Văn Xương thì khéo giao thiệp, gặp Thất Sát thì hiển đạt về võ; ở Quan Lộc có uy quyền.
 
-**Cần lưu ý:** Dễ cố chấp, nóng nảy; nên giữ đúng quy tắc để tránh thị phi.
+**Cần lưu ý:** Không miếu vượng thì dễ cực đoan, ít chịu khuôn phép; gặp Kình Dương và các sát tinh dễ vướng rắc rối pháp lý. Nên giữ mình đúng luật lệ.

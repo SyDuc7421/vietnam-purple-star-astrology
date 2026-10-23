@@ -1,11 +1,11 @@
 ---
 key: sao.thien_hy
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không có lời giải riêng cho sao này (tr.61–62)']
 ---
-**Tính chất:** Thiên Hỷ chủ về niềm vui và hỷ sự.
+**Tính chất:** Thiên Hỷ chủ về việc vui, hỷ sự, sự may mắn.
 
-**Thuận lợi:** Nhiều chuyện vui.
+**Thuận lợi:** Cùng Hồng Loan ở Mệnh thì làm việc dễ trôi, gặp quý nhân.
 
-**Cần lưu ý:** Dễ ham vui, cả nể; gặp sát tinh hoặc Hóa Kỵ thì niềm vui dễ đi kèm phiền muộn.
+**Cần lưu ý:** Dễ ham vui; nên giữ chừng mực.

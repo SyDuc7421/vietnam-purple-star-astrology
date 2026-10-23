@@ -1,8 +1,10 @@
 ---
 key: sao.thieu_am
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources:
+- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
+- theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không có sao này, bản dịch cho là ít tác dụng (tr.59)
 ---
 **Tính chất:** Thiếu Âm chủ về sự hiền hòa, kín đáo.
 

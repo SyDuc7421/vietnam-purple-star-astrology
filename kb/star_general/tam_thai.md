@@ -1,11 +1,11 @@
 ---
 key: sao.tam_thai
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không có lời giải riêng cho sao này (tr.61)']
 ---
-**Tính chất:** Tam Thai chủ về địa vị và thăng tiến.
+**Tính chất:** Tam Thai chủ về chữ nghĩa, việc mừng, sự thanh quý.
 
-**Thuận lợi:** Có cơ hội lên chức, được nâng đỡ.
+**Thuận lợi:** Miếu thì dễ hiển đạt; cùng Bát Tọa giáp Mệnh thì sớm có vị thế.
 
-**Cần lưu ý:** Đi cặp với Bát Tọa mới rõ thế thăng tiến; gặp sát tinh hay Tuần, Triệt thì đường lên chậm, nhiều trắc trở.
+**Cần lưu ý:** Ở đất xấu thì lặng lẽ, ít người biết tới.

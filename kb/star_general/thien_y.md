@@ -1,8 +1,10 @@
 ---
 key: sao.thien_y
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources:
+- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
+- theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không có sao này (tr.19)
 ---
 **Tính chất:** Thiên Y chủ về sự chữa lành và chăm sóc.
 

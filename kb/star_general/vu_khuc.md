@@ -1,11 +1,13 @@
 ---
 key: sao.vu_khuc
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26–27; phần còn lại theo thông lệ']
+book_notes:
+- 'tr.27: Vũ Khúc hội Kình Dương, Đà La thêm Hỏa Tinh, sách đoán vì tiền mà mất mạng.'
 ---
-**Tính chất:** Vũ Khúc hành Kim, là tài tinh, chủ về sự quyết đoán, tính thực tế và khả năng quản lý tiền bạc.
+**Tính chất:** Vũ Khúc hành Kim, là tài tinh, chủ về tiền bạc; tính dứt khoát, cứng rắn.
 
-**Thuận lợi:** Cương nghị, làm việc dứt khoát, có đầu óc kinh doanh và quản lý tài chính.
+**Thuận lợi:** Gặp Lộc Tồn, Thiên Mã thì phát tài, nhất là làm ăn xa; có Thiên Phủ, Thiên Lương đi cùng thì vững hơn.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Sách gọi Vũ Khúc là sao cô quả: gặp Kình Dương, Đà La dễ cô độc; cùng Thất Sát, Hỏa Tinh thì vì tiền mà gặp rắc rối; gặp Phá Quân khó hiển đạt.

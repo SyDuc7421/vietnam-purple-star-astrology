@@ -1,11 +1,11 @@
 ---
 key: sao.tau_thu
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.57–59; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tấu Thư chủ về văn thư, giấy tờ và lời nói.
+**Tính chất:** Tấu Thư (vòng Lộc Tồn) chủ về phúc trạch, văn thư.
 
-**Thuận lợi:** Giỏi viết lách, trình bày.
+**Thuận lợi:** Hợp việc giấy tờ, văn bản.
 
-**Cần lưu ý:** Dễ khéo lời mà thiếu thực chất; gặp Hóa Kỵ hoặc Cự Môn hãm thì nên thận trọng lời nói.
+**Cần lưu ý:** Sách có câu Tấu Thư trong Phi Thiên Tam Sát dễ gây khẩu thiệt; nên cẩn trọng lời nói.

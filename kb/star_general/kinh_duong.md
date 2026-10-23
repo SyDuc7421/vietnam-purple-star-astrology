@@ -1,11 +1,13 @@
 ---
 key: sao.kinh_duong
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50; phần còn lại theo thông lệ']
+book_notes:
+- 'tr.50: Kình Dương thủ Mệnh tính thô bạo, chịu ân trả oán; tuổi Giáp, Mậu gặp thì hung họa; thêm Hóa Kỵ, Kiếp Không thì tàn tật.'
 ---
-**Tính chất:** Kình Dương là sát tinh, chủ về sự quyết liệt, cạnh tranh và tính cương.
+**Tính chất:** Kình Dương là trợ tinh Bắc Đẩu, chủ về sự cương, quyết đoán, va chạm. Miếu ở Thìn, Tuất, Sửu, Mùi.
 
-**Thuận lợi:** Đắc địa thì can đảm, dám làm, giỏi cạnh tranh.
+**Thuận lợi:** Nhập miếu thì quả quyết, mưu lược, hiếu dũng, hợp ngành võ; có cát tinh thì phú quý, có danh.
 
-**Cần lưu ý:** Hãm địa dễ nóng nảy, va chạm; nên kiềm chế.
+**Cần lưu ý:** Hãm (Mão, Tỵ, Dậu, Ngọ) dễ gây va chạm, khắc; gặp Hóa Kỵ, Địa Không, Địa Kiếp thì dễ thương tích. Nên kiềm chế lúc nóng.

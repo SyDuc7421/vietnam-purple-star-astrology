@@ -1,11 +1,13 @@
 ---
 key: sao.pha_quan
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40–41; phần còn lại theo thông lệ']
+book_notes:
+- 'tr.40: Phá Quân chủ hung bạo, xảo trá, coi lục thân như kẻ thù; hãm gặp Tứ Sát phá nghiệp ly hương, tàn tật; nữ mệnh theo trai, mất tiết.'
 ---
-**Tính chất:** Phá Quân hành Thủy, là hao tinh, chủ về sự phá cũ lập mới, tinh thần cải cách và thay đổi.
+**Tính chất:** Phá Quân hành Thủy, là hao tinh, chủ về phá cũ dựng mới, sự thay đổi; coi về nô bộc, phu thê, tử tức.
 
-**Thuận lợi:** Dám thay đổi, không ngại khó, có khả năng làm lại từ đầu.
+**Thuận lợi:** Miếu ở Tý, Ngọ; có Thiên Lương thì chế được tính quá đà, có Lộc Tồn thì giải tính bốc đồng.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Tính khó hợp, dễ bất hòa với người thân; hãm gặp Tứ Sát thì dễ phá nghiệp, xa quê.

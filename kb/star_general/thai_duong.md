@@ -1,11 +1,11 @@
 ---
 key: sao.thai_duong
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Dương hành Hỏa, chủ về nhiệt huyết, sự cởi mở, lòng hào phóng và danh tiếng.
+**Tính chất:** Thái Dương hành Hỏa, chủ về quý khí, danh tiếng, sự rộng lượng; là sao chủ quan lộc, và là sao chỉ người cha.
 
-**Thuận lợi:** Nhiệt tình, rộng rãi, sống hướng ngoại, dễ được biết đến và quý mến.
+**Thuận lợi:** Miếu vượng ở Thân Mệnh thì công danh sáng; ưa Tả Phù, Hữu Bật, Lộc Tồn, có Thái Âm cùng sáng càng đẹp.
 
-**Cần lưu ý:** Dễ hao sức vì người khác, nóng vội; kém sáng thì vất vả mà danh chưa tương xứng.
+**Cần lưu ý:** Hãm hoặc gặp ác tinh thì dễ uổng công; gặp Hóa Kỵ, Thiên Hình thì sách nhắc về mắt và quan hệ với cha.

@@ -1,11 +1,11 @@
 ---
 key: sao.thien_giai
-version: 2
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không nói đến sao này']
 ---
-**Tính chất:** Thiên Giải chủ về sự hóa giải khó khăn.
+**Tính chất:** Thiên Giải chủ về sự giải trừ tai ách do trời đem lại, việc khó tự nhiên qua.
 
-**Thuận lợi:** Làm nhẹ tác động của sao xấu.
+**Thuận lợi:** Gặp sát tinh thì làm nhẹ đi; hạn gặp dễ gặp người giúp.
 
-**Cần lưu ý:** Hóa giải mạnh nhất trong ba sao Giải nhưng vẫn chỉ giảm nhẹ; khó khăn vẫn cần tự mình xử lý.
+**Cần lưu ý:** Giải được chứ không xóa hết; việc khó vẫn nên chuẩn bị.
