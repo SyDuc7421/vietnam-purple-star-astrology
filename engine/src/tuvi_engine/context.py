@@ -97,6 +97,12 @@ def build_context(chart: dict, section: str) -> dict:
     if section == "luu_nien":
         keys += [f"tieu_han.{focus_palace}", "han.huong_dan"]
     keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
+    # KB thông lệ: nghề nghiệp theo chính tinh tam hợp Mệnh–Tài–Quan; vùng cơ thể theo mọi sao ở Tật Ách
+    if focus_palace == "quan_loc":
+        tam_hop = [focus, *tam_phuong_branches(focus)[:2]]
+        keys += [f"nghe.{s['id']}" for b in tam_hop for s in by_branch[b]["stars"] if s["kind"] == "chinh" and not s.get("luu")]
+    if focus_palace == "tat_ach":
+        keys += [f"than_the.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
     # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2)
     position = {focus: 0, tam_phuong_branches(focus)[2]: 1, tam_phuong_branches(focus)[0]: 2, tam_phuong_branches(focus)[1]: 2}
     phu = sorted(

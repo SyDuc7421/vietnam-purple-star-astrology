@@ -735,7 +735,7 @@
     - palace_has: thien_phu
     - branch_in: [tuat]
     - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
-  gloss: Thiên Phủ thủ Mệnh ở Tuất, có cát tinh phò trợ thì dễ có chức vị, được trọng dụng.
+  gloss: Thiên Phủ thủ Mệnh ở Tuất, có cát tinh phò trợ thì dễ có chức vị, được trọng dụng; chỗ khác sách lại cho Thiên Phủ ở Tuất giàu hơn sang, nên danh vị cần thêm cát tinh mới vững.
   status: draft
   tests:
   - {expect: true, at: tuat, stars: {tuat: [thien_phu, liem_trinh], dan: [ta_phu]}}
@@ -749,7 +749,7 @@
     all:
     - brightness_in: {star: tham_lang, levels: [M, V]}
     - palace_has: hoa_tinh
-  gloss: Tham Lang miếu vượng gặp Hỏa Tinh đồng cung là thế phát mạnh, có thể nổi danh, nắm quyền; tuổi trẻ thường vất vả trước.
+  gloss: Tham Lang miếu vượng gặp Hỏa Tinh đồng cung là thế phát mạnh, có thể nổi danh, nắm quyền.
   status: draft
   tests:
   - {expect: true, at: suu, stars: {suu: ['tham_lang:M', hoa_tinh]}}
@@ -763,7 +763,7 @@
     all:
     - palace_has: thien_ma
     - tuan_triet: any
-  gloss: Thiên Mã ở Mệnh gặp Tuần hoặc Triệt thì đời hay chạy ngược chạy xuôi, đi nhiều mà khó đến đích; nên chọn hướng rõ, làm chậm mà chắc.
+  gloss: Thiên Mã ở Mệnh gặp Tuần hoặc Triệt thì đời nhiều bôn ba, đi nhiều mà khó đến đích; nên chọn hướng rõ, làm chậm mà chắc.
   status: draft
   tests:
   - {expect: true, at: dan, stars: {dan: [thien_ma]}, tuan: [dan, mao]}

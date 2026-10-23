@@ -57,6 +57,7 @@ def test_du_star_palace_star_general_palace():
     assert sorted(have - want) == []
     assert [s for s in STAR_ID.values() if f"sao.{s}" not in KB] == []
     assert [p for p in PALACE_NAMES if f"cung.{p}" not in KB] == []
+    assert [s for s in CHINH_TINH if f"nghe.{s}" not in KB or f"than_the.{s}" not in KB] == []
 
 
 def test_glossary_phu_moi_id():

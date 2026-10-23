@@ -37,6 +37,8 @@ export function kbEvidence(key: string): Evidence {
   if (a === "dai_han") return { id: key, label: `Đại hạn ở ${palace(b)}`, palace: b };
   if (a === "tieu_han") return { id: key, label: `Tiểu hạn ở ${palace(b)}`, palace: b };
   if (a === "han") return { id: key, label: "Cách luận hạn", palace: null };
+  if (a === "nghe") return { id: key, label: `Nghề hợp ${star(b)}`, palace: null };
+  if (a === "than_the") return { id: key, label: `${star(b)} ở Tật Ách`, palace: "tat_ach" };
   if (parts.length === 3) return { id: key, label: `${star(a)} ${GROUP_LABEL[c] ?? c} tại ${palace(b)}`, palace: b };
   return { id: key, label: `${star(a)} tại ${palace(b)}`, palace: b };
 }

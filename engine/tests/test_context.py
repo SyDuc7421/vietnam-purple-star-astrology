@@ -88,3 +88,14 @@ def test_kb_co_phu_tinh_dong_cung_truoc(chart):
     assert {"sao.huu_bat", "sao.thien_ma"} <= set(phu)
     assert phu.index("sao.huu_bat") < 3
     assert sum(len(e["body"]) for e in ctx["kb"]) <= KB_BUDGET
+
+
+def test_kb_thong_le_nghe_va_than_the(chart):
+    """Quan Lộc: nghề theo chính tinh tam hợp Mệnh–Tài–Quan. Tật Ách: vùng cơ thể theo sao ở cung."""
+    by = {p["name"]: p for p in chart["palaces"]}
+    chinh = {s["id"] for n in ("menh", "tai_bach", "quan_loc") for s in by[n]["stars"] if s["kind"] == "chinh" and not s.get("luu")}
+    keys = {e["key"] for e in build_context(chart, "cung.quan_loc")["kb"]}
+    assert chinh and {f"nghe.{s}" for s in chinh} <= keys
+    keys = {e["key"] for e in build_context(chart, "cung.tat_ach")["kb"]}
+    assert any(k.startswith("than_the.") for k in keys)
+    assert not any(k.startswith("nghe.") for k in keys)

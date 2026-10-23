@@ -1,7 +1,7 @@
 id: nhat_nguyet_tang_huy
 name_key: cach.nhat_nguyet_tang_huy
 definition: >-
-  Cự Môn thủ Mệnh, Thái Dương hoặc Thái Âm hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+  Cự Môn thủ Mệnh, Thái Dương hoặc Thái Âm hãm ở tam phương (sách ghi "Thái Âm, Thái Dương hãm địa gặp Cự Môn"; cả hai cùng hãm không xảy ra trên lá số thật nên hiểu là một trong hai). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
 scope: menh
 when:
   all:

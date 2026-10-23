@@ -1,7 +1,7 @@
 id: sinh_bat_phung_thoi
 name_key: cach.sinh_bat_phung_thoi
 definition: >-
-  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
 when:
   all:
