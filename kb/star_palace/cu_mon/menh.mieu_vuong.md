@@ -1,11 +1,11 @@
 ---
 key: cu_mon.menh.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34–35, tr.69; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Mệnh (miếu, vượng). Người ăn nói sắc sảo, hay hoài nghi, thích tìm hiểu đến cùng.
+**Tính chất:** Cự Môn ở cung Mệnh (miếu, vượng). Người sắc sảo, giỏi lý lẽ, ăn nói có sức thuyết phục, đa nghi, kỹ tính. Cự Môn chủ về miệng tiếng; ở đất miếu vượng thì tài ăn nói thành lợi thế.
 
-**Thuận lợi:** Lý luận giỏi, có tài thuyết phục, hợp nghề dùng lời nói.
+**Thuận lợi:** Ở Tý, Ngọ gặp Hóa Khoa, Hóa Quyền, Hóa Lộc là thế ngọc ẩn trong đá, có thể lên cao. Cùng Thái Dương (Dần) thì có tiếng, có lộc; cùng Thiên Cơ (Mão) thì có thể làm nên công danh.
 
-**Cần lưu ý:** Dễ gặp thị phi, khẩu thiệt; nên cẩn trọng lời nói.
+**Cần lưu ý:** Tính hay nghi, lời nói dễ làm mất lòng, quan hệ trước tốt sau dễ nhạt. Cùng Thiên Cơ ở Dậu thì có tiền, có chức nhưng khó bền. Gặp Kình Dương, Linh Tinh, Hỏa Tinh thì tính nóng, việc dễ trắc trở.

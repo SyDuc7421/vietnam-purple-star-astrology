@@ -1,11 +1,11 @@
 ---
 key: cu_mon.tat_ach.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Tật Ách (hãm). Thể chất cần chú ý các vùng liên quan ăn uống, giọng nói khi làm việc nhiều.
+**Tính chất:** Cự Môn ở cung Tật Ách (hãm). Thể trạng kém bền, hay lo nghĩ ảnh hưởng sức khỏe.
 
-**Thuận lợi:** Vẫn có khả năng phân tích và nhìn ra vấn đề.
+**Thuận lợi:** Giữ tinh thần thoải mái thì đỡ nhiều.
 
-**Cần lưu ý:** Dễ mệt vì nói nhiều, lo nghĩ; nên nghỉ ngơi hợp lý.
+**Cần lưu ý:** Cùng Thiên Đồng (Sửu, Mùi) thì sách nhắc về tim, tinh thần và phần dưới cơ thể. Gặp Hóa Kỵ, sát tinh thì để ý mắt; nên đi khám khi có dấu hiệu, hạn chế rượu bia.

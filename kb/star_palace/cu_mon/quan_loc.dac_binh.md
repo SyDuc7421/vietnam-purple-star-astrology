@@ -1,11 +1,11 @@
 ---
 key: cu_mon.quan_loc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34, tr.79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Quan Lộc (đắc, bình). Hợp nghề dùng lời nói, phân tích: giảng dạy, luật, tư vấn, truyền thông.
+**Tính chất:** Cự Môn ở cung Quan Lộc (đắc, bình). Sự nghiệp gắn với lời nói, nhiều cạnh tranh.
 
-**Thuận lợi:** Có tiếng nhờ tài ăn nói, lập luận. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có cát tinh thì tài lý lẽ giúp đi lên.
 
-**Cần lưu ý:** Dễ gặp thị phi, khẩu thiệt; nên cẩn trọng lời nói.
+**Cần lưu ý:** Cùng Thái Dương (Thân) thì công danh lúc tiến lúc lùi; dễ vướng thị phi nơi làm việc.

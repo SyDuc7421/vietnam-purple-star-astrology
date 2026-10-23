@@ -1,11 +1,11 @@
 ---
 key: cu_mon.dien_trach.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34, tr.88–89; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Điền Trạch (hãm). Chuyện nhà cửa hay phải bàn bạc nhiều.
+**Tính chất:** Cự Môn ở cung Điền Trạch (hãm). Sách cho Cự Môn hãm ở Điền Trạch là dễ khốn khổ vì nhà cửa, đất đai.
 
-**Thuận lợi:** Vẫn có khả năng phân tích và nhìn ra vấn đề.
+**Thuận lợi:** Tự gây dựng chậm mà chắc thì vẫn có chỗ ở.
 
-**Cần lưu ý:** Dễ tranh chấp về nhà đất; nên rõ ràng giấy tờ.
+**Cần lưu ý:** Cùng Thiên Đồng (Sửu, Mùi) thì kém; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sách cho là rất khó có nhà riêng. Nên cân nhắc kỹ chuyện nhà đất.

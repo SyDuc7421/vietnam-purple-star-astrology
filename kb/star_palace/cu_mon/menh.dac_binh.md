@@ -1,11 +1,11 @@
 ---
 key: cu_mon.menh.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34–35, tr.69; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Mệnh (đắc, bình). Người ăn nói sắc sảo, hay hoài nghi, thích tìm hiểu đến cùng.
+**Tính chất:** Cự Môn ở cung Mệnh (đắc, bình). Cự Môn ở Thân (cùng Thái Dương) hoặc Hợi (đứng một mình): sắc sảo, lý lẽ, nhưng sức sáng ở mức vừa.
 
-**Thuận lợi:** Lý luận giỏi, có tài thuyết phục, hợp nghề dùng lời nói. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Có cát tinh thì tài ăn nói giúp được việc, có tiếng trong nghề.
 
-**Cần lưu ý:** Dễ gặp thị phi, khẩu thiệt; nên cẩn trọng lời nói.
+**Cần lưu ý:** Cùng Thái Dương ở Thân thì Thái Dương hãm, sức soi bớt thị phi yếu; dễ vướng lời ra tiếng vào. Nên cẩn trọng lời nói nơi đông người.

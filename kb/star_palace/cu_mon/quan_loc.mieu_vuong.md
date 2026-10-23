@@ -1,11 +1,11 @@
 ---
 key: cu_mon.quan_loc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34, tr.79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Quan Lộc (miếu, vượng). Hợp nghề dùng lời nói, phân tích: giảng dạy, luật, tư vấn, truyền thông.
+**Tính chất:** Cự Môn ở cung Quan Lộc (miếu, vượng). Sách cho Cự Môn miếu ở Quan Lộc là quyền quý trong ngành võ, ngành văn thì khó bền. Hợp nghề dùng lời nói: luật, giảng dạy, tư vấn, truyền thông.
 
-**Thuận lợi:** Có tiếng nhờ tài ăn nói, lập luận.
+**Thuận lợi:** Cùng Thiên Cơ ở Mão thì công danh rất tốt.
 
-**Cần lưu ý:** Dễ gặp thị phi, khẩu thiệt; nên cẩn trọng lời nói.
+**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì hay nhưng khó bền; cùng Thái Dương (Dần) thì công danh lúc tiến lúc lùi. Dễ dính vào chuyện tranh chấp nơi làm việc; nên làm đúng quy định.

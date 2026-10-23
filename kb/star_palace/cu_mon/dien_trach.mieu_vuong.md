@@ -1,11 +1,11 @@
 ---
 key: cu_mon.dien_trach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34, tr.88–89; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Cự Môn ở cung Điền Trạch (miếu, vượng). Chuyện nhà cửa hay phải bàn bạc nhiều.
+**Tính chất:** Cự Môn ở cung Điền Trạch (miếu, vượng). Sách cho Cự Môn miếu vượng ở Điền Trạch là có thể phát nhanh về nhà đất. Cùng Thái Dương ở Dần thì rất vượng; cùng Thiên Cơ ở Mão thì nhiều nhà đất.
 
-**Thuận lợi:** Có nhà đất nhờ tự lực.
+**Thuận lợi:** Nhạy với cơ hội nhà đất.
 
-**Cần lưu ý:** Dễ gặp thị phi, khẩu thiệt; nên cẩn trọng lời nói.
+**Cần lưu ý:** Cùng Thiên Cơ ở Dậu thì khó giữ của cũ. Dễ có tranh chấp về ranh giới; giao dịch nhà đất nên xem kỹ giấy tờ.
