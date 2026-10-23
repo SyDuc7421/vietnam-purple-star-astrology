@@ -7,9 +7,10 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × các nhóm đắc tính sao đó thực có trên lá số (kiểm bởi `test_du_star_palace_star_general_palace`) = 432 |
 | `star_general/<sao>.md` | `sao.<sao>` | 97 |
 | `palace/<cung>.md` | `cung.<cung>` | 12 |
-| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 45 + 39 |
+| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 45 + 40 |
 | `tu_hoa/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md`, `han/huong_dan.md` | `dai_han.<cung>`, `tieu_han.<cung>`, `han.huong_dan` | 12 + 12 + 1 |
+| `han/sao.<sao>.md` | `han_sao.<sao>`: sao vào đại, tiểu hạn theo các bài "nhập hạn ca" (tr.96–106); vào context `dai_han_hien_tai`, `luu_nien` | 28 |
 | `nghe/<sao>.md` | `nghe.<sao>`: nghề hợp theo chính tinh trong tam hợp Mệnh–Tài–Quan (thông lệ, chỉ vào context `cung.quan_loc`) | 14 |
 | `than_the/<sao>.md` | `than_the.<sao>`: vùng cơ thể theo sao ở Tật Ách, ngũ hành Đông y (thông lệ, chỉ vào context `cung.tat_ach`) | 37 |
 | `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 166 |
@@ -62,8 +63,10 @@ Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo
 
 ## Trạng thái hiện tại
 
-Toàn bộ 749 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 778 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
 
 432 entry `star_palace` (version 2–3) viết lại theo từng sao × cung: đọc đoạn sao (part-02), bài ca Mệnh (part-04) và đoạn "Có sao X…" trong phần luận 12 cung (part-04, part-05) của Tử Vi Đẩu Số Toàn Thư; nhóm đắc tính khớp sao đồng cung cố định của engine; mỗi lô được một agent đối chiếu lại với sách. `sources` ghi trang sách và "phần còn lại theo thông lệ" cho câu suy diễn. `engine/tests/test_kb.py` kiểm phần "Cần lưu ý" không chép giữa các cung của cùng một sao.
 
 `nghe/` và `than_the/` lấy từ thông lệ Tử Vi hiện đại, không phải lời sách (sách tr.58 còn ghi không có sao Thiên Y). Tài liệu tham chiếu người dùng cung cấp (rule-1, không lưu trong repo) chỉ dùng phần ánh xạ sao → nghề, sao → vùng cơ thể; bỏ các câu phú trong đó vì không có trong sách, bỏ tên bệnh nặng và mức cảnh báo cao (trái mục "Lời khuyên").
+
+`tu_hoa/`, `han/`, `palace/`, `star_general/` viết lại theo sách (tr.20–106) ngày 2026-10-23: câu có trong sách ghi "sách cho…" kèm trang trong `sources`, phần suy diễn ghi "theo thông lệ"; sao sách không có lời giải ghi rõ "theo thông lệ Tử Vi Việt". Câu nặng của sách giữ trong `book_notes`.

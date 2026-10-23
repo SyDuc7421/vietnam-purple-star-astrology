@@ -87,9 +87,11 @@
   when:
     all:
     - palace_has: thien_luong
-    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương ở Thiên Di có cát tinh hội chủ ra ngoài gặp nhiều may mắn, hợp buôn bán, giao thương lớn.
   status: draft
   tests:
-  - {expect: true, at: ngo, stars: {ngo: [thien_luong], dan: [hoa_khoa]}}
+  - {expect: true, at: ngo, stars: {ngo: [thien_luong, van_xuong], dan: [hoa_khoa]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_luong], dan: [hoa_khoa]}, note: một cát tinh chưa đủ}
   - {expect: false, at: ngo, stars: {ngo: [thien_luong]}}

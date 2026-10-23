@@ -1,9 +1,15 @@
 id: hoa_ky_thu_menh
 name_key: cach.hoa_ky_thu_menh
-definition: Hóa Kỵ thủ Mệnh.
+definition: >-
+  Hóa Kỵ thủ Mệnh. Kỵ nhập miếu lại thành hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.49);
+  modifier `tang` ở đây nghĩa là bớt xấu.
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
+- if:
+    brightness_in: {star: hoa_ky, levels: [M, V, D]}
+  effect: tang
+  note_key: cach.hoa_ky_thu_menh.dac_dia
 - if: {tuan_triet: any}
   effect: tang
   note_key: cach.hoa_ky_thu_menh.gap_tuan_triet

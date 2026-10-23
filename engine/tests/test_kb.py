@@ -57,7 +57,7 @@ def test_du_star_palace_star_general_palace():
     assert sorted(have - want) == []
     assert [s for s in STAR_ID.values() if f"sao.{s}" not in KB] == []
     assert [p for p in PALACE_NAMES if f"cung.{p}" not in KB] == []
-    assert [s for s in CHINH_TINH if f"nghe.{s}" not in KB or f"than_the.{s}" not in KB] == []
+    assert [s for s in CHINH_TINH if any(f"{k}.{s}" not in KB for k in ("nghe", "than_the", "han_sao"))] == []
 
 
 def test_glossary_phu_moi_id():
@@ -84,7 +84,7 @@ def test_khong_dich_nghia_den_va_khong_chu_han():
 
 # Mức cấm của lời khuyên (kb/README "Lời khuyên"): sinh mạng, bệnh hiểm nghèo, quyết định lớn thay người xem.
 CAM = re.compile(
-    r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|sống lâu|trường thọ|tuổi thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận"
+    r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|sống lâu|trường thọ|tuổi thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận|tang sự|tang ma|tang chế|có tang"
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
 )
 

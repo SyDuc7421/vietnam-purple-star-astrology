@@ -9,11 +9,13 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
   scope: menh
   when:
-    palace_has_any: [tu_vi, thien_phu]
-  gloss: Tử Vi, Thiên Phủ là hai sao chủ, muốn phát huy cần có Tả Phù, Hữu Bật trợ lực; có người giúp thì dễ thành việc lớn, thiếu thì phải tự gánh vác nhiều.
+    all:
+    - palace_has_any: [tu_vi, thien_phu]
+    - tam_phuong_has_any: [ta_phu, huu_bat]
+  gloss: Tử Vi, Thiên Phủ là hai sao chủ, muốn phát huy cần có Tả Phù, Hữu Bật trợ lực; lá số có Tả Phù hoặc Hữu Bật hội về thì được người giúp, dễ thành việc lớn.
   status: draft
   tests:
-  - {expect: true, at: dan, stars: {dan: [tu_vi, thien_phu]}}
+  - {expect: true, at: dan, stars: {dan: [tu_vi, thien_phu, ta_phu]}}
   - {expect: false, at: dan, stars: {ngo: [tu_vi]}}
 
 - id: tu_vi_phu_bat_dong_cung
@@ -105,11 +107,13 @@
   when:
     all:
     - palace_has_all: [thien_co, thien_luong]
-    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Cơ, Thiên Lương cùng thủ Mệnh lại có cát tinh hội thì người hiền lành, mưu trí, sung túc và được nể trọng.
   status: draft
   tests:
-  - {expect: true, at: thin, stars: {thin: [thien_co, thien_luong], ty: [hoa_loc]}}
+  - {expect: true, at: thin, stars: {thin: [thien_co, thien_luong, ta_phu], ty: [hoa_loc]}}
+  - {expect: false, at: thin, stars: {thin: [thien_co, thien_luong], ty: [hoa_loc]}, note: một cát tinh chưa đủ}
   - {expect: false, at: thin, stars: {thin: [thien_co, thien_luong]}}
 
 - id: co_luong_dam_binh
@@ -510,11 +514,13 @@
     - any:
       - palace_has: thien_luong
       - doi_cung_has_any: [thien_luong]
-    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương là sao ấm che chở, thủ hoặc chiếu Mệnh mà gặp cát tinh thì một đời nhiều phúc, gặp nạn có người giúp.
   status: draft
   tests:
-  - {expect: true, at: ngo, stars: {ngo: [thien_luong], dan: [ta_phu]}}
+  - {expect: true, at: ngo, stars: {ngo: [thien_luong, loc_ton], dan: [ta_phu]}}
+  - {expect: false, at: ngo, stars: {ngo: [thien_luong], dan: [ta_phu]}, note: một cát tinh chưa đủ}
   - {expect: false, at: ngo, stars: {ngo: [thien_luong]}}
 
 - id: luong_cu_ngo
