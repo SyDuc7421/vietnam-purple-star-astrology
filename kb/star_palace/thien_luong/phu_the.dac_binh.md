@@ -1,11 +1,11 @@
 ---
 key: thien_luong.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Lương ở cung Phu Thê (đắc, bình). Người bạn đời lớn tuổi hoặc chín chắn.
+**Tính chất:** Thiên Lương ở cung Phu Thê (đắc, bình). Người phối ngẫu chín chắn, đáng tin.
 
-**Thuận lợi:** Hôn nhân bền, nhiều sự che chở. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Gia đình yên ổn, biết lo cho nhau.
 
-**Cần lưu ý:** Dễ thích làm thầy, can thiệp chuyện người khác, có lúc cô độc.
+**Cần lưu ý:** Một người hay dạy bảo người kia; nên tôn trọng ý nhau.

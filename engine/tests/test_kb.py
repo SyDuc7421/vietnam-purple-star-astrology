@@ -73,7 +73,7 @@ CAM = re.compile(
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
 )
 # Chính tinh đã viết lại entry star_palace theo sách, từng cung; thêm sao sau mỗi lô.
-DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am", "tham_lang", "cu_mon", "thien_tuong"}
+DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am", "tham_lang", "cu_mon", "thien_tuong", "thien_luong"}
 
 
 def test_khong_sinh_menh_va_quyet_dinh_lon():

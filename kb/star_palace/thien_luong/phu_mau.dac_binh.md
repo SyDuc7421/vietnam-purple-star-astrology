@@ -1,11 +1,11 @@
 ---
 key: thien_luong.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.36–37, tr.87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Lương ở cung Phụ Mẫu (đắc, bình). Cha mẹ hiền đức, che chở.
+**Tính chất:** Thiên Lương ở cung Phụ Mẫu (đắc, bình). Cha mẹ chín chắn, quan hệ êm.
 
-**Thuận lợi:** Được cha mẹ, bề trên nâng đỡ. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Được cha mẹ chăm lo.
 
-**Cần lưu ý:** Dễ thích làm thầy, can thiệp chuyện người khác, có lúc cô độc.
+**Cần lưu ý:** Gặp sát tinh thì quan hệ có khoảng cách.

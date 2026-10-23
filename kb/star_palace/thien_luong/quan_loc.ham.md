@@ -1,11 +1,11 @@
 ---
 key: thien_luong.quan_loc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.36–38, tr.79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Lương ở cung Quan Lộc (hãm). Hợp nghề giáo dục, y tế, tư vấn, công tác xã hội.
+**Tính chất:** Thiên Lương ở cung Quan Lộc (hãm). Sự nghiệp nhiều thay đổi, hay chuyển chỗ.
 
-**Thuận lợi:** Vẫn có lòng tốt và tinh thần giúp đỡ.
+**Thuận lợi:** Nghề chuyên môn, kỹ thuật giúp giữ được chỗ đứng.
 
-**Cần lưu ý:** Dễ ôm việc, ít được đền đáp tương xứng.
+**Cần lưu ý:** Gặp sát tinh thì công danh bình thường; nên để ý quan hệ nơi làm việc.

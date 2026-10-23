@@ -1,11 +1,11 @@
 ---
 key: thien_luong.dien_trach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.37, tr.88–89; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Lương ở cung Điền Trạch (đắc, bình). Nhà cửa có nền nếp, được thừa hưởng.
+**Tính chất:** Thiên Lương ở cung Điền Trạch (đắc, bình). Nhà cửa ở mức khá.
 
-**Thuận lợi:** Có nhà đất ổn định. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Tích lũy dần.
 
-**Cần lưu ý:** Dễ thích làm thầy, can thiệp chuyện người khác, có lúc cô độc.
+**Cần lưu ý:** Hay đứng tên giúp người; nên cẩn thận khi bảo lãnh tài sản.
