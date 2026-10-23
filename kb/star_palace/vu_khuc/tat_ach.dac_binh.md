@@ -1,11 +1,11 @@
 ---
 key: vu_khuc.tat_ach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Vũ Khúc ở cung Tật Ách (đắc, bình). Thể chất khá cứng cáp, cần chú ý khi làm việc nặng.
+**Tính chất:** Vũ Khúc ở cung Tật Ách (đắc, bình). Hay gặp va chạm nhỏ; sức chịu đựng tốt nhưng dễ chủ quan.
 
-**Thuận lợi:** Sức chịu đựng tốt. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết giữ an toàn khi làm việc nặng thì ít chuyện.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Cùng Thất Sát gặp sát tinh thì sách nhắc về tay chân; cùng Phá Quân thì sách nhắc về mắt. Có thể để ý những phần này, đi khám khi thấy dấu hiệu lạ.

@@ -1,11 +1,11 @@
 ---
 key: vu_khuc.no_boc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.87–88; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Vũ Khúc ở cung Nô Bộc (đắc, bình). Bạn bè thực tế, quan hệ có qua có lại.
+**Tính chất:** Vũ Khúc ở cung Nô Bộc (đắc, bình). Người dưới, cộng sự có cá tính mạnh, không dễ phục tùng.
 
-**Thuận lợi:** Có cộng sự đáng tin trong làm ăn. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết dùng người đúng việc thì vẫn có người đắc lực.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Cùng Thất Sát (Mão, Dậu) hoặc Phá Quân (Tỵ, Hợi) thì sách cho là người dưới dễ quay lưng; nên rõ ràng quyền lợi, không giao việc lớn khi chưa đủ tin.

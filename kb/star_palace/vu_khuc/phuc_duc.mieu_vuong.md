@@ -1,11 +1,11 @@
 ---
 key: vu_khuc.phuc_duc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Vũ Khúc ở cung Phúc Đức (miếu, vượng). Tinh thần mạnh mẽ, ít than vãn.
+**Tính chất:** Vũ Khúc ở cung Phúc Đức (miếu, vượng). Sách cho Vũ Khúc miếu ở Phúc Đức là sống yên ổn, thảnh thơi.
 
-**Thuận lợi:** Biết lo xa, có phúc về vật chất.
+**Thuận lợi:** Gặp Hỏa Tinh, Linh Tinh hay cùng Tham Lang (Sửu, Mùi) thì sách cho là tốt.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Cùng Thiên Phủ (Tý, Ngọ) thì thời trẻ vất vả, về sau nhẹ nhàng hơn. Hay lo chuyện tiền bạc của cả nhà.

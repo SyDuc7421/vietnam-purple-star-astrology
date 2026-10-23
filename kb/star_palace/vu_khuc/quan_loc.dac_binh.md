@@ -1,11 +1,11 @@
 ---
 key: vu_khuc.quan_loc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.79']
 ---
-**Tính chất:** Vũ Khúc ở cung Quan Lộc (đắc, bình). Hợp tài chính, kinh doanh, kỹ thuật, quản lý.
+**Tính chất:** Vũ Khúc ở cung Quan Lộc (đắc, bình). Sự nghiệp gắn với môi trường cạnh tranh, kỷ luật hoặc nhiều biến động.
 
-**Thuận lợi:** Thành công nhờ quyết đoán và giỏi tính toán. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Cùng Phá Quân (Tỵ, Hợi) thì hợp gây dựng trong môi trường kỷ luật như quân ngũ; cùng Thất Sát (Mão, Dậu) thì công danh đến từ những tình huống đặc biệt.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh xung phá thì công danh dễ trắc trở; nên để ý quan hệ với cấp trên, đồng sự.

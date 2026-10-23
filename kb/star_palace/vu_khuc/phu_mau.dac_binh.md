@@ -1,11 +1,11 @@
 ---
 key: vu_khuc.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Vũ Khúc ở cung Phụ Mẫu (đắc, bình). Cha mẹ nghiêm khắc, thực tế.
+**Tính chất:** Vũ Khúc ở cung Phụ Mẫu (đắc, bình). Quan hệ với cha mẹ có khoảng cách, tính hai bên đều cứng.
 
-**Thuận lợi:** Được cha mẹ hỗ trợ vật chất, dạy tính tự lập. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Tự lập sớm, ít trông vào cha mẹ.
 
-**Cần lưu ý:** Dễ khô khan, cứng nhắc, ít bày tỏ tình cảm; cần mềm mỏng hơn trong quan hệ.
+**Cần lưu ý:** Cùng Thất Sát (Mão, Dậu) thì sách cho là dễ xung khắc với cha mẹ; gặp sát tinh thì càng xa cách.
