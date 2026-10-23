@@ -33,7 +33,8 @@ CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
 @pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
 def test_rule_case(rule, i, case):
     chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()))
-    matches = [m for m in match_rule(rule, chart) if m["branch"] == case["menh"]]
+    # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
+    matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
     if case["expect"] and "effects" in case:
         assert sorted(e["effect"] for e in matches[0]["effects"]) == sorted(case["effects"])

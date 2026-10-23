@@ -1,0 +1,7 @@
+---
+key: cach.quan_than_khanh_hoi.gap_sat
+version: 1
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+---
+Gặp nhiều sát tinh (Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh): từ hai sao đóng ngay Mệnh, hoặc từ ba sao hội ở tam phương. Cách bị giảm, cần cẩn trọng hơn.

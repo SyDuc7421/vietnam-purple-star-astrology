@@ -1,0 +1,20 @@
+id: nhat_sinh_co_ban
+name_key: cach.nhat_sinh_co_ban
+definition: >-
+  Phá Quân hãm thủ Mệnh. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+scope: menh
+when:
+  all:
+  - palace_has: pha_quan
+  - brightness_in: {star: pha_quan, levels: [H]}
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: dan
+  stars:
+    dan: ['pha_quan:H']
+- expect: false
+  menh: ty
+  stars:
+    ty: ['pha_quan:M']

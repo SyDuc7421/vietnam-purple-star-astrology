@@ -1,0 +1,21 @@
+id: ma_lac_khong_vong
+name_key: cach.ma_lac_khong_vong
+definition: >-
+  Thiên Mã ở Mệnh bị Tuần hoặc Triệt; có Lộc xung chiếu cũng khó dùng. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.48, tr.143.)
+scope: menh
+when:
+  all:
+  - palace_has: thien_ma
+  - tuan_triet: any
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma]
+  triet: [dan, mao]
+- expect: false
+  menh: dan
+  stars:
+    dan: [thien_ma]

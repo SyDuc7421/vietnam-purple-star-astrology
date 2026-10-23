@@ -906,3 +906,93 @@
   aliases: []
   gloss: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
   forbidden_literal: []
+- id: nhat_nguyet_hiep_tai
+  kind: cach
+  label: Nhật Nguyệt Hiệp Tài
+  aliases: []
+  gloss: Vũ Khúc thủ Mệnh được Thái Dương, Thái Âm giáp.
+  forbidden_literal: []
+- id: tai_loc_hiep_ma
+  kind: cach
+  label: Tài Lộc Hiệp Mã
+  aliases: []
+  gloss: Thiên Mã thủ Mệnh được Vũ Khúc, Hóa Lộc giáp.
+  forbidden_literal: []
+- id: nhat_nguyet_chieu_bich
+  kind: cach
+  label: Nhật Nguyệt Chiếu Bích
+  aliases: []
+  gloss: Thái Dương, Thái Âm cùng ở Điền Trạch tại Sửu hoặc Mùi.
+  forbidden_literal: []
+- id: nhat_nguyet_hiep_menh
+  kind: cach
+  label: Nhật Nguyệt Hiệp Mệnh
+  aliases: []
+  gloss: Thái Dương, Thái Âm giáp Mệnh.
+  forbidden_literal: []
+- id: nguyet_sinh_thuong_hai
+  kind: cach
+  label: Nguyệt Sinh Thương Hải
+  aliases: []
+  gloss: Thái Âm ở Tý tại cung Điền Trạch.
+  forbidden_literal: []
+- id: phu_bat_cung_chu
+  kind: cach
+  label: Phụ Bật Củng Chủ
+  aliases: []
+  gloss: Tử Vi thủ Mệnh được Tả Phù, Hữu Bật hội chiếu.
+  forbidden_literal: []
+- id: quan_than_khanh_hoi
+  kind: cach
+  label: Quân Thần Khánh Hội
+  aliases: []
+  gloss: Tử Vi, Tả Phù, Hữu Bật ở Mệnh, Vũ Khúc, Thiên Tướng chiếu.
+  forbidden_literal: []
+- id: that_sat_trieu_dau
+  kind: cach
+  label: Thất Sát Triều Đẩu
+  aliases: []
+  gloss: Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ.
+  forbidden_literal: []
+- id: hinh_tu_hiep_an
+  kind: cach
+  label: Hình Tù Hiệp Ấn
+  aliases: []
+  gloss: Thiên Tướng thủ Mệnh, Thiên Hình, Liêm Trinh hội chiếu.
+  forbidden_literal: []
+- id: sinh_bat_phung_thoi
+  kind: cach
+  label: Sinh Bất Phùng Thời
+  aliases: []
+  gloss: Liêm Trinh thủ Mệnh gặp Tuần hoặc Triệt.
+  forbidden_literal: []
+- id: nhat_nguyet_tang_huy
+  kind: cach
+  label: Nhật Nguyệt Tàng Huy
+  aliases: []
+  gloss: Cự Môn thủ Mệnh gặp Thái Dương hoặc Thái Âm hãm.
+  forbidden_literal: []
+- id: loc_phung_luong_sat
+  kind: cach
+  label: Lộc Phùng Lưỡng Sát
+  aliases: []
+  gloss: Lộc ở Mệnh gặp Tuần, Triệt và Địa Không, Địa Kiếp.
+  forbidden_literal: []
+- id: ma_lac_khong_vong
+  kind: cach
+  label: Mã Lạc Không Vong
+  aliases: []
+  gloss: Thiên Mã ở Mệnh gặp Tuần hoặc Triệt.
+  forbidden_literal: []
+- id: nhat_sinh_co_ban
+  kind: cach
+  label: Nhất Sinh Cô Bần
+  aliases: []
+  gloss: Phá Quân hãm thủ Mệnh.
+  forbidden_literal: []
+- id: luong_trung_hoa_cai
+  kind: cach
+  label: Lưỡng Trùng Hoa Cái
+  aliases: []
+  gloss: Lộc Tồn hoặc Hóa Lộc ở Mệnh gặp Địa Không, Địa Kiếp.
+  forbidden_literal: []

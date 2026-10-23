@@ -1,0 +1,24 @@
+id: nhat_nguyet_tang_huy
+name_key: cach.nhat_nguyet_tang_huy
+definition: >-
+  Cự Môn thủ Mệnh, Thái Dương hoặc Thái Âm hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+scope: menh
+when:
+  all:
+  - palace_has: cu_mon
+  - any:
+    - brightness_in: {star: thai_duong, levels: [H], where: tam_phuong}
+    - brightness_in: {star: thai_am, levels: [H], where: tam_phuong}
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['cu_mon:V']
+    tuat: ['thai_duong:H']
+- expect: false
+  menh: ngo
+  stars:
+    ngo: ['cu_mon:V']
+    tuat: ['thai_duong:V']

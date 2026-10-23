@@ -1,0 +1,21 @@
+id: sinh_bat_phung_thoi
+name_key: cach.sinh_bat_phung_thoi
+definition: >-
+  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+scope: menh
+when:
+  all:
+  - palace_has: liem_trinh
+  - tuan_triet: any
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh]
+  tuan: [dan, mao]
+- expect: false
+  menh: dan
+  stars:
+    dan: [liem_trinh]
