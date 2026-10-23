@@ -1,11 +1,11 @@
 ---
 key: pha_quan.phu_mau.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.86–87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Phụ Mẫu (hãm). Cha mẹ có nhiều biến động.
+**Tính chất:** Phá Quân ở cung Phụ Mẫu (hãm). Sách cho Phá Quân hãm ở Phụ Mẫu là dễ xung khắc với cha mẹ.
 
-**Thuận lợi:** Vẫn có sức bật và khả năng làm lại.
+**Thuận lợi:** Tự lập sớm, biết tự lo.
 
-**Cần lưu ý:** Dễ xa cách cha mẹ, gia đình thay đổi.
+**Cần lưu ý:** Cùng Liêm Trinh (Mão, Dậu) thì sách cho là dễ xung khắc; nên chủ động giữ liên lạc.

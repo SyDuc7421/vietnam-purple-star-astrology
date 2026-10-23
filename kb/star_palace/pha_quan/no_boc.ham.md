@@ -1,11 +1,11 @@
 ---
 key: pha_quan.no_boc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.88; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Nô Bộc (hãm). Bạn bè đổi thay.
+**Tính chất:** Phá Quân ở cung Nô Bộc (hãm). Sách cho Phá Quân hãm ở Nô Bộc là dễ bị oán, bị phản.
 
-**Thuận lợi:** Vẫn có sức bật và khả năng làm lại.
+**Thuận lợi:** Chọn ít mà tin được.
 
-**Cần lưu ý:** Bạn bè dễ gây hao tổn.
+**Cần lưu ý:** Cùng Vũ Khúc (Tỵ, Hợi) thì người dưới hay quay lưng; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nên rất cẩn trọng; cân nhắc kỹ khi giao tiền bạc.

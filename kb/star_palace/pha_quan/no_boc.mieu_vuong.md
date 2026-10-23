@@ -1,11 +1,11 @@
 ---
 key: pha_quan.no_boc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.88; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Nô Bộc (miếu, vượng). Bạn bè đổi thay.
+**Tính chất:** Phá Quân ở cung Nô Bộc (miếu, vượng). Sách cho Phá Quân miếu ở Nô Bộc là người dưới đắc lực. Cùng Tử Vi (Sửu, Mùi) thì tốt.
 
-**Thuận lợi:** Có bạn bè giúp mở hướng mới.
+**Thuận lợi:** Có người dám làm, giúp việc khó.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Người dưới cá tính, khó bảo; nên rõ ràng quyền lợi.

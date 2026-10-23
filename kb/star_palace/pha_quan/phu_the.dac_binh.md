@@ -1,11 +1,11 @@
 ---
 key: pha_quan.phu_the.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.82–83; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Phu Thê (đắc, bình). Người bạn đời cá tính, ưa thay đổi.
+**Tính chất:** Phá Quân ở cung Phu Thê (đắc, bình). Hôn nhân nhiều thay đổi, dễ xa cách.
 
-**Thuận lợi:** Hôn nhân có sức sống, cùng làm mới. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Hai người cùng chí làm ăn thì gắn bó được.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Tính hay thay đổi dễ gây hụt hẫng; nên nói chuyện thẳng thắn, dành thời gian hiểu nhau.

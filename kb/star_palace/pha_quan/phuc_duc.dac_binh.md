@@ -1,11 +1,11 @@
 ---
 key: pha_quan.phuc_duc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.83–84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Phúc Đức (đắc, bình). Tinh thần hay biến động.
+**Tính chất:** Phá Quân ở cung Phúc Đức (đắc, bình). Đời sống tinh thần hay xao động.
 
-**Thuận lợi:** Dám thay đổi để tìm hướng tốt hơn. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Thích trải nghiệm mới.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Ít khi thấy đủ; nên tập bằng lòng với điều đang có.

@@ -1,11 +1,11 @@
 ---
 key: pha_quan.huynh_de.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Huynh Đệ (đắc, bình). Anh chị em ít gần gũi.
+**Tính chất:** Phá Quân ở cung Huynh Đệ (đắc, bình). Anh chị em năng động, hay thay đổi.
 
-**Thuận lợi:** Anh chị em mỗi người tự lập. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Lúc cần có người giúp.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Anh em ít gần nhau, chuyện chung dễ bất đồng.

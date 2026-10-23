@@ -1,11 +1,11 @@
 ---
 key: pha_quan.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.86–87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Phụ Mẫu (đắc, bình). Cha mẹ có nhiều biến động.
+**Tính chất:** Phá Quân ở cung Phụ Mẫu (đắc, bình). Quan hệ với cha mẹ có khoảng cách.
 
-**Thuận lợi:** Được rèn khả năng thích nghi. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Tự lập sớm.
 
-**Cần lưu ý:** Dễ hao tổn, cuộc sống nhiều biến động, khó ổn định.
+**Cần lưu ý:** Hay khác ý với cha mẹ; gặp sát tinh thì xa cách hơn.

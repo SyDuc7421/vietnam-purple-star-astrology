@@ -1,11 +1,11 @@
 ---
 key: pha_quan.quan_loc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40, tr.78–79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Phá Quân ở cung Quan Lộc (hãm). Hợp công việc đổi mới, khởi nghiệp, kỹ thuật, cải tổ.
+**Tính chất:** Phá Quân ở cung Quan Lộc (hãm). Sách cho Phá Quân hãm ở Quan Lộc là công danh thanh bần, ít của.
 
-**Thuận lợi:** Vẫn có sức bật và khả năng làm lại.
+**Thuận lợi:** Cùng Vũ Khúc (Tỵ, Hợi) có Hóa Quyền, Hóa Lộc, Văn Xương, Văn Khúc thì vẫn hiển đạt, hợp môi trường kỷ luật.
 
-**Cần lưu ý:** Sự nghiệp nhiều lần làm lại; nên tích lũy kinh nghiệm.
+**Cần lưu ý:** Cùng Liêm Trinh (Mão, Dậu) thì không hợp đường văn. Gặp sát tinh thì nhiều trắc trở; nên để ý quan hệ nơi làm việc.
