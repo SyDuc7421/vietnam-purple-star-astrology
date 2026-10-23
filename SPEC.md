@@ -384,7 +384,7 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 | `luu_nien` | Năm xem (`view_year`) | tiểu hạn, sao lưu niên, Tứ Hóa năm |
 
 ### 7.4 Prompt & output contract
-- System prompt cố định theo `prompt_version`: vai trò, giọng văn (tiếng Việt, rõ ràng, không hù dọa, không phán định mệnh tuyệt đối, không lời khuyên y tế/tài chính/pháp lý cụ thể), **chỉ được dùng facts/rules/KB được cung cấp**.
+- System prompt cố định theo `prompt_version`: vai trò, giọng văn (tiếng Việt, rõ ràng, không hù dọa, không phán định mệnh tuyệt đối; lời khuyên chỉ ở dạng gợi ý gắn với xu hướng lá số, không đụng sinh mạng và quyết định lớn — chi tiết ở `kb/README.md` mục "Lời khuyên"), **chỉ được dùng facts/rules/KB được cung cấp**.
 - **Quy tắc ngôn ngữ trong prompt**: giữ nguyên thuật ngữ Hán Việt đúng như `label` trong glossary; không dịch nghĩa đen tên sao/cung/cách cục; không chen tiếng Anh/Trung; khi giải thích thì dùng `gloss`. Prompt luôn kèm phần glossary của các sao có trong context.
 - Output **structured JSON** (JSON schema / tool call), không phải văn bản tự do:
 ```json
@@ -408,7 +408,7 @@ Chạy sau mỗi section, trước khi lưu cache:
 1. Mọi `fact_ids`/`kb_keys` phải tồn tại trong context đã gửi.
 2. Mọi tên sao/cung/cách cục xuất hiện trong `text` (match theo từ điển label) phải khớp với facts của cung được nói tới.
 3. Mọi mốc tuổi/năm phải nằm trong khoảng hạn đã tính.
-4. Blocklist nội dung: tiên đoán chết chóc, bệnh cụ thể, cam kết tài chính.
+4. Blocklist nội dung: tiên đoán chết chóc, bệnh hiểm nghèo, cam kết tài chính, khuyên đầu tư cụ thể, khuyên quyết định lớn (ly hôn, chia tay, kiện, bỏ việc).
 5. **Ngôn ngữ**: không chứa cụm nào trong `forbidden_literal` của glossary; tên sao/cung phải khớp `label` hoặc `aliases` (chuẩn hóa về `label` khi render); không có ký tự Hán hay câu tiếng Anh.
 - Fail → regenerate section (tối đa 2 lần) kèm danh sách lỗi; vẫn fail → trả bản rule-based (KB snippets ghép template) + log.
 

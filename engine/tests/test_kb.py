@@ -69,6 +69,28 @@ def test_khong_dich_nghia_den_va_khong_chu_han():
         assert not han.search(e["body"]), key
 
 
+# Mức cấm của lời khuyên (kb/README "Lời khuyên"): sinh mạng, bệnh hiểm nghèo, quyết định lớn thay người xem.
+CAM = re.compile(
+    r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận"
+    r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
+)
+# Chính tinh đã viết lại entry star_palace theo sách, từng cung; thêm sao sau mỗi lô.
+DA_SINH_LAI = {"tu_vi"}
+
+
+def test_khong_sinh_menh_va_quyet_dinh_lon():
+    assert [(k, m.group()) for k, e in KB.items() if (m := CAM.search(e["body"].lower()))] == []
+
+
+def test_can_luu_y_rieng_tung_cung():
+    """Lỗi cũ: một câu "Cần lưu ý" chép cho cả 12 cung của một sao."""
+    seen = {}
+    for k in KB:
+        if k.split(".")[0] in DA_SINH_LAI and "**Cần lưu ý:**" in KB[k]["body"]:
+            seen.setdefault(KB[k]["body"].split("**Cần lưu ý:**")[1].strip(), []).append(k)
+    assert [ks for ks in seen.values() if len(ks) > 1] == []
+
+
 def test_star_palace_dung_nhan_chuan():
     label = {t["id"]: t["label"] for t in GLOSSARY if t["kind"] == "star"}
     for s in CHINH_TINH:

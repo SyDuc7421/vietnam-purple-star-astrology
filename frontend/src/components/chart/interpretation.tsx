@@ -92,6 +92,7 @@ export function InterpretationBlock({
         <div className="space-y-1 border-t border-wood pt-3">
           {state.summary && <p className="font-medium">{state.summary}</p>}
           {state.source && <p className="text-caption text-ink-soft italic">{SOURCE_NOTE[state.source]}</p>}
+          <p className="text-caption text-ink-soft italic">Các lời khuyên chỉ là gợi ý tham khảo theo xu hướng lá số, không thay thế ý kiến chuyên môn.</p>
         </div>
       )}
       {state.status === "error" && (

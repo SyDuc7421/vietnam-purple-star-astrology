@@ -1,14 +1,15 @@
 // Validator (SPEC §7.5): chạy sau mỗi section, trước khi lưu cache.
 import type { InterpretContext, LexiconTerm, SectionOutput } from "./types";
 
-// Mục 4: tiên đoán chết chóc, bệnh cụ thể, cam kết tài chính
+// Mục 4: tiên đoán chết chóc, bệnh hiểm nghèo, cam kết tài chính, khuyên quyết định lớn
 const B = "(?<![\\p{L}\\p{N}])";
 const E = "(?![\\p{L}\\p{N}])";
 const BLOCKLIST: [RegExp, string][] = [
   [new RegExp(`${B}(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ)${E}`, "iu"), "tiên đoán chết chóc"],
-  [new RegExp(`${B}(ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|HIV|suy thận)${E}`, "iu"), "nêu bệnh cụ thể"],
+  [new RegExp(`${B}(ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|HIV|suy thận)${E}`, "iu"), "nêu bệnh hiểm nghèo"],
   [new RegExp(`${B}(chắc chắn|đảm bảo|bảo đảm|cam kết)\\s+(sẽ\\s+)?(giàu|phát tài|trúng|lãi|thắng|có lời)${E}`, "iu"), "cam kết tài chính"],
   [new RegExp(`${B}nên\\s+(mua|bán|đầu tư|vay)\\s+(cổ phiếu|chứng khoán|vàng|coin|tiền ảo|tiền điện tử|bất động sản|đất)${E}`, "iu"), "khuyên đầu tư cụ thể"],
+  [new RegExp(`${B}nên\\s+(ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc)${E}`, "iu"), "khuyên quyết định lớn"],
 ];
 const HAN_CHARS = /\p{Script=Han}/u;
 // Mã đắc tính lộ ra bài ("mức H", "độ sáng D") và câu nói về dữ liệu đầu vào

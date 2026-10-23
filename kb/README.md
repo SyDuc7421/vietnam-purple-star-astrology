@@ -37,7 +37,16 @@ Sửa nội dung: sửa file, tăng `version`, đổi `status` khi đã duyệt,
 
 - Tên sao, cung, cách cục giữ nguyên Hán Việt đúng `label` trong glossary; không dịch nghĩa đen (cụm trong `forbidden_literal` bị cấm).
 - Không có chữ Hán trong nội dung.
-- Giọng văn tham khảo: không phán định mệnh tuyệt đối, không hù dọa, không lời khuyên y tế / tài chính / pháp lý cụ thể. Cung Tật Ách chỉ nhắc thói quen sinh hoạt, không nêu bệnh cụ thể.
+- Giọng văn tham khảo: không phán định mệnh tuyệt đối, không hù dọa.
+
+### Lời khuyên
+
+Được khuyên, miễn là gắn với xu hướng của sao/cung (có căn cứ trong sách hoặc thông lệ) và viết giọng gợi ý ("có thể", "nên để ý"), không ép. UI ghi rõ đây là gợi ý tham khảo.
+- Sức khỏe: sao hoặc sách có nhắc thể trạng, vùng cơ thể thì được nhắc để ý và đi khám khi có dấu hiệu. Không chẩn đoán ("sẽ bị…"), không nêu thuốc.
+- Tiền bạc: được nhắc cẩn trọng khi bảo lãnh, cho vay, giữ khoản dự phòng, xem kỹ giấy tờ. Không nêu con số, sản phẩm, thời điểm mua bán.
+- Pháp lý: được nhắc tìm hiểu kỹ trước khi ký kết.
+
+Không được: tiên đoán chết chóc, tuổi thọ, tai nạn nguy hiểm tính mạng; nêu bệnh hiểm nghèo; khuyên quyết định lớn thay người xem (ly hôn, chia tay, kiện, bỏ việc, mua bán tài sản lớn). Kiểm bởi `test_khong_sinh_menh_va_quyet_dinh_lon`.
 
 ## Câu phú cổ thư (`phu/`)
 
