@@ -1,11 +1,11 @@
 ---
 key: hoa_quyen.tu_tuc
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.48–50; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Hóa Quyền ở Tử Tức: con cái có cá tính mạnh.
+**Tính chất:** Hóa Quyền ở Tử Tức. Con cái cá tính mạnh, có chí.
 
-**Thuận lợi:** Con cái có năng lực, sớm tự lập.
+**Thuận lợi:** Con có thể thành đạt, có địa vị.
 
-**Cần lưu ý:** Dễ va chạm với con; nên tôn trọng ý con.
+**Cần lưu ý:** Con khó bảo, cha mẹ nên mềm mỏng hơn là áp đặt.

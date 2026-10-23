@@ -1,11 +1,11 @@
 ---
 key: hoa_ky.no_boc
-version: 1
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.48–50; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Hóa Kỵ ở Nô Bộc: quan hệ bạn bè, cộng sự có vướng mắc.
+**Tính chất:** Hóa Kỵ ở Nô Bộc. Bạn bè, người dưới dễ phát sinh hiểu lầm.
 
-**Thuận lợi:** Biết chọn bạn mà chơi.
+**Thuận lợi:** Chọn ít người mà tin được.
 
-**Cần lưu ý:** Dễ bị phụ lòng; nên rõ ràng trong hợp tác.
+**Cần lưu ý:** Dễ bị phụ lòng; nên rõ ràng quyền lợi, cẩn thận khi cho vay hay bảo lãnh.

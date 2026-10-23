@@ -1,11 +1,11 @@
 ---
 key: hoa_khoa.phu_the
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.48–50; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Hóa Khoa ở Phu Thê: bạn đời có học thức, danh giá.
+**Tính chất:** Hóa Khoa ở Phu Thê. Người phối ngẫu có học, thanh lịch.
 
-**Thuận lợi:** Hôn nhân êm ấm, tôn trọng nhau.
+**Thuận lợi:** Hôn nhân êm, hai người tôn trọng nhau.
 
-**Cần lưu ý:** Dễ đặt nặng sĩ diện, hình thức trong quan hệ; sự chân thành mới giữ được êm ấm.
+**Cần lưu ý:** Coi trọng hình thức, thể diện; nên quan tâm cả chuyện thực tế.
