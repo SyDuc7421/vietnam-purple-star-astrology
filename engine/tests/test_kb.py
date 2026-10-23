@@ -72,8 +72,6 @@ CAM = re.compile(
     r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|sống lâu|trường thọ|tuổi thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận"
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
 )
-# Chính tinh đã viết lại entry star_palace theo sách, từng cung; thêm sao sau mỗi lô.
-DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am", "tham_lang", "cu_mon", "thien_tuong", "thien_luong", "that_sat", "pha_quan"}
 
 
 def test_khong_sinh_menh_va_quyet_dinh_lon():
@@ -84,7 +82,7 @@ def test_can_luu_y_rieng_tung_cung():
     """Lỗi cũ: một câu "Cần lưu ý" chép cho cả 12 cung của một sao."""
     seen = {}
     for k in KB:
-        if k.split(".")[0] in DA_SINH_LAI and "**Cần lưu ý:**" in KB[k]["body"]:
+        if k.split(".")[0] in CHINH_TINH and "**Cần lưu ý:**" in KB[k]["body"]:
             seen.setdefault((k.split(".")[0], KB[k]["body"].split("**Cần lưu ý:**")[1].strip()), []).append(k)
     assert [ks for ks in seen.values() if len(ks) > 1] == []
 
