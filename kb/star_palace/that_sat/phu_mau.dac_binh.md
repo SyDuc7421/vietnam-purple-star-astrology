@@ -1,11 +1,11 @@
 ---
 key: that_sat.phu_mau.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38, tr.86–87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Phụ Mẫu (đắc, bình). Cha mẹ cứng rắn.
+**Tính chất:** Thất Sát ở cung Phụ Mẫu (đắc, bình). Cùng Liêm Trinh (Sửu, Mùi): sách cho là dễ xung khắc, xa cha mẹ.
 
-**Thuận lợi:** Được rèn tính tự lập, mạnh mẽ. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Tự lập sớm.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Quan hệ có khoảng cách; nên chủ động giữ liên lạc.

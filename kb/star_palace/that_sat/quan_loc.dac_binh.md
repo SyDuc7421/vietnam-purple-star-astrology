@@ -1,11 +1,11 @@
 ---
 key: that_sat.quan_loc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38, tr.79; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Quan Lộc (đắc, bình). Hợp công việc cần quyết đoán, cạnh tranh, kỹ thuật, kinh doanh.
+**Tính chất:** Thất Sát ở cung Quan Lộc (đắc, bình). Cùng Liêm Trinh (Sửu, Mùi): sách cho là công danh hiển đạt.
 
-**Thuận lợi:** Thành công nhờ dám mạo hiểm và bền bỉ. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Hợp việc chịu áp lực, cạnh tranh.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Dễ vướng chuyện tranh chấp nơi làm việc; nên làm đúng quy định.

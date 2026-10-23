@@ -1,11 +1,11 @@
 ---
 key: that_sat.thien_di.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Thiên Di (đắc, bình). Ra ngoài năng nổ, bôn ba.
+**Tính chất:** Thất Sát ở cung Thiên Di (đắc, bình). Cùng Liêm Trinh (Sửu, Mùi): sách cho là ra ngoài làm ra tiền.
 
-**Thuận lợi:** Đi xa lập nghiệp tốt. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Đi xa làm ăn hợp hơn ở yên.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Sách lưu ý Liêm Sát đi xa nhiều rủi ro; nên cẩn thận đường sá, tránh nơi phức tạp.

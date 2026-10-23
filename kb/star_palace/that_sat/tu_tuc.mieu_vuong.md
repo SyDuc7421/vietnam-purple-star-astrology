@@ -1,11 +1,11 @@
 ---
 key: that_sat.tu_tuc.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Tử Tức (miếu, vượng). Con cái mạnh mẽ, cá tính.
+**Tính chất:** Thất Sát ở cung Tử Tức (miếu, vượng). Sách cho Thất Sát ở Tử Tức là con cái ít, ít gần gũi.
 
-**Thuận lợi:** Con cái có chí, tự lập sớm.
+**Thuận lợi:** Con có chí, tự lập sớm, dám làm.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Con cứng đầu, sớm xa nhà; cha mẹ nên giữ liên lạc, lắng nghe con.

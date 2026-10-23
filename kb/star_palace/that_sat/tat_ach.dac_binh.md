@@ -1,11 +1,11 @@
 ---
 key: that_sat.tat_ach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Tật Ách (đắc, bình). Thể chất khỏe nhưng hay vận động mạnh.
+**Tính chất:** Thất Sát ở cung Tật Ách (đắc, bình). Cùng Liêm Trinh (Sửu, Mùi): sách có câu nhắc về mắt, có câu lại cho là ít bệnh.
 
-**Thuận lợi:** Sức chịu đựng tốt. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết giữ sức thì ít chuyện.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Có thể để ý mắt, đi khám khi thấy mờ, đau; tránh làm việc quá sức.

@@ -1,11 +1,11 @@
 ---
 key: that_sat.tat_ach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Tật Ách (miếu, vượng). Thể chất khỏe nhưng hay vận động mạnh.
+**Tính chất:** Thất Sát ở cung Tật Ách (miếu, vượng). Sách cho Thất Sát ở Tật Ách là lúc nhỏ hay gặp tai nạn, lớn lên hay bị trĩ.
 
-**Thuận lợi:** Sức chịu đựng tốt.
+**Thuận lợi:** Chịu được áp lực, ít kêu ca.
 
-**Cần lưu ý:** Dễ nóng nảy, liều lĩnh, cuộc sống nhiều thăng trầm.
+**Cần lưu ý:** Làm việc quá sức, ít nghỉ; có thể để ý chuyện trĩ, đi khám khi có dấu hiệu. Gặp Kình Dương, Đà La, Linh Tinh, Hỏa Tinh thì nên cẩn thận khi vận động mạnh.

@@ -1,11 +1,11 @@
 ---
 key: that_sat.phu_mau.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.38, tr.86–87; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thất Sát ở cung Phụ Mẫu (hãm). Cha mẹ cứng rắn.
+**Tính chất:** Thất Sát ở cung Phụ Mẫu (hãm). Quan hệ với cha mẹ ít thuận.
 
-**Thuận lợi:** Vẫn có ý chí và lòng can đảm.
+**Thuận lợi:** Tự lập sớm.
 
-**Cần lưu ý:** Dễ va chạm với cha mẹ, sớm xa nhà.
+**Cần lưu ý:** Cùng Vũ Khúc (Mão, Dậu) thì quan hệ với cha mẹ có thể lạnh nhạt, ít gần (sách có chỗ nói khác); gặp sát tinh thì càng xa cách.
