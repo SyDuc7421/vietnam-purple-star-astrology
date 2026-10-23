@@ -1,11 +1,11 @@
 ---
 key: tham_lang.phuc_duc.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tham Lang ở cung Phúc Đức (đắc, bình). Tinh thần ham khám phá, thích trải nghiệm.
+**Tính chất:** Tham Lang ở cung Phúc Đức (đắc, bình). Đời sống tinh thần nhiều lo nghĩ, ham muốn.
 
-**Thuận lợi:** Cuộc sống phong phú, nhiều niềm vui. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Biết tìm niềm vui trong giao lưu.
 
-**Cần lưu ý:** Dễ ham muốn nhiều thứ cùng lúc, thiếu tập trung, sa đà hưởng thụ.
+**Cần lưu ý:** Dễ lấy vui chơi bù cho lo âu; nên có cách nghỉ ngơi lành mạnh.

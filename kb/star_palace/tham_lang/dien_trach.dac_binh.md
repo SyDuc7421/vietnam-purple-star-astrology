@@ -1,11 +1,11 @@
 ---
 key: tham_lang.dien_trach.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.89; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tham Lang ở cung Điền Trạch (đắc, bình). Nhà cửa hay thay đổi, thích tiện nghi.
+**Tính chất:** Tham Lang ở cung Điền Trạch (đắc, bình). Nhà đất ở mức vừa, hay thay đổi.
 
-**Thuận lợi:** Có thể sắm sửa nhà cửa nhờ tài xoay xở. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Tự gây dựng dần.
 
-**Cần lưu ý:** Dễ ham muốn nhiều thứ cùng lúc, thiếu tập trung, sa đà hưởng thụ.
+**Cần lưu ý:** Dễ chi nhiều cho nhà cửa vì sở thích; giao dịch nhà đất nên xem kỹ giấy tờ.

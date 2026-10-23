@@ -1,11 +1,11 @@
 ---
 key: tham_lang.tat_ach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.32, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tham Lang ở cung Tật Ách (miếu, vượng). Thể chất chịu ảnh hưởng của thói quen sinh hoạt.
+**Tính chất:** Tham Lang ở cung Tật Ách (miếu, vượng). Thể trạng khỏe; cùng Vũ Khúc (Sửu, Mùi) thì sách cho là khỏe mạnh.
 
-**Thuận lợi:** Sức khỏe tốt khi điều độ.
+**Thuận lợi:** Năng lượng dồi dào.
 
-**Cần lưu ý:** Dễ ham muốn nhiều thứ cùng lúc, thiếu tập trung, sa đà hưởng thụ.
+**Cần lưu ý:** Ham ăn uống, vui chơi dễ quá đà; gặp Kình Dương, Đà La thì sách nhắc về bệnh trĩ. Có thể để ý và đi khám khi có dấu hiệu.

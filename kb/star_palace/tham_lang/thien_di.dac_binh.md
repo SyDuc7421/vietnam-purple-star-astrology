@@ -1,11 +1,11 @@
 ---
 key: tham_lang.thien_di.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.77; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Tham Lang ở cung Thiên Di (đắc, bình). Ra ngoài năng động, hợp môi trường mới.
+**Tính chất:** Tham Lang ở cung Thiên Di (đắc, bình). Tham Lang đứng một mình: ra ngoài vất vả nhưng có lúc gặp may về tiền.
 
-**Thuận lợi:** Đi xa gặp nhiều cơ hội, được yêu mến. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Hòa nhập nhanh nơi mới.
 
-**Cần lưu ý:** Dễ ham muốn nhiều thứ cùng lúc, thiếu tập trung, sa đà hưởng thụ.
+**Cần lưu ý:** Dễ bị cuốn vào cuộc vui, tiệc tùng; gặp sát tinh thì đi xa nên cẩn thận.
