@@ -6,7 +6,9 @@ when:
   palace_has_all: [tu_vi, thien_phu]
 modifiers:
 - if:
-    tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
+    any:
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.tu_phu_dong_cung.gap_sat
 status: draft

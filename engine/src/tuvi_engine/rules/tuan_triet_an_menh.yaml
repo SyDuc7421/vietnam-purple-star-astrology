@@ -13,8 +13,8 @@ tests:
 - expect: false
   menh: ty
   stars: {}
-  triet: [tuat, hoi]
-  note: Triệt ở Tuất–Hợi không án Tý
+  triet: [than, dau]
+  note: Triệt ở Thân–Dậu không án Tý
 - expect: true
   menh: ty
   stars: {}

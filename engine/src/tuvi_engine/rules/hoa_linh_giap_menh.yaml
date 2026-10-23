@@ -8,6 +8,12 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  menh: dan
+  stars:
+    mao: [hoa_tinh]
+    suu: [linh_tinh]
+  note: bố cục có trên lá số thật; các test Mệnh Tý dưới chỉ kiểm DSL
+- expect: true
   menh: ty
   stars:
     hoi: [hoa_tinh]

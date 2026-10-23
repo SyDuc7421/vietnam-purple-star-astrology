@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Nguồn lợi dồi dào, dễ tích lũy.
 
-**Cần lưu ý:** Gặp sát tinh hoặc Tuần Triệt thì lộc giảm.
+**Cần lưu ý:** Gặp nhiều sát tinh thì lộc giảm, dễ hao.

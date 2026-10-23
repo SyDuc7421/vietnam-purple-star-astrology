@@ -5,10 +5,12 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   tam_phuong_has_all: [sao]        tam_phuong_has_any: [sao]  doi_cung_has_any: [sao]
   giap: [a, b]                     branch_in: [chi]           is_vcd: bool
   is_than: bool                    tuan_triet: any|tuan|triet
+  tuan_triet_on: sao               # cung có sao (trong tam phương) bị Tuần hoặc Triệt
   brightness_in: {star, levels: [M,V,D,B,H], where: palace|tam_phuong}
   star_at: {star, branch_in: [chi]}
   moi_cung_mot: {stars: [...], cung: tam_hop|lien_ke}   # mỗi sao một cung, phủ đủ Mệnh–Quan–Tài hoặc Huynh–Mệnh–Phụ
   dong_cung: {star, with_any: [...]}                    # star đồng cung với một trong with_any, trong tam phương
+  count_at_least: {stars: [...], min: n, where: palace|tam_phuong}   # có ≥ n sao trong danh sách
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
 """
@@ -94,6 +96,9 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         kinds = ["tuan", "triet"] if arg == "any" else [arg]
         hit = [k for k in kinds if ctx.branch in ctx.tb[k]]
         return bool(hit), {f"f.{p}.{k}" for k in hit}
+    if op == "tuan_triet_on":
+        hit = [(b, k) for b in ctx.find(arg, ctx.tam_phuong) for k in ("tuan", "triet") if b in ctx.tb[k]]
+        return bool(hit), {f"f.{ctx.name(b)}.{k}" for b, k in hit} | {ctx.fid(b, arg) for b, _ in hit}
     if op == "brightness_in":
         where = here if arg.get("where", "palace") == "palace" else ctx.tam_phuong
         bs = [b for b in ctx.find(arg["star"], where) if ctx.stars(b)[arg["star"]].get("brightness") in arg["levels"]]
@@ -111,6 +116,11 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     if op == "dong_cung":
         bs = [x for x in ctx.find(arg["star"], ctx.tam_phuong) if set(arg["with_any"]) & ctx.stars(x).keys()]
         return bool(bs), {ctx.fid(x, arg["star"]) for x in bs}
+    if op == "count_at_least":
+        where = here if arg.get("where", "palace") == "palace" else ctx.tam_phuong
+        found = [(b, s) for s in arg["stars"] for b in ctx.find(s, where)]
+        ok = len(found) >= arg["min"]
+        return ok, {ctx.fid(b, s) for b, s in found} if ok else set()
     if op in ("all", "any"):
         results = [evaluate(c, ctx) for c in arg]
         ok = all(r[0] for r in results) if op == "all" else any(r[0] for r in results)

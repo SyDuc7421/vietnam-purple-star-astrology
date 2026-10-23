@@ -4,4 +4,4 @@ version: 1
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---
-Gặp sát tinh (Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh) ở tam phương: cách bị giảm, cần cẩn trọng hơn.
+Gặp nhiều sát tinh (Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh): từ hai sao đóng ngay Mệnh, hoặc từ ba sao hội ở tam phương. Cách bị giảm, cần cẩn trọng hơn.
