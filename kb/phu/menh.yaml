@@ -725,7 +725,7 @@
   - {expect: true, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen], ngo: [hoa_loc]}}
   - {expect: false, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen]}}
 
-# --- Bổ sung từ danh sách phú đoán có đánh số (tr.153–157), đối chiếu docs/references/rule-3.md
+# --- Bổ sung từ danh sách phú đoán có đánh số (tr.153–157)
 - id: thien_phu_lam_tuat
   text: Thiên Phủ lâm Tuất hữu tinh phù, yêu kim y tử
   source: Tử Vi Đẩu Số Toàn Thư, tr. 153

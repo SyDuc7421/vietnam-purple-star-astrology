@@ -43,6 +43,6 @@ Người dùng chốt: khi engine và sách lệch nhau, sách là chuẩn. `BRI
 | Thiên Lương | Sửu, Mùi → vượng | tr. 37 |
 | Phá Quân | Thìn, Tuất → vượng | tr. 40 |
 
-Thất Sát vẫn giữ engine (lý do ở trên). Bảng đắc tính trong `docs/references/rule-2.md` không dùng: 26 ô trái danh sách của chính sách.
+Thất Sát vẫn giữ engine (lý do ở trên). Một bảng đắc tính tham khảo người dùng cung cấp (rule-2, không lưu trong repo) không dùng: 26 ô trái danh sách của chính sách.
 
 Hệ quả: Cự Môn, Thiên Lương, Phá Quân không còn ô đắc/bình → bỏ 36 entry `*.dac_binh`; KB của 9 sao viết lại theo nhóm mới (sao đồng cung đổi nhóm). `test_khong_ham_dung_voi_engine` được thay bằng `test_du_star_palace_star_general_palace`: KB star_palace có đúng các nhóm đắc tính xuất hiện trên lá số thật. Câu phú `liem_tuong_mieu` đổi điều kiện (Liêm Trinh miếu ở Dần, Thân, Thiên Tướng hội ở tam phương) vì Liêm Tướng đồng cung Tý Ngọ nay là bình.
