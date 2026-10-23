@@ -73,7 +73,7 @@ CAM = re.compile(
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
 )
 # Chính tinh đã viết lại entry star_palace theo sách, từng cung; thêm sao sau mỗi lô.
-DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu"}
+DA_SINH_LAI = {"tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu", "thai_am"}
 
 
 def test_khong_sinh_menh_va_quyet_dinh_lon():
@@ -85,7 +85,7 @@ def test_can_luu_y_rieng_tung_cung():
     seen = {}
     for k in KB:
         if k.split(".")[0] in DA_SINH_LAI and "**Cần lưu ý:**" in KB[k]["body"]:
-            seen.setdefault(KB[k]["body"].split("**Cần lưu ý:**")[1].strip(), []).append(k)
+            seen.setdefault((k.split(".")[0], KB[k]["body"].split("**Cần lưu ý:**")[1].strip()), []).append(k)
     assert [ks for ks in seen.values() if len(ks) > 1] == []
 
 

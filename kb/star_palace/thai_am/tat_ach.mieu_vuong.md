@@ -1,11 +1,11 @@
 ---
 key: thai_am.tat_ach.mieu_vuong
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Âm ở cung Tật Ách (miếu, vượng). Thể chất nhạy cảm với thay đổi thời tiết và tâm trạng.
+**Tính chất:** Thái Âm ở cung Tật Ách (miếu, vượng). Sách cho Thái Âm vượng ở Tật Ách là khỏe mạnh, ít bệnh.
 
-**Thuận lợi:** Sức khỏe ổn khi tinh thần thoải mái.
+**Thuận lợi:** Thể trạng ổn, biết giữ gìn.
 
-**Cần lưu ý:** Dễ đa sầu, nhạy cảm quá mức, hay giữ trong lòng.
+**Cần lưu ý:** Cùng Thiên Đồng (Tý) gặp Kình Dương, Hỏa Tinh thì sách nhắc về khí huyết; cùng Thiên Cơ (Thân) hay nổi mụn. Gặp Địa Không, Địa Kiếp thì để ý sức khỏe chung, đi khám khi thấy bất thường kéo dài.

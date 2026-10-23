@@ -1,11 +1,11 @@
 ---
 key: thai_am.phu_mau.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Âm ở cung Phụ Mẫu (hãm). Mẹ (hoặc người chăm sóc) có ảnh hưởng lớn.
+**Tính chất:** Thái Âm ở cung Phụ Mẫu (hãm). Thái Âm hãm ở Phụ Mẫu: sách cho là quan hệ với người mẹ ít thuận, dễ sớm xa mẹ.
 
-**Thuận lợi:** Vẫn giữ được sự tinh tế và lòng chu đáo.
+**Thuận lợi:** Tự lập sớm, biết tự lo.
 
-**Cần lưu ý:** Ít được gần gũi mẹ, hoặc gia đình nhiều lo toan.
+**Cần lưu ý:** Gặp sát tinh thì xa cách cả cha lẫn mẹ; nên chủ động giữ liên lạc.

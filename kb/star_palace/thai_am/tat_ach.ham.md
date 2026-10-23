@@ -1,11 +1,11 @@
 ---
 key: thai_am.tat_ach.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31, tr.90; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Âm ở cung Tật Ách (hãm). Thể chất nhạy cảm với thay đổi thời tiết và tâm trạng.
+**Tính chất:** Thái Âm ở cung Tật Ách (hãm). Thái Âm hãm ở Tật Ách: sách nhắc về phổi, đường hô hấp.
 
-**Thuận lợi:** Vẫn giữ được sự tinh tế và lòng chu đáo.
+**Thuận lợi:** Giữ ấm, tránh môi trường khói bụi thì đỡ nhiều.
 
-**Cần lưu ý:** Dễ mệt mỏi vì lo âu; nên giữ tinh thần vui vẻ.
+**Cần lưu ý:** Có thể khám phổi khi ho kéo dài. Gặp Kình Dương, Đà La thì sách nhắc về mắt; gặp Hỏa Tinh, Linh Tinh dễ gặp tai nạn nhỏ, nên cẩn thận khi đi lại.

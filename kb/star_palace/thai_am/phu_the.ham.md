@@ -1,11 +1,11 @@
 ---
 key: thai_am.phu_the.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31, tr.82–83; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thái Âm ở cung Phu Thê (hãm). Người bạn đời dịu dàng, chu đáo.
+**Tính chất:** Thái Âm ở cung Phu Thê (hãm). Người phối ngẫu hiền nhưng hay buồn, nhạy cảm.
 
-**Thuận lợi:** Vẫn giữ được sự tinh tế và lòng chu đáo.
+**Thuận lợi:** Biết chia sẻ, lắng nghe thì giữ được hòa khí.
 
-**Cần lưu ý:** Dễ hờn dỗi, giữ trong lòng; nên nói ra.
+**Cần lưu ý:** Gặp Tang Môn, Bạch Hổ thì sách lưu ý nên quan tâm sức khỏe, tâm trạng của người phối ngẫu nhiều hơn.
