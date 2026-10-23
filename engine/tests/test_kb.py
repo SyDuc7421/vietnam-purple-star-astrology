@@ -1,9 +1,7 @@
 """Knowledge base (SPEC §7.1): độ phủ key, glossary, quy tắc ngôn ngữ (§1.3, §7.5)."""
 
-import json
 import re
-from datetime import date
-from pathlib import Path
+from datetime import date, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,8 +32,8 @@ def test_moi_key_rule_tham_chieu_deu_co_entry():
     assert sorted(keys - KB.keys()) == []
 
 
-# Bảng đắc tính của engine (lasotuvi, theo tuvidaiviet) không có hãm cho hai sao này → không có entry .ham
-KHONG_HAM = {"tu_vi", "thien_phu"}
+# Chính tinh không bao giờ hãm trong engine (Vũ Khúc: Tỵ, Hợi là bình theo sách, P19) → không có entry .ham
+KHONG_HAM = {"tu_vi", "thien_phu", "vu_khuc"}
 
 
 def test_du_star_palace_star_general_palace():
@@ -128,10 +126,14 @@ def test_tu_hoa_theo_cung_va_luan_han():
 
 
 def test_khong_ham_dung_voi_engine():
-    for path in sorted((Path(__file__).parent / "golden").glob("*.json")):
-        i = json.loads(path.read_text("utf-8"))["input"]
-        chart = build_chart(ChartInput(dob=date.fromisoformat(i["dob"]), hour=i["hour"], gender=i["gender"],
-                                       region=i["region"], ty_muon=i["ty_muon"], view_year=i["view_year"]))
-        for p in chart["palaces"]:
-            for st in p["stars"]:
-                assert not (st["id"] in KHONG_HAM and st.get("brightness") == "H"), (path.stem, st)
+    """Hai chiều: sao trong KHONG_HAM không bao giờ hãm, sao ngoài KHONG_HAM có ít nhất một ô hãm."""
+    seen = {s: set() for s in CHINH_TINH}
+    d = date(1984, 2, 2)
+    while d < date(1986, 2, 2):
+        for h in range(12):
+            for p in build_chart(ChartInput(dob=d, hour=h, gender="male"))["palaces"]:
+                for st in p["stars"]:
+                    if st["id"] in seen and not st.get("luu"):
+                        seen[st["id"]].add(st.get("brightness"))
+        d += timedelta(days=5)
+    assert {s for s, b in seen.items() if "H" not in b} == KHONG_HAM

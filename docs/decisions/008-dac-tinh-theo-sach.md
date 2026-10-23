@@ -26,3 +26,4 @@ Giữ bảng lasotuvi/tuvidaiviet làm nền. Chỉ đè các ô sách nói rõ 
 ## Hệ quả
 - Golden test vẫn so với tuvidaiviet, riêng đắc tính các ô trong `BRIGHTNESS_BOOK` lấy theo bảng này (`tests/test_golden.py`). Bộ golden có đủ 7 ô (18 lần xuất hiện). `tests/test_chart.py::test_dac_tinh_theo_sach` kiểm bảng có hiệu lực.
 - KB, rule, câu phú không đổi nội dung; entry KB được chọn theo đắc tính mới (vd Tham Lang Tý Ngọ dùng nhóm `mieu_vuong`).
+- Vũ Khúc không còn ô hãm nào (Tỵ, Hợi thành bình) → bỏ 12 entry `vu_khuc.*.ham`, thêm `vu_khuc` vào `KHONG_HAM`. `tests/test_kb.py::test_khong_ham_dung_voi_engine` kiểm hai chiều trên lá số thật để lần sau đổi bảng đắc tính không sót.
