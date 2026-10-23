@@ -2,7 +2,7 @@
 key: vu_khuc.menh.dac_binh
 version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26–27, tr.66']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26–27, tr.66; phần còn lại theo thông lệ']
 ---
 **Tính chất:** Vũ Khúc ở cung Mệnh (đắc, bình). Cương quyết, chịu làm, nhưng đi cùng Thất Sát (Mão, Dậu) hoặc Phá Quân (Tỵ, Hợi) nên tính nóng, thích hành động, cuộc đời nhiều biến động.
 

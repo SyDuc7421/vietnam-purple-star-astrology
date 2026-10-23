@@ -1,11 +1,11 @@
 ---
 key: thien_dong.phuc_duc.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Đồng ở cung Phúc Đức (hãm). Tinh thần thoải mái, biết đủ.
+**Tính chất:** Thiên Đồng ở cung Phúc Đức (hãm). Phúc mỏng hơn, hay có chuyện phiền lòng.
 
-**Thuận lợi:** Vẫn giữ được tính hiền hòa, dễ gần.
+**Thuận lợi:** Giữ tâm hiền, làm việc thiện thì lòng nhẹ hơn.
 
-**Cần lưu ý:** Dễ buông xuôi khi gặp chuyện khó.
+**Cần lưu ý:** Cùng Cự Môn (Sửu, Mùi) thì sách cho là buồn nhiều hơn vui; nên có người để chia sẻ thay vì giữ trong lòng.

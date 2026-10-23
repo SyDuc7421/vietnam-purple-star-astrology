@@ -1,11 +1,11 @@
 ---
 key: thien_dong.phu_mau.ham
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Đồng ở cung Phụ Mẫu (hãm). Cha mẹ hiền lành, dễ tính.
+**Tính chất:** Thiên Đồng ở cung Phụ Mẫu (hãm). Quan hệ với cha mẹ ít thuận.
 
-**Thuận lợi:** Vẫn giữ được tính hiền hòa, dễ gần.
+**Thuận lợi:** Tự lập sớm, biết thương cha mẹ theo cách của mình.
 
-**Cần lưu ý:** Cha mẹ ít can thiệp, phải tự học cách lo liệu.
+**Cần lưu ý:** Cùng Cự Môn (Sửu, Mùi) thì sách cho là hay bất hòa với cha mẹ; gặp sát tinh thì cha mẹ khó trọn vẹn.

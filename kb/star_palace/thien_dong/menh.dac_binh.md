@@ -1,11 +1,11 @@
 ---
 key: thien_dong.menh.dac_binh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.27–28, tr.66–67; phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Đồng ở cung Mệnh (đắc, bình). Người hiền hòa, lạc quan, dễ hòa đồng.
+**Tính chất:** Thiên Đồng ở cung Mệnh (đắc, bình). Thiên Đồng đứng một mình ở Mão, Tỵ, Hợi: hiền hòa, dễ gần, thông minh; sách xếp Tỵ, Hợi là đất miếu, bản lập số này xếp là đắc.
 
-**Thuận lợi:** Gặp nhiều may mắn, biết hưởng thụ, được người khác quý mến. Mức độ vừa phải, cần thêm cát tinh hỗ trợ.
+**Thuận lợi:** Gặp cát tinh thì lanh lợi, làm việc gì cũng dễ trôi; tính bình thản giúp không bị sát tinh làm rối.
 
-**Cần lưu ý:** Dễ ngại khó, thiếu quyết tâm, thích an nhàn hơn phấn đấu.
+**Cần lưu ý:** Không có chính tinh đi cùng nên dễ an phận, ít chịu bứt phá; cần có mục tiêu rõ thì mới đi xa.
