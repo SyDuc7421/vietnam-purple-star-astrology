@@ -76,7 +76,7 @@ Nếu engine chưa chạy, trang `/la-so` báo "Không kết nối được máy
 ## Test
 
 ```bash
-cd engine && uv run pytest        # unit, golden (39 lá số tham chiếu), rule cách cục, context, API
+cd engine && uv run pytest        # unit, golden (42 lá số tham chiếu), rule cách cục, context, API
 cd frontend && pnpm test          # vitest (gồm validator, luồng luận giải với model giả)
 cd frontend && pnpm lint && pnpm build
 ```

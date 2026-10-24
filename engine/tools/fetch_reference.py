@@ -59,6 +59,10 @@ CASES = [
     ("09-12-1985", 6, "male", "Thiên Phủ ở Thân"),
     ("02-11-1985", 2, "male", "Hóa Quyền ở Tuất"),
     ("10-01-1985", 2, "male", "Hóa Khoa ở Tị"),
+    # Đợt 4 (2026-10-24): 7 ô sao × cung golden chưa gặp — engine dò ngày giờ
+    ("15-09-1998", 10, "male", "Ân Quang ở Hợi, Thiên Quý ở Mão"),
+    ("16-08-1984", 8, "female", "Bệnh Phù Ngọ, Quan Phủ Mão, Tấu Thư Dậu, Thanh Long Tý"),
+    ("26-11-1993", 8, "male", "Hỏa Tinh ở Mùi"),
 ]
 
 API = "https://tuvidaiviet.com/api/board"

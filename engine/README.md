@@ -56,8 +56,10 @@ Ngoài ra Thân chủ năm Tý là Hỏa Tinh (`chart.py`). P13–P17 rút từ 
 
 ## Golden test
 
-`tests/golden/*.json`: 39 lá số tham chiếu (SPEC §10.1), đều từ tuvidaiviet.com — 2 nhập tay, 37 lấy
-bằng `tools/fetch_reference.py` (docs/decisions/005). `known_diffs` trong file = chỗ engine cố ý khác nguồn (P14 Canh/Tân, Cô Quả năm Thìn) hoặc nguồn gõ sai, kèm lý do.
+`tests/golden/*.json`: 42 lá số tham chiếu (SPEC §10.1), đều từ tuvidaiviet.com — 2 nhập tay, 40 lấy
+bằng `tools/fetch_reference.py` (docs/decisions/005). Bộ golden phủ mọi ô sao × cung có thể gặp, trừ Thiên Khôi ở Ngọ,
+Thiên Việt ở Dần (chỉ có ở năm Canh, Tân, nơi engine cố ý khác nguồn). API của site không nhận năm xem nên sao lưu niên
+chỉ kiểm được cho năm 2026. `known_diffs` trong file = chỗ engine cố ý khác nguồn (P14 Canh/Tân, Cô Quả năm Thìn) hoặc nguồn gõ sai, kèm lý do.
 Thêm lá số mới từ JSON cùng định dạng:
 
 ```bash
