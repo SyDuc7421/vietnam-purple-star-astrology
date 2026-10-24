@@ -1,11 +1,11 @@
 id: luong_trung_hoa_cai
 name_key: cach.luong_trung_hoa_cai
 definition: >-
-  Lộc Tồn hoặc Hóa Lộc ở Mệnh gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+  Lộc Tồn và Hóa Lộc cùng ở Mệnh ("lưỡng trùng": hai lớp lộc) gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
 scope: menh
 when:
   all:
-  - palace_has_any: [loc_ton, hoa_loc]
+  - palace_has_all: [loc_ton, hoa_loc]
   - palace_has_any: [dia_khong, dia_kiep]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -13,9 +13,14 @@ tests:
 - expect: true
   menh: ngo
   stars:
-    ngo: [loc_ton, dia_kiep]
+    ngo: [loc_ton, hoa_loc, dia_kiep]
 - expect: false
   menh: ngo
   stars:
-    ngo: [loc_ton]
+    ngo: [loc_ton, dia_kiep]
+  note: một Lộc chưa đủ "lưỡng trùng"
+- expect: false
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc]
     tuat: [dia_kiep]

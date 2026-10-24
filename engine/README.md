@@ -50,7 +50,7 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 | P15 | `lasotuvi/AmDuong.py` | Lưu Hà năm Đinh, Canh |
 | P16 | `lasotuvi/App.py` | Tứ Hóa năm Canh, Nhâm |
 | P17 | `lasotuvi/DiaBan.py` | Đắc tính Văn Xương/Khúc ở Mão, Thìn |
-| P19 | `tuvi_engine/stars.py` | `BRIGHTNESS_BOOK`: đắc tính chính tinh theo Tử Vi Đẩu Số Toàn Thư ở mọi ô sách nêu rõ mà lệch bậc (33 ô, trừ Thất Sát) (docs/decisions/008) |
+| P19 | `tuvi_engine/stars.py` | `BRIGHTNESS_BOOK`: đắc tính theo Tử Vi Đẩu Số Toàn Thư ở mọi ô sách nêu rõ mà lệch bậc — 31 ô chính tinh (trừ Thất Sát, docs/decisions/008) và 19 ô của Hóa Kỵ, Hóa Lộc, Hỏa Tinh, Thiên Hình (docs/decisions/009) |
 
 Ngoài ra Thân chủ năm Tý là Hỏa Tinh (`chart.py`). P13–P17 rút từ đối chiếu lá số tuvidaiviet; P14, P7 chốt lại sau đối chiếu thêm nguồn, P18 đã bỏ (docs/decisions/005–007): docs/decisions/005.
 

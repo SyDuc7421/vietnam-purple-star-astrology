@@ -300,12 +300,12 @@
     all:
     - brightness_in: {star: liem_trinh, levels: [M, V]}
     - tam_phuong_has_any: [thien_tuong]
-  gloss: Liêm Trinh ở đất miếu (Dần, Thân) có Thiên Tướng hội về chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
+  gloss: Liêm Trinh ở đất miếu (Dần, Thân, Tý, Ngọ) có Thiên Tướng đồng cung hoặc hội về chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
   status: draft
   tests:
   - {expect: true, at: dan, stars: {dan: ['liem_trinh:M'], tuat: [thien_tuong]}}
   - {expect: false, at: dan, stars: {dan: ['liem_trinh:M'], mao: [thien_tuong]}}
-  - {expect: false, at: ty, stars: {ty: ['liem_trinh:B', thien_tuong]}, note: Liêm Trinh ở Tý là bình theo sách}
+  - {expect: true, at: ty, stars: {ty: ['liem_trinh:V', thien_tuong]}, note: Liêm Tướng đồng cung ở Tý — sách tr.29 miếu Tí Ngọ}
 
 # --- Thiên Phủ ---
 - id: phu_tuong_trieu_vien

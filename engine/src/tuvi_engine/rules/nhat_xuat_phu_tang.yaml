@@ -1,11 +1,16 @@
 id: nhat_xuat_phu_tang
 name_key: cach.nhat_xuat_phu_tang
-definition: Thái Dương thủ Mệnh tại Mão.
+definition: >-
+  Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
 when:
-  all:
-  - {palace_has: thai_duong}
-  - branch_in: [mao]
+  any:
+  - all:
+    - {palace_has: thai_duong}
+    - branch_in: [mao]
+  - all:
+    - branch_in: [hoi]
+    - star_at: {star: thai_duong, branch_in: [mao]}
 modifiers:
 - if:
     any:
@@ -20,6 +25,17 @@ tests:
   menh: mao
   stars:
     mao: ['thai_duong:V']
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thai_am]
+    mao: ['thai_duong:V']
+  note: Thái Dương ở Mão tại Quan Lộc
+- expect: false
+  menh: mui
+  stars:
+    mao: ['thai_duong:V']
+  note: Mão là Tài Bạch của Mệnh Mùi, không phải Quan Lộc
 - expect: false
   menh: dau
   stars:

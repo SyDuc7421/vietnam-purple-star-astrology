@@ -46,3 +46,10 @@ Người dùng chốt: khi engine và sách lệch nhau, sách là chuẩn. `BRI
 Thất Sát vẫn giữ engine (lý do ở trên). Một bảng đắc tính tham khảo người dùng cung cấp (rule-2, không lưu trong repo) không dùng: 26 ô trái danh sách của chính sách.
 
 Hệ quả: Cự Môn, Thiên Lương, Phá Quân không còn ô đắc/bình → bỏ 36 entry `*.dac_binh`; KB của 9 sao viết lại theo nhóm mới (sao đồng cung đổi nhóm). `test_khong_ham_dung_voi_engine` được thay bằng `test_du_star_palace_star_general_palace`: KB star_palace có đúng các nhóm đắc tính xuất hiện trên lá số thật. Câu phú `liem_tuong_mieu` đổi điều kiện (Liêm Trinh miếu ở Dần, Thân, Thiên Tướng hội ở tam phương) vì Liêm Tướng đồng cung Tý Ngọ nay là bình.
+
+## Đính chính (2026-10-24): Liêm Trinh ở Tý, Ngọ là miếu
+Câu tr. 29 "miếu địa Dần Thân, Tí Ngọ bình thường Thìn, Tuất, Sửu, Mùi hãm địa Tị, Hợi, Dậu, Mão" viết cùng kiểu với câu Thất Sát tr. 39 ("miếu địa Dần, Thân, Tí, Ngọ bình thường …"): từ chỉ bậc đứng trước danh sách, nên Tý, Ngọ thuộc nhóm miếu (4 miếu · 4 bình · 4 hãm). Câu "Liêm Trinh nhập miếu hội tướng quân" cũng chỉ Liêm Tướng đồng cung, mà Liêm Tướng chỉ đồng cung ở Tý, Ngọ. Bản trên đọc nhầm Tý, Ngọ thành bình.
+
+- `BRIGHTNESS_BOOK["liem_trinh"]` bỏ Tý, Ngọ (lasotuvi vượng, cùng bậc tốt với sách) → tổng 31 ô chính tinh.
+- KB Liêm Trinh: nội dung cùng Thiên Tướng (Tý, Ngọ) chuyển từ `*.dac_binh` sang `*.mieu_vuong` (Mệnh, Điền Trạch, Phụ Mẫu, Quan Lộc, Tài Bạch, Thiên Di, Nô Bộc).
+- Câu phú `liem_tuong_mieu`: gloss nhận cả Tý, Ngọ; test Liêm Tướng đồng cung ở Tý đổi thành khớp.

@@ -3,7 +3,7 @@
 Không so ngũ hành sao (P7 chưa chốt). Thiên bàn chỉ so các trường có trong nguồn.
 `known_diffs` trong file golden: chỗ nguồn được đánh giá là sai, bỏ qua khi so (kèm lý do):
     {"thien_ban": ["tuan"], "stars": ["co_than"], "reason": "..."}
-Đắc tính chính tinh ở các ô trong `BRIGHTNESS_BOOK` theo sách, không theo nguồn (docs/decisions/008).
+Đắc tính ở các ô trong `BRIGHTNESS_BOOK` theo sách, không theo nguồn (docs/decisions/008, 009).
 """
 
 import json
