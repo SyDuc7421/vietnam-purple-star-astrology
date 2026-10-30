@@ -1,8 +1,8 @@
 ---
 key: to_hop.pha_quan_xuong_khuc.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40 (Phá Quân đi cặp Văn tinh thủ Mệnh làm kẻ bần sĩ), tr.156 (Phá Quân ở Thìn Tuất thủ Mệnh gặp Xương Khúc: hình khắc lục thân, bôn tẩu vất vả); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.40 (Phá Quân đi cặp Văn tinh thủ Mệnh làm kẻ bần sĩ), tr.156 (Phá Quân ở Thìn Tuất thủ Mệnh gặp Xương Khúc: hình khắc lục thân, bôn tẩu vất vả), tr.71 (Phá Quân Tý Ngọ gặp Văn Xương, Tả Hữu thì khảng khái, nhiều tiền); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.156: Phá Quân Thìn Tuất thủ Mệnh gặp Xương Khúc, sách đoán hình khắc lục thân.'
 scope: menh
