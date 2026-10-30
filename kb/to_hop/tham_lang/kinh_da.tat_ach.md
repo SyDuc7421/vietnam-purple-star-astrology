@@ -1,8 +1,8 @@
 ---
 key: to_hop.tham_lang_kinh_da.tat_ach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.32 (Tham Lang bị Dương Đà xung phá có bệnh trĩ), tr.51 (Đà La cùng Tham Lang vì tửu sắc mà sinh bệnh), tr.90 (Tham Lang hãm thêm sát tinh ở Tật Ách: trĩ, nhọt); "xung phá" xét đồng cung hoặc xung chiếu; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.32 (Tham Lang bị Dương Đà xung phá có bệnh trĩ), tr.51 (Đà La cùng Tham Lang vì tửu sắc mà sinh bệnh), tr.90 (Vũ Khúc đồng cung Tham Lang hãm thêm Tứ Sát ở Tật Ách: trĩ, nhọt); "xung phá" xét đồng cung hoặc xung chiếu; phần còn lại theo thông lệ']
 scope: tat_ach
 when:
   all:

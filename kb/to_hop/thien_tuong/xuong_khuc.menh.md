@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_tuong_xuong_khuc.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.35 (Thiên Tướng hội Tả Hữu Xương Khúc vị đến công khanh), tr.33 (Vũ Khúc, Thiên Tướng gặp Xương Khúc thông minh khéo léo); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.35 (Thiên Tướng hội Tả Hữu Xương Khúc vị đến công khanh), tr.27 (phú Vũ Khúc: Vũ Khúc, Thiên Tướng gặp Xương Khúc thì thông minh khéo léo); phần còn lại theo thông lệ']
 scope: menh
 when:
   all:

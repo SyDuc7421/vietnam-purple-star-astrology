@@ -1,6 +1,6 @@
 ---
 key: to_hop.thien_tuong_sat_tinh.phu_the
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82 (Thiên Tướng ở Phu Thê gặp Kình Đà, Hỏa Linh, Không Kiếp thì hình khắc); phần còn lại theo thông lệ']
 book_notes:
@@ -19,4 +19,4 @@ tests:
 
 **Biểu hiện:** Người phối ngẫu có chính kiến, cứng, giỏi việc nhưng ít chiều. Hai bên hay tranh nhau phần đúng, chuyện nhỏ thành căng vì không ai lùi. Kình Đà nhiều thì giận dai, để bụng; Hỏa Linh nhiều thì cãi nhau bùng lên rồi nguội; Không Kiếp nhiều thì có giai đoạn xa cách vì công việc, ở hai nơi, hoặc lạnh nhạt dần. Chuyện tiền chung, nhà chung dễ là ngòi nổ.
 
-**Cần lưu ý:** Hợp kết hôn khi đã chín chắn, tìm hiểu đủ lâu. Nên thỏa thuận rõ việc tiền bạc, phân vai trong nhà từ đầu; khi bất đồng thì để nguội rồi mới bàn. Có Tả Phù, Hữu Bật, Hóa Khoa, Thiên Hỷ hội về thì gắn bó lâu dài; thêm Hóa Kỵ thì lời nói càng cần mềm.
+**Cần lưu ý:** Nên tìm hiểu nhau đủ kỹ. Nên thỏa thuận rõ việc tiền bạc, phân vai trong nhà từ đầu; khi bất đồng thì để nguội rồi mới bàn. Có Tả Phù, Hữu Bật, Hóa Khoa, Thiên Hỷ hội về thì gắn bó lâu dài; thêm Hóa Kỵ thì lời nói càng cần mềm.

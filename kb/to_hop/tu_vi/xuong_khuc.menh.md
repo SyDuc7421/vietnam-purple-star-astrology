@@ -1,6 +1,6 @@
 ---
 key: to_hop.tu_vi_xuong_khuc.menh
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.21 (Tử Vi đi với Văn Xương thi đỗ, với Văn Khúc được ban thưởng), tr.22 (Tử Vi, Xương Khúc phú quý khả kỳ); phần còn lại theo thông lệ']
 scope: menh
@@ -18,4 +18,4 @@ tests:
 
 **Biểu hiện:** Học hành, thi cử, bằng cấp thuận; nói và viết có sức thuyết phục, có phong thái lịch lãm. Dễ được trọng dụng ở những vị trí cần cả uy lẫn văn: quản lý giáo dục, hành chính, pháp chế, truyền thông, ngoại giao, tư vấn. Được người trên để ý qua bài viết, bài nói, hồ sơ chỉn chu.
 
-**Cần lưu ý:** Văn Xương ở Dần, Ngọ, Tuất hoặc Văn Khúc ở Ngọ, Tuất (hãm) thì chữ nghĩa nhiều mà thực hành ít, nên chú trọng kết quả thực. Có Tả Phù, Hữu Bật, Hóa Khoa thì danh càng rõ; gặp Hóa Kỵ, Kình Dương, Đà La thì dễ vướng thị phi vì giấy tờ, lời nói, nên đọc kỹ văn bản trước khi ký.
+**Cần lưu ý:** Văn Khúc ở Ngọ, Tuất (hãm) thì chữ nghĩa nhiều mà thực hành ít, nên chú trọng kết quả thực. Có Tả Phù, Hữu Bật, Hóa Khoa thì danh càng rõ; gặp Hóa Kỵ, Kình Dương, Đà La thì dễ vướng thị phi vì giấy tờ, lời nói, nên đọc kỹ văn bản trước khi ký.

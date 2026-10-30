@@ -1,6 +1,6 @@
 ---
 key: to_hop.tu_vi_khong_kiep.tat_ach
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Tử Vi ở Tật Ách bị Không Kiếp: sách nhắc về tim); phần còn lại theo thông lệ']
 book_notes:
@@ -19,4 +19,4 @@ tests:
 
 **Biểu hiện:** Dễ có những đợt hồi hộp, tim đập nhanh khi căng thẳng, mệt nhanh khi gắng sức, hụt hơi khi leo cao. Hay làm dồn rồi kiệt, thức khuya, bỏ bữa, nhịp sinh hoạt thất thường. Lo nghĩ nhiều, cảm giác bồn chồn trống rỗng khi việc không như ý cũng làm cơ thể khó nghỉ. Tử Vi vẫn có sức giải, nên phát hiện sớm thường xử lý được.
 
-**Cần lưu ý:** Nên để ý nhịp tim, huyết áp; khám tim mạch khi thấy hồi hộp, đau tức ngực, khó thở kéo dài, và khám định kỳ khi có tuổi. Giữ giấc ngủ, hạn chế chất kích thích, tập đều mà vừa sức. Có Thiên Phủ, Lộc Tồn, Thiên Giải, Giải Thần hội về thì nhẹ; thêm Hỏa Tinh, Linh Tinh thì càng nên tránh căng thẳng dồn dập.
+**Cần lưu ý:** Nên để ý nhịp tim, huyết áp; đi khám khi thấy hồi hộp, đau tức ngực, khó thở kéo dài, và khám định kỳ khi có tuổi. Giữ giấc ngủ, hạn chế chất kích thích, tập đều mà vừa sức. Có Thiên Phủ, Lộc Tồn, Thiên Giải, Giải Thần hội về thì nhẹ; thêm Hỏa Tinh, Linh Tinh thì càng nên tránh căng thẳng dồn dập.
