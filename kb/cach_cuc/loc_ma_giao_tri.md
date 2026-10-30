@@ -1,11 +1,13 @@
 ---
 key: cach.loc_ma_giao_tri
-version: 3
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.47, tr.143']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.47 (Thiên Mã cần Lộc Tồn, Tử Phủ, Xương Khúc; Lộc Mã giao trì; các tên Mã gặp Đà La, Hỏa Tinh, Thiên Hình; Lộc gặp xung phá), tr.27 (Vũ Khúc gặp Lộc Mã phát tài nơi xa), tr.102 (hạn Lộc Mã kỵ Thiên Không, Địa Kiếp), tr.143 (Mã lạc Không Vong), tr.153 (Lộc Mã ở Thiên Di), tr.155 (Lộc Mã vào đất bại tuyệt); phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Mã gặp Lộc (Lộc Tồn hoặc Hóa Lộc): đồng cung trong tam phương Mệnh, hoặc xung chiếu nhau giữa Mệnh và Thiên Di.
+**Tính chất:** Thiên Mã gặp Lộc Tồn hoặc Hóa Lộc: đồng cung ở một cung trong tam phương tứ chính Mệnh, hoặc một sao ở Mệnh, sao kia ở Thiên Di xung chiếu. Sách có câu "Lộc Mã tối hỉ giao trì": Thiên Mã đồng cung Lộc Tồn gọi là Lộc Mã giao trì, và Thiên Mã ở Mệnh cần Lộc Tồn, Tử Vi, Thiên Phủ, Xương Khúc mới thật tốt (tr.47). Thiên Mã là sức động, Lộc là của: của đến nhờ chuyển động.
 
-**Thuận lợi:** Đi xa, làm ăn năng động có lợi, tiền bạc lưu thông.
+**Biểu hiện:** Năng động, nhanh nhạy, khó ngồi yên một chỗ. Hợp buôn bán, giao thương, xuất nhập khẩu, vận tải, du lịch, bán hàng nhiều nơi, việc hay đi công tác (theo thông lệ). Tiền kiếm nhờ vòng quay: hàng đi, tiền về; dễ khá lên ở nơi xa quê (tr.27), Lộc Mã ở Thiên Di thì ra ngoài dễ kiếm tiền (tr.153). Quan hệ rộng nhưng ít ở gần nhà. Thường khởi sắc khi đổi môi trường, chuyển nơi làm việc, hoặc khi đại hạn có Lộc Mã; sách cho hạn Lộc Mã giao trì tốt (tr.102).
 
-**Cần lưu ý:** Gặp sát tinh thì vất vả, tiền đến rồi đi.
+**Thành cách, phá cách:** Thiên Mã và Lộc đồng cung là trọn nghĩa giao trì; chỉ xung chiếu giữa Mệnh và Thiên Di thì nhẹ hơn. Thiên Mã gặp Tuần hoặc Triệt là Mã lạc Không Vong, có Lộc chiếu cũng khó dùng (tr.143). Nhiều sát tinh thì vẫn kiếm được nhưng vất vả, tiền vào ra nhanh. Sách nói thêm, rule chưa xét: Mã gặp Đà La là ngựa què, gặp Hỏa Tinh là ngựa trận, gặp Thiên Hình là xấu (tr.47); Lộc gặp xung phá thì tốt hóa xấu (tr.47); hạn Lộc Mã rất kỵ Thiên Không, Địa Kiếp, Thái Tuế (tr.102, tr.155).
+
+**Cần lưu ý:** Tiền lưu thông nhanh nên có thể tách khoản vốn quay vòng với khoản dự phòng. Đi nhiều thì nên giữ sức, chuẩn bị giấy tờ đi lại, xem kỹ hợp đồng với đối tác ở xa. Chọn một tuyến làm ăn chính thay vì chạy nhiều hướng cùng lúc.

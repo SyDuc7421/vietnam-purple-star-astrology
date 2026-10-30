@@ -1,11 +1,13 @@
 ---
 key: cach.luong_trung_hoa_cai
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.143']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.143 (bần tiện cách Lưỡng trùng Hoa Cái), tr.47 (song lộc trùng phùng giàu sang), tr.46 (Lộc Tồn gặp Không Kiếp như bị hãm), tr.81 (Lộc Tồn gặp Không Kiếp đầu khó sau có tiền); phần còn lại theo thông lệ']
 ---
-**Tính chất:** Lộc Tồn và Hóa Lộc cùng ở Mệnh mà gặp Địa Không hoặc Địa Kiếp đồng cung: sách xếp vào bần tiện cách, hai lớp lộc đều bị không kiếp làm hao.
+**Tính chất:** Lộc Tồn và Hóa Lộc cùng ở Mệnh, lại có Địa Không hoặc Địa Kiếp đồng cung. Sách xếp Lưỡng Trùng Hoa Cái vào bần tiện cách (Lộc Tồn, Hóa Lộc gặp Không Kiếp, tr.143). Bình thường hai lớp lộc ở Mệnh là cách giàu sang (tr.47: song lộc trùng phùng), nhưng Địa Không, Địa Kiếp ngồi cùng làm lộc thành rỗng: lộc càng nhiều, chỗ hao càng lộ. Tên cách không đòi hỏi sao Hoa Cái có mặt.
 
-**Thuận lợi:** Có tài kiếm tiền, biết giữ thì vẫn đủ đầy.
+**Biểu hiện:** Có tài kiếm tiền, cơ hội về tiền đến nhiều, nhạy với cái lợi. Nhưng tiền vào lại đi theo những ngả không lường: đầu tư hỏng, chi tiêu theo hứng, người thân vay mượn, ý tưởng lớn mà thiếu nền. Hay có quãng lên rất nhanh rồi hụt. Có Địa Không thì dễ theo ý tưởng xa thực tế; có Địa Kiếp thì dễ mất qua vụ việc bất ngờ (theo thông lệ). Sau vài lần hao, nhiều người quay sang triết lý, tâm linh, nghệ thuật, coi nhẹ của cải (theo thông lệ). Hợp nghề chuyên môn, sáng tạo, nghiên cứu, việc lương đều; không hợp đầu cơ hay vay để kinh doanh.
 
-**Cần lưu ý:** Tiền đến rồi đi, dễ hao vì việc bất ngờ; có thể giữ một khoản dự phòng.
+**Thành cách, phá cách:** Rule chưa chia mức. Theo thông lệ: cả Địa Không lẫn Địa Kiếp đồng cung thì nặng hơn; thêm Tuần hoặc Triệt ở Mệnh thì gần với Lộc Phùng Lưỡng Sát, càng khó giữ. Có Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hóa Khoa hội và chính tinh miếu vượng thì giữ được một phần. Sách cho Lộc Tồn gặp Không Kiếp thì việc gì cũng khó lúc đầu, sau mới có tiền (tr.81), nên phần tích lũy thường đến muộn.
+
+**Cần lưu ý:** Tiền về có thể tách ngay một phần để dành ở chỗ an toàn trước khi tiêu. Nên tránh bảo lãnh, xem kỹ trước khi góp vốn hay đầu tư theo lời mời, và tách bạch tài chính riêng với khoản giúp người thân.
