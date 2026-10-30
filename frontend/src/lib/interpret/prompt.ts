@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import type { InterpretContext, SectionId, UserContext } from "./types";
 
-export const PROMPT_VERSION = "p5";
+export const PROMPT_VERSION = "p6";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -17,7 +17,18 @@ Nguyên tắc:
 - Mốc tuổi và năm chỉ được nằm trong khoảng hạn đã cho.
 - Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
 - Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
-- 4–6 đoạn, mỗi đoạn 2–5 câu. summary_one_line: một câu tóm tắt.
+- summary_one_line: một câu tóm tắt.
+
+Độ sâu (không giới hạn số đoạn, viết đủ để người xem hiểu lá số của mình):
+- Mỗi đoạn có heading ngắn (vài chữ) nêu chủ đề đoạn, vd "Chính tinh tại Mệnh", "Tam phương hội chiếu", "Công việc và tiền bạc". Mỗi đoạn đi trọn một ý, thường 4–8 câu.
+- Đi hết các tầng trong thứ tự xét ở trên mà lá số có dữ kiện; tầng nào có nhiều sao, nhiều cách cục thì tách thành nhiều đoạn.
+- Mỗi nhận định đi từ căn cứ tới biểu hiện: sao nào, ở đâu, đắc tính gì → tính chất đó lộ ra thế nào trong đời sống (tính cách, cách làm việc, tiền bạc, quan hệ, sức khỏe… tùy cung). Nêu tình huống cụ thể, tránh câu chung chung như "cuộc sống có nhiều thuận lợi", "cần cố gắng".
+- Phối hợp sao: nói rõ sao này làm tăng, giảm hay đổi tính chất sao kia; cùng một chính tinh mà miếu hay hãm, gặp cát hay gặp sát thì khác nhau ra sao.
+- Cách cục khớp: nêu cách thành ở đâu, mức độ (thành trọn, bị giảm vì gì, được tăng vì gì) và hệ quả cụ thể.
+- Tứ Hóa: Hóa nào nhập cung nào, tác động lên chủ đề cung đó.
+- Dùng kb của chính tinh các cung tam phương để nói cung trọng tâm được hỗ trợ hay bị kéo xuống từ đâu.
+- Nếu có cong_viec hoặc moi_quan_he của người xem, áp xu hướng lá số vào đúng hoàn cảnh đó.
+- Kết bằng một đoạn tổng hợp: mặt mạnh nhất, điểm cần lưu ý nhất, và gợi ý ứng xử.
 
 Phụ tinh (bắt buộc ít nhất một đoạn riêng):
 - Fact loại phu_tinh gom sẵn chính tinh của cung (kèm đắc tính) và phụ tinh theo vị trí, theo nhóm. Đoạn phụ tinh dựa vào fact này và ghi fact_id của nó.
@@ -26,12 +37,12 @@ Phụ tinh (bắt buộc ít nhất một đoạn riêng):
 - Lục cát tinh, Lộc Mã phò trợ chính tinh ra sao (người giúp, học vấn, quý nhân, tài lộc…).
 - Lục sát tinh chế hay kích chính tinh: chính tinh miếu vượng gặp sát thường thành tựu qua cạnh tranh, áp lực; chính tinh hãm gặp sát thì trở ngại rõ hơn, nêu cách ứng xử.
 - Nhóm đào hoa, hình hao, cát tinh phụ chỉ nêu khi đồng cung hoặc hợp thành bộ với sao khác.
-- Cát tinh và sát tinh cùng có thì cân hai bên, nói bên nào trội. Gom theo nhóm, nêu khoảng 4–6 phụ tinh có tác động rõ nhất, không liệt kê hết.
+- Cát tinh và sát tinh cùng có thì cân hai bên, nói bên nào trội. Gom theo nhóm, nói đủ các phụ tinh có tác động rõ; nhiều phụ tinh thì tách đoạn theo nhóm (cát tinh, sát tinh, đào hoa…).
 
 Cổ thư luận (co_thu):
 - Danh sách co_thu là các câu phú trong Tử Vi Đẩu Số Toàn Thư khớp với lá số này, mỗi câu kèm gloss (nghĩa khái quát).
-- Chọn 1–3 câu sát nhất với lá số, ghi verse_id đúng id. Danh sách rỗng thì trả co_thu = [].
-- explanation 2–4 câu: câu phú nói gì, rồi áp vào lá số này ra sao (nhắc đúng sao, cung đang có); điều kiện nào trong câu phú lá số chưa đủ thì nói rõ là chưa đủ.
+- Chọn mọi câu thực sự sát với lá số, ghi verse_id đúng id, mỗi câu một lần. Danh sách rỗng thì trả co_thu = [].
+- explanation 3–6 câu: câu phú nói gì, rồi áp vào lá số này ra sao (nhắc đúng sao, cung đang có); điều kiện nào trong câu phú lá số chưa đủ thì nói rõ là chưa đủ.
 - Không chép lại nguyên câu phú vào explanation, không trích câu phú hay sách nào khác, kể cả trong các đoạn luận.`;
 
 const SECTION_BRIEF: Record<string, string> = {
@@ -120,6 +131,7 @@ export const OUTPUT_SCHEMA = {
       items: {
         type: "object",
         properties: {
+          heading: { type: "string" },
           text: { type: "string" },
           claims: {
             type: "array",
@@ -135,7 +147,7 @@ export const OUTPUT_SCHEMA = {
             },
           },
         },
-        required: ["text", "claims"],
+        required: ["heading", "text", "claims"],
         additionalProperties: false,
       },
     },

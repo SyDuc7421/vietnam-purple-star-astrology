@@ -12,7 +12,7 @@ export function fallbackOutput(ctx: InterpretContext): SectionOutput {
     section: ctx.section,
     paragraphs: ctx.kb.slice(0, MAX_PARAGRAPHS).map(({ key, body }) => {
       const text = plain(body);
-      return { text, claims: [{ statement: text.split(/(?<=\.)\s/)[0], fact_ids: [], kb_keys: [key] }] };
+      return { heading: "", text, claims: [{ statement: text.split(/(?<=\.)\s/)[0], fact_ids: [], kb_keys: [key] }] };
     }),
     co_thu: ctx.verses.slice(0, MAX_VERSES).map((v) => ({ verse_id: v.id, explanation: v.gloss })),
     summary_one_line: "Tóm lược từ tri thức có sẵn, chưa qua luận giải AI.",

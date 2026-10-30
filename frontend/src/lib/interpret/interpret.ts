@@ -76,7 +76,7 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
     if (out && !errors.length) {
       const normalized = {
         ...out,
-        paragraphs: out.paragraphs.map((p) => ({ ...p, text: normalizeTerms(p.text, ctx.lexicon) })),
+        paragraphs: out.paragraphs.map((p) => ({ ...p, heading: normalizeTerms(p.heading, ctx.lexicon), text: normalizeTerms(p.text, ctx.lexicon) })),
         co_thu: out.co_thu.map((n) => ({ ...n, explanation: normalizeTerms(n.explanation, ctx.lexicon) })),
       };
       await deps.cache.set(key, ctx.section, normalized, { ...ctx.versions, model: deps.model }).catch((e) => {

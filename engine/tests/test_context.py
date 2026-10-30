@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from tuvi_engine.chart import build_chart
-from tuvi_engine.context import KB_BUDGET, build_context, chart_hash
+from tuvi_engine.context import build_context, chart_hash
 from tuvi_engine.normalize import ChartInput
 
 
@@ -20,7 +20,7 @@ def test_tong_quan_lay_menh_va_tam_phuong(chart):
                                               next(p["name"] for p in chart["palaces"] if p["is_than"])}
     assert not any(f.get("luu") for f in ctx["facts"])
     assert {m["palace"] for m in ctx["matches"]} <= {"menh"}
-    assert ctx["kb"] and sum(len(e["body"]) for e in ctx["kb"]) <= KB_BUDGET
+    assert ctx["kb"] and len({e["key"] for e in ctx["kb"]}) == len(ctx["kb"])
     assert ctx["kb"][-1]["key"].startswith(("cung.", "sao.")) or len(ctx["kb"]) > 1
 
 
@@ -87,7 +87,6 @@ def test_kb_co_phu_tinh_dong_cung_truoc(chart):
     # Mệnh Thân có Hữu Bật, Thiên Mã đồng cung → có KB, xếp trước phụ tinh ở cung khác
     assert {"sao.huu_bat", "sao.thien_ma"} <= set(phu)
     assert phu.index("sao.huu_bat") < 3
-    assert sum(len(e["body"]) for e in ctx["kb"]) <= KB_BUDGET
 
 
 def test_kb_thong_le_nghe_va_than_the(chart):
@@ -110,3 +109,14 @@ def test_han_co_sao_nhap_han(chart):
         keys = {e["key"] for e in ctx["kb"]}
         assert any(k.startswith("han_sao.") for k in keys)
         assert all(f"han_sao.{s}" in keys for s in chinh)
+
+
+def test_kb_co_chinh_tinh_tam_phuong(chart):
+    """KB không cắt theo ngân sách: có ý nghĩa chính tinh của các cung tam phương, đúng cung của nó."""
+    ctx = build_context(chart, "cung.tai_bach")
+    by = {p["name"]: p for p in chart["palaces"]}
+    keys = {e["key"] for e in ctx["kb"]}
+    for name in ("menh", "quan_loc"):
+        for s in by[name]["stars"]:
+            if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness"):
+                assert any(k.startswith(f"{s['id']}.{name}.") for k in keys)

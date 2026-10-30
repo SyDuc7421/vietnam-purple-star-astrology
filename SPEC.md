@@ -143,7 +143,7 @@ Layout 4×4, 12 cung theo địa chi cố định, ô trung tâm 2×2 là **Thi�
 - Hiện ngay bên dưới bàn lá số, đổi theo cung đang chọn (chi tiết: DESIGN.md §9).
 - Nội dung theo thứ tự:
   1. **Facts** (deterministic): chính tinh + đắc tính, phụ tinh quan trọng, Tứ Hóa, sát tinh hội chiếu, Tuần/Triệt, tam phương tứ chính.
-  2. **Cách cục liên quan** (rule engine) + giải thích ngắn từ KB.
+  2. **Cách cục liên quan** (rule engine) + giải thích từ KB.
   3. **Ý nghĩa sao trong cung** (KB lookup theo `star × palace × brightness`).
   4. Nút **"Luận giải AI cho cung này"** → stream (§7).
 - Mỗi đoạn AI hiển thị "căn cứ" (chip fact/rule/KB đã dùng), click chip → highlight trên board.
@@ -373,7 +373,7 @@ sources: ["tự biên soạn", "tham khảo: <sách/tác giả>"]
 - Cần đánh giá kỹ các file `REASONING_ENGINE.md`, `STAR_KNOWLEDGE_BASE.md`, `PALACE_CROSS_REFERENCE.md`, `OUTPUT_CONTRACT.md` trước khi tái sử dụng (giữ attribution MIT).
 
 ### 7.2 Context assembly
-Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snippets (key lookup)` + `user_context {age, gender, cong_viec?, moi_quan_he?}` → prompt. Token budget mỗi section có giới hạn; KB snippet cắt theo độ ưu tiên (chính tinh > cách cục > Tứ Hóa > phụ tinh).
+Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snippets (key lookup)` + `user_context {age, gender, cong_viec?, moi_quan_he?}` → prompt. Không cắt KB theo ngân sách token: nạp mọi entry liên quan (chính tinh cung trọng tâm, cách cục, Tứ Hóa, chính tinh các cung tam phương trong đúng cung của nó, cung, phụ tinh), xếp theo thứ tự đó; câu phú khớp đưa hết, model tự chọn câu sát. Ưu tiên độ sâu của luận giải hơn chi phí token.
 
 ### 7.3 Sections (MVP)
 | Section id | Nội dung | Fact chính |
@@ -386,12 +386,13 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 ### 7.4 Prompt & output contract
 - System prompt cố định theo `prompt_version`: vai trò, giọng văn (tiếng Việt, rõ ràng, không hù dọa, không phán định mệnh tuyệt đối; lời khuyên chỉ ở dạng gợi ý gắn với xu hướng lá số, không đụng sinh mạng và quyết định lớn — chi tiết ở `kb/README.md` mục "Lời khuyên"), **chỉ được dùng facts/rules/KB được cung cấp**.
 - **Quy tắc ngôn ngữ trong prompt**: giữ nguyên thuật ngữ Hán Việt đúng như `label` trong glossary; không dịch nghĩa đen tên sao/cung/cách cục; không chen tiếng Anh/Trung; khi giải thích thì dùng `gloss`. Prompt luôn kèm phần glossary của các sao có trong context.
+- **Độ sâu**: không giới hạn số đoạn. Prompt yêu cầu đi hết các tầng xét (§7.1.1) mà lá số có dữ kiện; mỗi nhận định đi từ căn cứ (sao, vị trí, đắc tính, phối hợp) tới biểu hiện cụ thể trong đời sống của chủ đề cung; nói rõ sao nào tăng/giảm/đổi tính chất sao nào, cách cục thành trọn hay bị giảm vì gì; áp vào `cong_viec`/`moi_quan_he` nếu có; kết bằng đoạn tổng hợp. Mỗi đoạn có `heading`.
 - Output **structured JSON** (JSON schema / tool call), không phải văn bản tự do:
 ```json
 {
   "section": "tong_quan",
   "paragraphs": [
-    { "text": "…", "claims": [
+    { "heading": "Chính tinh tại Mệnh", "text": "…", "claims": [
         { "statement": "Thất Sát miếu tại Mệnh…", "fact_ids": ["f.menh.that_sat"], "kb_keys": ["that_sat.menh.mieu_vuong"] } ] }
   ],
   "summary_one_line": "…"

@@ -47,7 +47,7 @@ export type UserContext = { cong_viec?: string; moi_quan_he?: string };
 
 // Output contract (SPEC §7.4)
 export type Claim = { statement: string; fact_ids: string[]; kb_keys: string[] };
-export type Paragraph = { text: string; claims: Claim[] };
+export type Paragraph = { heading: string; text: string; claims: Claim[] };
 export type VerseNote = { verse_id: string; explanation: string };
 export type SectionOutput = { section: string; paragraphs: Paragraph[]; co_thu: VerseNote[]; summary_one_line: string };
 // Mục "Cổ thư luận" gửi cho client: câu phú lấy từ KB, lời giải từ model (hoặc gloss khi fallback)

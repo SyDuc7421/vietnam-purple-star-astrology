@@ -1,7 +1,8 @@
 """Context assembly cho luận giải AI (SPEC §7.2): Chart → facts + cách cục + KB + glossary theo section.
 
 Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
-KB cắt theo ngân sách ký tự, ưu tiên: chính tinh > cách cục > Tứ Hóa > cung, sao chính > phụ tinh.
+KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > cách cục > Tứ Hóa >
+chính tinh các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
 """
@@ -19,10 +20,7 @@ PALACES = (
     "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
     "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
 )
-KB_BUDGET = 9000  # ký tự
 HOA = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
-MAX_VERSES = 5
-MAX_PHU_KB = 10
 # Thứ tự ưu tiên nhóm phụ tinh khi nạp KB; tu_hoa đã có KB riêng theo cung
 PHU_GROUP_RANK = {"luc_sat": 0, "luc_cat": 0, "loc_ma": 0, "dao_hoa": 1, "hinh_hao": 1, "cat_phu": 2, "khac": 3}
 
@@ -92,6 +90,11 @@ def build_context(chart: dict, section: str) -> dict:
     for f in facts:
         if f["type"] == "tu_hoa" and f["palace"] in names:
             keys.append(f"{f['hoa']}.{f['palace']}")
+    # Chính tinh các cung tam phương (và cung Thân ở tong_quan) trong đúng cung của nó: cho thấy cung trọng tâm được hỗ trợ ra sao
+    for b in branches[1:]:
+        p = by_branch[b]
+        keys += [f"{s['id']}.{p['name']}.{brightness_group(s['brightness'])}"
+                 for s in p["stars"] if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness")]
     if section == "dai_han_hien_tai":
         keys += [f"dai_han.{focus_palace}", "han.huong_dan"]
     if section == "luu_nien":
@@ -116,13 +119,9 @@ def build_context(chart: dict, section: str) -> dict:
             and (pos := position.get(f["branch"])) is not None and (f["group"] != "khac" or pos == 0)
         )
     )
-    keys += list(dict.fromkeys(f"sao.{star}" for _, _, star in phu))[:MAX_PHU_KB]
+    keys += [f"sao.{star}" for _, _, star in phu]
 
-    kb, used = [], 0
-    for k in dict.fromkeys(keys):
-        if k in entries and used + len(entries[k]["body"]) <= KB_BUDGET:
-            kb.append({"key": k, "body": entries[k]["body"]})
-            used += len(entries[k]["body"])
+    kb = [{"key": k, "body": entries[k]["body"]} for k in dict.fromkeys(keys) if k in entries]
 
     # Glossary: đủ cho validator (lexicon), kèm gloss cho các thuật ngữ có trong context (prompt)
     glossary = load_glossary()
@@ -155,7 +154,7 @@ def build_context(chart: dict, section: str) -> dict:
         "facts": facts,
         "matches": matches,
         "kb": kb,
-        "verses": match_phu(chart, focus_palace)[:MAX_VERSES] if section not in ("dai_han_hien_tai", "luu_nien") else [],
+        "verses": match_phu(chart, focus_palace) if section not in ("dai_han_hien_tai", "luu_nien") else [],
         "glossary": [g for g in glossary if g["id"] in mentioned],
         "lexicon": [
             {k: g[k] for k in ("id", "kind", "label", "aliases", "forbidden_literal")} for g in glossary

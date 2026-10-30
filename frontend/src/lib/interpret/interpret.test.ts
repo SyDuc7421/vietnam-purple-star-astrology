@@ -49,6 +49,7 @@ const good: SectionOutput = {
   section: "tong_quan",
   paragraphs: [
     {
+      heading: "Chính tinh tại Mệnh",
       text: "Tham lang miếu vượng tại Mệnh, có Liêm Trinh Hóa Lộc chiếu về. Từ 33 tuổi, năm 2026 là lúc nên mở rộng quan hệ.",
       claims: [{ statement: "Tham Lang miếu tại Mệnh", fact_ids: ["f.menh.tham_lang"], kb_keys: ["tham_lang.menh.mieu_vuong"] }],
     },
@@ -63,11 +64,16 @@ const good: SectionOutput = {
 };
 const withCoThu = (co_thu: SectionOutput["co_thu"]): SectionOutput => ({ ...good, co_thu });
 
-const withText = (text: string, claims = good.paragraphs[0].claims): SectionOutput => ({ ...good, paragraphs: [{ text, claims }] });
+const withText = (text: string, claims = good.paragraphs[0].claims): SectionOutput => ({ ...good, paragraphs: [{ heading: "", text, claims }] });
 
 describe("validateOutput", () => {
   it("bản đúng không có lỗi", () => {
     expect(validateOutput(good, ctx)).toEqual([]);
+  });
+
+  it("heading cũng được kiểm như đoạn văn", () => {
+    const out = { ...good, paragraphs: [{ ...good.paragraphs[0], heading: "Kình Dương tại Mệnh" }] };
+    expect(validateOutput(out, ctx)).toEqual(["đoạn 1: nhắc sao Kình Dương không có trong dữ kiện"]);
   });
 
   it("căn cứ không có trong context", () => {

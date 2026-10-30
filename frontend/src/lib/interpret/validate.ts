@@ -107,13 +107,12 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       for (const id of c.fact_ids) if (!factIds.has(id)) errors.push(`${at}: fact_id "${id}" không có trong dữ kiện`);
       for (const k of c.kb_keys) if (!kbKeys.has(k)) errors.push(`${at}: kb_key "${k}" không có trong tri thức`);
     }
-    checkText(p.text, at);
+    checkText(`${p.heading ?? ""}\n${p.text}`, at);
   });
 
-  // 6. cổ thư luận: chỉ câu phú có trong context, không trùng, tối đa 3; có câu khớp thì phải chọn ít nhất một
+  // 6. cổ thư luận: chỉ câu phú có trong context, không trùng; có câu khớp thì phải chọn ít nhất một
   const coThu = out.co_thu ?? [];
   if (ctx.verses.length && !coThu.length) errors.push("co_thu: chưa chọn câu phú nào");
-  if (coThu.length > 3) errors.push("co_thu: chọn tối đa 3 câu");
   const seen = new Set<string>();
   coThu.forEach((n, i) => {
     const at = `câu phú ${i + 1}`;

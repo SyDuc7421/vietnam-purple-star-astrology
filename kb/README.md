@@ -55,7 +55,7 @@ Không được: tiên đoán chết chóc, tuổi thọ, tai nạn nguy hiểm 
 
 ## Câu phú cổ thư (`phu/`)
 
-Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo `when` (DSL của rule, xét tại cung `scope`). Có test dương/âm trong file (`engine/tests/test_phu.py`). Context `tong_quan` và `cung.<cung>` trả tối đa 5 câu. Model chọn 1–3 câu và viết lời giải gắn với lá số; nguyên văn câu luôn lấy từ file này, model không tự sinh.
+Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo `when` (DSL của rule, xét tại cung `scope`). Có test dương/âm trong file (`engine/tests/test_phu.py`). Context `tong_quan` và `cung.<cung>` trả mọi câu khớp. Model chọn các câu sát với lá số và viết lời giải gắn với lá số; nguyên văn câu luôn lấy từ file này, model không tự sinh.
 
 - `text` chỉ chép nguyên văn câu Hán Việt (cổ văn), sửa lỗi dấu do chuyển mã. Sửa phụ âm hoặc thứ tự chữ chỉ khi chữ đúng có ở chỗ khác trong sách (vd "trạch trung ẩn ngọc" → "thạch trung ẩn ngọc" theo tr. 123, "triết quế" → "chiết quế" theo tr. 159). Không chép lời dịch, bình chú của bản Vũ Tài Lục.
 - `gloss` tự biên soạn: dùng làm gợi ý nghĩa cho model và làm lời giải khi fallback.

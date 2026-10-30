@@ -50,6 +50,7 @@ export function InterpretationBlock({
       {state.status === "validating" && <p className="text-ui text-ink-soft italic">Đang kiểm tra lại…</p>}
       {state.paragraphs.map((p, i) => (
         <div key={i} className="space-y-2">
+          {p.heading && <h4 className="font-serif font-semibold">{p.heading}</h4>}
           <p className="font-reading text-body">{p.text}</p>
           <div className="flex flex-wrap gap-1.5">
             {paragraphEvidence(p.claims).map((e) =>
