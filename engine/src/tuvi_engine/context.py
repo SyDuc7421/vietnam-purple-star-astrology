@@ -1,7 +1,7 @@
 """Context assembly cho luận giải AI (SPEC §7.2): Chart → facts + cách cục + KB + glossary theo section.
 
 Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
-KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > cách cục > Tứ Hóa >
+KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > tổ hợp sao tại cung > cách cục > Tứ Hóa >
 chính tinh các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
@@ -14,6 +14,7 @@ from tuvi_engine.facts import build_facts, tam_phuong_branches
 from tuvi_engine.kb import brightness_group, load_glossary, load_kb
 from tuvi_engine.phu import match_phu
 from tuvi_engine.rules import match_rules
+from tuvi_engine.to_hop import match_to_hop
 
 SECTIONS = ("tong_quan", "dai_han_hien_tai", "luu_nien")
 PALACES = (
@@ -85,6 +86,9 @@ def build_context(chart: dict, section: str) -> dict:
     for s in focus_stars:
         if s.get("brightness"):
             keys.append(f"{s['id']}.{focus_palace}.{brightness_group(s['brightness'])}")
+    # Tổ hợp sao tại cung (to_hop): luận cung gốc, như câu phú
+    if section not in ("dai_han_hien_tai", "luu_nien"):
+        keys += match_to_hop(chart, focus_palace)
     for m in matches:
         keys += [m["name_key"], *(e["note_key"] for e in m["effects"])]
     for f in facts:

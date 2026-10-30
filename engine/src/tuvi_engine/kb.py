@@ -1,7 +1,7 @@
 """[5] kb: knowledge base tra theo key (SPEC §7.1). Không dùng vector search.
 
 Nội dung ở <repo>/kb/ (Markdown + front-matter), đổi bằng biến môi trường TUVI_KB_DIR.
-Key: <sao>.<cung>.<nhóm đắc tính> · sao.<sao> · cung.<cung> · cach.<id>[.<ghi chú>]
+Key: <sao>.<cung>.<nhóm đắc tính> · sao.<sao> · cung.<cung> · cach.<id>[.<ghi chú>] · to_hop.<id>
 (sao.* / cung.* có tiền tố vì "phuc_duc" vừa là sao vừa là cung.)
 kb_version = hash nội dung toàn bộ entry + glossary + câu phú (phu/*.yaml).
 """
@@ -62,8 +62,9 @@ def load_kb() -> tuple[dict[str, dict], str]:
     return entries, digest.hexdigest()[:12]
 
 
-# Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách")
-PRIVATE = {"book_notes"}
+# Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách");
+# when, tests của to_hop chỉ engine dùng
+PRIVATE = {"book_notes", "when", "tests"}
 
 
 def public(entry: dict) -> dict:

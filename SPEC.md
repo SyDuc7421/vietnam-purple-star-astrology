@@ -350,6 +350,7 @@ Structured content, tra theo key (không dùng vector search cho luận giải l
 | `palace` | `cung.{palace}` | 12 cung: chủ đề, câu hỏi cung trả lời |
 | `cach_cuc` | `cach.{id}[.{modifier}]` | ~30 cách cục + biến thể |
 | `tu_hoa` | `hoa_{x}.{palace}` | 4 × 12 |
+| `to_hop` | `to_hop.{id}.{palace}` | tổ hợp sao tại cung (chính tinh + sát/hóa/cát cụ thể), có điều kiện `when` + test; nội dung cụ thể hơn `star_palace` (biểu hiện, mức nặng nhẹ) |
 | `han` | `dai_han.{palace}`, `tieu_han.*` | hướng dẫn luận hạn |
 
 Entry format (Markdown + front-matter):

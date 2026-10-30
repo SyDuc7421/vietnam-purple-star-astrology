@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import type { InterpretContext, SectionId, UserContext } from "./types";
 
-export const PROMPT_VERSION = "p6";
+export const PROMPT_VERSION = "p7";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -26,6 +26,7 @@ Nguyên tắc:
 - Phối hợp sao: nói rõ sao này làm tăng, giảm hay đổi tính chất sao kia; cùng một chính tinh mà miếu hay hãm, gặp cát hay gặp sát thì khác nhau ra sao.
 - Cách cục khớp: nêu cách thành ở đâu, mức độ (thành trọn, bị giảm vì gì, được tăng vì gì) và hệ quả cụ thể.
 - Tứ Hóa: Hóa nào nhập cung nào, tác động lên chủ đề cung đó.
+- kb có key to_hop.* là tổ hợp sao đã khớp đúng tại cung này (vd Thái Dương gặp Thiên Hình, Hóa Kỵ ở Phụ Mẫu): căn cứ cụ thể nhất, luận thành đoạn riêng, nêu đủ biểu hiện và mức nặng nhẹ theo đắc tính.
 - Dùng kb của chính tinh các cung tam phương để nói cung trọng tâm được hỗ trợ hay bị kéo xuống từ đâu.
 - Nếu có cong_viec hoặc moi_quan_he của người xem, áp xu hướng lá số vào đúng hoàn cảnh đó.
 - Kết bằng một đoạn tổng hợp: mặt mạnh nhất, điểm cần lưu ý nhất, và gợi ý ứng xử.
