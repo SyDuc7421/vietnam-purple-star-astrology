@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_duong_hoa_ky.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.66 (bài ca Thái Dương nam mệnh: Thái Dương hãm gặp Hóa Kỵ việc mờ ám trục trặc, có thể bất ngờ hao tổn sản nghiệp; Mệnh vững, có Hóa Lộc thì đỡ), tr.25 (Thái Dương gặp Hóa Kỵ hay mang thị phi); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.66 (bài ca Thái Dương nam mệnh: Thái Dương hãm gặp Hóa Kỵ việc mờ ám trục trặc, có thể bất ngờ hao tổn sản nghiệp; Mệnh vững, có Hóa Lộc thì đỡ), tr.26 (phú: Thái Dương, Hóa Kỵ thị phi); phần còn lại theo thông lệ']
 scope: menh
 when:
   all:

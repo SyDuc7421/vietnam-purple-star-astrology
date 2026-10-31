@@ -1,6 +1,6 @@
 ---
 key: to_hop.liem_trinh_kinh_duong.quan_loc
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30 (Liêm Trinh, Kình Dương ở Quan Lộc), tr.159 (Liêm Trinh bất đắc địa ở Quan Lộc gặp Hình, sát tinh); phần còn lại theo thông lệ']
 book_notes:
@@ -10,7 +10,7 @@ scope: quan_loc
 when:
   all:
   - palace_has: liem_trinh
-  - brightness_in: {star: liem_trinh, levels: [D, B, H]}
+  - brightness_in: {star: liem_trinh, levels: [B, H]}
   - tam_phuong_has_any: [kinh_duong]
 tests:
 - {expect: true, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], mui: [kinh_duong]}}

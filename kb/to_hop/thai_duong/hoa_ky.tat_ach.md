@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_duong_hoa_ky.tat_ach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25 (phú: Thái Dương Hóa Kỵ, mắt hay đau bất ngờ), tr.162 (Thái Dương ở Hợi gặp Kình hoặc Kỵ); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26 (phú: Thái Dương Hóa Kỵ, mắt hay đau bất ngờ), tr.162 (Thái Dương ở Hợi gặp Kình hoặc Kỵ); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.162: Thái Dương ở Hợi gặp Kình Dương hoặc Hóa Kỵ, sách đoán yểu hoặc mù.'
 scope: tat_ach
