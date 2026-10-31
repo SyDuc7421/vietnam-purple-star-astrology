@@ -1,7 +1,7 @@
 ---
 key: cach.hoa_ky_thu_menh.gap_tuan_triet
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt (Tử Vi Đẩu Số Toàn Thư không bàn riêng Hóa Kỵ gặp Tuần, Triệt)']
 ---
-Gặp Tuần hoặc Triệt án ngữ tại cung: tác động của sao chính được làm nhẹ đi.
+Điều kiện: cung Mệnh có Tuần hoặc Triệt. Theo thông lệ Tử Vi Việt, Tuần, Triệt làm giảm lực các sao trong cung, với sao xấu là bớt xấu; sách Tử Vi Đẩu Số Toàn Thư không bàn riêng điểm này. Hóa Kỵ ở Mệnh gặp Tuần, Triệt thì sự vướng mắc, hiểu lầm nhẹ đi, chuyện rắc rối thường không đi đến cùng. Đổi lại, Tuần, Triệt cũng làm chậm bước đầu: thời trẻ hay gặp trở ngại, việc thành muộn hơn dự tính. Nên kiên nhẫn với giai đoạn đầu và giữ nề nếp làm việc chắc chắn.

@@ -1,7 +1,7 @@
 ---
 key: cach.hoa_ky_thu_menh.dac_dia
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49 (Kỵ nhập miếu lại thành hay, có chuyện cũng không hại), tr.49–50 (lời giải người Việt: Hóa Kỵ thuộc thủy, mạnh ở Tý, Hợi, Dần, Mão, Thân, Dậu; gặp Hóa Quyền thành mưu lược), tr.106 (Kỵ nhập miếu dù có chuyện cũng qua, chỉ ngại tiến lùi thất thường); phần còn lại theo thông lệ']
 ---
-Hóa Kỵ đắc địa: sách có câu Kỵ nhập miếu lại thành hay, dù có chuyện cũng qua được; cái xấu của Kỵ ở Mệnh bớt nhiều.
+Điều kiện: Hóa Kỵ trong cung Mệnh ở độ sáng miếu, vượng hoặc đắc. Sách có câu Kỵ nhập miếu lại thành hay, dù gặp chuyện cũng không hại; lời giải người Việt cho Hóa Kỵ thuộc thủy, mạnh ở Tý, Hợi, Dần, Mão, Thân, Dậu. Khi đó Hóa Kỵ không còn là cái vướng mà thành sự kín đáo, biết giữ, biết tính trước; gặp Hóa Quyền thì thành người có mưu lược. Sách vẫn nhắc công việc có lúc tiến lùi thất thường, nhưng thường qua được. Nên dùng tính cẩn trọng vào việc cần kiểm soát, giữ gìn, và để ý đừng để lo xa thành nghi ngờ người thân.
