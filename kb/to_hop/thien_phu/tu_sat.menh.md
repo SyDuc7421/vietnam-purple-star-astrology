@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_phu_tu_sat.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30 (Thiên Phủ chế Kình Đà, hóa Hỏa Linh; gặp Tứ Sát thành cô lập), tr.67 (Hỏa Linh Dương Đà hội tam phương thì đời lận đận); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30 (Thiên Phủ chế Kình Đà, hóa Hỏa Linh; gặp Tứ Sát thành cô lập), tr.67 (Hỏa Linh Dương Đà hội tam phương thì đời lận đận); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.67: Thiên Phủ thủ Mệnh bị Hỏa Linh, Dương Đà vây ở tam phương sách cho là người gian trá, đời lận đận.'
 - 'tr.30: Thiên Phủ rơi vào Không Vong, Tứ Sát thì thành kẻ bị cô lập.'

@@ -1,8 +1,8 @@
 ---
 key: to_hop.tham_lang_khong_kiep.menh
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.68 (bài ca: Vũ, Phá, Liêm cùng Sát, Kiếp thì làm đủ nghề mà suốt đời vất vả; điều kiện ở đây rộng hơn sách, chỉ cần Không Kiếp, phần mở rộng theo thông lệ), tr.79 (Tham Lang hãm gặp Không Kiếp: công danh tầm thường); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.68 (bài ca: Vũ, Phá, Liêm cùng Sát, Kiếp thì làm đủ nghề mà suốt đời vất vả; điều kiện ở đây rộng hơn sách, chỉ cần Không Kiếp, phần mở rộng theo thông lệ), tr.79 (Tham Lang hãm gặp Không Kiếp: công danh tầm thường); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: menh
 when:
   all:

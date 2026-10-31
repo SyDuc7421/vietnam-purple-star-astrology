@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_duong_xuong_khuc_khoi_viet.tai_bach
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25 (lời Hi Di: Thái Dương ở Quan Lộc hay Tài Bạch được Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt tam hợp chiếu về thì giàu sang lớn); điều kiện: có văn tinh và quý nhân tinh trong tam phương; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25 (lời Hi Di: Thái Dương ở Quan Lộc hay Tài Bạch được Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt tam hợp chiếu về thì giàu sang lớn); điều kiện: có văn tinh và quý nhân tinh trong tam phương; phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tai_bach
 when:
   all:

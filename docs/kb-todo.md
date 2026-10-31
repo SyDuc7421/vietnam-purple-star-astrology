@@ -2,25 +2,18 @@
 
 Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `kb/to_hop/` 260 tổ hợp cho 14 chính tinh, đã review đối chiếu sách, entry nào cũng khớp được trên lá số thật; viết lại đủ 45 cách cục theo sách. Xem `git log` từ `f18ddd0`.
 
-## 1. Cần người quyết
+## 1. Đã quyết (2026-10-31)
 
-**Cách cục**
-- **Lưỡng Trùng Hoa Cái:** rule đòi cả Lộc Tồn lẫn Hóa Lộc; glossary `gloss` ghi "hoặc". Sách tr.143: "Lộc Tồn, Hóa Lộc gặp Không Kiếp". Chọn một, sửa bên còn lại.
-- **Linh Xương Đà Vũ:** sách chỉ nói về hạn (tr.155); rule đang xét ở Mệnh. Giữ, hay chuyển sang luận hạn?
-- **Cự Nhật:** tr.34 khen cả thế Cự Nhật ở Thân chiếu về Mệnh Dần; rule chỉ xét hai sao ở ngay Mệnh. Mở rộng không?
-
-**to_hop — cách hiểu câu sách** (đã giữ, ghi trong `sources`)
-- "Không Vong" hiểu là Tuần Triệt: `tham_lang_tuan_triet.menh`, `vu_khuc_tuan_triet.tai_bach`, `thien_phu_khong_vong.menh`, `.tai_bach` (sách có chỗ cho Không Vong là Thiên Không hoặc Địa Không).
-- Điều kiện rộng hơn lời sách: `tham_lang_khong_kiep.menh` (sách nói cùng Vũ, Phá, Liêm), `tu_vi_pha_quan_kinh_da.menh` (sách: cả Dương Đà), `thien_phu_tu_sat.menh` (sách: Hỏa Linh Dương Đà vây), `cu_mon_kinh_da.menh` (nội dung nói ba sao gặp nhau), `thai_am_thai_duong_tu_sat.tat_ach` (một sát tinh đã khớp), `thai_am_thai_duong_xuong_khuc_ta_huu.quan_loc` và `thai_am_thien_co_xuong_khuc.menh` (một sao của cặp đã khớp).
-- `thien_phu_quyen_loc.*`: hiểu "quyền lộc" là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn, không đòi Vũ Khúc (nghĩa đen không bao giờ khớp).
-- `vu_khuc_tham_lang.tai_bach`, `.dien_trach`: sách "không gia ác sát"; điều kiện loại Kình, Đà, Không, Kiếp nhưng chưa loại Hỏa Linh (Tham Hỏa vốn là hoạnh phát).
-- `vu_khuc_hoa_quyen.menh`, `thai_duong_hoa_loc.thien_di`: DSL không biết Hóa thuộc sao nào; Hóa đồng cung có thể của sao khác.
-- `thien_tuong_sat_tinh.phuc_duc`: câu tr.84 có thể chỉ áp khi Thiên Tướng cùng Thái Dương.
-- `that_sat_kinh_hinh.menh`: tr.91 là phú cung Tật Ách; đặt ở Mệnh là suy rộng.
-- `thien_co_sat_tinh.tat_ach`: tr.90 không rõ là Thiên Cơ đơn thủ hay Cơ Âm.
-- `thien_luong_hoa_da.menh`: "nhàn cung" hiểu là Thiên Lương hãm.
-- `thien_co_xuong_khuc.menh`: chưa tìm lại được câu ở tr.67, tr.148.
-- `thai_duong_xuong_khuc_khoi_viet.tai_bach`: tr.25 "Bài Tạch" hiểu là Tài Bạch (lỗi chuyển mã).
+- **Lưỡng Trùng Hoa Cái:** giữ rule (cả Lộc Tồn lẫn Hóa Lộc), sửa `gloss` trong glossary thành "và".
+- **Linh Xương Đà Vũ:** giữ ở Mệnh (entry đã ghi phần này theo thông lệ).
+- **Cự Nhật:** giữ rule, không mở rộng thế chiếu từ Thân.
+- **~23 entry to_hop có cách hiểu câu sách chưa chắc:** giữ hết, mỗi entry có thêm dòng trong `sources`: "cách hiểu của tác giả, chờ chuyên gia xác nhận". Tìm bằng `grep -rl "chờ chuyên gia xác nhận" kb/to_hop`. Chi tiết từng điểm:
+  - "Không Vong" hiểu là Tuần Triệt: `tham_lang_tuan_triet.menh`, `vu_khuc_tuan_triet.tai_bach`, `thien_phu_khong_vong.menh`, `.tai_bach`.
+  - Điều kiện rộng hơn lời sách: `tham_lang_khong_kiep.menh`, `tu_vi_pha_quan_kinh_da.menh`, `thien_phu_tu_sat.menh`, `cu_mon_kinh_da.menh`, `thai_am_thai_duong_tu_sat.tat_ach`, `thai_am_thai_duong_xuong_khuc_ta_huu.quan_loc`, `thai_am_thien_co_xuong_khuc.menh`.
+  - `thien_phu_quyen_loc.*`: "quyền lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn.
+  - `vu_khuc_tham_lang.tai_bach`, `.dien_trach`: chưa loại Hỏa Linh khỏi "không gia ác sát".
+  - `vu_khuc_hoa_quyen.menh`, `thai_duong_hoa_loc.thien_di`: DSL không biết Hóa thuộc sao nào.
+  - `thien_tuong_sat_tinh.phuc_duc`, `that_sat_kinh_hinh.menh`, `thien_co_sat_tinh.tat_ach`, `thien_luong_hoa_da.menh`, `thien_co_xuong_khuc.menh` (chưa tìm lại được câu ở tr.67, tr.148), `thai_duong_xuong_khuc_khoi_viet.tai_bach` ("Bài Tạch" hiểu là Tài Bạch).
 
 ## 2. Gợi ý modifier cho rule (sách nói, rule chưa xét)
 

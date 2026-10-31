@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_duong_hoa_loc.thien_di
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49 (phú về Hóa Lộc: Thiên Di ở Tý Ngọ có Thái Dương Hóa Lộc chiếu về Mệnh thì văn chương nổi tiếng khắp nơi), tr.25 (Thái Dương ở Thiên Di hay rời quê đi xa làm ăn); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49 (phú về Hóa Lộc: Thiên Di ở Tý Ngọ có Thái Dương Hóa Lộc chiếu về Mệnh thì văn chương nổi tiếng khắp nơi), tr.25 (Thái Dương ở Thiên Di hay rời quê đi xa làm ăn); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: thien_di
 when:
   all:

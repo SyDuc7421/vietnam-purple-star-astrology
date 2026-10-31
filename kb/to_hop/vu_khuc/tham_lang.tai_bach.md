@@ -1,8 +1,8 @@
 ---
 key: to_hop.vu_khuc_tham_lang.tai_bach
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.27 (Vũ Khúc, Tham Lang ở Tài Bạch hoặc Điền Trạch hoạnh phát), tr.80 (cùng Tham Lang sau ba mươi tuổi mới phát), tr.163 (Vũ Tham ở Tài Bạch không gặp ác sát thì hoạnh tài); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.27 (Vũ Khúc, Tham Lang ở Tài Bạch hoặc Điền Trạch hoạnh phát), tr.80 (cùng Tham Lang sau ba mươi tuổi mới phát), tr.163 (Vũ Tham ở Tài Bạch không gặp ác sát thì hoạnh tài); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tai_bach
 when:
   all:

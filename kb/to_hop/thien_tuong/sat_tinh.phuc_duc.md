@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_tuong_sat_tinh.phuc_duc
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84 (Thiên Tướng ở Phúc Đức an nhàn hưởng phúc, thêm Kình Đà, Hỏa Linh, Không Kiếp thì không được nhàn tĩnh); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.84 (Thiên Tướng ở Phúc Đức an nhàn hưởng phúc, thêm Kình Đà, Hỏa Linh, Không Kiếp thì không được nhàn tĩnh); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: phuc_duc
 when:
   all:

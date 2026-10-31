@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_phu_quyen_loc.tai_bach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31 (Thiên Phủ ở Tài Bạch, Điền Trạch được quyền lộc tụ về thì giàu), tr.81 (Thiên Phủ ở Tài Bạch cùng Liêm Trinh, Vũ Khúc thêm Quyền Lộc là phú ông); quyền lộc hiểu là hai trong Hóa Quyền, Hóa Lộc, Lộc Tồn theo thông lệ; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31 (Thiên Phủ ở Tài Bạch, Điền Trạch được quyền lộc tụ về thì giàu), tr.81 (Thiên Phủ ở Tài Bạch cùng Liêm Trinh, Vũ Khúc thêm Quyền Lộc là phú ông); quyền lộc hiểu là hai trong Hóa Quyền, Hóa Lộc, Lộc Tồn theo thông lệ; phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tai_bach
 when:
   all:

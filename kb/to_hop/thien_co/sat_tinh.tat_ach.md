@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_co_sat_tinh.tat_ach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Thiên Cơ hãm ở Tật Ách gặp Dương Đà, Linh Hỏa: tay chân, mắt), tr.24 (bài ca Thiên Cơ: hãm gặp Dương Đà, Hỏa Linh có chuyện bất trắc); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Thiên Cơ hãm ở Tật Ách gặp Dương Đà, Linh Hỏa: tay chân, mắt), tr.24 (bài ca Thiên Cơ: hãm gặp Dương Đà, Hỏa Linh có chuyện bất trắc); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.24: Thiên Cơ hãm gặp Thất Sát, Phá Quân, Kình Đà, Hỏa Linh bài ca nói có tai họa đổ máu bất ngờ.'
 - 'tr.90: Thiên Cơ hãm ở Tật Ách gặp Kình Đà, Hỏa Linh sách cho tứ chi dễ suy bại, hay đau mắt.'

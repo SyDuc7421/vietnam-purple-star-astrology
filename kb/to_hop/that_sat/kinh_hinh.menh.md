@@ -1,8 +1,8 @@
 ---
 key: to_hop.that_sat_kinh_hinh.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.91 (Thiên Hình, Kình Dương ở Ngọ gặp Thất Sát), tr.163 (Thất Sát, Kình Dương ở Ngọ), tr.166 (Hình Kình ở Ngọ; Thất Sát Thìn Tuất gặp Hình Kình đảo điên); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.91 (Thiên Hình, Kình Dương ở Ngọ gặp Thất Sát), tr.163 (Thất Sát, Kình Dương ở Ngọ), tr.166 (Hình Kình ở Ngọ; Thất Sát Thìn Tuất gặp Hình Kình đảo điên); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.91, tr.166: Thiên Hình, Kình Dương ở Ngọ gặp Thất Sát sách đoán vào ngục.'
 - 'tr.163: Thất Sát, Kình Dương ở Ngọ sách đoán tai ương thảm khốc.'

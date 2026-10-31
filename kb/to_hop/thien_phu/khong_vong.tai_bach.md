@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_phu_khong_vong.tai_bach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.76 (phú: Phủ gặp chỗ Không thì tài suy, khó giữ cơ nghiệp); chỗ Không hiểu là Tuần, Triệt theo thông lệ; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.76 (phú: Phủ gặp chỗ Không thì tài suy, khó giữ cơ nghiệp); chỗ Không hiểu là Tuần, Triệt theo thông lệ; phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tai_bach
 when:
   all:

@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_luong_hoa_da.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.70 (bài ca: Thiên Lương gặp Hỏa Tinh ở đất nhàn, thêm Đà La và sát tinh thì cô độc, mang tật, hao tán; theo cửa chùa hay nghề kỹ thuật thì làm ăn được); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.70 (bài ca: Thiên Lương gặp Hỏa Tinh ở đất nhàn, thêm Đà La và sát tinh thì cô độc, mang tật, hao tán; theo cửa chùa hay nghề kỹ thuật thì làm ăn được); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.70: Thiên Lương gặp Hỏa ở nhàn cung, Đà và sát trùng phùng thì hung họa, tật bệnh, phá nghiệp, đến phải đi làm thuê.'
 scope: menh

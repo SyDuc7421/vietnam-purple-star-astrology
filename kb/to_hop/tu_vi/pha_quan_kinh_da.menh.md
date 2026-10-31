@@ -1,8 +1,8 @@
 ---
 key: to_hop.tu_vi_pha_quan_kinh_da.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.22 (Tử Vi, Vũ Khúc, Phá Quân hội Dương Đà); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.22 (Tử Vi, Vũ Khúc, Phá Quân hội Dương Đà); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.22: Tử Vi, Vũ Khúc, Phá Quân hội Dương Đà, sách đoán người ưa gây rối, phản bội.'
 - 'tr.22: Tử Vi đi với Phá Quân mà thiếu Tả Hữu, cát tinh, sách gọi là hạng ác bá cường hào.'

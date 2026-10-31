@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_am_thien_co_xuong_khuc.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.68 (Thái Âm ở Dần hội Thiên Cơ, Xương Khúc dù có cát tinh cũng khó làm nên cơ nghiệp), tr.147 (Mệnh ở Dần có Thiên Cơ, Xương Khúc, Thái Âm không ra gì); phần còn lại theo thông lệ. Văn Xương, Văn Khúc không thể một sao ở Dần mà sao kia ở tam phương Dần, nên điều kiện lấy một trong hai ở tam phương']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.68 (Thái Âm ở Dần hội Thiên Cơ, Xương Khúc dù có cát tinh cũng khó làm nên cơ nghiệp), tr.147 (Mệnh ở Dần có Thiên Cơ, Xương Khúc, Thái Âm không ra gì); phần còn lại theo thông lệ. Văn Xương, Văn Khúc không thể một sao ở Dần mà sao kia ở tam phương Dần, nên điều kiện lấy một trong hai ở tam phương', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.68, tr.147: Mệnh ở Dần có Thiên Cơ, Thái Âm, Xương Khúc sách đoán nam phận tôi tớ, nữ số giang hồ, gặp sát thì nghèo đến già, nếu không chết sớm cũng nghèo hèn.'
 scope: menh

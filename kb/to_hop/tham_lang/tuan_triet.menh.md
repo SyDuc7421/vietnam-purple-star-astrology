@@ -1,8 +1,8 @@
 ---
 key: to_hop.tham_lang_tuan_triet.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.32 (Tham Lang ngộ Không Vong thì kết quả ngược hẳn, rất đoan chính), tr.164 (phú nôm: Tham Lang ở Tý, Ngọ cần Tuần Triệt); hiểu Không Vong là Tuần, Triệt theo câu phú nôm này; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.32 (Tham Lang ngộ Không Vong thì kết quả ngược hẳn, rất đoan chính), tr.164 (phú nôm: Tham Lang ở Tý, Ngọ cần Tuần Triệt); hiểu Không Vong là Tuần, Triệt theo câu phú nôm này; phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
 - 'tr.164: phú nôm cho Tham Lang ở Tý, Ngọ không gặp Tuần Triệt là người bất nhân.'
 scope: menh

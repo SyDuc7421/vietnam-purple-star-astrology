@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_am_thai_duong_tu_sat.tat_ach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Thái Âm cùng Thái Dương thêm Kình Đà, Hỏa Linh thì đau mắt; Thái Dương cùng Thái Âm thêm Tứ Sát thì mắt bị thương hoặc mờ); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Thái Âm cùng Thái Dương thêm Kình Đà, Hỏa Linh thì đau mắt; Thái Dương cùng Thái Âm thêm Tứ Sát thì mắt bị thương hoặc mờ); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tat_ach
 when:
   all:
