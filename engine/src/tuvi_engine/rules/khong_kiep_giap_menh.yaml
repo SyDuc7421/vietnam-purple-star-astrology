@@ -4,6 +4,11 @@ definition: 'Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, m�
 scope: menh
 when:
   giap: [dia_khong, dia_kiep]
+modifiers:
+- if:
+    palace_has_any: [loc_ton, hoa_loc]
+  effect: giam
+  note_key: cach.khong_kiep_giap_menh.gap_loc
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -34,3 +39,27 @@ tests:
   stars:
     ty: [dia_khong]
     suu: [dia_kiep]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [dia_khong]
+    suu: [dia_kiep]
+    ty: [loc_ton]
+  effects: [giam]
+  note: Lộc Tồn ở Mệnh
+- expect: true
+  menh: ty
+  stars:
+    hoi: [dia_khong]
+    suu: [dia_kiep]
+    ty: [hoa_loc]
+  effects: [giam]
+  note: Hóa Lộc ở Mệnh
+- expect: true
+  menh: ty
+  stars:
+    hoi: [dia_khong]
+    suu: [dia_kiep]
+    ngo: [loc_ton]
+  effects: []
+  note: Lộc Tồn ở cung đối không tính

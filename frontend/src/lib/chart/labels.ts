@@ -39,6 +39,17 @@ export const CACH_LABEL: Record<string, string> = {
 export const CACH_NOTE_LABEL: Record<string, string> = {
   gap_sat: "gặp nhiều sát tinh", gap_loc: "gặp Lộc", gap_cat: "gặp cát tinh", gap_tuan_triet: "gặp Tuần/Triệt", gap_ky: "gặp Hóa Kỵ", dong_cung: "Mã, Lộc đồng cung",
   dac_dia: "đắc địa", ham_dia: "hãm địa", ma_khong_vong: "Mã gặp Tuần/Triệt", nhat_ham: "Thái Dương hãm", dau: "Mệnh ở Dậu",
+  ham: "Thái Dương hãm", gap_triet: "gặp Triệt", gap_quyen: "gặp Hóa Quyền", gap_quyen_loc: "gặp Quyền/Lộc",
+  gap_khoa_quyen: "gặp Khoa Quyền", gap_khoa_quyen_loc: "gặp Khoa Quyền Lộc", gap_loc_ton: "gặp Lộc Tồn",
+  gap_loc_ma: "gặp Lộc Tồn và Mã", gap_ta_huu: "gặp Tả Hữu", gap_khoi_viet: "gặp Khôi Việt",
+  gap_xuong_khuc: "gặp Xương Khúc", gap_tu_phu: "gặp Tử Vi, Thiên Phủ", gap_tu_phu_xuong_khuc: "gặp Tử Phủ, Xương Khúc",
+  gap_hoa_tinh: "gặp Hỏa Tinh", gap_hoa_linh: "gặp Hỏa/Linh", gap_hoa_linh_khong_kiep: "gặp Hỏa Linh, Không Kiếp",
+  gap_khong_kiep: "gặp Địa Không/Địa Kiếp", gap_kinh_duong: "gặp Kình Dương", gap_kinh_da: "Kình/Đà đồng cung",
+  gap_tu_sat: "gặp đủ tứ sát", gap_co_khong_kiep_ky: "gặp Cơ, Không Kiếp, Kỵ", gap_hoa_loc: "Hóa Lộc đồng cung",
+  gap_hoa_tinh_tu_mo: "Hỏa Tinh đồng cung ở tứ mộ", gap_da_la: "Mã đồng cung Đà La", gap_thien_hinh: "Mã đồng cung Thiên Hình",
+  hinh_mieu_gap_van: "Hình miếu gặp Xương Khúc", liem_mieu: "Liêm Trinh miếu", kinh_da_giap: "Kình Đà giáp Mệnh",
+  liem_tham_ty_hoi: "Liêm Tham Tỵ Hợi", loc_ton_tuan_triet: "Lộc Tồn gặp Tuần/Triệt", nhat_ham_ky: "Thái Dương hãm hóa Kỵ",
+  quyen_tuan_triet: "Hóa Quyền gặp Tuần/Triệt", sat_dac_dia: "sát tinh đắc địa tọa thủ",
 };
 
 // Tổ hợp sao (kb/to_hop): phần sau sao chủ trong key `to_hop.<sao>_<tổ hợp>.<cung>` → tên hiển thị

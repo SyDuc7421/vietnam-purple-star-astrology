@@ -7,6 +7,21 @@ modifiers:
 - if: {tuan_triet: any}
   effect: giam
   note_key: cach.loc_ton_thu_menh.gap_tuan_triet
+- if: {tam_phuong_has_any: [van_xuong, van_khuc]}
+  effect: tang
+  note_key: cach.loc_ton_thu_menh.gap_xuong_khuc
+- if: {palace_has: hoa_loc}
+  effect: tang
+  note_key: cach.loc_ton_thu_menh.gap_hoa_loc
+- if: {tam_phuong_has_any: [hoa_tinh]}
+  effect: giam
+  note_key: cach.loc_ton_thu_menh.gap_hoa_tinh
+- if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
+  effect: giam
+  note_key: cach.loc_ton_thu_menh.gap_khong_kiep
+- if: {all: [{tam_phuong_has_any: [thien_co]}, {tam_phuong_has_any: [dia_khong, dia_kiep]}, {tam_phuong_has_any: [hoa_ky]}]}
+  effect: giam
+  note_key: cach.loc_ton_thu_menh.gap_co_khong_kiep_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -26,3 +41,75 @@ tests:
   menh: dan
   stars:
     mao: [loc_ton]
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    ngo: [van_xuong]
+  effects: [tang]
+  note: Văn Xương hội về Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    mao: [van_xuong]
+  effects: []
+  note: Văn Xương ở Mão, ngoài tam phương Mệnh Dần
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton, hoa_loc]
+  effects: [tang]
+  note: Hóa Lộc đồng cung (song lộc)
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    ngo: [hoa_loc]
+  effects: []
+  note: Hóa Lộc khác cung Mệnh, chưa là song lộc thủ Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    ngo: [hoa_tinh]
+  effects: [giam]
+  note: Hỏa Tinh hội về Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    mao: [hoa_tinh]
+  effects: []
+  note: Hỏa Tinh ở Mão, ngoài tam phương Mệnh Dần
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    than: [dia_kiep]
+  effects: [giam]
+  note: Địa Kiếp hội về Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    mao: [dia_kiep]
+  effects: []
+  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Dần
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    ngo: [thien_co]
+    than: [dia_khong]
+    tuat: [hoa_ky]
+  effects: [giam, giam]
+  note: Thiên Cơ, Địa Không, Hóa Kỵ cùng hội, thêm tổ hợp Cơ Không Kiếp Kỵ
+- expect: true
+  menh: dan
+  stars:
+    dan: [loc_ton]
+    ngo: [thien_co]
+    than: [dia_khong]
+  effects: [giam]
+  note: Thiên Cơ, Địa Không nhưng thiếu Hóa Kỵ, chỉ tính Địa Không

@@ -4,6 +4,13 @@ definition: 'Hỏa Tinh, Linh Tinh giáp Mệnh: hai cung kề Mệnh, mỗi cun
 scope: menh
 when:
   giap: [hoa_tinh, linh_tinh]
+modifiers:
+- if:
+    any:
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
+  effect: giam
+  note_key: cach.hoa_linh_giap_menh.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -34,3 +41,19 @@ tests:
   stars:
     ty: [hoa_tinh]
     suu: [linh_tinh]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [hoa_tinh]
+    suu: [linh_tinh]
+    ty: [kinh_duong, da_la]
+  effects: [giam]
+  note: hai sát tinh ngay Mệnh
+- expect: true
+  menh: ty
+  stars:
+    hoi: [hoa_tinh]
+    suu: [linh_tinh]
+    ty: [kinh_duong]
+  effects: []
+  note: một sát tinh chưa đủ giảm

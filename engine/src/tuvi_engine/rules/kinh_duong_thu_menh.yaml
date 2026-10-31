@@ -16,6 +16,18 @@ modifiers:
       levels: [H]
   effect: giam
   note_key: cach.kinh_duong_thu_menh.ham_dia
+- if: {all: [{branch_in: [thin, tuat, suu, mui]}, {palace_has: hoa_tinh}]}
+  effect: tang
+  note_key: cach.kinh_duong_thu_menh.gap_hoa_tinh_tu_mo
+- if: {all: [{branch_in: [thin, tuat, suu, mui]}, {tam_phuong_has_any: [tu_vi, thien_phu]}]}
+  effect: tang
+  note_key: cach.kinh_duong_thu_menh.gap_tu_phu
+- if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
+  effect: giam
+  note_key: cach.kinh_duong_thu_menh.gap_khong_kiep
+- if: {tam_phuong_has_any: [hoa_ky]}
+  effect: giam
+  note_key: cach.kinh_duong_thu_menh.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -33,3 +45,57 @@ tests:
   menh: thin
   stars:
     mao: ['kinh_duong:H']
+- expect: true
+  menh: thin
+  stars:
+    thin: ['kinh_duong:D', hoa_tinh]
+  effects: [tang, tang]
+  note: Kình Dương đồng cung Hỏa Tinh ở tứ mộ
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H', hoa_tinh]
+  effects: [giam]
+  note: Hỏa Tinh đồng cung nhưng ở Ngọ, không phải tứ mộ
+- expect: true
+  menh: thin
+  stars:
+    thin: ['kinh_duong:D']
+    than: [tu_vi]
+  effects: [tang, tang]
+  note: Tử Vi hội, Kình Dương ở tứ mộ
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H']
+    dan: [tu_vi]
+  effects: [giam]
+  note: Tử Vi hội nhưng Kình Dương không ở tứ mộ
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H']
+    dan: [dia_kiep]
+  effects: [giam, giam]
+  note: Địa Kiếp ở tam phương
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H']
+    mao: [dia_kiep]
+  effects: [giam]
+  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Ngọ
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H']
+    tuat: [hoa_ky]
+  effects: [giam, giam]
+  note: Hóa Kỵ ở tam phương
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['kinh_duong:H']
+    mao: [hoa_ky]
+  effects: [giam]
+  note: Hóa Kỵ ở Mão, ngoài tam phương Mệnh Ngọ

@@ -7,6 +7,10 @@ when:
   all:
   - palace_has: thien_ma
   - tuan_triet: any
+modifiers:
+- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
+  effect: giam
+  note_key: cach.ma_lac_khong_vong.gap_da_la
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -19,3 +23,18 @@ tests:
   menh: dan
   stars:
     dan: [thien_ma]
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, da_la]
+  triet: [dan, mao]
+  effects: [giam]
+  note: Mã đồng cung Đà La
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma]
+    ngo: [da_la]
+  triet: [dan, mao]
+  effects: []
+  note: Đà La khác cung Mã, không thêm giảm

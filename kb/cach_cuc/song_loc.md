@@ -1,6 +1,6 @@
 ---
 key: cach.song_loc
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -10,6 +10,6 @@ sources:
 
 **Biểu hiện:** Có khiếu với tiền: biết thu, biết giữ, nhìn ra chỗ sinh lợi. Hợp kinh doanh, tài chính, buôn bán, quản lý tài sản; sách có câu song Lộc thì buôn bán dễ giàu (tr.162). Lộc nằm cung nào thì lợi đến từ mảng đó: Tài Bạch là tiền trực tiếp, Quan Lộc là chức việc sinh lợi, Thiên Di là lợi ở xa, nhờ giao thiệp. Lộc Tồn luôn có Kình Dương, Đà La kề hai bên, nên quanh chỗ có tiền thường có cạnh tranh. Một mình Lộc Tồn ở Mệnh dễ thành người giữ của chặt tay (tr.46), thêm Hóa Lộc thì cởi mở hơn.
 
-**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc vào rồi ra, hao vì tranh chấp. Sách nói Lộc gặp xung phá thì tốt hóa xấu (tr.47), Lộc Tồn hãm khi gặp Không Vong, Hỏa Tinh, Địa Không, Địa Kiếp (tr.46); hai Lộc gặp Địa Không, Địa Kiếp thành cách Lưỡng Trùng Hoa Cái (tr.143). Rule chưa xét Tuần, Triệt, trong khi sách nói Lộc Tồn gặp Tuần Triệt thì cơ nghiệp hao tán (tr.157). Riêng Hóa Lộc, sách cho không sợ Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ (tr.47).
+**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc vào rồi ra, hao vì tranh chấp. Sách nói Lộc gặp xung phá thì tốt hóa xấu (tr.47), Lộc Tồn hãm khi gặp Không Vong, Hỏa Tinh, Địa Không, Địa Kiếp (tr.46); hai Lộc gặp Địa Không, Địa Kiếp thành cách Lưỡng Trùng Hoa Cái (tr.143). Rule cũng giảm khi cung có Lộc Tồn bị Tuần hoặc Triệt, vì sách nói Lộc Tồn gặp Tuần Triệt thì cơ nghiệp hao tán (tr.157). Riêng Hóa Lộc, sách cho không sợ Kình Dương, Đà La, Hỏa Tinh, Hóa Kỵ (tr.47).
 
 **Cần lưu ý:** Nên tách bạch tiền làm ăn với tiền tiêu, giữ khoản dự phòng; cẩn trọng khi cho vay, bảo lãnh.

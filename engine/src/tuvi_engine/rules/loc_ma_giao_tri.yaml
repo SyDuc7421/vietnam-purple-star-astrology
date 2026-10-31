@@ -29,6 +29,15 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.loc_ma_giao_tri.gap_sat
+- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
+  effect: giam
+  note_key: cach.loc_ma_giao_tri.gap_da_la
+- if: {dong_cung: {star: thien_ma, with_any: [thien_hinh]}}
+  effect: giam
+  note_key: cach.loc_ma_giao_tri.gap_thien_hinh
+- if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
+  effect: tang
+  note_key: cach.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
 evidence: [tam_phuong]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -69,3 +78,43 @@ tests:
   stars:
     dan: [thien_ma]
     mao: [loc_ton]
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton, da_la]
+  effects: [tang, giam]
+  note: Mã đồng cung Đà La
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton]
+    ngo: [da_la]
+  effects: [tang]
+  note: Đà La khác cung Mã, không giảm
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton, thien_hinh]
+  effects: [tang, giam]
+  note: Mã đồng cung Thiên Hình
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton]
+    ngo: [thien_hinh]
+  effects: [tang]
+  note: Thiên Hình khác cung Mã, không giảm
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton]
+    tuat: [tu_vi]
+  effects: [tang, tang]
+  note: Tử Vi hội về Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_ma, loc_ton]
+    mao: [tu_vi]
+  effects: [tang]
+  note: Tử Vi ở Mão, ngoài tam phương Mệnh Dần

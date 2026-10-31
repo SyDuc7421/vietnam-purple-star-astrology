@@ -1,6 +1,6 @@
 ---
 key: cach.sinh_bat_phung_thoi
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -12,6 +12,6 @@ book_notes:
 
 **Biểu hiện:** Người có năng lực, có tham vọng, giữ nguyên tắc, nhưng thời cơ hay lệch: chuẩn bị xong thì cơ hội đã qua, sắp được đề bạt thì cơ cấu đổi, người đỡ đầu rời đi. Hợp việc tích lũy chuyên môn sâu, làm lâu năm một nghề, kỹ thuật, nghiên cứu, những việc kết quả đo bằng tay nghề hơn bằng chức vị. Tiền đến chậm, kiểu làm ra rồi để dành dần hơn là phát nhanh. Theo thông lệ, Triệt nặng ở nửa đầu đời, Tuần nhẹ hơn mà kéo dài; nhiều người cùng cách khá lên rõ từ trung niên.
 
-**Thành cách, phá cách:** Rule không có điều kiện tăng giảm. Sách nói (rule chưa xét): Liêm Trinh gặp Hỏa Tinh mà vào đất Không Vong thì rất xấu (tr.29), nên Mệnh có thêm Hỏa Tinh, Kình Dương, Đà La thì cách nặng hơn. Ngược lại, tiền nhân Việt có thuyết Liêm Trinh, Tham Lang ở Tỵ, Hợi gặp Triệt, Tuần lại hóa hay (tr.130), và Triệt gặp sát tinh có thể hóa giải phần xung sát (tr.57): khi Mệnh nhiều sát tinh, Tuần Triệt có khi lại đỡ. Liêm Trinh miếu ở Dần, Thân có cát tinh hội thì cái tài vẫn rõ, chỉ chậm.
+**Thành cách, phá cách:** Theo rule, cách giảm khi Hỏa Tinh cùng cung Mệnh (Liêm Trinh gặp Hỏa Tinh mà vào đất Không Vong thì rất xấu, tr.29) hoặc gặp nhiều sát tinh (từ hai sao ngay Mệnh hoặc từ ba sao ở tam phương trong Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh; tr.29 nói Liêm Trinh bị tứ sát xung chiếu thì nhiều rắc rối). Ngược lại, rule tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi: tiền nhân Việt có thuyết gặp Triệt, Tuần lại hóa hay (tr.130). Sách còn nói Triệt gặp sát tinh có thể hóa giải phần xung sát (tr.57), rule chưa xét. Liêm Trinh miếu ở Dần, Thân có cát tinh hội thì cái tài vẫn rõ, chỉ chậm (theo thông lệ).
 
 **Cần lưu ý:** Nên coi giai đoạn chậm là lúc rèn nghề, giữ bền các mối quan hệ cũ; chọn việc ít phụ thuộc vào thời thế hay sự đỡ đầu của một người.

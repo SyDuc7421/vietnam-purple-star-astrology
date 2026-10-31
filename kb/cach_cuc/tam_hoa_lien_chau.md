@@ -1,6 +1,6 @@
 ---
 key: cach.tam_hoa_lien_chau
-version: 3
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -13,6 +13,6 @@ book_notes:
 
 **Biểu hiện:** Ba mặt tiền, quyền, tiếng thường đi cùng nhau: có chuyên môn được công nhận, rồi có chức, rồi có thu nhập tương xứng. Hợp con đường thăng tiến trong tổ chức, nghề chuyên môn cần bằng cấp, giảng dạy, quản lý. Dạng cùng Mệnh nghiêng về tự thân: Hóa ở Tài Bạch cho tiền, ở Quan Lộc cho việc. Dạng liên châu nghiêng về gia đình: cha mẹ, anh em nâng đỡ, có nền từ nhỏ. Sách nói Hóa Khoa ở Mệnh, Hóa Quyền chiếu thì đỗ đạt danh giá (tr.49).
 
-**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc, quyền, danh vẫn đến nhưng kèm va chạm. Sách nói vừa có Khoa Quyền Lộc vừa gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La thì như ngọc có vết, trong thành có phá (tr.18); Hóa Quyền bị Kình Dương, Đà La, Địa Không, Địa Kiếp xung phá thì vì nghe lời xu nịnh mà vướng thị phi, mất chức (tr.48). Rule chưa xét Hóa Kỵ và Tuần, Triệt; sách nói sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139).
+**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc, quyền, danh vẫn đến nhưng kèm va chạm. Sách nói vừa có Khoa Quyền Lộc vừa gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La thì như ngọc có vết, trong thành có phá (tr.18); Hóa Quyền bị Kình Dương, Đà La, Địa Không, Địa Kiếp xung phá thì vì nghe lời xu nịnh mà vướng thị phi, mất chức (tr.48). Rule cũng giảm khi Hóa Quyền bị Tuần hoặc Triệt, vì sách nói sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139); điều kiện này chỉ nhận ra khi Hóa Quyền nằm trong tam phương Mệnh. Rule chưa xét Hóa Kỵ.
 
 **Cần lưu ý:** Nên giữ uy tín làm gốc: hỏng một mặt dễ kéo theo hai mặt kia; khi có quyền, nên giữ người góp ý thẳng bên cạnh.

@@ -7,7 +7,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × các nhóm đắc tính sao đó thực có trên lá số (kiểm bởi `test_du_star_palace_star_general_palace`) = 432 |
 | `star_general/<sao>.md` | `sao.<sao>` | 97 |
 | `palace/<cung>.md` | `cung.<cung>` | 12 |
-| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 45 + 41 |
+| `cach_cuc/<id>[.<ghi chú>].md` | `cach.<id>`, `cach.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 45 + 108 |
 | `tu_hoa/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md`, `han/huong_dan.md` | `dai_han.<cung>`, `tieu_han.<cung>`, `han.huong_dan` | 12 + 12 + 1 |
 | `han/sao.<sao>.md` | `han_sao.<sao>`: sao vào đại, tiểu hạn theo các bài "nhập hạn ca" (tr.96–106); vào context `dai_han_hien_tai`, `luu_nien` | 28 |

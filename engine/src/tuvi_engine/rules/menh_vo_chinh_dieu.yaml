@@ -3,6 +3,16 @@ name_key: cach.menh_vo_chinh_dieu
 definition: Cung Mệnh không có chính tinh (mượn chính tinh cung xung chiếu).
 scope: menh
 when: {is_vcd: true}
+modifiers:
+- if: {any: [{brightness_in: {star: kinh_duong, levels: [M, V, D]}}, {brightness_in: {star: da_la, levels: [M, V, D]}}, {brightness_in: {star: dia_khong, levels: [M, V, D]}}, {brightness_in: {star: dia_kiep, levels: [M, V, D]}}]}
+  effect: tang
+  note_key: cach.menh_vo_chinh_dieu.sat_dac_dia
+- if: {tuan_triet: any}
+  effect: giam
+  note_key: cach.menh_vo_chinh_dieu.gap_tuan_triet
+- if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
+  effect: giam
+  note_key: cach.menh_vo_chinh_dieu.gap_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -15,3 +25,39 @@ tests:
   menh: ty
   stars:
     ty: [thien_co]
+- expect: true
+  menh: ty
+  stars:
+    ty: ['kinh_duong:D']
+    ngo: [thai_duong]
+  effects: [tang]
+  note: sát tinh đắc địa tọa thủ Mệnh trống
+- expect: true
+  menh: ty
+  stars:
+    ty: ['kinh_duong:H']
+    ngo: [thai_duong]
+  effects: []
+  note: Kình Dương hãm, không tính đắc địa
+- expect: true
+  menh: ty
+  stars:
+    ty: [van_xuong]
+    ngo: [thai_duong]
+  tuan: [ty, suu]
+  effects: [giam]
+  note: Mệnh bị Tuần
+- expect: true
+  menh: ty
+  stars:
+    ty: [van_xuong]
+    thin: [dia_kiep]
+  effects: [giam]
+  note: Địa Kiếp hội về Mệnh
+- expect: true
+  menh: ty
+  stars:
+    ty: [van_xuong]
+    mao: [dia_kiep]
+  effects: []
+  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Tý

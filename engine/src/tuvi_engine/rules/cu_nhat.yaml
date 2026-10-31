@@ -17,6 +17,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.cu_nhat.gap_sat
+- if:
+    palace_has: hoa_ky
+  effect: giam
+  note_key: cach.cu_nhat.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -35,3 +39,16 @@ tests:
   stars:
     dan: [cu_mon]
     than: [thai_duong]
+- expect: true
+  menh: dan
+  stars:
+    dan: [cu_mon, thai_duong:V, hoa_ky]
+  effects: [giam]
+  note: Hóa Kỵ cùng cung Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [cu_mon, thai_duong:V]
+    than: [hoa_ky]
+  effects: []
+  note: Hóa Kỵ ở cung đối không tính

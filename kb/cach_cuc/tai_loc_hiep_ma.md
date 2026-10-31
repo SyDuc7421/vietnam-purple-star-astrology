@@ -1,6 +1,6 @@
 ---
 key: cach.tai_loc_hiep_ma
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -10,6 +10,6 @@ sources:
 
 **Biểu hiện:** Người năng động, chịu đi, chịu đổi chỗ, nhanh nắm cơ hội. Hợp việc gắn với di chuyển và giao thương: buôn bán xa, xuất nhập khẩu, vận tải, du lịch, kinh doanh nhiều chi nhánh, nghề phải đi công tác. Hai cung kề Mệnh là Huynh Đệ và Phụ Mẫu, nên tiền hay đến qua người thân cận: anh em góp vốn, cha mẹ hay bậc trên tạo mối. Thu nhập theo đợt, đi nhiều thì thu nhiều, ngồi yên lâu lại chững. Đời thường khá lên rõ từ lúc rời quê hoặc đổi môi trường làm việc.
 
-**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: đi nhiều mà thu ít, chạy việc vất vả. Sách nói thêm, rule chưa xét: Thiên Mã gặp Tuần, Triệt là ngựa lạc đường, có Lộc chiếu cũng vô ích (tr.143, cách Mã Lạc Không Vong), suốt đời bôn tẩu (tr.48); Mã gặp Đà La là ngựa què, Mã ở đất Tuyệt thì cùng đường (tr.47, tr.167); Mã cần Lộc Tồn, Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu mới thật tốt (tr.47). Mệnh có Tràng Sinh hoặc Đế Vượng thì cách mạnh hơn, đúng lời sách; rule chưa xét điều này.
+**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: đi nhiều mà thu ít, chạy việc vất vả. Rule cũng giảm khi Thiên Mã gặp Tuần, Triệt, là ngựa lạc đường, có Lộc chiếu cũng vô ích (tr.143, cách Mã Lạc Không Vong, tr.48); giảm khi Mã đồng cung Đà La, là ngựa què (tr.47); tăng khi tam phương có Tử Vi, Thiên Phủ, Văn Xương hoặc Văn Khúc, vì Mã cần các sao này thủ chiếu mới thật tốt (tr.47). Sách nói thêm, rule chưa xét: Mã ở đất Tuyệt thì cùng đường (tr.162); Mệnh có Tràng Sinh hoặc Đế Vượng thì cách mạnh hơn, đúng lời sách (engine chưa có điều kiện cho vòng Tràng Sinh).
 
 **Cần lưu ý:** Nên đi có kế hoạch, giữ chắc nguồn thu chính trước khi mở thêm nơi; tiền góp chung với người thân nên ghi rõ phần của mỗi bên.

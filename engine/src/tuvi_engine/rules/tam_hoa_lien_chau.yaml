@@ -15,6 +15,9 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.tam_hoa_lien_chau.gap_sat
+- if: {tuan_triet_on: hoa_quyen}
+  effect: giam
+  note_key: cach.tam_hoa_lien_chau.quyen_tuan_triet
 evidence: [tam_phuong]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -51,3 +54,21 @@ tests:
   stars:
     ty: [hoa_loc]
     thin: [hoa_quyen]
+- expect: true
+  menh: ty
+  stars:
+    ty: [hoa_khoa]
+    thin: [hoa_quyen]
+    than: [hoa_loc]
+  triet: [thin]
+  effects: [giam]
+  note: Hóa Quyền ở Thìn bị Triệt
+- expect: true
+  menh: ty
+  stars:
+    ty: [hoa_khoa]
+    thin: [hoa_quyen]
+    than: [hoa_loc]
+  triet: [mao]
+  effects: []
+  note: Triệt ở cung khác Hóa Quyền, không giảm

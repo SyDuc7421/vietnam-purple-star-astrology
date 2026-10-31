@@ -14,6 +14,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.nhat_nguyet_hiep_tai.gap_sat
+- if:
+    tam_phuong_has_all: [loc_ton, thien_ma]
+  effect: tang
+  note_key: cach.nhat_nguyet_hiep_tai.gap_loc_ma
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -28,3 +32,20 @@ tests:
   stars:
     suu: [vu_khuc]
     dan: [thai_duong]
+- expect: true
+  menh: suu
+  stars:
+    suu: [vu_khuc, loc_ton]
+    dan: [thai_duong]
+    ty: [thai_am]
+    dau: [thien_ma]
+  effects: [tang]
+  note: Lộc Tồn và Thiên Mã cùng hội
+- expect: true
+  menh: suu
+  stars:
+    suu: [vu_khuc, loc_ton]
+    dan: [thai_duong]
+    ty: [thai_am]
+  effects: []
+  note: Chỉ có Lộc Tồn, thiếu Thiên Mã

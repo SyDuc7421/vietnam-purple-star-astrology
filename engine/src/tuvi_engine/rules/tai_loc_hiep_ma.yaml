@@ -14,6 +14,15 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.tai_loc_hiep_ma.gap_sat
+- if: {tuan_triet_on: thien_ma}
+  effect: giam
+  note_key: cach.tai_loc_hiep_ma.ma_khong_vong
+- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
+  effect: giam
+  note_key: cach.tai_loc_hiep_ma.gap_da_la
+- if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
+  effect: tang
+  note_key: cach.tai_loc_hiep_ma.gap_tu_phu_xuong_khuc
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -28,3 +37,55 @@ tests:
   stars:
     hoi: [thien_ma]
     ty: [vu_khuc]
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+  effects: []
+  note: nền, không modifier nào
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+  triet: [hoi, tuat]
+  effects: [giam]
+  note: Mã gặp Triệt (Mã lạc Không Vong)
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma, da_la]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+  effects: [giam]
+  note: Mã đồng cung Đà La
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+    mao: [da_la]
+  effects: []
+  note: Đà La ở tam phương, không đồng cung Mã
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+    mui: [tu_vi]
+  effects: [tang]
+  note: Tử Vi hội về Mệnh
+- expect: true
+  menh: hoi
+  stars:
+    hoi: [thien_ma]
+    ty: [vu_khuc]
+    tuat: [hoa_loc]
+    ngo: [tu_vi]
+  effects: []
+  note: Tử Vi ở Ngọ, ngoài tam phương Mệnh Hợi

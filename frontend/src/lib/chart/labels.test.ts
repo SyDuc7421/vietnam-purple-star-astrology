@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CACH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL, toHopTitle } from "./labels";
+import { CACH_LABEL, CACH_NOTE_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL, toHopTitle } from "./labels";
 
 // Mọi id engine trả về trong golden phải có nhãn tiếng Việt
 const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
@@ -67,5 +67,19 @@ describe("tên tổ hợp sao (kb/to_hop)", () => {
 
   it("ghép sao chủ với tổ hợp", () => {
     expect(toHopTitle("to_hop.thai_duong_hinh_ky.phu_mau")).toBe("Thái Dương + Thiên Hình, Hóa Kỵ");
+  });
+});
+
+describe("nhãn modifier cách cục", () => {
+  const RULES = join(__dirname, "../../../../engine/src/tuvi_engine/rules");
+  const tails = new Set(
+    readdirSync(RULES)
+      .filter((f) => f.endsWith(".yaml"))
+      .flatMap((f) => [...readFileSync(join(RULES, f), "utf-8").matchAll(/note_key:\s*cach\.\w+\.(\w+)/g)].map((m) => m[1]))
+  );
+
+  it("mọi modifier của rule có nhãn tiếng Việt", () => {
+    expect(tails.size).toBeGreaterThan(40);
+    expect([...tails].filter((t) => !CACH_NOTE_LABEL[t])).toEqual([]);
   });
 });

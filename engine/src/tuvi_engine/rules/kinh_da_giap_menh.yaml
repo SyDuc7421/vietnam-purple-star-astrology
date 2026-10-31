@@ -4,6 +4,15 @@ definition: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cu
 scope: menh
 when:
   giap: [kinh_duong, da_la]
+modifiers:
+- if:
+    palace_has: hoa_ky
+  effect: giam
+  note_key: cach.kinh_da_giap_menh.gap_ky
+- if:
+    count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  effect: giam
+  note_key: cach.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -34,3 +43,36 @@ tests:
   stars:
     ty: [kinh_duong]
     suu: [da_la]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [kinh_duong]
+    suu: [da_la]
+    ty: [hoa_ky]
+  effects: [giam]
+  note: Mệnh có Hóa Kỵ
+- expect: true
+  menh: ty
+  stars:
+    hoi: [kinh_duong]
+    suu: [da_la]
+    ngo: [hoa_ky]
+  effects: []
+  note: Hóa Kỵ ở cung đối không tính
+- expect: true
+  menh: ty
+  stars:
+    hoi: [kinh_duong]
+    suu: [da_la]
+    thin: [hoa_tinh]
+    than: [dia_khong]
+  effects: [giam]
+  note: Hỏa Tinh, Địa Không xung phá
+- expect: true
+  menh: ty
+  stars:
+    hoi: [kinh_duong]
+    suu: [da_la]
+    thin: [hoa_tinh]
+  effects: []
+  note: mới một sát tinh xung phá

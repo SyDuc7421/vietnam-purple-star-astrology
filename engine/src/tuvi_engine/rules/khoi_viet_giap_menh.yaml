@@ -4,6 +4,17 @@ definition: 'Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh, m�
 scope: menh
 when:
   giap: [thien_khoi, thien_viet]
+modifiers:
+- if:
+    tam_phuong_has_any: [hoa_khoa, hoa_quyen]
+  effect: tang
+  note_key: cach.khoi_viet_giap_menh.gap_khoa_quyen
+- if:
+    any:
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
+  effect: giam
+  note_key: cach.khoi_viet_giap_menh.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -34,3 +45,34 @@ tests:
   stars:
     ty: [thien_khoi]
     suu: [thien_viet]
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_khoi]
+    suu: [thien_viet]
+    ngo: [hoa_khoa]
+  effects: [tang]
+  note: Hóa Khoa hội về
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_khoi]
+    suu: [thien_viet, hoa_quyen]
+  effects: []
+  note: Hóa Quyền ở cung giáp, ngoài tam phương, không tính
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_khoi]
+    suu: [thien_viet]
+    ty: [kinh_duong, hoa_tinh]
+  effects: [giam]
+  note: hai sát tinh ngay Mệnh
+- expect: true
+  menh: ty
+  stars:
+    hoi: [thien_khoi]
+    suu: [thien_viet]
+    ty: [kinh_duong]
+  effects: []
+  note: một sát tinh chưa đủ giảm

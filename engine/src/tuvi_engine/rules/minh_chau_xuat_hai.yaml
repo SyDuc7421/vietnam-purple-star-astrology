@@ -19,6 +19,14 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.minh_chau_xuat_hai.gap_sat
+- if:
+    tuan_triet: any
+  effect: giam
+  note_key: cach.minh_chau_xuat_hai.gap_tuan_triet
+- if:
+    tam_phuong_has_any: [dia_khong, dia_kiep]
+  effect: giam
+  note_key: cach.minh_chau_xuat_hai.gap_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -34,3 +42,35 @@ tests:
     mao: [thai_duong]
     hoi: [thai_am]
   note: Mệnh có chính tinh
+- expect: true
+  menh: mui
+  stars:
+    mao: [thai_duong]
+    hoi: [thai_am]
+  tuan: [mui, thin]
+  effects: [giam]
+  note: Mệnh bị Tuần
+- expect: true
+  menh: mui
+  stars:
+    mao: [thai_duong]
+    hoi: [thai_am]
+  triet: [ty, suu]
+  effects: []
+  note: Tuần Triệt không đóng ở Mệnh
+- expect: true
+  menh: mui
+  stars:
+    mui: [dia_kiep]
+    mao: [thai_duong]
+    hoi: [thai_am]
+  effects: [giam]
+  note: Địa Kiếp thủ Mệnh
+- expect: true
+  menh: mui
+  stars:
+    mao: [thai_duong]
+    hoi: [thai_am]
+    ty: [dia_khong]
+  effects: []
+  note: Địa Không ở Tý, ngoài tam phương

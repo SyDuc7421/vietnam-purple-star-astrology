@@ -11,6 +11,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
   note_key: cach.song_loc.gap_sat
+- if:
+    tuan_triet_on: loc_ton
+  effect: giam
+  note_key: cach.song_loc.loc_ton_tuan_triet
 evidence: [tam_phuong]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -25,3 +29,27 @@ tests:
   stars:
     ty: [loc_ton]
     suu: [hoa_loc]
+- expect: true
+  menh: ty
+  stars:
+    ty: [loc_ton]
+    ngo: [hoa_loc]
+  tuan: [ty]
+  effects: [giam]
+  note: Lộc Tồn gặp Tuần
+- expect: true
+  menh: ty
+  stars:
+    ty: [loc_ton]
+    ngo: [hoa_loc]
+  triet: [ngo, thin]
+  effects: []
+  note: Triệt ở cung Hóa Lộc, không ở cung Lộc Tồn
+- expect: true
+  menh: ty
+  stars:
+    ty: [loc_ton]
+    ngo: [hoa_loc]
+  triet: [suu]
+  effects: []
+  note: Triệt ở cung ngoài tam phương không tính
