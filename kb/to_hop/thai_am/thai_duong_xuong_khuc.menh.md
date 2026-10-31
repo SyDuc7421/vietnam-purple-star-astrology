@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_am_thai_duong_xuong_khuc.menh
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.156 (Âm Dương hội Xương Khúc thì ra đời vinh hiển), tr.42 (Văn Xương gặp Thái Âm, Thái Dương thi cử đỗ cao); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.156 (Âm Dương hội Xương Khúc thì ra đời vinh hiển), tr.41 (Văn Xương gặp Thái Âm, Thái Dương thi cử đỗ cao); phần còn lại theo thông lệ']
 scope: menh
 when:
   all:

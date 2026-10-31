@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_am_van_khuc.phu_the
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31 và tr.159 (Thái Âm đắc địa đồng Văn Khúc ở Thê cung như lên cung trăng bẻ cành quế; Văn Xương cũng vậy), tr.83 (Thái Âm miếu ở Phu Thê thêm Xương Khúc càng đẹp); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31 và tr.159 (Thái Âm đắc địa đồng Văn Khúc ở Thê cung như lên cung trăng bẻ cành quế; Văn Xương cũng vậy), tr.82 (Thái Âm miếu ở Phu Thê thêm Xương Khúc càng đẹp); phần còn lại theo thông lệ']
 scope: phu_the
 when:
   all:
