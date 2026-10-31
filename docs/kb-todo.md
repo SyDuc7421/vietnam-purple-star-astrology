@@ -48,6 +48,5 @@ Thêm modifier = thêm `note_key` + entry KB + test trong YAML rule.
 
 ## 3. Khác
 
-- Panel cung trên UI chưa hiện to_hop (hiện chỉ AI dùng).
 - Chưa chạy thử với model thật (AI3 trong `docs/open-questions.md`): chưa đo độ dài, chi phí sau khi bỏ giới hạn.
 - Quy tắc hình học khi viết to_hop mới: Kình Dương, Đà La không bao giờ có một sao trong cung mà sao kia ở tam phương (cả hai cùng chiếu về thì được); luôn quét lá số thật để không có điều kiện không bao giờ khớp.

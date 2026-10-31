@@ -1,6 +1,6 @@
 // Key knowledge base cần cho một lá số (SPEC §7.1, cùng quy ước với engine/src/tuvi_engine/kb.py).
 import { hanInfo, tamPhuong } from "./facts";
-import type { Branch, Brightness, Chart, RuleMatch } from "./types";
+import type { Branch, Brightness, Chart, RuleMatch, ToHopMatch } from "./types";
 
 export type KbEntry = { key: string; version: number; status: string; sources: string[]; body: string };
 export type KbMap = Record<string, KbEntry>;
@@ -22,7 +22,7 @@ export function starPalaceKeys(chart: Chart, branch: Branch) {
 
 const HOA = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
 
-export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null) {
+export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, toHop: ToHopMatch[] | null = null) {
   const keys = new Set<string>(["han.huong_dan"]);
   for (const p of chart.palaces) {
     keys.add(`cung.${p.name}`);
@@ -37,6 +37,7 @@ export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null) {
     keys.add(m.name_key);
     for (const e of m.effects) keys.add(e.note_key);
   }
+  for (const t of toHop ?? []) keys.add(t.key);
   return [...keys];
 }
 

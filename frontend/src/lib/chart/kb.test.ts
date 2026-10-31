@@ -55,6 +55,11 @@ describe("kbKeysFor", () => {
     expect(keys).toContain("han.huong_dan");
     expect(new Set(keys).size).toBe(keys.length);
   });
+
+  it("thêm key tổ hợp sao khớp", () => {
+    const keys = kbKeysFor(MOCK_CHART, [MATCH], [{ key: "to_hop.thai_duong_hinh_ky.phu_mau", palace: "phu_mau", branch: "ty" }]);
+    expect(keys).toContain("to_hop.thai_duong_hinh_ky.phu_mau");
+  });
 });
 
 describe("parseKbBody", () => {

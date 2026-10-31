@@ -3,12 +3,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { palacesFromMenh } from "@/lib/chart/facts";
 import { BRANCH_LABEL, PALACE_LABEL, starLabel } from "@/lib/chart/labels";
 import type { KbMap } from "@/lib/chart/kb";
-import type { Branch, Chart, RuleMatch } from "@/lib/chart/types";
+import type { Branch, Chart, RuleMatch, ToHopMatch } from "@/lib/chart/types";
 
 /** Danh sách 12 cung dạng accordion cho mobile (SPEC §3.3). */
 export function PalaceList({
   chart,
   matches,
+  toHop,
   kb,
   selected,
   onSelect,
@@ -16,6 +17,7 @@ export function PalaceList({
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
+  toHop: ToHopMatch[] | null;
   kb: KbMap | null;
   selected: Branch;
   onSelect: (branch: Branch) => void;
@@ -40,7 +42,7 @@ export function PalaceList({
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              <PalacePanel chart={chart} matches={matches} kb={kb} branch={p.branch} onSelect={onSelect} hideHeader input={input} />
+              <PalacePanel chart={chart} matches={matches} toHop={toHop} kb={kb} branch={p.branch} onSelect={onSelect} hideHeader input={input} />
             </AccordionContent>
           </AccordionItem>
         );

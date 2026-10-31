@@ -5,8 +5,8 @@ import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
 import { hanInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
-import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel } from "@/lib/chart/labels";
-import type { Branch, Chart, RuleMatch, Star } from "@/lib/chart/types";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel, toHopTitle } from "@/lib/chart/labels";
+import type { Branch, Chart, RuleMatch, Star, ToHopMatch } from "@/lib/chart/types";
 import type { SectionId } from "@/lib/interpret/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -67,6 +67,7 @@ const DraftNote = () => <p className="text-caption text-ink-soft italic">Nội d
 export function PalacePanel({
   chart,
   matches,
+  toHop,
   kb,
   branch,
   onSelect,
@@ -75,6 +76,7 @@ export function PalacePanel({
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
+  toHop: ToHopMatch[] | null;
   kb: KbMap | null;
   branch: Branch;
   onSelect?: (branch: Branch) => void;
@@ -234,6 +236,21 @@ export function PalacePanel({
           })()
         )}
       </Section>
+
+      {kb && toHop?.some((t) => t.branch === palace.branch && kb[t.key]) && (
+        <Section title="Tổ hợp sao tại cung">
+          <div className="space-y-4">
+            {toHop
+              .filter((t) => t.branch === palace.branch && kb[t.key])
+              .map((t) => (
+                <div key={t.key} className="space-y-1">
+                  <h4 className="font-semibold">{toHopTitle(t.key)}</h4>
+                  <KbBody body={kb[t.key].body} />
+                </div>
+              ))}
+          </div>
+        </Section>
+      )}
 
       <Section title="Ý nghĩa sao trong cung">
         {kb === null ? (

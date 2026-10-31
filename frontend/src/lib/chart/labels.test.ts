@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CACH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL } from "./labels";
+import { CACH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL, toHopTitle } from "./labels";
 
 // Mọi id engine trả về trong golden phải có nhãn tiếng Việt
 const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
@@ -49,5 +49,23 @@ describe("nhãn khớp glossary (SPEC §7.1: glossary là nguồn của label)",
     const maps: Record<string, Record<string, string>> = { star: STAR_LABEL, palace: PALACE_LABEL, cach: CACH_LABEL, trang_sinh: TRANG_SINH_LABEL };
     const diff = terms.filter((t) => maps[t.kind]?.[t.id] !== t.label).map((t) => `${t.kind}:${t.id} ${maps[t.kind]?.[t.id]} ≠ ${t.label}`);
     expect(diff).toEqual([]);
+  });
+});
+
+describe("tên tổ hợp sao (kb/to_hop)", () => {
+  const KB_TO_HOP = join(__dirname, "../../../../kb/to_hop");
+  const keys = readdirSync(KB_TO_HOP).flatMap((star) =>
+    readdirSync(join(KB_TO_HOP, star))
+      .filter((f) => f.endsWith(".md"))
+      .map((f) => `to_hop.${star}_${f.replace(/\.md$/, "")}`)
+  );
+
+  it("mọi entry có tên tiếng Việt, không lộ id", () => {
+    expect(keys.length).toBeGreaterThan(200);
+    for (const key of keys) expect(toHopTitle(key), key).not.toMatch(/_/);
+  });
+
+  it("ghép sao chủ với tổ hợp", () => {
+    expect(toHopTitle("to_hop.thai_duong_hinh_ky.phu_mau")).toBe("Thái Dương + Thiên Hình, Hóa Kỵ");
   });
 });

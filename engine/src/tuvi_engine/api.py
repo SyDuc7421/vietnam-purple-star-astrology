@@ -19,6 +19,7 @@ from tuvi_engine.facts import build_facts
 from tuvi_engine.kb import load_kb, public
 from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import match_rules
+from tuvi_engine.to_hop import match_to_hop_all
 
 app = FastAPI(title="Tử Vi engine", version=ENGINE_VERSION)
 
@@ -72,8 +73,8 @@ def chart(req: ChartRequest):
 
 @app.post("/v1/facts")
 def facts(req: ChartRequest):
-    """FactSheet + cách cục khớp (cho panel cung và luận giải)."""
-    return _with_chart(req, lambda c: {**build_facts(c), **match_rules(c)})
+    """FactSheet + cách cục khớp + tổ hợp sao khớp (cho panel cung và luận giải)."""
+    return _with_chart(req, lambda c: {**build_facts(c), **match_rules(c), "to_hop": match_to_hop_all(c)})
 
 
 @app.post("/v1/rules/match")

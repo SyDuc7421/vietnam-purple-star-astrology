@@ -41,6 +41,55 @@ export const CACH_NOTE_LABEL: Record<string, string> = {
   dac_dia: "đắc địa", ham_dia: "hãm địa", ma_khong_vong: "Mã gặp Tuần/Triệt", nhat_ham: "Thái Dương hãm", dau: "Mệnh ở Dậu",
 };
 
+// Tổ hợp sao (kb/to_hop): phần sau sao chủ trong key `to_hop.<sao>_<tổ hợp>.<cung>` → tên hiển thị
+export const TO_HOP_LABEL: Record<string, string> = {
+  ac_sat: "ác sát tinh", bach_ho: "Bạch Hổ", cat_tinh: "cát tinh", co_hao: "Thiên Cơ, Đại/Tiểu Hao",
+  co_loc_ma: "Thiên Cơ, Lộc, Mã", cu_mon_sat: "Cự Môn, sát tinh", da_ho_tue: "Đà La, Bạch Hổ, Thái Tuế",
+  da_hoa: "Đà La, Hỏa Tinh", da_ky: "Đà La, Hóa Kỵ", dia_kiep: "Địa Kiếp", dieu_ma: "Thiên Diêu, Thiên Mã",
+  duong_linh: "Kình Dương, Linh Tinh", hao_sat: "Hao, sát tinh", hinh_dieu: "Thiên Hình, Thiên Diêu",
+  hinh_ky: "Thiên Hình, Hóa Kỵ", ho_tue_hinh: "Bạch Hổ, Thái Tuế, Thiên Hình", hoa_da: "Hỏa Tinh, Đà La",
+  hoa_duong: "Hỏa Tinh, Kình Dương", hoa_khoa: "Hóa Khoa", hoa_ky: "Hóa Kỵ", hoa_linh: "Hỏa Tinh, Linh Tinh",
+  hoa_loc: "Hóa Lộc", hoa_quyen: "Hóa Quyền", khoa_quyen: "Hóa Khoa, Hóa Quyền", khoc_hu: "Thiên Khốc, Thiên Hư",
+  khoi_viet: "Thiên Khôi, Thiên Việt", khong_kiep: "Địa Không, Địa Kiếp", khong_vong: "Tuần, Triệt",
+  kiep_sat_kinh_duong: "Kiếp Sát, Kình Dương", kinh_da: "Kình Dương, Đà La", kinh_da_hoa_tinh: "Kình Dương, Đà La, Hỏa Tinh",
+  kinh_da_ky: "Kình Dương, Đà La, Hóa Kỵ", kinh_da_xung_chieu: "Kình Dương, Đà La chiếu về", kinh_duong: "Kình Dương",
+  kinh_duong_hoa_linh: "Kình Dương, Hỏa Tinh, Linh Tinh", kinh_hinh: "Kình Dương, Thiên Hình", kinh_hoa: "Kình Dương, Hỏa Tinh",
+  kinh_kiep: "Kình Dương, Địa Kiếp", kinh_ta_huu: "Kình Dương, Tả Phù, Hữu Bật", liem_kinh: "Liêm Trinh, Kình Dương",
+  liem_trinh_hao: "Liêm Trinh, Hao", liem_trinh_hoa_tinh: "Liêm Trinh, Hỏa Tinh", liem_trinh_sat_tinh: "Liêm Trinh, sát tinh",
+  liem_trinh_tu_sat: "Liêm Trinh, Tứ Sát", linh_tinh: "Linh Tinh", loc_ma: "Lộc, Mã", loc_quyen: "Hóa Lộc, Hóa Quyền",
+  loc_ton: "Lộc Tồn", loc_ton_ta_huu: "Lộc Tồn, Tả Phù, Hữu Bật", luc_sat: "Lục Sát",
+  luong_hinh_ky: "Thiên Lương, Thiên Hình, Hóa Kỵ", luong_loc_ma: "Thiên Lương, Lộc, Mã",
+  nhat_xuong_loc: "Thái Dương, Văn Xương, Lộc", pha_hoa: "Phá Quân, Hỏa Tinh", pha_quan_kinh_da: "Phá Quân, Kình Dương, Đà La",
+  quan_phu: "Quan Phù", quyen_loc: "Hóa Quyền, Hóa Lộc", quyen_loc_kinh_da: "Hóa Quyền, Hóa Lộc, Kình Đà",
+  sat_tinh: "sát tinh", song_hao: "Đại Hao, Tiểu Hao", ta_huu: "Tả Phù, Hữu Bật", ta_huu_loc: "Tả Hữu, Lộc",
+  ta_huu_van_xuong: "Tả Hữu, Văn Xương", ta_huu_xuong_khuc: "Tả Hữu, Xương Khúc", tang_ho: "Tang Môn, Bạch Hổ",
+  tau_thu: "Tấu Thư", thai_am: "Thái Âm", thai_am_kinh_hoa: "Thái Âm, Kình Dương, Hỏa Tinh",
+  thai_am_sat: "Thái Âm, sát tinh", thai_duong: "Thái Dương", thai_duong_tu_sat: "Thái Dương, Tứ Sát",
+  thai_duong_xuong_khuc: "Thái Dương, Xương Khúc", thai_duong_xuong_khuc_ta_huu: "Thái Dương, Xương Khúc, Tả Hữu",
+  thai_tue: "Thái Tuế", tham_lang: "Tham Lang", tham_lang_sat_ky: "Tham Lang, sát tinh, Hóa Kỵ", thanh_long: "Thanh Long",
+  that_sat_hoa_ky: "Thất Sát, Hóa Kỵ", that_sat_hoa_quyen: "Thất Sát, Hóa Quyền", that_sat_hoa_tinh: "Thất Sát, Hỏa Tinh",
+  that_sat_thien_khong: "Thất Sát, Thiên Không", thien_co_xuong_khuc: "Thiên Cơ, Xương Khúc",
+  thien_dong_kinh_hoa: "Thiên Đồng, Kình Dương, Hỏa Tinh", thien_hinh: "Thiên Hình", thien_luong_tu_sat: "Thiên Lương, Tứ Sát",
+  thien_ma: "Thiên Mã", thien_phu_kinh_duong: "Thiên Phủ, Kình Dương", thien_phu_ta_huu: "Thiên Phủ, Tả Hữu",
+  tu_sat: "Tứ Sát", tuan_triet: "Tuần, Triệt", van_khuc: "Văn Khúc", van_xuong: "Văn Xương",
+  vu_khuc_tu_sat: "Vũ Khúc, Tứ Sát", xuong_hoac_khuc: "Văn Xương hoặc Văn Khúc", xuong_khuc: "Văn Xương, Văn Khúc",
+  xuong_khuc_khoi_viet: "Xương Khúc, Khôi Việt",
+};
+
+const CHINH_TINH = [
+  "tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu",
+  "thai_am", "tham_lang", "cu_mon", "thien_luong", "that_sat", "thien_tuong", "pha_quan",
+];
+
+/** `to_hop.thai_duong_hinh_ky.phu_mau` → "Thái Dương + Thiên Hình, Hóa Kỵ" */
+export function toHopTitle(key: string) {
+  const rest = key.replace(/^to_hop\./, "").split(".")[0];
+  const star = CHINH_TINH.find((s) => rest.startsWith(`${s}_`));
+  if (!star) return rest;
+  const combo = rest.slice(star.length + 1);
+  return `${STAR_LABEL[star] ?? star} + ${TO_HOP_LABEL[combo] ?? combo}`;
+}
+
 export const cachLabel = (ruleId: string) => CACH_LABEL[ruleId] ?? ruleId;
 export const cachNoteLabel = (noteKey: string) => CACH_NOTE_LABEL[noteKey.split(".").pop()!] ?? noteKey;
 

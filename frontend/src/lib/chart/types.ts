@@ -76,8 +76,12 @@ export type RuleMatch = {
   status: "draft" | "agent_reviewed" | "expert_reviewed";
 };
 
+// Tổ hợp sao khớp tại một cung (kb/to_hop)
+export type ToHopMatch = { key: string; palace: string; branch: Branch };
+
 export type FactsResult = {
   facts: ({ id: string; type: string } & Record<string, unknown>)[];
   rules_version: string;
   matches: RuleMatch[];
+  to_hop: ToHopMatch[];
 };
