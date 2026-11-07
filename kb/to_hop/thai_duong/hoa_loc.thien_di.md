@@ -1,17 +1,18 @@
 ---
 key: to_hop.thai_duong_hoa_loc.thien_di
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49 (phú về Hóa Lộc: Thiên Di ở Tý Ngọ có Thái Dương Hóa Lộc chiếu về Mệnh thì văn chương nổi tiếng khắp nơi), tr.25 (Thái Dương ở Thiên Di hay rời quê đi xa làm ăn); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.49 (phú về Hóa Lộc: Thiên Di ở Tý Ngọ có Thái Dương Hóa Lộc chiếu về Mệnh thì văn chương nổi tiếng khắp nơi), tr.25 (Thái Dương ở Thiên Di hay rời quê đi xa làm ăn); phần còn lại theo thông lệ']
 scope: thien_di
 when:
   all:
   - branch_in: [ty, ngo]
-  - palace_has: [thai_duong, hoa_loc]
+  - palace_has: thai_duong
+  - hoa_of: {hoa: hoa_loc, star: thai_duong}
 tests:
-- {expect: true, at: ngo, stars: {ngo: ['thai_duong:M', 'hoa_loc:M']}}
-- {expect: true, at: ty, stars: {ty: ['thai_duong:H', 'hoa_loc:M']}}
-- {expect: false, at: thin, stars: {thin: ['thai_duong:V', 'hoa_loc:V']}, note: không ở Tý, Ngọ}
+- {expect: true, at: ngo, stars: {ngo: ['thai_duong:M', 'hoa_loc@thai_duong']}}
+- {expect: true, at: ty, stars: {ty: ['thai_duong:H', 'hoa_loc@thai_duong']}}
+- {expect: false, at: thin, stars: {thin: ['thai_duong:V', 'hoa_loc@thai_duong']}, note: không ở Tý, Ngọ}
 - {expect: false, at: ngo, stars: {ngo: ['thai_duong:M'], tuat: [hoa_loc]}, note: Hóa Lộc không đồng cung}
 ---
 **Tính chất:** Thái Dương ở Thiên Di đã chủ người hướng ra ngoài, rời quê lập nghiệp. Ở Tý hoặc Ngọ mà Thái Dương hóa Lộc thì sách dẫn câu phú ví với bậc thầy văn chương: tiếng tăm vang xa, nhất là về chữ nghĩa, học thuật. Ánh sáng chiếu thẳng về Mệnh nên cái danh ở ngoài trở thành vốn của bản thân. Ở Ngọ sáng rực; ở Tý Thái Dương hãm nên danh đến muộn hơn, phải đi xa mới thấy.

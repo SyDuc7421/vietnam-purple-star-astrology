@@ -1,5 +1,5 @@
 // Chip "căn cứ" cho mỗi đoạn luận giải (SPEC §3.4): nhãn đọc được + cung để highlight trên bàn lá số.
-import { PALACE_LABEL, STAR_LABEL, cachLabel } from "@/lib/chart/labels";
+import { PALACE_LABEL, STAR_LABEL, cachLabel, toHopTitle } from "@/lib/chart/labels";
 import type { Claim } from "./types";
 
 export type Evidence = { id: string; label: string; palace: string | null };
@@ -40,6 +40,7 @@ export function kbEvidence(key: string): Evidence {
   if (a === "han_sao") return { id: key, label: `${star(b)} vào hạn`, palace: null };
   if (a === "nghe") return { id: key, label: `Nghề hợp ${star(b)}`, palace: null };
   if (a === "than_the") return { id: key, label: `${star(b)} ở Tật Ách`, palace: "tat_ach" };
+  if (a === "to_hop") return { id: key, label: `${toHopTitle(key)} · ${palace(c)}`, palace: c };
   if (parts.length === 3) return { id: key, label: `${star(a)} ${GROUP_LABEL[c] ?? c} tại ${palace(b)}`, palace: b };
   return { id: key, label: `${star(a)} tại ${palace(b)}`, palace: b };
 }

@@ -2,7 +2,7 @@
 
 Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
 KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > tổ hợp sao tại cung > cách cục > Tứ Hóa >
-chính tinh các cung tam phương > cung, sao chính > phụ tinh.
+chính tinh các cung tam phương > tổ hợp các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
 """
@@ -99,6 +99,10 @@ def build_context(chart: dict, section: str) -> dict:
         p = by_branch[b]
         keys += [f"{s['id']}.{p['name']}.{brightness_group(s['brightness'])}"
                  for s in p["stars"] if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness")]
+    # Tổ hợp sao của các cung đó: liên kết cung trọng tâm với cung hội chiếu (đuôi key là cung của tổ hợp)
+    if section not in ("dai_han_hien_tai", "luu_nien"):
+        for b in branches[1:]:
+            keys += match_to_hop(chart, by_branch[b]["name"])
     if section == "dai_han_hien_tai":
         keys += [f"dai_han.{focus_palace}", "han.huong_dan"]
     if section == "luu_nien":

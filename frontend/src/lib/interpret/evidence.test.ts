@@ -14,4 +14,12 @@ describe("kbEvidence", () => {
     expect(kbEvidence("han_sao.tu_vi").label).toBe("Tử Vi vào hạn");
     expect(kbEvidence("than_the.kinh_duong")).toEqual({ id: "than_the.kinh_duong", label: "Kình Dương ở Tật Ách", palace: "tat_ach" });
   });
+
+  it("tổ hợp sao có nhãn đọc được và trỏ đúng cung", () => {
+    expect(kbEvidence("to_hop.thai_duong_hinh_ky.phu_mau")).toEqual({
+      id: "to_hop.thai_duong_hinh_ky.phu_mau",
+      label: "Thái Dương + Thiên Hình, Hóa Kỵ · Phụ Mẫu",
+      palace: "phu_mau",
+    });
+  });
 });

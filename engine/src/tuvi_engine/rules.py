@@ -11,6 +11,8 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   moi_cung_mot: {stars: [...], cung: tam_hop|lien_ke}   # mỗi sao một cung, phủ đủ Mệnh–Quan–Tài hoặc Huynh–Mệnh–Phụ
   dong_cung: {star, with_any: [...]}                    # star đồng cung với một trong with_any, trong tam phương
   count_at_least: {stars: [...], min: n, where: palace|tam_phuong}   # có ≥ n sao trong danh sách
+  hoa_of: {hoa, star, where: palace|tam_phuong}         # Hóa này đúng là Hóa của sao gốc `star`
+  o_cung: {cung, when: đk}                              # xét `when` tại cung khác (liên kết giữa các cung)
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
 """
@@ -33,6 +35,7 @@ def _shift(branch: str, n: int) -> str:
 
 class Context:
     def __init__(self, chart: dict, branch: str):
+        self.chart = chart
         self.by_branch = {p["branch"]: p for p in chart["palaces"]}
         self.tb = chart["thien_ban"]
         self.branch = branch
@@ -121,6 +124,13 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         found = [(b, s) for s in arg["stars"] for b in ctx.find(s, where)]
         ok = len(found) >= arg["min"]
         return ok, {ctx.fid(b, s) for b, s in found} if ok else set()
+    if op == "hoa_of":
+        where = here if arg.get("where", "palace") == "palace" else ctx.tam_phuong
+        bs = [b for b in ctx.find(arg["hoa"], where) if ctx.stars(b)[arg["hoa"]].get("hoa_of") == arg["star"]]
+        return bool(bs), {ctx.fid(b, arg["hoa"]) for b in bs}
+    if op == "o_cung":
+        other = next(b for b, p in ctx.by_branch.items() if p["name"] == arg["cung"])
+        return evaluate(arg["when"], Context(ctx.chart, other))
     if op in ("all", "any"):
         results = [evaluate(c, ctx) for c in arg]
         ok = all(r[0] for r in results) if op == "all" else any(r[0] for r in results)

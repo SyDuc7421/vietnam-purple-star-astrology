@@ -21,8 +21,11 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=()) ->
     for b in BRANCHES:
         items = []
         for spec in stars.get(b, []):
+            spec, _, host = spec.partition("@")  # "hoa_ky@thai_duong": Hóa của sao gốc
             sid, _, bri = spec.partition(":")
             items.append({"id": sid, "kind": "chinh" if sid in CHINH_TINH else "phu", "brightness": bri or None})
+            if host:
+                items[-1]["hoa_of"] = host
         palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items})
     return {"palaces": palaces, "thien_ban": {"cung_than": than or menh, "tuan": list(tuan), "triet": list(triet)}}
 
@@ -70,3 +73,23 @@ def test_sat_pha_tham_tren_la_so_that():
     m = next(m for m in match_rules(chart)["matches"] if m["rule_id"] == "sat_pha_tham")
     assert m["palace"] == "menh"
     assert {"f.menh.that_sat", "f.quan_loc.pha_quan", "f.tai_bach.tham_lang", "f.menh.tam_phuong"} <= set(m["evidence_fact_ids"])
+
+
+def test_hoa_of_phan_biet_sao_goc():
+    chart = synth("ngo", {"ngo": ["vu_khuc:V", "thien_phu:M", "hoa_quyen@vu_khuc"], "dan": ["hoa_ky@thai_am"]})
+    ctx = Context(chart, "ngo")
+    assert evaluate({"hoa_of": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
+    assert not evaluate({"hoa_of": {"hoa": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
+    assert not evaluate({"hoa_of": {"hoa": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
+    assert evaluate({"hoa_of": {"hoa": "hoa_ky", "star": "thai_am", "where": "tam_phuong"}}, ctx)[0]
+
+
+def test_o_cung_xet_dieu_kien_tai_cung_khac():
+    # Mệnh ở Ngọ thì Tật Ách ở Sửu (cách Mệnh 7 theo thứ tự PALACE_NAMES)
+    tat_ach = BRANCHES[(BRANCHES.index("ngo") + PALACE_NAMES.index("tat_ach")) % 12]
+    chart = synth("ngo", {"ngo": ["tu_vi:M"]})
+    ctx = Context(chart, tat_ach)
+    ok, ev = evaluate({"o_cung": {"cung": "menh", "when": {"palace_has": "tu_vi"}}}, ctx)
+    assert ok and ev == {"f.menh.tu_vi"}
+    assert not evaluate({"o_cung": {"cung": "menh", "when": {"palace_has": "pha_quan"}}}, ctx)[0]
+    assert not evaluate({"palace_has": "tu_vi"}, ctx)[0], "điều kiện thường vẫn xét tại cung hiện tại"
