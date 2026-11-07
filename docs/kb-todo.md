@@ -18,6 +18,7 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
   - Sách tự mâu thuẫn hoặc phân biệt không rõ lý do (lô 2): `cu_mon_thien_co.phuc_duc`, `thien_dong_cu_mon.phuc_duc`, `tu_vi_pha_quan.phuc_duc`, `tu_vi_pha_quan.phu_mau`, `thien_dong_thien_luong.dien_trach`, `thien_dong_thai_am_ham.phu_mau`, `thien_co_cu_mon_mao.dien_trach`, `thien_co_cu_mon_dau.dien_trach` (Mão, Dậu cùng đắc tính mà sách cho khác nhau).
   - Cách đọc câu phú (lô 2): `chung_nhat_nguyet_tuan_triet.phu_mau` (đọc nhẹ, xét một trong hai sao), `chung_thien_luong.phu_mau` (thu hẹp: Lương sáng, không Tứ Sát), `chung_tuan_triet.dien_trach`.
   - Lô Phu Thê, Quan Lộc: `liem_trinh_tham_lang.quan_loc`, `tu_vi_tham_lang.quan_loc`, `liem_trinh_pha_quan.quan_loc`, `vu_khuc_pha_quan.quan_loc`, `thien_co_thai_am_ham.quan_loc` (lời khen của sách đặt cạnh luật hãm), `thien_co_cu_mon_mao.quan_loc`, `thien_co_cu_mon_dau.quan_loc` (Mão, Dậu cùng đắc tính), `vu_khuc_thien_phu.quan_loc` ("Liêm Trinh, Vũ Khúc" là cả ba sao hay từng cặp), `chung_loc_ton_cat.quan_loc`, `chung_hoa_ky.phu_the`, `chung_dao_hong_thien_di.phu_the`, `chung_loc_ton_co.phu_the`.
+  - Lô Thiên Di, Tài Bạch: sách có hai dòng khác nhau hoặc đọc được nhiều cách: `thien_dong_thai_am.thien_di`, `thien_dong_thai_am_ham.thien_di`, `thien_co_thai_am.tai_bach`, `thien_co_thai_am_ham.tai_bach`, `thien_co_thien_luong.tai_bach`, `thai_duong_cu_mon.tai_bach`, `liem_trinh_thien_phu.thien_di`, `vu_khuc_thien_phu.thien_di`, `chung_khong_kiep.thien_di`, `chung_khong_kiep.tai_bach`, `chung_song_hao.tai_bach`, `chung_tu_sat_hoi.tai_bach`.
 
 ## 2. Modifier cho rule (đã thêm 2026-10-31)
 
@@ -43,7 +44,7 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 
 ## 4. Đào sâu tổ hợp (làm từ 2026-11-07)
 
-Tỉ lệ cung không có tổ hợp nào, quét 60 năm: Tử Tức 98% → 40%, Phu Thê 76% → 38%, Huynh Đệ 100% → 48%, Điền Trạch 80% → 47%, Quan Lộc 72% → 49%, Phụ Mẫu 78% → 55%, Nô Bộc 88% → 58%, Phúc Đức 86% → 63%, Tật Ách 72% → 63%. Chưa làm: Thiên Di 81%, Tài Bạch 64%, Mệnh 49%. Độ phủ chỉ là số đo có nội dung hay không, không đo được chất lượng; một phần đến từ entry khớp rộng (`tuan_triet` ~31%, `chung_thien_luong` ~18%).
+Tỉ lệ cung không có tổ hợp nào, quét 60 năm: Tử Tức 98% → 40%, Phu Thê 76% → 38%, Huynh Đệ 100% → 48%, Điền Trạch 80% → 47%, Quan Lộc 72% → 49%, Phụ Mẫu 78% → 55%, Nô Bộc 88% → 58%, Phúc Đức 86% → 63%, Tật Ách 72% → 63%. Thiên Di 81% → 41%, Tài Bạch 64% → 31%. Chưa làm: Mệnh 49%. Độ phủ chỉ là số đo có nội dung hay không, không đo được chất lượng; một phần đến từ entry khớp rộng (`tuan_triet` ~31%, `chung_thien_luong` ~18%).
 
 Khi viết tiếp: tách theo đắc tính hoặc địa chi khi sách có luật nền (vd Thái Dương, Thái Âm hãm ở Phụ Mẫu), đừng chỉ thêm entry. Soát cả hai dòng sao của một cặp vì sách hay nói khác nhau, và câu phú nôm cuối mỗi cung.
 

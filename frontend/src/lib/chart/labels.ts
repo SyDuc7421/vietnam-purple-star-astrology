@@ -93,6 +93,7 @@ export const TO_HOP_LABEL: Record<string, string> = {
   vu_khuc: "Vũ Khúc",
   cu_mon_dan: "Cự Môn ở Dần", cu_mon_dau: "Cự Môn ở Dậu", cu_mon_mao: "Cự Môn ở Mão", cu_mon_than: "Cự Môn ở Thân",
   ham_sat: "hãm, gặp sát tinh", liem_trinh: "Liêm Trinh", nhat_nguyet_tuan_triet: "Thái Dương, Thái Âm, Tuần Triệt",
+  loc_ton_khong_kiep: "Lộc Tồn, Không Kiếp", nhat_nguyet_giap: "Thái Dương, Thái Âm giáp cung", tu_sat_hoi: "Tứ Sát ở Hợi",
   cu_mon_khong_sat: "Cự Môn, không sát tinh", dao_hong_thien_di: "Đào Hồng ở Thiên Di", duc_dao: "Thiên Nguyệt Đức, Đào Hồng",
   loc_ton_cat: "Lộc Tồn, cát tinh", loc_ton_co: "Lộc Tồn, Hỏa Linh hoặc Tuần Triệt", phuc_ky: "Phục Binh, Hóa Kỵ", ta_huu_sat: "Tả Hữu, sát tinh",
   pha_quan: "Phá Quân", thai_am_ham: "Thái Âm hãm", tang_hoa: "Tang Môn, Hỏa Tinh", thien_luong: "Thiên Lương", thien_tuong: "Thiên Tướng",
