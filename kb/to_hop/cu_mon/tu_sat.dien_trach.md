@@ -1,6 +1,6 @@
 ---
 key: to_hop.cu_mon_tu_sat.dien_trach
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34 (Cự Môn ở Điền Trạch phá nghiệp cũ), tr.89 (Cự Môn ở Điền Trạch gặp Tứ Sát thì khó có đất cắm dùi); phần còn lại theo thông lệ']
 book_notes:
@@ -19,4 +19,4 @@ tests:
 
 **Biểu hiện:** Nhà ở hay biến động: chuyển chỗ nhiều lần, ở thuê lâu, hoặc nhà có nhưng vướng tranh chấp, sửa chữa liên miên. Của cha mẹ để lại dễ chia nhỏ, bán đi, có khi thành chuyện bất hòa trong họ. Mua nhà dễ gặp vấn đề giấy tờ, quy hoạch, hàng xóm. Trong nhà hay hỏng vặt điện nước.
 
-**Cần lưu ý:** Nên tích lũy từ từ, ưu tiên chỗ ở ổn định hơn là đầu tư nhà đất. Mọi giao dịch nên tìm hiểu kỹ pháp lý, có người am hiểu cùng xem giấy tờ. Bảo trì điện, nước, bếp trong nhà định kỳ. Có Hóa Lộc, Lộc Tồn, Thái Dương sáng, Thiên Phủ chiếu thì đỡ nhiều; thêm Địa Không, Địa Kiếp thì càng nên thận trọng.
+**Cần lưu ý:** Nên tích lũy từ từ, cân nhắc kỹ khi đầu tư nhà đất. Mọi giao dịch nên tìm hiểu kỹ pháp lý, có người am hiểu cùng xem giấy tờ. Bảo trì điện, nước, bếp trong nhà định kỳ. Có Hóa Lộc, Lộc Tồn, Thái Dương sáng, Thiên Phủ chiếu thì đỡ nhiều; thêm Địa Không, Địa Kiếp thì càng nên thận trọng.

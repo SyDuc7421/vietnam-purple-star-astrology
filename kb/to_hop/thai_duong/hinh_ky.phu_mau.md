@@ -1,10 +1,11 @@
 ---
 key: to_hop.thai_duong_hinh_ky.phu_mau
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25 (Thái Dương bị Hình Kỵ), tr.86 (Thái Dương hãm ở Phụ Mẫu); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.25: Thái Dương gặp Hình Kỵ sách đoán khắc phụ mẫu hoặc hư mắt.'
+- 'tr.86: Thái Dương ở hãm cung thì cha mất sớm hoặc khắc ly'
 scope: phu_mau
 when:
   all:

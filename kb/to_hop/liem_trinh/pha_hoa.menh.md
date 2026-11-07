@@ -1,11 +1,12 @@
 ---
 key: to_hop.liem_trinh_pha_hoa.menh
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.29 (Liêm Trinh, Phá Quân, Hỏa Tinh ở hãm địa), tr.40 (Phá Quân cùng Liêm Trinh và Hỏa Linh thì vất vả bôn ba), tr.163 (Liêm, Hỏa, Không Kiếp, Phá Quân ở hãm cung); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.29: Liêm Trinh, Phá Quân, Hỏa Tinh ở hãm địa sách đoán bất đắc kỳ tử, tự trầm hoặc tự ải.'
 - 'tr.163: Liêm, Hỏa, Không Kiếp, Phá Quân ở hãm cung sách cũng đoán tự ải.'
+- 'tr.154: Phá Quân, Liêm Trinh gặp Hỏa Tinh thường gặp tai nạn nghề nghiệp nặng'
 scope: menh
 when:
   all:

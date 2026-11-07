@@ -1,8 +1,9 @@
 ---
 key: to_hop.thien_dong_ta_huu_van_xuong.menh
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.28 (Thiên Đồng gặp Tả Hữu, Văn Xương, Thiên Lương thì quý hiển), tr.67 (Thiên Đồng gặp cát tinh phò trợ thì thông minh, việc gì cũng dễ thành); phần còn lại theo thông lệ']
+book_notes: ['tr.28: sách nói riêng cho người tuổi Nhâm, Ất']
 scope: menh
 when:
   all:

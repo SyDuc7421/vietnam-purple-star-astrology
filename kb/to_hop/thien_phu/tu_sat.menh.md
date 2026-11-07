@@ -1,6 +1,6 @@
 ---
 key: to_hop.thien_phu_tu_sat.menh
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.30 (Thiên Phủ chế Kình Đà, hóa Hỏa Linh; gặp Tứ Sát thành cô lập), tr.67 (Hỏa Linh Dương Đà hội tam phương thì đời lận đận); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 book_notes:
@@ -9,15 +9,14 @@ book_notes:
 scope: menh
 when:
   all:
-  - palace_has: thien_phu
+  - {palace_has: thien_phu}
   - any:
-    - palace_has_any: [kinh_duong, da_la]
     - tam_phuong_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
       - tam_phuong_has_all: [hoa_tinh, linh_tinh]
 tests:
-- {expect: true, at: suu, stars: {suu: ['thien_phu:M', da_la]}}
+- {expect: false, at: suu, stars: {suu: ['thien_phu:M', da_la]}, note: Thiên Phủ chế phục được một sát tinh đơn lẻ}
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M', hoa_tinh], mui: [linh_tinh]}, note: Linh Tinh xung chiếu}
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M'], ti: [da_la], mui: [kinh_duong]}, note: Kình Dương, Đà La ở tam phương}
 - {expect: false, at: suu, stars: {suu: ['thien_phu:M', hoa_tinh]}, note: thiếu Linh Tinh}

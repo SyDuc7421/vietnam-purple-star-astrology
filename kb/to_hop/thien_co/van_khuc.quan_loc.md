@@ -1,8 +1,9 @@
 ---
 key: to_hop.thien_co_van_khuc.quan_loc
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.78 (Thiên Cơ nhập miếu ở Quan Lộc hội Văn Khúc làm lương thần); phần còn lại theo thông lệ']
+book_notes: ['tr.78: sách nói Thiên Cơ miếu hội Văn Khúc có thấy Kình Đà, Hỏa Linh mới tốt']
 scope: quan_loc
 when:
   all:

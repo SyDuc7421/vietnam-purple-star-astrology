@@ -2,7 +2,7 @@
 key: to_hop.thai_duong_kinh_da.tat_ach
 version: 1
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26 (Kình Dương, Đà La làm mắt mờ), tr.51 (Kình Đà đồng cung Thái Dương sinh tật ở mắt), tr.90 (Tật Ách: Thái Dương hay đau đầu; thêm sát tinh tổn ở mắt), tr.157 (Thái Dương gặp Kình Dương hay đau ốm dai dẳng), tr.162 (Thái Dương ở Hợi gặp Kình hoặc Kỵ); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26 (Kình Dương, Đà La làm mắt mờ), tr.51 (Kình Đà đồng cung Thái Dương sinh tật ở mắt), tr.90 (Tật Ách: Thái Dương hay đau đầu; cùng Thái Âm thêm Tứ Sát thì tổn ở mắt), tr.157 (Thái Dương gặp Kình Dương hay đau ốm dai dẳng), tr.162 (Thái Dương ở Hợi gặp Kình hoặc Kỵ); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.157: Thái Dương, Thái Âm bị Kình Dương thì sách đoán bệnh tật triền miên.'
 - 'tr.162: Thái Dương ở Hợi gặp Kình Dương hoặc Hóa Kỵ, sách đoán yểu hoặc mù.'

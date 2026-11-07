@@ -1,8 +1,8 @@
 ---
 key: to_hop.thai_duong_hoa_linh.tat_ach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26 (bài ca Thái Dương: tứ sát Kình Đà, Hỏa Linh vây thì đau mắt), tr.90 (Tật Ách: Thái Dương hay đau đầu, thêm sát tinh tổn ở mắt); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26 (bài ca Thái Dương: tứ sát Kình Đà, Hỏa Linh vây thì đau mắt), tr.90 (Tật Ách: Thái Dương hay đau đầu; cùng Thái Âm thêm Tứ Sát thì tổn ở mắt); phần còn lại theo thông lệ']
 scope: tat_ach
 when:
   all:

@@ -1,8 +1,9 @@
 ---
 key: to_hop.liem_trinh_hinh_ky.tat_ach
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.29 (Liêm Trinh gặp Thiên Hình, Hóa Kỵ hay bị chứng xung huyết), tr.150 (Liêm Trinh, Hóa Kỵ ở Tật Ách chủ bệnh tật); phần còn lại theo thông lệ']
+book_notes: ['tr.150: các sao này chủ bệnh tật, yểu chiết']
 scope: tat_ach
 when:
   all:

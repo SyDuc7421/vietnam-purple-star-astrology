@@ -1,6 +1,6 @@
 ---
 key: to_hop.thai_am_thai_duong_tu_sat.tat_ach
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.90 (Thái Âm cùng Thái Dương thêm Kình Đà, Hỏa Linh thì đau mắt; Thái Dương cùng Thái Âm thêm Tứ Sát thì mắt bị thương hoặc mờ); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tat_ach
@@ -13,7 +13,7 @@ tests:
 - {expect: true, at: mui, stars: {mui: ['thai_am:D', 'thai_duong:D'], hoi: ['hoa_tinh:H']}}
 - {expect: false, at: suu, stars: {suu: ['thai_am:V', 'thai_duong:H']}, note: không có sát tinh}
 ---
-**Tính chất:** Thái Dương và Thái Âm là hai sao chủ đôi mắt (Thái Dương mắt trái, Thái Âm mắt phải theo thông lệ). Hai sao đồng cung ở Sửu, Mùi thì một sáng một tối, ánh sáng chia đôi. Thêm Kình Dương, Đà La, Hỏa Tinh hay Linh Tinh thì sách nói rõ: mắt dễ đau, dễ bị tổn thương hoặc nhìn mờ. Càng nhiều sát tinh hội về càng rõ.
+**Tính chất:** Thái Dương và Thái Âm là hai sao chủ đôi mắt (Thái Dương mắt trái, Thái Âm mắt phải theo thông lệ). Hai sao đồng cung ở Sửu, Mùi đều sáng ở mức vừa, không sao nào hãm. Thêm Kình Dương, Đà La, Hỏa Tinh hay Linh Tinh thì sách nói rõ: mắt dễ đau, dễ bị tổn thương hoặc nhìn mờ. Càng nhiều sát tinh hội về càng rõ.
 
 **Biểu hiện:** Mắt là điểm cần giữ nhất: hay mỏi, khô, đỏ, chảy nước khi gió bụi; thị lực giảm sớm, có thể chênh lệch giữa hai mắt. Với Kình Dương, Đà La nên đề phòng va chạm vào vùng mặt, mắt; với Hỏa Tinh, Linh Tinh thì hay nóng mắt, viêm, mất ngủ. Ngoài mắt còn hay nhức đầu, lúc nóng lúc lạnh trong người.
 

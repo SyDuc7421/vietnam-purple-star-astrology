@@ -12,7 +12,7 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
   - Điều kiện rộng hơn lời sách: `tham_lang_khong_kiep.menh`, `tu_vi_pha_quan_kinh_da.menh`, `thien_phu_tu_sat.menh`, `cu_mon_kinh_da.menh`, `thai_am_thai_duong_tu_sat.tat_ach`, `thai_am_thai_duong_xuong_khuc_ta_huu.quan_loc`, `thai_am_thien_co_xuong_khuc.menh`.
   - `thien_phu_quyen_loc.*`: "quyền lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn.
   - `vu_khuc_tham_lang.tai_bach`, `.dien_trach`: chưa loại Hỏa Linh khỏi "không gia ác sát".
-  - `thien_tuong_sat_tinh.phuc_duc`, `that_sat_kinh_hinh.menh`, `thien_co_sat_tinh.tat_ach`, `thien_luong_hoa_da.menh`, `thien_co_xuong_khuc.menh` (chưa tìm lại được câu ở tr.67, tr.148), `thai_duong_xuong_khuc_khoi_viet.tai_bach` ("Bài Tạch" hiểu là Tài Bạch).
+  - `thien_tuong_sat_tinh.phuc_duc`, `that_sat_kinh_hinh.menh`, `thien_co_sat_tinh.tat_ach`, `thien_luong_hoa_da.menh`, `thien_co_xuong_khuc.menh` (câu ở tr.68, tr.147), `thai_duong_xuong_khuc_khoi_viet.tai_bach` ("Bài Tạch" hiểu là Tài Bạch).
 
   - Lô 2026-11-07 (nhóm `chung`): `tuan_triet.huynh_de` ("chim đầu đàn" đọc được hai cách), `loc_ton_sat.tu_tuc`, `loc_ton_sat_hao.no_boc` ("Sát" gồm sao nào; Kình Đà luôn giáp Lộc Tồn nên không tính), `quyen_loc.tu_tuc` ("Quyền Lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn), `khong_kiep.tu_tuc`, `khong_kiep.huynh_de` (một trong hai sao), `khoi_viet_van.tu_tuc` ("Văn tinh").
   - Sách tự mâu thuẫn hoặc phân biệt không rõ lý do (lô 2): `cu_mon_thien_co.phuc_duc`, `thien_dong_cu_mon.phuc_duc`, `tu_vi_pha_quan.phuc_duc`, `tu_vi_pha_quan.phu_mau`, `thien_dong_thien_luong.dien_trach`, `thien_dong_thai_am_ham.phu_mau`, `thien_co_cu_mon_mao.dien_trach`, `thien_co_cu_mon_dau.dien_trach` (Mão, Dậu cùng đắc tính mà sách cho khác nhau).
@@ -51,7 +51,9 @@ Khi viết tiếp: tách theo đắc tính hoặc địa chi khi sách có luậ
 
 Nhiều cặp chỉ xuất hiện ở cung hãm (đo bằng engine): Liêm Tham, Liêm Phá, Đồng Cự H/H; Tử Tham B/H, Vũ Phá B/H, Vũ Sát Đ/H. Câu khen của sách về các cặp này vẫn giữ, nhưng phải nêu đắc tính thật và luật hãm của sao đó. Cơ Âm thì Dần H/H, Thân V/V nên phải tách.
 
-Đã soát toàn bộ 470 entry theo điểm này bằng quét lá số (2026-11-07): chỉ xét sao chủ ghi trong tên entry, lọc các entry có lúc hãm mà thân bài không nhắc (59 entry), đọc phần Tính chất rồi sửa 14 entry khen mà bỏ qua việc sao hãm. Chưa xét: sao thứ hai trong cặp, cách đọc từng entry cũ so với sách, entry không có sao chủ (`chung`).
+Đã soát toàn bộ 470 entry theo điểm này bằng quét lá số (2026-11-07): chỉ xét sao chủ ghi trong tên entry, lọc các entry có lúc hãm mà thân bài không nhắc (59 entry), đọc phần Tính chất rồi sửa 14 entry khen mà bỏ qua việc sao hãm. Chưa xét: sao thứ hai trong cặp, entry không có sao chủ (`chung`).
+
+Đã đối chiếu 260 entry cũ với sách bằng 5 sub-agent (2026-11-07), sửa các lỗi đã kiểm chứng, gộp 2 cặp entry trùng điều kiện. Góp ý mức thấp chưa làm: `pha_quan_loc_ma.menh`, `thien_luong_ta_huu.quan_loc` (`when` rộng hơn câu sách, nên ghi vào `sources`); `pha_quan_tu_sat.menh` ("cung Thân" là Thân của Mệnh); `tham_lang_hoa_linh.menh` ("sách cho" cần điều kiện đắc địa); `thien_tuong_khong_kiep.tat_ach`, `that_sat_hoa_linh.tat_ach` (nêu đủ cung); `thai_duong_xuong_khuc_khoi_viet.tai_bach`, `thien_phu_khong_vong.tai_bach` (cách nới so với sách); `liem_trinh_tu_sat.tai_bach`, `cu_mon_tu_sat.dien_trach` (nói rõ theo độ sáng); `thien_co_hoa_ky.menh` (có thể dùng `hoa_of`); `liem_trinh_van_xuong.menh`.
 
 Ghi chú từ lô Mệnh: Thái Dương luôn cách Thiên Đồng 2 cung nên câu "Lộc chủ Thiên Đồng ngộ Thái Dương" (tr.75) không khớp được theo tam phương, đã bỏ. Văn Xương, Văn Khúc cao nhất là đắc nên "vượng cung" đọc là đắc. Địa Không, Địa Kiếp đắc ở Dần, Thân, Tỵ, Hợi theo engine, còn sách chỉ nói Tỵ, Hợi; chưa có entry cho Dần, Thân.
 

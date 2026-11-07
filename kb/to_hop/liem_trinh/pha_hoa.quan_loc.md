@@ -1,10 +1,11 @@
 ---
 key: to_hop.liem_trinh_pha_hoa.quan_loc
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.154 (Phá Quân, Liêm Trinh gặp Hỏa Tinh thường gặp nạn vì nghề nghiệp), tr.29 (Liêm Trinh, Phá Quân, Hỏa Tinh ở hãm địa); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.154: Phá Quân, Liêm Trinh gặp Hỏa Tinh sách cho là thường chết vì tai nạn nghề nghiệp.'
+- 'tr.29: Liêm Trinh, Phá Quân, Hỏa Tinh ở hãm địa sách đoán bất thiện chung, tự ải'
 scope: quan_loc
 when:
   all:

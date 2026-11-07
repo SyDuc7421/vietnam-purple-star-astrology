@@ -1,8 +1,8 @@
 ---
 key: to_hop.cu_mon_kinh_duong_hoa_linh.menh
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.69 (bài ca Cự Môn: thủ Mệnh gặp Kình Dương, Linh Tinh, Hỏa Tinh thì việc khó thành, tính nóng nảy), tr.151 (Cự, Phá, Kình Dương tính ngang ngược); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.69 (bài ca Cự Môn: thủ Mệnh gặp Kình Dương, Linh Tinh, Hỏa Tinh thì việc khó thành, tính nóng nảy), tr.156 (Cự, Phá, Kình Dương tính ngang ngược); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.156: Cự Môn, Hỏa Tinh, Kình Dương sách đoán chung thân dễ tự tìm cái chết.'
 - 'tr.69: nữ Mệnh gặp thế này sách cho là cô độc (câu theo giới tính, không đưa vào).'

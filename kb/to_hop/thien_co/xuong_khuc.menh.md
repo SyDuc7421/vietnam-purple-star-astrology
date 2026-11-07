@@ -1,8 +1,8 @@
 ---
 key: to_hop.thien_co_xuong_khuc.menh
-version: 2
+version: 3
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23 (Thiên Cơ hội Thiên Lương, Tả Hữu, Xương Khúc làm quan văn thì thanh liêm), tr.157 (Mệnh Xương Khúc, Lộc, Cơ thanh tú khéo léo), tr.160 (Cơ Lương gặp Xương Khúc thì nhanh nhạy), tr.67 và tr.148 (Cơ Nguyệt ở Dần gặp Xương Khúc vẫn kém); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23 (Thiên Cơ hội Thiên Lương, Tả Hữu, Xương Khúc làm quan văn thì thanh liêm), tr.157 (Mệnh Xương Khúc, Lộc, Cơ thanh tú khéo léo), tr.160 (Cơ Lương gặp Xương Khúc thì nhanh nhạy), tr.68 và tr.147 (Cơ Nguyệt ở Dần gặp Xương Khúc vẫn kém); phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: menh
 when:
   all:

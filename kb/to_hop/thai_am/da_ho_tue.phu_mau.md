@@ -1,10 +1,11 @@
 ---
 key: to_hop.thai_am_da_ho_tue.phu_mau
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.166 (phú nôm: Thái Âm hãm bị Đà La, Bạch Hổ, Thái Tuế xung thì lo cho mẹ), tr.86 (Thái Âm là mẹ, hãm thì dễ xa mẹ); phần còn lại theo thông lệ']
 book_notes:
 - 'tr.166: Thái Âm hãm gặp Đà La, Bạch Hổ, Thái Tuế xung sách đoán mẹ mất.'
+- 'tr.86: Thái Âm ở hãm cung thì mẹ mất sớm hoặc ly khắc'
 scope: phu_mau
 when:
   all:

@@ -1,10 +1,11 @@
 ---
 key: to_hop.thai_am_luc_sat.phu_mau
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.86 (Thái Âm ở Phụ Mẫu miếu vượng thì tốt, bị Kình Đà, Linh Hỏa, Không Kiếp thì khắc cha mẹ); phần còn lại theo thông lệ. Điều kiện: ít nhất hai trong sáu sát tinh ở tam phương']
 book_notes:
 - 'tr.86: Thái Âm ở Phụ Mẫu bị Kình Đà, Linh Hỏa, Không Kiếp sách đoán khắc cha mẹ.'
+- 'tr.86: Thái Âm ở hãm cung thì mẹ mất sớm hoặc ly khắc'
 scope: phu_mau
 when:
   all:

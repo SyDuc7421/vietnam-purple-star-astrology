@@ -1,6 +1,6 @@
 ---
 key: to_hop.vu_khuc_tuan_triet.tai_bach
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.80 (Vũ Khúc ở Tài Bạch tối kỵ Không Vong), tr.139 (Vũ Khúc gặp Không Vong kiếm ba tiêu bốn); Không Vong hiểu là Tuần, Triệt theo tr.139; phần còn lại theo thông lệ', 'cách hiểu của tác giả, chờ chuyên gia xác nhận (docs/kb-todo.md)']
 scope: tai_bach
@@ -17,4 +17,4 @@ tests:
 
 **Biểu hiện:** Làm ra tiền không ít nhưng cuối tháng vẫn hụt: chi tiêu vượt thu, khoản bất ngờ cứ xuất hiện, tiền vào tay chưa kịp giữ đã có chỗ phải trả. Kế hoạch tài chính hay bị gián đoạn; đầu tư thường chậm sinh lời hơn dự tính. Tuổi trẻ thường rõ hơn, về sau quen cách quản lý thì đỡ.
 
-**Cần lưu ý:** Nên ghi chép thu chi, đặt phần tiết kiệm tự động trích ngay khi có thu nhập. Hạn chế mua trả góp, cho vay, bảo lãnh. Có Lộc Tồn, Hóa Lộc, Thiên Phủ hội về thì có chỗ bù; gặp thêm Địa Không, Địa Kiếp hay Đại Hao thì hao hụt càng rõ, nên chi tiêu thận trọng hơn.
+**Cần lưu ý:** Nên ghi chép thu chi, đặt phần tiết kiệm tự động trích ngay khi có thu nhập. Hạn chế vay mượn, cho vay, bảo lãnh, cho vay, bảo lãnh. Có Lộc Tồn, Hóa Lộc, Thiên Phủ hội về thì có chỗ bù; gặp thêm Địa Không, Địa Kiếp hay Đại Hao thì hao hụt càng rõ, nên chi tiêu thận trọng hơn.

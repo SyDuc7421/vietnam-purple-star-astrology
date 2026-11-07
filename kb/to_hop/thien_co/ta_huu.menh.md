@@ -1,6 +1,6 @@
 ---
 key: to_hop.thien_co_ta_huu.menh
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23 (Thiên Cơ hội Thiên Lương, Tả Hữu, Xương Khúc: làm văn thanh liêm, làm võ trung thành), tr.72 (bài ca Hữu Bật: Hữu Bật với Thiên Cơ là sao phụ tá, không bị Hỏa Kỵ, Dương Đà thì tài quan hơn người); phần còn lại theo thông lệ']
 scope: menh
@@ -13,7 +13,7 @@ tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_co:M', huu_bat], tuat: [ta_phu]}}
 - {expect: false, at: ngo, stars: {ngo: ['thien_co:M', huu_bat]}, note: thiếu Tả Phù}
 ---
-**Tính chất:** Tả Phù, Hữu Bật là sao trợ lực. Thiên Cơ có mưu, Tả Hữu có người cùng làm: sách cho làm việc văn thì thanh liêm, làm việc võ thì trung thành. Bài ca Hữu Bật cũng xếp Hữu Bật đi với Thiên Cơ vào hàng phụ tá giỏi: nếu không bị Hỏa Tinh, Hóa Kỵ, Kình Dương, Đà La phá thì tiền tài, danh vọng dễ tìm. Khi Thiên Cơ hãm thì mức này giảm.
+**Tính chất:** Tả Phù, Hữu Bật là sao trợ lực. Thiên Cơ có mưu, Tả Hữu có người cùng làm: sách cho làm việc văn thì thanh liêm, làm việc võ thì trung thành. Bài ca Hữu Bật cũng xếp Hữu Bật đi với Thiên Cơ vào hàng phụ tá giỏi: nếu không bị Hỏa Tinh, Hóa Kỵ, Kình Dương, Đà La phá thì tiền tài, danh vọng dễ tìm. Theo thông lệ, khi Thiên Cơ hãm thì mức này giảm.
 
 **Biểu hiện:** Được việc nhờ biết phối hợp: nghĩ ra kế hoạch rồi có người cùng triển khai. Hay được cấp trên tin giao vai tham mưu, cấp phó, quản lý dự án, điều phối. Bạn bè, đồng nghiệp sẵn lòng góp tay, ít khi phải một mình xoay xở. Giữ chữ tín nên thường được giữ lâu ở một nơi.
 

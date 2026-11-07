@@ -1,8 +1,8 @@
 ---
 key: to_hop.tu_vi_thien_phu_ta_huu.dien_trach
-version: 1
+version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20 (Tử Vi ở Điền Trạch cùng Thiên Phủ, Thiên Tướng thêm Lộc và Tả Hữu), tr.88 (Thiên Phủ ở Điền Trạch cùng Tử Vi càng hay); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20 (Tử Vi ở Điền Trạch cùng Thiên Phủ, Thiên Tướng thêm Lộc và Tả Hữu), tr.89 (Thiên Phủ ở Điền Trạch cùng Tử Vi càng hay); phần còn lại theo thông lệ']
 scope: dien_trach
 when:
   all:
