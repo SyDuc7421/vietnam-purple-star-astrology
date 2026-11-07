@@ -91,6 +91,9 @@ export const TO_HOP_LABEL: Record<string, string> = {
   menh_sat: "sát tinh, Mệnh gặp Tứ Sát", tang_ma: "Tang Môn, Thiên Mã", that_sat: "Thất Sát", thien_co: "Thiên Cơ",
   thien_dong: "Thiên Đồng", thien_phu: "Thiên Phủ", tu_vi: "Tử Vi", tuong_quan_loc_ma: "Tướng Quân, Lộc, Mã",
   vu_khuc: "Vũ Khúc",
+  cu_mon_dan: "Cự Môn ở Dần", cu_mon_dau: "Cự Môn ở Dậu", cu_mon_mao: "Cự Môn ở Mão", cu_mon_than: "Cự Môn ở Thân",
+  ham_sat: "hãm, gặp sát tinh", liem_trinh: "Liêm Trinh", nhat_nguyet_tuan_triet: "Thái Dương, Thái Âm, Tuần Triệt",
+  pha_quan: "Phá Quân", thai_am_ham: "Thái Âm hãm", tang_hoa: "Tang Môn, Hỏa Tinh", thien_luong: "Thiên Lương", thien_tuong: "Thiên Tướng",
 };
 
 const CHINH_TINH = [

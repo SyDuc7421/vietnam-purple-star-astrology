@@ -15,6 +15,8 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
   - `thien_tuong_sat_tinh.phuc_duc`, `that_sat_kinh_hinh.menh`, `thien_co_sat_tinh.tat_ach`, `thien_luong_hoa_da.menh`, `thien_co_xuong_khuc.menh` (chưa tìm lại được câu ở tr.67, tr.148), `thai_duong_xuong_khuc_khoi_viet.tai_bach` ("Bài Tạch" hiểu là Tài Bạch).
 
   - Lô 2026-11-07 (nhóm `chung`): `tuan_triet.huynh_de` ("chim đầu đàn" đọc được hai cách), `loc_ton_sat.tu_tuc`, `loc_ton_sat_hao.no_boc` ("Sát" gồm sao nào; Kình Đà luôn giáp Lộc Tồn nên không tính), `quyen_loc.tu_tuc` ("Quyền Lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn), `khong_kiep.tu_tuc`, `khong_kiep.huynh_de` (một trong hai sao), `khoi_viet_van.tu_tuc` ("Văn tinh").
+  - Sách tự mâu thuẫn hoặc phân biệt không rõ lý do (lô 2): `cu_mon_thien_co.phuc_duc`, `thien_dong_cu_mon.phuc_duc`, `tu_vi_pha_quan.phuc_duc`, `tu_vi_pha_quan.phu_mau`, `thien_dong_thien_luong.dien_trach`, `thien_dong_thai_am_ham.phu_mau`, `thien_co_cu_mon_mao.dien_trach`, `thien_co_cu_mon_dau.dien_trach` (Mão, Dậu cùng đắc tính mà sách cho khác nhau).
+  - Cách đọc câu phú (lô 2): `chung_nhat_nguyet_tuan_triet.phu_mau` (đọc nhẹ, xét một trong hai sao), `chung_thien_luong.phu_mau` (thu hẹp: Lương sáng, không Tứ Sát), `chung_tuan_triet.dien_trach`.
 
 ## 2. Modifier cho rule (đã thêm 2026-10-31)
 
@@ -40,6 +42,8 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 
 ## 4. Đào sâu tổ hợp (làm từ 2026-11-07)
 
-Tỉ lệ cung không có tổ hợp nào, quét 60 năm: Nô Bộc 88% → 58%, Tử Tức 98% → 40%, Huynh Đệ 100% → 48%, Tật Ách 72% → 63%. Còn thấp: Phúc Đức 86%, Thiên Di 81%, Điền Trạch 80%, Phụ Mẫu 78%, Phu Thê 76%, Quan Lộc 72%, Tài Bạch 64%, Mệnh 49%.
+Tỉ lệ cung không có tổ hợp nào, quét 60 năm: Tử Tức 98% → 40%, Huynh Đệ 100% → 48%, Điền Trạch 80% → 47%, Phụ Mẫu 78% → 55%, Nô Bộc 88% → 58%, Phúc Đức 86% → 63%, Tật Ách 72% → 63%. Chưa làm: Thiên Di 81%, Phu Thê 76%, Quan Lộc 72%, Tài Bạch 64%, Mệnh 49%. Độ phủ chỉ là số đo có nội dung hay không, không đo được chất lượng; một phần đến từ entry khớp rộng (`tuan_triet` ~31%, `chung_thien_luong` ~18%).
+
+Khi viết tiếp: tách theo đắc tính hoặc địa chi khi sách có luật nền (vd Thái Dương, Thái Âm hãm ở Phụ Mẫu), đừng chỉ thêm entry. Soát cả hai dòng sao của một cặp vì sách hay nói khác nhau, và câu phú nôm cuối mỗi cung.
 
 Công cụ mới trong DSL: `hoa_of` (Hóa của đúng sao gốc), `o_cung` (điều kiện ở cung khác). Nhóm `to_hop/chung/` cho câu sách không gắn với chính tinh nào. Nên đưa đắc/hãm vào `when` khi sách phân biệt.
