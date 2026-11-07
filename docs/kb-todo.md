@@ -51,7 +51,7 @@ Khi viết tiếp: tách theo đắc tính hoặc địa chi khi sách có luậ
 
 Nhiều cặp chỉ xuất hiện ở cung hãm (đo bằng engine): Liêm Tham, Liêm Phá, Đồng Cự H/H; Tử Tham B/H, Vũ Phá B/H, Vũ Sát Đ/H. Câu khen của sách về các cặp này vẫn giữ, nhưng phải nêu đắc tính thật và luật hãm của sao đó. Cơ Âm thì Dần H/H, Thân V/V nên phải tách.
 
-Chưa làm: soát lại 260 entry cũ và hai lô đầu theo điểm này, vì lỗi chỉ mới được bắt có hệ thống ở lô Phu Thê, Quan Lộc.
+Đã soát toàn bộ 470 entry theo điểm này bằng quét lá số (2026-11-07): chỉ xét sao chủ ghi trong tên entry, lọc các entry có lúc hãm mà thân bài không nhắc (59 entry), đọc phần Tính chất rồi sửa 14 entry khen mà bỏ qua việc sao hãm. Chưa xét: sao thứ hai trong cặp, cách đọc từng entry cũ so với sách, entry không có sao chủ (`chung`).
 
 Ghi chú từ lô Mệnh: Thái Dương luôn cách Thiên Đồng 2 cung nên câu "Lộc chủ Thiên Đồng ngộ Thái Dương" (tr.75) không khớp được theo tam phương, đã bỏ. Văn Xương, Văn Khúc cao nhất là đắc nên "vượng cung" đọc là đắc. Địa Không, Địa Kiếp đắc ở Dần, Thân, Tỵ, Hợi theo engine, còn sách chỉ nói Tỵ, Hợi; chưa có entry cho Dần, Thân.
 
