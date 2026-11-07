@@ -85,6 +85,12 @@ export const TO_HOP_LABEL: Record<string, string> = {
   tu_sat: "Tứ Sát", tuan_triet: "Tuần, Triệt", van_khuc: "Văn Khúc", van_xuong: "Văn Xương",
   vu_khuc_tu_sat: "Vũ Khúc, Tứ Sát", xuong_hoac_khuc: "Văn Xương hoặc Văn Khúc", xuong_khuc: "Văn Xương, Văn Khúc",
   xuong_khuc_khoi_viet: "Xương Khúc, Khôi Việt",
+  co_qua: "Cô Thần, Quả Tú", cu_mon: "Cự Môn", dau_quan: "Đẩu Quân", hinh_hao: "Thiên Hình, Hao",
+  hoa_linh_kinh: "Hỏa Tinh, Linh Tinh, Kình Dương", khoi_viet_van: "Khôi Việt, Văn tinh", kinh_hu: "Kình Dương, Thiên Hư",
+  loc_ton_sat: "Lộc Tồn, sát tinh", loc_ton_sat_hao: "Lộc Tồn, sát tinh, Hao", long_phuong: "Long Trì, Phượng Các",
+  menh_sat: "sát tinh, Mệnh gặp Tứ Sát", tang_ma: "Tang Môn, Thiên Mã", that_sat: "Thất Sát", thien_co: "Thiên Cơ",
+  thien_dong: "Thiên Đồng", thien_phu: "Thiên Phủ", tu_vi: "Tử Vi", tuong_quan_loc_ma: "Tướng Quân, Lộc, Mã",
+  vu_khuc: "Vũ Khúc",
 };
 
 const CHINH_TINH = [
@@ -95,6 +101,8 @@ const CHINH_TINH = [
 /** `to_hop.thai_duong_hinh_ky.phu_mau` → "Thái Dương + Thiên Hình, Hóa Kỵ" */
 export function toHopTitle(key: string) {
   const rest = key.replace(/^to_hop\./, "").split(".")[0];
+  // Nhóm `chung`: câu sách không gắn với chính tinh nào
+  if (rest.startsWith("chung_")) return TO_HOP_LABEL[rest.slice(6)] ?? rest;
   const star = CHINH_TINH.find((s) => rest.startsWith(`${s}_`));
   if (!star) return rest;
   const combo = rest.slice(star.length + 1);

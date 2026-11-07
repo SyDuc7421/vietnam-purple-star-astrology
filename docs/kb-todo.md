@@ -12,8 +12,9 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
   - Điều kiện rộng hơn lời sách: `tham_lang_khong_kiep.menh`, `tu_vi_pha_quan_kinh_da.menh`, `thien_phu_tu_sat.menh`, `cu_mon_kinh_da.menh`, `thai_am_thai_duong_tu_sat.tat_ach`, `thai_am_thai_duong_xuong_khuc_ta_huu.quan_loc`, `thai_am_thien_co_xuong_khuc.menh`.
   - `thien_phu_quyen_loc.*`: "quyền lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn.
   - `vu_khuc_tham_lang.tai_bach`, `.dien_trach`: chưa loại Hỏa Linh khỏi "không gia ác sát".
-  - `vu_khuc_hoa_quyen.menh`, `thai_duong_hoa_loc.thien_di`: DSL không biết Hóa thuộc sao nào.
   - `thien_tuong_sat_tinh.phuc_duc`, `that_sat_kinh_hinh.menh`, `thien_co_sat_tinh.tat_ach`, `thien_luong_hoa_da.menh`, `thien_co_xuong_khuc.menh` (chưa tìm lại được câu ở tr.67, tr.148), `thai_duong_xuong_khuc_khoi_viet.tai_bach` ("Bài Tạch" hiểu là Tài Bạch).
+
+  - Lô 2026-11-07 (nhóm `chung`): `tuan_triet.huynh_de` ("chim đầu đàn" đọc được hai cách), `loc_ton_sat.tu_tuc`, `loc_ton_sat_hao.no_boc` ("Sát" gồm sao nào; Kình Đà luôn giáp Lộc Tồn nên không tính), `quyen_loc.tu_tuc` ("Quyền Lộc" hiểu là ≥ 2 trong Hóa Quyền, Hóa Lộc, Lộc Tồn), `khong_kiep.tu_tuc`, `khong_kiep.huynh_de` (một trong hai sao), `khoi_viet_van.tu_tuc` ("Văn tinh").
 
 ## 2. Modifier cho rule (đã thêm 2026-10-31)
 
@@ -33,4 +34,12 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 ## 3. Khác
 
 - Chưa chạy thử với model thật (AI3 trong `docs/open-questions.md`): chưa đo độ dài, chi phí sau khi bỏ giới hạn.
-- Quy tắc hình học khi viết to_hop mới: Kình Dương, Đà La không bao giờ có một sao trong cung mà sao kia ở tam phương (cả hai cùng chiếu về thì được); luôn quét lá số thật để không có điều kiện không bao giờ khớp.
+- Quy tắc hình học khi viết to_hop mới: Kình Dương, Đà La không bao giờ có một sao trong cung mà sao kia ở tam phương (cả hai cùng chiếu về thì được); luôn quét lá số thật để không có điều kiện không bao giờ khớp. Quét đủ 60 năm: mẫu 10 năm chỉ có 10 can chi nên báo nhầm entry không khớp.
+- Kình Dương, Đà La luôn giáp Lộc Tồn trên mọi lá số, không bao giờ đồng cung hay vào tam phương của nó: điều kiện `giap` với Lộc Tồn luôn đúng, không phân biệt được gì.
+- Tag đắc tính trong `tests` không được kiểm (test dựng lá số tay), nên đối chiếu với engine khi viết entry mới.
+
+## 4. Đào sâu tổ hợp (làm từ 2026-11-07)
+
+Tỉ lệ cung không có tổ hợp nào, quét 60 năm: Nô Bộc 88% → 58%, Tử Tức 98% → 40%, Huynh Đệ 100% → 48%, Tật Ách 72% → 63%. Còn thấp: Phúc Đức 86%, Thiên Di 81%, Điền Trạch 80%, Phụ Mẫu 78%, Phu Thê 76%, Quan Lộc 72%, Tài Bạch 64%, Mệnh 49%.
+
+Công cụ mới trong DSL: `hoa_of` (Hóa của đúng sao gốc), `o_cung` (điều kiện ở cung khác). Nhóm `to_hop/chung/` cho câu sách không gắn với chính tinh nào. Nên đưa đắc/hãm vào `when` khi sách phân biệt.

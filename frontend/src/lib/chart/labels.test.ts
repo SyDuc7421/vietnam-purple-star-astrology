@@ -65,6 +65,10 @@ describe("tên tổ hợp sao (kb/to_hop)", () => {
     for (const key of keys) expect(toHopTitle(key), key).not.toMatch(/_/);
   });
 
+  it("nhóm chung không có sao chủ", () => {
+    expect(toHopTitle("to_hop.chung_khong_kiep.huynh_de")).toBe("Địa Không, Địa Kiếp");
+  });
+
   it("ghép sao chủ với tổ hợp", () => {
     expect(toHopTitle("to_hop.thai_duong_hinh_ky.phu_mau")).toBe("Thái Dương + Thiên Hình, Hóa Kỵ");
   });
