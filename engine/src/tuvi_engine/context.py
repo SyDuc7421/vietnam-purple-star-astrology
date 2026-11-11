@@ -182,6 +182,8 @@ def build_context(chart: dict, section: str) -> dict:
         keys += [f"sao.{star}" for _, _, star in phu]
 
     kb = [{"key": k, "body": entries[k]["body"]} for k in dict.fromkeys(keys) if k in entries]
+    # Key được xếp mà KB chưa có entry: để tools/scan_context.py tìm chỗ thiếu; prompt không dùng
+    kb_missing = [k for k in dict.fromkeys(keys) if k not in entries]
 
     # Glossary: đủ cho validator (lexicon), kèm gloss cho các thuật ngữ có trong context (prompt)
     glossary = load_glossary()
@@ -214,6 +216,7 @@ def build_context(chart: dict, section: str) -> dict:
         "facts": facts,
         "matches": matches,
         "kb": kb,
+        "kb_missing": kb_missing,
         "verses": [v for b in branches if by_branch[b]["name"] in deep for v in match_phu(chart, by_branch[b]["name"])],
         "glossary": [g for g in glossary if g["id"] in mentioned],
         "lexicon": [
