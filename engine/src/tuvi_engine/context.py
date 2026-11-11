@@ -1,6 +1,8 @@
 """Context assembly cho luận giải AI (SPEC §7.2): Chart → facts + cách cục + KB + glossary theo section.
 
-Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien.
+Section (SPEC §7.3): tong_quan · cung.<cung> · dai_han_hien_tai · luu_nien · chu_de.<chủ đề>.
+Chuyên đề (chu_de.*) gom nhiều cung: cung chính đứng đầu TOPICS, các cung còn lại luận liên kết; fact tổng hợp, cách cục,
+tổ hợp, câu phú lấy cho mọi cung của chuyên đề; kèm fact hạn hiện tại để gắn chủ đề với giai đoạn.
 KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > tổ hợp sao tại cung > cách cục > Tứ Hóa >
 chính tinh các cung tam phương > tổ hợp các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
@@ -24,6 +26,12 @@ PALACES = (
     "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
 )
 HOA = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
+# Chuyên đề xuyên cung (cách các bài luận trả phí chia chương): cung chính trước, rồi các cung chức năng của chủ đề
+TOPICS = {
+    "su_nghiep_tai_chinh": ("quan_loc", "tai_bach", "menh", "thien_di", "no_boc"),
+    "tinh_duyen_gia_dao": ("phu_the", "tu_tuc", "phuc_duc", "dien_trach", "menh"),
+    "suc_khoe": ("tat_ach", "menh", "phuc_duc"),
+}
 # Thứ tự ưu tiên nhóm phụ tinh khi nạp KB; tu_hoa đã có KB riêng theo cung
 PHU_GROUP_RANK = {"luc_sat": 0, "luc_cat": 0, "loc_ma": 0, "dao_hoa": 1, "hinh_hao": 1, "cat_phu": 2, "khac": 3}
 
@@ -43,6 +51,10 @@ def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]
         name = section.removeprefix("cung.")
         b = next(p["branch"] for p in chart["palaces"] if p["name"] == name)
         return b, [b, *tam_phuong_branches(b)]
+    if section.startswith("chu_de."):
+        by_name = {p["name"]: p["branch"] for p in chart["palaces"]}
+        branches = [by_name[n] for n in TOPICS[section.removeprefix("chu_de.")]]
+        return branches[0], branches
     fid = "f.han.dai_han_hien_tai" if section == "dai_han_hien_tai" else "f.han.tieu_han"
     han = next((f for f in facts if f["id"] == fid), None)
     if han is None:
@@ -57,24 +69,27 @@ def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]
 
 
 def build_context(chart: dict, section: str) -> dict:
-    if section not in SECTIONS and section.removeprefix("cung.") not in PALACES:
+    if section not in SECTIONS and section.removeprefix("cung.") not in PALACES and section.removeprefix("chu_de.") not in TOPICS:
         raise ValueError(f"INVALID_SECTION: Section không hợp lệ: {section}")
+    topic = section.startswith("chu_de.")
     all_facts = build_facts(chart)["facts"]
     rules = match_rules(chart)
     by_branch = {p["branch"]: p for p in chart["palaces"]}
     focus, branches = _focus(chart, all_facts, section)
     focus_palace = by_branch[focus]["name"]
     names = {by_branch[b]["name"] for b in branches}
+    # Cung được lấy fact tổng hợp, cách cục, câu phú: chuyên đề lấy mọi cung của nó, section khác chỉ cung trọng tâm
+    deep = names if topic else {focus_palace}
     luu = section == "luu_nien"
 
     def keep(f: dict) -> bool:
         if f["type"] == "star_in_palace":
             return f["palace"] in names and (not f["luu"] or luu)
         if f["type"] in ("tam_phuong", "sat_tinh_hoi", "giap_cung", "vcd", "tuan_triet", "phu_tinh"):
-            return f["palace"] == focus_palace or (f["type"] == "tuan_triet" and f["palace"] in names)
+            return f["palace"] in deep or (f["type"] == "tuan_triet" and f["palace"] in names)
         if f["type"] == "han":
-            # Đại hạn: chỉ fact đại hạn. Lưu niên: cả đại hạn (bối cảnh) lẫn tiểu hạn.
-            return section == "luu_nien" or (section == "dai_han_hien_tai" and f["id"] == "f.han.dai_han_hien_tai")
+            # Đại hạn: chỉ fact đại hạn. Lưu niên, chuyên đề: cả đại hạn (bối cảnh) lẫn tiểu hạn.
+            return luu or topic or (section == "dai_han_hien_tai" and f["id"] == "f.han.dai_han_hien_tai")
         if f["type"] == "luu_tu_hoa":
             return luu
         return f["type"] in ("tu_hoa", "than_cu")
@@ -83,7 +98,7 @@ def build_context(chart: dict, section: str) -> dict:
     # Lưu niên: thêm sao lưu ở mọi cung (Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Tứ Hóa…)
     if luu:
         facts += [f for f in all_facts if f["type"] == "star_in_palace" and f["luu"] and f not in facts]
-    matches = [m for m in rules["matches"] if m["palace"] == focus_palace]
+    matches = [m for m in rules["matches"] if m["palace"] in deep]
 
     # KB theo thứ tự ưu tiên
     entries, kb_version = load_kb()
@@ -126,6 +141,8 @@ def build_context(chart: dict, section: str) -> dict:
         # Sao vào hạn (bài nhập hạn ca): chính tinh trước, rồi sao khác ở cung hạn
         keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
     keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
+    if topic:
+        keys += [f"cung.{by_branch[b]['name']}" for b in branches[1:]]
     # KB thông lệ: nghề nghiệp theo chính tinh tam hợp Mệnh–Tài–Quan; vùng cơ thể theo mọi sao ở Tật Ách
     if focus_palace == "quan_loc":
         tam_hop = [focus, *tam_phuong_branches(focus)[:2]]
@@ -177,7 +194,8 @@ def build_context(chart: dict, section: str) -> dict:
         "facts": facts,
         "matches": matches,
         "kb": kb,
-        "verses": match_phu(chart, focus_palace) if section not in ("dai_han_hien_tai", "luu_nien") else [],
+        "verses": [v for b in branches if by_branch[b]["name"] in deep for v in match_phu(chart, by_branch[b]["name"])]
+        if section not in ("dai_han_hien_tai", "luu_nien") else [],
         "glossary": [g for g in glossary if g["id"] in mentioned],
         "lexicon": [
             {k: g[k] for k in ("id", "kind", "label", "aliases", "forbidden_literal")} for g in glossary

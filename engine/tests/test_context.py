@@ -142,3 +142,37 @@ def test_luu_nien_co_boi_canh_dai_han_va_luu_tu_hoa(chart):
         types = {f["type"] for f in build_context(chart, section)["facts"]}
         assert not types & {"han", "luu_tu_hoa"}
     assert not any(f["type"] == "luu_tu_hoa" for f in build_context(chart, "dai_han_hien_tai")["facts"])
+
+
+@pytest.mark.parametrize(
+    "topic, focus, palaces",
+    [
+        ("su_nghiep_tai_chinh", "quan_loc", {"quan_loc", "tai_bach", "menh", "thien_di", "no_boc"}),
+        ("tinh_duyen_gia_dao", "phu_the", {"phu_the", "tu_tuc", "phuc_duc", "dien_trach", "menh"}),
+        ("suc_khoe", "tat_ach", {"tat_ach", "menh", "phuc_duc"}),
+    ],
+)
+def test_chu_de_gom_nhieu_cung(chart, topic, focus, palaces):
+    ctx = build_context(chart, f"chu_de.{topic}")
+    assert ctx["focus"]["palace"] == focus
+    stars = {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"}
+    assert stars == palaces
+    # Fact tổng hợp (tam phương, phụ tinh…) và cách cục, câu phú cho mọi cung của chuyên đề, không chỉ cung chính
+    assert {f["palace"] for f in ctx["facts"] if f["type"] == "phu_tinh"} == palaces
+    assert {m["palace"] for m in ctx["matches"]} <= palaces
+    keys = [e["key"] for e in ctx["kb"]]
+    for p in palaces:
+        assert f"cung.{p}" in keys
+    # Hạn hiện tại đi kèm để gắn chủ đề với giai đoạn
+    assert {"f.han.dai_han_hien_tai", "f.han.tieu_han"} <= {f["id"] for f in ctx["facts"]}
+    assert not any(f["type"] == "luu_tu_hoa" for f in ctx["facts"])
+    assert len({v["id"] for v in ctx["verses"]}) == len(ctx["verses"])
+
+
+def test_chu_de_kb_thong_le(chart):
+    keys = [e["key"] for e in build_context(chart, "chu_de.su_nghiep_tai_chinh")["kb"]]
+    assert any(k.startswith("nghe.") for k in keys)
+    keys = [e["key"] for e in build_context(chart, "chu_de.suc_khoe")["kb"]]
+    assert any(k.startswith("than_the.") for k in keys)
+    with pytest.raises(ValueError, match="INVALID_SECTION"):
+        build_context(chart, "chu_de.khac")

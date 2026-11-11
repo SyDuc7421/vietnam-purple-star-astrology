@@ -29,10 +29,11 @@ Việt Nam (đọc trang chủ, không mua): tuvidaiviet.com, xem-tuvi.com, xtuv
 - `context.py`: `luu_nien` mang cả đại hạn (fact, chính tinh cung đại hạn, KB `dai_han.<cung>`) và Lưu Tứ Hóa + KB `hoa_<x>.<cung>`.
 - Prompt p11: thứ tự nặng nhẹ giữa các tầng, bốn kiểu mâu thuẫn, không cộng trừ sao, ba loại kết luận, mức chắc theo số căn cứ, khối "Luận hạn", đoạn "Tổng kết" theo khung điểm mạnh / cần quản trị / chưa đủ căn cứ.
 - `kb/han/huong_dan.md` v4 theo cùng thứ tự.
+- Section chuyên đề `chu_de.<su_nghiep_tai_chinh|tinh_duyen_gia_dao|suc_khoe>` (`context.TOPICS`): gom cung chính và cung chức năng, fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung, kèm hạn hiện tại; prompt p12 luận theo câu hỏi của chủ đề; nút gọi theo yêu cầu trong `interpretation.tsx`. Kích thước context ngang `tong_quan` (≈ 11–24k ký tự KB).
 
 ## 5. Chưa làm, theo thứ tự nên làm
 
-1. **Section chuyên đề** (`chu_de.su_nghiep_tai_chinh`: Quan Lộc, Tài Bạch, Mệnh, Thiên Di, Nô Bộc; `chu_de.tinh_duyen_gia_dao`: Phu Thê, Tử Tức, Phúc Đức, Điền Trạch; `chu_de.suc_khoe`: Tật Ách, Mệnh, Phúc Đức). Cần context đa cung, brief riêng, nút ở `interpretation.tsx`. Là sản phẩm chính của mọi trang trả phí.
+1. ~~Section chuyên đề~~ (đã làm, xem mục 4).
 2. **Lưu nguyệt**: engine chưa an sao theo tháng; cần quyết trường phái (khởi lưu nguyệt từ cung tiểu hạn theo tháng sinh, giờ sinh).
 3. **Hỏi thêm một câu** về lá số: dùng mẫu B của OUTPUT_CONTRACT (kết luận tạm, cấu trúc, dấu hiệu ủng hộ, phản chứng, ba kịch bản, điều cần kiểm chứng). Phase 2 chat tự do trong SPEC.
 4. **Tứ Hóa đại hạn** theo can cung đại hạn (`palaces[].stem` đã có): Bắc phái dùng nhiều, Nam phái Việt không thống nhất, nên chưa thêm. Nếu thêm thì làm như Lưu Tứ Hóa (fact, không vào Chart).

@@ -38,7 +38,7 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 
 ## 3. Khác
 
-- Luận hạn và prompt theo khảo sát engine trả phí: `docs/research/2026-11-12-engine-luan-giai-co-phi.md` (đã làm mục 4, việc còn lại mục 5: section chuyên đề, lưu nguyệt, hỏi thêm câu, Tứ Hóa đại hạn).
+- Luận hạn và prompt theo khảo sát engine trả phí: `docs/research/2026-11-12-engine-luan-giai-co-phi.md` (đã làm mục 4 kể cả section chuyên đề, việc còn lại mục 5: lưu nguyệt, hỏi thêm câu, Tứ Hóa đại hạn, nghiệm lý).
 
 - Chưa chạy thử với model thật (AI3 trong `docs/open-questions.md`): chưa đo độ dài, chi phí sau khi bỏ giới hạn.
 - Quy tắc hình học khi viết to_hop mới: Kình Dương, Đà La không bao giờ có một sao trong cung mà sao kia ở tam phương (cả hai cùng chiếu về thì được); luôn quét lá số thật để không có điều kiện không bao giờ khớp. Quét đủ 60 năm: mẫu 10 năm chỉ có 10 can chi nên báo nhầm entry không khớp.

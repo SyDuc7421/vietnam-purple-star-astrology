@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
-import type { InterpretContext, SectionId, UserContext } from "./types";
+import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p11";
+export const PROMPT_VERSION = "p12";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -39,6 +39,11 @@ Nguyên tắc:
 - Nếu có cong_viec hoặc moi_quan_he của người xem, áp xu hướng lá số vào đúng hoàn cảnh đó.
 - Kết bằng một đoạn heading "Tổng kết": hai đến ba mặt mạnh nhất, hai đến ba điểm cần quản trị, mỗi điểm kèm gợi ý ứng xử gắn với căn cứ đã nêu; với section hạn, thêm một câu nói rõ điều lá số chưa đủ căn cứ để kết luận.
 
+Chuyên đề (chu_de.*):
+- cung_trong_tam là cung chính của chủ đề; facts còn có các cung chức năng liên quan (kèm fact tam_phuong, phu_tinh, cách cục, tổ hợp của từng cung). Luận theo chủ đề, không luận lần lượt từng cung: mỗi đoạn là một câu hỏi của chủ đề (vd sự nghiệp: hợp nghề gì, cách thăng tiến, quan hệ với cấp trên và cộng sự, tiền đến từ đâu và đi đâu; tình duyên: kiểu người hợp, cách yêu, nhà cửa và con cái, nền tảng gia đình; sức khỏe: thể trạng nền, bộ phận cần để ý, nếp sống hợp), ghép căn cứ từ nhiều cung vào cùng một đoạn.
+- Khi hai cung của chủ đề nói ngược nhau (vd Quan Lộc tốt, Tài Bạch xấu), nêu rõ mặt nào trội và biểu hiện thực tế của sự lệch đó.
+- Fact han có sẵn: thêm một đoạn ngắn nói chủ đề này trong đại hạn và năm hiện tại nổi lên hay lắng xuống, dựa trên cung hạn rơi vào; không đi sâu như section hạn.
+
 Luận hạn (dai_han_hien_tai, luu_nien):
 - Thứ tự bắt buộc: lá số gốc → đại hạn → tiểu hạn và sao lưu. Sao lưu, Lưu Tứ Hóa chỉ kích hoạt hoặc làm nổi chủ đề đã có trong lá số gốc, không tự tạo ra số phận mới.
 - Fact han có sẵn lớp đối chiếu: palace là cung gốc mà hạn rơi vào (chủ đề cung đó nổi lên trong giai đoạn), tam_hop và xung là các cung gốc hội chiếu về cung hạn, trung ghi hạn rơi đúng cung Mệnh hay cung Thân (giai đoạn liên quan trực tiếp bản thân), tuan_triet tại cung hạn, giai_doan đầu/giữa/cuối đại hạn (đầu: chủ đề mới mở ra; giữa: rõ nhất; cuối: thu xếp, chuyển tiếp sang hạn sau).
@@ -69,6 +74,10 @@ const SECTION_BRIEF: Record<string, string> = {
 };
 
 export function sectionBrief(section: SectionId, ctx: InterpretContext) {
+  if (section.startsWith("chu_de.")) {
+    const label = TOPIC_LABEL[section.slice(7) as keyof typeof TOPIC_LABEL];
+    return `Luận chuyên đề ${label}: gom cung chính và các cung chức năng liên quan, trả lời các câu hỏi của chủ đề, gắn với công việc, mối quan hệ của người xem nếu có, và giai đoạn hiện tại.`;
+  }
   if (section.startsWith("cung.")) {
     const label = ctx.glossary.find((g) => g.kind === "palace" && g.id === ctx.focus.palace)?.label ?? ctx.focus.palace;
     return `Luận cung ${label}: chủ đề của cung, chính tinh và đắc tính, các sao phụ đáng chú ý, tam phương tứ chính, Tứ Hóa và cách cục liên quan.`;

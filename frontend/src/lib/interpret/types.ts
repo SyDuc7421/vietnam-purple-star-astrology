@@ -6,12 +6,23 @@ export const PALACE_IDS = [
   "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
   "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
 ] as const;
-export type SectionId = (typeof FIXED_SECTIONS)[number] | `cung.${(typeof PALACE_IDS)[number]}`;
+// Chuyên đề xuyên cung (engine context.TOPICS)
+export const TOPIC_IDS = ["su_nghiep_tai_chinh", "tinh_duyen_gia_dao", "suc_khoe"] as const;
+export const TOPIC_LABEL: Record<(typeof TOPIC_IDS)[number], string> = {
+  su_nghiep_tai_chinh: "Sự nghiệp và tiền bạc",
+  tinh_duyen_gia_dao: "Tình duyên và gia đạo",
+  suc_khoe: "Sức khỏe",
+};
+export type SectionId =
+  | (typeof FIXED_SECTIONS)[number]
+  | `cung.${(typeof PALACE_IDS)[number]}`
+  | `chu_de.${(typeof TOPIC_IDS)[number]}`;
 
 export const isSectionId = (s: unknown): s is SectionId =>
   typeof s === "string" &&
   ((FIXED_SECTIONS as readonly string[]).includes(s) ||
-    (s.startsWith("cung.") && (PALACE_IDS as readonly string[]).includes(s.slice(5))));
+    (s.startsWith("cung.") && (PALACE_IDS as readonly string[]).includes(s.slice(5))) ||
+    (s.startsWith("chu_de.") && (TOPIC_IDS as readonly string[]).includes(s.slice(7))));
 
 export type Fact = { id: string; type: string } & Record<string, unknown>;
 export type GlossaryTerm = { id: string; kind: string; label: string; aliases: string[]; gloss: string; forbidden_literal: string[] };

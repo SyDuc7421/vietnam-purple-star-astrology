@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildUserPrompt } from "./prompt";
+import { buildUserPrompt, sectionBrief } from "./prompt";
+import { isSectionId } from "./types";
 import type { InterpretContext } from "./types";
 
 describe("buildUserPrompt", () => {
@@ -40,5 +41,12 @@ describe("buildUserPrompt", () => {
     });
     expect(data.co_thu).toEqual([{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", gloss: "…" }]);
     expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu", nhom: "chính tinh" });
+  });
+
+  it("section chuyên đề hợp lệ và có brief theo chủ đề", () => {
+    expect(isSectionId("chu_de.suc_khoe")).toBe(true);
+    expect(isSectionId("chu_de.khac")).toBe(false);
+    const ctx = { focus: { palace: "tat_ach" }, glossary: [] } as unknown as InterpretContext;
+    expect(sectionBrief("chu_de.suc_khoe", ctx)).toMatch(/^Luận chuyên đề Sức khỏe/);
   });
 });

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInterpretation } from "@/hooks/use-interpretation";
 import { paragraphEvidence } from "@/lib/interpret/evidence";
-import type { SectionId } from "@/lib/interpret/types";
+import { TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
 
 const SOURCE_NOTE = {
   ai: "Luận giải do AI viết dựa trên dữ kiện lá số, đã qua kiểm tra tự động.",
@@ -135,12 +135,26 @@ export function ChartInterpretation({
           Luận giải tổng quan
         </Button>
       ) : (
-        sections.map((s) => (
-          <div key={s.id} className="space-y-3 border-t border-wood pt-5 first:border-t-0 first:pt-0">
-            <h3 className="font-serif text-lg font-semibold">{s.title}</h3>
-            <InterpretationBlock input={input} section={s.id} autoStart onSelectPalace={onSelectPalace} />
-          </div>
-        ))
+        <>
+          {sections.map((s) => (
+            <div key={s.id} className="space-y-3 border-t border-wood pt-5 first:border-t-0 first:pt-0">
+              <h3 className="font-serif text-lg font-semibold">{s.title}</h3>
+              <InterpretationBlock input={input} section={s.id} autoStart onSelectPalace={onSelectPalace} />
+            </div>
+          ))}
+          {/* Chuyên đề xuyên cung (SPEC §7.3): gọi theo yêu cầu, mỗi chuyên đề một lần gọi AI */}
+          {TOPIC_IDS.map((t) => (
+            <div key={t} className="space-y-3 border-t border-wood pt-5">
+              <h3 className="font-serif text-lg font-semibold">{TOPIC_LABEL[t]}</h3>
+              <InterpretationBlock
+                input={input}
+                section={`chu_de.${t}`}
+                startLabel={`Luận chuyên đề ${TOPIC_LABEL[t].toLowerCase()}`}
+                onSelectPalace={onSelectPalace}
+              />
+            </div>
+          ))}
+        </>
       )}
     </section>
   );

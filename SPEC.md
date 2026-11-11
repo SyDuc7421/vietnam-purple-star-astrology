@@ -382,7 +382,8 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 | `tong_quan` | Bản mệnh, khí chất, điểm nổi bật của lá số | Mệnh, Thân, tam phương Mệnh, cách cục |
 | `cung.{palace}` | Luận 1 cung (on-demand khi click) | star_in_palace, tam phương, Tứ Hóa, Tuần/Triệt |
 | `dai_han_hien_tai` | Đại hạn đang chạy (10 năm) | han, cung đại hạn + tam phương |
-| `luu_nien` | Năm xem (`view_year`) | tiểu hạn, sao lưu niên, Tứ Hóa năm |
+| `luu_nien` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
+| `chu_de.{topic}` | Chuyên đề xuyên cung (on-demand): `su_nghiep_tai_chinh`, `tinh_duyen_gia_dao`, `suc_khoe` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
 
 ### 7.4 Prompt & output contract
 - System prompt cố định theo `prompt_version`: vai trò, giọng văn (tiếng Việt, rõ ràng, không hù dọa, không phán định mệnh tuyệt đối; lời khuyên chỉ ở dạng gợi ý gắn với xu hướng lá số, không đụng sinh mạng và quyết định lớn — chi tiết ở `kb/README.md` mục "Lời khuyên"), **chỉ được dùng facts/rules/KB được cung cấp**.
