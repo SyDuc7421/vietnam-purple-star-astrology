@@ -3,21 +3,27 @@ import { fetchContext } from "@/lib/chart/engine";
 import { parseChartQuery } from "@/lib/chart/input";
 import { defaultDeps, interpretSection } from "@/lib/interpret/interpret";
 import { allowCall } from "@/lib/interpret/rate-limit";
-import { isSectionId, type InterpretEvent } from "@/lib/interpret/types";
+import { isSectionId, MAX_QUESTION_LENGTH, type InterpretEvent } from "@/lib/interpret/types";
 
 // POST /api/interpret { input, section, user_context? } → SSE (SPEC §8)
 // input = query string của /la-so (name, dob, hour, gender, region, ty_muon)
 export async function POST(request: NextRequest) {
-  const body = (await request.json().catch(() => null)) as { input?: string; section?: unknown; user_context?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { input?: string; section?: unknown; cau_hoi?: unknown } | null;
   const query = typeof body?.input === "string" ? parseChartQuery(new URLSearchParams(body.input)) : null;
-  if (!query || !isSectionId(body?.section)) {
+  // Câu hỏi tự do chỉ dùng cho section "hoi"; cắt độ dài, bỏ khoảng trắng thừa
+  const cauHoi = typeof body?.cau_hoi === "string" ? body.cau_hoi.replace(/\s+/g, " ").trim().slice(0, MAX_QUESTION_LENGTH) : "";
+  if (!query || !isSectionId(body?.section) || (body.section === "hoi") !== Boolean(cauHoi)) {
     return Response.json({ error: { code: "INVALID_INPUT", message: "Thiếu hoặc sai thông tin luận giải." } }, { status: 400 });
   }
   const ctx = await fetchContext(query, body.section);
   if (!ctx.ok) return Response.json({ error: ctx.error }, { status: ctx.status });
 
   // Công việc, mối quan hệ lấy từ URL lá số (SPEC §7.2); không gửi họ tên cho model
-  const user = { ...(query.cong_viec && { cong_viec: query.cong_viec.slice(0, 120) }), ...(query.moi_quan_he && { moi_quan_he: query.moi_quan_he }) };
+  const user = {
+    ...(query.cong_viec && { cong_viec: query.cong_viec.slice(0, 120) }),
+    ...(query.moi_quan_he && { moi_quan_he: query.moi_quan_he }),
+    ...(cauHoi && { cau_hoi: cauHoi }),
+  };
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   const events = interpretSection(ctx.data, user, defaultDeps(() => allowCall(ip)));
 

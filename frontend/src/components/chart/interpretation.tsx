@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInterpretation } from "@/hooks/use-interpretation";
 import { paragraphEvidence } from "@/lib/interpret/evidence";
-import { TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
+import { Textarea } from "@/components/ui/textarea";
+import { MAX_QUESTION_LENGTH, TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
 
 const SOURCE_NOTE = {
   ai: "Luận giải do AI viết dựa trên dữ kiện lá số, đã qua kiểm tra tự động.",
@@ -20,17 +21,19 @@ const SOURCE_NOTE = {
 export function InterpretationBlock({
   input,
   section,
+  cauHoi,
   startLabel,
   autoStart,
   onSelectPalace,
 }: {
   input: string;
   section: SectionId;
+  cauHoi?: string;
   startLabel?: string;
   autoStart?: boolean;
   onSelectPalace?: (palace: string) => void;
 }) {
-  const { state, start } = useInterpretation(input, section);
+  const { state, start } = useInterpretation(input, section, cauHoi);
 
   useEffect(() => {
     if (autoStart) void start();
@@ -120,6 +123,8 @@ export function ChartInterpretation({
   onSelectPalace: (palace: string) => void;
 }) {
   const [started, setStarted] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [question, setQuestion] = useState<string | null>(null);
   const sections: { id: SectionId; title: string }[] = [
     { id: "tong_quan", title: "Tổng quan" },
     { id: "dai_han_hien_tai", title: "Đại hạn hiện tại" },
@@ -158,6 +163,34 @@ export function ChartInterpretation({
               />
             </div>
           ))}
+          {/* Hỏi thêm một câu về lá số (section "hoi"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi */}
+          <form
+            className="space-y-3 border-t border-wood pt-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = draft.replace(/\s+/g, " ").trim();
+              if (q) setQuestion(q);
+            }}
+          >
+            <h3 className="font-serif text-lg font-semibold">Hỏi thêm về lá số</h3>
+            <Textarea
+              value={draft}
+              maxLength={MAX_QUESTION_LENGTH}
+              rows={2}
+              placeholder="Ví dụ: Năm nay có nên đổi việc? Chuyện tình cảm sắp tới ra sao?"
+              onChange={(e) => setDraft(e.target.value)}
+            />
+            <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={!draft.trim()}>
+              <SparklesIcon />
+              Hỏi
+            </Button>
+            {question && (
+              <div className="space-y-3 pt-2">
+                <p className="font-medium">Câu hỏi: {question}</p>
+                <InterpretationBlock key={question} input={input} section="hoi" cauHoi={question} autoStart onSelectPalace={onSelectPalace} />
+              </div>
+            )}
+          </form>
         </>
       )}
     </section>

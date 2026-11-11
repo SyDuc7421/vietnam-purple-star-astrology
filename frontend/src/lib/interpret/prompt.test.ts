@@ -43,6 +43,13 @@ describe("buildUserPrompt", () => {
     expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu", nhom: "chính tinh" });
   });
 
+  it("câu hỏi của người xem đi vào nguoi_xem.cau_hoi", () => {
+    const ctx = { section: "hoi", focus: { palace: "menh" }, subject: { gender: "female", age: 30, view_year: 2026 }, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
+    const data = JSON.parse(buildUserPrompt(ctx, { cau_hoi: "Năm nay có nên đổi việc?" }));
+    expect(data.nguoi_xem.cau_hoi).toBe("Năm nay có nên đổi việc?");
+    expect(isSectionId("hoi")).toBe(true);
+  });
+
   it("section chuyên đề hợp lệ và có brief theo chủ đề", () => {
     expect(isSectionId("chu_de.suc_khoe")).toBe(true);
     expect(isSectionId("chu_de.khac")).toBe(false);

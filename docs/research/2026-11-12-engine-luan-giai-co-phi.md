@@ -35,6 +35,6 @@ Việt Nam (đọc trang chủ, không mua): tuvidaiviet.com, xem-tuvi.com, xtuv
 
 1. ~~Section chuyên đề~~ (đã làm, xem mục 4).
 2. ~~Lưu nguyệt~~ (đã làm: section `luu_nguyet`, tháng Giêng tại lưu Đẩu Quân, docs/decisions/010; prompt p13 viết 12 đoạn theo tháng).
-3. **Hỏi thêm một câu** về lá số: dùng mẫu B của OUTPUT_CONTRACT (kết luận tạm, cấu trúc, dấu hiệu ủng hộ, phản chứng, ba kịch bản, điều cần kiểm chứng). Phase 2 chat tự do trong SPEC.
+3. ~~Hỏi thêm một câu~~ (đã làm: section `hoi`, context cả lá số, prompt p14 theo mẫu B rút gọn; câu hỏi ≤ 300 ký tự vào cache key).
 4. **Tứ Hóa đại hạn** theo can cung đại hạn (`palaces[].stem` đã có): Bắc phái dùng nhiều, Nam phái Việt không thống nhất, nên chưa thêm. Nếu thêm thì làm như Lưu Tứ Hóa (fact, không vào Chart).
 5. **Nghiệm lý**: câu hỏi kiểm chứng theo mốc tuổi, năm (mẫu A mục 12) để người xem tự đối chiếu; cần UI thu phản hồi.

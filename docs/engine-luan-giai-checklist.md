@@ -5,7 +5,7 @@ Từ khảo sát `docs/research/2026-11-12-engine-luan-giai-co-phi.md`. Làm the
 - [x] 1. Fact hạn đối chiếu lá số gốc, Lưu Tứ Hóa năm xem, lưu niên có bối cảnh đại hạn, prompt p11 (mâu thuẫn, ba loại kết luận, mức chắc, Tổng kết) — `ecb67b9`
 - [x] 2. Section chuyên đề `chu_de.*` (sự nghiệp-tiền bạc, tình duyên-gia đạo, sức khỏe) — `4ed011f`
 - [x] 3. Section lưu nguyệt `luu_nguyet` (tháng Giêng tại lưu Đẩu Quân, docs/decisions/010) — `4b3e6db`
-- [ ] 4. Hỏi thêm một câu về lá số: section `hoi`, context toàn lá số + hạn + lưu nguyệt, prompt theo mẫu B (kết luận tạm, căn cứ, phản chứng, thời điểm, điều cần kiểm chứng), ô nhập câu hỏi dưới phần luận giải, câu hỏi vào cache key
+- [x] 4. Hỏi thêm một câu về lá số: section `hoi`, context toàn lá số + hạn + lưu nguyệt, prompt theo mẫu B (kết luận tạm, căn cứ, phản chứng, thời điểm, điều cần kiểm chứng), ô nhập câu hỏi dưới phần luận giải, câu hỏi vào cache key
 - [ ] 5. Bản đồ đại hạn trong `tong_quan`: fact `f.han.dai_han.<cung>` cho mọi chặng (tuổi, cung, chính tinh), prompt thêm đoạn "Các chặng đời" (giai đoạn mở rộng / tích lũy / điều chỉnh) và đoạn "Nghiệm lý" (3–5 câu hỏi theo mốc tuổi đã qua để người xem tự đối chiếu)
 - [ ] 6. Validator cho section mới: `luu_nguyet` phải đủ 12 heading "Tháng N"; số tháng chỉ 1–12; "Lưu Hóa X" chỉ khi có fact luu_tu_hoa tương ứng; `hoi` không trả lời ngoài lá số
 - [ ] 7. Fallback cho section mới: `luu_nguyet` ghép 12 dòng từ fact (tháng, cung, chính tinh); `chu_de.*` ghép KB cung chính rồi cung liên quan; `hoi` trả lời bằng KB cung liên quan nhất

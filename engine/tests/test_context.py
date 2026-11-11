@@ -191,3 +191,18 @@ def test_luu_nguyet_section(chart):
     keys = [e["key"] for e in ctx["kb"]]
     assert "han.huong_dan" in keys and all(f"cung.{p}" in keys for p in PALACES)
     assert any(k.startswith("han_sao.") for k in keys)
+
+
+def test_hoi_toan_la_so(chart):
+    # Hỏi đáp: không biết trước câu hỏi chạm cung nào nên lấy cả lá số: sao mọi cung (kể cả sao lưu), fact tổng hợp
+    # và cách cục mọi cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; KB chính tinh theo cung, cung.*, hạn; câu phú mọi cung
+    ctx = build_context(chart, "hoi")
+    assert ctx["focus"]["palace"] == "menh"
+    assert {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"} == set(PALACES)
+    assert {f["palace"] for f in ctx["facts"] if f["type"] == "phu_tinh"} == set(PALACES)
+    types = {f["type"] for f in ctx["facts"]}
+    assert {"han", "luu_tu_hoa", "luu_nguyet", "tu_hoa"} <= types and any(f.get("luu") for f in ctx["facts"])
+    keys = [e["key"] for e in ctx["kb"]]
+    assert all(f"cung.{p}" in keys for p in PALACES) and "han.huong_dan" in keys
+    assert any(k.startswith("dai_han.") for k in keys) and any(k.startswith("tieu_han.") for k in keys)
+    assert len(ctx["verses"]) >= len(build_context(chart, "tong_quan")["verses"])

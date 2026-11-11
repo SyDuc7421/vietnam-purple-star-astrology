@@ -384,6 +384,7 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 | `dai_han_hien_tai` | Đại hạn đang chạy (10 năm) | han, cung đại hạn + tam phương |
 | `luu_nien` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
 | `luu_nguyet` | 12 tháng âm lịch của năm xem (on-demand) | tháng Giêng tại lưu Đẩu Quân (docs/decisions/010), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa |
+| `hoi` | Câu hỏi tự do của người xem (`cau_hoi`, ≤ 300 ký tự, nằm trong cache key) | cả lá số: sao, fact tổng hợp, cách cục, tổ hợp, câu phú 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; model tự chọn cung liên quan; trả lời theo mẫu kết luận tạm → căn cứ → phản chứng → thời điểm → điều cần để ý |
 | `chu_de.{topic}` | Chuyên đề xuyên cung (on-demand): `su_nghiep_tai_chinh`, `tinh_duyen_gia_dao`, `suc_khoe` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
 
 ### 7.4 Prompt & output contract

@@ -33,8 +33,8 @@ async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
   }
 }
 
-/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /la-so. */
-export function useInterpretation(input: string, section: SectionId) {
+/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /la-so; `cauHoi` cho section "hoi". */
+export function useInterpretation(input: string, section: SectionId, cauHoi?: string) {
   const [state, setState] = useState<InterpretState>(IDLE);
   const running = useRef(false);
 
@@ -46,7 +46,7 @@ export function useInterpretation(input: string, section: SectionId) {
       const res = await fetch("/api/interpret", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ input, section }),
+        body: JSON.stringify({ input, section, ...(cauHoi && { cau_hoi: cauHoi }) }),
       });
       if (!res.ok || !res.body) {
         const json = await res.json().catch(() => null);
@@ -64,7 +64,7 @@ export function useInterpretation(input: string, section: SectionId) {
     } finally {
       running.current = false;
     }
-  }, [input, section]);
+  }, [input, section, cauHoi]);
 
   return { state, start };
 }
