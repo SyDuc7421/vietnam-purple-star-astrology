@@ -206,3 +206,11 @@ def test_hoi_toan_la_so(chart):
     assert all(f"cung.{p}" in keys for p in PALACES) and "han.huong_dan" in keys
     assert any(k.startswith("dai_han.") for k in keys) and any(k.startswith("tieu_han.") for k in keys)
     assert len(ctx["verses"]) >= len(build_context(chart, "tong_quan")["verses"])
+
+
+def test_tong_quan_co_ban_do_dai_han(chart):
+    ctx = build_context(chart, "tong_quan")
+    chang = [f for f in ctx["facts"] if f["type"] == "dai_han"]
+    assert len(chang) == 12 and chang == sorted(chang, key=lambda f: f["range"][0])
+    assert not any(f["type"] == "dai_han" for f in build_context(chart, "cung.menh")["facts"])
+    assert len([f for f in build_context(chart, "hoi")["facts"] if f["type"] == "dai_han"]) == 12

@@ -142,3 +142,15 @@ def test_luu_nguyet_khoi_tu_luu_dau_quan():
     dau_quan = next(p["branch"] for p in CHART["palaces"] for s in p["stars"] if s["id"] == "dau_quan")
     natal = (BRANCHES.index(tb["can_chi"]["year"].split("_")[1]) - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
     assert dau_quan == BRANCHES[natal]
+
+
+def test_ban_do_dai_han():
+    # 12 chặng đại hạn theo thứ tự tuổi, mỗi chặng 10 năm, chính tinh kèm đắc tính, chặng hiện tại đánh dấu
+    chang = sorted((f for f in FACTS.values() if f["type"] == "dai_han"), key=lambda f: f["range"][0])
+    assert len(chang) == 12 and all(f["id"] == f"f.han.dai_han.{f['palace']}" for f in chang)
+    starts = [f["range"][0] for f in chang]
+    assert starts == [starts[0] + 10 * i for i in range(12)] and all(f["range"][1] == f["range"][0] + 9 for f in chang)
+    current = [f for f in chang if f["hien_tai"]]
+    assert len(current) == 1 and current[0]["palace"] == FACTS["f.han.dai_han_hien_tai"]["palace"]
+    menh = next(f for f in chang if f["palace"] == "menh")
+    assert menh["chinh"] == [{"star": "that_sat", "brightness": "M"}]

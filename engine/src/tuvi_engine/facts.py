@@ -2,7 +2,7 @@
 
 Id: f.<cung>.<sao>[.luu] · f.<cung>.tam_phuong · f.<cung>.sat_hoi · f.<cung>.giap · f.<cung>.vcd · f.<cung>.phu_tinh
     f.<cung>.tuan · f.<cung>.triet · f.tu_hoa.<loc|quyen|khoa|ky> · f.han.dai_han_hien_tai
-    f.han.tieu_han · f.han.luu_tu_hoa.<loc|quyen|khoa|ky> · f.han.luu_nguyet.<1..12> · f.than_cu
+    f.han.tieu_han · f.han.luu_tu_hoa.<loc|quyen|khoa|ky> · f.han.luu_nguyet.<1..12> · f.han.dai_han.<cung> · f.than_cu
 
 Fact hạn mang sẵn lớp đối chiếu với lá số gốc để luận hạn theo thứ tự gốc → đại hạn → tiểu hạn: tam phương của cung hạn
 (tên cung gốc), `trung` (hạn rơi vào cung Mệnh/Thân), Tuần Triệt tại cung hạn, `giai_doan` đầu/giữa/cuối đại hạn,
@@ -207,6 +207,18 @@ def build_facts(chart: dict) -> dict:
         }
 
     dai_han = next((p for p in chart["palaces"] if p["dai_han"] <= age <= p["dai_han"] + 9), None)
+    # Bản đồ đại hạn: 12 chặng theo tuổi (tong_quan: "Các chặng đời", câu hỏi nghiệm lý theo mốc đã qua)
+    for p in sorted(chart["palaces"], key=lambda p: p["dai_han"]):
+        facts.append(
+            {
+                "id": f"f.han.dai_han.{p['name']}",
+                "type": "dai_han",
+                "range": [p["dai_han"], p["dai_han"] + 9],
+                "chinh": [{"star": s["id"], "brightness": s.get("brightness")} for s in p["stars"] if s["kind"] == "chinh"],
+                "hien_tai": p is dai_han,
+                **ref(p["branch"]),
+            }
+        )
     if dai_han:
         offset = age - dai_han["dai_han"]
         facts.append(

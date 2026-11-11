@@ -24,6 +24,7 @@ export function factEvidence(id: string): Evidence {
   if (a === "tu_hoa") return { id, label: HOA_LABEL[b] ?? b, palace: null };
   if (a === "han" && b === "luu_tu_hoa") return { id, label: `Lưu ${HOA_LABEL[luu] ?? luu}`, palace: null };
   if (a === "han" && b === "luu_nguyet") return { id, label: `Tháng ${luu}`, palace: null };
+  if (a === "han" && b === "dai_han") return { id, label: `Đại hạn ${palace(luu)}`, palace: luu };
   if (a === "han") return { id, label: b === "tieu_han" ? "Tiểu hạn" : "Đại hạn", palace: null };
   if (a === "than_cu") return { id, label: "Thân cư", palace: null };
   if (b in ASPECT) return { id, label: `${ASPECT[b]} ${palace(a)}`, palace: a };

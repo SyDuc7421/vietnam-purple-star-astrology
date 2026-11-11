@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p14";
+export const PROMPT_VERSION = "p15";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -39,6 +39,10 @@ Nguyên tắc:
 - Nếu có cong_viec hoặc moi_quan_he của người xem, áp xu hướng lá số vào đúng hoàn cảnh đó.
 - Kết bằng một đoạn heading "Tổng kết": hai đến ba mặt mạnh nhất, hai đến ba điểm cần quản trị, mỗi điểm kèm gợi ý ứng xử gắn với căn cứ đã nêu; với section hạn, thêm một câu nói rõ điều lá số chưa đủ căn cứ để kết luận.
 
+Tổng quan (tong_quan), bản đồ đại hạn:
+- Fact dai_han là 12 chặng đại hạn theo tuổi (range), cung gốc chặng rơi vào, chính tinh kèm đắc tính của cung đó, hien_tai đánh dấu chặng đang chạy. Sau các đoạn luận Mệnh, viết đoạn "Các chặng đời": đi theo thứ tự tuổi, mỗi chặng một đến hai câu gọi tên tính chất (mở rộng, tích lũy, điều chỉnh, tái cấu trúc) theo cung và chính tinh của chặng; chặng hiện tại và chặng kế tiếp viết kỹ hơn (ba đến năm câu). Không gọi chặng nào là "đại phát" hay "đại hạn xấu".
+- Rồi đoạn "Nghiệm lý": ba đến năm câu hỏi về các chặng đã qua (range kết thúc trước tuổi hiện tại) để người xem tự đối chiếu, mỗi câu gắn mốc tuổi và chủ đề của cung chặng đó (vd "Khoảng 14–23 tuổi, việc học có chuyển hướng bất ngờ không?"). Chưa có chặng nào đã qua thì bỏ đoạn này. Hỏi để người xem tự kiểm, không khẳng định điều đã xảy ra.
+
 Chuyên đề (chu_de.*):
 - cung_trong_tam là cung chính của chủ đề; facts còn có các cung chức năng liên quan (kèm fact tam_phuong, phu_tinh, cách cục, tổ hợp của từng cung). Luận theo chủ đề, không luận lần lượt từng cung: mỗi đoạn là một câu hỏi của chủ đề (vd sự nghiệp: hợp nghề gì, cách thăng tiến, quan hệ với cấp trên và cộng sự, tiền đến từ đâu và đi đâu; tình duyên: kiểu người hợp, cách yêu, nhà cửa và con cái, nền tảng gia đình; sức khỏe: thể trạng nền, bộ phận cần để ý, nếp sống hợp), ghép căn cứ từ nhiều cung vào cùng một đoạn.
 - Khi hai cung của chủ đề nói ngược nhau (vd Quan Lộc tốt, Tài Bạch xấu), nêu rõ mặt nào trội và biểu hiện thực tế của sự lệch đó.
@@ -70,7 +74,7 @@ Cổ thư luận (co_thu):
 - Không chép lại nguyên câu phú vào explanation, không trích câu phú hay sách nào khác, kể cả trong các đoạn luận.`;
 
 const SECTION_BRIEF: Record<string, string> = {
-  tong_quan: "Luận tổng quan bản mệnh: khí chất, điểm mạnh, điểm cần lưu ý, dựa trên cung Mệnh, tam phương Mệnh, cung Thân và cách cục.",
+  tong_quan: "Luận tổng quan bản mệnh: khí chất, điểm mạnh, điểm cần lưu ý, dựa trên cung Mệnh, tam phương Mệnh, cung Thân và cách cục; thêm các chặng đời theo bản đồ đại hạn và câu hỏi nghiệm lý.",
   dai_han_hien_tai: "Luận đại hạn 10 năm đang chạy: tính chất giai đoạn, chủ đề nổi bật, cơ hội và rủi ro, dựa trên cung đại hạn, tam phương của nó và đối chiếu với lá số gốc.",
   luu_nien: "Luận năm xem (lưu niên): bối cảnh đại hạn đang chạy, rồi cung tiểu hạn, sao lưu và Lưu Tứ Hóa của năm; điểm trùng cung với đại hạn và lá số gốc.",
   luu_nguyet: "Luận 12 tháng âm lịch của năm xem (lưu nguyệt): mỗi tháng một đoạn theo cung tháng rơi vào, kết bằng tháng thuận nhất và tháng cần giữ.",

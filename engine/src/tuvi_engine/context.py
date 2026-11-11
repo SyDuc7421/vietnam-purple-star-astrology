@@ -103,6 +103,8 @@ def build_context(chart: dict, section: str) -> dict:
             return luu or topic or (section == "dai_han_hien_tai" and f["id"] == "f.han.dai_han_hien_tai")
         if f["type"] in ("luu_tu_hoa", "luu_nguyet"):
             return luu and (f["type"] == "luu_tu_hoa" or nguyet or hoi)
+        if f["type"] == "dai_han":  # bản đồ 12 chặng: tổng quan và hỏi đáp
+            return section == "tong_quan" or hoi
         return f["type"] in ("tu_hoa", "than_cu")
 
     facts = [f for f in all_facts if keep(f)]
