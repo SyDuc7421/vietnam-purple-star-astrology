@@ -2,12 +2,13 @@
 
 Id: f.<cung>.<sao>[.luu] · f.<cung>.tam_phuong · f.<cung>.sat_hoi · f.<cung>.giap · f.<cung>.vcd · f.<cung>.phu_tinh
     f.<cung>.tuan · f.<cung>.triet · f.tu_hoa.<loc|quyen|khoa|ky> · f.han.dai_han_hien_tai
-    f.han.tieu_han · f.han.luu_tu_hoa.<loc|quyen|khoa|ky> · f.than_cu
+    f.han.tieu_han · f.han.luu_tu_hoa.<loc|quyen|khoa|ky> · f.han.luu_nguyet.<1..12> · f.than_cu
 
 Fact hạn mang sẵn lớp đối chiếu với lá số gốc để luận hạn theo thứ tự gốc → đại hạn → tiểu hạn: tam phương của cung hạn
 (tên cung gốc), `trung` (hạn rơi vào cung Mệnh/Thân), Tuần Triệt tại cung hạn, `giai_doan` đầu/giữa/cuối đại hạn,
 `trung_dai_han` (tiểu hạn đồng cung hay trong tam phương đại hạn), Lưu Thái Tuế. Lưu Tứ Hóa an theo can năm xem
-(bảng TU_HOA), chỉ là fact, không thêm sao vào Chart.
+(bảng TU_HOA), chỉ là fact, không thêm sao vào Chart. Lưu nguyệt: tháng Giêng tại lưu Đẩu Quân (từ Thái Tuế năm xem
+đếm nghịch tới tháng sinh rồi thuận tới giờ sinh, cùng công thức Đẩu Quân gốc), các tháng sau đếm thuận (docs/decisions/010).
 """
 
 from tuvi_engine.chart import BRANCHES
@@ -253,6 +254,11 @@ def build_facts(chart: dict) -> dict:
                 **ref(p["branch"]),
             }
         )
+
+    # Lưu nguyệt (docs/decisions/010): tháng Giêng = lưu Đẩu Quân = Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0)
+    start = shift(year_branch, chart["meta"]["input"]["hour"] - (tb["lunar"]["m"] - 1))
+    for k in range(1, 13):
+        facts.append({"id": f"f.han.luu_nguyet.{k}", "type": "luu_nguyet", "thang": k, **ref(shift(start, k - 1))})
 
     facts.append({"id": "f.than_cu", "type": "than_cu", **ref(tb["cung_than"])})
     return {"facts": facts}

@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p12";
+export const PROMPT_VERSION = "p13";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -50,6 +50,7 @@ Luận hạn (dai_han_hien_tai, luu_nien):
 - Đại hạn: gọi tên tính chất giai đoạn (mở rộng, tái cấu trúc, tích lũy, hay điều chỉnh) thay vì chỉ nói tốt hay xấu; nói cơ hội đến từ cấu trúc nào, rủi ro nằm ở phản chứng nào, điều kiện để phát huy. Đối chiếu chính tinh cung hạn với chính tinh cung Mệnh gốc: cùng hướng thì mạnh lên, ngược hướng thì phải đổi cách làm.
 - Lưu niên: mở bằng bối cảnh đại hạn đang chạy (fact dai_han_hien_tai, kb dai_han.*), rồi cung tiểu hạn, rồi sao lưu (Lưu Thái Tuế ở luu_thai_tue, Lưu Lộc Tồn, Kình Đà, Thiên Mã, Tang Hổ, Khốc Hư), rồi Lưu Tứ Hóa. trung_dai_han khác null là tiểu hạn trùng cung hay trong tam phương đại hạn: chủ đề cộng hưởng, nói rõ đây là năm chủ đề của đại hạn lộ rõ nhất.
 - Fact luu_tu_hoa là Tứ Hóa của năm xem: hoa là Hóa nào, host_star là sao được hóa, palace là cung gốc của sao đó; kb hoa_<x>.<cung> áp dụng cho Hóa của năm nhập cung đó. hoa_goc là Hóa gốc đã có trên cùng sao: Hóa gốc Lộc gặp Lưu Hóa Kỵ (hoặc ngược lại) thì chủ đề của sao vừa được kéo vừa bị khóa, nói rõ hai chiều; Lộc gặp Lộc, Kỵ gặp Kỵ thì chủ đề tăng nặng. Luôn gọi là "Lưu Hóa Lộc", "Lưu Hóa Kỵ"… để phân biệt với Tứ Hóa gốc.
+- Lưu nguyệt (luu_nguyet): fact luu_nguyet cho biết tháng âm lịch thang rơi vào cung gốc nào (tháng Giêng tại lưu Đẩu Quân, các tháng đếm thuận). Viết đúng 12 đoạn, heading "Tháng 1" … "Tháng 12" (âm lịch), mỗi đoạn 3–5 câu: chủ đề của cung tháng rơi vào, chính tinh và đắc tính ở cung đó (kb cung.*, han_sao.*), sao lưu hoặc Lưu Tứ Hóa, Tứ Hóa gốc, Tuần Triệt nếu có tại cung đó, rồi một câu nên làm và một câu nên tránh. Tháng rơi vào cung tiểu hạn hoặc cung đại hạn là tháng chủ điểm của năm, nói rõ. Tháng nhuận theo tháng trước nó. Trước 12 đoạn có một đoạn ngắn nêu bối cảnh đại hạn và tiểu hạn; đoạn Tổng kết nêu hai đến ba tháng thuận nhất và hai đến ba tháng cần giữ, kèm lý do. Không ghi ngày dương lịch.
 - Sự kiện lớn (cưới, sinh con, chuyển nhà, đổi nghề, mất tiền lớn) chỉ được nêu là "có khả năng" khi có ít nhất ba dấu hiệu độc lập cùng hướng: dấu hiệu ở lá số gốc, cung chức năng của việc đó xác nhận, và hạn kích hoạt; thiếu thì chỉ nói chủ đề nổi lên, không nói sự kiện. Thời điểm chỉ nói "dễ", "có khả năng", không ấn định tháng.
 
 Phụ tinh (bắt buộc ít nhất một đoạn riêng):
@@ -71,6 +72,7 @@ const SECTION_BRIEF: Record<string, string> = {
   tong_quan: "Luận tổng quan bản mệnh: khí chất, điểm mạnh, điểm cần lưu ý, dựa trên cung Mệnh, tam phương Mệnh, cung Thân và cách cục.",
   dai_han_hien_tai: "Luận đại hạn 10 năm đang chạy: tính chất giai đoạn, chủ đề nổi bật, cơ hội và rủi ro, dựa trên cung đại hạn, tam phương của nó và đối chiếu với lá số gốc.",
   luu_nien: "Luận năm xem (lưu niên): bối cảnh đại hạn đang chạy, rồi cung tiểu hạn, sao lưu và Lưu Tứ Hóa của năm; điểm trùng cung với đại hạn và lá số gốc.",
+  luu_nguyet: "Luận 12 tháng âm lịch của năm xem (lưu nguyệt): mỗi tháng một đoạn theo cung tháng rơi vào, kết bằng tháng thuận nhất và tháng cần giữ.",
 };
 
 export function sectionBrief(section: SectionId, ctx: InterpretContext) {

@@ -383,6 +383,7 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 | `cung.{palace}` | Luận 1 cung (on-demand khi click) | star_in_palace, tam phương, Tứ Hóa, Tuần/Triệt |
 | `dai_han_hien_tai` | Đại hạn đang chạy (10 năm) | han, cung đại hạn + tam phương |
 | `luu_nien` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
+| `luu_nguyet` | 12 tháng âm lịch của năm xem (on-demand) | tháng Giêng tại lưu Đẩu Quân (docs/decisions/010), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa |
 | `chu_de.{topic}` | Chuyên đề xuyên cung (on-demand): `su_nghiep_tai_chinh`, `tinh_duyen_gia_dao`, `suc_khoe` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
 
 ### 7.4 Prompt & output contract

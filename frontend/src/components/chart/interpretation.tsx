@@ -142,7 +142,11 @@ export function ChartInterpretation({
               <InterpretationBlock input={input} section={s.id} autoStart onSelectPalace={onSelectPalace} />
             </div>
           ))}
-          {/* Chuyên đề xuyên cung (SPEC §7.3): gọi theo yêu cầu, mỗi chuyên đề một lần gọi AI */}
+          {/* Lưu nguyệt và chuyên đề xuyên cung (SPEC §7.3): gọi theo yêu cầu, mỗi phần một lần gọi AI */}
+          <div className="space-y-3 border-t border-wood pt-5">
+            <h3 className="font-serif text-lg font-semibold">12 tháng âm lịch năm {viewYear}</h3>
+            <InterpretationBlock input={input} section="luu_nguyet" startLabel="Luận từng tháng trong năm" onSelectPalace={onSelectPalace} />
+          </div>
           {TOPIC_IDS.map((t) => (
             <div key={t} className="space-y-3 border-t border-wood pt-5">
               <h3 className="font-serif text-lg font-semibold">{TOPIC_LABEL[t]}</h3>

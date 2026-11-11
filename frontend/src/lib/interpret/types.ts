@@ -1,7 +1,7 @@
 // Luận giải AI (SPEC §7). Context lấy từ engine POST /v1/context.
 import type { RuleMatch } from "@/lib/chart/types";
 
-export const FIXED_SECTIONS = ["tong_quan", "dai_han_hien_tai", "luu_nien"] as const;
+export const FIXED_SECTIONS = ["tong_quan", "dai_han_hien_tai", "luu_nien", "luu_nguyet"] as const;
 export const PALACE_IDS = [
   "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
   "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",

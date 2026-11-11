@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from tuvi_engine.chart import build_chart
-from tuvi_engine.context import build_context, chart_hash
+from tuvi_engine.context import PALACES, build_context, chart_hash
 from tuvi_engine.normalize import ChartInput
 
 
@@ -176,3 +176,18 @@ def test_chu_de_kb_thong_le(chart):
     assert any(k.startswith("than_the.") for k in keys)
     with pytest.raises(ValueError, match="INVALID_SECTION"):
         build_context(chart, "chu_de.khac")
+
+
+def test_luu_nguyet_section(chart):
+    ctx = build_context(chart, "luu_nguyet")
+    months = [f for f in ctx["facts"] if f["type"] == "luu_nguyet"]
+    assert [m["thang"] for m in months] == list(range(1, 13)) and ctx["focus"]["branch"] == months[0]["branch"]
+    # Sao mọi cung (kể cả sao lưu), hạn hiện tại, Lưu Tứ Hóa; không có fact tổng hợp từng cung, không có câu phú
+    assert {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"} == set(PALACES)
+    assert any(f.get("luu") for f in ctx["facts"])
+    types = {f["type"] for f in ctx["facts"]}
+    assert {"han", "luu_tu_hoa", "tuan_triet", "tu_hoa"} <= types and not types & {"tam_phuong", "phu_tinh", "giap_cung"}
+    assert ctx["verses"] == [] and ctx["matches"] == []
+    keys = [e["key"] for e in ctx["kb"]]
+    assert "han.huong_dan" in keys and all(f"cung.{p}" in keys for p in PALACES)
+    assert any(k.startswith("han_sao.") for k in keys)

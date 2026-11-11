@@ -124,3 +124,21 @@ def test_luu_tu_hoa_theo_can_nam_xem():
     # Liêm Trinh mang Hóa Lộc gốc (năm Giáp Tuất) nay thêm Lưu Hóa Kỵ: ghi Hóa gốc của sao để luận Lộc Kỵ gặp nhau
     assert FACTS["f.han.luu_tu_hoa.ky"]["hoa_goc"] == ["hoa_loc"]
     assert FACTS["f.han.luu_tu_hoa.loc"]["hoa_goc"] == []
+
+
+def test_luu_nguyet_khoi_tu_luu_dau_quan():
+    # Tháng Giêng năm xem = lưu Đẩu Quân: từ Thái Tuế năm xem đếm nghịch tới tháng sinh, rồi thuận tới giờ sinh
+    # (cùng công thức Đẩu Quân gốc của lasotuvi: chiNam − tháng + giờ); các tháng sau đếm thuận (docs/decisions/010).
+    from tuvi_engine.chart import BRANCHES
+
+    tb = CHART["thien_ban"]
+    months = [FACTS[f"f.han.luu_nguyet.{k}"] for k in range(1, 13)]
+    assert all(f["type"] == "luu_nguyet" and f["thang"] == k for k, f in enumerate(months, 1))
+    start = (BRANCHES.index("ngo") - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12  # 2026 Bính Ngọ
+    assert [f["branch"] for f in months] == [BRANCHES[(start + i) % 12] for i in range(12)]
+    by_branch = {p["branch"]: p["name"] for p in CHART["palaces"]}
+    assert all(f["palace"] == by_branch[f["branch"]] for f in months)
+    # Đẩu Quân gốc trên lá số = công thức này áp cho năm sinh
+    dau_quan = next(p["branch"] for p in CHART["palaces"] for s in p["stars"] if s["id"] == "dau_quan")
+    natal = (BRANCHES.index(tb["can_chi"]["year"].split("_")[1]) - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
+    assert dau_quan == BRANCHES[natal]

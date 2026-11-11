@@ -10,6 +10,7 @@ describe("factEvidence", () => {
   it("fact hạn và Lưu Tứ Hóa", () => {
     expect(factEvidence("f.han.dai_han_hien_tai").label).toBe("Đại hạn");
     expect(factEvidence("f.han.luu_tu_hoa.ky")).toEqual({ id: "f.han.luu_tu_hoa.ky", label: "Lưu Hóa Kỵ", palace: null });
+    expect(factEvidence("f.han.luu_nguyet.7").label).toBe("Tháng 7");
   });
 });
 
