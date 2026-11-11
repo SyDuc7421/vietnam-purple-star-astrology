@@ -5,6 +5,8 @@ KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: ch�
 chính tinh các cung tam phương > tổ hợp các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "khac" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở tong_quan và cung.<cung>: phú luận cung gốc, không luận hạn.
+Hạn luận theo thứ tự lá số gốc → đại hạn → tiểu hạn: luu_nien mang cả fact đại hạn, chính tinh cung đại hạn, KB dai_han.<cung>
+và Lưu Tứ Hóa năm xem (fact luu_tu_hoa + KB hoa_<x>.<cung>).
 """
 
 import hashlib
@@ -45,7 +47,13 @@ def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]
     han = next((f for f in facts if f["id"] == fid), None)
     if han is None:
         raise ValueError("NO_DAI_HAN: Năm xem chưa vào đại hạn nào")
-    return han["branch"], [han["branch"], *tam_phuong_branches(han["branch"])]
+    branches = [han["branch"], *tam_phuong_branches(han["branch"])]
+    # Lưu niên: thêm cung đại hạn (bối cảnh 10 năm) nếu chưa nằm trong tam phương tiểu hạn
+    if section == "luu_nien":
+        dai = next((f for f in facts if f["id"] == "f.han.dai_han_hien_tai"), None)
+        if dai and dai["branch"] not in branches:
+            branches.append(dai["branch"])
+    return han["branch"], branches
 
 
 def build_context(chart: dict, section: str) -> dict:
@@ -65,8 +73,10 @@ def build_context(chart: dict, section: str) -> dict:
         if f["type"] in ("tam_phuong", "sat_tinh_hoi", "giap_cung", "vcd", "tuan_triet", "phu_tinh"):
             return f["palace"] == focus_palace or (f["type"] == "tuan_triet" and f["palace"] in names)
         if f["type"] == "han":
-            return (f["id"] == "f.han.dai_han_hien_tai") == (section == "dai_han_hien_tai") and section in (
-                "dai_han_hien_tai", "luu_nien")
+            # Đại hạn: chỉ fact đại hạn. Lưu niên: cả đại hạn (bối cảnh) lẫn tiểu hạn.
+            return section == "luu_nien" or (section == "dai_han_hien_tai" and f["id"] == "f.han.dai_han_hien_tai")
+        if f["type"] == "luu_tu_hoa":
+            return luu
         return f["type"] in ("tu_hoa", "than_cu")
 
     facts = [f for f in all_facts if keep(f)]
@@ -94,6 +104,8 @@ def build_context(chart: dict, section: str) -> dict:
     for f in facts:
         if f["type"] == "tu_hoa" and f["palace"] in names:
             keys.append(f"{f['hoa']}.{f['palace']}")
+    # Lưu Tứ Hóa nhập cung nào thì nạp KB Hóa đó theo cung (cùng nghĩa, prompt nói rõ là Hóa của năm)
+    keys += [f"{f['hoa']}.{f['palace']}" for f in facts if f["type"] == "luu_tu_hoa"]
     # Chính tinh các cung tam phương (và cung Thân ở tong_quan) trong đúng cung của nó: cho thấy cung trọng tâm được hỗ trợ ra sao
     for b in branches[1:]:
         p = by_branch[b]
@@ -107,6 +119,9 @@ def build_context(chart: dict, section: str) -> dict:
         keys += [f"dai_han.{focus_palace}", "han.huong_dan"]
     if section == "luu_nien":
         keys += [f"tieu_han.{focus_palace}", "han.huong_dan"]
+        dai = next((f for f in facts if f["id"] == "f.han.dai_han_hien_tai"), None)
+        if dai:
+            keys.append(f"dai_han.{dai['palace']}")
     if section in ("dai_han_hien_tai", "luu_nien"):
         # Sao vào hạn (bài nhập hạn ca): chính tinh trước, rồi sao khác ở cung hạn
         keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]

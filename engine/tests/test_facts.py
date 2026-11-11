@@ -68,6 +68,28 @@ def test_han_dai_han_tieu_han():
     assert (th["palace"], th["year_branch"]) == ("quan_loc", "ngo")
 
 
+def test_han_doi_chieu_la_so_goc():
+    # Lớp đối chiếu hạn với lá số gốc: tam phương của cung hạn, trùng Mệnh/Thân, Tuần Triệt, giai đoạn trong đại hạn
+    dh = FACTS["f.han.dai_han_hien_tai"]
+    assert [p["palace"] for p in dh["tam_hop"]] == ["thien_di", "phu_the"] and dh["xung"]["palace"] == "tai_bach"
+    assert dh["trung"] == [] and dh["tuan_triet"] == [] and dh["giai_doan"] == "cuoi"  # 33 tuổi, hạn 24–33
+    th = FACTS["f.han.tieu_han"]
+    # Tiểu hạn ở Quan Lộc (Tý): Thân cư Quan Lộc; không nằm trong tam phương đại hạn (Phúc Đức ở Tuất)
+    assert th["trung"] == ["than"] and th["trung_dai_han"] is None
+    assert th["luu_thai_tue"]["branch"] == "ngo" and th["luu_thai_tue"]["palace"] == "phu_the"
+    assert [p["palace"] for p in th["tam_hop"]] == ["tai_bach", "menh"] and th["xung"]["palace"] == "phu_the"
+
+
+def test_han_trung_dai_han():
+    # 1994-04-23 giờ Thân nam, năm xem 2024 (Giáp Thìn): tiểu hạn ở cung có tiểu hạn Thìn
+    chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2024))
+    facts = {f["id"]: f for f in build_facts(chart)["facts"]}
+    th, dh = facts["f.han.tieu_han"], facts["f.han.dai_han_hien_tai"]
+    expected = "dong_cung" if th["branch"] == dh["branch"] else (
+        "tam_phuong" if th["branch"] in {p["branch"] for p in (*dh["tam_hop"], dh["xung"])} else None)
+    assert th["trung_dai_han"] == expected and dh["giai_doan"] == "cuoi"  # 31 tuổi: năm thứ 8 của hạn 24–33
+
+
 def test_than_cu():
     assert (FACTS["f.than_cu"]["palace"], FACTS["f.than_cu"]["branch"]) == ("quan_loc", "ty")
 
@@ -91,3 +113,14 @@ def test_phu_tinh_quanh_cung():
     assert "huu_bat" in f["dong_cung"]["luc_cat"] and "thien_ma" in f["dong_cung"]["loc_ma"]
     assert "loc_ton" in f["xung_chieu"]["loc_ma"]
     assert "khac" not in f["xung_chieu"] and "khac" not in f["tam_hop"]
+
+
+def test_luu_tu_hoa_theo_can_nam_xem():
+    # 2026 Bính Ngọ: Lưu Hóa Lộc Thiên Đồng, Quyền Thiên Cơ, Khoa Văn Xương, Kỵ Liêm Trinh; cung = cung sao đó trên lá số gốc
+    where = {s["id"]: p["name"] for p in CHART["palaces"] for s in p["stars"] if not s.get("luu")}
+    for hoa, star in (("loc", "thien_dong"), ("quyen", "thien_co"), ("khoa", "van_xuong"), ("ky", "liem_trinh")):
+        f = FACTS[f"f.han.luu_tu_hoa.{hoa}"]
+        assert (f["type"], f["hoa"], f["host_star"], f["palace"]) == ("luu_tu_hoa", f"hoa_{hoa}", star, where[star])
+    # Liêm Trinh mang Hóa Lộc gốc (năm Giáp Tuất) nay thêm Lưu Hóa Kỵ: ghi Hóa gốc của sao để luận Lộc Kỵ gặp nhau
+    assert FACTS["f.han.luu_tu_hoa.ky"]["hoa_goc"] == ["hoa_loc"]
+    assert FACTS["f.han.luu_tu_hoa.loc"]["hoa_goc"] == []

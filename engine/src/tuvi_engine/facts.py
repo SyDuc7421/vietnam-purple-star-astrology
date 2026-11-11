@@ -2,10 +2,16 @@
 
 Id: f.<cung>.<sao>[.luu] · f.<cung>.tam_phuong · f.<cung>.sat_hoi · f.<cung>.giap · f.<cung>.vcd · f.<cung>.phu_tinh
     f.<cung>.tuan · f.<cung>.triet · f.tu_hoa.<loc|quyen|khoa|ky> · f.han.dai_han_hien_tai
-    f.han.tieu_han · f.than_cu
+    f.han.tieu_han · f.han.luu_tu_hoa.<loc|quyen|khoa|ky> · f.than_cu
+
+Fact hạn mang sẵn lớp đối chiếu với lá số gốc để luận hạn theo thứ tự gốc → đại hạn → tiểu hạn: tam phương của cung hạn
+(tên cung gốc), `trung` (hạn rơi vào cung Mệnh/Thân), Tuần Triệt tại cung hạn, `giai_doan` đầu/giữa/cuối đại hạn,
+`trung_dai_han` (tiểu hạn đồng cung hay trong tam phương đại hạn), Lưu Thái Tuế. Lưu Tứ Hóa an theo can năm xem
+(bảng TU_HOA), chỉ là fact, không thêm sao vào Chart.
 """
 
 from tuvi_engine.chart import BRANCHES
+from tuvi_engine.stars import TU_HOA
 
 SAT_TINH = ("kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh")
 HOA = {"hoa_loc": "loc", "hoa_quyen": "quyen", "hoa_khoa": "khoa", "hoa_ky": "ky"}
@@ -188,22 +194,65 @@ def build_facts(chart: dict) -> dict:
 
     # Hạn tại năm xem: tuổi âm = năm xem − năm âm sinh + 1
     age = tb["view_year"] - tb["lunar"]["y"] + 1
+
+    def han_overlay(b: str) -> dict:
+        th1, th2, xung = tam_phuong_branches(b)
+        return {
+            **ref(b),
+            "tam_hop": [ref(th1), ref(th2)],
+            "xung": ref(xung),
+            "trung": [k for k, cb in (("menh", tb["cung_menh"]), ("than", tb["cung_than"])) if cb == b],
+            "tuan_triet": [k for k in ("tuan", "triet") if b in tb[k]],
+        }
+
     dai_han = next((p for p in chart["palaces"] if p["dai_han"] <= age <= p["dai_han"] + 9), None)
     if dai_han:
+        offset = age - dai_han["dai_han"]
         facts.append(
             {
                 "id": "f.han.dai_han_hien_tai",
                 "type": "han",
                 "age": age,
                 "range": [dai_han["dai_han"], dai_han["dai_han"] + 9],
-                **ref(dai_han["branch"]),
+                "giai_doan": "dau" if offset <= 2 else "giua" if offset <= 6 else "cuoi",
+                **han_overlay(dai_han["branch"]),
             }
         )
     year_branch = BRANCHES[(tb["view_year"] + 8) % 12]
     tieu_han = next(p for p in chart["palaces"] if p["tieu_han"] == year_branch)
+    trung_dai_han = None
+    if dai_han:
+        if tieu_han["branch"] == dai_han["branch"]:
+            trung_dai_han = "dong_cung"
+        elif tieu_han["branch"] in tam_phuong_branches(dai_han["branch"]):
+            trung_dai_han = "tam_phuong"
     facts.append(
-        {"id": "f.han.tieu_han", "type": "han", "age": age, "year_branch": year_branch, **ref(tieu_han["branch"])}
+        {
+            "id": "f.han.tieu_han",
+            "type": "han",
+            "age": age,
+            "year_branch": year_branch,
+            "trung_dai_han": trung_dai_han,
+            "luu_thai_tue": ref(year_branch),
+            **han_overlay(tieu_han["branch"]),
+        }
     )
+
+    # Lưu Tứ Hóa theo can năm xem; cung = cung sao gốc đang đóng. hoa_goc: Hóa gốc đã có trên sao đó (Lộc Kỵ gặp nhau…)
+    can = (tb["view_year"] + 6) % 10 + 1
+    where = {s["id"]: p for p in chart["palaces"] for s in p["stars"] if not s.get("luu")}
+    for hoa, star in zip(HOA, TU_HOA[can]):
+        p = where[star]
+        facts.append(
+            {
+                "id": f"f.han.luu_tu_hoa.{HOA[hoa]}",
+                "type": "luu_tu_hoa",
+                "hoa": hoa,
+                "host_star": star,
+                "hoa_goc": [s["id"] for s in p["stars"] if s["id"] in HOA and s.get("hoa_of") == star],
+                **ref(p["branch"]),
+            }
+        )
 
     facts.append({"id": "f.than_cu", "type": "than_cu", **ref(tb["cung_than"])})
     return {"facts": facts}

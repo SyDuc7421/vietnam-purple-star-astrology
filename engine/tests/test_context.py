@@ -120,3 +120,25 @@ def test_kb_co_chinh_tinh_tam_phuong(chart):
         for s in by[name]["stars"]:
             if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness"):
                 assert any(k.startswith(f"{s['id']}.{name}.") for k in keys)
+
+
+def test_luu_nien_co_boi_canh_dai_han_va_luu_tu_hoa(chart):
+    # Thứ tự luận hạn: lá số gốc → đại hạn → tiểu hạn. Lưu niên phải thấy đại hạn đang chạy và Lưu Tứ Hóa năm xem.
+    luu = build_context(chart, "luu_nien")
+    ids = {f["id"] for f in luu["facts"]}
+    assert "f.han.dai_han_hien_tai" in ids and "f.han.tieu_han" in ids
+    assert {f"f.han.luu_tu_hoa.{h}" for h in ("loc", "quyen", "khoa", "ky")} <= ids
+    dai = next(f for f in luu["facts"] if f["id"] == "f.han.dai_han_hien_tai")
+    # Chính tinh cung đại hạn (Phúc Đức) có mặt dù không nằm trong tam phương tiểu hạn (Quan Lộc)
+    assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "chinh" for f in luu["facts"])
+    keys = [e["key"] for e in luu["kb"]]
+    assert f"dai_han.{dai['palace']}" in keys
+    # KB Hóa theo cung cho cả cung Lưu Tứ Hóa nhập
+    for f in luu["facts"]:
+        if f["type"] == "luu_tu_hoa":
+            assert f"{f['hoa']}.{f['palace']}" in keys
+    # Các section khác không mang fact hạn, Lưu Tứ Hóa
+    for section in ("tong_quan", "cung.menh"):
+        types = {f["type"] for f in build_context(chart, section)["facts"]}
+        assert not types & {"han", "luu_tu_hoa"}
+    assert not any(f["type"] == "luu_tu_hoa" for f in build_context(chart, "dai_han_hien_tai")["facts"])
