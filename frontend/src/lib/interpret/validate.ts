@@ -16,6 +16,7 @@ const HAN_CHARS = /\p{Script=Han}/u;
 const BRIGHTNESS_CODE = new RegExp(`${B}(mức|độ sáng|đắc tính|ký hiệu)\\s+[MVDĐBH]${E}`, "iu");
 const META = new RegExp(`${B}(dữ kiện|dữ liệu|phần tri thức|tri thức đi kèm)${E}`, "iu");
 const ENGLISH = /(?<![\p{L}])(the|and|of|to|is|are|with|for|your|you|this|that|will|have)(?![\p{L}])/giu;
+const LUU_HOA: Record<string, string> = { Lộc: "loc", Quyền: "quyen", Khoa: "khoa", Kỵ: "ky", Kị: "ky" };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Ranh giới từ cho tiếng Việt: \b của JS không hiểu chữ có dấu
@@ -69,6 +70,17 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
 
   if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
   if (!out.paragraphs.length) errors.push("không có đoạn nào");
+  // Khung đoạn theo section: lưu nguyệt đủ 12 tháng, hỏi đáp mở bằng "Trả lời"
+  if (ctx.section === "luu_nguyet") {
+    const months = out.paragraphs.map((p) => /^tháng\s+(\d{1,2})\b/iu.exec(p.heading ?? "")?.[1]).filter(Boolean).map(Number);
+    for (let k = 1; k <= 12; k++) {
+      const n = months.filter((m) => m === k).length;
+      if (n !== 1) errors.push(n ? `heading "Tháng ${k}" bị lặp` : `thiếu đoạn "Tháng ${k}"`);
+    }
+  }
+  if (ctx.section === "hoi" && out.paragraphs.length && !/trả lời/iu.test(out.paragraphs[0].heading ?? "")) {
+    errors.push('đoạn đầu phải có heading "Trả lời"');
+  }
 
   // Kiểm tra chung cho đoạn luận và lời giải câu phú (mục 2–5). Lời giải được nhắc sao, cách có trong chính câu phú.
   const checkText = (text: string, at: string, extra?: { stars: Set<string>; cach: Set<string> }) => {
@@ -87,6 +99,14 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     for (const m of text.matchAll(/(?<!\d)(1[89]\d\d|2[01]\d\d)(?!\d)/gu)) {
       const y = Number(m[1]);
       if (y < ctx.limits.years[0] || y > ctx.limits.years[1]) errors.push(`${at}: năm ${y} ngoài khoảng hạn`);
+    }
+    // 3b. tháng âm lịch 1–12; "Lưu Hóa X" chỉ khi section có fact Lưu Tứ Hóa đó (SPEC §7.3 luu_nien, luu_nguyet, hoi)
+    for (const m of text.matchAll(/(?<![\p{L}\p{N}])tháng\s+(\d{1,2})(?![\p{N}])/giu)) {
+      const n = Number(m[1]);
+      if (n < 1 || n > 12) errors.push(`${at}: tháng ${n} không hợp lệ`);
+    }
+    for (const m of text.matchAll(/(?<![\p{L}])Lưu H(?:óa|oá) (Lộc|Quyền|Khoa|Kỵ|Kị)(?![\p{L}])/gu)) {
+      if (!factIds.has(`f.han.luu_tu_hoa.${LUU_HOA[m[1]]}`)) errors.push(`${at}: nhắc Lưu Hóa ${m[1]} nhưng phần này không có Lưu Tứ Hóa đó`);
     }
     // 4. blocklist
     for (const [re, why] of BLOCKLIST) if (re.test(text)) errors.push(`${at}: ${why}`);

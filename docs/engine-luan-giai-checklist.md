@@ -7,8 +7,8 @@ Từ khảo sát `docs/research/2026-11-12-engine-luan-giai-co-phi.md`. Làm the
 - [x] 3. Section lưu nguyệt `luu_nguyet` (tháng Giêng tại lưu Đẩu Quân, docs/decisions/010) — `4b3e6db`
 - [x] 4. Hỏi thêm một câu về lá số: section `hoi`, context toàn lá số + hạn + lưu nguyệt, prompt theo mẫu B (kết luận tạm, căn cứ, phản chứng, thời điểm, điều cần kiểm chứng), ô nhập câu hỏi dưới phần luận giải, câu hỏi vào cache key
 - [x] 5. Bản đồ đại hạn trong `tong_quan`: fact `f.han.dai_han.<cung>` cho mọi chặng (tuổi, cung, chính tinh), prompt thêm đoạn "Các chặng đời" (giai đoạn mở rộng / tích lũy / điều chỉnh) và đoạn "Nghiệm lý" (3–5 câu hỏi theo mốc tuổi đã qua để người xem tự đối chiếu)
-- [ ] 6. Validator cho section mới: `luu_nguyet` phải đủ 12 heading "Tháng N"; số tháng chỉ 1–12; "Lưu Hóa X" chỉ khi có fact luu_tu_hoa tương ứng; `hoi` không trả lời ngoài lá số
-- [ ] 7. Fallback cho section mới: `luu_nguyet` ghép 12 dòng từ fact (tháng, cung, chính tinh); `chu_de.*` ghép KB cung chính rồi cung liên quan; `hoi` trả lời bằng KB cung liên quan nhất
+- [x] 6. Validator cho section mới: `luu_nguyet` phải đủ 12 heading "Tháng N"; số tháng chỉ 1–12; "Lưu Hóa X" chỉ khi có fact luu_tu_hoa tương ứng; `hoi` không trả lời ngoài lá số
+- [x] 7. Fallback cho section mới (chu_de giữ ghép KB cung chính): `luu_nguyet` ghép 12 dòng từ fact (tháng, cung, chính tinh); `chu_de.*` ghép KB cung chính rồi cung liên quan; `hoi` trả lời bằng KB cung liên quan nhất
 - [ ] 8. Công cụ đo offline `engine/tools/scan_context.py`: quét 60 năm × 12 giờ × 2 giới × mọi section, báo kích thước context, key KB bị thiếu (có trong keys mà không có entry), section lỗi; rồi bổ sung KB thiếu
 - [ ] 9. KB hạn: viết lại `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md` (đang là bản nháp AI) theo khung đối chiếu cung gốc, có "Nên tận dụng / Nên giữ / Dấu hiệu nhận ra"
 - [ ] 10. Hiển thị trên bàn lá số: nhãn tháng âm lịch (lưu nguyệt) và Lưu Tứ Hóa ở ô cung của năm xem, lấy từ facts engine (`/api/facts`)

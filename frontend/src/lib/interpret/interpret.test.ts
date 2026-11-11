@@ -106,6 +106,26 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("This is the best of your life."), ctx)[0]).toMatch(/tiếng Anh/);
   });
 
+  it("tháng âm lịch 1–12 và Lưu Hóa X chỉ khi có fact", () => {
+    expect(validateOutput(withText("Tháng 13 nên đi xa."), ctx)[0]).toMatch(/tháng 13/);
+    expect(validateOutput(withText("Tháng 7 nên giữ tiền."), ctx)).toEqual([]);
+    expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), ctx)[0]).toMatch(/Lưu Hóa Kỵ/);
+    const luu = { ...ctx, facts: [...ctx.facts, { id: "f.han.luu_tu_hoa.ky", type: "luu_tu_hoa", hoa: "hoa_ky", host_star: "liem_trinh", palace: "phu_the" }] };
+    expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), luu)).toEqual([]);
+  });
+
+  it("lưu nguyệt đủ 12 tháng, hỏi đáp mở bằng Trả lời", () => {
+    const month = (k: number) => ({ heading: `Tháng ${k}`, text: "Giữ sức.", claims: [] });
+    const nguyet = { ...ctx, section: "luu_nguyet" as const, verses: [] };
+    const twelve = { ...good, section: "luu_nguyet", co_thu: [], paragraphs: [{ heading: "Bối cảnh", text: "Ổn.", claims: [] }, ...Array.from({ length: 12 }, (_, i) => month(i + 1))] };
+    expect(validateOutput(twelve, nguyet)).toEqual([]);
+    const missing = { ...twelve, paragraphs: twelve.paragraphs.filter((p) => p.heading !== "Tháng 5").concat(month(3)) };
+    expect(validateOutput(missing, nguyet)).toEqual(['heading "Tháng 3" bị lặp', 'thiếu đoạn "Tháng 5"']);
+    const hoi = { ...ctx, section: "hoi" as const, verses: [] };
+    expect(validateOutput({ ...good, section: "hoi", co_thu: [] }, hoi)).toEqual(['đoạn đầu phải có heading "Trả lời"']);
+    expect(validateOutput({ ...good, section: "hoi", co_thu: [], paragraphs: [{ ...good.paragraphs[0], heading: "Trả lời" }] }, hoi)).toEqual([]);
+  });
+
   it("không bắt nhầm chữ có dấu chứa từ cấm (\"chếtt\" không có; \"Tử Vi\" không phải tử vong)", () => {
     expect(validateOutput(withText("Tử Vi Đẩu Số cho thấy Mệnh vững."), ctx)).toEqual([]);
   });
@@ -223,5 +243,20 @@ describe("cacheKey", () => {
     expect(cacheKey({ ...ctx, versions: { ...ctx.versions, kb: "k2" } }, "m1", {})).not.toBe(base);
     expect(cacheKey(ctx, "m1", { cong_viec: "kỹ sư" })).not.toBe(base);
     expect(cacheKey(ctx, "m1", {})).toBe(base);
+  });
+});
+
+describe("fallbackOutput theo section", () => {
+  it("lưu nguyệt ghép 12 tháng từ fact", () => {
+    const facts = [
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `f.han.luu_nguyet.${i + 1}`, type: "luu_nguyet", thang: i + 1, palace: i ? "tai_bach" : "menh" })),
+      { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang", kind: "chinh", luu: false },
+    ];
+    const out = fallbackOutput({ ...ctx, section: "luu_nguyet", facts, verses: [] });
+    expect(out.paragraphs).toHaveLength(12);
+    expect(out.paragraphs[0].heading).toBe("Tháng 1");
+    expect(out.paragraphs[0].text).toMatch(/^Tháng 1 rơi vào cung Mệnh \(Tham Lang\)\. Cung Mệnh nói về bản chất\./);
+    expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.han.luu_nguyet.1"], kb_keys: ["cung.menh"] });
+    expect(validateOutput(out, { ...ctx, section: "luu_nguyet", facts, verses: [] })).toEqual([]);
   });
 });
