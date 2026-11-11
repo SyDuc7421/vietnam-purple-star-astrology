@@ -1,13 +1,13 @@
 ---
 key: tieu_han.no_boc
-version: 3
+version: 2
 status: draft
-sources:
-- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- nội dung theo thông lệ
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'nội dung theo thông lệ luận hạn: xem cung hạn, tam phương của nó, đối chiếu cung gốc; sách (tr.96) chỉ nói cách khởi hạn và sao nhập hạn (han_sao.*)']
 ---
-**Chủ đề:** Năm tiểu hạn ở Nô Bộc: bạn bè, cộng sự là trọng tâm.
+**Chủ đề:** Năm tiểu hạn ở Nô Bộc: bạn bè, đồng nghiệp, cấp dưới, đối tác là chuyện nổi lên trong năm. Đặt năm này trong bối cảnh đại hạn đang chạy: tiểu hạn trùng cung hay nằm trong tam phương đại hạn (Tử Tức, Phụ Mẫu, Huynh Đệ của cung này) thì chủ đề của đại hạn lộ rõ nhất trong năm.
 
-**Nên tận dụng:** Khi cung tốt (chính tinh sáng, có cát tinh, ít sát tinh): thuận cho mở rộng quan hệ.
+**Đối chiếu lá số gốc:** Cung Nô Bộc gốc sáng, có cát tinh, Hóa tốt thì năm thuận cho hợp tác, dựng đội, mở quan hệ. Cung gốc hãm, sát tinh, Hóa Kỵ, Tuần Triệt thì năm nên giữ, lo trước về bảo lãnh, cho vay, hùn vốn với bạn. Sao lưu rơi vào cung này (Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Kình Đà, Lưu Thiên Mã, Tang Hổ, Khốc Hư) và Lưu Tứ Hóa của năm làm chủ đề nặng hay nhẹ thêm.
 
-**Nên lưu ý:** Cẩn trọng khi hợp tác, bảo lãnh.
+**Nên tận dụng:** hợp tác, dựng đội, mở quan hệ.
+
+**Nên giữ:** bảo lãnh, cho vay, hùn vốn với bạn. Một năm chỉ kích hoạt chủ đề đã có trong lá số gốc, không tạo ra số phận mới.
