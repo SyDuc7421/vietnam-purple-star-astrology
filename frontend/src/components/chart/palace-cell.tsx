@@ -45,8 +45,16 @@ export function PalaceCell({
   palace,
   state,
   currentDaiHan = false,
+  months = [],
+  luuHoa = [],
   ...props
-}: { palace: Palace; state: PalaceState; currentDaiHan?: boolean } & React.ComponentProps<"button">) {
+}: {
+  palace: Palace;
+  state: PalaceState;
+  currentDaiHan?: boolean;
+  months?: number[]; // tháng âm lịch của năm xem rơi vào cung (lưu nguyệt)
+  luuHoa?: string[]; // Lưu Tứ Hóa của năm xem nhập cung ("Lưu Lộc"…)
+} & React.ComponentProps<"button">) {
   const majors = palace.stars.filter((s) => s.kind === "chinh");
   const good = palace.stars.filter((s) => s.kind === "phu" && s.polarity !== "xau");
   const bad = palace.stars.filter((s) => s.kind === "phu" && s.polarity === "xau");
@@ -122,7 +130,17 @@ export function PalaceCell({
           </span>
         </span>
 
-        <span className="mt-auto flex justify-between pt-[0.25em] text-[1em] font-medium">
+        {(months.length > 0 || luuHoa.length > 0) && (
+          <span className="mt-auto flex justify-between gap-[0.3em] pt-[0.2em] text-[0.85em] leading-[1.3] italic">
+            <span className="text-ink-soft" title="Tháng âm lịch của năm xem rơi vào cung này">
+              {months.map((m) => `T${m}`).join(" ")}
+            </span>
+            <span className="text-cinnabar-text" title="Lưu Tứ Hóa của năm xem">
+              {luuHoa.join(" ")}
+            </span>
+          </span>
+        )}
+        <span className={cn("flex justify-between pt-[0.25em] text-[1em] font-medium", !(months.length || luuHoa.length) && "mt-auto")}>
           <span>{TRANG_SINH_LABEL[palace.trang_sinh]}</span>
           <span className="text-ink-soft">{BRANCH_LABEL[palace.tieu_han]}</span>
         </span>

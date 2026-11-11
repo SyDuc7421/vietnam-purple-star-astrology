@@ -11,7 +11,7 @@ Từ khảo sát `docs/research/2026-11-12-engine-luan-giai-co-phi.md`. Làm the
 - [x] 7. Fallback cho section mới (chu_de giữ ghép KB cung chính): `luu_nguyet` ghép 12 dòng từ fact (tháng, cung, chính tinh); `chu_de.*` ghép KB cung chính rồi cung liên quan; `hoi` trả lời bằng KB cung liên quan nhất
 - [x] 8. Công cụ đo offline `engine/tools/scan_context.py`: quét 60 năm × 12 giờ × 2 giới × mọi section, báo kích thước context, key KB bị thiếu (có trong keys mà không có entry), section lỗi; rồi bổ sung KB thiếu
 - [x] 9. KB hạn: viết lại `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md` (đang là bản nháp AI) theo khung đối chiếu cung gốc, có "Nên tận dụng / Nên giữ / Dấu hiệu nhận ra"
-- [ ] 10. Hiển thị trên bàn lá số: nhãn tháng âm lịch (lưu nguyệt) và Lưu Tứ Hóa ở ô cung của năm xem, lấy từ facts engine (`/api/facts`)
+- [x] 10. Hiển thị trên bàn lá số: nhãn tháng âm lịch (lưu nguyệt) và Lưu Tứ Hóa ở ô cung của năm xem, lấy từ facts engine (`/api/facts`)
 - [ ] 11. Chạy model thật (AI3): đo tỉ lệ qua validator, độ dài, chi phí cho p13 trên 5 lá số; chỉnh prompt theo kết quả — cần `OPENAI_API_KEY`
 - [ ] 12. Reviewer agent cho báo cáo mẫu (SPEC §7.7) — sau 11
 - [ ] 13. Tứ Hóa đại hạn theo can cung — chờ người dùng quyết (Nam phái không thống nhất)

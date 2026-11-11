@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { PalaceCell, type PalaceState } from "@/components/chart/palace-cell";
 import { ThienBan } from "@/components/chart/thien-ban";
 import { SealBadge } from "@/components/ornaments/seal-badge";
-import { hanInfo, tamPhuong } from "@/lib/chart/facts";
+import { hanInfo, luuNguyet, luuTuHoa, tamPhuong } from "@/lib/chart/facts";
 import type { Branch, Chart } from "@/lib/chart/types";
 
 // Vị trí cố định của 12 địa chi trên lưới 4×4 (SPEC §3.3): [hàng, cột]
@@ -67,6 +67,9 @@ export function ChartBoard({
   const related = new Set<Branch>([...tamHop, xung]);
   // Đại hạn đang chạy theo năm xem (tuổi âm)
   const daiHanBranch = hanInfo(chart).daiHan?.branch;
+  // Tháng âm lịch và Lưu Tứ Hóa của năm xem theo cung (cùng quy ước engine facts.py)
+  const months = luuNguyet(chart);
+  const luuHoa = luuTuHoa(chart);
 
   function onKeyDown(e: React.KeyboardEvent, from: Branch) {
     const move = MOVES[e.key];
@@ -158,6 +161,8 @@ export function ChartBoard({
                   palace={p}
                   state={state}
                   currentDaiHan={p.branch === daiHanBranch}
+                  months={months[p.branch]}
+                  luuHoa={luuHoa[p.branch]?.map((h) => h.hoa)}
                   tabIndex={p.branch === selected ? 0 : -1}
                   style={{ gridRow: r + 1, gridColumn: c + 1 }}
                   onClick={() => onSelect(p.branch)}

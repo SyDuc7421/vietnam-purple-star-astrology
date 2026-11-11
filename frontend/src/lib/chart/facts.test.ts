@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hanInfo, palaceFacts, palacesFromMenh, quickSummary, tamPhuong } from "./facts";
+import { hanInfo, luuNguyet, luuTuHoa, palaceFacts, palacesFromMenh, quickSummary, tamPhuong } from "./facts";
 import { MOCK_CHART } from "./mock";
 import type { Chart } from "./types";
 
@@ -98,5 +98,24 @@ describe("hanInfo", () => {
     const later = { ...MOCK_CHART, thien_ban: { ...MOCK_CHART.thien_ban, view_year: 2035 } };
     // 10 tuổi → đại hạn Mệnh (6–15); năm Ất Mão → tiểu hạn cung có tiểu hạn Mão
     expect(hanInfo(later)).toEqual({ age: 10, daiHan: { branch: "than", range: [6, 15] }, tieuHan: { branch: "suu", yearBranch: "mao" } });
+  });
+});
+
+describe("luuNguyet, luuTuHoa", () => {
+  it("tháng Giêng tại lưu Đẩu Quân, mỗi cung một tháng", () => {
+    // Fixture: sinh tháng 8 giờ Sửu (1), năm xem 2026 Bính Ngọ: Ngọ − 7 + 1 = Tý là tháng Giêng
+    const months = luuNguyet(MOCK_CHART);
+    expect(months.ty).toEqual([1]);
+    expect(months.suu).toEqual([2]);
+    expect(months.hoi).toEqual([12]);
+    expect(Object.keys(months)).toHaveLength(12);
+  });
+
+  it("Lưu Tứ Hóa năm Bính: Đồng, Cơ, Xương, Liêm ở cung sao gốc", () => {
+    const hoa = luuTuHoa(MOCK_CHART);
+    const where = (id: string) => MOCK_CHART.palaces.find((p) => p.stars.some((s) => s.id === id && !s.luu))!.branch;
+    expect(hoa[where("thien_dong")]).toContainEqual({ hoa: "Lưu Lộc", star: "thien_dong" });
+    expect(hoa[where("liem_trinh")]).toContainEqual({ hoa: "Lưu Kỵ", star: "liem_trinh" });
+    expect(Object.values(hoa).flat()).toHaveLength(4);
   });
 });
