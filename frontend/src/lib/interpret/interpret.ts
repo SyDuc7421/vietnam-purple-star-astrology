@@ -71,7 +71,9 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
       console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: LLM lỗi`, (e as Error).message);
       return yield* emit(ctx, fallbackOutput(ctx), "fallback");
     }
-    const out = parse(raw);
+    const parsed = parse(raw);
+    // Trường section chỉ là nhãn model chép lại; lấy theo context thay vì bắt lỗi khi model ghi khác
+    const out = parsed && { ...parsed, section: ctx.section };
     const errors = out ? validateOutput(out, ctx) : ["output không phải JSON đúng schema"];
     if (out && !errors.length) {
       const normalized = {

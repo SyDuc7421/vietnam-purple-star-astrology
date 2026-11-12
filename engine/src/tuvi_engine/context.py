@@ -184,6 +184,9 @@ def build_context(chart: dict, section: str) -> dict:
     )
     if not nguyet:
         keys += [f"sao.{star}" for _, _, star in phu]
+    if luu:
+        # Sao lưu niên (Lưu Thái Tuế, Lộc Tồn, Kình Đà, Thiên Mã, Tang Hổ, Khốc Hư): KB chung của sao, bài luận hạn sẽ dẫn tới
+        keys += [f"sao.{f['star']}" for f in facts if f["type"] == "star_in_palace" and f["luu"]]
 
     kb = [{"key": k, "body": entries[k]["body"]} for k in dict.fromkeys(keys) if k in entries]
     # Key được xếp mà KB chưa có entry: để tools/scan_context.py tìm chỗ thiếu; prompt không dùng

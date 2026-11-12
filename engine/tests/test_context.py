@@ -191,6 +191,15 @@ def test_chu_de_kb_thong_le(chart):
         build_context(chart, "chu_de.khac")
 
 
+def test_section_han_co_kb_sao_luu(chart):
+    for section in ("luu_nien", "luu_nguyet", "hoi"):
+        ctx = build_context(chart, section)
+        keys = {e["key"] for e in ctx["kb"]}
+        luu = {f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["luu"]}
+        assert luu and all(f"sao.{s}" in keys for s in luu)
+    assert "sao.thai_tue" not in {e["key"] for e in build_context(chart, "tong_quan")["kb"]}
+
+
 def test_luu_nguyet_section(chart):
     ctx = build_context(chart, "luu_nguyet")
     months = [f for f in ctx["facts"] if f["type"] == "luu_nguyet"]

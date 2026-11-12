@@ -205,6 +205,14 @@ describe("interpretSection", () => {
     expect(d.generate).toHaveBeenCalledTimes(1);
   });
 
+  it("model ghi section khác tên thì lấy theo context, không thử lại", async () => {
+    const generate = vi.fn(async () => JSON.stringify({ ...good, section: "Tổng quan" }));
+    const events = await run(deps({ generate }));
+    expect(events.map((e) => e.event)).not.toContain("validating");
+    expect(done(events).source).toBe("ai");
+    expect((done(events) as unknown as { section: string }).section).toBe("tong_quan");
+  });
+
   it("validator trượt thì thử lại kèm lỗi, đạt thì dùng", async () => {
     const generate = vi.fn().mockResolvedValueOnce(JSON.stringify(withText("Dễ chết."))).mockResolvedValueOnce(JSON.stringify(good));
     const events = await run(deps({ generate }));
