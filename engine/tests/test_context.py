@@ -169,6 +169,19 @@ def test_chu_de_gom_nhieu_cung(chart, topic, focus, palaces):
     assert len({v["id"] for v in ctx["verses"]}) == len(ctx["verses"])
 
 
+def test_chu_de_va_hoi_co_kb_phu_tinh_moi_cung(chart):
+    # Phụ tinh đồng cung ở cung chuyên đề ngoài tam phương cung chính (Nô Bộc khi luận sự nghiệp) vẫn có KB sao.*
+    ctx = build_context(chart, "chu_de.su_nghiep_tai_chinh")
+    keys = {e["key"] for e in ctx["kb"]}
+    no_boc = [f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["palace"] == "no_boc" and f["kind"] == "phu" and not f["luu"]]
+    assert no_boc and all(f"sao.{s}" in keys for s in no_boc)
+    # Hỏi đáp: như trên nhưng bỏ nhóm "khac" ngoài cung Mệnh để context không phình
+    from tuvi_engine.facts import STAR_GROUP
+
+    hoi = {e["key"] for e in build_context(chart, "hoi")["kb"]}
+    assert all(f"sao.{s}" in hoi for s in no_boc if s in STAR_GROUP)
+
+
 def test_chu_de_kb_thong_le(chart):
     keys = [e["key"] for e in build_context(chart, "chu_de.su_nghiep_tai_chinh")["kb"]]
     assert any(k.startswith("nghe.") for k in keys)

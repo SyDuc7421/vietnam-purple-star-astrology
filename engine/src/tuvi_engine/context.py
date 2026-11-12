@@ -168,14 +168,18 @@ def build_context(chart: dict, section: str) -> dict:
         keys += [f"nghe.{s['id']}" for b in tam_hop for s in by_branch[b]["stars"] if s["kind"] == "chinh" and not s.get("luu")]
     if focus_palace == "tat_ach" and not nguyet:
         keys += [f"than_the.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
-    # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2)
+    # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2). Chuyên đề, hỏi đáp: phụ tinh đồng cung của mọi cung liên quan
+    # cũng tính là 0 (bài luận sẽ nhắc tới chúng, cần KB); nhóm "khac" chỉ lấy ở cung trọng tâm và các cung chuyên đề.
     position = {focus: 0, tam_phuong_branches(focus)[2]: 1, tam_phuong_branches(focus)[0]: 2, tam_phuong_branches(focus)[1]: 2}
+    if topic or hoi:
+        position.update(dict.fromkeys(branches, 0))
     phu = sorted(
         (
             (pos + PHU_GROUP_RANK[f["group"]], pos, f["star"])
             for f in facts
             if f["type"] == "star_in_palace" and not f["luu"] and f["group"] not in ("chinh", "tu_hoa")
-            and (pos := position.get(f["branch"])) is not None and (f["group"] != "khac" or pos == 0)
+            and (pos := position.get(f["branch"])) is not None
+            and (f["group"] != "khac" or f["branch"] == focus or (topic and pos == 0))
         )
     )
     if not nguyet:
