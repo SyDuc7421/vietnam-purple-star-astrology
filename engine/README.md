@@ -33,6 +33,8 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 `uv run python tools/scan_context.py [--years 1960-2019] [--hours 0,3,6,9] [--sections all|a,b]`: dựng context cho nhiều lá số × mọi section, in kích thước KB theo section, section lỗi, và key KB được xếp mà chưa có entry (`kb_missing` trong context). `han_sao.*` chỉ có cho 28 sao sách nêu, `than_the.*` cho sao có thông lệ vùng cơ thể: thiếu các sao khác là cố ý.
 
+`uv run python tools/eval_interpret.py --out <dir> [--charts 3] [--sections a,b] [--cau-hoi "…"]`: gọi frontend `POST /api/interpret` (cần frontend chạy với `OPENAI_API_KEY`) trên vài lá số × section, in thời gian, số lần validator trượt, độ dài, nguồn; lưu từng bài JSON vào `<dir>` để đọc chất lượng.
+
 ## Patch so với lasotuvi gốc
 
 | ID | Ở đâu | Nội dung |
