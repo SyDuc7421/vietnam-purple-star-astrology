@@ -65,6 +65,8 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       const g = f[side] as { stars?: string[] } | undefined;
       g?.stars?.forEach((s) => stars.add(s));
     }
+    // phu_tinh.chinh và dai_han.chinh: [{star, brightness}]
+    if (Array.isArray(f.chinh)) for (const c of f.chinh as { star: string }[]) stars.add(c.star);
   }
   const cach = new Set(ctx.matches.map((m) => m.rule_id));
 

@@ -106,6 +106,11 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("This is the best of your life."), ctx)[0]).toMatch(/tiếng Anh/);
   });
 
+  it("sao trong chinh của fact phu_tinh, dai_han được coi là có trong dữ kiện", () => {
+    const withMap = { ...ctx, facts: [...ctx.facts, { id: "f.han.dai_han.quan_loc", type: "dai_han", palace: "quan_loc", range: [24, 33], chinh: [{ star: "kinh_duong", brightness: "H" }], hien_tai: true }] };
+    expect(validateOutput(withText("Chặng 24–33 tuổi đi qua Quan Lộc có Kình Dương."), withMap)).toEqual([]);
+  });
+
   it("tháng âm lịch 1–12 và Lưu Hóa X chỉ khi có fact", () => {
     expect(validateOutput(withText("Tháng 13 nên đi xa."), ctx)[0]).toMatch(/tháng 13/);
     expect(validateOutput(withText("Tháng 7 nên giữ tiền."), ctx)).toEqual([]);
