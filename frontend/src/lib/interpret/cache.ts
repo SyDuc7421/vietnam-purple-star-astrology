@@ -56,8 +56,25 @@ function postgresStore(url: string): Store {
   };
 }
 
+// Bộ nhớ đứng trước Postgres: Postgres lỗi (vd dev chưa bật DB) thì vẫn không gọi model lặp lại trong cùng tiến trình
+export function layeredStore(memory: Store, durable: Store): Store {
+  return {
+    async get(key) {
+      const hit = await memory.get(key);
+      if (hit) return hit;
+      const payload = await durable.get(key).catch(() => null);
+      if (payload) await memory.set(key, "", payload, {});
+      return payload;
+    },
+    async set(key, section, payload, versions) {
+      await memory.set(key, section, payload, versions);
+      await durable.set(key, section, payload, versions);
+    },
+  };
+}
+
 let store: Store | null = null;
 export function cacheStore(): Store {
-  store ??= process.env.DATABASE_URL ? postgresStore(process.env.DATABASE_URL) : memoryStore();
+  store ??= process.env.DATABASE_URL ? layeredStore(memoryStore(), postgresStore(process.env.DATABASE_URL)) : memoryStore();
   return store;
 }

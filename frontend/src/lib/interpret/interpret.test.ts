@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fallbackOutput } from "./fallback";
-import { cacheKey } from "./cache";
+import { cacheKey, layeredStore } from "./cache";
 import { interpretSection, type Deps } from "./interpret";
 import type { InterpretContext, InterpretEvent, SectionOutput } from "./types";
 import { mentionedTerms, normalizeTerms, validateOutput } from "./validate";
@@ -265,5 +265,19 @@ describe("fallbackOutput theo section", () => {
     expect(out.paragraphs[0].text).toMatch(/^Tháng 1 rơi vào cung Mệnh \(Tham Lang\)\. Cung Mệnh nói về bản chất\./);
     expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.han.luu_nguyet.1"], kb_keys: ["cung.menh"] });
     expect(validateOutput(out, { ...ctx, section: "luu_nguyet", facts, verses: [] })).toEqual([]);
+  });
+});
+
+describe("layeredStore", () => {
+  it("Postgres lỗi vẫn trả bản đã lưu trong bộ nhớ; đọc được từ Postgres thì nhớ lại", async () => {
+    const mem = new Map<string, SectionOutput>();
+    const memory = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, _s: string, p: SectionOutput) => void mem.set(k, p) };
+    const pg = { get: vi.fn(async () => good), set: vi.fn(async () => { throw new Error("ECONNREFUSED"); }) };
+    const store = layeredStore(memory, pg);
+    expect(await store.get("a")).toEqual(good); // từ Postgres
+    expect(await store.get("a")).toEqual(good); // lần hai từ bộ nhớ
+    expect(pg.get).toHaveBeenCalledTimes(1);
+    await expect(store.set("b", "tong_quan", good, {})).rejects.toThrow("ECONNREFUSED");
+    expect(await store.get("b")).toEqual(good); // bộ nhớ đã giữ dù Postgres lỗi
   });
 });
