@@ -15,9 +15,16 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REVIEW_PROMPT_VERSION = "r1"
-RUBRIC = """Bạn là người thẩm định bài luận giải Tử Vi do một hệ thống AI viết. Bạn nhận: facts (dữ kiện lá số do engine tính, là sự thật),
-matches (cách cục đã khớp), kb (đoạn tri thức được cấp cho người viết), và bài luận (paragraphs, co_thu, summary).
+REVIEW_PROMPT_VERSION = "r2"
+RUBRIC = """Bạn là người thẩm định bài luận giải Tử Vi do một hệ thống AI viết. Bạn nhận: nguoi_xem (giới tính, tuổi âm, năm xem dương lịch:
+mốc năm trong bài lấy từ đây), facts (dữ kiện lá số do engine tính, là sự thật; id sao là mã, tên hiển thị tra ở glossary:
+vd quan_phu là "Quan Phù", quan_phu_bs là "Quan Phủ"), matches (cách cục đã khớp), kb (đoạn tri thức được cấp cho người viết),
+glossary (id → label), và bài luận (paragraphs, co_thu, summary).
+Quy ước đọc: sao không có trường brightness thì bài không được gán đắc tính cho nó; câu liệt kê nhiều sao mà đắc tính đứng ngay sau
+một sao thì chỉ thuộc sao đó. Fact kiểu han có palace là cung gốc hạn rơi vào, tam_hop/xung là cung gốc hội chiếu; luu_tu_hoa là
+Tứ Hóa của năm xem; luu_nguyet là tháng âm lịch rơi vào cung nào; dai_han là bản đồ 12 chặng theo tuổi.
+Phạm vi theo section: luu_nguyet mỗi tháng chỉ cần sao tại cung tháng, sao lưu, Tứ Hóa (không đòi tam phương, giáp cung từng tháng);
+hoi chỉ cần các cung liên quan câu hỏi; dai_han_hien_tai và luu_nien cần cung hạn, tam phương của nó, Tứ Hóa, sao lưu, đối chiếu lá số gốc.
 
 Chấm theo rubric, mỗi tiêu chí 1–5 (5 tốt nhất), kèm lý do ngắn:
 1. can_cu: mọi nhận định về sao, cung, đắc tính, cách cục, hạn có đúng facts/matches không; có nhắc sao không có, đặt sai cung, sai đắc tính, bịa cách cục, bịa mốc tuổi không.
@@ -93,6 +100,9 @@ def context_for(engine: str, report: dict) -> dict:
 def review(key: str, model: str, ctx: dict, report: dict) -> dict:
     data = {
         "section": report["section"],
+        "nguoi_xem": ctx["subject"],
+        "cau_hoi": report.get("cau_hoi"),
+        "glossary": {g["id"]: g["label"] for g in ctx["lexicon"]},
         "facts": ctx["facts"],
         "matches": [{"rule_id": m["rule_id"], "palace": m["palace"]} for m in ctx["matches"]],
         "kb": ctx["kb"],

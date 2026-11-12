@@ -27,7 +27,7 @@ def run(base: str, inp: str, section: str, cau_hoi: str | None) -> dict:
     body = {"input": inp, "section": section, **({"cau_hoi": cau_hoi} if cau_hoi and section == "hoi" else {})}
     req = urllib.request.Request(f"{base}/api/interpret", data=json.dumps(body).encode(), headers={"content-type": "application/json"})
     t0 = time.time()
-    out = {"section": section, "input": inp, "validating": [], "paragraphs": [], "error": None}
+    out = {"section": section, "input": inp, "validating": [], "paragraphs": [], "error": None, **({"cau_hoi": cau_hoi} if cau_hoi and section == "hoi" else {})}
     with urllib.request.urlopen(req, timeout=600) as res:
         event = None
         for raw in res:
