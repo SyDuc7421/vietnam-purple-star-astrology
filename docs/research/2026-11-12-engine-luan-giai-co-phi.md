@@ -38,3 +38,7 @@ Việt Nam (đọc trang chủ, không mua): tuvidaiviet.com, xem-tuvi.com, xtuv
 3. ~~Hỏi thêm một câu~~ (đã làm: section `hoi`, context cả lá số, prompt p14 theo mẫu B rút gọn; câu hỏi ≤ 300 ký tự vào cache key).
 4. **Tứ Hóa đại hạn** theo can cung đại hạn (`palaces[].stem` đã có): Bắc phái dùng nhiều, Nam phái Việt không thống nhất, nên chưa thêm. Nếu thêm thì làm như Lưu Tứ Hóa (fact, không vào Chart).
 5. **Nghiệm lý**: câu hỏi kiểm chứng theo mốc tuổi, năm (mẫu A mục 12) để người xem tự đối chiếu; cần UI thu phản hồi.
+
+## 6. Chạy thử model thật (2026-11-12)
+
+`engine/tools/eval_interpret.py`, model `gpt-6-luna`, 2 lá số × 4 section: 8/8 qua validator, 3 bài thử lại một lần, 50–143 giây một section, 4.3–7.2k ký tự. Lỗi validator gặp: nhắc sao từ fact `dai_han.chinh` (validator chưa gom, đã sửa), bịa kb_key dạng `<phụ tinh>.<cung>`, một lần dùng chữ "dữ kiện". Bài lưu nguyệt viết đủ bối cảnh + 12 tháng + tổng kết, nêu đúng tháng trùng tiểu hạn và đại hạn, Lưu Tứ Hóa đúng cung. Bài chuyên đề luận theo câu hỏi chủ đề, có đoạn giai đoạn hiện tại.

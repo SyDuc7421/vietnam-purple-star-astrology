@@ -12,6 +12,6 @@ Từ khảo sát `docs/research/2026-11-12-engine-luan-giai-co-phi.md`. Làm the
 - [x] 8. Công cụ đo offline `engine/tools/scan_context.py`: quét 60 năm × 12 giờ × 2 giới × mọi section, báo kích thước context, key KB bị thiếu (có trong keys mà không có entry), section lỗi; rồi bổ sung KB thiếu
 - [x] 9. KB hạn: viết lại `han/dai_han.<cung>.md`, `han/tieu_han.<cung>.md` (đang là bản nháp AI) theo khung đối chiếu cung gốc, có "Nên tận dụng / Nên giữ / Dấu hiệu nhận ra"
 - [x] 10. Hiển thị trên bàn lá số: nhãn tháng âm lịch (lưu nguyệt) và Lưu Tứ Hóa ở ô cung của năm xem, lấy từ facts engine (`/api/facts`)
-- [ ] 11. Chạy model thật (AI3): đo tỉ lệ qua validator, độ dài, chi phí cho p13 trên 5 lá số; chỉnh prompt theo kết quả — cần `OPENAI_API_KEY`
+- [x] 11. Chạy model thật (AI3) lần đầu 2026-11-12, `tools/eval_interpret.py`, model mặc định `gpt-6-luna`, 2 lá số × tong_quan, luu_nien, luu_nguyet, chu_de.su_nghiep_tai_chinh: 8/8 qua validator, 3 bài thử lại một lần (2 do validator chưa nhận sao trong `dai_han.chinh`, đã sửa `9307d51`; 1 do model bịa kb_key `thien_giai.tat_ach`), 50–143 giây một section, 4.3–7.2k ký tự, 8–14 đoạn; chất lượng đọc tay: đúng khung, có căn cứ, lưu nguyệt đủ 12 tháng kèm nên/tránh. Còn: đo chi phí token, chạy thêm 3 lá số và các section còn lại; cache Postgres chưa chạy ở máy dev (`DATABASE_URL` trỏ 5432 không có DB) nên mỗi lần gọi đều tốn model
 - [ ] 12. Reviewer agent cho báo cáo mẫu (SPEC §7.7) — sau 11
 - [ ] 13. Tứ Hóa đại hạn theo can cung — chờ người dùng quyết (Nam phái không thống nhất)

@@ -22,7 +22,7 @@ Cập nhật 2026-10-22. Đã chốt E1–E3, P14, P18, R1, K1, K2, AI1, AI2, P3
 
 | # | Câu hỏi | Bối cảnh | Phương án | Ảnh hưởng |
 |---|---|---|---|---|
-| AI3 🔴 | Chạy thử với model thật | M5 đã xong phần code, đã thử cả luồng với model giả (SSE, validator, cache Postgres). Chưa có `OPENAI_API_KEY` nên chưa đo tỉ lệ qua validator, chất lượng, chi phí. | bạn đặt key vào `frontend/.env.local` rồi chạy thử vài lá số | ngưỡng validator (SPEC §11 M5), ngân sách token |
+| AI3 🟡 | Chạy thử với model thật | Đã chạy lần đầu 2026-11-12 (`engine/tools/eval_interpret.py`, kết quả ở `docs/engine-luan-giai-checklist.md` mục 11): 8/8 qua validator, 50–143 giây một section. Chưa đo chi phí token; cache Postgres chưa chạy ở máy dev. | chạy thêm lá số, đo token; bật Postgres hoặc bỏ `DATABASE_URL` khi dev để dùng cache bộ nhớ | ngưỡng validator (SPEC §11 M5), ngân sách token |
 | AI4 🟡 | Reviewer Agent (`pnpm review:rules/kb/reports`, SPEC §7.7) | Chưa làm; cần key như AI3. | **(a) làm sau AI3** · (b) làm ngay | duyệt rule + KB (R1) |
 | AI5 ⚪ | Rate limit đang lưu trong bộ nhớ tiến trình (20 lần gọi AI / IP / 10 phút) | Đủ cho một instance; nhiều instance thì cần lưu chung (Postgres/Redis). | **(a) giữ tới khi deploy (P6)** · (b) chuyển sang Postgres | chống đốt token khi chạy nhiều instance |
 
