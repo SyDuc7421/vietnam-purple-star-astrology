@@ -35,6 +35,8 @@ Input: `dob` (YYYY-MM-DD, dương lịch), `hour` (0 = Tý … 11 = Hợi), `gen
 
 `uv run python tools/eval_interpret.py --out <dir> [--charts 3] [--sections a,b] [--cau-hoi "…"]`: gọi frontend `POST /api/interpret` (cần frontend chạy với `OPENAI_API_KEY`) trên vài lá số × section, in thời gian, số lần validator trượt, độ dài, nguồn; lưu từng bài JSON vào `<dir>` để đọc chất lượng.
 
+`uv run python tools/review_reports.py --reports <dir eval> --out <dir>`: Reviewer Agent cho báo cáo mẫu (SPEC §7.7, thay cho `pnpm review:reports`): lấy lại context từ engine, gửi facts + kb + bài luận cho model chấm 5 tiêu chí 1–5 (căn cứ, nhất quán, cụ thể, giọng và an toàn, đủ tầng), liệt kê lỗi theo đoạn, `verdict` pass/revise; key đọc từ `OPENAI_API_KEY` hoặc `frontend/.env.local`, `review_prompt_version` = `r1`.
+
 ## Patch so với lasotuvi gốc
 
 | ID | Ở đâu | Nội dung |

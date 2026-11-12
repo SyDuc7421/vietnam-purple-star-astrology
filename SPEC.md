@@ -434,7 +434,7 @@ Thay cho chuyên gia ở MVP: một **LLM agent review offline** (không chạy 
 - Prompt của reviewer có version riêng (`review_prompt_version`), rubric cố định, `temperature = 0`.
 - Pass → `status: agent_reviewed`, ghi `review.by = "agent:<model>@<review_prompt_version>"`.
 - Giới hạn: agent chỉ kiểm được tính **nhất quán** với nguồn và rubric, không thay thế được ground truth. Vì vậy giữ trạng thái `expert_reviewed` cho sau này. Những điểm `disputed` ở §5.3.1 không được agent tự chốt.
-- Chạy bằng CLI: `pnpm review:rules`, `pnpm review:kb`, `pnpm review:reports`; có thể gắn vào CI cho các file thay đổi.
+- Chạy bằng CLI: `pnpm review:rules`, `pnpm review:kb` (chưa làm); báo cáo mẫu: `engine/tools/review_reports.py` (Python, đọc output của `tools/eval_interpret.py`, 2026-11-12); có thể gắn vào CI cho các file thay đổi.
 
 ---
 
