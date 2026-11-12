@@ -17,3 +17,11 @@ Từ khảo sát `docs/research/2026-11-12-engine-luan-giai-co-phi.md`. Làm the
 - [ ] 14. Eval4 với p16 (2 lá số × chu_de.su_nghiep_tai_chinh, luu_nien): 4/4 qua validator, 2 thử lại một lần (model ghi sai `section`, dẫn `sao.da_la` cho sao lưu chưa có KB; cả hai đã sửa `8131f14`). Token mỗi section 15–24k vào, 4.4–7.5k ra. Review r2 trên eval4 chưa đọc kết quả (`scratchpad/review4` của phiên 2026-11-12). Việc tiếp: chạy lại `eval_interpret.py` + `review_reports.py` với p17, so điểm đủ tầng với r1 (3.2); nếu vẫn < 4 thì nếu điểm đủ tầng vẫn < 4, thêm vào prompt danh sách tầng bắt buộc theo section (checklist trong output?) hoặc validator kiểm heading
 - [x] 15. Cache dev: `DATABASE_URL` trỏ Postgres không chạy → mỗi lần gọi đều tốn model; thêm cache bộ nhớ dự phòng khi Postgres lỗi
 - [ ] 13. Tứ Hóa đại hạn theo can cung — chờ người dùng quyết (Nam phái không thống nhất)
+
+## Việc còn lại (cập nhật 2026-11-12, cuối phiên)
+
+- [ ] 14b. Chạy eval5 với prompt p17 + reviewer r3 (`tools/eval_interpret.py --charts 3 --sections tong_quan,luu_nien,luu_nguyet,chu_de.su_nghiep_tai_chinh`, rồi `tools/review_reports.py`; ~24 lần gọi model). Mốc so: review r2 trên eval4 (p16) 0/3 pass, căn cứ 3.7, nhất quán 5.0, cụ thể 4.3, giọng 5.0, đủ tầng 3.7. Lỗi còn lặp: gán đắc tính cho sao không có (Phục Binh), gộp sao ở vị trí khác nhau trong một câu, nêu cách cục không có trong matches. Nếu đủ tầng vẫn < 4: thêm danh sách tầng bắt buộc theo section vào prompt hoặc validator kiểm heading; nếu lỗi cách cục còn: validator bắt tên cách cục ngoài matches (đã có, xem vì sao lọt).
+- [ ] 13. Tứ Hóa đại hạn theo can cung — chờ người dùng quyết.
+- [ ] 16. Xác nhận docs/decisions/010 (lưu nguyệt khởi từ lưu Đẩu Quân; phương án khác: từ cung tiểu hạn, đổi một dòng ở `facts.py`).
+- [ ] 17. Đo chi phí theo giá model (đã có log token `[llm]`: 15–24k vào, 4–7.5k ra mỗi section).
+- [ ] 18. Postgres cho dev hoặc bỏ `DATABASE_URL` trong `frontend/.env.local` (hiện cache chỉ sống trong bộ nhớ tiến trình).
