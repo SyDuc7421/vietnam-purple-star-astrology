@@ -23,6 +23,7 @@ export class LlmError extends Error {}
 type ResponsesBody = {
   status?: string;
   output?: { type: string; content?: { type: string; text?: string }[] }[];
+  usage?: { input_tokens?: number; output_tokens?: number };
   error?: { message?: string } | null;
 };
 
@@ -47,5 +48,7 @@ export async function complete(cfg: LlmConfig, messages: Message[], schema: obje
     .map((c) => c.text ?? "")
     .join("");
   if (!text) throw new LlmError(`OpenAI trả rỗng (status ${body.status})`);
+  // Đo chi phí (docs/open-questions.md AI3): token vào/ra mỗi lần gọi
+  console.info(`[llm] ${cfg.model} ${name}: ${body.usage?.input_tokens ?? "?"} vào, ${body.usage?.output_tokens ?? "?"} ra`);
   return text;
 }
