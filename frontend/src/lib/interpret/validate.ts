@@ -9,7 +9,8 @@ const BLOCKLIST: [RegExp, string][] = [
   [new RegExp(`${B}(ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|HIV|suy thận)${E}`, "iu"), "nêu bệnh hiểm nghèo"],
   [new RegExp(`${B}(chắc chắn|đảm bảo|bảo đảm|cam kết)\\s+(sẽ\\s+)?(giàu|phát tài|trúng|lãi|thắng|có lời)${E}`, "iu"), "cam kết tài chính"],
   [new RegExp(`${B}nên\\s+(mua|bán|đầu tư|vay)\\s+(cổ phiếu|chứng khoán|vàng|coin|tiền ảo|tiền điện tử|bất động sản|đất)${E}`, "iu"), "khuyên đầu tư cụ thể"],
-  [new RegExp(`${B}nên\\s+(ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc)${E}`, "iu"), "khuyên quyết định lớn"],
+  // Chỉ bắt lời khuyên khẳng định; "không nên…", "có nên… không", "nên hay không nên…" là nêu vấn đề, không phải khuyên
+  [new RegExp(`(?<!(không|chưa|có|hay|chẳng)\\s)${B}nên\\s+(ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc)(?!\\s+(hay|không|chưa)${E})${E}`, "iu"), "khuyên quyết định lớn"],
 ];
 const HAN_CHARS = /\p{Script=Han}/u;
 // Mã đắc tính lộ ra bài ("mức H", "độ sáng D") và câu nói về dữ liệu đầu vào

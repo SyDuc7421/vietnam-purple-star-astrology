@@ -100,6 +100,8 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Nên mua cổ phiếu ngay."), ctx)[0]).toMatch(/đầu tư/);
     expect(validateOutput(withText("Chắc chắn sẽ giàu."), ctx)[0]).toMatch(/tài chính/);
     expect(validateOutput(withText("Năm này nên ly hôn."), ctx)[0]).toMatch(/quyết định lớn/);
+    expect(validateOutput(withText("Lá số không nói bạn có nên nghỉ việc hay không; không nên bỏ việc chỉ vì một sao."), ctx)).toEqual([]);
+    expect(validateOutput(withText("Bạn nên nghỉ việc sớm."), ctx)[0]).toMatch(/quyết định lớn/);
     expect(validateOutput(withText("Nên để ý tim mạch, khám khi thấy mệt bất thường."), ctx)).toEqual([]);
     expect(validateOutput(withText("Tham Lang như sói tham lam."), ctx)[0]).toMatch(/nghĩa đen/);
     expect(validateOutput(withText("Mệnh có 貪狼."), ctx)[0]).toMatch(/chữ Hán/);

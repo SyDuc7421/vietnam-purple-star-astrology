@@ -24,7 +24,7 @@ CHARTS = [
 
 
 def run(base: str, inp: str, section: str, cau_hoi: str | None) -> dict:
-    body = {"input": inp, "section": section, **({"cau_hoi": cau_hoi} if cau_hoi else {})}
+    body = {"input": inp, "section": section, **({"cau_hoi": cau_hoi} if cau_hoi and section == "hoi" else {})}
     req = urllib.request.Request(f"{base}/api/interpret", data=json.dumps(body).encode(), headers={"content-type": "application/json"})
     t0 = time.time()
     out = {"section": section, "input": inp, "validating": [], "paragraphs": [], "error": None}
