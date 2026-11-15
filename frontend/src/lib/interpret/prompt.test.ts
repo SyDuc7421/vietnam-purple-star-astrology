@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildUserPrompt, sectionBrief } from "./prompt";
+import { buildUserPrompt, PROMPT_VERSION, sectionBrief, SYSTEM_PROMPT } from "./prompt";
 import { isSectionId } from "./types";
 import type { InterpretContext } from "./types";
 
@@ -55,5 +55,14 @@ describe("buildUserPrompt", () => {
     expect(isSectionId("chu_de.khac")).toBe(false);
     const ctx = { focus: { palace: "tat_ach" }, glossary: [] } as unknown as InterpretContext;
     expect(sectionBrief("chu_de.suc_khoe", ctx)).toMatch(/^Luận chuyên đề Sức khỏe/);
+  });
+});
+
+describe("SYSTEM_PROMPT", () => {
+  it("p18: chuyên đề đòi giáp, Tuần Triệt, sao lưu ở cung chức năng; tách Quan Phù với Quan Phủ", () => {
+    expect(PROMPT_VERSION).toBe("p18");
+    const chuDe = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("Chuyên đề (chu_de.*)"), SYSTEM_PROMPT.indexOf("Luận hạn ("));
+    for (const s of ["giáp cung", "Tuần", "Triệt", "sao lưu"]) expect(chuDe).toContain(s);
+    expect(SYSTEM_PROMPT).toMatch(/Quan Phù[^\n]*Quan Phủ/u);
   });
 });
