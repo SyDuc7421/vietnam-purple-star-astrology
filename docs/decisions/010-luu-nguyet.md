@@ -1,6 +1,6 @@
 # 010 — Lưu nguyệt: tháng Giêng tại lưu Đẩu Quân
 
-- Trạng thái: **tạm chốt** (Claude, 2026-11-12, người dùng yêu cầu "tiếp tục" sau khi nêu câu hỏi) · chờ người dùng xác nhận
+- Trạng thái: **đã chốt** (tạm chốt 2026-11-12; người dùng xác nhận 2026-11-15)
 
 ## Bối cảnh
 Các bài luận trả phí đều có phần tháng (docs/research/2026-11-12-engine-luan-giai-co-phi.md). Tử Vi Đẩu Số Toàn Thư không ghi cách khởi lưu nguyệt, chỉ nói Đẩu Quân "coi về nguyệt lệnh" (part-04). Lasotuvi đã an Đẩu Quân gốc: `dichCung(chiNam, -tháng sinh + giờ sinh)` = từ Thái Tuế năm sinh đếm nghịch tới tháng sinh, rồi thuận tới giờ sinh.
