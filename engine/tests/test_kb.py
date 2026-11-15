@@ -145,3 +145,9 @@ def test_book_notes_khong_lo_ra_api():
     assert "book_notes" not in client.get(f"/v1/kb/{key}").json()["entry"]
     assert "book_notes" not in client.post("/v1/kb/lookup", json={"keys": [key]}).json()["entries"][key]
     assert not any(n in KB[key]["body"] for n in KB[key]["book_notes"])
+
+
+def test_quan_phu_hai_vong_tach_bang_gloss():
+    g = {t["id"]: t for t in GLOSSARY}
+    assert "vòng Thái Tuế" in g["quan_phu"]["gloss"]
+    assert "vòng Bác Sĩ" in g["quan_phu_bs"]["gloss"]

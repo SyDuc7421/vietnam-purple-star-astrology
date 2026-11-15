@@ -508,7 +508,7 @@
   kind: star
   label: Quan Phủ
   aliases: [Quan phủ, Quan-Phủ]
-  gloss: chủ về giấy tờ, thủ tục, tranh chấp
+  gloss: sao vòng Bác Sĩ, chủ về giấy tờ, thủ tục, tranh chấp
   forbidden_literal: []
 - id: thai_tue
   kind: star
@@ -538,7 +538,7 @@
   kind: star
   label: Quan Phù
   aliases: [Quan phù, Quan-Phù]
-  gloss: chủ về giấy tờ, kiện tụng
+  gloss: sao vòng Thái Tuế, chủ về giấy tờ, kiện tụng
   forbidden_literal: []
 - id: tu_phu
   kind: star
