@@ -236,3 +236,10 @@ def test_tong_quan_co_ban_do_dai_han(chart):
     assert len(chang) == 12 and chang == sorted(chang, key=lambda f: f["range"][0])
     assert not any(f["type"] == "dai_han" for f in build_context(chart, "cung.menh")["facts"])
     assert len([f for f in build_context(chart, "hoi")["facts"] if f["type"] == "dai_han"]) == 12
+
+
+def test_huong_dan_han_noi_thang_chu_diem_luu_nguyet(chart):
+    ctx = build_context(chart, "luu_nguyet")
+    kb = next(e for e in ctx["kb"] if e["key"] == "han.huong_dan")
+    text = " ".join(str(v) for v in kb.values())
+    assert "Lưu nguyệt" in text and "chủ điểm" in text
