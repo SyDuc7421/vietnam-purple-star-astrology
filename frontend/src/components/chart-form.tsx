@@ -97,7 +97,7 @@ const REGION_OPTIONS = [
   { value: "south", label: "Miền Nam" },
 ] as const;
 
-/** Form lập lá số (SPEC §2). Submit hợp lệ → /la-so?name&dob&hour&gender[&region]. */
+/** Form lập lá số (SPEC §2). Submit hợp lệ → /chart?name&dob&hour&gender[&region]. */
 export function ChartForm({ initial = INITIAL }: { initial?: ChartFormValues }) {
   const router = useRouter();
   const [values, setValues] = useState(initial);

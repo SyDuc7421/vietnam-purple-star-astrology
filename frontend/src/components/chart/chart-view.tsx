@@ -23,19 +23,19 @@ export function ChartView({
   matches: RuleMatch[] | null;
   combos: ComboMatch[] | null;
   kb: KbMap | null;
-  input: string; // query string /la-so, gửi cho /api/interpret
+  input: string; // query string /chart, gửi cho /api/interpret
 }) {
   const [selected, setSelected] = useState<Branch>(chart.center.life_branch);
   // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
   const selectPalace = (name: string) => {
     setSelected(chart.palaces.find((p) => p.name === name)!.branch);
-    document.getElementById("ban-la-so")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("chart-board")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
 
   return (
-    <div id="ban-la-so" className="scroll-mt-4 space-y-6">
+    <div id="chart-board" className="scroll-mt-4 space-y-6">
       {/* < sm: tab Bàn lá số / Danh sách cung */}
       <Tabs defaultValue="board" className="sm:hidden">
         <TabsList className="w-full">

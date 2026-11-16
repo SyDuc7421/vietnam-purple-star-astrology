@@ -59,10 +59,10 @@ describe("needsRegion", () => {
 });
 
 describe("validateChartForm", () => {
-  it("dựng URL /la-so theo SPEC §2", () => {
+  it("dựng URL /chart theo SPEC §2", () => {
     expect(validateChartForm(valid, TODAY)).toEqual({
       ok: true,
-      href: "/la-so?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=1&gender=male",
+      href: "/chart?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=1&gender=male",
     });
   });
 
@@ -112,7 +112,7 @@ describe("parseChartQuery / chartHref", () => {
 describe("Tý muộn", () => {
   it("form chọn Tý muộn → hour=0&late_rat_hour=1", () => {
     const res = validateChartForm({ ...valid, hour: "late_rat_hour" }, TODAY);
-    expect(res.ok && res.href).toBe("/la-so?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=0&gender=male&late_rat_hour=1");
+    expect(res.ok && res.href).toBe("/chart?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=0&gender=male&late_rat_hour=1");
   });
 
   it("đọc lại late_rat_hour từ URL", () => {

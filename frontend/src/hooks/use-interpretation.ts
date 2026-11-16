@@ -33,7 +33,7 @@ async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
   }
 }
 
-/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /la-so; `question` cho section "ask". */
+/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /chart; `question` cho section "ask". */
 export function useInterpretation(input: string, section: SectionId, question?: string) {
   const [state, setState] = useState<InterpretState>(IDLE);
   const running = useRef(false);

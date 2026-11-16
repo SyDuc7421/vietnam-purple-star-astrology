@@ -47,6 +47,9 @@ LEGACY_OK = {
     # note key của rule là id miền (decision 012), trùng chữ với tên cấu trúc cũ
     "engine/src/tuvi_engine/rules/loc_ma_giao_tri.yaml": {"dong_cung"},
     "frontend/src/lib/chart/labels.ts": {"dong_cung", "luc_sat", "tuan_triet", "hinh_hao"},
+    # redirect route cũ
+    "frontend/next.config.ts": {"la-so", "da-luu"},
+    "frontend/src/lib/routes.test.ts": {"la-so", "da-luu"},
 }
 
 VI_TEST_PARTS = {"khong", "co", "va", "cua", "theo", "nap", "lay", "gom", "moi", "khoi", "noi", "ghi", "dung", "chua",
@@ -119,7 +122,6 @@ def test_layer_rules():
     _check("rules")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 6")
 def test_layer_frontend():
     _check("frontend")
 

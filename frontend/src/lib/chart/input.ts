@@ -1,4 +1,4 @@
-// Form lập lá số → URL /la-so (SPEC §2, §5.1–5.2).
+// Form lập lá số → URL /chart (SPEC §2, §5.1–5.2).
 
 // hour: 0 = Tý … 11 = Hợi
 export const HOURS = [
@@ -35,7 +35,7 @@ export type ChartFormValues = {
   relationship: string;
 };
 
-// Input lá số trên URL /la-so — nguồn sự thật (SPEC §2)
+// Input lá số trên URL /chart — nguồn sự thật (SPEC §2)
 export type ChartQuery = {
   name: string;
   dob: string; // YYYY-MM-DD
@@ -116,12 +116,12 @@ export function chartHref(q: ChartQuery) {
   if (q.late_rat_hour) params.set("late_rat_hour", "1");
   if (q.occupation) params.set("occupation", q.occupation);
   if (q.relationship) params.set("relationship", q.relationship);
-  return `/la-so?${params}`;
+  return `/chart?${params}`;
 }
 
 const LEGACY_REGION: Record<string, Region> = { bac: "north", nam: "south" };
 
-// Đọc query /la-so; sai bất kỳ trường bắt buộc nào → null
+// Đọc query /chart; sai bất kỳ trường bắt buộc nào → null
 export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   const name = params.get("name")?.trim();
   const dob = params.get("dob") ?? "";

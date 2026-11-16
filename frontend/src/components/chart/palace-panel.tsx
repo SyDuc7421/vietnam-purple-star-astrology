@@ -81,7 +81,7 @@ export function PalacePanel({
   branch: Branch;
   onSelect?: (branch: Branch) => void;
   hideHeader?: boolean;
-  input?: string; // query string /la-so — có thì hiện luận giải AI
+  input?: string; // query string /chart — có thì hiện luận giải AI
 }) {
   const f = palaceFacts(chart, branch);
   const { palace } = f;

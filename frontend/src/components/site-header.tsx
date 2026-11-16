@@ -12,7 +12,7 @@ export function SiteHeader() {
           <Link href="/" className="hover:text-cinnabar-text">
             Lập lá số
           </Link>
-          <Link href="/da-luu" className="hover:text-cinnabar-text">
+          <Link href="/saved" className="hover:text-cinnabar-text">
             Đã lưu
           </Link>
           <ThemeToggle />

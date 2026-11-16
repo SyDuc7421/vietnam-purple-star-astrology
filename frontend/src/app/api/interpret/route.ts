@@ -6,7 +6,7 @@ import { allowCall } from "@/lib/interpret/rate-limit";
 import { isSectionId, MAX_QUESTION_LENGTH, type InterpretEvent } from "@/lib/interpret/types";
 
 // POST /api/interpret { input, section, user_context? } → SSE (SPEC §8)
-// input = query string của /la-so (name, dob, hour, gender, region, late_rat_hour)
+// input = query string của /chart (name, dob, hour, gender, region, late_rat_hour)
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as { input?: string; section?: unknown; question?: unknown } | null;
   const query = typeof body?.input === "string" ? parseChartQuery(new URLSearchParams(body.input)) : null;

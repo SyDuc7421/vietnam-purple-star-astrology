@@ -11,7 +11,7 @@ import { kbKeysFor } from "@/lib/chart/kb";
 
 export const metadata: Metadata = { title: "Lá số" };
 
-export default function ChartPage({ searchParams }: PageProps<"/la-so">) {
+export default function ChartPage({ searchParams }: PageProps<"/chart">) {
   return (
     <section className="mx-auto max-w-[1072px] space-y-6 px-4 py-8 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -29,7 +29,7 @@ export default function ChartPage({ searchParams }: PageProps<"/la-so">) {
   );
 }
 
-async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchParams">) {
+async function ChartResult({ searchParams }: Pick<PageProps<"/chart">, "searchParams">) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(await searchParams)) {
     if (typeof v === "string") params.set(k, v);

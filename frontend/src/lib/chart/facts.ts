@@ -69,7 +69,7 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
   };
 }
 
-// Tóm tắt nhanh đầu trang /la-so (SPEC §2), không gọi AI
+// Tóm tắt nhanh đầu trang /chart (SPEC §2), không gọi AI
 export function quickSummary(chart: Chart) {
   const tb = chart.center;
   const menh = palaceAt(chart, tb.life_branch);
