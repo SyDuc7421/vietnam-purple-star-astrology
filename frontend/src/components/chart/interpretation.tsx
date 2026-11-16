@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInterpretation } from "@/hooks/use-interpretation";
 import { paragraphEvidence } from "@/lib/interpret/evidence";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_QUESTION_LENGTH, TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
 
@@ -112,7 +113,12 @@ export function InterpretationBlock({
   );
 }
 
-/** Nút "Luận giải tổng quan" → các section AI của cả lá số (SPEC §2, §7.3). */
+type TabDef =
+  | { id: string; label: string; kind: "section"; section: SectionId; autoStart: boolean; startLabel?: string }
+  | { id: string; label: string; kind: "topics" }
+  | { id: string; label: string; kind: "ask" };
+
+/** Chia luận giải thành các tab (mỗi tab một chủ đề), chỉ gọi AI cho tab được mở; tab đã mở giữ nguyên nội dung. */
 export function ChartInterpretation({
   input,
   viewYear,
@@ -123,16 +129,29 @@ export function ChartInterpretation({
   onSelectPalace: (palace: string) => void;
 }) {
   const [started, setStarted] = useState(false);
+  const [active, setActive] = useState("overview");
+  const [visited, setVisited] = useState<Set<string>>(() => new Set(["overview"]));
+  const [topic, setTopic] = useState<(typeof TOPIC_IDS)[number]>(TOPIC_IDS[0]);
   const [draft, setDraft] = useState("");
   const [question, setQuestion] = useState<string | null>(null);
-  const sections: { id: SectionId; title: string }[] = [
-    { id: "overview", title: "Tổng quan" },
-    { id: "current_decade", title: "Đại hạn hiện tại" },
-    { id: "yearly", title: `Năm ${viewYear}` },
+
+  const tabs: TabDef[] = [
+    { id: "overview", label: "Tổng quan", kind: "section", section: "overview", autoStart: true },
+    { id: "current_decade", label: "Đại hạn", kind: "section", section: "current_decade", autoStart: true },
+    { id: "yearly", label: `Năm ${viewYear}`, kind: "section", section: "yearly", autoStart: true },
+    // Lưu nguyệt gọi theo yêu cầu (SPEC §7.3): mỗi phần một lần gọi AI
+    { id: "monthly", label: "Từng tháng", kind: "section", section: "monthly", autoStart: false, startLabel: "Luận từng tháng trong năm" },
+    { id: "topics", label: "Chuyên đề", kind: "topics" },
+    { id: "ask", label: "Hỏi thêm", kind: "ask" },
   ];
 
+  const select = (id: string) => {
+    setActive(id);
+    setVisited((v) => (v.has(id) ? v : new Set(v).add(id)));
+  };
+
   return (
-    <section aria-label="Luận giải" className="space-y-6 rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
+    <section aria-label="Luận giải" className="space-y-5 rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
       <h2 className="font-serif text-h2 font-bold">Luận giải</h2>
       {!started ? (
         <Button className="w-full sm:w-auto" onClick={() => setStarted(true)}>
@@ -140,58 +159,84 @@ export function ChartInterpretation({
           Luận giải tổng quan
         </Button>
       ) : (
-        <>
-          {sections.map((s) => (
-            <div key={s.id} className="space-y-3 border-t border-wood pt-5 first:border-t-0 first:pt-0">
-              <h3 className="font-serif text-lg font-semibold">{s.title}</h3>
-              <InterpretationBlock input={input} section={s.id} autoStart onSelectPalace={onSelectPalace} />
-            </div>
-          ))}
-          {/* Lưu nguyệt và chuyên đề xuyên cung (SPEC §7.3): gọi theo yêu cầu, mỗi phần một lần gọi AI */}
-          <div className="space-y-3 border-t border-wood pt-5">
-            <h3 className="font-serif text-lg font-semibold">12 tháng âm lịch năm {viewYear}</h3>
-            <InterpretationBlock input={input} section="monthly" startLabel="Luận từng tháng trong năm" onSelectPalace={onSelectPalace} />
+        <Tabs value={active} onValueChange={select} className="gap-5">
+          <div className="-mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+            <TabsList variant="line" className="h-auto w-max min-w-full justify-start gap-1 border-b border-wood pb-0">
+              {tabs.map((t) => (
+                <TabsTrigger
+                  key={t.id}
+                  value={t.id}
+                  className="h-auto flex-none px-3 py-2 font-serif text-base data-active:text-cinnabar-text group-data-[variant=line]/tabs-list:data-active:after:bg-cinnabar after:-bottom-px"
+                >
+                  {t.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
           </div>
-          {TOPIC_IDS.map((t) => (
-            <div key={t} className="space-y-3 border-t border-wood pt-5">
-              <h3 className="font-serif text-lg font-semibold">{TOPIC_LABEL[t]}</h3>
-              <InterpretationBlock
-                input={input}
-                section={`topic.${t}`}
-                startLabel={`Luận chuyên đề ${TOPIC_LABEL[t].toLowerCase()}`}
-                onSelectPalace={onSelectPalace}
-              />
-            </div>
+          {tabs.map((t) => (
+            <TabsContent key={t.id} value={t.id} forceMount className="space-y-4 text-base data-[state=inactive]:hidden">
+              {visited.has(t.id) && t.kind === "section" && (
+                <InterpretationBlock
+                  input={input}
+                  section={t.section}
+                  autoStart={t.autoStart}
+                  startLabel={t.startLabel}
+                  onSelectPalace={onSelectPalace}
+                />
+              )}
+              {visited.has(t.id) && t.kind === "topics" && (
+                <>
+                  <div role="group" aria-label="Chọn chuyên đề" className="flex flex-wrap gap-2">
+                    {TOPIC_IDS.map((id) => (
+                      <Button key={id} type="button" size="sm" variant={topic === id ? "default" : "outline"} aria-pressed={topic === id} onClick={() => setTopic(id)}>
+                        {TOPIC_LABEL[id]}
+                      </Button>
+                    ))}
+                  </div>
+                  {TOPIC_IDS.map((id) => (
+                    <div key={id} hidden={topic !== id}>
+                      <InterpretationBlock
+                        input={input}
+                        section={`topic.${id}`}
+                        startLabel={`Luận chuyên đề ${TOPIC_LABEL[id].toLowerCase()}`}
+                        onSelectPalace={onSelectPalace}
+                      />
+                    </div>
+                  ))}
+                </>
+              )}
+              {visited.has(t.id) && t.kind === "ask" && (
+                // Hỏi thêm một câu về lá số (section "ask"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi
+                <form
+                  className="space-y-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const q = draft.replace(/\s+/g, " ").trim();
+                    if (q) setQuestion(q);
+                  }}
+                >
+                  <Textarea
+                    value={draft}
+                    maxLength={MAX_QUESTION_LENGTH}
+                    rows={2}
+                    placeholder="Ví dụ: Năm nay có nên đổi việc? Chuyện tình cảm sắp tới ra sao?"
+                    onChange={(e) => setDraft(e.target.value)}
+                  />
+                  <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={!draft.trim()}>
+                    <SparklesIcon />
+                    Hỏi
+                  </Button>
+                  {question && (
+                    <div className="space-y-3 pt-2">
+                      <p className="font-medium">Câu hỏi: {question}</p>
+                      <InterpretationBlock key={question} input={input} section="ask" question={question} autoStart onSelectPalace={onSelectPalace} />
+                    </div>
+                  )}
+                </form>
+              )}
+            </TabsContent>
           ))}
-          {/* Hỏi thêm một câu về lá số (section "ask"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi */}
-          <form
-            className="space-y-3 border-t border-wood pt-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const q = draft.replace(/\s+/g, " ").trim();
-              if (q) setQuestion(q);
-            }}
-          >
-            <h3 className="font-serif text-lg font-semibold">Hỏi thêm về lá số</h3>
-            <Textarea
-              value={draft}
-              maxLength={MAX_QUESTION_LENGTH}
-              rows={2}
-              placeholder="Ví dụ: Năm nay có nên đổi việc? Chuyện tình cảm sắp tới ra sao?"
-              onChange={(e) => setDraft(e.target.value)}
-            />
-            <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={!draft.trim()}>
-              <SparklesIcon />
-              Hỏi
-            </Button>
-            {question && (
-              <div className="space-y-3 pt-2">
-                <p className="font-medium">Câu hỏi: {question}</p>
-                <InterpretationBlock key={question} input={input} section="ask" question={question} autoStart onSelectPalace={onSelectPalace} />
-              </div>
-            )}
-          </form>
-        </>
+        </Tabs>
       )}
     </section>
   );
