@@ -1,7 +1,7 @@
 id: sinh_bat_phung_thoi
 name_key: pattern.sinh_bat_phung_thoi
 definition: >-
-  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
 scope: menh
 when:
   all:
@@ -25,7 +25,7 @@ modifiers:
   effect: raise
   note_key: pattern.sinh_bat_phung_thoi.liem_tham_ty_hoi
 status: draft
-review: {by: null, at: null, notes: null}
+review: {by: null, at: null, notes: 'Không Vong trong rule chỉ gồm Tuần/Triệt, chưa tính Thiên Không (sách tr.139); người dùng đã chốt giữ nguyên logic.'}
 tests:
 - expect: true
   menh: dan
@@ -85,4 +85,36 @@ tests:
     dan: [liem_trinh, tham_lang]
   tuan: [dan]
   effects: []
-  note: Liêm Tham ở Dần không phải Tỵ Hợi
+  note: giả lập, Liêm Tham chỉ đồng cung thật ở Tỵ, Hợi; ở đây chỉ kiểm điều kiện chi
+- expect: false
+  menh: dan
+  stars:
+    dan: [tham_lang]
+    ngo: [liem_trinh]
+  tuan: [dan, mao]
+  note: Mệnh không có Liêm Trinh, Liêm Trinh ở tam phương không tính
+- expect: false
+  menh: dan
+  stars:
+    dan: [liem_trinh]
+  tuan: [thin, ti]
+  triet: [mui, than]
+  note: Tuần, Triệt ở cung khác, không ở Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh, kinh_duong]
+    ngo: [da_la]
+    tuat: [dia_khong]
+  triet: [dan, than]
+  effects: [lower]
+  note: ba sát tinh trong tam phương (một ở Mệnh, hai ở cung khác), tam phương gồm cả Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh]
+    ngo: [kinh_duong, da_la]
+    tuat: [dia_khong]
+  triet: [dan, than]
+  effects: [lower]
+  note: ba sát tinh ở các cung tam phương khác Mệnh thì giảm

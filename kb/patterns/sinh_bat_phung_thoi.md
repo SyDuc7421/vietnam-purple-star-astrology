@@ -1,6 +1,6 @@
 ---
 key: pattern.sinh_bat_phung_thoi
-version: 4
+version: 5
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -8,7 +8,7 @@ sources:
 book_notes:
 - 'tr.29: sách cho Liêm Trinh gặp Hỏa Tinh mà hãm vào đất Không Vong thì tự hại (gieo mình xuống sông, thắt cổ).'
 ---
-**Tính chất:** Liêm Trinh thủ Mệnh, cung Mệnh lại bị Tuần hoặc Triệt. Sách xếp vào bần tiện cách, giảng là Mệnh ngồi đất Không Vong lại gặp Liêm Trinh (tr.142). Liêm Trinh coi về quyền lệnh, hóa khí là tù, cần miếu vượng và cát tinh mới hiển (tr.29); Tuần, Triệt sách coi là loại Không Vong (tr.57); sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139). Cái tài muốn cầm quyền, lập phép tắc gặp chỗ trống, nên gọi là sinh không gặp thời.
+**Tính chất:** Liêm Trinh thủ Mệnh, cung Mệnh lại bị Tuần hoặc Triệt. Sách xếp vào bần tiện cách, giảng là Mệnh ngồi đất Không Vong lại gặp Liêm Trinh (tr.142). Liêm Trinh coi về quyền lệnh, hóa khí là tù, cần miếu vượng và cát tinh mới hiển (tr.29); Tuần, Triệt sách coi là loại Không Vong (tr.57); sách còn xếp Thiên Không vào Không Vong (tr.139) nhưng rule chỉ tính Tuần, Triệt; sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139). Cái tài muốn cầm quyền, lập phép tắc gặp chỗ trống, nên gọi là sinh không gặp thời.
 
 **Biểu hiện:** Người có năng lực, có tham vọng, giữ nguyên tắc, nhưng thời cơ hay lệch: chuẩn bị xong thì cơ hội đã qua, sắp được đề bạt thì cơ cấu đổi, người đỡ đầu rời đi. Hợp việc tích lũy chuyên môn sâu, làm lâu năm một nghề, kỹ thuật, nghiên cứu, những việc kết quả đo bằng tay nghề hơn bằng chức vị. Tiền đến chậm, kiểu làm ra rồi để dành dần hơn là phát nhanh. Theo thông lệ, Triệt nặng ở nửa đầu đời, Tuần nhẹ hơn mà kéo dài; nhiều người cùng cách khá lên rõ từ trung niên.
 

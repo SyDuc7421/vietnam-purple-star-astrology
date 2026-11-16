@@ -29,7 +29,10 @@ Lỗi ban đầu:
 - phu_bat_cung_chu: (vừa) sách nói Tả Hữu chiếu/xung, rule `trine_has_all` gồm cả đồng cung; (vừa) 2 test; (nhỏ) thiếu `evidence`, KB dẫn tr.158, tr.45 chưa xác minh.
 - **Cần người quyết:** giữ `tu_phu_vu_tuong`; gộp/tách 3 rule chồng ở Dần/Thân.
 
-### Đợt 2 — 4/4 revise, chưa sửa
+### Đợt 2 — 4/4 revise, đã sửa
+Đã sửa theo quyết định người dùng. Chưa làm: raise Khôi Việt/Xương Khúc cho that_sat_trieu_dau (sách không rõ any/all); tách Tuần/Triệt trên Phá Quân của sat_pha_tham (cần primitive mới); Thiên Không của sinh_bat_phung_thoi (chỉ ghi chú).
+
+Lỗi ban đầu:
 - sat_pha_tham: (vừa) thiếu modifier Tuần/Triệt, sách part-03 tr.57 "Sát Phá Tham tối kị Triệt Tuần, Phá Quân gặp Triệt ít bị hại" (ngoại lệ cần primitive tách Tuần/Triệt); (vừa) test thiếu âm Mệnh khác, biên trine 2 sát, dương Lộc Tồn; (nhỏ) definition thiếu trang; KB dẫn tr.166 đúng là tr.167; KB gap_loc "tính hao" sách tr.40 viết "tính điên".
 - that_sat_trieu_dau: (vừa) 2 test, modifier chưa được test; (vừa) KB thiếu câu cân bằng "Thất Sát chuyên ỷ Dương Linh" (tr.38, 39); (nhỏ) thiếu raise Khôi Việt/Xương Khúc (tr.153).
 - tham_vu_dong_hanh: (cao) modifier lower đếm Hỏa/Linh là sát tinh, ngược sách: tr.165 "tứ mộ Hỏa Linh Tham Vũ có uy quyền, chớ ngộ Kình Dương", tr.153, phú Tham Lang. Đề xuất: bỏ hoa_tinh/linh_tinh khỏi lower, thêm raise cho Hỏa/Linh khi không có Kình Dương; (vừa) 2 test, modifier chưa test; (nhỏ) definition thiếu trang (tr.139, tr.32–33); KB book_notes tr.33 "cung Thân" dễ nhầm với chi Thân.

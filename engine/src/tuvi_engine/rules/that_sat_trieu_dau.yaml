@@ -1,7 +1,7 @@
 id: that_sat_trieu_dau
 name_key: pattern.that_sat_trieu_dau
 definition: >-
-  Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.39, tr.142.)
+  Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ (quý cách, tr.142; bài ca tr.39). Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (tr.38–39). Chưa xét: sách dặn cần Khôi Việt, Xương Khúc tọa chiếu mới trọn cách (tr.153), và Thất Sát cần chút Kình Dương, Linh Tinh để có uy (tr.39). Rule này chồng với sat_pha_tham ở Dần/Thân/Tý/Ngọ (Thất Sát thủ Mệnh luôn có Phá Quân, Tham Lang ở tam hợp); cố ý giữ cả hai. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.38, tr.39, tr.142, tr.153.)
 scope: menh
 when:
   all:
@@ -25,3 +25,41 @@ tests:
   menh: thin
   stars:
     thin: ['that_sat:H']
+- expect: true
+  menh: ngo
+  stars:
+    ngo: [that_sat, kinh_duong, da_la]
+  effects: [lower]
+  note: hai sát tinh ngay Mệnh
+- expect: true
+  menh: ty
+  stars:
+    ty: [that_sat, hoa_tinh]
+    thin: [kinh_duong]
+    than: [dia_kiep]
+  effects: [lower]
+  note: Mệnh một sát tinh, tam phương thêm hai là đủ ba trong tam phương
+- expect: true
+  menh: dan
+  stars:
+    dan: [that_sat, kinh_duong]
+    ngo: [dia_khong]
+  effects: []
+  note: tổng hai sát tinh trong tam phương, chưa đủ ba
+- expect: true
+  menh: than
+  stars:
+    than: [that_sat]
+    hoi: [kinh_duong, da_la, hoa_tinh]
+  effects: []
+  note: sát tinh ở cung ngoài tam phương không tính
+- expect: false
+  menh: thin
+  stars:
+    thin: [that_sat]
+  note: Thất Sát ở Thìn, không thuộc Dần Thân Tý Ngọ
+- expect: false
+  menh: dan
+  stars:
+    ngo: [that_sat]
+  note: Thất Sát ở Ngọ nhưng Mệnh ở Dần (tam phương, không đồng cung)

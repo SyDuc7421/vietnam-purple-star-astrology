@@ -1,6 +1,6 @@
 ---
 key: pattern.sat_pha_tham.gap_sat
-version: 3
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
