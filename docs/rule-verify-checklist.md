@@ -4,7 +4,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 
 - [x] 0. cu_nhat — pass sau sửa (`d3af63a`)
 - [x] 1. Tử Phủ, Phủ Tướng: tu_phu_dong_cung, tu_phu_vu_tuong, phu_tuong_trieu_vien, phu_bat_cung_chu
-- [ ] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
+- [x] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
 - [ ] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
 - [ ] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
 - [ ] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
@@ -25,3 +25,10 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - phu_tuong_trieu_vien: (cao) KB đảo vị trí sao: Tử Vi+Tướng ở Tài Bạch, Vũ+Phủ ở Quan Lộc (KB viết ngược); (vừa) KB dẫn tr.118 đúng là tr.117, nghĩa "con quý chồng hiền"; (vừa) test chỉ phủ Hóa Kỵ; (vừa) gap_ky, gap_tuan_triet không có căn cứ sách.
 - phu_bat_cung_chu: (vừa) sách nói Tả Hữu chiếu/xung, rule `trine_has_all` gồm cả đồng cung; (vừa) 2 test; (nhỏ) thiếu `evidence`, KB dẫn tr.158, tr.45 chưa xác minh.
 - **Cần người quyết:** giữ `tu_phu_vu_tuong`; gộp/tách 3 rule chồng ở Dần/Thân.
+
+### Đợt 2 — 4/4 revise, chưa sửa
+- sat_pha_tham: (vừa) thiếu modifier Tuần/Triệt, sách part-03 tr.57 "Sát Phá Tham tối kị Triệt Tuần, Phá Quân gặp Triệt ít bị hại" (ngoại lệ cần primitive tách Tuần/Triệt); (vừa) test thiếu âm Mệnh khác, biên trine 2 sát, dương Lộc Tồn; (nhỏ) definition thiếu trang; KB dẫn tr.166 đúng là tr.167; KB gap_loc "tính hao" sách tr.40 viết "tính điên".
+- that_sat_trieu_dau: (vừa) 2 test, modifier chưa được test; (vừa) KB thiếu câu cân bằng "Thất Sát chuyên ỷ Dương Linh" (tr.38, 39); (nhỏ) thiếu raise Khôi Việt/Xương Khúc (tr.153).
+- tham_vu_dong_hanh: (cao) modifier lower đếm Hỏa/Linh là sát tinh, ngược sách: tr.165 "tứ mộ Hỏa Linh Tham Vũ có uy quyền, chớ ngộ Kình Dương", tr.153, phú Tham Lang. Đề xuất: bỏ hoa_tinh/linh_tinh khỏi lower, thêm raise cho Hỏa/Linh khi không có Kình Dương; (vừa) 2 test, modifier chưa test; (nhỏ) definition thiếu trang (tr.139, tr.32–33); KB book_notes tr.33 "cung Thân" dễ nhầm với chi Thân.
+- sinh_bat_phung_thoi: (vừa) "Không Vong" tr.139 gồm Thiên Không, rule chỉ Tuần/Triệt; (vừa) test thiếu âm Mệnh không Liêm, âm Tuần ở cung khác, dương trine ≥ 3; (nhỏ) test Liêm Tham ở Dần là giả lập.
+- **Cần người quyết:** tham_vu_dong_hanh bỏ Hỏa/Linh khỏi sát tinh + thêm raise (agent đề xuất có); sat_pha_tham thêm Tuần/Triệt (cần primitive?); sinh_bat_phung_thoi tính Thiên Không; that_sat_trieu_dau chồng sat_pha_tham ở Dần/Thân/Tý/Ngọ.
