@@ -3,7 +3,7 @@
 Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo cáo, không sửa rule. Chia đợt theo chủ đề, làm nối tiếp. Verdict: pass | revise. `status` rule giữ `draft` đến khi người duyệt.
 
 - [x] 0. cu_nhat — pass sau sửa (`d3af63a`)
-- [ ] 1. Tử Phủ, Phủ Tướng: tu_phu_dong_cung, tu_phu_vu_tuong, phu_tuong_trieu_vien, phu_bat_cung_chu
+- [x] 1. Tử Phủ, Phủ Tướng: tu_phu_dong_cung, tu_phu_vu_tuong, phu_tuong_trieu_vien, phu_bat_cung_chu
 - [ ] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
 - [ ] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
 - [ ] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
@@ -17,4 +17,11 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 
 ## Kết quả
 
-(điền sau mỗi đợt)
+(điền sau mỗi đợt; mức: cao/vừa/nhỏ)
+
+### Đợt 1 — 4/4 revise, chưa sửa
+- tu_phu_dong_cung: (vừa) thiếu modifier Tuần/Triệt, sách part-08 tr.160 "Tử Phủ đồng cung ... hiềm nội trở Triệt Tuần"; (vừa) 2 test, thiếu dương Thân, dương có modifier, âm chỉ Phủ, biên Phủ ở xung; (nhỏ) definition thiếu trang (tr.22, tr.160), sách tr.22 dòng 39 ghi Tỵ Hợi là lỗi sách.
+- tu_phu_vu_tuong: (cao) sách không gọi tên cách này, definition không ghi nguồn, **cần người quyết giữ/bỏ**; (vừa) trùng tu_phu_dong_cung ở Dần/Thân; (vừa) 2 test; (nhỏ) KB dẫn tr.27 chưa xác minh.
+- phu_tuong_trieu_vien: (cao) KB đảo vị trí sao: Tử Vi+Tướng ở Tài Bạch, Vũ+Phủ ở Quan Lộc (KB viết ngược); (vừa) KB dẫn tr.118 đúng là tr.117, nghĩa "con quý chồng hiền"; (vừa) test chỉ phủ Hóa Kỵ; (vừa) gap_ky, gap_tuan_triet không có căn cứ sách.
+- phu_bat_cung_chu: (vừa) sách nói Tả Hữu chiếu/xung, rule `trine_has_all` gồm cả đồng cung; (vừa) 2 test; (nhỏ) thiếu `evidence`, KB dẫn tr.158, tr.45 chưa xác minh.
+- **Cần người quyết:** giữ `tu_phu_vu_tuong`; gộp/tách 3 rule chồng ở Dần/Thân.
