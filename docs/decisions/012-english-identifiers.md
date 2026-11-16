@@ -107,6 +107,26 @@ Giữ: ngũ hành (`kim`, `moc`, `thuy`, `hoa`, `tho`), mã đắc tính (`M V D
 | `/la-so` | `/chart` |
 | `/da-luu` | `/saved` |
 
+### Bổ sung khi thực hiện (2026-11-17)
+Tên bảng trên chưa có, đặt trong lúc làm plan (ledger `Ruling:`):
+
+| Hiện tại | Mới | Chỗ |
+|---|---|---|
+| `thien_ban` `cuc.so`, palace `dai_han` / `tieu_han` | `cuc.number`, `decade_start` / `minor_limit_branch` | chart JSON |
+| tz table `bac` / `nam` | `north` / `south` | `data/vn_tz_history.yaml` |
+| glossary kind `trang_sinh`, `cach` | `life_stage`, `pattern` | `kb/glossary.yaml` |
+| subject `am_duong`, `ban_menh`, `can_chi_year` | `yin_yang`, `nayin`, `stem_branch_year` | context gửi model |
+| fact id `f.<cung>.giap`, `.vcd`, `.sat_hoi` | `.flank`, `.no_main_star`, `.malefic_convergence` | facts |
+| field fact `thang`, `hoa`, `trung`, `chinh` | `month`, `transformation`, `coincides`, `main` | facts |
+| payload model `co_thu`, `nhom` | `verses`, `group` (nhãn chữ) | prompt p19 |
+| query `cong_viec`, `moi_quan_he` | `occupation`, `relationship` (parser vẫn nhận tên cũ) | URL lá số |
+| facts API `to_hop` | `combos` | `/v1/facts` |
+| DSL `giap`, `tuan_triet`, `dong_cung`, `o_cung {cung}`, `hoa_of` | `flank`, `void`, `same_palace`, `in_palace {palace}`, `transforms` | rule, KB `when` |
+| DSL `moi_cung_mot {cung: tam_hop\|lien_ke}`, `where: tam_phuong` | `one_per_palace {palaces: trine\|adjacent}`, `where: trine` | rule, KB `when` |
+| reviewer r3 | r4 (đổi tên field điểm) | `tools/review_reports.py` |
+
+Giữ nguyên, ngoài bảng: field output model `co_thu`, `summary_one_line`, `verse_id` và sự kiện SSE; `dao_hoa` (id sao Đào Hoa; chỉ nhóm sao đổi thành `romance`); note key rule (`dong_cung`, `tuan_triet`, `luc_sat`, `hinh_hao`).
+
 ## Hệ quả
 - Engine, frontend, KB và tools phải đổi cùng một đợt. `ENGINE_VERSION`, `KB_VERSION` và `PROMPT_VERSION` đều tăng, nên cache luận giải cũ mất hiệu lực.
 - Prompt nhắc tên field (fact giap, tam_hop, luu_tu_hoa…): đổi theo, rồi chạy lại eval (khoảng $0.10) để chắc model không viết kém đi khi key chuyển sang tiếng Anh.
