@@ -5,7 +5,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 0. cu_nhat — pass sau sửa (`d3af63a`)
 - [x] 1. Tử Phủ, Phủ Tướng: tu_phu_dong_cung, tu_phu_vu_tuong, phu_tuong_trieu_vien, phu_bat_cung_chu
 - [x] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
-- [ ] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
+- [x] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
 - [ ] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
 - [ ] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
 - [ ] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
@@ -35,3 +35,10 @@ Lỗi ban đầu:
 - tham_vu_dong_hanh: (cao) modifier lower đếm Hỏa/Linh là sát tinh, ngược sách: tr.165 "tứ mộ Hỏa Linh Tham Vũ có uy quyền, chớ ngộ Kình Dương", tr.153, phú Tham Lang. Đề xuất: bỏ hoa_tinh/linh_tinh khỏi lower, thêm raise cho Hỏa/Linh khi không có Kình Dương; (vừa) 2 test, modifier chưa test; (nhỏ) definition thiếu trang (tr.139, tr.32–33); KB book_notes tr.33 "cung Thân" dễ nhầm với chi Thân.
 - sinh_bat_phung_thoi: (vừa) "Không Vong" tr.139 gồm Thiên Không, rule chỉ Tuần/Triệt; (vừa) test thiếu âm Mệnh không Liêm, âm Tuần ở cung khác, dương trine ≥ 3; (nhỏ) test Liêm Tham ở Dần là giả lập.
 - **Cần người quyết:** tham_vu_dong_hanh bỏ Hỏa/Linh khỏi sát tinh + thêm raise (agent đề xuất có); sat_pha_tham thêm Tuần/Triệt (cần primitive?); sinh_bat_phung_thoi tính Thiên Không; that_sat_trieu_dau chồng sat_pha_tham ở Dần/Thân/Tý/Ngọ.
+
+### Đợt 3 — 3 revise, 1 pass, chưa sửa
+- co_nguyet_dong_luong: (vừa) modifier lệch sách: tr.24 chỉ nêu Kiếp Không Hóa Kỵ, rule dùng ngưỡng 6 sát tinh; (vừa) 2 test, modifier chưa test; (nhỏ) KB nói raise Thái Dương + Khoa Quyền Lộc (tr.65) nhưng rule không có; definition thiếu trang (tr.24, 37, 154).
+- cu_co_mao_dau: (vừa) thiếu test modifier, âm Sửu/Mùi (hạ cách tr.34); (vừa) sách đòi can Ất Tân Kỷ Bính (tr.34, 144), DSL chưa có primitive can năm; (nhỏ) KB tr.148 sách viết Thân, không phải Dậu (nghi chép sai); (nhỏ) KB nêu Hóa Quyền/Hóa Kỵ nhưng rule không có modifier.
+- luong_trung_hoa_cai: (vừa) tr.143 "gặp Không Kiếp" rule chọn đồng cung, chưa ghi là diễn giải; (vừa) thiếu test (dia_khong, âm thiếu Lộc Tồn, âm không Không/Kiếp); (nhỏ) KB tr.46 "như bị hãm" chưa xác minh.
+- nguyet_lang_thien_mon — pass: (nhỏ) thiếu test gap_sat, Đà La, biên; gap_sat và gap_kinh_da chồng hiệu ứng khi Kình+Đà đồng cung; ngưỡng 2/3 Khoa Quyền Lộc là quy ước; definition thiếu trang (tr.142).
+- **Cần người quyết:** thêm primitive can năm sinh và sinh ngày/đêm không; giữ ngưỡng sát tinh chung (≥2/≥3) hay sát nghĩa sách (Không Kiếp Kỵ); luong_trung_hoa_cai "gặp" = đồng cung hay tam phương.
