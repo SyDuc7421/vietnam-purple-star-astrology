@@ -1,6 +1,7 @@
 id: cu_co_mao_dau
 name_key: pattern.cu_co_mao_dau
-definition: Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu.
+definition: >-
+  Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34, tr.144). Ở Dậu sách cho có tài quan nhưng không bền (tr.34), nên modifier dau hạ cách; tr.148 bài bần tiện có tiêu đề "Thân Dậu" nhưng câu viết "Thân cung Cơ Cự vi phá cách" (nghi chép sai), chỉ dùng làm nguồn phụ. Sửu, Mùi sách xếp hạ cách (tr.34) nên rule không khớp. Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương), không phải câu sách; chồng với dau khi cả hai đúng (không dedupe). Modifier cu_mon_hoa_ky dựa tr.157 (Cự Môn gặp Hóa Kỵ không cát), chỉ tính Hóa Kỵ của chính Cự Môn đồng cung. Chưa mô hình hóa: can năm sinh Ất, Tân, Kỷ, Bính ở Mão (tr.34, tr.144), cần Hóa Quyền (tr.24).
 scope: menh
 when:
   all:
@@ -17,6 +18,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.cu_co_mao_dau.gap_sat
+- if:
+    transforms: {transformation: hoa_ky, star: cu_mon, where: palace}
+  effect: lower
+  note_key: pattern.cu_co_mao_dau.cu_mon_hoa_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -30,8 +35,74 @@ tests:
   stars:
     dau: [cu_mon, thien_co]
   effects: [lower]
+  note: Dậu hạ cách (dau)
 - expect: false
   menh: mao
   stars:
     mao: [cu_mon]
     dau: [thien_co]
+  note: Cơ ở cung xung chiếu, không đồng cung
+- expect: false
+  menh: suu
+  stars:
+    suu: [cu_mon, thien_co]
+  note: Sửu hạ cách (tr.34), rule chỉ Mão/Dậu
+- expect: false
+  menh: mui
+  stars:
+    mui: [cu_mon, thien_co]
+  note: Mùi hạ cách (tr.34), rule chỉ Mão/Dậu
+- expect: false
+  menh: mao
+  stars:
+    mao: [cu_mon]
+    hoi: [thien_co]
+  note: Cơ ở tam phương, không đồng cung
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co, kinh_duong, hoa_tinh]
+  effects: [lower]
+  note: hai sát tinh đồng cung (gap_sat)
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co]
+    hoi: [kinh_duong]
+    mui: [da_la]
+    dau: [dia_kiep]
+  effects: [lower]
+  note: ba sát tinh ở tam phương (gap_sat), gồm xung chiếu
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co]
+    hoi: [kinh_duong]
+    mui: [da_la]
+  effects: []
+  note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
+- expect: true
+  menh: dau
+  stars:
+    dau: [cu_mon, thien_co, kinh_duong, da_la]
+  effects: [lower, lower]
+  note: Dậu cộng sát tinh, hai modifier chồng nhau (không dedupe)
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co, 'hoa_ky@cu_mon']
+  effects: [lower]
+  note: Hóa Kỵ của Cự Môn (cu_mon_hoa_ky)
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co, 'hoa_ky@thien_co']
+  effects: []
+  note: Hóa Kỵ của Thiên Cơ không phải của Cự Môn
+- expect: true
+  menh: mao
+  stars:
+    mao: [cu_mon, thien_co]
+    mui: ['hoa_ky@cu_mon']
+  effects: []
+  note: Hóa Kỵ ở tam phương, modifier chỉ xét đồng cung

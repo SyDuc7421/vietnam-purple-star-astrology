@@ -1,7 +1,7 @@
 id: luong_trung_hoa_cai
 name_key: pattern.luong_trung_hoa_cai
 definition: >-
-  Lộc Tồn và Hóa Lộc cùng ở Mệnh ("lưỡng trùng": hai lớp lộc) gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+  Lộc Tồn và Hóa Lộc cùng ở Mệnh ("lưỡng trùng": hai lớp lộc) gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143; tr.46 nói Lộc Tồn hãm khi gặp Không Vong, Hỏa Tinh, Không Kiếp; tr.47 song lộc nói chung là tốt.) Sách chỉ ghi "gặp" Không Kiếp; rule diễn giải là đồng cung với Lộc Tồn và Hóa Lộc (diễn giải của project, chưa xét tam phương). Hóa Lộc xét ở bất kỳ sao nào, không phân biệt sao gốc. Chưa mô hình hóa mức nặng nhẹ.
 scope: menh
 when:
   all:
@@ -24,3 +24,33 @@ tests:
   stars:
     ngo: [loc_ton, hoa_loc]
     tuat: [dia_kiep]
+  note: Địa Kiếp ở tam phương, không đồng cung
+- expect: true
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc, dia_khong]
+- expect: true
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc, dia_khong, dia_kiep]
+- expect: false
+  menh: ngo
+  stars:
+    ngo: [hoa_loc, dia_khong]
+  note: thiếu Lộc Tồn
+- expect: false
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc]
+  note: không có Không, Kiếp
+- expect: false
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc]
+    ty: [dia_khong]
+  note: Địa Không ở xung chiếu, không đồng cung
+- expect: false
+  menh: ngo
+  stars:
+    ngo: [loc_ton, hoa_loc, kinh_duong, hoa_tinh]
+  note: sát tinh khác ngoài Không Kiếp thì không khớp

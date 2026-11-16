@@ -1,6 +1,7 @@
 id: co_nguyet_dong_luong
 name_key: pattern.co_nguyet_dong_luong
-definition: Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh.
+definition: >-
+  Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.24; tr.37 và tr.154 nói thêm về vị trí Dần, Thân, rule chưa xét vị trí). Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng cho ba sao này (xét ở tam phương). Modifier gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương, gồm cả Hỏa Linh Kình Đà) là quy ước chung của project, không phải câu trong sách; khi Không Kiếp đủ ngưỡng thì hai modifier cùng hạ cách (chồng hiệu ứng, không dedupe). Chưa mô hình hóa: yêu cầu cát tinh trợ lực (tr.24), Thái Dương đắc địa kèm Khoa Quyền Lộc (tr.65) để nâng cách.
 scope: menh
 when:
   trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]
@@ -11,6 +12,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.co_nguyet_dong_luong.gap_sat
+- if:
+    trine_has_any: [dia_khong, dia_kiep, hoa_ky]
+  effect: lower
+  note_key: pattern.co_nguyet_dong_luong.khong_kiep_ky
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -21,8 +26,75 @@ tests:
     dan: [thien_co, thai_am]
     tuat: [thien_dong]
     ngo: [thien_luong]
+  effects: []
 - expect: false
   menh: dan
   stars:
     dan: [thien_co, thai_am]
     tuat: [thien_dong]
+  note: thiếu Thiên Lương
+- expect: false
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong]
+    thin: [thien_luong]
+  note: Thiên Lương ở Thìn, ngoài tam phương tứ chính của Dần
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong]
+    than: [thien_luong]
+  effects: []
+  note: Thiên Lương ở Thân (xung chiếu) vẫn tính vào tam phương tứ chính
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am, kinh_duong, da_la]
+    tuat: [thien_dong]
+    ngo: [thien_luong]
+  effects: [lower]
+  note: hai sát tinh đồng cung Mệnh (gap_sat, quy ước project)
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong, kinh_duong]
+    ngo: [thien_luong, da_la]
+    than: [hoa_tinh]
+  effects: [lower]
+  note: ba sát tinh ở tam phương (gap_sat)
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong, kinh_duong]
+    ngo: [thien_luong, da_la]
+  effects: []
+  note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong]
+    ngo: [thien_luong, dia_khong]
+  effects: [lower]
+  note: Địa Không hội tam phương, tr.24 hạ cách (khong_kiep_ky)
+- expect: true
+  menh: dan
+  stars:
+    dan: ['thien_co', thai_am, 'hoa_ky@thien_co']
+    tuat: [thien_dong]
+    ngo: [thien_luong]
+  effects: [lower]
+  note: Hóa Kỵ hội Mệnh, tr.24 hạ cách
+- expect: true
+  menh: dan
+  stars:
+    dan: [thien_co, thai_am]
+    tuat: [thien_dong]
+    ngo: [thien_luong]
+    ty: [dia_kiep, hoa_ky]
+  effects: []
+  note: Địa Kiếp, Hóa Kỵ ở Tý, ngoài tam phương Dần

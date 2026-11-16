@@ -39,7 +39,10 @@ Lỗi ban đầu:
 - sinh_bat_phung_thoi: (vừa) "Không Vong" tr.139 gồm Thiên Không, rule chỉ Tuần/Triệt; (vừa) test thiếu âm Mệnh không Liêm, âm Tuần ở cung khác, dương trine ≥ 3; (nhỏ) test Liêm Tham ở Dần là giả lập.
 - **Cần người quyết:** tham_vu_dong_hanh bỏ Hỏa/Linh khỏi sát tinh + thêm raise (agent đề xuất có); sat_pha_tham thêm Tuần/Triệt (cần primitive?); sinh_bat_phung_thoi tính Thiên Không; that_sat_trieu_dau chồng sat_pha_tham ở Dần/Thân/Tý/Ngọ.
 
-### Đợt 3 — 3 revise, 1 pass, chưa sửa
+### Đợt 3 — 3 revise, 1 pass, đã sửa
+Sửa theo mặc định thận trọng: không thêm primitive (can năm, ngày/đêm ghi "chưa mô hình hóa"), giữ ngưỡng chung, "gặp" = đồng cung. Thêm modifier khong_kiep_ky (co_nguyet_dong_luong) và cu_mon_hoa_ky (cu_co_mao_dau). Còn mở: raise Thái Dương + Khoa Quyền Lộc (tr.65), `khong_kiep_ky` xét cả xung chiếu là diễn giải.
+
+Lỗi ban đầu:
 - co_nguyet_dong_luong: (vừa) modifier lệch sách: tr.24 chỉ nêu Kiếp Không Hóa Kỵ, rule dùng ngưỡng 6 sát tinh; (vừa) 2 test, modifier chưa test; (nhỏ) KB nói raise Thái Dương + Khoa Quyền Lộc (tr.65) nhưng rule không có; definition thiếu trang (tr.24, 37, 154).
 - cu_co_mao_dau: (vừa) thiếu test modifier, âm Sửu/Mùi (hạ cách tr.34); (vừa) sách đòi can Ất Tân Kỷ Bính (tr.34, 144), DSL chưa có primitive can năm; (nhỏ) KB tr.148 sách viết Thân, không phải Dậu (nghi chép sai); (nhỏ) KB nêu Hóa Quyền/Hóa Kỵ nhưng rule không có modifier.
 - luong_trung_hoa_cai: (vừa) tr.143 "gặp Không Kiếp" rule chọn đồng cung, chưa ghi là diễn giải; (vừa) thiếu test (dia_khong, âm thiếu Lộc Tồn, âm không Không/Kiếp); (nhỏ) KB tr.46 "như bị hãm" chưa xác minh.
