@@ -18,7 +18,7 @@ modifiers:
 - if: {tuan_triet_on: hoa_quyen}
   effect: giam
   note_key: cach.tam_hoa_lien_chau.quyen_tuan_triet
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

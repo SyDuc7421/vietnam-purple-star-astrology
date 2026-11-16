@@ -16,7 +16,7 @@ modifiers:
     tam_phuong_has_any: [hoa_loc, loc_ton]
   effect: tang
   note_key: cach.sat_pha_tham.gap_loc
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

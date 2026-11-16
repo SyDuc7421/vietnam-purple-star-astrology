@@ -25,7 +25,7 @@ modifiers:
 - if: {tuan_triet: any}
   effect: giam
   note_key: cach.phu_tuong_trieu_vien.gap_tuan_triet
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

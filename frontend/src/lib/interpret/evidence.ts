@@ -7,28 +7,28 @@ export type Evidence = { id: string; label: string; palace: string | null };
 const HOA_LABEL: Record<string, string> = { loc: "Hóa Lộc", quyen: "Hóa Quyền", khoa: "Hóa Khoa", ky: "Hóa Kỵ" };
 const GROUP_LABEL: Record<string, string> = { mieu_vuong: "miếu vượng", dac_binh: "đắc, bình", ham: "hãm" };
 const ASPECT: Record<string, string> = {
-  tam_phuong: "Tam phương",
-  sat_hoi: "Sát tinh hội",
-  giap: "Giáp cung",
-  vcd: "Vô Chính Diệu",
+  trine: "Tam phương",
+  malefic_convergence: "Sát tinh hội",
+  flank: "Giáp cung",
+  no_main_star: "Vô Chính Diệu",
   tuan: "Tuần",
   triet: "Triệt",
-  phu_tinh: "Phụ tinh",
+  minor_stars: "Phụ tinh",
 };
 
 const star = (id: string) => STAR_LABEL[id] ?? id;
 const palace = (id: string) => PALACE_LABEL[id] ?? id;
 
 export function factEvidence(id: string): Evidence {
-  const [, a, b, luu] = id.split(".");
-  if (a === "tu_hoa") return { id, label: HOA_LABEL[b] ?? b, palace: null };
-  if (a === "han" && b === "luu_tu_hoa") return { id, label: `Lưu ${HOA_LABEL[luu] ?? luu}`, palace: null };
-  if (a === "han" && b === "luu_nguyet") return { id, label: `Tháng ${luu}`, palace: null };
-  if (a === "han" && b === "dai_han") return { id, label: `Đại hạn ${palace(luu)}`, palace: luu };
-  if (a === "han") return { id, label: b === "tieu_han" ? "Tiểu hạn" : "Đại hạn", palace: null };
-  if (a === "than_cu") return { id, label: "Thân cư", palace: null };
+  const [, a, b, c] = id.split(".");
+  if (a === "transformation") return { id, label: HOA_LABEL[b] ?? b, palace: null };
+  if (a === "period" && b === "yearly_transformation") return { id, label: `Lưu ${HOA_LABEL[c] ?? c}`, palace: null };
+  if (a === "period" && b === "monthly") return { id, label: `Tháng ${c}`, palace: null };
+  if (a === "period" && b === "decade") return { id, label: `Đại hạn ${palace(c)}`, palace: c };
+  if (a === "period") return { id, label: b === "minor_limit" ? "Tiểu hạn" : "Đại hạn", palace: null };
+  if (a === "body_palace") return { id, label: "Thân cư", palace: null };
   if (b in ASPECT) return { id, label: `${ASPECT[b]} ${palace(a)}`, palace: a };
-  return { id, label: `${luu ? "Lưu " : ""}${star(b)} · ${palace(a)}`, palace: a };
+  return { id, label: `${c ? "Lưu " : ""}${star(b)} · ${palace(a)}`, palace: a };
 }
 
 export function kbEvidence(key: string): Evidence {

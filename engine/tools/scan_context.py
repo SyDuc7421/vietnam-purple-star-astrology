@@ -1,6 +1,6 @@
 """Quét context luận giải trên nhiều lá số: kích thước theo section, key KB còn thiếu, section lỗi.
 
-    uv run python tools/scan_context.py [--years 1960-2019] [--hours 0,3,6,9] [--sections all|tong_quan,luu_nien,...] [--top 40]
+    uv run python tools/scan_context.py [--years 1960-2019] [--hours 0,3,6,9] [--sections all|overview,yearly,...] [--top 40]
 
 Dùng để biết KB thiếu entry nào (xếp theo số lá số gặp) và section nào quá lớn trước khi gọi model.
 """
@@ -14,7 +14,7 @@ from tuvi_engine.chart import build_chart
 from tuvi_engine.context import PALACES, SECTIONS, TOPICS, build_context
 from tuvi_engine.normalize import ChartInput
 
-ALL_SECTIONS = [*SECTIONS, *(f"cung.{p}" for p in PALACES), *(f"chu_de.{t}" for t in TOPICS)]
+ALL_SECTIONS = [*SECTIONS, *(f"palace.{p}" for p in PALACES), *(f"topic.{t}" for t in TOPICS)]
 
 
 def main() -> int:

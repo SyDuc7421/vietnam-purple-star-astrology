@@ -26,7 +26,7 @@ import {
   validateChartForm,
 } from "@/lib/chart/input";
 
-const INITIAL: ChartFormValues = { name: "", dob: "", hour: "", gender: "", region: "north", congViec: "", moiQuanHe: "" };
+const INITIAL: ChartFormValues = { name: "", dob: "", hour: "", gender: "", region: "north", occupation: "", relationship: "" };
 
 // thứ tự focus khi có lỗi
 const FIELD_ORDER = ["name", "dob", "hour", "gender"] as const;
@@ -214,8 +214,8 @@ export function ChartForm({ initial = INITIAL }: { initial?: ChartFormValues }) 
           <Input
             id="field-cong-viec"
             className="pl-11"
-            value={values.congViec}
-            onChange={(e) => set("congViec", e.target.value)}
+            value={values.occupation}
+            onChange={(e) => set("occupation", e.target.value)}
             placeholder="Kỹ sư, giáo viên…"
           />
         </div>
@@ -229,8 +229,8 @@ export function ChartForm({ initial = INITIAL }: { initial?: ChartFormValues }) 
           id="field-moi-quan-he"
           icon={HeartHandshakeIcon}
           placeholder="Không chọn"
-          value={values.moiQuanHe}
-          onValueChange={(v) => set("moiQuanHe", v)}
+          value={values.relationship}
+          onValueChange={(v) => set("relationship", v)}
           options={RELATIONSHIPS}
         />
       </div>

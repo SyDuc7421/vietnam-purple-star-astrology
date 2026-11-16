@@ -6,21 +6,21 @@ import type { InterpretContext } from "./types";
 describe("buildUserPrompt", () => {
   it("đổi mã đắc tính, nhóm sao sang chữ, bỏ branch; câu phú gửi kèm gloss, không kèm nguồn", () => {
     const ctx = {
-      section: "tong_quan",
-      focus: { palace: "menh", branch: "suu", vcd_from: null },
+      section: "overview",
+      focus: { palace: "menh", branch: "suu", borrowed_from: null },
       subject: { gender: "male", age: 25, view_year: 2026 },
       limits: { ages: [1, 120], years: [2002, 2122] },
-      facts: [{ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", branch: "suu", star: "vu_khuc", brightness: "M", group: "chinh" },
+      facts: [{ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", branch: "suu", star: "vu_khuc", brightness: "M", group: "main" },
         {
-          id: "f.menh.phu_tinh",
-          type: "phu_tinh",
+          id: "f.menh.minor_stars",
+          type: "minor_stars",
           palace: "menh",
           branch: "suu",
-          chinh: [{ star: "vu_khuc", brightness: "M", palace: "menh", branch: "suu" }],
-          dong_cung: { luc_cat: ["ta_phu"] },
-          xung_chieu: {},
-          tam_hop: { luc_sat: ["kinh_duong"] },
-          giap: {},
+          main: [{ star: "vu_khuc", brightness: "M", palace: "menh", branch: "suu" }],
+          same_palace: { six_auspicious: ["ta_phu"] },
+          opposite: {},
+          trine_palaces: { six_malefic: ["kinh_duong"] },
+          flank: {},
         },
       ],
       matches: [],
@@ -30,39 +30,57 @@ describe("buildUserPrompt", () => {
     } as unknown as InterpretContext;
     const data = JSON.parse(buildUserPrompt(ctx, {}));
     expect(data.facts[1]).toEqual({
-      id: "f.menh.phu_tinh",
-      type: "phu_tinh",
+      id: "f.menh.minor_stars",
+      type: "minor_stars",
       palace: "menh",
-      chinh: [{ star: "vu_khuc", palace: "menh", brightness: "miếu" }],
-      dong_cung: { "lục cát tinh": ["ta_phu"] },
-      xung_chieu: {},
-      tam_hop: { "lục sát tinh": ["kinh_duong"] },
-      giap: {},
+      main: [{ star: "vu_khuc", palace: "menh", brightness: "miếu" }],
+      same_palace: { "lục cát tinh": ["ta_phu"] },
+      opposite: {},
+      trine_palaces: { "lục sát tinh": ["kinh_duong"] },
+      flank: {},
     });
-    expect(data.co_thu).toEqual([{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", gloss: "…" }]);
-    expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu", nhom: "chính tinh" });
+    expect(data.verses).toEqual([{ id: "v1", text: "Vũ Khúc miếu viên, uy danh hách hách", gloss: "…" }]);
+    expect(data.facts[0]).toEqual({ id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "miếu", group: "chính tinh" });
   });
 
-  it("câu hỏi của người xem đi vào nguoi_xem.cau_hoi", () => {
-    const ctx = { section: "hoi", focus: { palace: "menh" }, subject: { gender: "female", age: 30, view_year: 2026 }, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
-    const data = JSON.parse(buildUserPrompt(ctx, { cau_hoi: "Năm nay có nên đổi việc?" }));
-    expect(data.nguoi_xem.cau_hoi).toBe("Năm nay có nên đổi việc?");
-    expect(isSectionId("hoi")).toBe(true);
+  it("câu hỏi của người xem đi vào viewer.question", () => {
+    const ctx = { section: "ask", focus: { palace: "menh" }, subject: { gender: "female", age: 30, view_year: 2026 }, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
+    const data = JSON.parse(buildUserPrompt(ctx, { question: "Năm nay có nên đổi việc?" }));
+    expect(data.viewer.question).toBe("Năm nay có nên đổi việc?");
+    expect(isSectionId("ask")).toBe(true);
   });
 
   it("section chuyên đề hợp lệ và có brief theo chủ đề", () => {
-    expect(isSectionId("chu_de.suc_khoe")).toBe(true);
-    expect(isSectionId("chu_de.khac")).toBe(false);
+    expect(isSectionId("topic.health")).toBe(true);
+    expect(isSectionId("topic.other")).toBe(false);
     const ctx = { focus: { palace: "tat_ach" }, glossary: [] } as unknown as InterpretContext;
-    expect(sectionBrief("chu_de.suc_khoe", ctx)).toMatch(/^Luận chuyên đề Sức khỏe/);
+    expect(sectionBrief("topic.health", ctx)).toMatch(/^Luận chuyên đề Sức khỏe/);
   });
 });
 
 describe("SYSTEM_PROMPT", () => {
-  it("p18: chuyên đề đòi giáp, Tuần Triệt, sao lưu ở cung chức năng; tách Quan Phù với Quan Phủ", () => {
-    expect(PROMPT_VERSION).toBe("p18");
-    const chuDe = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("Chuyên đề (chu_de.*)"), SYSTEM_PROMPT.indexOf("Luận hạn ("));
+  it("chuyên đề đòi giáp, Tuần Triệt, sao lưu ở cung chức năng; tách Quan Phù với Quan Phủ", () => {
+    const chuDe = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("Chuyên đề (topic.*)"), SYSTEM_PROMPT.indexOf("Luận hạn ("));
+    expect(chuDe.length).toBeGreaterThan(100);
     for (const s of ["giáp cung", "Tuần", "Triệt", "sao lưu"]) expect(chuDe).toContain(s);
     expect(SYSTEM_PROMPT).toMatch(/Quan Phù[^\n]*Quan Phủ/u);
+  });
+});
+
+// Lớp "facts" của guard engine/tests/test_naming.py (decision 012)
+const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "luu_nguyet", "luu_tu_hoa", "phu_tinh", "giap_cung",
+  "tuan_triet", "sat_tinh_hoi", "sat_hoi", "tam_phuong", "tam_hop", "xung_chieu", "dong_cung", "than_cu", "hoa_goc", "hien_tai",
+  "giai_doan", "trung_dai_han", "luu_thai_tue", "vcd_from", "tong_quan", "chu_de", "su_nghiep_tai_chinh", "tinh_duyen_gia_dao",
+  "suc_khoe", "cong_viec", "moi_quan_he", "cau_hoi", "nguoi_xem", "nhiem_vu", "cung_trong_tam", "gioi_tinh", "tuoi_am", "nam_xem",
+  "gioi_han", "luc_cat", "luc_sat", "hinh_hao", "cat_phu"];
+
+describe("p19", () => {
+  it("p19: payload key tiếng Anh, prompt không nhắc field cũ", () => {
+    expect(PROMPT_VERSION).toBe("p19");
+    const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
+    expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "facts", "matches", "kb", "verses", "glossary"]);
+    // Tiền tố key KB (kb dai_han.*) đổi ở Task 4 của plan English identifiers
+    const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_.])`).test(SYSTEM_PROMPT));
+    expect(old).toEqual([]);
   });
 });

@@ -12,7 +12,7 @@ when:
       star: thai_am
       levels: [M, V]
       where: tam_phuong
-evidence: [tam_phuong]
+evidence: [trine]
 modifiers:
 - if:
     tam_phuong_has_any: [van_xuong, van_khuc]

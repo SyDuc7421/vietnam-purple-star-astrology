@@ -33,9 +33,9 @@ describe("palaceFacts", () => {
   it("tam phương tứ chính kèm vai trò", () => {
     const f = palaceFacts(MOCK_CHART, "than");
     expect(f.tamPhuong.map((t) => [t.role, t.palace.name])).toEqual([
-      ["tam_hop", "quan_loc"],
-      ["tam_hop", "tai_bach"],
-      ["xung_chieu", "thien_di"],
+      ["trine", "quan_loc"],
+      ["trine", "tai_bach"],
+      ["opposite", "thien_di"],
     ]);
   });
 

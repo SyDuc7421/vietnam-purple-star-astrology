@@ -38,7 +38,7 @@ modifiers:
 - if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
   effect: tang
   note_key: cach.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

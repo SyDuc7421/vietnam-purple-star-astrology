@@ -18,25 +18,25 @@ function kbParagraphs(ctx: InterpretContext): Paragraph[] {
 
 // Mỗi tháng một dòng: cung tháng rơi vào, chính tinh ở đó, câu đầu của KB cung
 function monthParagraphs(ctx: InterpretContext): Paragraph[] {
-  const months = ctx.facts.filter((f) => f.type === "luu_nguyet").sort((a, b) => (a.thang as number) - (b.thang as number));
+  const months = ctx.facts.filter((f) => f.type === "monthly").sort((a, b) => (a.month as number) - (b.month as number));
   return months.map((m) => {
     const palace = m.palace as string;
     const chinh = ctx.facts
-      .filter((f) => f.type === "star_in_palace" && f.palace === palace && f.kind === "main" && !f.luu)
+      .filter((f) => f.type === "star_in_palace" && f.palace === palace && f.kind === "main" && !f.flowing)
       .map((f) => STAR_LABEL[f.star as string] ?? (f.star as string));
     const cung = ctx.kb.find((e) => e.key === `cung.${palace}`);
-    const text = `Tháng ${m.thang} rơi vào cung ${PALACE_LABEL[palace] ?? palace}${chinh.length ? ` (${chinh.join(", ")})` : " (Vô Chính Diệu)"}. ${cung ? firstSentence(plain(cung.body)) : ""}`.trim();
-    return { heading: `Tháng ${m.thang}`, text, claims: [{ statement: text, fact_ids: [m.id], kb_keys: cung ? [cung.key] : [] }] };
+    const text = `Tháng ${m.month} rơi vào cung ${PALACE_LABEL[palace] ?? palace}${chinh.length ? ` (${chinh.join(", ")})` : " (Vô Chính Diệu)"}. ${cung ? firstSentence(plain(cung.body)) : ""}`.trim();
+    return { heading: `Tháng ${m.month}`, text, claims: [{ statement: text, fact_ids: [m.id], kb_keys: cung ? [cung.key] : [] }] };
   });
 }
 
 export function fallbackOutput(ctx: InterpretContext): SectionOutput {
-  const hoi = ctx.section === "hoi";
+  const ask = ctx.section === "ask";
   return {
     section: ctx.section,
-    paragraphs: ctx.section === "luu_nguyet" ? monthParagraphs(ctx) : kbParagraphs(ctx),
+    paragraphs: ctx.section === "monthly" ? monthParagraphs(ctx) : kbParagraphs(ctx),
     co_thu: ctx.verses.slice(0, MAX_VERSES).map((v) => ({ verse_id: v.id, explanation: v.gloss })),
-    summary_one_line: hoi
+    summary_one_line: ask
       ? "Chưa trả lời được câu hỏi khi không có luận giải AI; dưới đây là tóm lược tri thức về cung Mệnh."
       : "Tóm lược từ tri thức có sẵn, chưa qua luận giải AI.",
   };

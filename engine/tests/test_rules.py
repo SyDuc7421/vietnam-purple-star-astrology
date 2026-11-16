@@ -72,7 +72,7 @@ def test_sat_pha_tham_tren_la_so_that():
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
     m = next(m for m in match_rules(chart)["matches"] if m["rule_id"] == "sat_pha_tham")
     assert m["palace"] == "menh"
-    assert {"f.menh.that_sat", "f.quan_loc.pha_quan", "f.tai_bach.tham_lang", "f.menh.tam_phuong"} <= set(m["evidence_fact_ids"])
+    assert {"f.menh.that_sat", "f.quan_loc.pha_quan", "f.tai_bach.tham_lang", "f.menh.trine"} <= set(m["evidence_fact_ids"])
 
 
 def test_transforms_distinguish_natal_star():

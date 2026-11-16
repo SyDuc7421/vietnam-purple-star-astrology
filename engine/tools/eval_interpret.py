@@ -1,8 +1,8 @@
 """Chạy thử luận giải AI qua frontend (POST /api/interpret, SSE) trên vài lá số × section, đo thời gian, số lần
 validator trượt, độ dài, nguồn (ai/cache/fallback); lưu bài vào thư mục để đọc chất lượng.
 
-    uv run python tools/eval_interpret.py --out <dir> [--base http://localhost:3000] [--sections tong_quan,luu_nien] [--charts 3]
-    uv run python tools/eval_interpret.py --out <dir> --sections hoi --cau-hoi "Năm nay có nên đổi việc?"
+    uv run python tools/eval_interpret.py --out <dir> [--base http://localhost:3000] [--sections overview,yearly] [--charts 3]
+    uv run python tools/eval_interpret.py --out <dir> --sections ask --question "Năm nay có nên đổi việc?"
 
 Cần frontend đang chạy với OPENAI_API_KEY. Mỗi lá số × section là một lần gọi model (trừ cache).
 """
@@ -23,11 +23,11 @@ CHARTS = [
 ]
 
 
-def run(base: str, inp: str, section: str, cau_hoi: str | None) -> dict:
-    body = {"input": inp, "section": section, **({"cau_hoi": cau_hoi} if cau_hoi and section == "hoi" else {})}
+def run(base: str, inp: str, section: str, question: str | None) -> dict:
+    body = {"input": inp, "section": section, **({"question": question} if question and section == "ask" else {})}
     req = urllib.request.Request(f"{base}/api/interpret", data=json.dumps(body).encode(), headers={"content-type": "application/json"})
     t0 = time.time()
-    out = {"section": section, "input": inp, "validating": [], "paragraphs": [], "error": None, **({"cau_hoi": cau_hoi} if cau_hoi and section == "hoi" else {})}
+    out = {"section": section, "input": inp, "validating": [], "paragraphs": [], "error": None, **({"question": question} if question and section == "ask" else {})}
     with urllib.request.urlopen(req, timeout=600) as res:
         event = None
         for raw in res:
@@ -53,9 +53,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--base", default="http://localhost:3000")
-    ap.add_argument("--sections", default="tong_quan,dai_han_hien_tai,luu_nien")
+    ap.add_argument("--sections", default="overview,current_decade,yearly")
     ap.add_argument("--charts", type=int, default=3)
-    ap.add_argument("--cau-hoi", default=None)
+    ap.add_argument("--question", default=None)
     args = ap.parse_args()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -63,7 +63,7 @@ def main() -> int:
     for inp in CHARTS[: args.charts]:
         for section in args.sections.split(","):
             try:
-                r = run(args.base, inp, section, args.cau_hoi)
+                r = run(args.base, inp, section, args.question)
             except Exception as e:  # noqa: BLE001 — ghi lỗi mạng rồi chạy tiếp
                 r = {"section": section, "input": inp, "error": {"message": str(e)}, "validating": [], "paragraphs": [], "seconds": 0, "chars": 0}
             name = f"{inp.split('&')[0][5:]}_{section.replace('.', '_')}.json"

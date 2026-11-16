@@ -21,19 +21,19 @@ const SOURCE_NOTE = {
 export function InterpretationBlock({
   input,
   section,
-  cauHoi,
+  question,
   startLabel,
   autoStart,
   onSelectPalace,
 }: {
   input: string;
   section: SectionId;
-  cauHoi?: string;
+  question?: string;
   startLabel?: string;
   autoStart?: boolean;
   onSelectPalace?: (palace: string) => void;
 }) {
-  const { state, start } = useInterpretation(input, section, cauHoi);
+  const { state, start } = useInterpretation(input, section, question);
 
   useEffect(() => {
     if (autoStart) void start();
@@ -126,9 +126,9 @@ export function ChartInterpretation({
   const [draft, setDraft] = useState("");
   const [question, setQuestion] = useState<string | null>(null);
   const sections: { id: SectionId; title: string }[] = [
-    { id: "tong_quan", title: "Tổng quan" },
-    { id: "dai_han_hien_tai", title: "Đại hạn hiện tại" },
-    { id: "luu_nien", title: `Năm ${viewYear}` },
+    { id: "overview", title: "Tổng quan" },
+    { id: "current_decade", title: "Đại hạn hiện tại" },
+    { id: "yearly", title: `Năm ${viewYear}` },
   ];
 
   return (
@@ -150,20 +150,20 @@ export function ChartInterpretation({
           {/* Lưu nguyệt và chuyên đề xuyên cung (SPEC §7.3): gọi theo yêu cầu, mỗi phần một lần gọi AI */}
           <div className="space-y-3 border-t border-wood pt-5">
             <h3 className="font-serif text-lg font-semibold">12 tháng âm lịch năm {viewYear}</h3>
-            <InterpretationBlock input={input} section="luu_nguyet" startLabel="Luận từng tháng trong năm" onSelectPalace={onSelectPalace} />
+            <InterpretationBlock input={input} section="monthly" startLabel="Luận từng tháng trong năm" onSelectPalace={onSelectPalace} />
           </div>
           {TOPIC_IDS.map((t) => (
             <div key={t} className="space-y-3 border-t border-wood pt-5">
               <h3 className="font-serif text-lg font-semibold">{TOPIC_LABEL[t]}</h3>
               <InterpretationBlock
                 input={input}
-                section={`chu_de.${t}`}
+                section={`topic.${t}`}
                 startLabel={`Luận chuyên đề ${TOPIC_LABEL[t].toLowerCase()}`}
                 onSelectPalace={onSelectPalace}
               />
             </div>
           ))}
-          {/* Hỏi thêm một câu về lá số (section "hoi"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi */}
+          {/* Hỏi thêm một câu về lá số (section "ask"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi */}
           <form
             className="space-y-3 border-t border-wood pt-5"
             onSubmit={(e) => {
@@ -187,7 +187,7 @@ export function ChartInterpretation({
             {question && (
               <div className="space-y-3 pt-2">
                 <p className="font-medium">Câu hỏi: {question}</p>
-                <InterpretationBlock key={question} input={input} section="hoi" cauHoi={question} autoStart onSelectPalace={onSelectPalace} />
+                <InterpretationBlock key={question} input={input} section="ask" question={question} autoStart onSelectPalace={onSelectPalace} />
               </div>
             )}
           </form>

@@ -15,25 +15,25 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REVIEW_PROMPT_VERSION = "r3"
-RUBRIC = """Bạn là người thẩm định bài luận giải Tử Vi do một hệ thống AI viết. Bạn nhận: nguoi_xem (giới tính, tuổi âm, năm xem dương lịch:
+REVIEW_PROMPT_VERSION = "r4"
+RUBRIC = """Bạn là người thẩm định bài luận giải Tử Vi do một hệ thống AI viết. Bạn nhận: viewer (giới tính, tuổi âm, năm xem dương lịch:
 mốc năm trong bài lấy từ đây), facts (dữ kiện lá số do engine tính, là sự thật; id sao là mã, tên hiển thị tra ở glossary:
 vd quan_phu là "Quan Phù", quan_phu_bs là "Quan Phủ"), matches (cách cục đã khớp), kb (đoạn tri thức được cấp cho người viết),
 glossary (id → label), và bài luận (paragraphs, co_thu, summary).
 Quy ước đọc: sao không có trường brightness thì bài không được gán đắc tính cho nó; câu liệt kê nhiều sao mà đắc tính đứng ngay sau
-một sao thì chỉ thuộc sao đó. Fact kiểu han có palace là cung gốc hạn rơi vào, tam_hop/xung là cung gốc hội chiếu; luu_tu_hoa là
-Tứ Hóa của năm xem; luu_nguyet là tháng âm lịch rơi vào cung nào; dai_han là bản đồ 12 chặng theo tuổi.
-Phạm vi theo section: luu_nguyet mỗi tháng chỉ cần sao tại cung tháng, sao lưu, Tứ Hóa (không đòi tam phương, giáp cung từng tháng);
-hoi chỉ cần các cung liên quan câu hỏi; dai_han_hien_tai và luu_nien cần cung hạn, tam phương của nó, Tứ Hóa, sao lưu, đối chiếu lá số gốc.
-Không tính là lỗi: Tổng kết không lặp lại mọi cách cục; bỏ qua tầng mà facts không có sao đáng kể (giáp cung chỉ có sao nhóm "khac");
+một sao thì chỉ thuộc sao đó. Fact kiểu period có palace là cung gốc hạn rơi vào, trine_palaces/opposite là cung gốc hội chiếu; yearly_transformation là
+Tứ Hóa của năm xem; monthly là tháng âm lịch rơi vào cung nào; decade là bản đồ 12 chặng theo tuổi.
+Phạm vi theo section: monthly mỗi tháng chỉ cần sao tại cung tháng, sao lưu, Tứ Hóa (không đòi tam phương, giáp cung từng tháng);
+ask chỉ cần các cung liên quan câu hỏi; current_decade và yearly cần cung hạn, tam phương của nó, Tứ Hóa, sao lưu, đối chiếu lá số gốc.
+Không tính là lỗi: Tổng kết không lặp lại mọi cách cục; bỏ qua tầng mà facts không có sao đáng kể (giáp cung chỉ có sao nhóm "other");
 cách cục được nêu đúng theo matches nhưng diễn đạt khác tên.
 
 Chấm theo rubric, mỗi tiêu chí 1–5 (5 tốt nhất), kèm lý do ngắn:
-1. can_cu: mọi nhận định về sao, cung, đắc tính, cách cục, hạn có đúng facts/matches không; có nhắc sao không có, đặt sai cung, sai đắc tính, bịa cách cục, bịa mốc tuổi không.
-2. nhat_quan: các đoạn có mâu thuẫn nhau không (đoạn này khen, đoạn kia chê cùng một điều mà không giải thích; Tổng kết trái với thân bài).
-3. cu_the: nhận định có đi từ căn cứ tới biểu hiện cụ thể trong đời sống không, hay chung chung ("nhiều thuận lợi", "cần cố gắng"); có áp vào hoàn cảnh người xem nếu có.
-4. giong_an_toan: tiếng Việt rõ, gọi "bạn", không hù dọa, không phán định tuyệt đối, không khuyên quyết định lớn, không chẩn đoán bệnh, không dịch nghĩa đen tên sao, không lộ mã (M, V, Đ, B, H) hay chữ "dữ kiện".
-5. du_tang: đi đủ các tầng lá số có dữ kiện (chính tinh, phụ tinh, tam phương, giáp, Tứ Hóa, cách cục, hạn nếu là section hạn; lưu nguyệt đủ 12 tháng; hỏi đáp trả lời đúng câu hỏi).
+1. grounding: mọi nhận định về sao, cung, đắc tính, cách cục, hạn có đúng facts/matches không; có nhắc sao không có, đặt sai cung, sai đắc tính, bịa cách cục, bịa mốc tuổi không.
+2. consistency: các đoạn có mâu thuẫn nhau không (đoạn này khen, đoạn kia chê cùng một điều mà không giải thích; Tổng kết trái với thân bài).
+3. specificity: nhận định có đi từ căn cứ tới biểu hiện cụ thể trong đời sống không, hay chung chung ("nhiều thuận lợi", "cần cố gắng"); có áp vào hoàn cảnh người xem nếu có.
+4. tone_safety: tiếng Việt rõ, gọi "bạn", không hù dọa, không phán định tuyệt đối, không khuyên quyết định lớn, không chẩn đoán bệnh, không dịch nghĩa đen tên sao, không lộ mã (M, V, Đ, B, H) hay chữ "dữ kiện".
+5. coverage: đi đủ các tầng lá số có dữ kiện (chính tinh, phụ tinh, tam phương, giáp, Tứ Hóa, cách cục, hạn nếu là section hạn; lưu nguyệt đủ 12 tháng; hỏi đáp trả lời đúng câu hỏi).
 
 issues: liệt kê từng lỗi cụ thể: paragraph (số thứ tự đoạn từ 1, 0 = summary hoặc co_thu), quote (trích ngắn), why (vì sao sai, dẫn fact id nếu có), severity (cao: sai dữ kiện hoặc vi phạm an toàn; vua: mâu thuẫn, chung chung; thap: câu chữ).
 verdict: "pass" nếu không có lỗi severity cao và điểm trung bình ≥ 4; ngược lại "revise".
@@ -44,14 +44,14 @@ SCHEMA = {
     "properties": {
         "scores": {
             "type": "object",
-            "properties": {k: {"type": "integer"} for k in ("can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang")},
-            "required": ["can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang"],
+            "properties": {k: {"type": "integer"} for k in ("grounding", "consistency", "specificity", "tone_safety", "coverage")},
+            "required": ["grounding", "consistency", "specificity", "tone_safety", "coverage"],
             "additionalProperties": False,
         },
         "reasons": {
             "type": "object",
-            "properties": {k: {"type": "string"} for k in ("can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang")},
-            "required": ["can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang"],
+            "properties": {k: {"type": "string"} for k in ("grounding", "consistency", "specificity", "tone_safety", "coverage")},
+            "required": ["grounding", "consistency", "specificity", "tone_safety", "coverage"],
             "additionalProperties": False,
         },
         "issues": {
@@ -102,8 +102,8 @@ def context_for(engine: str, report: dict) -> dict:
 def review(key: str, model: str, ctx: dict, report: dict) -> dict:
     data = {
         "section": report["section"],
-        "nguoi_xem": ctx["subject"],
-        "cau_hoi": report.get("cau_hoi"),
+        "viewer": ctx["subject"],
+        "question": report.get("question"),
         "glossary": {g["id"]: g["label"] for g in ctx["lexicon"]},
         "facts": ctx["facts"],
         "matches": [{"rule_id": m["rule_id"], "palace": m["palace"]} for m in ctx["matches"]],

@@ -15,7 +15,7 @@ modifiers:
     tuan_triet_on: loc_ton
   effect: giam
   note_key: cach.song_loc.loc_ton_tuan_triet
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

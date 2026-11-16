@@ -44,8 +44,8 @@ def test_gloss_no_literal_translation_no_chinese_chars():
 def test_context_verses_only_overview_and_palace():
     # Golden 1994: Mệnh Thân có Thất Sát → "Thất Sát Dần Thân Tí Ngọ…"
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
-    ids = [v["id"] for v in build_context(chart, "tong_quan")["verses"]]
+    ids = [v["id"] for v in build_context(chart, "overview")["verses"]]
     assert "that_sat_tu_chinh" in ids
-    assert set(build_context(chart, "tong_quan")["verses"][0]) == {"id", "text", "source", "gloss"}
-    assert build_context(chart, "dai_han_hien_tai")["verses"] == []
-    assert build_context(chart, "luu_nien")["verses"] == []
+    assert set(build_context(chart, "overview")["verses"][0]) == {"id", "text", "source", "gloss"}
+    assert build_context(chart, "current_decade")["verses"] == []
+    assert build_context(chart, "yearly")["verses"] == []

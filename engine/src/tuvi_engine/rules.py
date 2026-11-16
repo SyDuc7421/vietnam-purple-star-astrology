@@ -79,22 +79,22 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         return _has(ctx, arg, here, False)
     if op in ("tam_phuong_has_all", "tam_phuong_has_any"):
         ok, ev = _has(ctx, arg, ctx.tam_phuong, op.endswith("all"))
-        return ok, (ev | {f"f.{p}.tam_phuong"}) if ok else set()
+        return ok, (ev | {f"f.{p}.trine"}) if ok else set()
     if op == "doi_cung_has_any":
         return _has(ctx, arg, [ctx.tam_phuong[3]], False)
     if op == "giap":
         a, b = arg
         left, right = ctx.stars(_shift(ctx.branch, -1)), ctx.stars(_shift(ctx.branch, 1))
         ok = (a in left and b in right) or (b in left and a in right)
-        return ok, {f"f.{p}.giap"} if ok else set()
+        return ok, {f"f.{p}.flank"} if ok else set()
     if op == "branch_in":
         return ctx.branch in arg, set()
     if op == "is_vcd":
         vcd = not any(s["kind"] == "main" for s in ctx.palace["stars"])
-        return vcd == arg, {f"f.{p}.vcd"} if vcd and arg else set()
+        return vcd == arg, {f"f.{p}.no_main_star"} if vcd and arg else set()
     if op == "is_body":
         ok = (ctx.tb["body_branch"] == ctx.branch) == arg
-        return ok, {"f.than_cu"} if ok and arg else set()
+        return ok, {"f.body_palace"} if ok and arg else set()
     if op == "tuan_triet":
         kinds = ["tuan", "triet"] if arg == "any" else [arg]
         hit = [k for k in kinds if ctx.branch in ctx.tb[k]]

@@ -31,8 +31,8 @@ export type ChartFormValues = {
   hour: string; // "" | "0".."11" | "late_rat_hour" (giờ Tý, sinh 23:00–23:59)
   gender: "" | "male" | "female";
   region: Region;
-  congViec: string;
-  moiQuanHe: string;
+  occupation: string;
+  relationship: string;
 };
 
 // Input lá số trên URL /la-so — nguồn sự thật (SPEC §2)
@@ -43,8 +43,8 @@ export type ChartQuery = {
   gender: "male" | "female";
   region?: Region;
   late_rat_hour?: boolean; // chỉ đi với hour = 0 (docs/decisions/004)
-  cong_viec?: string;
-  moi_quan_he?: string;
+  occupation?: string;
+  relationship?: string;
 };
 
 export type ChartFormErrors = Partial<Record<keyof ChartFormValues, string>>;
@@ -94,7 +94,7 @@ export function validateChartForm(
   if (!values.gender) errors.gender = "Chọn giới tính.";
   if (Object.keys(errors).length || !dob.ok || !values.gender) return { ok: false, errors };
 
-  const congViec = values.congViec.trim();
+  const occupation = values.occupation.trim();
   return {
     ok: true,
     href: chartHref({
@@ -104,8 +104,8 @@ export function validateChartForm(
       gender: values.gender,
       ...(values.hour === "late_rat_hour" && { late_rat_hour: true }),
       ...(needsRegion(dob.year) && { region: values.region }),
-      ...(congViec && { cong_viec: congViec }),
-      ...(values.moiQuanHe && { moi_quan_he: values.moiQuanHe }),
+      ...(occupation && { occupation }),
+      ...(values.relationship && { relationship: values.relationship }),
     }),
   };
 }
@@ -114,8 +114,8 @@ export function chartHref(q: ChartQuery) {
   const params = new URLSearchParams({ name: q.name, dob: q.dob, hour: String(q.hour), gender: q.gender });
   if (q.region) params.set("region", q.region);
   if (q.late_rat_hour) params.set("late_rat_hour", "1");
-  if (q.cong_viec) params.set("cong_viec", q.cong_viec);
-  if (q.moi_quan_he) params.set("moi_quan_he", q.moi_quan_he);
+  if (q.occupation) params.set("occupation", q.occupation);
+  if (q.relationship) params.set("relationship", q.relationship);
   return `/la-so?${params}`;
 }
 
@@ -128,7 +128,7 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   const hourRaw = params.get("hour") ?? "";
   const hour = Number(hourRaw);
   const gender = params.get("gender");
-  // Link và lá số lưu trước decision 012 dùng region=bac|nam, ty_muon=1
+  // Link và lá số lưu trước decision 012 dùng region=bac|nam, ty_muon=1, cong_viec, moi_quan_he
   const regionRaw = params.get("region");
   const region = regionRaw === null ? null : (LEGACY_REGION[regionRaw] ?? regionRaw);
 
@@ -142,8 +142,8 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   const lateRatHour = params.get("late_rat_hour") === "1" || params.get("ty_muon") === "1";
   if (lateRatHour && hour !== 0) return null;
 
-  const congViec = params.get("cong_viec")?.trim();
-  const moiQuanHe = params.get("moi_quan_he");
+  const occupation = (params.get("occupation") ?? params.get("cong_viec"))?.trim();
+  const relationship = params.get("relationship") ?? params.get("moi_quan_he");
   return {
     name,
     dob,
@@ -151,8 +151,8 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
     gender,
     ...(region && { region }),
     ...(lateRatHour && { late_rat_hour: true }),
-    ...(congViec && { cong_viec: congViec }),
-    ...(moiQuanHe && { moi_quan_he: moiQuanHe }),
+    ...(occupation && { occupation }),
+    ...(relationship && { relationship }),
   };
 }
 
@@ -164,7 +164,7 @@ export function queryToFormValues(q: ChartQuery): ChartFormValues {
     hour: q.late_rat_hour ? "late_rat_hour" : String(q.hour),
     gender: q.gender,
     region: q.region ?? "north",
-    congViec: q.cong_viec ?? "",
-    moiQuanHe: q.moi_quan_he ?? "",
+    occupation: q.occupation ?? "",
+    relationship: q.relationship ?? "",
   };
 }

@@ -6,16 +6,16 @@ import type { InterpretContext, InterpretEvent, SectionOutput } from "./types";
 import { mentionedTerms, normalizeTerms, validateOutput } from "./validate";
 
 const ctx: InterpretContext = {
-  section: "tong_quan",
-  focus: { palace: "menh", branch: "than", vcd_from: null },
+  section: "overview",
+  focus: { palace: "menh", branch: "than", borrowed_from: null },
   chart_hash: "abc",
   versions: { engine: "0.1", rules: "r1", kb: "k1" },
   subject: { gender: "male", age: 33, view_year: 2026, lunar_year: 1994, yin_yang: "duong_nam", nayin: "kim", cuc: "thuy_nhi", stem_branch_year: "giap_tuat" },
   limits: { ages: [1, 120], years: [1994, 2114] },
   facts: [
     { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang" },
-    { id: "f.menh.tam_phuong", type: "tam_phuong", palace: "menh", stars: ["tham_lang", "liem_trinh"] },
-    { id: "f.tu_hoa.loc", type: "tu_hoa", hoa: "hoa_loc", host_star: "liem_trinh", palace: "quan_loc" },
+    { id: "f.menh.trine", type: "trine", palace: "menh", stars: ["tham_lang", "liem_trinh"] },
+    { id: "f.transformation.loc", type: "transformation", transformation: "hoa_loc", host_star: "liem_trinh", palace: "quan_loc" },
   ],
   matches: [],
   kb: [
@@ -46,7 +46,7 @@ const ctx: InterpretContext = {
 };
 
 const good: SectionOutput = {
-  section: "tong_quan",
+  section: "overview",
   paragraphs: [
     {
       heading: "Chính tinh tại Mệnh",
@@ -108,8 +108,8 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("This is the best of your life."), ctx)[0]).toMatch(/tiếng Anh/);
   });
 
-  it("sao trong chinh của fact phu_tinh, dai_han được coi là có trong dữ kiện", () => {
-    const withMap = { ...ctx, facts: [...ctx.facts, { id: "f.han.dai_han.quan_loc", type: "dai_han", palace: "quan_loc", range: [24, 33], chinh: [{ star: "kinh_duong", brightness: "H" }], hien_tai: true }] };
+  it("sao trong main của fact minor_stars, decade được coi là có trong dữ kiện", () => {
+    const withMap = { ...ctx, facts: [...ctx.facts, { id: "f.period.decade.quan_loc", type: "decade", palace: "quan_loc", range: [24, 33], main: [{ star: "kinh_duong", brightness: "H" }], current: true }] };
     expect(validateOutput(withText("Chặng 24–33 tuổi đi qua Quan Lộc có Kình Dương."), withMap)).toEqual([]);
   });
 
@@ -117,20 +117,20 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Tháng 13 nên đi xa."), ctx)[0]).toMatch(/tháng 13/);
     expect(validateOutput(withText("Tháng 7 nên giữ tiền."), ctx)).toEqual([]);
     expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), ctx)[0]).toMatch(/Lưu Hóa Kỵ/);
-    const luu = { ...ctx, facts: [...ctx.facts, { id: "f.han.luu_tu_hoa.ky", type: "luu_tu_hoa", hoa: "hoa_ky", host_star: "liem_trinh", palace: "phu_the" }] };
+    const luu = { ...ctx, facts: [...ctx.facts, { id: "f.period.yearly_transformation.ky", type: "yearly_transformation", transformation: "hoa_ky", host_star: "liem_trinh", palace: "phu_the" }] };
     expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), luu)).toEqual([]);
   });
 
   it("lưu nguyệt đủ 12 tháng, hỏi đáp mở bằng Trả lời", () => {
     const month = (k: number) => ({ heading: `Tháng ${k}`, text: "Giữ sức.", claims: [] });
-    const nguyet = { ...ctx, section: "luu_nguyet" as const, verses: [] };
-    const twelve = { ...good, section: "luu_nguyet", co_thu: [], paragraphs: [{ heading: "Bối cảnh", text: "Ổn.", claims: [] }, ...Array.from({ length: 12 }, (_, i) => month(i + 1))] };
+    const nguyet = { ...ctx, section: "monthly" as const, verses: [] };
+    const twelve = { ...good, section: "monthly", co_thu: [], paragraphs: [{ heading: "Bối cảnh", text: "Ổn.", claims: [] }, ...Array.from({ length: 12 }, (_, i) => month(i + 1))] };
     expect(validateOutput(twelve, nguyet)).toEqual([]);
     const missing = { ...twelve, paragraphs: twelve.paragraphs.filter((p) => p.heading !== "Tháng 5").concat(month(3)) };
     expect(validateOutput(missing, nguyet)).toEqual(['heading "Tháng 3" bị lặp', 'thiếu đoạn "Tháng 5"']);
-    const hoi = { ...ctx, section: "hoi" as const, verses: [] };
-    expect(validateOutput({ ...good, section: "hoi", co_thu: [] }, hoi)).toEqual(['đoạn đầu phải có heading "Trả lời"']);
-    expect(validateOutput({ ...good, section: "hoi", co_thu: [], paragraphs: [{ ...good.paragraphs[0], heading: "Trả lời" }] }, hoi)).toEqual([]);
+    const hoi = { ...ctx, section: "ask" as const, verses: [] };
+    expect(validateOutput({ ...good, section: "ask", co_thu: [] }, hoi)).toEqual(['đoạn đầu phải có heading "Trả lời"']);
+    expect(validateOutput({ ...good, section: "ask", co_thu: [], paragraphs: [{ ...good.paragraphs[0], heading: "Trả lời" }] }, hoi)).toEqual([]);
   });
 
   it("không bắt nhầm chữ có dấu chứa từ cấm (\"chếtt\" không có; \"Tử Vi\" không phải tử vong)", () => {
@@ -141,8 +141,8 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Cung Phúc Đức xung chiếu Tài Bạch."), ctx)).toEqual([]);
   });
 
-  it("sao trong sat_tinh_hoi ({star, palace}) được tính là có trong dữ kiện", () => {
-    const withSat = { ...ctx, facts: [...ctx.facts, { id: "f.menh.sat_hoi", type: "sat_tinh_hoi", stars: [{ star: "kinh_duong", palace: "tai_bach" }] }] };
+  it("sao trong malefic_convergence ({star, palace}) được tính là có trong dữ kiện", () => {
+    const withSat = { ...ctx, facts: [...ctx.facts, { id: "f.menh.malefic_convergence", type: "malefic_convergence", stars: [{ star: "kinh_duong", palace: "tai_bach" }] }] };
     expect(validateOutput(withText("Kình Dương hội chiếu."), withSat)).toEqual([]);
   });
 
@@ -210,7 +210,7 @@ describe("interpretSection", () => {
     const events = await run(deps({ generate }));
     expect(events.map((e) => e.event)).not.toContain("validating");
     expect(done(events).source).toBe("ai");
-    expect((done(events) as unknown as { section: string }).section).toBe("tong_quan");
+    expect((done(events) as unknown as { section: string }).section).toBe("overview");
   });
 
   it("validator trượt thì thử lại kèm lỗi, đạt thì dùng", async () => {
@@ -256,7 +256,7 @@ describe("cacheKey", () => {
     const base = cacheKey(ctx, "m1", {});
     expect(cacheKey(ctx, "m2", {})).not.toBe(base);
     expect(cacheKey({ ...ctx, versions: { ...ctx.versions, kb: "k2" } }, "m1", {})).not.toBe(base);
-    expect(cacheKey(ctx, "m1", { cong_viec: "kỹ sư" })).not.toBe(base);
+    expect(cacheKey(ctx, "m1", { occupation: "kỹ sư" })).not.toBe(base);
     expect(cacheKey(ctx, "m1", {})).toBe(base);
   });
 });
@@ -264,15 +264,15 @@ describe("cacheKey", () => {
 describe("fallbackOutput theo section", () => {
   it("lưu nguyệt ghép 12 tháng từ fact", () => {
     const facts = [
-      ...Array.from({ length: 12 }, (_, i) => ({ id: `f.han.luu_nguyet.${i + 1}`, type: "luu_nguyet", thang: i + 1, palace: i ? "tai_bach" : "menh" })),
-      { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang", kind: "main", luu: false },
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `f.period.monthly.${i + 1}`, type: "monthly", month: i + 1, palace: i ? "tai_bach" : "menh" })),
+      { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang", kind: "main", flowing: false },
     ];
-    const out = fallbackOutput({ ...ctx, section: "luu_nguyet", facts, verses: [] });
+    const out = fallbackOutput({ ...ctx, section: "monthly", facts, verses: [] });
     expect(out.paragraphs).toHaveLength(12);
     expect(out.paragraphs[0].heading).toBe("Tháng 1");
     expect(out.paragraphs[0].text).toMatch(/^Tháng 1 rơi vào cung Mệnh \(Tham Lang\)\. Cung Mệnh nói về bản chất\./);
-    expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.han.luu_nguyet.1"], kb_keys: ["cung.menh"] });
-    expect(validateOutput(out, { ...ctx, section: "luu_nguyet", facts, verses: [] })).toEqual([]);
+    expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.period.monthly.1"], kb_keys: ["cung.menh"] });
+    expect(validateOutput(out, { ...ctx, section: "monthly", facts, verses: [] })).toEqual([]);
   });
 });
 
@@ -285,7 +285,7 @@ describe("layeredStore", () => {
     expect(await store.get("a")).toEqual(good); // từ Postgres
     expect(await store.get("a")).toEqual(good); // lần hai từ bộ nhớ
     expect(pg.get).toHaveBeenCalledTimes(1);
-    await expect(store.set("b", "tong_quan", good, {})).rejects.toThrow("ECONNREFUSED");
+    await expect(store.set("b", "overview", good, {})).rejects.toThrow("ECONNREFUSED");
     expect(await store.get("b")).toEqual(good); // bộ nhớ đã giữ dù Postgres lỗi
   });
 });

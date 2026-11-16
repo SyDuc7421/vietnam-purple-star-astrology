@@ -29,7 +29,7 @@ export type PalaceFacts = {
   tuHoa: Star[];
   vcd: { from: Branch; stars: Star[] } | null;
   tuanTriet: ("tuan" | "triet")[];
-  tamPhuong: { role: "tam_hop" | "xung_chieu"; palace: Palace }[];
+  tamPhuong: { role: "trine" | "opposite"; palace: Palace }[];
   satHoi: { star: Star; branch: Branch }[];
   daiHan: [number, number];
 };
@@ -57,8 +57,8 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
     vcd: majors.length ? null : { from: xung, stars: xungPalace.stars.filter((s) => s.kind === "main") },
     tuanTriet,
     tamPhuong: [
-      ...tamHop.map((b) => ({ role: "tam_hop" as const, palace: palaceAt(chart, b) })),
-      { role: "xung_chieu" as const, palace: xungPalace },
+      ...tamHop.map((b) => ({ role: "trine" as const, palace: palaceAt(chart, b) })),
+      { role: "opposite" as const, palace: xungPalace },
     ],
     satHoi: [branch, ...tamHop, xung].flatMap((b) =>
       palaceAt(chart, b)

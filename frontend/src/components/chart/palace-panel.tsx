@@ -178,7 +178,7 @@ export function PalacePanel({
                   onClick={() => onSelect?.(p.branch)}
                   className="grid w-full grid-cols-[6rem_1fr] gap-2 rounded-[var(--radius)] px-1 py-0.5 text-left hover:bg-muted"
                 >
-                  <span className="text-ink-soft">{role === "tam_hop" ? "Tam hợp" : "Xung chiếu"}</span>
+                  <span className="text-ink-soft">{role === "trine" ? "Tam hợp" : "Xung chiếu"}</span>
                   <span>
                     <span className="font-medium">
                       {PALACE_LABEL[p.name]} ({BRANCH_LABEL[p.branch]})

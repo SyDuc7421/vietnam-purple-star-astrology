@@ -9,8 +9,8 @@ const valid: ChartFormValues = {
   hour: "1",
   gender: "male",
   region: "north",
-  congViec: "",
-  moiQuanHe: "",
+  occupation: "",
+  relationship: "",
 };
 
 describe("formatDobInput", () => {
@@ -68,11 +68,11 @@ describe("validateChartForm", () => {
 
   it("thêm region khi năm sinh < 1976 và các trường tùy chọn khi có", () => {
     const res = validateChartForm(
-      { ...valid, dob: "30/01/1968", region: "south", congViec: " Kỹ sư ", moiQuanHe: "da_ket_hon" },
+      { ...valid, dob: "30/01/1968", region: "south", occupation: " Kỹ sư ", relationship: "da_ket_hon" },
       TODAY
     );
     expect(res.ok && new URLSearchParams(res.href.split("?")[1]).toString()).toBe(
-      "name=Nguy%E1%BB%85n+V%C4%83n+A&dob=1968-01-30&hour=1&gender=male&region=south&cong_viec=K%E1%BB%B9+s%C6%B0&moi_quan_he=da_ket_hon"
+      "name=Nguy%E1%BB%85n+V%C4%83n+A&dob=1968-01-30&hour=1&gender=male&region=south&occupation=K%E1%BB%B9+s%C6%B0&relationship=da_ket_hon"
     );
   });
 
@@ -91,10 +91,10 @@ describe("validateChartForm", () => {
 
 describe("parseChartQuery / chartHref", () => {
   it("đọc lại đúng query do form dựng", () => {
-    const res = validateChartForm({ ...valid, dob: "30/01/1968", region: "south", congViec: "Kỹ sư" }, TODAY);
+    const res = validateChartForm({ ...valid, dob: "30/01/1968", region: "south", occupation: "Kỹ sư" }, TODAY);
     if (!res.ok) throw new Error("form phải hợp lệ");
     const query = parseChartQuery(new URLSearchParams(res.href.split("?")[1]));
-    expect(query).toEqual({ name: "Nguyễn Văn A", dob: "1968-01-30", hour: 1, gender: "male", region: "south", cong_viec: "Kỹ sư" });
+    expect(query).toEqual({ name: "Nguyễn Văn A", dob: "1968-01-30", hour: 1, gender: "male", region: "south", occupation: "Kỹ sư" });
     expect(chartHref(query!)).toBe(res.href);
   });
 
@@ -133,8 +133,8 @@ describe("Tý muộn", () => {
 describe("queryToFormValues", () => {
   it("điền lại form từ URL để sửa khi lỗi", () => {
     expect(
-      queryToFormValues({ name: "A", dob: "1968-01-30", hour: 0, gender: "female", region: "south", late_rat_hour: true, cong_viec: "Kỹ sư" })
-    ).toEqual({ name: "A", dob: "30/01/1968", hour: "late_rat_hour", gender: "female", region: "south", congViec: "Kỹ sư", moiQuanHe: "" });
+      queryToFormValues({ name: "A", dob: "1968-01-30", hour: 0, gender: "female", region: "south", late_rat_hour: true, occupation: "Kỹ sư" })
+    ).toEqual({ name: "A", dob: "30/01/1968", hour: "late_rat_hour", gender: "female", region: "south", occupation: "Kỹ sư", relationship: "" });
   });
 });
 
@@ -149,5 +149,10 @@ describe("query cũ (trước decision 012)", () => {
       late_rat_hour: true,
     });
     expect(parseChartQuery(new URLSearchParams("name=A&dob=1960-01-01&hour=1&gender=male&region=bac"))?.region).toBe("north");
+  });
+
+  it("nhận query cũ cong_viec, moi_quan_he", () => {
+    const q = parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=1&gender=male&cong_viec=K%E1%BB%B9+s%C6%B0&moi_quan_he=da_ket_hon"));
+    expect(q).toMatchObject({ occupation: "Kỹ sư", relationship: "da_ket_hon" });
   });
 });

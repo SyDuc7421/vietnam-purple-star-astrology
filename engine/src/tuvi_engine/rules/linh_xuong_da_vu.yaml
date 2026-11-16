@@ -4,7 +4,7 @@ definition: Linh Tinh, Văn Xương, Đà La, Vũ Khúc hội ở tam phương t
 scope: menh
 when:
   tam_phuong_has_all: [linh_tinh, van_xuong, da_la, vu_khuc]
-evidence: [tam_phuong]
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

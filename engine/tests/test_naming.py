@@ -98,7 +98,7 @@ def test_layer_chart():
     _check("chart")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 3")
+@pytest.mark.xfail(strict=True, reason="Task 5: tên DSL và tiền tố key KB trùng token lớp facts")
 def test_layer_facts():
     _check("facts")
 

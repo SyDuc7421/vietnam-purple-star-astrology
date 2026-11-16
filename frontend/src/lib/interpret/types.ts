@@ -1,28 +1,28 @@
 // Luận giải AI (SPEC §7). Context lấy từ engine POST /v1/context.
 import type { RuleMatch } from "@/lib/chart/types";
 
-export const FIXED_SECTIONS = ["tong_quan", "dai_han_hien_tai", "luu_nien", "luu_nguyet", "hoi"] as const;
+export const FIXED_SECTIONS = ["overview", "current_decade", "yearly", "monthly", "ask"] as const;
 export const PALACE_IDS = [
   "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
   "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
 ] as const;
 // Chuyên đề xuyên cung (engine context.TOPICS)
-export const TOPIC_IDS = ["su_nghiep_tai_chinh", "tinh_duyen_gia_dao", "suc_khoe"] as const;
+export const TOPIC_IDS = ["career_finance", "love_family", "health"] as const;
 export const TOPIC_LABEL: Record<(typeof TOPIC_IDS)[number], string> = {
-  su_nghiep_tai_chinh: "Sự nghiệp và tiền bạc",
-  tinh_duyen_gia_dao: "Tình duyên và gia đạo",
-  suc_khoe: "Sức khỏe",
+  career_finance: "Sự nghiệp và tiền bạc",
+  love_family: "Tình duyên và gia đạo",
+  health: "Sức khỏe",
 };
 export type SectionId =
   | (typeof FIXED_SECTIONS)[number]
-  | `cung.${(typeof PALACE_IDS)[number]}`
-  | `chu_de.${(typeof TOPIC_IDS)[number]}`;
+  | `palace.${(typeof PALACE_IDS)[number]}`
+  | `topic.${(typeof TOPIC_IDS)[number]}`;
 
 export const isSectionId = (s: unknown): s is SectionId =>
   typeof s === "string" &&
   ((FIXED_SECTIONS as readonly string[]).includes(s) ||
-    (s.startsWith("cung.") && (PALACE_IDS as readonly string[]).includes(s.slice(5))) ||
-    (s.startsWith("chu_de.") && (TOPIC_IDS as readonly string[]).includes(s.slice(7))));
+    (s.startsWith("palace.") && (PALACE_IDS as readonly string[]).includes(s.slice(7))) ||
+    (s.startsWith("topic.") && (TOPIC_IDS as readonly string[]).includes(s.slice(6))));
 
 export type Fact = { id: string; type: string } & Record<string, unknown>;
 export type GlossaryTerm = { id: string; kind: string; label: string; aliases: string[]; gloss: string; forbidden_literal: string[] };
@@ -32,7 +32,7 @@ export type Verse = { id: string; text: string; source: string; gloss: string };
 
 export type InterpretContext = {
   section: SectionId;
-  focus: { palace: string; branch: string; vcd_from: string | null };
+  focus: { palace: string; branch: string; borrowed_from: string | null };
   chart_hash: string;
   versions: { engine: string; rules: string; kb: string };
   subject: {
@@ -54,8 +54,8 @@ export type InterpretContext = {
   lexicon: LexiconTerm[];
 };
 
-// cau_hoi: câu hỏi tự do của người xem (section "hoi"), nằm trong cache key
-export type UserContext = { cong_viec?: string; moi_quan_he?: string; cau_hoi?: string };
+// question: câu hỏi tự do của người xem (section "ask"), nằm trong cache key
+export type UserContext = { occupation?: string; relationship?: string; question?: string };
 export const MAX_QUESTION_LENGTH = 300;
 
 // Output contract (SPEC §7.4)
