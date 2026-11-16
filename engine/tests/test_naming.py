@@ -28,7 +28,18 @@ LAYERS = {
     "kb": ["cach_cuc", "to_hop", "than_the", "huong_dan", "han_sao", "ToHopMatch", "nghe"],
     "rules": ["tam_phuong_has_any", "tam_phuong_has_all", "doi_cung_has_any", "tuan_triet_on", "is_vcd", "moi_cung_mot", "o_cung"],
     "frontend": ["la-so", "da-luu", "thien-ban"],
+    # camelCase và hằng số tiếng Việt (decision 012, bổ sung 2026-11-17)
+    "camel": ["amDuong", "banMenh", "cachLabel", "cachNoteLabel", "canChiLabel", "coThu", "CoThu", "withCoThu", "currentDaiHan",
+              "daiHan", "daiHanBranch", "daiHanStatus", "hanInfo", "luuHoa", "luuNguyet", "luuTuHoa", "menhChu", "thanChu",
+              "thanPalace", "xungPalace", "tamHop", "tamPhuong", "tieuHan", "tieuEntry", "thuanNghich", "tuHoa", "tuanTriet",
+              "satHoi", "palacesFromMenh", "CachCucList", "withSat", "chuDe", "TRANG_SINH_LABEL", "CACH_LABEL", "CACH_NOTE_LABEL",
+              "TO_HOP_LABEL", "HOA_LABEL", "TU_HOA", "TU_HOA_BY_STEM", "SAT_TINH", "LUU_HOA", "LUU_HOA_LABEL", "CHINH_TINH",
+              "HAN_CHARS", "HOA", "TRANG_SINH_ID", "THAN_CHU", "MENH_CHU", "NAP_AM_FIX", "HAM_NGOAI_DAC", "GIAP_PAIRS", "KNOWN_TS",
+              "NO_DAI_HAN"],
 }
+
+# Tên biến, tham số, hàm Python tiếng Việt (kiểm bằng ast, không dính chuỗi hay docstring)
+VI_PY_NAMES = {"tb", "th1", "th2", "xung", "can", "chi", "gio", "cung", "hoa", "ts", "luu", "dh", "th"}
 
 ALL = {t for tokens in LAYERS.values() for t in tokens}
 
@@ -41,6 +52,8 @@ LEGACY_OK = {
     # test liệt kê tên cũ để khẳng định chúng không còn
     "engine/tests/test_kb.py": {"han_sao", "nghe", "than_the", "to_hop", "dai_han", "tieu_han"},
     "engine/tests/test_contract.py": ALL,
+    # khóa dict của thư viện lasotuvi (vendored)
+    "engine/src/tuvi_engine/chart.py": {"amDuong"},
     "frontend/src/lib/interpret/prompt.test.ts": ALL,
     "frontend/src/lib/chart/input.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
     "frontend/src/lib/chart/input.test.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
@@ -133,6 +146,26 @@ def _domain_slugs() -> list[str]:
     # Id miền giữ slug Việt (decision 012), được phép nằm trong tên test
     slugs = set(STAR_ID.values()) | set(BRANCHES) | set(STEMS) | set(PALACE_NAMES) | {"dau_quan", "luu_ha"}
     return sorted(slugs, key=len, reverse=True)
+
+
+def test_layer_camel():
+    _check("camel")
+
+
+def test_python_variable_names_english():
+    import ast
+
+    bad = []
+    files = [p for p in (ENGINE / "src").rglob("*.py") if "lasotuvi" not in p.parts]
+    files += sorted((ENGINE / "tools").glob("*.py")) + sorted((ENGINE / "tests").glob("*.py"))
+    for path in files:
+        if path.name == "test_naming.py":
+            continue
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            name = node.id if isinstance(node, ast.Name) else node.arg if isinstance(node, ast.arg) else None
+            if name in VI_PY_NAMES:
+                bad.append(f"{path.relative_to(ROOT)}:{node.lineno}: {name}")
+    assert not bad, "\n".join(bad[:50])
 
 
 def test_python_test_names_english():

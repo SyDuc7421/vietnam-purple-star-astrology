@@ -1,10 +1,10 @@
 // Chip "căn cứ" cho mỗi đoạn luận giải (SPEC §3.4): nhãn đọc được + cung để highlight trên bàn lá số.
-import { PALACE_LABEL, STAR_LABEL, cachLabel, comboTitle } from "@/lib/chart/labels";
+import { PALACE_LABEL, STAR_LABEL, patternLabel, comboTitle } from "@/lib/chart/labels";
 import type { Claim } from "./types";
 
 export type Evidence = { id: string; label: string; palace: string | null };
 
-const HOA_LABEL: Record<string, string> = { loc: "Hóa Lộc", quyen: "Hóa Quyền", khoa: "Hóa Khoa", ky: "Hóa Kỵ" };
+const TRANSFORMATION_LABEL: Record<string, string> = { loc: "Hóa Lộc", quyen: "Hóa Quyền", khoa: "Hóa Khoa", ky: "Hóa Kỵ" };
 const GROUP_LABEL: Record<string, string> = { mieu_vuong: "miếu vượng", dac_binh: "đắc, bình", ham: "hãm" };
 const ASPECT: Record<string, string> = {
   trine: "Tam phương",
@@ -21,8 +21,8 @@ const palace = (id: string) => PALACE_LABEL[id] ?? id;
 
 export function factEvidence(id: string): Evidence {
   const [, a, b, c] = id.split(".");
-  if (a === "transformation") return { id, label: HOA_LABEL[b] ?? b, palace: null };
-  if (a === "period" && b === "yearly_transformation") return { id, label: `Lưu ${HOA_LABEL[c] ?? c}`, palace: null };
+  if (a === "transformation") return { id, label: TRANSFORMATION_LABEL[b] ?? b, palace: null };
+  if (a === "period" && b === "yearly_transformation") return { id, label: `Lưu ${TRANSFORMATION_LABEL[c] ?? c}`, palace: null };
   if (a === "period" && b === "monthly") return { id, label: `Tháng ${c}`, palace: null };
   if (a === "period" && b === "decade") return { id, label: `Đại hạn ${palace(c)}`, palace: c };
   if (a === "period") return { id, label: b === "minor_limit" ? "Tiểu hạn" : "Đại hạn", palace: null };
@@ -36,7 +36,7 @@ export function kbEvidence(key: string): Evidence {
   const [a, b, c] = parts;
   if (a === "palace") return { id: key, label: `Cung ${palace(b)}`, palace: b };
   if (a === "star") return { id: key, label: star(b), palace: null };
-  if (a === "pattern") return { id: key, label: cachLabel(b), palace: null };
+  if (a === "pattern") return { id: key, label: patternLabel(b), palace: null };
   if (a === "decade") return { id: key, label: `Đại hạn ở ${palace(b)}`, palace: b };
   if (a === "minor_limit") return { id: key, label: `Tiểu hạn ở ${palace(b)}`, palace: b };
   if (a === "period") return { id: key, label: "Cách luận hạn", palace: null };

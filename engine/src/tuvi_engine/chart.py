@@ -26,13 +26,13 @@ from tuvi_engine.normalize import ChartInput, normalize
 from tuvi_engine.stars import (
     BRIGHTNESS_BOOK,
     BRIGHTNESS_EXTRA,
-    HAM_NGOAI_DAC,
-    CHINH_TINH,
+    HAM_FALLBACK,
+    MAIN_STARS,
     element_of,
     POLARITY_OVERRIDE,
     STAR_ID,
-    TRANG_SINH_ID,
-    TU_HOA,
+    LIFE_STAGE_ID,
+    TRANSFORMATION_BY_STEM,
 )
 from tuvi_engine.text import slug
 
@@ -44,7 +44,7 @@ PALACE_NAMES = ["menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc
 CUC_ID = {1: "kim_tu_cuc", 2: "moc_tam_cuc", 3: "thuy_nhi_cuc", 4: "hoa_luc_cuc", 5: "tho_ngu_cuc"}
 BRIGHTNESS = {"M": "M", "V": "V", "Đ": "D", "B": "B", "H": "H"}
 # Tên nạp âm trong lasotuvi có vài chỗ sai chính tả → id chuẩn (docs/decisions/003-nap-am-va-thuat-ngu.md)
-NAP_AM_FIX = {
+NAYIN_FIX = {
     "giang_ha_thuy": "gian_ha_thuy",
     "truyen_trung_thuy": "tuyen_trung_thuy",
     "tong_ba_moc": "tung_bach_moc",
@@ -54,10 +54,10 @@ NAP_AM_FIX = {
 
 # P2: Mệnh chủ và Thân chủ đều an theo chi năm sinh (theo 2 lá số tham chiếu; SPEC ghi
 # "Mệnh chủ theo chi cung Mệnh" — xem docs/decisions/001-menh-chu-than-chu.md)
-MENH_CHU = ["tham_lang", "cu_mon", "loc_ton", "van_khuc", "liem_trinh", "vu_khuc",
+LIFE_RULER = ["tham_lang", "cu_mon", "loc_ton", "van_khuc", "liem_trinh", "vu_khuc",
             "pha_quan", "vu_khuc", "liem_trinh", "van_khuc", "loc_ton", "cu_mon"]
 # Thân chủ năm Tý là Hỏa Tinh (cặp Tý–Ngọ); lasotuvi gốc ghi Linh Tinh
-THAN_CHU = ["hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co",
+BODY_RULER = ["hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co",
             "hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong", "thien_co"]
 
 # id → hành theo bảng lasotuvi (dùng cho sao lưu niên)
@@ -77,64 +77,64 @@ def _stem(n: int) -> str:
 
 
 def _polarity(sid: str, star_kind: int) -> str | None:
-    if sid in CHINH_TINH:
+    if sid in MAIN_STARS:
         return None
     return POLARITY_OVERRIDE.get(sid, "good" if star_kind < 10 else "bad")
 
 
-def _palace_stem(year_stem: int, cung: int) -> str:
+def _palace_stem(year_stem: int, palace_no: int) -> str:
     # Can cung Dần theo can năm (Giáp Kỷ → Bính Dần, …), rồi đếm thuận
     dan_stem = (year_stem * 2 + 1) % 10 or 10
-    return _stem(dan_stem + (cung - 3) % 12)
+    return _stem(dan_stem + (palace_no - 3) % 12)
 
 
 def _flowing_positions(view_year: int) -> dict[str, int]:
-    can = (view_year + 6) % 10 + 1
-    chi = (view_year + 8) % 12 + 1
-    loc_ton = thienCan[can]["vitriDiaBan"]
+    stem_no = (view_year + 6) % 10 + 1
+    branch_no = (view_year + 8) % 12 + 1
+    loc_ton = thienCan[stem_no]["vitriDiaBan"]
     return {
-        "thai_tue": chi,
-        "tang_mon": dichCung(chi, 2),
-        "bach_ho": dichCung(chi, 8),
-        "thien_khoc": dichCung(7, -chi + 1),
-        "thien_hu": dichCung(7, chi - 1),
+        "thai_tue": branch_no,
+        "tang_mon": dichCung(branch_no, 2),
+        "bach_ho": dichCung(branch_no, 8),
+        "thien_khoc": dichCung(7, -branch_no + 1),
+        "thien_hu": dichCung(7, branch_no - 1),
         "loc_ton": loc_ton,
         "kinh_duong": dichCung(loc_ton, 1),
         "da_la": dichCung(loc_ton, -1),
-        "thien_ma": timThienMa(chi),
+        "thien_ma": timThienMa(branch_no),
     }
 
 
 def _nayin(year_branch: int, year_stem: int) -> str:
     sid = slug(nguHanhNapAm(year_branch, year_stem, True))
-    return NAP_AM_FIX.get(sid, sid)
+    return NAYIN_FIX.get(sid, sid)
 
 
 def build_chart(inp: ChartInput) -> dict:
     n = normalize(inp)
     view_year = inp.view_year or date.today().year
-    gio = inp.hour + 1  # lasotuvi: 1 = Tý
+    hour_no = inp.hour + 1  # lasotuvi: 1 = Tý
     gender_sign = 1 if inp.gender == "male" else -1
 
     # Truyền thẳng ngày âm đã đổi theo múi giờ lịch sử (duongLich=False)
-    db = lapDiaBan(diaBan, n.lunar_d, n.lunar_m, n.lunar_y, gio, gender_sign, False, n.tz)
+    db = lapDiaBan(diaBan, n.lunar_d, n.lunar_m, n.lunar_y, hour_no, gender_sign, False, n.tz)
 
     month_stem, year_stem, year_branch = ngayThangNamCanChi(n.lunar_d, n.lunar_m, n.lunar_y, False, n.tz)
     day_stem, day_branch = canChiNgay(n.solar.day, n.solar.month, n.solar.year, True, n.tz)
-    hour_stem = ((jdFromDate(n.solar.day, n.solar.month, n.solar.year) - 1) * 2 % 10 + gio) % 10 or 10
+    hour_stem = ((jdFromDate(n.solar.day, n.solar.month, n.solar.year) - 1) * 2 % 10 + hour_no) % 10 or 10
     # P1: chi tháng — tháng Giêng là Dần
     month_branch = dichCung(3, n.lunar_m - 1)
 
     year_yin_yang = thienCan[year_stem]["amDuong"]
     life_yin_yang = 1 if db.cungMenh % 2 == 1 else -1
     cuc = nguHanh(timCuc(db.cungMenh, year_stem))
-    transforms = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TU_HOA[year_stem]))
+    transforms = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TRANSFORMATION_BY_STEM[year_stem]))
 
     palaces = []
     tuan, triet = [], []
-    for cung in range(1, 13):
-        cell = db.thapNhiCung[cung]
-        b = _branch(cung)
+    for palace_no in range(1, 13):
+        cell = db.thapNhiCung[palace_no]
+        b = _branch(palace_no)
         if getattr(cell, "tuanTrung", False):
             tuan.append(b)
         if getattr(cell, "trietLo", False):
@@ -142,13 +142,13 @@ def build_chart(inp: ChartInput) -> dict:
 
         stars, life_stage = [], None
         for s in cell.cungSao:
-            if s["saoID"] in TRANG_SINH_ID:
-                life_stage = TRANG_SINH_ID[s["saoID"]]
+            if s["saoID"] in LIFE_STAGE_ID:
+                life_stage = LIFE_STAGE_ID[s["saoID"]]
                 continue
             sid = STAR_ID[s["saoID"]]
             star = {
                 "id": sid,
-                "kind": "main" if sid in CHINH_TINH else "minor",
+                "kind": "main" if sid in MAIN_STARS else "minor",
                 "element": element_of(sid, s["saoNguHanh"]),
                 "polarity": _polarity(sid, s["saoLoai"]),
             }
@@ -156,7 +156,7 @@ def build_chart(inp: ChartInput) -> dict:
                 BRIGHTNESS_BOOK.get(sid, {}).get(b)
                 or BRIGHTNESS.get(s["saoDacTinh"])
                 or BRIGHTNESS_EXTRA.get(sid, {}).get(b)
-                or ("H" if sid in HAM_NGOAI_DAC else None)
+                or ("H" if sid in HAM_FALLBACK else None)
             )
             if brightness:
                 star["brightness"] = brightness
@@ -167,8 +167,8 @@ def build_chart(inp: ChartInput) -> dict:
         palaces.append(
             {
                 "branch": b,
-                "stem": _palace_stem(year_stem, cung),
-                "name": PALACE_NAMES[(cung - db.cungMenh) % 12],
+                "stem": _palace_stem(year_stem, palace_no),
+                "name": PALACE_NAMES[(palace_no - db.cungMenh) % 12],
                 "is_body": cell.cungThan,
                 "decade_start": cell.cungDaiHan,
                 "minor_limit_branch": slug(cell.cungTieuHan),
@@ -178,8 +178,8 @@ def build_chart(inp: ChartInput) -> dict:
         )
 
     # P8: sao lưu niên của năm xem
-    for sid, cung in _flowing_positions(view_year).items():
-        palaces[cung - 1]["stars"].append(
+    for sid, palace_no in _flowing_positions(view_year).items():
+        palaces[palace_no - 1]["stars"].append(
             {
                 "id": sid,
                 "kind": "minor",
@@ -209,13 +209,13 @@ def build_chart(inp: ChartInput) -> dict:
                 "year": f"{_stem(year_stem)}_{_branch(year_branch)}",
                 "month": f"{_stem(month_stem)}_{_branch(month_branch)}",
                 "day": f"{_stem(day_stem)}_{_branch(day_branch)}",
-                "hour": f"{_stem(hour_stem)}_{_branch(gio)}",
+                "hour": f"{_stem(hour_stem)}_{_branch(hour_no)}",
             },
             "yin_yang": f"{'duong' if year_yin_yang == 1 else 'am'}_{'nam' if gender_sign == 1 else 'nu'}",
             "nayin": _nayin(year_branch, year_stem),
             "cuc": {"id": CUC_ID[cuc["id"]], "number": cuc["cuc"]},
-            "life_ruler": MENH_CHU[year_branch - 1],
-            "body_ruler": THAN_CHU[year_branch - 1],
+            "life_ruler": LIFE_RULER[year_branch - 1],
+            "body_ruler": BODY_RULER[year_branch - 1],
             "life_branch": _branch(db.cungMenh),
             "body_branch": _branch(db.cungThan),
             # P5: thuận lý khi âm dương năm sinh trùng âm dương cung Mệnh

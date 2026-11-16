@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { PalaceCell, type PalaceState } from "@/components/chart/palace-cell";
 import { CenterBoard } from "@/components/chart/center-board";
 import { SealBadge } from "@/components/ornaments/seal-badge";
-import { hanInfo, luuNguyet, luuTuHoa, tamPhuong } from "@/lib/chart/facts";
+import { periodInfo, monthlyByBranch, yearlyTransformations, trineOf } from "@/lib/chart/facts";
 import type { Branch, Chart } from "@/lib/chart/types";
 
 // Vị trí cố định của 12 địa chi trên lưới 4×4 (SPEC §3.3): [hàng, cột]
@@ -63,13 +63,13 @@ export function ChartBoard({
   const [showLines, setShowLines] = useState(true);
   const refs = useRef(new Map<Branch, HTMLButtonElement>());
 
-  const { tamHop, xung } = tamPhuong(selected);
-  const related = new Set<Branch>([...tamHop, xung]);
+  const { trine, opposite } = trineOf(selected);
+  const related = new Set<Branch>([...trine, opposite]);
   // Đại hạn đang chạy theo năm xem (tuổi âm)
-  const daiHanBranch = hanInfo(chart).daiHan?.branch;
+  const decadeBranch = periodInfo(chart).decade?.branch;
   // Tháng âm lịch và Lưu Tứ Hóa của năm xem theo cung (cùng quy ước engine facts.py)
-  const months = luuNguyet(chart);
-  const luuHoa = luuTuHoa(chart);
+  const months = monthlyByBranch(chart);
+  const yearlyByBranch = yearlyTransformations(chart);
 
   function onKeyDown(e: React.KeyboardEvent, from: Branch) {
     const move = MOVES[e.key];
@@ -121,7 +121,7 @@ export function ChartBoard({
 
           {showLines && (
             <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full text-gilt">
-              {[...tamHop, xung].map((b) => {
+              {[...trine, opposite].map((b) => {
                 const p = center(b);
                 return (
                   <line
@@ -132,13 +132,13 @@ export function ChartBoard({
                     y2={p.y}
                     stroke="currentColor"
                     strokeWidth={1.5}
-                    strokeDasharray={b === xung ? "6 5" : undefined}
+                    strokeDasharray={b === opposite ? "6 5" : undefined}
                     vectorEffect="non-scaling-stroke"
                   />
                 );
               })}
               <polygon
-                points={[selected, ...tamHop].map((b) => `${center(b).x},${center(b).y}`).join(" ")}
+                points={[selected, ...trine].map((b) => `${center(b).x},${center(b).y}`).join(" ")}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
@@ -160,9 +160,9 @@ export function ChartBoard({
                   }}
                   palace={p}
                   state={state}
-                  currentDaiHan={p.branch === daiHanBranch}
+                  currentDecade={p.branch === decadeBranch}
                   months={months[p.branch]}
-                  luuHoa={luuHoa[p.branch]?.map((h) => h.hoa)}
+                  yearlyTransformations={yearlyByBranch[p.branch]?.map((h) => h.label)}
                   tabIndex={p.branch === selected ? 0 : -1}
                   style={{ gridRow: r + 1, gridColumn: c + 1 }}
                   onClick={() => onSelect(p.branch)}

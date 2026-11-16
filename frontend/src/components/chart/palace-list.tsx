@@ -1,6 +1,6 @@
 import { PalacePanel } from "@/components/chart/palace-panel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { palacesFromMenh } from "@/lib/chart/facts";
+import { palacesFromLife } from "@/lib/chart/facts";
 import { BRANCH_LABEL, PALACE_LABEL, starLabel } from "@/lib/chart/labels";
 import type { KbMap } from "@/lib/chart/kb";
 import type { Branch, Chart, RuleMatch, ComboMatch } from "@/lib/chart/types";
@@ -25,7 +25,7 @@ export function PalaceList({
 }) {
   return (
     <Accordion type="single" collapsible value={selected} onValueChange={(v) => v && onSelect(v as Branch)}>
-      {palacesFromMenh(chart).map((p) => {
+      {palacesFromLife(chart).map((p) => {
         const majors = p.stars.filter((s) => s.kind === "main");
         return (
           <AccordionItem key={p.branch} value={p.branch}>

@@ -1,28 +1,28 @@
-import { BRANCH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, canChiLabel } from "@/lib/chart/labels";
+import { BRANCH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, stemBranchLabel } from "@/lib/chart/labels";
 import type { Chart } from "@/lib/chart/types";
 
 /** Ô 2×2 giữa bàn lá số (SPEC §3.3, DESIGN.md §7). */
 export function CenterBoard({ chart, name }: { chart: Chart; name: string }) {
-  const tb = chart.center;
+  const board = chart.center;
   const { input } = chart.meta;
-  const [y, m, d] = tb.solar.split("-");
-  const thanPalace = chart.palaces.find((p) => p.branch === tb.body_branch);
+  const [y, m, d] = board.solar.split("-");
+  const bodyPalace = chart.palaces.find((p) => p.branch === board.body_branch);
 
   const rows: [string, string][] = [
     ["Dương lịch", `${d}/${m}/${y}`],
-    ["Âm lịch", `${tb.lunar.d}/${tb.lunar.m}${tb.lunar.leap ? " (nhuận)" : ""}/${tb.lunar.y}`],
-    ["Năm", canChiLabel(tb.stem_branch.year)],
-    ["Tháng", canChiLabel(tb.stem_branch.month)],
-    ["Ngày", canChiLabel(tb.stem_branch.day)],
-    ["Giờ", `${canChiLabel(tb.stem_branch.hour)}${input.late_rat_hour ? " (Tý muộn)" : ""}`],
-    ["Âm Dương", MISC_LABEL[tb.yin_yang]],
-    ["Năm xem", String(tb.view_year)],
-    ["Bản mệnh", MISC_LABEL[tb.nayin]],
-    ["Cục", MISC_LABEL[tb.cuc.id]],
-    ["Mệnh chủ", STAR_LABEL[tb.life_ruler]],
-    ["Thân chủ", STAR_LABEL[tb.body_ruler]],
-    ["Thân cư", thanPalace ? `${PALACE_LABEL[thanPalace.name]} (${BRANCH_LABEL[tb.body_branch]})` : BRANCH_LABEL[tb.body_branch]],
-    ["Lý", MISC_LABEL[tb.yin_yang_harmony]],
+    ["Âm lịch", `${board.lunar.d}/${board.lunar.m}${board.lunar.leap ? " (nhuận)" : ""}/${board.lunar.y}`],
+    ["Năm", stemBranchLabel(board.stem_branch.year)],
+    ["Tháng", stemBranchLabel(board.stem_branch.month)],
+    ["Ngày", stemBranchLabel(board.stem_branch.day)],
+    ["Giờ", `${stemBranchLabel(board.stem_branch.hour)}${input.late_rat_hour ? " (Tý muộn)" : ""}`],
+    ["Âm Dương", MISC_LABEL[board.yin_yang]],
+    ["Năm xem", String(board.view_year)],
+    ["Bản mệnh", MISC_LABEL[board.nayin]],
+    ["Cục", MISC_LABEL[board.cuc.id]],
+    ["Mệnh chủ", STAR_LABEL[board.life_ruler]],
+    ["Thân chủ", STAR_LABEL[board.body_ruler]],
+    ["Thân cư", bodyPalace ? `${PALACE_LABEL[bodyPalace.name]} (${BRANCH_LABEL[board.body_branch]})` : BRANCH_LABEL[board.body_branch]],
+    ["Lý", MISC_LABEL[board.yin_yang_harmony]],
   ];
 
   return (

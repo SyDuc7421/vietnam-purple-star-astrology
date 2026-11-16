@@ -1,5 +1,5 @@
 // Key knowledge base cần cho một lá số (SPEC §7.1, cùng quy ước với engine/src/tuvi_engine/kb.py).
-import { hanInfo, tamPhuong } from "./facts";
+import { periodInfo, trineOf } from "./facts";
 import type { Branch, Brightness, Chart, RuleMatch, ComboMatch } from "./types";
 
 export type KbEntry = { key: string; version: number; status: string; sources: string[]; body: string };
@@ -14,13 +14,13 @@ export function starPalaceKeys(chart: Chart, branch: Branch) {
   const palace = chart.palaces.find((p) => p.branch === branch)!;
   const own = palace.stars.filter((s) => s.kind === "main" && !s.flowing);
   const borrowed = !own.length;
-  const source = borrowed ? chart.palaces.find((p) => p.branch === tamPhuong(branch).xung)! : palace;
+  const source = borrowed ? chart.palaces.find((p) => p.branch === trineOf(branch).opposite)! : palace;
   return source.stars
     .filter((s) => s.kind === "main" && !s.flowing && s.brightness)
     .map((s) => ({ star: s.id, key: `${s.id}.${palace.name}.${brightnessGroup(s.brightness)}`, borrowed }));
 }
 
-const HOA = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
+const TRANSFORMATION_IDS = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
 
 export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, combos: ComboMatch[] | null = null) {
   const keys = new Set<string>(["period.guide"]);
@@ -29,10 +29,10 @@ export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, combos: Com
     keys.add(`decade.${p.name}`);
     for (const { key } of starPalaceKeys(chart, p.branch)) keys.add(key);
     // Tứ Hóa theo cung
-    for (const s of p.stars) if (HOA.has(s.id) && !s.flowing) keys.add(`${s.id}.${p.name}`);
+    for (const s of p.stars) if (TRANSFORMATION_IDS.has(s.id) && !s.flowing) keys.add(`${s.id}.${p.name}`);
   }
-  const tieu = chart.palaces.find((p) => p.branch === hanInfo(chart).tieuHan.branch)!;
-  keys.add(`minor_limit.${tieu.name}`);
+  const minorLimitPalace = chart.palaces.find((p) => p.branch === periodInfo(chart).minorLimit.branch)!;
+  keys.add(`minor_limit.${minorLimitPalace.name}`);
   for (const m of matches ?? []) {
     keys.add(m.name_key);
     for (const e of m.effects) keys.add(e.note_key);

@@ -64,7 +64,7 @@ export type Paragraph = { heading: string; text: string; claims: Claim[] };
 export type VerseNote = { verse_id: string; explanation: string };
 export type SectionOutput = { section: string; paragraphs: Paragraph[]; co_thu: VerseNote[]; summary_one_line: string };
 // Mục "Cổ thư luận" gửi cho client: câu phú lấy từ KB, lời giải từ model (hoặc gloss khi fallback)
-export type CoThu = Omit<Verse, "gloss"> & { explanation: string };
+export type VerseEntry = Omit<Verse, "gloss"> & { explanation: string };
 
 // ai: model sinh và qua validator · fallback: ghép từ KB (không có key, lỗi, hoặc validator trượt)
 export type OutputSource = "ai" | "cache" | "fallback";
@@ -74,5 +74,5 @@ export type InterpretEvent =
   | { event: "section_start"; data: { section: SectionId } }
   | { event: "validating"; data: { attempt: number; errors: string[] } }
   | { event: "paragraph"; data: { index: number; paragraph: Paragraph } }
-  | { event: "section_done"; data: { section: SectionId; summary_one_line: string; co_thu: CoThu[]; source: OutputSource } }
+  | { event: "section_done"; data: { section: SectionId; summary_one_line: string; co_thu: VerseEntry[]; source: OutputSource } }
   | { event: "error"; data: { code: string; message: string } };

@@ -8,21 +8,21 @@ Id: f.<cung>.<sao>[.flowing] · f.<cung>.trine · f.<cung>.malefic_convergence �
 Fact hạn mang sẵn lớp đối chiếu với lá số gốc để luận hạn theo thứ tự gốc → đại hạn → tiểu hạn: tam phương của cung hạn
 (tên cung gốc), `coincides` (hạn rơi vào cung Mệnh/Thân), Tuần Triệt tại cung hạn (`voids`), `phase` đầu/giữa/cuối đại hạn,
 `coincides_decade` (tiểu hạn đồng cung hay trong tam phương đại hạn), Lưu Thái Tuế (`yearly_thai_tue`). Lưu Tứ Hóa an theo can năm xem
-(bảng TU_HOA), chỉ là fact, không thêm sao vào Chart. Lưu nguyệt: tháng Giêng tại lưu Đẩu Quân (từ Thái Tuế năm xem
+(bảng TRANSFORMATION_BY_STEM), chỉ là fact, không thêm sao vào Chart. Lưu nguyệt: tháng Giêng tại lưu Đẩu Quân (từ Thái Tuế năm xem
 đếm nghịch tới tháng sinh rồi thuận tới giờ sinh, cùng công thức Đẩu Quân gốc), các tháng sau đếm thuận (docs/decisions/010).
 """
 
 from tuvi_engine.chart import BRANCHES
-from tuvi_engine.stars import TU_HOA
+from tuvi_engine.stars import TRANSFORMATION_BY_STEM
 
-SAT_TINH = ("kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh")
-HOA = {"hoa_loc": "loc", "hoa_quyen": "quyen", "hoa_khoa": "khoa", "hoa_ky": "ky"}
+MALEFIC_STARS = ("kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh")
+TRANSFORMATION_SUFFIX = {"hoa_loc": "loc", "hoa_quyen": "quyen", "hoa_khoa": "khoa", "hoa_ky": "ky"}
 # Nhóm phụ tinh để luận tác động lên chính tinh (fact star_in_palace.group); sao không có trong bảng → "other"
 STAR_GROUP = {
     **dict.fromkeys(("ta_phu", "huu_bat", "van_xuong", "van_khuc", "thien_khoi", "thien_viet"), "six_auspicious"),
-    **dict.fromkeys(SAT_TINH, "six_malefic"),
+    **dict.fromkeys(MALEFIC_STARS, "six_malefic"),
     **dict.fromkeys(("loc_ton", "thien_ma"), "loc_ma"),
-    **dict.fromkeys(HOA, "transformation"),
+    **dict.fromkeys(TRANSFORMATION_SUFFIX, "transformation"),
     **dict.fromkeys(("dao_hoa", "hong_loan", "thien_hy", "thien_dieu"), "romance"),
     **dict.fromkeys(
         ("thien_hinh", "thien_khoc", "thien_hu", "dai_hao", "tieu_hao", "tang_mon", "bach_ho", "kiep_sat",
@@ -37,7 +37,7 @@ STAR_GROUP = {
     ),
 }
 # Cặp sao giáp cung (mỗi bên một sao)
-GIAP_PAIRS = {
+FLANK_PAIRS = {
     "ta_huu": ("ta_phu", "huu_bat"),
     "xuong_khuc": ("van_xuong", "van_khuc"),
     "khoi_viet": ("thien_khoi", "thien_viet"),
@@ -67,7 +67,7 @@ def trine_branches(branch: str) -> tuple[str, str, str]:
 
 def build_facts(chart: dict) -> dict:
     by_branch = {p["branch"]: p for p in chart["palaces"]}
-    tb = chart["center"]
+    center = chart["center"]
     facts: list[dict] = []
 
     def ref(b: str) -> dict:
@@ -92,16 +92,16 @@ def build_facts(chart: dict) -> dict:
                 }
             )
 
-        th1, th2, xung = trine_branches(b)
-        group = (b, th1, th2, xung)
+        trine_1, trine_2, opposite = trine_branches(b)
+        group = (b, trine_1, trine_2, opposite)
         facts.append(
             {
                 "id": f"f.{name}.trine",
                 "type": "trine",
                 "palace": name,
                 "branch": b,
-                "trine_palaces": [ref(th1), ref(th2)],
-                "opposite": ref(xung),
+                "trine_palaces": [ref(trine_1), ref(trine_2)],
+                "opposite": ref(opposite),
                 "stars": [sid for g in group for sid in natal(by_branch[g])],
             }
         )
@@ -113,7 +113,7 @@ def build_facts(chart: dict) -> dict:
                 "palace": name,
                 "branch": b,
                 "stars": [
-                    {"star": sid, **ref(g)} for g in group for sid in natal(by_branch[g]) if sid in SAT_TINH
+                    {"star": sid, **ref(g)} for g in group for sid in natal(by_branch[g]) if sid in MALEFIC_STARS
                 ],
             }
         )
@@ -128,20 +128,20 @@ def build_facts(chart: dict) -> dict:
                 "left": {**ref(shift(b, -1)), "stars": left},
                 "right": {**ref(shift(b, 1)), "stars": right},
                 "pairs": [
-                    k for k, (a, c) in GIAP_PAIRS.items() if (a in left and c in right) or (c in left and a in right)
+                    k for k, (a, c) in FLANK_PAIRS.items() if (a in left and c in right) or (c in left and a in right)
                 ],
             }
         )
 
         if not any(s["kind"] == "main" for s in p["stars"]):
-            borrowed = by_branch[xung]
+            borrowed = by_branch[opposite]
             facts.append(
                 {
                     "id": f"f.{name}.no_main_star",
                     "type": "no_main_star",
                     "palace": name,
                     "branch": b,
-                    "borrowed_from": ref(xung),
+                    "borrowed_from": ref(opposite),
                     "stars": [s["id"] for s in borrowed["stars"] if s["kind"] == "main"],
                 }
             )
@@ -158,7 +158,7 @@ def build_facts(chart: dict) -> dict:
                     out.setdefault(grp, []).append(st["id"])
             return out
 
-        host = p if any(s["kind"] == "main" for s in p["stars"]) else by_branch[xung]
+        host = p if any(s["kind"] == "main" for s in p["stars"]) else by_branch[opposite]
         facts.append(
             {
                 "id": f"f.{name}.minor_stars",
@@ -171,22 +171,22 @@ def build_facts(chart: dict) -> dict:
                     if s["kind"] == "main" and not s.get("flowing")
                 ],
                 "same_palace": minor([b], True),
-                "opposite": minor([xung], False),
-                "trine_palaces": minor([th1, th2], False),
+                "opposite": minor([opposite], False),
+                "trine_palaces": minor([trine_1, trine_2], False),
                 "flank": minor([shift(b, -1), shift(b, 1)], False),
             }
         )
 
         for kind in ("tuan", "triet"):
-            if b in tb[kind]:
+            if b in center[kind]:
                 facts.append({"id": f"f.{name}.{kind}", "type": "voids", "palace": name, "branch": b, "kind": kind})
 
     for p in chart["palaces"]:
         for s in p["stars"]:
-            if s["id"] in HOA and not s.get("flowing"):
+            if s["id"] in TRANSFORMATION_SUFFIX and not s.get("flowing"):
                 facts.append(
                     {
-                        "id": f"f.transformation.{HOA[s['id']]}",
+                        "id": f"f.transformation.{TRANSFORMATION_SUFFIX[s['id']]}",
                         "type": "transformation",
                         "transformation": s["id"],
                         "host_star": s.get("transforms"),
@@ -195,16 +195,16 @@ def build_facts(chart: dict) -> dict:
                 )
 
     # Hạn tại năm xem: tuổi âm = năm xem − năm âm sinh + 1
-    age = tb["view_year"] - tb["lunar"]["y"] + 1
+    age = center["view_year"] - center["lunar"]["y"] + 1
 
     def period_overlay(b: str) -> dict:
-        th1, th2, xung = trine_branches(b)
+        trine_1, trine_2, opposite = trine_branches(b)
         return {
             **ref(b),
-            "trine_palaces": [ref(th1), ref(th2)],
-            "opposite": ref(xung),
-            "coincides": [k for k, cb in (("menh", tb["life_branch"]), ("than", tb["body_branch"])) if cb == b],
-            "voids": [k for k in ("tuan", "triet") if b in tb[k]],
+            "trine_palaces": [ref(trine_1), ref(trine_2)],
+            "opposite": ref(opposite),
+            "coincides": [k for k, cb in (("menh", center["life_branch"]), ("than", center["body_branch"])) if cb == b],
+            "voids": [k for k in ("tuan", "triet") if b in center[k]],
         }
 
     decade = next((p for p in chart["palaces"] if p["decade_start"] <= age <= p["decade_start"] + 9), None)
@@ -232,7 +232,7 @@ def build_facts(chart: dict) -> dict:
                 **period_overlay(decade["branch"]),
             }
         )
-    year_branch = BRANCHES[(tb["view_year"] + 8) % 12]
+    year_branch = BRANCHES[(center["view_year"] + 8) % 12]
     minor_limit = next(p for p in chart["palaces"] if p["minor_limit_branch"] == year_branch)
     coincides_decade = None
     if decade:
@@ -253,25 +253,25 @@ def build_facts(chart: dict) -> dict:
     )
 
     # Lưu Tứ Hóa theo can năm xem; cung = cung sao gốc đang đóng. natal_transformations: Hóa gốc đã có trên sao đó (Lộc Kỵ gặp nhau…)
-    can = (tb["view_year"] + 6) % 10 + 1
+    stem_no = (center["view_year"] + 6) % 10 + 1
     where = {s["id"]: p for p in chart["palaces"] for s in p["stars"] if not s.get("flowing")}
-    for hoa, star in zip(HOA, TU_HOA[can]):
+    for transformation, star in zip(TRANSFORMATION_SUFFIX, TRANSFORMATION_BY_STEM[stem_no]):
         p = where[star]
         facts.append(
             {
-                "id": f"f.period.yearly_transformation.{HOA[hoa]}",
+                "id": f"f.period.yearly_transformation.{TRANSFORMATION_SUFFIX[transformation]}",
                 "type": "yearly_transformation",
-                "transformation": hoa,
+                "transformation": transformation,
                 "host_star": star,
-                "natal_transformations": [s["id"] for s in p["stars"] if s["id"] in HOA and s.get("transforms") == star],
+                "natal_transformations": [s["id"] for s in p["stars"] if s["id"] in TRANSFORMATION_SUFFIX and s.get("transforms") == star],
                 **ref(p["branch"]),
             }
         )
 
     # Lưu nguyệt (docs/decisions/010): tháng Giêng = lưu Đẩu Quân = Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0)
-    start = shift(year_branch, chart["meta"]["input"]["hour"] - (tb["lunar"]["m"] - 1))
+    start = shift(year_branch, chart["meta"]["input"]["hour"] - (center["lunar"]["m"] - 1))
     for k in range(1, 13):
         facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, **ref(shift(start, k - 1))})
 
-    facts.append({"id": "f.body_palace", "type": "body_palace", **ref(tb["body_branch"])})
+    facts.append({"id": "f.body_palace", "type": "body_palace", **ref(center["body_branch"])})
     return {"facts": facts}

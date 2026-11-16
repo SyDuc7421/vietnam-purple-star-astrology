@@ -3,9 +3,9 @@ import { StarName } from "@/components/chart/palace-cell";
 import { KbBody } from "@/components/chart/kb-body";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
-import { hanInfo, palaceFacts } from "@/lib/chart/facts";
+import { periodInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
-import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel, comboTitle } from "@/lib/chart/labels";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, patternLabel, patternNoteLabel, starLabel, comboTitle } from "@/lib/chart/labels";
 import type { Branch, Chart, RuleMatch, Star, ComboMatch } from "@/lib/chart/types";
 import type { SectionId } from "@/lib/interpret/types";
 
@@ -31,16 +31,16 @@ function StarList({ stars, empty = "Không có" }: { stars: Star[]; empty?: stri
 
 const Pending = ({ children }: { children: React.ReactNode }) => <p className="text-ui text-ink-soft italic">{children}</p>;
 
-function CachCucList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }) {
+function PatternList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }) {
   return (
     <ul className="space-y-4">
       {matches.map((m) => (
         <li key={m.rule_id} className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-medium">{cachLabel(m.rule_id)}</span>
+            <span className="font-medium">{patternLabel(m.rule_id)}</span>
             {m.effects.map((e) => (
               <Badge key={e.note_key} variant={e.effect === "raise" ? "secondary" : "outline"}>
-                {e.effect === "raise" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
+                {e.effect === "raise" ? "▲" : "▼"} {patternNoteLabel(e.note_key)}
               </Badge>
             ))}
             {m.status === "draft" && <span className="text-caption text-ink-soft">(định nghĩa nháp)</span>}
@@ -54,7 +54,7 @@ function CachCucList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }
 }
 
 // So đại hạn của cung với tuổi âm ở năm xem
-function daiHanStatus(age: number, [from, to]: [number, number]) {
+function decadeStatus(age: number, [from, to]: [number, number]) {
   if (age < from) return " (chưa tới)";
   if (age > to) return " (đã qua)";
   return ` (đang chạy, ${age} tuổi)`;
@@ -95,8 +95,8 @@ export function PalacePanel({
             {palace.is_body && <Badge variant="outline">Thân cư</Badge>}
           </div>
           <p className="text-ink-soft">
-            {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
-            {daiHanStatus(hanInfo(chart).age, f.daiHan)} · Tiểu hạn {BRANCH_LABEL[palace.minor_limit_branch]}
+            {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.decade[0]}–{f.decade[1]} tuổi
+            {decadeStatus(periodInfo(chart).age, f.decade)} · Tiểu hạn {BRANCH_LABEL[palace.minor_limit_branch]}
           </p>
         </header>
       )}
@@ -115,8 +115,8 @@ export function PalacePanel({
           </ul>
         ) : (
           <p>
-            Vô Chính Diệu. Mượn chính tinh cung xung chiếu ({BRANCH_LABEL[f.vcd!.from]}):{" "}
-            <StarList stars={f.vcd!.stars} empty="cũng không có chính tinh" />
+            Vô Chính Diệu. Mượn chính tinh cung xung chiếu ({BRANCH_LABEL[f.noMainStar!.from]}):{" "}
+            <StarList stars={f.noMainStar!.stars} empty="cũng không có chính tinh" />
           </p>
         )}
       </Section>
@@ -146,12 +146,12 @@ export function PalacePanel({
         <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
           <dt className="text-ink-soft">Tứ Hóa</dt>
           <dd>
-            <StarList stars={f.tuHoa} />
+            <StarList stars={f.transformations} />
           </dd>
           <dt className="text-ink-soft">Tuần / Triệt</dt>
           <dd className="flex gap-2">
-            {f.tuanTriet.length ? (
-              f.tuanTriet.map((t) => (
+            {f.voids.length ? (
+              f.voids.map((t) => (
                 <SealBadge key={t} className="text-sm">
                   {t === "tuan" ? "Tuần" : "Triệt"}
                 </SealBadge>
@@ -161,7 +161,7 @@ export function PalacePanel({
             )}
           </dd>
         </dl>
-        {f.tuHoa.map((s) => {
+        {f.transformations.map((s) => {
           const entry = kb?.[`${s.id}.${palace.name}`];
           return entry && <KbBody key={s.id} body={entry.body} className="text-ui" />;
         })}
@@ -169,7 +169,7 @@ export function PalacePanel({
 
       <Section title="Tam phương tứ chính">
         <ul className="space-y-1">
-          {f.tamPhuong.map(({ role, palace: p }) => {
+          {f.trinePalaces.map(({ role, palace: p }) => {
             const majors = p.stars.filter((s) => s.kind === "main");
             return (
               <li key={p.branch}>
@@ -193,28 +193,28 @@ export function PalacePanel({
         </ul>
         <p className="text-caption text-ink-soft">
           Sát tinh hội chiếu:{" "}
-          {f.satHoi.length
-            ? f.satHoi.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
+          {f.maleficConvergence.length
+            ? f.maleficConvergence.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
             : "không có"}
         </p>
       </Section>
 
       <Section title="Vận hạn">
         {(() => {
-          const han = hanInfo(chart);
-          const current = han.daiHan?.branch === palace.branch;
-          const tieu = han.tieuHan.branch === palace.branch;
-          const dai = kb?.[`decade.${palace.name}`];
-          const tieuEntry = kb?.[`minor_limit.${palace.name}`];
+          const period = periodInfo(chart);
+          const current = period.decade?.branch === palace.branch;
+          const isMinorLimit = period.minorLimit.branch === palace.branch;
+          const decadeEntry = kb?.[`decade.${palace.name}`];
+          const minorLimitEntry = kb?.[`minor_limit.${palace.name}`];
           return (
             <div className="space-y-3">
               <p className="font-medium">
-                Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
-                {current && <Badge className="ml-2">Đang chạy · {han.age} tuổi</Badge>}
-                {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.center.view_year}</Badge>}
+                Đại hạn {f.decade[0]}–{f.decade[1]} tuổi
+                {current && <Badge className="ml-2">Đang chạy · {period.age} tuổi</Badge>}
+                {isMinorLimit && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.center.view_year}</Badge>}
               </p>
-              {dai && <KbBody body={dai.body} className="text-ui" />}
-              {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}
+              {decadeEntry && <KbBody body={decadeEntry.body} className="text-ui" />}
+              {isMinorLimit && minorLimitEntry && <KbBody body={minorLimitEntry.body} className="text-ui" />}
               {kb?.["period.guide"] && (
                 <details className="text-ui">
                   <summary className="cursor-pointer text-ink-soft">Cách luận hạn</summary>
@@ -232,7 +232,7 @@ export function PalacePanel({
         ) : (
           (() => {
             const here = matches.filter((m) => m.branch === palace.branch);
-            return here.length ? <CachCucList matches={here} kb={kb} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
+            return here.length ? <PatternList matches={here} kb={kb} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
           })()
         )}
       </Section>

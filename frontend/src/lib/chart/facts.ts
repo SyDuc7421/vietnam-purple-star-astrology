@@ -3,20 +3,20 @@ import { BRANCHES, STEMS, type Branch, type Chart, type Palace, type Star } from
 // Dữ kiện của một cung, tính từ Chart JSON để hiển thị panel (SPEC §3.4).
 // Bản tạm phía client; sau này lấy từ FactSheet của engine (SPEC §6.1).
 
-const SAT_TINH = new Set(["kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh"]);
-const TU_HOA = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
+const MALEFIC_STARS = new Set(["kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh"]);
+const TRANSFORMATION_STARS = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
 
 export const shiftBranch = (b: Branch, n: number) => BRANCHES[(BRANCHES.indexOf(b) + n + 12) % 12];
 
 // Tam hợp (±4) + xung chiếu (+6)
-export function tamPhuong(b: Branch) {
-  return { tamHop: [shiftBranch(b, 4), shiftBranch(b, 8)] as [Branch, Branch], xung: shiftBranch(b, 6) };
+export function trineOf(b: Branch) {
+  return { trine: [shiftBranch(b, 4), shiftBranch(b, 8)] as [Branch, Branch], opposite: shiftBranch(b, 6) };
 }
 
 const palaceAt = (chart: Chart, b: Branch) => chart.palaces.find((p) => p.branch === b)!;
 
 // Thứ tự 12 cung bắt đầu từ Mệnh, đi thuận địa chi
-export function palacesFromMenh(chart: Chart) {
+export function palacesFromLife(chart: Chart) {
   return BRANCHES.map((_, i) => palaceAt(chart, shiftBranch(chart.center.life_branch, i)));
 }
 
@@ -26,12 +26,12 @@ export type PalaceFacts = {
   good: Star[];
   bad: Star[];
   flowing: Star[];
-  tuHoa: Star[];
-  vcd: { from: Branch; stars: Star[] } | null;
-  tuanTriet: ("tuan" | "triet")[];
-  tamPhuong: { role: "trine" | "opposite"; palace: Palace }[];
-  satHoi: { star: Star; branch: Branch }[];
-  daiHan: [number, number];
+  transformations: Star[];
+  noMainStar: { from: Branch; stars: Star[] } | null;
+  voids: ("tuan" | "triet")[];
+  trinePalaces: { role: "trine" | "opposite"; palace: Palace }[];
+  maleficConvergence: { star: Star; branch: Branch }[];
+  decade: [number, number];
 };
 
 export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
@@ -40,12 +40,12 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
   const majors = natal.filter((s) => s.kind === "main");
   const minors = natal.filter((s) => s.kind === "minor");
 
-  const { tamHop, xung } = tamPhuong(branch);
-  const xungPalace = palaceAt(chart, xung);
+  const { trine, opposite } = trineOf(branch);
+  const oppositePalace = palaceAt(chart, opposite);
 
-  const tuanTriet: PalaceFacts["tuanTriet"] = [];
-  if (chart.center.tuan.includes(branch)) tuanTriet.push("tuan");
-  if (chart.center.triet.includes(branch)) tuanTriet.push("triet");
+  const voids: PalaceFacts["voids"] = [];
+  if (chart.center.tuan.includes(branch)) voids.push("tuan");
+  if (chart.center.triet.includes(branch)) voids.push("triet");
 
   return {
     palace,
@@ -53,58 +53,58 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
     good: minors.filter((s) => s.polarity !== "bad"),
     bad: minors.filter((s) => s.polarity === "bad"),
     flowing: palace.stars.filter((s) => s.flowing),
-    tuHoa: minors.filter((s) => TU_HOA.has(s.id)),
-    vcd: majors.length ? null : { from: xung, stars: xungPalace.stars.filter((s) => s.kind === "main") },
-    tuanTriet,
-    tamPhuong: [
-      ...tamHop.map((b) => ({ role: "trine" as const, palace: palaceAt(chart, b) })),
-      { role: "opposite" as const, palace: xungPalace },
+    transformations: minors.filter((s) => TRANSFORMATION_STARS.has(s.id)),
+    noMainStar: majors.length ? null : { from: opposite, stars: oppositePalace.stars.filter((s) => s.kind === "main") },
+    voids,
+    trinePalaces: [
+      ...trine.map((b) => ({ role: "trine" as const, palace: palaceAt(chart, b) })),
+      { role: "opposite" as const, palace: oppositePalace },
     ],
-    satHoi: [branch, ...tamHop, xung].flatMap((b) =>
+    maleficConvergence: [branch, ...trine, opposite].flatMap((b) =>
       palaceAt(chart, b)
-        .stars.filter((s) => !s.flowing && SAT_TINH.has(s.id))
+        .stars.filter((s) => !s.flowing && MALEFIC_STARS.has(s.id))
         .map((star) => ({ star, branch: b }))
     ),
-    daiHan: [palace.decade_start, palace.decade_start + 9],
+    decade: [palace.decade_start, palace.decade_start + 9],
   };
 }
 
 // Tóm tắt nhanh đầu trang /chart (SPEC §2), không gọi AI
 export function quickSummary(chart: Chart) {
-  const tb = chart.center;
-  const menh = palaceAt(chart, tb.life_branch);
+  const board = chart.center;
+  const lifePalace = palaceAt(chart, board.life_branch);
   return {
-    menh: { branch: menh.branch, stem: menh.stem, majors: menh.stars.filter((s) => s.kind === "main" && !s.flowing) },
-    than: { branch: tb.body_branch, palace: palaceAt(chart, tb.body_branch).name },
-    cuc: tb.cuc.id,
-    banMenh: tb.nayin,
-    menhChu: tb.life_ruler,
-    thanChu: tb.body_ruler,
-    amDuong: tb.yin_yang,
-    thuanNghich: tb.yin_yang_harmony,
+    life: { branch: lifePalace.branch, stem: lifePalace.stem, majors: lifePalace.stars.filter((s) => s.kind === "main" && !s.flowing) },
+    body: { branch: board.body_branch, palace: palaceAt(chart, board.body_branch).name },
+    cuc: board.cuc.id,
+    nayin: board.nayin,
+    lifeRuler: board.life_ruler,
+    bodyRuler: board.body_ruler,
+    yinYang: board.yin_yang,
+    yinYangHarmony: board.yin_yang_harmony,
   };
 }
 
 // Hạn tại năm xem (cùng quy ước với engine facts.py): tuổi âm = năm xem − năm âm sinh + 1
-export function hanInfo(chart: Chart) {
-  const tb = chart.center;
-  const age = tb.view_year - tb.lunar.y + 1;
-  const dai = chart.palaces.find((p) => p.decade_start <= age && age <= p.decade_start + 9);
-  const yearBranch = BRANCHES[(tb.view_year + 8) % 12];
-  const tieu = chart.palaces.find((p) => p.minor_limit_branch === yearBranch)!;
+export function periodInfo(chart: Chart) {
+  const board = chart.center;
+  const age = board.view_year - board.lunar.y + 1;
+  const decadePalace = chart.palaces.find((p) => p.decade_start <= age && age <= p.decade_start + 9);
+  const yearBranch = BRANCHES[(board.view_year + 8) % 12];
+  const minorLimitPalace = chart.palaces.find((p) => p.minor_limit_branch === yearBranch)!;
   return {
     age,
-    daiHan: dai ? { branch: dai.branch, range: [dai.decade_start, dai.decade_start + 9] as [number, number] } : null,
-    tieuHan: { branch: tieu.branch, yearBranch },
+    decade: decadePalace ? { branch: decadePalace.branch, range: [decadePalace.decade_start, decadePalace.decade_start + 9] as [number, number] } : null,
+    minorLimit: { branch: minorLimitPalace.branch, yearBranch },
   };
 }
 
 // Lưu nguyệt (cùng quy ước engine facts.py, docs/decisions/010): tháng Giêng tại lưu Đẩu Quân =
 // Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0); các tháng sau đếm thuận. → cung nào có những tháng nào
-export function luuNguyet(chart: Chart): Partial<Record<Branch, number[]>> {
-  const tb = chart.center;
-  const yearBranch = BRANCHES[(tb.view_year + 8) % 12];
-  const start = shiftBranch(yearBranch, chart.meta.input.hour - (tb.lunar.m - 1));
+export function monthlyByBranch(chart: Chart): Partial<Record<Branch, number[]>> {
+  const board = chart.center;
+  const yearBranch = BRANCHES[(board.view_year + 8) % 12];
+  const start = shiftBranch(yearBranch, chart.meta.input.hour - (board.lunar.m - 1));
   const out: Partial<Record<Branch, number[]>> = {};
   for (let k = 1; k <= 12; k++) {
     const b = shiftBranch(start, k - 1);
@@ -113,8 +113,8 @@ export function luuNguyet(chart: Chart): Partial<Record<Branch, number[]>> {
   return out;
 }
 
-// Bảng Tứ Hóa theo can (cùng engine stars.TU_HOA): Lộc, Quyền, Khoa, Kỵ
-const TU_HOA_BY_STEM: Record<(typeof STEMS)[number], [string, string, string, string]> = {
+// Bảng Tứ Hóa theo can (cùng engine stars.TRANSFORMATION_STARS): Lộc, Quyền, Khoa, Kỵ
+const TRANSFORMATION_BY_STEM: Record<(typeof STEMS)[number], [string, string, string, string]> = {
   giap: ["liem_trinh", "pha_quan", "vu_khuc", "thai_duong"],
   at: ["thien_co", "thien_luong", "tu_vi", "thai_am"],
   binh: ["thien_dong", "thien_co", "van_xuong", "liem_trinh"],
@@ -126,15 +126,15 @@ const TU_HOA_BY_STEM: Record<(typeof STEMS)[number], [string, string, string, st
   nham: ["thien_luong", "tu_vi", "ta_phu", "vu_khuc"],
   quy: ["pha_quan", "cu_mon", "thai_am", "tham_lang"],
 };
-export const LUU_HOA_LABEL = ["Lưu Lộc", "Lưu Quyền", "Lưu Khoa", "Lưu Kỵ"] as const;
+export const YEARLY_TRANSFORMATION_LABEL = ["Lưu Lộc", "Lưu Quyền", "Lưu Khoa", "Lưu Kỵ"] as const;
 
 // Lưu Tứ Hóa của năm xem (cùng engine facts.py f.period.yearly_transformation.*): cung của sao gốc được hóa → nhãn
-export function luuTuHoa(chart: Chart): Partial<Record<Branch, { hoa: string; star: string }[]>> {
+export function yearlyTransformations(chart: Chart): Partial<Record<Branch, { label: string; star: string }[]>> {
   const stem = STEMS[(chart.center.view_year + 6) % 10];
-  const out: Partial<Record<Branch, { hoa: string; star: string }[]>> = {};
-  TU_HOA_BY_STEM[stem].forEach((star, i) => {
+  const out: Partial<Record<Branch, { label: string; star: string }[]>> = {};
+  TRANSFORMATION_BY_STEM[stem].forEach((star, i) => {
     const p = chart.palaces.find((p) => p.stars.some((s) => s.id === star && !s.flowing));
-    if (p) (out[p.branch] ??= []).push({ hoa: LUU_HOA_LABEL[i], star });
+    if (p) (out[p.branch] ??= []).push({ label: YEARLY_TRANSFORMATION_LABEL[i], star });
   });
   return out;
 }

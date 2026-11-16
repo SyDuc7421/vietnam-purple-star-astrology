@@ -62,7 +62,7 @@ const good: SectionOutput = {
   ],
   summary_one_line: "Đa tài, năng động.",
 };
-const withCoThu = (co_thu: SectionOutput["co_thu"]): SectionOutput => ({ ...good, co_thu });
+const withVerseEntries = (co_thu: SectionOutput["co_thu"]): SectionOutput => ({ ...good, co_thu });
 
 const withText = (text: string, claims = good.paragraphs[0].claims): SectionOutput => ({ ...good, paragraphs: [{ heading: "", text, claims }] });
 
@@ -117,17 +117,17 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Tháng 13 nên đi xa."), ctx)[0]).toMatch(/tháng 13/);
     expect(validateOutput(withText("Tháng 7 nên giữ tiền."), ctx)).toEqual([]);
     expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), ctx)[0]).toMatch(/Lưu Hóa Kỵ/);
-    const luu = { ...ctx, facts: [...ctx.facts, { id: "f.period.yearly_transformation.ky", type: "yearly_transformation", transformation: "hoa_ky", host_star: "liem_trinh", palace: "phu_the" }] };
-    expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), luu)).toEqual([]);
+    const yearlyCtx = { ...ctx, facts: [...ctx.facts, { id: "f.period.yearly_transformation.ky", type: "yearly_transformation", transformation: "hoa_ky", host_star: "liem_trinh", palace: "phu_the" }] };
+    expect(validateOutput(withText("Năm nay Lưu Hóa Kỵ vào Phu Thê."), yearlyCtx)).toEqual([]);
   });
 
   it("lưu nguyệt đủ 12 tháng, hỏi đáp mở bằng Trả lời", () => {
     const month = (k: number) => ({ heading: `Tháng ${k}`, text: "Giữ sức.", claims: [] });
-    const nguyet = { ...ctx, section: "monthly" as const, verses: [] };
+    const monthlyCtx = { ...ctx, section: "monthly" as const, verses: [] };
     const twelve = { ...good, section: "monthly", co_thu: [], paragraphs: [{ heading: "Bối cảnh", text: "Ổn.", claims: [] }, ...Array.from({ length: 12 }, (_, i) => month(i + 1))] };
-    expect(validateOutput(twelve, nguyet)).toEqual([]);
+    expect(validateOutput(twelve, monthlyCtx)).toEqual([]);
     const missing = { ...twelve, paragraphs: twelve.paragraphs.filter((p) => p.heading !== "Tháng 5").concat(month(3)) };
-    expect(validateOutput(missing, nguyet)).toEqual(['heading "Tháng 3" bị lặp', 'thiếu đoạn "Tháng 5"']);
+    expect(validateOutput(missing, monthlyCtx)).toEqual(['heading "Tháng 3" bị lặp', 'thiếu đoạn "Tháng 5"']);
     const hoi = { ...ctx, section: "ask" as const, verses: [] };
     expect(validateOutput({ ...good, section: "ask", co_thu: [] }, hoi)).toEqual(['đoạn đầu phải có heading "Trả lời"']);
     expect(validateOutput({ ...good, section: "ask", co_thu: [], paragraphs: [{ ...good.paragraphs[0], heading: "Trả lời" }] }, hoi)).toEqual([]);
@@ -142,8 +142,8 @@ describe("validateOutput", () => {
   });
 
   it("sao trong malefic_convergence ({star, palace}) được tính là có trong dữ kiện", () => {
-    const withSat = { ...ctx, facts: [...ctx.facts, { id: "f.menh.malefic_convergence", type: "malefic_convergence", stars: [{ star: "kinh_duong", palace: "tai_bach" }] }] };
-    expect(validateOutput(withText("Kình Dương hội chiếu."), withSat)).toEqual([]);
+    const withMalefic = { ...ctx, facts: [...ctx.facts, { id: "f.menh.malefic_convergence", type: "malefic_convergence", stars: [{ star: "kinh_duong", palace: "tai_bach" }] }] };
+    expect(validateOutput(withText("Kình Dương hội chiếu."), withMalefic)).toEqual([]);
   });
 
   it("lộ mã đắc tính hoặc nói về dữ liệu đầu vào", () => {
@@ -154,16 +154,16 @@ describe("validateOutput", () => {
   });
 
   it("cổ thư luận: câu phú phải có trong danh sách, không trùng, có câu khớp thì phải chọn", () => {
-    expect(validateOutput(withCoThu([]), ctx)[0]).toMatch(/chưa chọn câu phú/);
-    expect(validateOutput(withCoThu([{ verse_id: "bia", explanation: "Câu phú bịa." }]), ctx)[0]).toMatch(/verse_id "bia"/);
-    expect(validateOutput(withCoThu([good.co_thu[0], good.co_thu[0]]), ctx)[0]).toMatch(/trùng/);
-    expect(validateOutput(withCoThu([]), { ...ctx, verses: [] })).toEqual([]);
+    expect(validateOutput(withVerseEntries([]), ctx)[0]).toMatch(/chưa chọn câu phú/);
+    expect(validateOutput(withVerseEntries([{ verse_id: "bia", explanation: "Câu phú bịa." }]), ctx)[0]).toMatch(/verse_id "bia"/);
+    expect(validateOutput(withVerseEntries([good.co_thu[0], good.co_thu[0]]), ctx)[0]).toMatch(/trùng/);
+    expect(validateOutput(withVerseEntries([]), { ...ctx, verses: [] })).toEqual([]);
   });
 
   it("lời giải câu phú được nhắc sao trong câu phú, đoạn luận thì không; vẫn qua blocklist", () => {
     expect(validateOutput(good, ctx)).toEqual([]);
     expect(validateOutput(withText("Mệnh gặp Hỏa Tinh."), ctx)[0]).toMatch(/Hỏa Tinh/);
-    const bad = withCoThu([{ verse_id: "tham_hoa_linh_tu_mo", explanation: "Gặp Hỏa Tinh thì dễ chết." }]);
+    const bad = withVerseEntries([{ verse_id: "tham_hoa_linh_tu_mo", explanation: "Gặp Hỏa Tinh thì dễ chết." }]);
     expect(validateOutput(bad, ctx)).toEqual(["câu phú 1: tiên đoán chết chóc"]);
   });
 

@@ -62,32 +62,32 @@ def test_no_main_star_only_when_empty_palace():
 
 
 def test_period_decade_minor_limit():
-    dh = FACTS["f.period.current_decade"]
-    assert (dh["age"], dh["palace"], dh["range"]) == (33, "phuc_duc", [24, 33])
-    th = FACTS["f.period.minor_limit"]
-    assert (th["palace"], th["year_branch"]) == ("quan_loc", "ngo")
+    decade_fact = FACTS["f.period.current_decade"]
+    assert (decade_fact["age"], decade_fact["palace"], decade_fact["range"]) == (33, "phuc_duc", [24, 33])
+    minor_fact = FACTS["f.period.minor_limit"]
+    assert (minor_fact["palace"], minor_fact["year_branch"]) == ("quan_loc", "ngo")
 
 
 def test_period_compared_with_natal():
     # Lớp đối chiếu hạn với lá số gốc: tam phương của cung hạn, trùng Mệnh/Thân, Tuần Triệt, giai đoạn trong đại hạn
-    dh = FACTS["f.period.current_decade"]
-    assert [p["palace"] for p in dh["trine_palaces"]] == ["thien_di", "phu_the"] and dh["opposite"]["palace"] == "tai_bach"
-    assert dh["coincides"] == [] and dh["voids"] == [] and dh["phase"] == "late"  # 33 tuổi, hạn 24–33
-    th = FACTS["f.period.minor_limit"]
+    decade_fact = FACTS["f.period.current_decade"]
+    assert [p["palace"] for p in decade_fact["trine_palaces"]] == ["thien_di", "phu_the"] and decade_fact["opposite"]["palace"] == "tai_bach"
+    assert decade_fact["coincides"] == [] and decade_fact["voids"] == [] and decade_fact["phase"] == "late"  # 33 tuổi, hạn 24–33
+    minor_fact = FACTS["f.period.minor_limit"]
     # Tiểu hạn ở Quan Lộc (Tý): Thân cư Quan Lộc; không nằm trong tam phương đại hạn (Phúc Đức ở Tuất)
-    assert th["coincides"] == ["than"] and th["coincides_decade"] is None
-    assert th["yearly_thai_tue"]["branch"] == "ngo" and th["yearly_thai_tue"]["palace"] == "phu_the"
-    assert [p["palace"] for p in th["trine_palaces"]] == ["tai_bach", "menh"] and th["opposite"]["palace"] == "phu_the"
+    assert minor_fact["coincides"] == ["than"] and minor_fact["coincides_decade"] is None
+    assert minor_fact["yearly_thai_tue"]["branch"] == "ngo" and minor_fact["yearly_thai_tue"]["palace"] == "phu_the"
+    assert [p["palace"] for p in minor_fact["trine_palaces"]] == ["tai_bach", "menh"] and minor_fact["opposite"]["palace"] == "phu_the"
 
 
 def test_period_coincides_decade():
     # 1994-04-23 giờ Thân nam, năm xem 2024 (Giáp Thìn): tiểu hạn ở cung có tiểu hạn Thìn
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2024))
     facts = {f["id"]: f for f in build_facts(chart)["facts"]}
-    th, dh = facts["f.period.minor_limit"], facts["f.period.current_decade"]
-    expected = "same_palace" if th["branch"] == dh["branch"] else (
-        "trine" if th["branch"] in {p["branch"] for p in (*dh["trine_palaces"], dh["opposite"])} else None)
-    assert th["coincides_decade"] == expected and dh["phase"] == "late"  # 31 tuổi: năm thứ 8 của hạn 24–33
+    minor_fact, decade_fact = facts["f.period.minor_limit"], facts["f.period.current_decade"]
+    expected = "same_palace" if minor_fact["branch"] == decade_fact["branch"] else (
+        "trine" if minor_fact["branch"] in {p["branch"] for p in (*decade_fact["trine_palaces"], decade_fact["opposite"])} else None)
+    assert minor_fact["coincides_decade"] == expected and decade_fact["phase"] == "late"  # 31 tuổi: năm thứ 8 của hạn 24–33
 
 
 def test_body_palace():
@@ -118,9 +118,9 @@ def test_minor_stars_around_palace():
 def test_yearly_transformation_by_view_year_stem():
     # 2026 Bính Ngọ: Lưu Hóa Lộc Thiên Đồng, Quyền Thiên Cơ, Khoa Văn Xương, Kỵ Liêm Trinh; cung = cung sao đó trên lá số gốc
     where = {s["id"]: p["name"] for p in CHART["palaces"] for s in p["stars"] if not s.get("flowing")}
-    for hoa, star in (("loc", "thien_dong"), ("quyen", "thien_co"), ("khoa", "van_xuong"), ("ky", "liem_trinh")):
-        f = FACTS[f"f.period.yearly_transformation.{hoa}"]
-        assert (f["type"], f["transformation"], f["host_star"], f["palace"]) == ("yearly_transformation", f"hoa_{hoa}", star, where[star])
+    for transformation, star in (("loc", "thien_dong"), ("quyen", "thien_co"), ("khoa", "van_xuong"), ("ky", "liem_trinh")):
+        f = FACTS[f"f.period.yearly_transformation.{transformation}"]
+        assert (f["type"], f["transformation"], f["host_star"], f["palace"]) == ("yearly_transformation", f"hoa_{transformation}", star, where[star])
     # Liêm Trinh mang Hóa Lộc gốc (năm Giáp Tuất) nay thêm Lưu Hóa Kỵ: ghi Hóa gốc của sao để luận Lộc Kỵ gặp nhau
     assert FACTS["f.period.yearly_transformation.ky"]["natal_transformations"] == ["hoa_loc"]
     assert FACTS["f.period.yearly_transformation.loc"]["natal_transformations"] == []
@@ -131,16 +131,16 @@ def test_monthly_starts_at_flowing_dau_quan():
     # (cùng công thức Đẩu Quân gốc của lasotuvi: chiNam − tháng + giờ); các tháng sau đếm thuận (docs/decisions/010).
     from tuvi_engine.chart import BRANCHES
 
-    tb = CHART["center"]
+    center = CHART["center"]
     months = [FACTS[f"f.period.monthly.{k}"] for k in range(1, 13)]
     assert all(f["type"] == "monthly" and f["month"] == k for k, f in enumerate(months, 1))
-    start = (BRANCHES.index("ngo") - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12  # 2026 Bính Ngọ
+    start = (BRANCHES.index("ngo") - (center["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12  # 2026 Bính Ngọ
     assert [f["branch"] for f in months] == [BRANCHES[(start + i) % 12] for i in range(12)]
     by_branch = {p["branch"]: p["name"] for p in CHART["palaces"]}
     assert all(f["palace"] == by_branch[f["branch"]] for f in months)
     # Đẩu Quân gốc trên lá số = công thức này áp cho năm sinh
     dau_quan = next(p["branch"] for p in CHART["palaces"] for s in p["stars"] if s["id"] == "dau_quan")
-    natal = (BRANCHES.index(tb["stem_branch"]["year"].split("_")[1]) - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
+    natal = (BRANCHES.index(center["stem_branch"]["year"].split("_")[1]) - (center["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
     assert dau_quan == BRANCHES[natal]
 
 

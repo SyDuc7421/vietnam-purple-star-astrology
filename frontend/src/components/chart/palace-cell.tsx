@@ -5,7 +5,7 @@ import {
   ELEMENT_LABEL,
   PALACE_LABEL,
   STEM_LABEL,
-  TRANG_SINH_LABEL,
+  LIFE_STAGE_LABEL,
   starLabel,
   stemShort,
 } from "@/lib/chart/labels";
@@ -31,29 +31,29 @@ export function StarName({ star }: { star: Star }) {
   );
 }
 
-function ariaLabel(palace: Palace, majors: Star[], currentDaiHan: boolean) {
+function ariaLabel(palace: Palace, majors: Star[], currentDecade: boolean) {
   const name = `Cung ${PALACE_LABEL[palace.name]}${palace.is_body ? " (Thân cư)" : ""}`;
   const where = `${STEM_LABEL[palace.stem]} ${BRANCH_LABEL[palace.branch]}`;
   const stars = majors.length
     ? majors.map((s) => `${starLabel(s)}${s.brightness ? ` ${BRIGHTNESS_LABEL[s.brightness].name}` : ""}`).join(", ")
     : "Vô Chính Diệu";
-  return `${name}, ${where}, ${stars}, đại hạn ${palace.decade_start}${currentDaiHan ? " (đang chạy)" : ""}`;
+  return `${name}, ${where}, ${stars}, đại hạn ${palace.decade_start}${currentDecade ? " (đang chạy)" : ""}`;
 }
 
 /** Một ô cung trên bàn lá số (SPEC §3.3, DESIGN.md §7). Kích thước theo em của board. */
 export function PalaceCell({
   palace,
   state,
-  currentDaiHan = false,
+  currentDecade = false,
   months = [],
-  luuHoa = [],
+  yearlyTransformations = [],
   ...props
 }: {
   palace: Palace;
   state: PalaceState;
-  currentDaiHan?: boolean;
+  currentDecade?: boolean;
   months?: number[]; // tháng âm lịch của năm xem rơi vào cung (lưu nguyệt)
-  luuHoa?: string[]; // Lưu Tứ Hóa của năm xem nhập cung ("Lưu Lộc"…)
+  yearlyTransformations?: string[]; // Lưu Tứ Hóa của năm xem nhập cung ("Lưu Lộc"…)
 } & React.ComponentProps<"button">) {
   const majors = palace.stars.filter((s) => s.kind === "main");
   const good = palace.stars.filter((s) => s.kind === "minor" && s.polarity !== "bad");
@@ -62,7 +62,7 @@ export function PalaceCell({
   return (
     <button
       type="button"
-      aria-label={ariaLabel(palace, majors, currentDaiHan)}
+      aria-label={ariaLabel(palace, majors, currentDecade)}
       aria-pressed={state === "selected"}
       className={cn(
         "group relative text-left outline-none focus-visible:z-10",
@@ -104,7 +104,7 @@ export function PalaceCell({
           <span className="text-center font-serif text-[1.3em] leading-tight font-bold whitespace-nowrap text-cinnabar-text uppercase">
             {PALACE_LABEL[palace.name]}
           </span>
-          {currentDaiHan ? (
+          {currentDecade ? (
             <span className="rounded-[0.2em] bg-cinnabar px-[0.3em] text-[0.95em] font-semibold text-card tabular-nums" title="Đại hạn đang chạy">
               {palace.decade_start}
             </span>
@@ -130,18 +130,18 @@ export function PalaceCell({
           </span>
         </span>
 
-        {(months.length > 0 || luuHoa.length > 0) && (
+        {(months.length > 0 || yearlyTransformations.length > 0) && (
           <span className="mt-auto flex justify-between gap-[0.3em] pt-[0.2em] text-[0.85em] leading-[1.3] italic">
             <span className="text-ink-soft" title="Tháng âm lịch của năm xem rơi vào cung này">
               {months.map((m) => `T${m}`).join(" ")}
             </span>
             <span className="text-cinnabar-text" title="Lưu Tứ Hóa của năm xem">
-              {luuHoa.join(" ")}
+              {yearlyTransformations.join(" ")}
             </span>
           </span>
         )}
-        <span className={cn("flex justify-between pt-[0.25em] text-[1em] font-medium", !(months.length || luuHoa.length) && "mt-auto")}>
-          <span>{TRANG_SINH_LABEL[palace.life_stage]}</span>
+        <span className={cn("flex justify-between pt-[0.25em] text-[1em] font-medium", !(months.length || yearlyTransformations.length) && "mt-auto")}>
+          <span>{LIFE_STAGE_LABEL[palace.life_stage]}</span>
           <span className="text-ink-soft">{BRANCH_LABEL[palace.minor_limit_branch]}</span>
         </span>
       </span>

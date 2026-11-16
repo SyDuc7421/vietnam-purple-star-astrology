@@ -21,12 +21,12 @@ function monthParagraphs(ctx: InterpretContext): Paragraph[] {
   const months = ctx.facts.filter((f) => f.type === "monthly").sort((a, b) => (a.month as number) - (b.month as number));
   return months.map((m) => {
     const palace = m.palace as string;
-    const chinh = ctx.facts
+    const mainStars = ctx.facts
       .filter((f) => f.type === "star_in_palace" && f.palace === palace && f.kind === "main" && !f.flowing)
       .map((f) => STAR_LABEL[f.star as string] ?? (f.star as string));
-    const cung = ctx.kb.find((e) => e.key === `palace.${palace}`);
-    const text = `Tháng ${m.month} rơi vào cung ${PALACE_LABEL[palace] ?? palace}${chinh.length ? ` (${chinh.join(", ")})` : " (Vô Chính Diệu)"}. ${cung ? firstSentence(plain(cung.body)) : ""}`.trim();
-    return { heading: `Tháng ${m.month}`, text, claims: [{ statement: text, fact_ids: [m.id], kb_keys: cung ? [cung.key] : [] }] };
+    const palaceEntry = ctx.kb.find((e) => e.key === `palace.${palace}`);
+    const text = `Tháng ${m.month} rơi vào cung ${PALACE_LABEL[palace] ?? palace}${mainStars.length ? ` (${mainStars.join(", ")})` : " (Vô Chính Diệu)"}. ${palaceEntry ? firstSentence(plain(palaceEntry.body)) : ""}`.trim();
+    return { heading: `Tháng ${m.month}`, text, claims: [{ statement: text, fact_ids: [m.id], kb_keys: palaceEntry ? [palaceEntry.key] : [] }] };
   });
 }
 

@@ -3,7 +3,7 @@ import { cacheKey, cacheStore } from "./cache";
 import { fallbackOutput } from "./fallback";
 import { complete, llmConfig, type Message } from "./llm";
 import { buildUserPrompt, OUTPUT_SCHEMA, retryPrompt, SYSTEM_PROMPT } from "./prompt";
-import type { CoThu, InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
+import type { VerseEntry, InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
 import { normalizeTerms, validateOutput } from "./validate";
 
 const MAX_RETRIES = 2;
@@ -26,7 +26,7 @@ export function defaultDeps(allowCall: () => boolean): Deps {
 }
 
 // Nguyên văn câu phú luôn lấy từ KB theo verse_id, model chỉ viết lời giải
-const coThu = (ctx: InterpretContext, out: SectionOutput): CoThu[] =>
+const verseEntries = (ctx: InterpretContext, out: SectionOutput): VerseEntry[] =>
   (out.co_thu ?? []).flatMap((n) => {
     const v = ctx.verses.find((v) => v.id === n.verse_id);
     return v ? [{ id: v.id, text: v.text, source: v.source, explanation: n.explanation }] : [];
@@ -34,7 +34,7 @@ const coThu = (ctx: InterpretContext, out: SectionOutput): CoThu[] =>
 
 function* emit(ctx: InterpretContext, out: SectionOutput, source: OutputSource): Generator<InterpretEvent> {
   for (const [index, paragraph] of out.paragraphs.entries()) yield { event: "paragraph", data: { index, paragraph } };
-  yield { event: "section_done", data: { section: ctx.section, summary_one_line: out.summary_one_line, co_thu: coThu(ctx, out), source } };
+  yield { event: "section_done", data: { section: ctx.section, summary_one_line: out.summary_one_line, co_thu: verseEntries(ctx, out), source } };
 }
 
 function parse(raw: string): SectionOutput | null {

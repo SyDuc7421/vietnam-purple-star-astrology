@@ -75,21 +75,21 @@ def test_p13_hoa_linh_start_ti_dau_suu():
 # P14: Khôi/Việt theo câu phú Việt Nam: Giáp Mậu Sửu/Mùi · Ất Kỷ Tý/Thân · Bính Đinh Hợi/Dậu
 # · Nhâm Quý Mão/Tỵ · Canh Tân phùng Mã Hổ: Khôi Ngọ, Việt Dần (docs/decisions/006, 007)
 @pytest.mark.parametrize(
-    ("can", "khoi"),
+    ("stem_no", "khoi"),
     [(1, SUU), (2, TY), (3, HOI), (4, HOI), (5, SUU), (6, TY), (7, NGO), (8, NGO), (9, MAO), (10, MAO)],
 )
-def test_p14_thien_khoi_position(can, khoi):
+def test_p14_thien_khoi_position(stem_no, khoi):
     from lasotuvi.AmDuong import timThienKhoi
 
-    assert timThienKhoi(can) == khoi
+    assert timThienKhoi(stem_no) == khoi
 
 
 # P15: Lưu Hà — Đinh ở Thân, Canh ở Thìn (gốc đảo)
-@pytest.mark.parametrize(("can", "luu_ha"), [(4, THAN), (7, THIN), (1, DAU), (10, DAN)])
-def test_p15_luu_ha_position(can, luu_ha):
+@pytest.mark.parametrize(("stem_no", "luu_ha"), [(4, THAN), (7, THIN), (1, DAU), (10, DAN)])
+def test_p15_luu_ha_position(stem_no, luu_ha):
     from lasotuvi.AmDuong import timLuuTru
 
-    assert timLuuTru(can)[0] == luu_ha
+    assert timLuuTru(stem_no)[0] == luu_ha
 
 
 # P16: Tứ Hóa — Canh: Khoa Thái Âm, Kỵ Thiên Đồng; Nhâm: Khoa Tả Phù
@@ -107,9 +107,9 @@ def test_p17_brightness_xuong_khuc(star_id):
     from lasotuvi.DiaBan import dacTinhSao
     from lasotuvi.Sao import Sao
 
-    def bri(cung):
+    def bri(palace_no):
         s = Sao(star_id, "x", "K")
-        dacTinhSao(cung, s)
+        dacTinhSao(palace_no, s)
         return s.saoDacTinh
 
     assert (bri(MAO), bri(THIN)) == ("H", "Đ")

@@ -29,7 +29,7 @@ PALACES = (
     "menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc",
     "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de",
 )
-HOA = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
+TRANSFORMATION_IDS = ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky")
 # Chuyên đề xuyên cung (cách các bài luận trả phí chia chương): cung chính trước, rồi các cung chức năng của chủ đề
 TOPICS = {
     "career_finance": ("quan_loc", "tai_bach", "menh", "thien_di", "no_boc"),
@@ -47,10 +47,10 @@ def chart_hash(chart: dict) -> str:
 
 def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]]:
     """(cung chính của section, các địa chi cần lấy facts)"""
-    tb = chart["center"]
+    center = chart["center"]
     if section == "overview":
-        b = tb["life_branch"]
-        return b, [b, *trine_branches(b), tb["body_branch"]]
+        b = center["life_branch"]
+        return b, [b, *trine_branches(b), center["body_branch"]]
     if section.startswith("palace."):
         name = section.removeprefix("palace.")
         b = next(p["branch"] for p in chart["palaces"] if p["name"] == name)
@@ -60,14 +60,14 @@ def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]
         branches = [by_name[n] for n in TOPICS[section.removeprefix("topic.")]]
         return branches[0], branches
     if section == "ask":
-        return tb["life_branch"], [shift(tb["life_branch"], i) for i in range(12)]
+        return center["life_branch"], [shift(center["life_branch"], i) for i in range(12)]
     if section == "monthly":
         months = sorted((f for f in facts if f["type"] == "monthly"), key=lambda f: f["month"])
         return months[0]["branch"], [m["branch"] for m in months]
     fid = "f.period.current_decade" if section == "current_decade" else "f.period.minor_limit"
     period = next((f for f in facts if f["id"] == fid), None)
     if period is None:
-        raise ValueError("NO_DAI_HAN: Năm xem chưa vào đại hạn nào")
+        raise ValueError("NO_DECADE: Năm xem chưa vào đại hạn nào")
     branches = [period["branch"], *trine_branches(period["branch"])]
     # Lưu niên: thêm cung đại hạn (bối cảnh 10 năm) nếu chưa nằm trong tam phương tiểu hạn
     if section == "yearly":
@@ -198,8 +198,8 @@ def build_context(chart: dict, section: str) -> dict:
     for f in facts:
         # malefic_convergence.stars là [{star, palace, branch}], các fact khác là [id]
         mentioned.update(s["star"] if isinstance(s, dict) else s for s in f.get("stars", []))
-    tb = chart["center"]
-    age = tb["view_year"] - tb["lunar"]["y"] + 1
+    center = chart["center"]
+    age = center["view_year"] - center["lunar"]["y"] + 1
     return {
         "section": section,
         "focus": {"palace": focus_palace, "branch": focus, "borrowed_from": borrowed_from and borrowed_from["name"]},
@@ -208,17 +208,17 @@ def build_context(chart: dict, section: str) -> dict:
         "subject": {
             "gender": chart["meta"]["input"]["gender"],
             "age": age,
-            "view_year": tb["view_year"],
-            "lunar_year": tb["lunar"]["y"],
-            "yin_yang": tb["yin_yang"],
-            "nayin": tb["nayin"],
-            "cuc": tb["cuc"]["id"],
-            "stem_branch_year": tb["stem_branch"]["year"],
+            "view_year": center["view_year"],
+            "lunar_year": center["lunar"]["y"],
+            "yin_yang": center["yin_yang"],
+            "nayin": center["nayin"],
+            "cuc": center["cuc"]["id"],
+            "stem_branch_year": center["stem_branch"]["year"],
         },
         # Mốc hợp lệ cho validator (SPEC §7.5 mục 3)
         "limits": {
             "ages": [1, max(p["decade_start"] + 9 for p in chart["palaces"])],
-            "years": [tb["lunar"]["y"], tb["lunar"]["y"] + max(p["decade_start"] + 9 for p in chart["palaces"])],
+            "years": [center["lunar"]["y"], center["lunar"]["y"] + max(p["decade_start"] + 9 for p in chart["palaces"])],
         },
         "facts": facts,
         "matches": matches,

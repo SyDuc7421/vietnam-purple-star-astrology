@@ -35,9 +35,9 @@ def test_palace_and_period(chart):
     dai = build_context(chart, "current_decade")
     assert any(f["id"] == "f.period.current_decade" for f in dai["facts"])
     assert any(e["key"] == "period.guide" for e in dai["kb"])
-    luu = build_context(chart, "yearly")
-    assert any(f["id"] == "f.period.minor_limit" for f in luu["facts"])
-    assert any(f.get("flowing") for f in luu["facts"])
+    flowing_mark = build_context(chart, "yearly")
+    assert any(f["id"] == "f.period.minor_limit" for f in flowing_mark["facts"])
+    assert any(f.get("flowing") for f in flowing_mark["facts"])
 
 
 def test_section_sai(chart):
@@ -124,17 +124,17 @@ def test_kb_has_trine_main_stars(chart):
 
 def test_yearly_has_decade_context_and_yearly_transformation(chart):
     # Thứ tự luận hạn: lá số gốc → đại hạn → tiểu hạn. Lưu niên phải thấy đại hạn đang chạy và Lưu Tứ Hóa năm xem.
-    luu = build_context(chart, "yearly")
-    ids = {f["id"] for f in luu["facts"]}
+    flowing_mark = build_context(chart, "yearly")
+    ids = {f["id"] for f in flowing_mark["facts"]}
     assert "f.period.current_decade" in ids and "f.period.minor_limit" in ids
     assert {f"f.period.yearly_transformation.{h}" for h in ("loc", "quyen", "khoa", "ky")} <= ids
-    dai = next(f for f in luu["facts"] if f["id"] == "f.period.current_decade")
+    dai = next(f for f in flowing_mark["facts"] if f["id"] == "f.period.current_decade")
     # Chính tinh cung đại hạn (Phúc Đức) có mặt dù không nằm trong tam phương tiểu hạn (Quan Lộc)
-    assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "main" for f in luu["facts"])
-    keys = [e["key"] for e in luu["kb"]]
+    assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "main" for f in flowing_mark["facts"])
+    keys = [e["key"] for e in flowing_mark["kb"]]
     assert f"decade.{dai['palace']}" in keys
     # KB Hóa theo cung cho cả cung Lưu Tứ Hóa nhập
-    for f in luu["facts"]:
+    for f in flowing_mark["facts"]:
         if f["type"] == "yearly_transformation":
             assert f"{f['transformation']}.{f['palace']}" in keys
     # Các section khác không mang fact hạn, Lưu Tứ Hóa
@@ -195,8 +195,8 @@ def test_period_section_has_flowing_star_kb(chart):
     for section in ("yearly", "monthly", "ask"):
         ctx = build_context(chart, section)
         keys = {e["key"] for e in ctx["kb"]}
-        luu = {f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["flowing"]}
-        assert luu and all(f"star.{s}" in keys for s in luu)
+        flowing_mark = {f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["flowing"]}
+        assert flowing_mark and all(f"star.{s}" in keys for s in flowing_mark)
     assert "star.thai_tue" not in {e["key"] for e in build_context(chart, "overview")["kb"]}
 
 

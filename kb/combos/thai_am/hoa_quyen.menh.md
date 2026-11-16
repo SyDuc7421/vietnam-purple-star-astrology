@@ -10,7 +10,7 @@ when:
   - brightness_in:
       star: thai_am
       levels: [M, V]
-  - transforms: {hoa: hoa_quyen, star: thai_am}
+  - transforms: {transformation: hoa_quyen, star: thai_am}
 tests:
 - {"expect": true, "at": "hoi", "stars": {"hoi": ["thai_am:M", "hoa_quyen@thai_am"]}}
 - {"expect": false, "at": "hoi", "stars": {"hoi": ["thai_am:M", "hoa_quyen@thien_co"]}}

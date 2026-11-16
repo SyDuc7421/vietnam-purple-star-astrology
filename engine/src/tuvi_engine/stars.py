@@ -29,12 +29,12 @@ STAR_ID: dict[int, str] = {
     107: "dau_quan", 108: "thien_khong",
 }
 
-TRANG_SINH_ID: dict[int, str] = {
+LIFE_STAGE_ID: dict[int, str] = {
     39: "truong_sinh", 40: "moc_duc", 41: "quan_doi", 42: "lam_quan", 43: "de_vuong", 44: "suy",
     45: "benh", 46: "tu", 47: "mo", 48: "tuyet", 49: "thai", 50: "duong",
 }
 
-CHINH_TINH = {STAR_ID[i] for i in range(1, 15)}
+MAIN_STARS = {STAR_ID[i] for i in range(1, 15)}
 
 ELEMENT = {"K": "kim", "M": "moc", "T": "thuy", "H": "hoa", "O": "tho"}
 
@@ -59,7 +59,7 @@ POLARITY_OVERRIDE = {
 
 # Tứ Hóa theo can năm: (Lộc, Quyền, Khoa, Kỵ). Bảng lasotuvi, riêng Canh và Nhâm theo
 # tham chiếu (P16, docs/decisions/005)
-TU_HOA: dict[int, tuple[str, str, str, str]] = {
+TRANSFORMATION_BY_STEM: dict[int, tuple[str, str, str, str]] = {
     1: ("liem_trinh", "pha_quan", "vu_khuc", "thai_duong"),
     2: ("thien_co", "thien_luong", "tu_vi", "thai_am"),
     3: ("thien_dong", "thien_co", "van_xuong", "liem_trinh"),
@@ -121,4 +121,4 @@ BRIGHTNESS_BOOK: dict[str, dict[str, str]] = {
 # Sao chỉ có đắc/hãm: ngoài các ô "Đ" trong bảng lasotuvi thì là hãm. Suy ra từ lá số
 # tham chiếu (mỗi sao có ≥ 1 ô hãm quan sát được, chưa có ô trống nào). Thiên Hình
 # KHÔNG theo quy tắc này (tham chiếu để trống ở Thìn, Hợi).
-HAM_NGOAI_DAC = {"hoa_ky", "dai_hao", "tieu_hao", "thien_khoc", "thien_hu", "thien_dieu", "thien_ma"}
+HAM_FALLBACK = {"hoa_ky", "dai_hao", "tieu_hao", "thien_khoc", "thien_hu", "thien_dieu", "thien_ma"}

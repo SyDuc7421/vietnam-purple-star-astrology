@@ -12,12 +12,12 @@ const BLOCKLIST: [RegExp, string][] = [
   // Chỉ bắt lời khuyên khẳng định; "không nên…", "có nên… không", "nên hay không nên…" là nêu vấn đề, không phải khuyên
   [new RegExp(`(?<!(không|chưa|có|hay|chẳng)\\s)${B}nên\\s+(ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc)(?!\\s+(hay|không|chưa)${E})${E}`, "iu"), "khuyên quyết định lớn"],
 ];
-const HAN_CHARS = /\p{Script=Han}/u;
+const CHINESE_CHARS = /\p{Script=Han}/u;
 // Mã đắc tính lộ ra bài ("mức H", "độ sáng D") và câu nói về dữ liệu đầu vào
 const BRIGHTNESS_CODE = new RegExp(`${B}(mức|độ sáng|đắc tính|ký hiệu)\\s+[MVDĐBH]${E}`, "iu");
 const META = new RegExp(`${B}(dữ kiện|dữ liệu|phần tri thức|tri thức đi kèm)${E}`, "iu");
 const ENGLISH = /(?<![\p{L}])(the|and|of|to|is|are|with|for|your|you|this|that|will|have)(?![\p{L}])/giu;
-const LUU_HOA: Record<string, string> = { Lộc: "loc", Quyền: "quyen", Khoa: "khoa", Kỵ: "ky", Kị: "ky" };
+const YEARLY_TRANSFORMATION_LABEL: Record<string, string> = { Lộc: "loc", Quyền: "quyen", Khoa: "khoa", Kỵ: "ky", Kị: "ky" };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Ranh giới từ cho tiếng Việt: \b của JS không hiểu chữ có dấu
@@ -69,7 +69,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     // minor_stars.main và decade.main: [{star, brightness}]
     if (Array.isArray(f.main)) for (const c of f.main as { star: string }[]) stars.add(c.star);
   }
-  const cach = new Set(ctx.matches.map((m) => m.rule_id));
+  const patterns = new Set(ctx.matches.map((m) => m.rule_id));
 
   if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
   if (!out.paragraphs.length) errors.push("không có đoạn nào");
@@ -86,13 +86,13 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
   }
 
   // Kiểm tra chung cho đoạn luận và lời giải câu phú (mục 2–5). Lời giải được nhắc sao, cách có trong chính câu phú.
-  const checkText = (text: string, at: string, extra?: { stars: Set<string>; cach: Set<string> }) => {
+  const checkText = (text: string, at: string, extra?: { stars: Set<string>; patterns: Set<string> }) => {
     // 2. sao, cách cục được nhắc phải có trong dữ kiện
     for (const s of mentionedTerms(text, ctx.lexicon, "star")) {
       if (!stars.has(s) && !extra?.stars.has(s)) errors.push(`${at}: nhắc sao ${label(ctx, s)} không có trong dữ kiện`);
     }
     for (const r of mentionedTerms(text, ctx.lexicon, "pattern")) {
-      if (!cach.has(r) && !extra?.cach.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
+      if (!patterns.has(r) && !extra?.patterns.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
     }
     // 3. mốc tuổi, năm
     for (const m of text.matchAll(/(\d{1,3})\s*tuổi/gu)) {
@@ -109,7 +109,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       if (n < 1 || n > 12) errors.push(`${at}: tháng ${n} không hợp lệ`);
     }
     for (const m of text.matchAll(/(?<![\p{L}])Lưu H(?:óa|oá) (Lộc|Quyền|Khoa|Kỵ|Kị)(?![\p{L}])/gu)) {
-      if (!factIds.has(`f.period.yearly_transformation.${LUU_HOA[m[1]]}`)) errors.push(`${at}: nhắc Lưu Hóa ${m[1]} nhưng phần này không có Lưu Tứ Hóa đó`);
+      if (!factIds.has(`f.period.yearly_transformation.${YEARLY_TRANSFORMATION_LABEL[m[1]]}`)) errors.push(`${at}: nhắc Lưu Hóa ${m[1]} nhưng phần này không có Lưu Tứ Hóa đó`);
     }
     // 4. blocklist
     for (const [re, why] of BLOCKLIST) if (re.test(text)) errors.push(`${at}: ${why}`);
@@ -117,7 +117,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     for (const t of ctx.lexicon)
       for (const lit of t.forbidden_literal)
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
-    if (HAN_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
+    if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
@@ -134,10 +134,10 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
   });
 
   // 6. cổ thư luận: chỉ câu phú có trong context, không trùng; có câu khớp thì phải chọn ít nhất một
-  const coThu = out.co_thu ?? [];
-  if (ctx.verses.length && !coThu.length) errors.push("co_thu: chưa chọn câu phú nào");
+  const verseEntries = out.co_thu ?? [];
+  if (ctx.verses.length && !verseEntries.length) errors.push("co_thu: chưa chọn câu phú nào");
   const seen = new Set<string>();
-  coThu.forEach((n, i) => {
+  verseEntries.forEach((n, i) => {
     const at = `câu phú ${i + 1}`;
     const verse = ctx.verses.find((v) => v.id === n.verse_id);
     if (!verse) return errors.push(`${at}: verse_id "${n.verse_id}" không có trong danh sách co_thu`);
@@ -147,7 +147,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     const source = `${verse.text} ${verse.gloss}`;
     checkText(n.explanation, at, {
       stars: mentionedTerms(source, ctx.lexicon, "star"),
-      cach: mentionedTerms(source, ctx.lexicon, "pattern"),
+      patterns: mentionedTerms(source, ctx.lexicon, "pattern"),
     });
   });
   return errors;

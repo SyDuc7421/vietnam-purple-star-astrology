@@ -29,20 +29,20 @@ def _expected_key(s: dict, branch: str) -> tuple:
 
 
 def _actual(chart: dict) -> tuple[dict, dict]:
-    tb = chart["center"]
+    center = chart["center"]
     center = {
-        "lunar": {"m": tb["lunar"]["m"], "d": tb["lunar"]["d"]},
-        "stem_branch": tb["stem_branch"],
-        "yin_yang": tb["yin_yang"],
-        "nayin": tb["nayin"],
-        "cuc": tb["cuc"]["id"],
-        "life_ruler": tb["life_ruler"],
-        "body_ruler": tb["body_ruler"],
-        "yin_yang_harmony": tb["yin_yang_harmony"],
-        "life_branch": tb["life_branch"],
-        "body_branch": tb["body_branch"],
-        "tuan": tb["tuan"],
-        "triet": tb["triet"],
+        "lunar": {"m": center["lunar"]["m"], "d": center["lunar"]["d"]},
+        "stem_branch": center["stem_branch"],
+        "yin_yang": center["yin_yang"],
+        "nayin": center["nayin"],
+        "cuc": center["cuc"]["id"],
+        "life_ruler": center["life_ruler"],
+        "body_ruler": center["body_ruler"],
+        "yin_yang_harmony": center["yin_yang_harmony"],
+        "life_branch": center["life_branch"],
+        "body_branch": center["body_branch"],
+        "tuan": center["tuan"],
+        "triet": center["triet"],
     }
     palaces = {
         p["branch"]: {
@@ -73,13 +73,13 @@ def test_golden(path: Path):
             view_year=inp["view_year"],
         )
     )
-    tb, palaces = _actual(chart)
+    center, palaces = _actual(chart)
     known = g.get("known_diffs", {})
     skip_stars = set(known.get("stars", []))
     exp_tb = {k: v for k, v in g["expected"]["center"].items() if k not in known.get("center", [])}
     # can chi: chỉ so các trường nguồn có (Tý muộn bỏ ngày/giờ)
-    tb["stem_branch"] = {k: tb["stem_branch"][k] for k in exp_tb.get("stem_branch", {})}
-    assert {k: tb[k] for k in exp_tb} == exp_tb
+    center["stem_branch"] = {k: center["stem_branch"][k] for k in exp_tb.get("stem_branch", {})}
+    assert {k: center[k] for k in exp_tb} == exp_tb
 
     errors, total, ok = [], 0, 0
     for b, exp in g["expected"]["palaces"].items():

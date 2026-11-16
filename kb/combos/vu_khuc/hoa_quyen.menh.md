@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: vu_khuc
-  - transforms: {hoa: hoa_quyen, star: vu_khuc}
+  - transforms: {transformation: hoa_quyen, star: vu_khuc}
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['vu_khuc:V', 'thien_phu:M', 'hoa_quyen@vu_khuc']}}
 - {expect: false, at: ngo, stars: {ngo: ['vu_khuc:V', 'thien_phu:M', 'hoa_quyen@thien_phu']}, note: Hóa Quyền của sao khác}

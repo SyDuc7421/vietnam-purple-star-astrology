@@ -60,9 +60,9 @@ describe("buildUserPrompt", () => {
 
 describe("SYSTEM_PROMPT", () => {
   it("chuyên đề đòi giáp, Tuần Triệt, sao lưu ở cung chức năng; tách Quan Phù với Quan Phủ", () => {
-    const chuDe = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("Chuyên đề (topic.*)"), SYSTEM_PROMPT.indexOf("Luận hạn ("));
-    expect(chuDe.length).toBeGreaterThan(100);
-    for (const s of ["giáp cung", "Tuần", "Triệt", "sao lưu"]) expect(chuDe).toContain(s);
+    const topicPrompt = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("Chuyên đề (topic.*)"), SYSTEM_PROMPT.indexOf("Luận hạn ("));
+    expect(topicPrompt.length).toBeGreaterThan(100);
+    for (const s of ["giáp cung", "Tuần", "Triệt", "sao lưu"]) expect(topicPrompt).toContain(s);
     expect(SYSTEM_PROMPT).toMatch(/Quan Phù[^\n]*Quan Phủ/u);
   });
 });

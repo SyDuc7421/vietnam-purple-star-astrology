@@ -8,7 +8,7 @@ when:
   all:
   - branch_in: [ty, ngo]
   - palace_has: thai_duong
-  - transforms: {hoa: hoa_loc, star: thai_duong}
+  - transforms: {transformation: hoa_loc, star: thai_duong}
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thai_duong:M', 'hoa_loc@thai_duong']}}
 - {expect: true, at: ty, stars: {ty: ['thai_duong:H', 'hoa_loc@thai_duong']}}

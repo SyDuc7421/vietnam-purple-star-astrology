@@ -19,7 +19,7 @@ export const PALACE_LABEL: Record<string, string> = {
 };
 
 // Cách cục (SPEC §6.2) — tên tạm, mô tả đầy đủ nằm ở KB (M4)
-export const CACH_LABEL: Record<string, string> = {
+export const PATTERN_LABEL: Record<string, string> = {
   tu_phu_dong_cung: "Tử Phủ Đồng Cung", tu_phu_vu_tuong: "Tử Phủ Vũ Tướng", sat_pha_tham: "Sát Phá Tham",
   co_nguyet_dong_luong: "Cơ Nguyệt Đồng Lương", cu_nhat: "Cự Nhật", nhat_nguyet_tinh_minh: "Nhật Nguyệt Tịnh Minh",
   nhat_xuat_phu_tang: "Nhật Xuất Phù Tang", nguyet_lang_thien_mon: "Nguyệt Lãng Thiên Môn",
@@ -36,7 +36,7 @@ export const CACH_LABEL: Record<string, string> = {
 };
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
-export const CACH_NOTE_LABEL: Record<string, string> = {
+export const PATTERN_NOTE_LABEL: Record<string, string> = {
   gap_sat: "gặp nhiều sát tinh", gap_loc: "gặp Lộc", gap_cat: "gặp cát tinh", gap_tuan_triet: "gặp Tuần/Triệt", gap_ky: "gặp Hóa Kỵ", dong_cung: "Mã, Lộc đồng cung",
   dac_dia: "đắc địa", ham_dia: "hãm địa", ma_khong_vong: "Mã gặp Tuần/Triệt", nhat_ham: "Thái Dương hãm", dau: "Mệnh ở Dậu",
   ham: "Thái Dương hãm", gap_triet: "gặp Triệt", gap_quyen: "gặp Hóa Quyền", gap_quyen_loc: "gặp Quyền/Lộc",
@@ -53,7 +53,7 @@ export const CACH_NOTE_LABEL: Record<string, string> = {
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị
-export const TO_HOP_LABEL: Record<string, string> = {
+export const COMBO_LABEL: Record<string, string> = {
   ac_sat: "ác sát tinh", bach_ho: "Bạch Hổ", cat_tinh: "cát tinh", co_hao: "Thiên Cơ, Đại/Tiểu Hao",
   co_loc_ma: "Thiên Cơ, Lộc, Mã", cu_mon_sat: "Cự Môn, sát tinh", da_ho_tue: "Đà La, Bạch Hổ, Thái Tuế",
   da_hoa: "Đà La, Hỏa Tinh", da_ky: "Đà La, Hóa Kỵ", dia_kiep: "Địa Kiếp", dieu_ma: "Thiên Diêu, Thiên Mã",
@@ -105,7 +105,7 @@ export const TO_HOP_LABEL: Record<string, string> = {
   pha_quan: "Phá Quân", thai_am_ham: "Thái Âm hãm", tang_hoa: "Tang Môn, Hỏa Tinh", thien_luong: "Thiên Lương", thien_tuong: "Thiên Tướng",
 };
 
-const CHINH_TINH = [
+const MAIN_STARS = [
   "tu_vi", "thien_co", "thai_duong", "vu_khuc", "thien_dong", "liem_trinh", "thien_phu",
   "thai_am", "tham_lang", "cu_mon", "thien_luong", "that_sat", "thien_tuong", "pha_quan",
 ];
@@ -114,17 +114,17 @@ const CHINH_TINH = [
 export function comboTitle(key: string) {
   const rest = key.replace(/^combo\./, "").split(".")[0];
   // Nhóm `chung`: câu sách không gắn với chính tinh nào
-  if (rest.startsWith("chung_")) return TO_HOP_LABEL[rest.slice(6)] ?? rest;
-  const star = CHINH_TINH.find((s) => rest.startsWith(`${s}_`));
+  if (rest.startsWith("chung_")) return COMBO_LABEL[rest.slice(6)] ?? rest;
+  const star = MAIN_STARS.find((s) => rest.startsWith(`${s}_`));
   if (!star) return rest;
   const combo = rest.slice(star.length + 1);
-  return `${STAR_LABEL[star] ?? star} + ${TO_HOP_LABEL[combo] ?? combo}`;
+  return `${STAR_LABEL[star] ?? star} + ${COMBO_LABEL[combo] ?? combo}`;
 }
 
-export const cachLabel = (ruleId: string) => CACH_LABEL[ruleId] ?? ruleId;
-export const cachNoteLabel = (noteKey: string) => CACH_NOTE_LABEL[noteKey.split(".").pop()!] ?? noteKey;
+export const patternLabel = (ruleId: string) => PATTERN_LABEL[ruleId] ?? ruleId;
+export const patternNoteLabel = (noteKey: string) => PATTERN_NOTE_LABEL[noteKey.split(".").pop()!] ?? noteKey;
 
-export const TRANG_SINH_LABEL: Record<string, string> = {
+export const LIFE_STAGE_LABEL: Record<string, string> = {
   truong_sinh: "Trường Sinh", moc_duc: "Mộc Dục", quan_doi: "Quan Đới", lam_quan: "Lâm Quan",
   de_vuong: "Đế Vượng", suy: "Suy", benh: "Bệnh", tu: "Tử", mo: "Mộ", tuyet: "Tuyệt",
   thai: "Thai", duong: "Dưỡng",
@@ -201,7 +201,7 @@ export function starLabel(star: Pick<Star, "id" | "flowing">) {
 }
 
 // "mau_than" → "Mậu Thân"
-export function canChiLabel(id: string) {
+export function stemBranchLabel(id: string) {
   const [stem, branch] = id.split("_") as [Stem, Branch];
   return `${STEM_LABEL[stem]} ${BRANCH_LABEL[branch]}`;
 }

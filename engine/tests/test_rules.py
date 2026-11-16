@@ -10,7 +10,7 @@ from tuvi_engine.chart import BRANCHES, PALACE_NAMES, build_chart
 from tuvi_engine.facts import build_facts
 from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import evaluate, load_rules, match_rule, match_rules, Context
-from tuvi_engine.stars import CHINH_TINH
+from tuvi_engine.stars import MAIN_STARS
 
 RULES, VERSION = load_rules()
 
@@ -23,7 +23,7 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=()) ->
         for spec in stars.get(b, []):
             spec, _, host = spec.partition("@")  # "hoa_ky@thai_duong": Hóa của sao gốc
             sid, _, bri = spec.partition(":")
-            items.append({"id": sid, "kind": "main" if sid in CHINH_TINH else "minor", "brightness": bri or None})
+            items.append({"id": sid, "kind": "main" if sid in MAIN_STARS else "minor", "brightness": bri or None})
             if host:
                 items[-1]["transforms"] = host
         palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items})
@@ -78,10 +78,10 @@ def test_sat_pha_tham_tren_la_so_that():
 def test_transforms_distinguish_natal_star():
     chart = synth("ngo", {"ngo": ["vu_khuc:V", "thien_phu:M", "hoa_quyen@vu_khuc"], "dan": ["hoa_ky@thai_am"]})
     ctx = Context(chart, "ngo")
-    assert evaluate({"transforms": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
-    assert not evaluate({"transforms": {"hoa": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
-    assert not evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
-    assert evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am", "where": "trine"}}, ctx)[0]
+    assert evaluate({"transforms": {"transformation": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
+    assert not evaluate({"transforms": {"transformation": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
+    assert not evaluate({"transforms": {"transformation": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
+    assert evaluate({"transforms": {"transformation": "hoa_ky", "star": "thai_am", "where": "trine"}}, ctx)[0]
 
 
 def test_in_palace_checks_condition_at_other_palace():

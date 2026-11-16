@@ -11,7 +11,7 @@ import json
 import re
 import sys
 
-from tuvi_engine.stars import CHINH_TINH, STAR_ID, TRANG_SINH_ID
+from tuvi_engine.stars import MAIN_STARS, STAR_ID, LIFE_STAGE_ID
 from tuvi_engine.text import slug
 
 BRANCHES = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
@@ -19,7 +19,7 @@ STEM_BY_INITIAL = {"G": "giap", "Ấ": "at", "B": "binh", "Đ": "dinh", "M": "ma
 PALACES = {"menh", "phu_mau", "phuc_duc", "dien_trach", "quan_loc", "no_boc", "thien_di", "tat_ach", "tai_bach", "tu_tuc", "phu_the", "huynh_de"}
 BRIGHTNESS = {"M": "M", "V": "V", "Đ": "D", "B": "B", "H": "H"}
 KNOWN_STARS = set(STAR_ID.values())
-KNOWN_TS = set(TRANG_SINH_ID.values())
+KNOWN_LIFE_STAGES = set(LIFE_STAGE_ID.values())
 
 
 def branch(label: str) -> str:
@@ -32,14 +32,14 @@ def branch(label: str) -> str:
 def star(label: str, polarity: str | None) -> dict:
     m = re.fullmatch(r"\s*(.+?)\s*(?:\((M|V|Đ|B|H)\))?\s*", label)
     name, bri = m.group(1), m.group(2)
-    luu = name.startswith("L.")
-    sid = slug(name[2:] if luu else name)
+    flowing = name.startswith("L.")
+    sid = slug(name[2:] if flowing else name)
     if sid not in KNOWN_STARS:
         raise SystemExit(f"Không nhận ra sao: {label!r} → {sid}")
     out = {"id": sid, "polarity": polarity}
     if bri:
         out["brightness"] = BRIGHTNESS[bri]
-    if luu:
+    if flowing:
         out["flowing"] = True
     return out
 
@@ -55,33 +55,33 @@ def palace_name(label: str) -> tuple[str, bool]:
 
 
 def stem_branch(label: str) -> str:
-    stem, chi = label.split()
-    return f"{slug(stem)}_{branch(chi)}"
+    stem, branch_label = label.split()
+    return f"{slug(stem)}_{branch(branch_label)}"
 
 
 def convert(ref: dict, source: str, region: str) -> dict:
-    tb, db = ref["Thiên bàn"], ref["Địa bàn"]
-    solar_m, lunar_m = re.fullmatch(r"(\d+)\s*\((\d+)\)", tb["Tháng sinh"]).groups()
-    solar_d, lunar_d = re.fullmatch(r"(\d+)\s*\((\d+)\)", tb["Ngày sinh"]).groups()
-    hh = int(re.match(r"(\d+)", tb["Giờ sinh"]).group(1))
+    board, db = ref["Thiên bàn"], ref["Địa bàn"]
+    solar_m, lunar_m = re.fullmatch(r"(\d+)\s*\((\d+)\)", board["Tháng sinh"]).groups()
+    solar_d, lunar_d = re.fullmatch(r"(\d+)\s*\((\d+)\)", board["Ngày sinh"]).groups()
+    hh = int(re.match(r"(\d+)", board["Giờ sinh"]).group(1))
     hour = ((hh + 1) // 2) % 12
     late_rat_hour = hh == 23
-    yin_yang = slug(tb["Giới tính âm dương"])  # duong_nam …
-    dob = f"{int(tb['Năm sinh']):04d}-{int(solar_m):02d}-{int(solar_d):02d}"
+    yin_yang = slug(board["Giới tính âm dương"])  # duong_nam …
+    dob = f"{int(board['Năm sinh']):04d}-{int(solar_m):02d}-{int(solar_d):02d}"
 
     palaces = {}
     for c in db["Danh sách Cung"]:
-        stem_initial, chi = c["Can cung"].split(".")
-        b = branch(chi)
+        stem_initial, branch_label = c["Can cung"].split(".")
+        b = branch(branch_label)
         name, is_body = palace_name(c["Tên"])
         stars = [star(s, None) for s in c["Sao chính tinh"]]
         for s in stars:
-            if s["id"] not in CHINH_TINH:
+            if s["id"] not in MAIN_STARS:
                 raise SystemExit(f"{s['id']} không phải chính tinh")
         stars += [star(s["Tên"], "good") for s in c["Sao tốt"]]
         stars += [star(s["Tên"], "bad") for s in c["Sao xấu"]]
-        ts = slug(c["Sao trường sinh"])
-        if ts not in KNOWN_TS:
+        life_stage_id = slug(c["Sao trường sinh"])
+        if life_stage_id not in KNOWN_LIFE_STAGES:
             raise SystemExit(f"Không nhận ra sao Tràng Sinh: {c['Sao trường sinh']!r}")
         palaces[b] = {
             "name": name,
@@ -89,7 +89,7 @@ def convert(ref: dict, source: str, region: str) -> dict:
             "is_body": is_body,
             "decade_start": c["Đại hạn"],
             "minor_limit_branch": branch(c["Tiểu hạn"]),
-            "life_stage": ts,
+            "life_stage": life_stage_id,
             "stars": sorted(stars, key=lambda s: (s["id"], s.get("flowing", False))),
         }
     if len(palaces) != 12:
@@ -104,27 +104,27 @@ def convert(ref: dict, source: str, region: str) -> dict:
             "gender": "male" if yin_yang.endswith("nam") else "female",
             "region": region,
             "late_rat_hour": late_rat_hour,
-            "view_year": int(tb["Năm xem"]),
+            "view_year": int(board["Năm xem"]),
         },
         "expected": {
             "center": {
                 "lunar": {"m": int(lunar_m), "d": int(lunar_d)},
                 "stem_branch": {
-                    "year": stem_branch(tb["Năm sinh can chi"]),
-                    "month": stem_branch(tb["Tháng sinh can chi"]),
+                    "year": stem_branch(board["Năm sinh can chi"]),
+                    "month": stem_branch(board["Tháng sinh can chi"]),
                     # Tý muộn: nguồn không đổi can chi ngày/giờ sang hôm sau, SPEC §5.2 thì đổi
                     # (docs/decisions/004) → không so hai trường này
                     **({} if late_rat_hour else {
-                        "day": stem_branch(tb["Ngày sinh can chi"]),
-                        "hour": stem_branch(tb["Giờ sinh can chi"]),
+                        "day": stem_branch(board["Ngày sinh can chi"]),
+                        "hour": stem_branch(board["Giờ sinh can chi"]),
                     }),
                 },
                 "yin_yang": yin_yang,
-                "nayin": slug(tb["Mệnh"]),
-                "cuc": slug(tb["Cục"]),
-                "life_ruler": slug(tb["Mệnh chủ"]),
-                "body_ruler": slug(tb["Thân chủ"]),
-                **({"yin_yang_harmony": {"thuan_ly": "concordant", "nghich_ly": "discordant"}[slug(tb["Thuận/Nghịch"]).removeprefix("am_duong_")]} if "Thuận/Nghịch" in tb else {}),
+                "nayin": slug(board["Mệnh"]),
+                "cuc": slug(board["Cục"]),
+                "life_ruler": slug(board["Mệnh chủ"]),
+                "body_ruler": slug(board["Thân chủ"]),
+                **({"yin_yang_harmony": {"thuan_ly": "concordant", "nghich_ly": "discordant"}[slug(board["Thuận/Nghịch"]).removeprefix("am_duong_")]} if "Thuận/Nghịch" in board else {}),
                 "life_branch": branch(db["Cung Mệnh an tại"]),
                 "body_branch": branch(db["Cung Thân an tại"]),
                 "tuan": sorted(map(branch, db["Sao Tuần an tại"]), key=BRANCHES.index),

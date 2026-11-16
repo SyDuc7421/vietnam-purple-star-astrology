@@ -9,8 +9,8 @@ def chart(**kw):
     return build_chart(ChartInput(**{**base, **kw}))
 
 
-def where(c, sid, luu=False):
-    return sorted(p["branch"] for p in c["palaces"] for s in p["stars"] if s["id"] == sid and bool(s.get("flowing")) == luu)
+def where(c, sid, flowing_mark=False):
+    return sorted(p["branch"] for p in c["palaces"] for s in p["stars"] if s["id"] == sid and bool(s.get("flowing")) == flowing_mark)
 
 
 def test_twelve_palace_structure():
@@ -35,23 +35,23 @@ def test_p5_discordant_when_year_yin_yang_differs_life_palace():
 
 def test_p8_flowing_stars_by_view_year():
     c = chart(view_year=2027)  # Đinh Mùi
-    assert where(c, "thai_tue", luu=True) == ["mui"]
-    assert where(c, "loc_ton", luu=True) == ["ngo"]
-    assert where(c, "kinh_duong", luu=True) == ["mui"]
-    assert where(c, "da_la", luu=True) == ["ti"]
-    assert where(c, "thien_ma", luu=True) == ["ti"]
-    assert where(c, "tang_mon", luu=True) == ["dau"]
-    assert where(c, "bach_ho", luu=True) == ["mao"]
-    assert where(c, "thien_khoc", luu=True) == ["hoi"]
-    assert where(c, "thien_hu", luu=True) == ["suu"]
+    assert where(c, "thai_tue", flowing_mark=True) == ["mui"]
+    assert where(c, "loc_ton", flowing_mark=True) == ["ngo"]
+    assert where(c, "kinh_duong", flowing_mark=True) == ["mui"]
+    assert where(c, "da_la", flowing_mark=True) == ["ti"]
+    assert where(c, "thien_ma", flowing_mark=True) == ["ti"]
+    assert where(c, "tang_mon", flowing_mark=True) == ["dau"]
+    assert where(c, "bach_ho", flowing_mark=True) == ["mao"]
+    assert where(c, "thien_khoc", flowing_mark=True) == ["hoi"]
+    assert where(c, "thien_hu", flowing_mark=True) == ["suu"]
 
 
 def test_transformations_note_companion_star():
     c = chart()  # Giáp: Lộc Liêm Trinh, Quyền Phá Quân, Khoa Vũ Khúc, Kỵ Thái Dương
-    hoa = {s["id"]: s["transforms"] for p in c["palaces"] for s in p["stars"] if "transforms" in s}
-    assert hoa == {"hoa_loc": "liem_trinh", "hoa_quyen": "pha_quan", "hoa_khoa": "vu_khuc", "hoa_ky": "thai_duong"}
+    transformation = {s["id"]: s["transforms"] for p in c["palaces"] for s in p["stars"] if "transforms" in s}
+    assert transformation == {"hoa_loc": "liem_trinh", "hoa_quyen": "pha_quan", "hoa_khoa": "vu_khuc", "hoa_ky": "thai_duong"}
     # Hóa đi cùng cung với sao của nó
-    for hid, host in hoa.items():
+    for hid, host in transformation.items():
         assert where(c, hid) == where(c, host)
 
 
@@ -81,12 +81,12 @@ def test_body_ruler_ty_year_is_hoa_tinh():
 
 
 def test_transformations_canh_nham_note_companion_star():
-    def hoa(c):
+    def transformation(c):
         return {s["id"]: s["transforms"] for p in c["palaces"] for s in p["stars"] if "transforms" in s}
 
-    assert hoa(chart(dob=date(1990, 6, 1)))["hoa_khoa"] == "thai_am"
-    assert hoa(chart(dob=date(1990, 6, 1)))["hoa_ky"] == "thien_dong"
-    assert hoa(chart(dob=date(1992, 9, 9)))["hoa_khoa"] == "ta_phu"
+    assert transformation(chart(dob=date(1990, 6, 1)))["hoa_khoa"] == "thai_am"
+    assert transformation(chart(dob=date(1990, 6, 1)))["hoa_ky"] == "thien_dong"
+    assert transformation(chart(dob=date(1992, 9, 9)))["hoa_khoa"] == "ta_phu"
 
 
 def test_e1_element_per_majority_sources():

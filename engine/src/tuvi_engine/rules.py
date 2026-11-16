@@ -11,7 +11,7 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   one_per_palace: {stars: [...], palaces: trine|adjacent}   # mỗi sao một cung, phủ đủ Mệnh–Quan–Tài hoặc Huynh–Mệnh–Phụ
   same_palace: {star, with_any: [...]}                  # star đồng cung với một trong with_any, trong tam phương
   count_at_least: {stars: [...], min: n, where: palace|trine}   # có ≥ n sao trong danh sách
-  transforms: {hoa, star, where: palace|trine}          # Hóa này đúng là Hóa của sao gốc `star`
+  transforms: {transformation, star, where: palace|trine}          # Hóa này đúng là Hóa của sao gốc `star`
   in_palace: {palace, when: đk}                         # xét `when` tại cung khác (liên kết giữa các cung)
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
@@ -37,7 +37,7 @@ class Context:
     def __init__(self, chart: dict, branch: str):
         self.chart = chart
         self.by_branch = {p["branch"]: p for p in chart["palaces"]}
-        self.tb = chart["center"]
+        self.center = chart["center"]
         self.branch = branch
         self.palace = self.by_branch[branch]
         self.trine = [branch, _shift(branch, 4), _shift(branch, 8), _shift(branch, 6)]
@@ -93,14 +93,14 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         empty = not any(s["kind"] == "main" for s in ctx.palace["stars"])
         return empty == arg, {f"f.{p}.no_main_star"} if empty and arg else set()
     if op == "is_body":
-        ok = (ctx.tb["body_branch"] == ctx.branch) == arg
+        ok = (ctx.center["body_branch"] == ctx.branch) == arg
         return ok, {"f.body_palace"} if ok and arg else set()
     if op == "void":
         kinds = ["tuan", "triet"] if arg == "any" else [arg]
-        hit = [k for k in kinds if ctx.branch in ctx.tb[k]]
+        hit = [k for k in kinds if ctx.branch in ctx.center[k]]
         return bool(hit), {f"f.{p}.{k}" for k in hit}
     if op == "void_on":
-        hit = [(b, k) for b in ctx.find(arg, ctx.trine) for k in ("tuan", "triet") if b in ctx.tb[k]]
+        hit = [(b, k) for b in ctx.find(arg, ctx.trine) for k in ("tuan", "triet") if b in ctx.center[k]]
         return bool(hit), {f"f.{ctx.name(b)}.{k}" for b, k in hit} | {ctx.fid(b, arg) for b, _ in hit}
     if op == "brightness_in":
         where = here if arg.get("where", "palace") == "palace" else ctx.trine
@@ -126,8 +126,8 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         return ok, {ctx.fid(b, s) for b, s in found} if ok else set()
     if op == "transforms":
         where = here if arg.get("where", "palace") == "palace" else ctx.trine
-        bs = [b for b in ctx.find(arg["hoa"], where) if ctx.stars(b)[arg["hoa"]].get("transforms") == arg["star"]]
-        return bool(bs), {ctx.fid(b, arg["hoa"]) for b in bs}
+        bs = [b for b in ctx.find(arg["transformation"], where) if ctx.stars(b)[arg["transformation"]].get("transforms") == arg["star"]]
+        return bool(bs), {ctx.fid(b, arg["transformation"]) for b in bs}
     if op == "in_palace":
         other = next(b for b, p in ctx.by_branch.items() if p["name"] == arg["palace"])
         return evaluate(arg["when"], Context(ctx.chart, other))

@@ -11,7 +11,7 @@ from tuvi_engine.chart import PALACE_NAMES, build_chart
 from tuvi_engine.kb import brightness_group, load_glossary, load_kb
 from tuvi_engine.normalize import ChartInput
 from tuvi_engine.rules import load_rules
-from tuvi_engine.stars import CHINH_TINH, STAR_ID, TRANG_SINH_ID
+from tuvi_engine.stars import MAIN_STARS, STAR_ID, LIFE_STAGE_ID
 
 KB, KB_VERSION = load_kb()
 GLOSSARY = load_glossary()
@@ -36,7 +36,7 @@ def test_every_rule_key_has_entry():
 
 def _nhom_tren_la_so_that() -> dict[str, set[str]]:
     """Nhóm đắc tính mỗi chính tinh thực sự có trên lá số (bảng engine + BRIGHTNESS_BOOK)."""
-    seen = {s: set() for s in CHINH_TINH}
+    seen = {s: set() for s in MAIN_STARS}
     d = date(1984, 2, 2)
     while d < date(1986, 2, 2):
         for h in range(12):
@@ -52,12 +52,12 @@ def test_du_star_palace_star_general_palace():
     """star_palace có đúng các nhóm đắc tính xuất hiện trên lá số: không thiếu, không thừa entry không bao giờ dùng."""
     groups = _nhom_tren_la_so_that()
     want = {f"{s}.{p}.{g}" for s, gs in groups.items() for g in gs for p in PALACE_NAMES}
-    have = {k for k in KB if k.split(".")[0] in CHINH_TINH and k.count(".") == 2}
+    have = {k for k in KB if k.split(".")[0] in MAIN_STARS and k.count(".") == 2}
     assert sorted(want - have) == []
     assert sorted(have - want) == []
     assert [s for s in STAR_ID.values() if f"star.{s}" not in KB] == []
     assert [p for p in PALACE_NAMES if f"palace.{p}" not in KB] == []
-    assert [s for s in CHINH_TINH if any(f"{k}.{s}" not in KB for k in ("career", "body", "period_star"))] == []
+    assert [s for s in MAIN_STARS if any(f"{k}.{s}" not in KB for k in ("career", "body", "period_star"))] == []
 
 
 def test_glossary_covers_every_id():
@@ -66,7 +66,7 @@ def test_glossary_covers_every_id():
         by_kind.setdefault(t["kind"], set()).add(t["id"])
     assert set(STAR_ID.values()) <= by_kind["star"]
     assert set(PALACE_NAMES) <= by_kind["palace"]
-    assert set(TRANG_SINH_ID.values()) <= by_kind["life_stage"]
+    assert set(LIFE_STAGE_ID.values()) <= by_kind["life_stage"]
     assert {r["id"] for r in RULES} <= by_kind["pattern"]
     for t in GLOSSARY:
         assert t["label"] and t["gloss"]
@@ -97,14 +97,14 @@ def test_cautions_per_palace():
     """Lỗi cũ: một câu "Cần lưu ý" chép cho cả 12 cung của một sao."""
     seen = {}
     for k in KB:
-        if k.split(".")[0] in CHINH_TINH and "**Cần lưu ý:**" in KB[k]["body"]:
+        if k.split(".")[0] in MAIN_STARS and "**Cần lưu ý:**" in KB[k]["body"]:
             seen.setdefault((k.split(".")[0], KB[k]["body"].split("**Cần lưu ý:**")[1].strip()), []).append(k)
     assert [ks for ks in seen.values() if len(ks) > 1] == []
 
 
 def test_star_palace_uses_canonical_labels():
     label = {t["id"]: t["label"] for t in GLOSSARY if t["kind"] == "star"}
-    for s in CHINH_TINH:
+    for s in MAIN_STARS:
         assert label[s] in KB[f"{s}.menh.mieu_vuong"]["body"]
 
 
@@ -133,9 +133,9 @@ def test_api_kb_lookup():
 
 
 def test_transformations_by_palace_and_period():
-    hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
+    transformation = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
     periods = [f"{k}.{p}" for k in ("decade", "minor_limit") for p in PALACE_NAMES] + ["period.guide"]
-    assert [k for k in hoa + periods if k not in KB] == []
+    assert [k for k in transformation + periods if k not in KB] == []
 
 
 def test_book_notes_hidden_from_api():
