@@ -32,8 +32,8 @@ class ChartRequest(BaseModel):
     dob: date
     hour: int = Field(ge=0, le=11)
     gender: Literal["male", "female"]
-    region: Literal["bac", "nam"] = "bac"
-    ty_muon: bool = False
+    region: Literal["north", "south"] = "north"
+    late_rat_hour: bool = False
     view_year: int | None = Field(default=None, ge=1900, le=2100)
 
 

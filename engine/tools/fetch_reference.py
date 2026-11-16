@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# (dd-mm-yyyy, khung giờ 0..11 hoặc "ty_muon", giới tính, ghi chú độ phủ)
+# (dd-mm-yyyy, khung giờ 0..11 hoặc "late_rat_hour", giới tính, ghi chú độ phủ)
 CASES = [
     ("15-03-1984", 3, "male", "Giáp, dương nam"),
     ("07-08-1985", 5, "female", "Ất, âm nữ"),
@@ -39,8 +39,8 @@ CASES = [
     ("05-04-2023", 9, "male", "tháng 2 nhuận 2023"),
     ("10-08-2017", 11, "female", "tháng 6 nhuận 2017"),
     ("15-08-2025", 5, "male", "tháng 6 nhuận 2025"),
-    ("12-03-1999", "ty_muon", "male", "Tý muộn"),
-    ("20-07-2005", "ty_muon", "female", "Tý muộn"),
+    ("12-03-1999", "late_rat_hour", "male", "Tý muộn"),
+    ("20-07-2005", "late_rat_hour", "female", "Tý muộn"),
     ("08-08-2008", 0, "male", "Tý sớm"),
     ("31-12-2015", 7, "female", "cuối năm dương"),
     ("14-02-1976", 4, "male", "1976, sau mốc múi giờ"),
@@ -69,7 +69,7 @@ API = "https://tuvidaiviet.com/api/board"
 
 
 def api_hour(khung: int | str) -> int:
-    if khung == "ty_muon":
+    if khung == "late_rat_hour":
         return 24
     return 1 if khung == 0 else 2 * khung
 

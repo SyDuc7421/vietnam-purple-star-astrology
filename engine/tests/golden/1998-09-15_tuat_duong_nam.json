@@ -5,30 +5,30 @@
     "dob": "1998-09-15",
     "hour": 10,
     "gender": "male",
-    "region": "bac",
-    "ty_muon": false,
+    "region": "north",
+    "late_rat_hour": false,
     "view_year": 2026
   },
   "expected": {
-    "thien_ban": {
+    "center": {
       "lunar": {
         "m": 7,
         "d": 25
       },
-      "can_chi": {
+      "stem_branch": {
         "year": "mau_dan",
         "month": "canh_than",
         "day": "at_suu",
         "hour": "binh_tuat"
       },
-      "am_duong": "duong_nam",
-      "ban_menh": "thanh_dau_tho",
+      "yin_yang": "duong_nam",
+      "nayin": "thanh_dau_tho",
       "cuc": "thuy_nhi_cuc",
-      "menh_chu": "loc_ton",
-      "than_chu": "thien_luong",
-      "thuan_nghich": "thuan_ly",
-      "cung_menh": "tuat",
-      "cung_than": "ngo",
+      "life_ruler": "loc_ton",
+      "body_ruler": "thien_luong",
+      "yin_yang_harmony": "concordant",
+      "life_branch": "tuat",
+      "body_branch": "ngo",
       "tuan": [
         "than",
         "dau"
@@ -42,27 +42,27 @@
       "ty": {
         "name": "phuc_duc",
         "stem": "giap",
-        "is_than": false,
-        "dai_han": 22,
-        "tieu_han": "tuat",
-        "trang_sinh": "de_vuong",
+        "is_body": false,
+        "decade_start": 22,
+        "minor_limit_branch": "tuat",
+        "life_stage": "de_vuong",
         "stars": [
           {
             "id": "dieu_khach",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "hoa_ky",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "hy_than",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "phong_cao",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_co",
@@ -71,21 +71,21 @@
           },
           {
             "id": "thien_hu",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "thien_khoc",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "thien_tai",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "van_xuong",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "H"
           }
         ]
@@ -93,27 +93,27 @@
       "suu": {
         "name": "dien_trach",
         "stem": "at",
-        "is_than": false,
-        "dai_han": 32,
-        "tieu_han": "hoi",
-        "trang_sinh": "suy",
+        "is_body": false,
+        "decade_start": 32,
+        "minor_limit_branch": "hoi",
+        "life_stage": "suy",
         "stars": [
           {
             "id": "benh_phu",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "dia_giai",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "dia_khong",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "hong_loan",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "pha_quan",
@@ -122,19 +122,19 @@
           },
           {
             "id": "qua_tu",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "quoc_an",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_khoi",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "truc_phu",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "tu_vi",
@@ -146,32 +146,32 @@
       "dan": {
         "name": "quan_loc",
         "stem": "giap",
-        "is_than": false,
-        "dai_han": 42,
-        "tieu_han": "ty",
-        "trang_sinh": "benh",
+        "is_body": false,
+        "decade_start": 42,
+        "minor_limit_branch": "ty",
+        "life_stage": "benh",
         "stars": [
           {
             "id": "bach_ho",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "dai_hao",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "D"
           },
           {
             "id": "thai_tue",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thien_giai",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "van_khuc",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "H"
           }
         ]
@@ -179,27 +179,27 @@
       "mao": {
         "name": "no_boc",
         "stem": "at",
-        "is_than": false,
-        "dai_han": 52,
-        "tieu_han": "suu",
-        "trang_sinh": "tu",
+        "is_body": false,
+        "decade_start": 52,
+        "minor_limit_branch": "suu",
+        "life_stage": "tu",
         "stars": [
           {
             "id": "dao_hoa",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "phuc_binh",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thien_hinh",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "D"
           },
           {
             "id": "thien_khong",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thien_phu",
@@ -208,69 +208,69 @@
           },
           {
             "id": "thien_phuc",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_quan",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_quy",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_thuong",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thieu_duong",
-            "polarity": "tot"
+            "polarity": "good"
           }
         ]
       },
       "thin": {
         "name": "thien_di",
         "stem": "binh",
-        "is_than": false,
-        "dai_han": 62,
-        "tieu_han": "dan",
-        "trang_sinh": "mo",
+        "is_body": false,
+        "decade_start": 62,
+        "minor_limit_branch": "dan",
+        "life_stage": "mo",
         "stars": [
           {
             "id": "bat_toa",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "da_la",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "D"
           },
           {
             "id": "da_la",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "hoa_khoa",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "V"
           },
           {
             "id": "hoa_quyen",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "B"
           },
           {
             "id": "huu_bat",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "quan_phu_bs",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "tang_mon",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
@@ -280,38 +280,38 @@
           },
           {
             "id": "thai_phu",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_khoc",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "thien_la",
-            "polarity": "xau"
+            "polarity": "bad"
           }
         ]
       },
       "ti": {
         "name": "tat_ach",
         "stem": "dinh",
-        "is_than": false,
-        "dai_han": 72,
-        "tieu_han": "mao",
-        "trang_sinh": "tuyet",
+        "is_body": false,
+        "decade_start": 72,
+        "minor_limit_branch": "mao",
+        "life_stage": "tuyet",
         "stars": [
           {
             "id": "bac_sy",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "co_than",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "hoa_loc",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "D"
           },
           {
@@ -321,22 +321,22 @@
           },
           {
             "id": "linh_tinh",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "D"
           },
           {
             "id": "loc_ton",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "D"
           },
           {
             "id": "loc_ton",
-            "polarity": "tot",
-            "luu": true
+            "polarity": "good",
+            "flowing": true
           },
           {
             "id": "luu_ha",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "tham_lang",
@@ -345,21 +345,21 @@
           },
           {
             "id": "thien_su",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thieu_am",
-            "polarity": "tot"
+            "polarity": "good"
           }
         ]
       },
       "ngo": {
         "name": "tai_bach",
         "stem": "mau",
-        "is_than": true,
-        "dai_han": 82,
-        "tieu_han": "thin",
-        "trang_sinh": "thai",
+        "is_body": true,
+        "decade_start": 82,
+        "minor_limit_branch": "thin",
+        "life_stage": "thai",
         "stars": [
           {
             "id": "cu_mon",
@@ -368,65 +368,65 @@
           },
           {
             "id": "dau_quan",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "kinh_duong",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "kinh_duong",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "long_tri",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "luc_si",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "quan_phu",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "thai_tue",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "thien_tru",
-            "polarity": "tot"
+            "polarity": "good"
           }
         ]
       },
       "mui": {
         "name": "tu_tuc",
         "stem": "ky",
-        "is_than": false,
-        "dai_han": 92,
-        "tieu_han": "ti",
-        "trang_sinh": "duong",
+        "is_body": false,
+        "decade_start": 92,
+        "minor_limit_branch": "ti",
+        "life_stage": "duong",
         "stars": [
           {
             "id": "nguyet_duc",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thanh_long",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_dieu",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "thien_hy",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_tuong",
@@ -435,42 +435,42 @@
           },
           {
             "id": "thien_viet",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_y",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "tu_phu",
-            "polarity": "xau"
+            "polarity": "bad"
           }
         ]
       },
       "than": {
         "name": "phu_the",
         "stem": "canh",
-        "is_than": false,
-        "dai_han": 102,
-        "tieu_han": "ngo",
-        "trang_sinh": "truong_sinh",
+        "is_body": false,
+        "decade_start": 102,
+        "minor_limit_branch": "ngo",
+        "life_stage": "truong_sinh",
         "stars": [
           {
             "id": "giai_than",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "luu_nien_van_tinh",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "phuong_cac",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "tang_mon",
-            "polarity": "xau",
-            "luu": true
+            "polarity": "bad",
+            "flowing": true
           },
           {
             "id": "thien_dong",
@@ -479,7 +479,7 @@
           },
           {
             "id": "thien_hu",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
@@ -489,49 +489,49 @@
           },
           {
             "id": "thien_ma",
-            "polarity": "tot",
+            "polarity": "good",
             "brightness": "H"
           },
           {
             "id": "thien_ma",
-            "polarity": "tot",
-            "luu": true
+            "polarity": "good",
+            "flowing": true
           },
           {
             "id": "thien_tho",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "tieu_hao",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "D"
           },
           {
             "id": "tue_pha",
-            "polarity": "xau"
+            "polarity": "bad"
           }
         ]
       },
       "dau": {
         "name": "huynh_de",
         "stem": "tan",
-        "is_than": false,
-        "dai_han": 112,
-        "tieu_han": "mui",
-        "trang_sinh": "moc_duc",
+        "is_body": false,
+        "decade_start": 112,
+        "minor_limit_branch": "mui",
+        "life_stage": "moc_duc",
         "stars": [
           {
             "id": "dia_kiep",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "long_duc",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "pha_toai",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "that_sat",
@@ -540,7 +540,7 @@
           },
           {
             "id": "tuong_quan",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "vu_khuc",
@@ -552,39 +552,39 @@
       "tuat": {
         "name": "menh",
         "stem": "nham",
-        "is_than": false,
-        "dai_han": 2,
-        "tieu_han": "than",
-        "trang_sinh": "quan_doi",
+        "is_body": false,
+        "decade_start": 2,
+        "minor_limit_branch": "than",
+        "life_stage": "quan_doi",
         "stars": [
           {
             "id": "bach_ho",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "dia_vong",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "duong_phu",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "hoa_cai",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "ta_phu",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "tam_thai",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "tau_thu",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thai_duong",
@@ -596,35 +596,35 @@
       "hoi": {
         "name": "phu_mau",
         "stem": "quy",
-        "is_than": false,
-        "dai_han": 12,
-        "tieu_han": "dau",
-        "trang_sinh": "lam_quan",
+        "is_body": false,
+        "decade_start": 12,
+        "minor_limit_branch": "dau",
+        "life_stage": "lam_quan",
         "stars": [
           {
             "id": "an_quang",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "hoa_tinh",
-            "polarity": "xau",
+            "polarity": "bad",
             "brightness": "H"
           },
           {
             "id": "kiep_sat",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "phi_liem",
-            "polarity": "xau"
+            "polarity": "bad"
           },
           {
             "id": "phuc_duc",
-            "polarity": "tot"
+            "polarity": "good"
           },
           {
             "id": "thien_duc",
-            "polarity": "tot"
+            "polarity": "good"
           }
         ]
       }

@@ -16,7 +16,7 @@ export function QuickSummary({ chart, matches }: { chart: Chart; matches: RuleMa
     ["Mệnh chủ · Thân chủ", `${STAR_LABEL[s.menhChu]} · ${STAR_LABEL[s.thanChu]}`],
     ["Âm Dương", `${MISC_LABEL[s.amDuong]} · ${MISC_LABEL[s.thuanNghich]}`],
     [
-      `Hạn năm ${chart.thien_ban.view_year}`,
+      `Hạn năm ${chart.center.view_year}`,
       (() => {
         const han = hanInfo(chart);
         const name = (b: string) => PALACE_LABEL[chart.palaces.find((p) => p.branch === b)!.name];

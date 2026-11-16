@@ -79,7 +79,7 @@ def _stem(n: int) -> str:
 def _polarity(sid: str, star_kind: int) -> str | None:
     if sid in CHINH_TINH:
         return None
-    return POLARITY_OVERRIDE.get(sid, "tot" if star_kind < 10 else "xau")
+    return POLARITY_OVERRIDE.get(sid, "good" if star_kind < 10 else "bad")
 
 
 def _palace_stem(year_stem: int, cung: int) -> str:
@@ -114,10 +114,10 @@ def build_chart(inp: ChartInput) -> dict:
     n = normalize(inp)
     view_year = inp.view_year or date.today().year
     gio = inp.hour + 1  # lasotuvi: 1 = Tý
-    gioi_tinh = 1 if inp.gender == "male" else -1
+    gender_sign = 1 if inp.gender == "male" else -1
 
     # Truyền thẳng ngày âm đã đổi theo múi giờ lịch sử (duongLich=False)
-    db = lapDiaBan(diaBan, n.lunar_d, n.lunar_m, n.lunar_y, gio, gioi_tinh, False, n.tz)
+    db = lapDiaBan(diaBan, n.lunar_d, n.lunar_m, n.lunar_y, gio, gender_sign, False, n.tz)
 
     month_stem, year_stem, year_branch = ngayThangNamCanChi(n.lunar_d, n.lunar_m, n.lunar_y, False, n.tz)
     day_stem, day_branch = canChiNgay(n.solar.day, n.solar.month, n.solar.year, True, n.tz)
@@ -128,7 +128,7 @@ def build_chart(inp: ChartInput) -> dict:
     year_yin_yang = thienCan[year_stem]["amDuong"]
     life_yin_yang = 1 if db.cungMenh % 2 == 1 else -1
     cuc = nguHanh(timCuc(db.cungMenh, year_stem))
-    hoa_of = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TU_HOA[year_stem]))
+    transforms = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TU_HOA[year_stem]))
 
     palaces = []
     tuan, triet = [], []
@@ -140,15 +140,15 @@ def build_chart(inp: ChartInput) -> dict:
         if getattr(cell, "trietLo", False):
             triet.append(b)
 
-        stars, trang_sinh = [], None
+        stars, life_stage = [], None
         for s in cell.cungSao:
             if s["saoID"] in TRANG_SINH_ID:
-                trang_sinh = TRANG_SINH_ID[s["saoID"]]
+                life_stage = TRANG_SINH_ID[s["saoID"]]
                 continue
             sid = STAR_ID[s["saoID"]]
             star = {
                 "id": sid,
-                "kind": "chinh" if sid in CHINH_TINH else "phu",
+                "kind": "main" if sid in CHINH_TINH else "minor",
                 "element": element_of(sid, s["saoNguHanh"]),
                 "polarity": _polarity(sid, s["saoLoai"]),
             }
@@ -160,8 +160,8 @@ def build_chart(inp: ChartInput) -> dict:
             )
             if brightness:
                 star["brightness"] = brightness
-            if sid in hoa_of:
-                star["hoa_of"] = hoa_of[sid]
+            if sid in transforms:
+                star["transforms"] = transforms[sid]
             stars.append(star)
 
         palaces.append(
@@ -169,10 +169,10 @@ def build_chart(inp: ChartInput) -> dict:
                 "branch": b,
                 "stem": _palace_stem(year_stem, cung),
                 "name": PALACE_NAMES[(cung - db.cungMenh) % 12],
-                "is_than": cell.cungThan,
-                "dai_han": cell.cungDaiHan,
-                "tieu_han": slug(cell.cungTieuHan),
-                "trang_sinh": trang_sinh,
+                "is_body": cell.cungThan,
+                "decade_start": cell.cungDaiHan,
+                "minor_limit_branch": slug(cell.cungTieuHan),
+                "life_stage": life_stage,
                 "stars": stars,
             }
         )
@@ -182,10 +182,10 @@ def build_chart(inp: ChartInput) -> dict:
         palaces[cung - 1]["stars"].append(
             {
                 "id": sid,
-                "kind": "phu",
+                "kind": "minor",
                 "element": _ELEMENT_OF[sid],
-                "polarity": "tot" if sid in ("loc_ton", "thien_ma") else "xau",
-                "luu": True,
+                "polarity": "good" if sid in ("loc_ton", "thien_ma") else "bad",
+                "flowing": True,
             }
         )
 
@@ -197,29 +197,29 @@ def build_chart(inp: ChartInput) -> dict:
                 "hour": inp.hour,
                 "gender": inp.gender,
                 "region": inp.region,
-                "ty_muon": inp.ty_muon,
+                "late_rat_hour": inp.late_rat_hour,
                 "view_year": view_year,
             },
             "normalized": {"solar": n.solar.isoformat(), "tz": n.tz},
         },
-        "thien_ban": {
+        "center": {
             "solar": inp.dob.isoformat(),
             "lunar": {"y": n.lunar_y, "m": n.lunar_m, "d": n.lunar_d, "leap": n.leap},
-            "can_chi": {
+            "stem_branch": {
                 "year": f"{_stem(year_stem)}_{_branch(year_branch)}",
                 "month": f"{_stem(month_stem)}_{_branch(month_branch)}",
                 "day": f"{_stem(day_stem)}_{_branch(day_branch)}",
                 "hour": f"{_stem(hour_stem)}_{_branch(gio)}",
             },
-            "am_duong": f"{'duong' if year_yin_yang == 1 else 'am'}_{'nam' if gioi_tinh == 1 else 'nu'}",
-            "ban_menh": _nayin(year_branch, year_stem),
-            "cuc": {"id": CUC_ID[cuc["id"]], "so": cuc["cuc"]},
-            "menh_chu": MENH_CHU[year_branch - 1],
-            "than_chu": THAN_CHU[year_branch - 1],
-            "cung_menh": _branch(db.cungMenh),
-            "cung_than": _branch(db.cungThan),
+            "yin_yang": f"{'duong' if year_yin_yang == 1 else 'am'}_{'nam' if gender_sign == 1 else 'nu'}",
+            "nayin": _nayin(year_branch, year_stem),
+            "cuc": {"id": CUC_ID[cuc["id"]], "number": cuc["cuc"]},
+            "life_ruler": MENH_CHU[year_branch - 1],
+            "body_ruler": THAN_CHU[year_branch - 1],
+            "life_branch": _branch(db.cungMenh),
+            "body_branch": _branch(db.cungThan),
             # P5: thuận lý khi âm dương năm sinh trùng âm dương cung Mệnh
-            "thuan_nghich": "thuan_ly" if year_yin_yang == life_yin_yang else "nghich_ly",
+            "yin_yang_harmony": "concordant" if year_yin_yang == life_yin_yang else "discordant",
             "tuan": tuan,
             "triet": triet,
             "view_year": view_year,

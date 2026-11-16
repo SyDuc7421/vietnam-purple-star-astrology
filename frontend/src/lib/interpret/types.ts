@@ -40,10 +40,10 @@ export type InterpretContext = {
     age: number;
     view_year: number;
     lunar_year: number;
-    am_duong: string;
-    ban_menh: string;
+    yin_yang: string;
+    nayin: string;
     cuc: string;
-    can_chi_year: string;
+    stem_branch_year: string;
   };
   limits: { ages: [number, number]; years: [number, number] };
   facts: Fact[];

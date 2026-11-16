@@ -8,7 +8,7 @@ const valid: ChartFormValues = {
   dob: "01/10/2026",
   hour: "1",
   gender: "male",
-  region: "bac",
+  region: "north",
   congViec: "",
   moiQuanHe: "",
 };
@@ -68,11 +68,11 @@ describe("validateChartForm", () => {
 
   it("thêm region khi năm sinh < 1976 và các trường tùy chọn khi có", () => {
     const res = validateChartForm(
-      { ...valid, dob: "30/01/1968", region: "nam", congViec: " Kỹ sư ", moiQuanHe: "da_ket_hon" },
+      { ...valid, dob: "30/01/1968", region: "south", congViec: " Kỹ sư ", moiQuanHe: "da_ket_hon" },
       TODAY
     );
     expect(res.ok && new URLSearchParams(res.href.split("?")[1]).toString()).toBe(
-      "name=Nguy%E1%BB%85n+V%C4%83n+A&dob=1968-01-30&hour=1&gender=male&region=nam&cong_viec=K%E1%BB%B9+s%C6%B0&moi_quan_he=da_ket_hon"
+      "name=Nguy%E1%BB%85n+V%C4%83n+A&dob=1968-01-30&hour=1&gender=male&region=south&cong_viec=K%E1%BB%B9+s%C6%B0&moi_quan_he=da_ket_hon"
     );
   });
 
@@ -91,10 +91,10 @@ describe("validateChartForm", () => {
 
 describe("parseChartQuery / chartHref", () => {
   it("đọc lại đúng query do form dựng", () => {
-    const res = validateChartForm({ ...valid, dob: "30/01/1968", region: "nam", congViec: "Kỹ sư" }, TODAY);
+    const res = validateChartForm({ ...valid, dob: "30/01/1968", region: "south", congViec: "Kỹ sư" }, TODAY);
     if (!res.ok) throw new Error("form phải hợp lệ");
     const query = parseChartQuery(new URLSearchParams(res.href.split("?")[1]));
-    expect(query).toEqual({ name: "Nguyễn Văn A", dob: "1968-01-30", hour: 1, gender: "male", region: "nam", cong_viec: "Kỹ sư" });
+    expect(query).toEqual({ name: "Nguyễn Văn A", dob: "1968-01-30", hour: 1, gender: "male", region: "south", cong_viec: "Kỹ sư" });
     expect(chartHref(query!)).toBe(res.href);
   });
 
@@ -110,30 +110,44 @@ describe("parseChartQuery / chartHref", () => {
 });
 
 describe("Tý muộn", () => {
-  it("form chọn Tý muộn → hour=0&ty_muon=1", () => {
-    const res = validateChartForm({ ...valid, hour: "ty_muon" }, TODAY);
-    expect(res.ok && res.href).toBe("/la-so?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=0&gender=male&ty_muon=1");
+  it("form chọn Tý muộn → hour=0&late_rat_hour=1", () => {
+    const res = validateChartForm({ ...valid, hour: "late_rat_hour" }, TODAY);
+    expect(res.ok && res.href).toBe("/la-so?name=Nguy%E1%BB%85n+V%C4%83n+A&dob=2026-10-01&hour=0&gender=male&late_rat_hour=1");
   });
 
-  it("đọc lại ty_muon từ URL", () => {
-    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=0&gender=male&ty_muon=1"))).toEqual({
+  it("đọc lại late_rat_hour từ URL", () => {
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=0&gender=male&late_rat_hour=1"))).toEqual({
       name: "A",
       dob: "2000-01-01",
       hour: 0,
       gender: "male",
-      ty_muon: true,
+      late_rat_hour: true,
     });
   });
 
-  it("ty_muon chỉ hợp lệ với giờ Tý", () => {
-    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=3&gender=male&ty_muon=1"))).toBeNull();
+  it("late_rat_hour chỉ hợp lệ với giờ Tý", () => {
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=2000-01-01&hour=3&gender=male&late_rat_hour=1"))).toBeNull();
   });
 });
 
 describe("queryToFormValues", () => {
   it("điền lại form từ URL để sửa khi lỗi", () => {
     expect(
-      queryToFormValues({ name: "A", dob: "1968-01-30", hour: 0, gender: "female", region: "nam", ty_muon: true, cong_viec: "Kỹ sư" })
-    ).toEqual({ name: "A", dob: "30/01/1968", hour: "ty_muon", gender: "female", region: "nam", congViec: "Kỹ sư", moiQuanHe: "" });
+      queryToFormValues({ name: "A", dob: "1968-01-30", hour: 0, gender: "female", region: "south", late_rat_hour: true, cong_viec: "Kỹ sư" })
+    ).toEqual({ name: "A", dob: "30/01/1968", hour: "late_rat_hour", gender: "female", region: "south", congViec: "Kỹ sư", moiQuanHe: "" });
+  });
+});
+
+describe("query cũ (trước decision 012)", () => {
+  it("nhận query cũ region=bac|nam, ty_muon=1", () => {
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=1960-01-01&hour=0&gender=male&region=nam&ty_muon=1"))).toEqual({
+      name: "A",
+      dob: "1960-01-01",
+      hour: 0,
+      gender: "male",
+      region: "south",
+      late_rat_hour: true,
+    });
+    expect(parseChartQuery(new URLSearchParams("name=A&dob=1960-01-01&hour=1&gender=male&region=bac"))?.region).toBe("north");
   });
 });

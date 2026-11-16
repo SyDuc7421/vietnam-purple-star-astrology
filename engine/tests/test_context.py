@@ -17,7 +17,7 @@ def test_overview_takes_menh_and_trine(chart):
     assert ctx["focus"]["palace"] == "menh"
     palaces = {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"}
     assert "menh" in palaces and palaces <= {"menh", "quan_loc", "tai_bach", "thien_di",
-                                              next(p["name"] for p in chart["palaces"] if p["is_than"])}
+                                              next(p["name"] for p in chart["palaces"] if p["is_body"])}
     assert not any(f.get("luu") for f in ctx["facts"])
     assert {m["palace"] for m in ctx["matches"]} <= {"menh"}
     assert ctx["kb"] and len({e["key"] for e in ctx["kb"]}) == len(ctx["kb"])
@@ -92,7 +92,7 @@ def test_kb_minor_stars_same_palace_first(chart):
 def test_kb_general_careers_and_body(chart):
     """Quan Lộc: nghề theo chính tinh tam hợp Mệnh–Tài–Quan. Tật Ách: vùng cơ thể theo sao ở cung."""
     by = {p["name"]: p for p in chart["palaces"]}
-    chinh = {s["id"] for n in ("menh", "tai_bach", "quan_loc") for s in by[n]["stars"] if s["kind"] == "chinh" and not s.get("luu")}
+    chinh = {s["id"] for n in ("menh", "tai_bach", "quan_loc") for s in by[n]["stars"] if s["kind"] == "main" and not s.get("flowing")}
     keys = {e["key"] for e in build_context(chart, "cung.quan_loc")["kb"]}
     assert chinh and {f"nghe.{s}" for s in chinh} <= keys
     keys = {e["key"] for e in build_context(chart, "cung.tat_ach")["kb"]}
@@ -105,7 +105,7 @@ def test_period_has_entering_stars(chart):
     for section in ("dai_han_hien_tai", "luu_nien"):
         ctx = build_context(chart, section)
         focus = next(p for p in chart["palaces"] if p["branch"] == ctx["focus"]["branch"])
-        chinh = [s["id"] for s in focus["stars"] if s["kind"] == "chinh" and not s.get("luu")]
+        chinh = [s["id"] for s in focus["stars"] if s["kind"] == "main" and not s.get("flowing")]
         keys = {e["key"] for e in ctx["kb"]}
         assert any(k.startswith("han_sao.") for k in keys)
         assert all(f"han_sao.{s}" in keys for s in chinh)
@@ -118,7 +118,7 @@ def test_kb_has_trine_main_stars(chart):
     keys = {e["key"] for e in ctx["kb"]}
     for name in ("menh", "quan_loc"):
         for s in by[name]["stars"]:
-            if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness"):
+            if s["kind"] == "main" and not s.get("flowing") and s.get("brightness"):
                 assert any(k.startswith(f"{s['id']}.{name}.") for k in keys)
 
 
@@ -130,7 +130,7 @@ def test_yearly_has_decade_context_and_yearly_transformation(chart):
     assert {f"f.han.luu_tu_hoa.{h}" for h in ("loc", "quyen", "khoa", "ky")} <= ids
     dai = next(f for f in luu["facts"] if f["id"] == "f.han.dai_han_hien_tai")
     # Chính tinh cung đại hạn (Phúc Đức) có mặt dù không nằm trong tam phương tiểu hạn (Quan Lộc)
-    assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "chinh" for f in luu["facts"])
+    assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "main" for f in luu["facts"])
     keys = [e["key"] for e in luu["kb"]]
     assert f"dai_han.{dai['palace']}" in keys
     # KB Hóa theo cung cho cả cung Lưu Tứ Hóa nhập
@@ -173,7 +173,7 @@ def test_topic_and_ask_have_minor_star_kb_each_palace(chart):
     # Phụ tinh đồng cung ở cung chuyên đề ngoài tam phương cung chính (Nô Bộc khi luận sự nghiệp) vẫn có KB sao.*
     ctx = build_context(chart, "chu_de.su_nghiep_tai_chinh")
     keys = {e["key"] for e in ctx["kb"]}
-    no_boc = [f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["palace"] == "no_boc" and f["kind"] == "phu" and not f["luu"]]
+    no_boc = [f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["palace"] == "no_boc" and f["kind"] == "minor" and not f["luu"]]
     assert no_boc and all(f"sao.{s}" in keys for s in no_boc)
     # Hỏi đáp: như trên nhưng bỏ nhóm "khac" ngoài cung Mệnh để context không phình
     from tuvi_engine.facts import STAR_GROUP

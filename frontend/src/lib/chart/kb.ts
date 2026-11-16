@@ -12,11 +12,11 @@ export const brightnessGroup = (b?: Brightness) => (b ? GROUP[b] : null);
 // Chính tinh để tra "ý nghĩa sao trong cung"; Vô Chính Diệu thì mượn cung xung chiếu
 export function starPalaceKeys(chart: Chart, branch: Branch) {
   const palace = chart.palaces.find((p) => p.branch === branch)!;
-  const own = palace.stars.filter((s) => s.kind === "chinh" && !s.luu);
+  const own = palace.stars.filter((s) => s.kind === "main" && !s.flowing);
   const borrowed = !own.length;
   const source = borrowed ? chart.palaces.find((p) => p.branch === tamPhuong(branch).xung)! : palace;
   return source.stars
-    .filter((s) => s.kind === "chinh" && !s.luu && s.brightness)
+    .filter((s) => s.kind === "main" && !s.flowing && s.brightness)
     .map((s) => ({ star: s.id, key: `${s.id}.${palace.name}.${brightnessGroup(s.brightness)}`, borrowed }));
 }
 
@@ -29,7 +29,7 @@ export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, toHop: ToHo
     keys.add(`dai_han.${p.name}`);
     for (const { key } of starPalaceKeys(chart, p.branch)) keys.add(key);
     // Tứ Hóa theo cung
-    for (const s of p.stars) if (HOA.has(s.id) && !s.luu) keys.add(`${s.id}.${p.name}`);
+    for (const s of p.stars) if (HOA.has(s.id) && !s.flowing) keys.add(`${s.id}.${p.name}`);
   }
   const tieu = chart.palaces.find((p) => p.branch === hanInfo(chart).tieuHan.branch)!;
   keys.add(`tieu_han.${tieu.name}`);

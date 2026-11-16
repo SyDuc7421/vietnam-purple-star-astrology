@@ -30,6 +30,16 @@ LAYERS = {
     "frontend": ["la-so", "da-luu", "thien-ban"],
 }
 
+# Chỗ còn đọc tên cũ có chủ đích: link, lá số lưu và dữ liệu nguồn trước decision 012
+LEGACY_OK = {
+    "engine/tools/import_reference.py": {"thuan_ly", "nghich_ly"},
+    "engine/tools/review_reports.py": {"ty_muon"},
+    "frontend/src/lib/chart/input.ts": {"ty_muon"},
+    "frontend/src/lib/chart/input.test.ts": {"ty_muon"},
+    "frontend/src/lib/chart/saved.ts": {"ty_muon"},
+    "frontend/src/lib/chart/saved.test.ts": {"ty_muon"},
+}
+
 VI_TEST_PARTS = {"khong", "co", "va", "cua", "theo", "nap", "lay", "gom", "moi", "khoi", "noi", "ghi", "dung", "chua",
                  "ten", "sinh", "quyet", "dinh", "lon", "cac", "giua", "ro", "dac", "tinh", "nghich", "ly", "khi", "khac",
                  "xem", "ban", "boi", "canh", "nhieu", "thong", "truoc", "toan", "diem", "thang", "chu", "phu", "sao",
@@ -66,6 +76,8 @@ def scan(tokens: list[str]) -> list[str]:
         rel = path.relative_to(ROOT)
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             for m in pattern.finditer(_strip_comment(line, path.suffix)):
+                if m.group(1) in LEGACY_OK.get(str(rel), set()):
+                    continue
                 hits.append(f"{rel}:{n}: {m.group(1)}")
     names = [p.name for p in (ROOT / "kb").iterdir() if p.is_dir()]
     names += [p.name for p in (FRONTEND / "src" / "app").iterdir() if p.is_dir()]
@@ -82,7 +94,6 @@ def test_layer_internal():
     _check("internal")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 2")
 def test_layer_chart():
     _check("chart")
 

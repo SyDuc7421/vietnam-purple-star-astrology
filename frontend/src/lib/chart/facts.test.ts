@@ -27,7 +27,7 @@ describe("palaceFacts", () => {
     expect(ids(f.majors)).toEqual(["that_sat"]);
     expect(ids(f.good)).toEqual(["thien_ma", "thien_y", "luu_nien_van_tinh"]);
     expect(ids(f.bad)).toEqual(["thien_dieu", "co_than", "tieu_hao", "tang_mon"]);
-    expect(f.luu.map((s) => s.id)).toEqual(["thien_ma", "tang_mon"]);
+    expect(f.flowing.map((s) => s.id)).toEqual(["thien_ma", "tang_mon"]);
   });
 
   it("tam phương tứ chính kèm vai trò", () => {
@@ -63,11 +63,11 @@ describe("palaceFacts", () => {
   it("Vô Chính Diệu mượn chính tinh cung xung chiếu", () => {
     const chart: Chart = {
       ...MOCK_CHART,
-      palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "chinh") } : p)),
+      palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "main") } : p)),
     };
     const f = palaceFacts(chart, "than");
     expect(f.majors).toEqual([]);
-    expect(f.vcd).toEqual({ from: "dan", stars: MOCK_CHART.palaces.find((p) => p.branch === "dan")!.stars.filter((s) => s.kind === "chinh") });
+    expect(f.vcd).toEqual({ from: "dan", stars: MOCK_CHART.palaces.find((p) => p.branch === "dan")!.stars.filter((s) => s.kind === "main") });
     expect(palaceFacts(MOCK_CHART, "than").vcd).toBeNull();
   });
 
@@ -79,14 +79,14 @@ describe("palaceFacts", () => {
 describe("quickSummary", () => {
   it("tóm tắt nhanh theo SPEC §2 (rule-based)", () => {
     expect(quickSummary(MOCK_CHART)).toEqual({
-      menh: { branch: "than", stem: "binh", majors: MOCK_CHART.palaces.find((p) => p.branch === "than")!.stars.filter((s) => s.kind === "chinh") },
+      menh: { branch: "than", stem: "binh", majors: MOCK_CHART.palaces.find((p) => p.branch === "than")!.stars.filter((s) => s.kind === "main") },
       than: { branch: "tuat", palace: "phuc_duc" },
       cuc: "hoa_luc_cuc",
       banMenh: "thien_ha_thuy",
       menhChu: "pha_quan",
       thanChu: "hoa_tinh",
       amDuong: "duong_nam",
-      thuanNghich: "thuan_ly",
+      thuanNghich: "concordant",
     });
   });
 });
@@ -95,7 +95,7 @@ describe("hanInfo", () => {
   it("tuổi âm, đại hạn hiện tại, tiểu hạn năm xem", () => {
     // Fixture: năm âm 2026, năm xem 2026 → 1 tuổi, chưa vào đại hạn đầu (Mệnh khởi 6)
     expect(hanInfo(MOCK_CHART)).toEqual({ age: 1, daiHan: null, tieuHan: { branch: "thin", yearBranch: "ngo" } });
-    const later = { ...MOCK_CHART, thien_ban: { ...MOCK_CHART.thien_ban, view_year: 2035 } };
+    const later = { ...MOCK_CHART, center: { ...MOCK_CHART.center, view_year: 2035 } };
     // 10 tuổi → đại hạn Mệnh (6–15); năm Ất Mão → tiểu hạn cung có tiểu hạn Mão
     expect(hanInfo(later)).toEqual({ age: 10, daiHan: { branch: "than", range: [6, 15] }, tieuHan: { branch: "suu", yearBranch: "mao" } });
   });
@@ -113,7 +113,7 @@ describe("luuNguyet, luuTuHoa", () => {
 
   it("Lưu Tứ Hóa năm Bính: Đồng, Cơ, Xương, Liêm ở cung sao gốc", () => {
     const hoa = luuTuHoa(MOCK_CHART);
-    const where = (id: string) => MOCK_CHART.palaces.find((p) => p.stars.some((s) => s.id === id && !s.luu))!.branch;
+    const where = (id: string) => MOCK_CHART.palaces.find((p) => p.stars.some((s) => s.id === id && !s.flowing))!.branch;
     expect(hoa[where("thien_dong")]).toContainEqual({ hoa: "Lưu Lộc", star: "thien_dong" });
     expect(hoa[where("liem_trinh")]).toContainEqual({ hoa: "Lưu Kỵ", star: "liem_trinh" });
     expect(Object.values(hoa).flat()).toHaveLength(4);

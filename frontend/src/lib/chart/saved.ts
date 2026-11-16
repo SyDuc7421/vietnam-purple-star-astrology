@@ -17,7 +17,9 @@ export function readSaved(storage: StorageLike): SavedChart[] {
     // kiểm lại từng mục bằng chính parser của URL
     return raw.flatMap((item) => {
       if (!item?.query || typeof item.savedAt !== "string") return [];
-      const query = parseChartQuery(new URLSearchParams(chartHref(item.query).split("?")[1]));
+      // lá số lưu trước decision 012 có ty_muon thay cho late_rat_hour
+      const stored = item.query.ty_muon ? { ...item.query, late_rat_hour: true } : item.query;
+      const query = parseChartQuery(new URLSearchParams(chartHref(stored).split("?")[1]));
       return query ? [{ query, savedAt: item.savedAt }] : [];
     })
       // mới lưu lên đầu; hoàn tác xóa (lưu lại với savedAt cũ) trả lá số về đúng chỗ

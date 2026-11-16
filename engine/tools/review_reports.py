@@ -92,8 +92,8 @@ def post_json(url: str, body: dict, headers: dict | None = None, timeout: int = 
 
 def context_for(engine: str, report: dict) -> dict:
     q = dict(urllib.parse.parse_qsl(report["input"]))
-    body = {"dob": q["dob"], "hour": int(q["hour"]), "gender": q["gender"], "region": q.get("region", "bac"),
-            "ty_muon": q.get("ty_muon") == "1", "section": report["section"]}
+    body = {"dob": q["dob"], "hour": int(q["hour"]), "gender": q["gender"], "region": {"bac": "north", "nam": "south"}.get(q.get("region", "north"), q.get("region", "north")),
+            "late_rat_hour": "1" in (q.get("late_rat_hour"), q.get("ty_muon")), "section": report["section"]}
     if q.get("view_year"):
         body["view_year"] = int(q["view_year"])
     return post_json(f"{engine}/v1/context", body)

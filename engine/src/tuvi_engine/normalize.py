@@ -9,7 +9,7 @@ from typing import Literal
 import yaml
 from lasotuvi.Lich_HND import S2L
 
-Region = Literal["bac", "nam"]
+Region = Literal["north", "south"]
 
 
 @dataclass(frozen=True)
@@ -17,8 +17,8 @@ class ChartInput:
     dob: date
     hour: int  # 0 = Tý … 11 = Hợi
     gender: Literal["male", "female"]
-    region: Region = "bac"
-    ty_muon: bool = False  # sinh 23:00–23:59: tính sang ngày hôm sau
+    region: Region = "north"
+    late_rat_hour: bool = False  # sinh 23:00–23:59: tính sang ngày hôm sau
     view_year: int | None = None
 
 
@@ -30,7 +30,7 @@ class Normalized:
     lunar_m: int
     lunar_y: int
     leap: bool
-    ty_muon: bool
+    late_rat_hour: bool
 
 
 @cache
@@ -50,12 +50,14 @@ def tz_offset(d: date, region: Region) -> int:
 def normalize(inp: ChartInput) -> Normalized:
     if not 0 <= inp.hour <= 11:
         raise ValueError("INVALID_HOUR: giờ sinh phải từ 0 (Tý) đến 11 (Hợi)")
-    if inp.ty_muon and inp.hour != 0:
+    if inp.region not in ("north", "south"):
+        raise ValueError("INVALID_REGION: region phải là north hoặc south")
+    if inp.late_rat_hour and inp.hour != 0:
         raise ValueError("INVALID_HOUR: Tý muộn chỉ dùng với giờ Tý")
     if not 1900 <= inp.dob.year <= 2100:
         raise ValueError("INVALID_DATE: năm sinh phải trong khoảng 1900–2100")
 
-    solar = inp.dob + timedelta(days=1) if inp.ty_muon else inp.dob
+    solar = inp.dob + timedelta(days=1) if inp.late_rat_hour else inp.dob
     tz = tz_offset(solar, inp.region)
     d, m, y, leap = S2L(solar.day, solar.month, solar.year, timeZone=tz)
-    return Normalized(solar=solar, tz=tz, lunar_d=d, lunar_m=m, lunar_y=y, leap=bool(leap), ty_muon=inp.ty_muon)
+    return Normalized(solar=solar, tz=tz, lunar_d=d, lunar_m=m, lunar_y=y, leap=bool(leap), late_rat_hour=inp.late_rat_hour)

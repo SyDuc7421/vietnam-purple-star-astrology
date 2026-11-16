@@ -26,7 +26,7 @@ import {
   validateChartForm,
 } from "@/lib/chart/input";
 
-const INITIAL: ChartFormValues = { name: "", dob: "", hour: "", gender: "", region: "bac", congViec: "", moiQuanHe: "" };
+const INITIAL: ChartFormValues = { name: "", dob: "", hour: "", gender: "", region: "north", congViec: "", moiQuanHe: "" };
 
 // thứ tự focus khi có lỗi
 const FIELD_ORDER = ["name", "dob", "hour", "gender"] as const;
@@ -84,7 +84,7 @@ function IconSelect({
 
 // Giờ Tý tách sớm / muộn: Tý muộn (23:00–23:59) tính sang ngày hôm sau (docs/decisions/004)
 const HOUR_OPTIONS = [
-  { value: "ty_muon", label: "Tý muộn (23:00–23:59)" },
+  { value: "late_rat_hour", label: "Tý muộn (23:00–23:59)" },
   { value: "0", label: "Tý sớm (00:00–00:59)" },
   ...HOURS.slice(1).map((h, i) => ({ value: String(i + 1), label: `${h.label} (${h.range})` })),
 ];
@@ -93,8 +93,8 @@ const GENDER_OPTIONS = [
   { value: "female", label: "Nữ" },
 ] as const;
 const REGION_OPTIONS = [
-  { value: "bac", label: "Miền Bắc" },
-  { value: "nam", label: "Miền Nam" },
+  { value: "north", label: "Miền Bắc" },
+  { value: "south", label: "Miền Nam" },
 ] as const;
 
 /** Form lập lá số (SPEC §2). Submit hợp lệ → /la-so?name&dob&hour&gender[&region]. */

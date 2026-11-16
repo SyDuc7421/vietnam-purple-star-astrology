@@ -13,22 +13,22 @@ export type Brightness = "M" | "V" | "D" | "B" | "H";
 
 export type Star = {
   id: string;
-  kind: "chinh" | "phu";
+  kind: "main" | "minor";
   brightness?: Brightness;
   element: Element;
-  polarity: "tot" | "xau" | null;
-  luu?: boolean;
-  hoa_of?: string; // Tứ Hóa: sao mà Hóa đi kèm
+  polarity: "good" | "bad" | null;
+  flowing?: boolean;
+  transforms?: string; // Tứ Hóa: sao mà Hóa đi kèm
 };
 
 export type Palace = {
   branch: Branch;
   stem: Stem;
   name: string;
-  is_than: boolean;
-  dai_han: number;
-  tieu_han: Branch;
-  trang_sinh: string;
+  is_body: boolean;
+  decade_start: number;
+  minor_limit_branch: Branch;
+  life_stage: string;
   stars: Star[];
 };
 
@@ -37,23 +37,23 @@ export type ChartInput = {
   dob: string;
   hour: number;
   gender: "male" | "female";
-  region: "bac" | "nam";
-  ty_muon: boolean;
+  region: "north" | "south";
+  late_rat_hour: boolean;
   view_year: number;
 };
 
-export type ThienBan = {
+export type CenterBoard = {
   solar: string;
   lunar: { y: number; m: number; d: number; leap: boolean };
-  can_chi: { year: string; month: string; day: string; hour: string };
-  am_duong: string;
-  ban_menh: string;
-  cuc: { id: string; so: number };
-  menh_chu: string;
-  than_chu: string;
-  cung_menh: Branch;
-  cung_than: Branch;
-  thuan_nghich: string;
+  stem_branch: { year: string; month: string; day: string; hour: string };
+  yin_yang: string;
+  nayin: string;
+  cuc: { id: string; number: number };
+  life_ruler: string;
+  body_ruler: string;
+  life_branch: Branch;
+  body_branch: Branch;
+  yin_yang_harmony: "concordant" | "discordant";
   tuan: [Branch, Branch];
   triet: [Branch, Branch];
   view_year: number;
@@ -61,7 +61,7 @@ export type ThienBan = {
 
 export type Chart = {
   meta: { engine_version: string; input: ChartInput; normalized?: { solar: string; tz: number } };
-  thien_ban: ThienBan;
+  center: CenterBoard;
   palaces: Palace[];
 };
 

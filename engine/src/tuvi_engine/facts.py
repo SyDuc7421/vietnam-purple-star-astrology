@@ -48,7 +48,7 @@ GIAP_PAIRS = {
 
 
 def star_group(star: dict) -> str:
-    return "chinh" if star["kind"] == "chinh" else STAR_GROUP.get(star["id"], "khac")
+    return "chinh" if star["kind"] == "main" else STAR_GROUP.get(star["id"], "khac")
 
 
 def shift(branch: str, n: int) -> str:
@@ -56,7 +56,7 @@ def shift(branch: str, n: int) -> str:
 
 
 def natal(palace: dict) -> list[str]:
-    return [s["id"] for s in palace["stars"] if not s.get("luu")]
+    return [s["id"] for s in palace["stars"] if not s.get("flowing")]
 
 
 def trine_branches(branch: str) -> tuple[str, str, str]:
@@ -66,7 +66,7 @@ def trine_branches(branch: str) -> tuple[str, str, str]:
 
 def build_facts(chart: dict) -> dict:
     by_branch = {p["branch"]: p for p in chart["palaces"]}
-    tb = chart["thien_ban"]
+    tb = chart["center"]
     facts: list[dict] = []
 
     def ref(b: str) -> dict:
@@ -78,7 +78,7 @@ def build_facts(chart: dict) -> dict:
         for s in p["stars"]:
             facts.append(
                 {
-                    "id": f"f.{name}.{s['id']}{'.luu' if s.get('luu') else ''}",
+                    "id": f"f.{name}.{s['id']}{'.luu' if s.get('flowing') else ''}",
                     "type": "star_in_palace",
                     "palace": name,
                     "branch": b,
@@ -87,7 +87,7 @@ def build_facts(chart: dict) -> dict:
                     "group": star_group(s),
                     "brightness": s.get("brightness"),
                     "polarity": s["polarity"],
-                    "luu": bool(s.get("luu")),
+                    "luu": bool(s.get("flowing")),
                 }
             )
 
@@ -132,7 +132,7 @@ def build_facts(chart: dict) -> dict:
             }
         )
 
-        if not any(s["kind"] == "chinh" for s in p["stars"]):
+        if not any(s["kind"] == "main" for s in p["stars"]):
             borrowed = by_branch[xung]
             facts.append(
                 {
@@ -141,7 +141,7 @@ def build_facts(chart: dict) -> dict:
                     "palace": name,
                     "branch": b,
                     "borrowed_from": ref(xung),
-                    "stars": [s["id"] for s in borrowed["stars"] if s["kind"] == "chinh"],
+                    "stars": [s["id"] for s in borrowed["stars"] if s["kind"] == "main"],
                 }
             )
 
@@ -152,12 +152,12 @@ def build_facts(chart: dict) -> dict:
             for g in branches:
                 for st in by_branch[g]["stars"]:
                     grp = star_group(st)
-                    if st.get("luu") or grp == "chinh" or (grp == "khac" and not with_other):
+                    if st.get("flowing") or grp == "chinh" or (grp == "khac" and not with_other):
                         continue
                     out.setdefault(grp, []).append(st["id"])
             return out
 
-        host = p if any(s["kind"] == "chinh" for s in p["stars"]) else by_branch[xung]
+        host = p if any(s["kind"] == "main" for s in p["stars"]) else by_branch[xung]
         facts.append(
             {
                 "id": f"f.{name}.phu_tinh",
@@ -167,7 +167,7 @@ def build_facts(chart: dict) -> dict:
                 "chinh": [
                     {"star": s["id"], "brightness": s.get("brightness"), **ref(host["branch"])}
                     for s in host["stars"]
-                    if s["kind"] == "chinh" and not s.get("luu")
+                    if s["kind"] == "main" and not s.get("flowing")
                 ],
                 "dong_cung": phu([b], True),
                 "xung_chieu": phu([xung], False),
@@ -182,13 +182,13 @@ def build_facts(chart: dict) -> dict:
 
     for p in chart["palaces"]:
         for s in p["stars"]:
-            if s["id"] in HOA and not s.get("luu"):
+            if s["id"] in HOA and not s.get("flowing"):
                 facts.append(
                     {
                         "id": f"f.tu_hoa.{HOA[s['id']]}",
                         "type": "tu_hoa",
                         "hoa": s["id"],
-                        "host_star": s.get("hoa_of"),
+                        "host_star": s.get("transforms"),
                         **ref(p["branch"]),
                     }
                 )
@@ -202,37 +202,37 @@ def build_facts(chart: dict) -> dict:
             **ref(b),
             "tam_hop": [ref(th1), ref(th2)],
             "xung": ref(xung),
-            "trung": [k for k, cb in (("menh", tb["cung_menh"]), ("than", tb["cung_than"])) if cb == b],
+            "trung": [k for k, cb in (("menh", tb["life_branch"]), ("than", tb["body_branch"])) if cb == b],
             "tuan_triet": [k for k in ("tuan", "triet") if b in tb[k]],
         }
 
-    dai_han = next((p for p in chart["palaces"] if p["dai_han"] <= age <= p["dai_han"] + 9), None)
+    dai_han = next((p for p in chart["palaces"] if p["decade_start"] <= age <= p["decade_start"] + 9), None)
     # Bản đồ đại hạn: 12 chặng theo tuổi (tong_quan: "Các chặng đời", câu hỏi nghiệm lý theo mốc đã qua)
-    for p in sorted(chart["palaces"], key=lambda p: p["dai_han"]):
+    for p in sorted(chart["palaces"], key=lambda p: p["decade_start"]):
         facts.append(
             {
                 "id": f"f.han.dai_han.{p['name']}",
                 "type": "dai_han",
-                "range": [p["dai_han"], p["dai_han"] + 9],
-                "chinh": [{"star": s["id"], "brightness": s.get("brightness")} for s in p["stars"] if s["kind"] == "chinh"],
+                "range": [p["decade_start"], p["decade_start"] + 9],
+                "chinh": [{"star": s["id"], "brightness": s.get("brightness")} for s in p["stars"] if s["kind"] == "main"],
                 "hien_tai": p is dai_han,
                 **ref(p["branch"]),
             }
         )
     if dai_han:
-        offset = age - dai_han["dai_han"]
+        offset = age - dai_han["decade_start"]
         facts.append(
             {
                 "id": "f.han.dai_han_hien_tai",
                 "type": "han",
                 "age": age,
-                "range": [dai_han["dai_han"], dai_han["dai_han"] + 9],
+                "range": [dai_han["decade_start"], dai_han["decade_start"] + 9],
                 "giai_doan": "dau" if offset <= 2 else "giua" if offset <= 6 else "cuoi",
                 **period_overlay(dai_han["branch"]),
             }
         )
     year_branch = BRANCHES[(tb["view_year"] + 8) % 12]
-    tieu_han = next(p for p in chart["palaces"] if p["tieu_han"] == year_branch)
+    tieu_han = next(p for p in chart["palaces"] if p["minor_limit_branch"] == year_branch)
     trung_dai_han = None
     if dai_han:
         if tieu_han["branch"] == dai_han["branch"]:
@@ -253,7 +253,7 @@ def build_facts(chart: dict) -> dict:
 
     # Lưu Tứ Hóa theo can năm xem; cung = cung sao gốc đang đóng. hoa_goc: Hóa gốc đã có trên sao đó (Lộc Kỵ gặp nhau…)
     can = (tb["view_year"] + 6) % 10 + 1
-    where = {s["id"]: p for p in chart["palaces"] for s in p["stars"] if not s.get("luu")}
+    where = {s["id"]: p for p in chart["palaces"] for s in p["stars"] if not s.get("flowing")}
     for hoa, star in zip(HOA, TU_HOA[can]):
         p = where[star]
         facts.append(
@@ -262,7 +262,7 @@ def build_facts(chart: dict) -> dict:
                 "type": "luu_tu_hoa",
                 "hoa": hoa,
                 "host_star": star,
-                "hoa_goc": [s["id"] for s in p["stars"] if s["id"] in HOA and s.get("hoa_of") == star],
+                "hoa_goc": [s["id"] for s in p["stars"] if s["id"] in HOA and s.get("transforms") == star],
                 **ref(p["branch"]),
             }
         )
@@ -272,5 +272,5 @@ def build_facts(chart: dict) -> dict:
     for k in range(1, 13):
         facts.append({"id": f"f.han.luu_nguyet.{k}", "type": "luu_nguyet", "thang": k, **ref(shift(start, k - 1))})
 
-    facts.append({"id": "f.than_cu", "type": "than_cu", **ref(tb["cung_than"])})
+    facts.append({"id": "f.than_cu", "type": "than_cu", **ref(tb["body_branch"])})
     return {"facts": facts}

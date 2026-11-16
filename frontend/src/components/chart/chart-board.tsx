@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { PalaceCell, type PalaceState } from "@/components/chart/palace-cell";
-import { ThienBan } from "@/components/chart/thien-ban";
+import { CenterBoard } from "@/components/chart/center-board";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { hanInfo, luuNguyet, luuTuHoa, tamPhuong } from "@/lib/chart/facts";
 import type { Branch, Chart } from "@/lib/chart/types";
@@ -91,7 +91,7 @@ export function ChartBoard({
   }
 
   const sel = center(selected);
-  const { tuan, triet } = chart.thien_ban;
+  const { tuan, triet } = chart.center;
   // Tuần và Triệt có thể án cùng một cặp cung (vd năm Giáp Tuất: Thân–Dậu) → gộp một ấn
   const samePair = [...tuan].sort().join() === [...triet].sort().join();
   const seals = samePair
@@ -148,7 +148,7 @@ export function ChartBoard({
           )}
 
           <div role="group" aria-label="Bàn lá số 12 cung" className="relative grid size-full grid-cols-4 grid-rows-4 gap-[0.9375em] p-[0.9375em]">
-            <ThienBan chart={chart} name={name} />
+            <CenterBoard chart={chart} name={name} />
             {chart.palaces.map((p) => {
               const [r, c] = GRID[p.branch];
               const state: PalaceState = p.branch === selected ? "selected" : related.has(p.branch) ? "tam-phuong" : "default";

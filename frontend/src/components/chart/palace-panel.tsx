@@ -92,11 +92,11 @@ export function PalacePanel({
         <header className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-serif text-h2 font-bold text-cinnabar-text">Cung {PALACE_LABEL[palace.name]}</h2>
-            {palace.is_than && <Badge variant="outline">Thân cư</Badge>}
+            {palace.is_body && <Badge variant="outline">Thân cư</Badge>}
           </div>
           <p className="text-ink-soft">
             {STEM_LABEL[palace.stem]} {BRANCH_LABEL[palace.branch]} · Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
-            {daiHanStatus(hanInfo(chart).age, f.daiHan)} · Tiểu hạn {BRANCH_LABEL[palace.tieu_han]}
+            {daiHanStatus(hanInfo(chart).age, f.daiHan)} · Tiểu hạn {BRANCH_LABEL[palace.minor_limit_branch]}
           </p>
         </header>
       )}
@@ -131,11 +131,11 @@ export function PalacePanel({
           <dd>
             <StarList stars={f.bad} />
           </dd>
-          {f.luu.length > 0 && (
+          {f.flowing.length > 0 && (
             <>
               <dt className="text-ink-soft">Lưu niên</dt>
               <dd>
-                <StarList stars={f.luu} />
+                <StarList stars={f.flowing} />
               </dd>
             </>
           )}
@@ -170,7 +170,7 @@ export function PalacePanel({
       <Section title="Tam phương tứ chính">
         <ul className="space-y-1">
           {f.tamPhuong.map(({ role, palace: p }) => {
-            const majors = p.stars.filter((s) => s.kind === "chinh");
+            const majors = p.stars.filter((s) => s.kind === "main");
             return (
               <li key={p.branch}>
                 <button
@@ -211,7 +211,7 @@ export function PalacePanel({
               <p className="font-medium">
                 Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
                 {current && <Badge className="ml-2">Đang chạy · {han.age} tuổi</Badge>}
-                {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.thien_ban.view_year}</Badge>}
+                {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.center.view_year}</Badge>}
               </p>
               {dai && <KbBody body={dai.body} className="text-ui" />}
               {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}

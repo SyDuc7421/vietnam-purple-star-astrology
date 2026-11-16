@@ -23,11 +23,11 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=()) ->
         for spec in stars.get(b, []):
             spec, _, host = spec.partition("@")  # "hoa_ky@thai_duong": Hóa của sao gốc
             sid, _, bri = spec.partition(":")
-            items.append({"id": sid, "kind": "chinh" if sid in CHINH_TINH else "phu", "brightness": bri or None})
+            items.append({"id": sid, "kind": "main" if sid in CHINH_TINH else "minor", "brightness": bri or None})
             if host:
-                items[-1]["hoa_of"] = host
+                items[-1]["transforms"] = host
         palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items})
-    return {"palaces": palaces, "thien_ban": {"cung_than": than or menh, "tuan": list(tuan), "triet": list(triet)}}
+    return {"palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet)}}
 
 
 CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
@@ -55,7 +55,7 @@ def test_evidence_is_real_fact_id():
     for path in sorted((Path(__file__).parent / "golden").glob("*.json")):
         i = json.loads(path.read_text("utf-8"))["input"]
         chart = build_chart(ChartInput(dob=date.fromisoformat(i["dob"]), hour=i["hour"], gender=i["gender"],
-                                       region=i["region"], ty_muon=i["ty_muon"], view_year=i["view_year"]))
+                                       region=i["region"], late_rat_hour=i["late_rat_hour"], view_year=i["view_year"]))
         fact_ids = {f["id"] for f in build_facts(chart)["facts"]}
         for m in match_rules(chart)["matches"]:
             assert set(m["evidence_fact_ids"]) <= fact_ids, (path.stem, m)
@@ -78,10 +78,10 @@ def test_sat_pha_tham_tren_la_so_that():
 def test_transforms_distinguish_natal_star():
     chart = synth("ngo", {"ngo": ["vu_khuc:V", "thien_phu:M", "hoa_quyen@vu_khuc"], "dan": ["hoa_ky@thai_am"]})
     ctx = Context(chart, "ngo")
-    assert evaluate({"hoa_of": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
-    assert not evaluate({"hoa_of": {"hoa": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
-    assert not evaluate({"hoa_of": {"hoa": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
-    assert evaluate({"hoa_of": {"hoa": "hoa_ky", "star": "thai_am", "where": "tam_phuong"}}, ctx)[0]
+    assert evaluate({"transforms": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
+    assert not evaluate({"transforms": {"hoa": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
+    assert not evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
+    assert evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am", "where": "tam_phuong"}}, ctx)[0]
 
 
 def test_in_palace_checks_condition_at_other_palace():

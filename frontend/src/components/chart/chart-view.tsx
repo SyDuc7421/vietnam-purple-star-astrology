@@ -25,7 +25,7 @@ export function ChartView({
   kb: KbMap | null;
   input: string; // query string /la-so, gửi cho /api/interpret
 }) {
-  const [selected, setSelected] = useState<Branch>(chart.thien_ban.cung_menh);
+  const [selected, setSelected] = useState<Branch>(chart.center.life_branch);
   // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
   const selectPalace = (name: string) => {
     setSelected(chart.palaces.find((p) => p.name === name)!.branch);
@@ -57,7 +57,7 @@ export function ChartView({
         <PalacePanel chart={chart} matches={matches} toHop={toHop} kb={kb} branch={selected} onSelect={setSelected} input={input} />
       </section>
 
-      <ChartInterpretation input={input} viewYear={chart.thien_ban.view_year} onSelectPalace={selectPalace} />
+      <ChartInterpretation input={input} viewYear={chart.center.view_year} onSelectPalace={selectPalace} />
     </div>
   );
 }

@@ -42,7 +42,7 @@ def _nhom_tren_la_so_that() -> dict[str, set[str]]:
         for h in range(12):
             for p in build_chart(ChartInput(dob=d, hour=h, gender="male"))["palaces"]:
                 for st in p["stars"]:
-                    if st["id"] in seen and not st.get("luu"):
+                    if st["id"] in seen and not st.get("flowing"):
                         seen[st["id"]].add(brightness_group(st.get("brightness")))
         d += timedelta(days=5)
     return seen
@@ -66,7 +66,7 @@ def test_glossary_covers_every_id():
         by_kind.setdefault(t["kind"], set()).add(t["id"])
     assert set(STAR_ID.values()) <= by_kind["star"]
     assert set(PALACE_NAMES) <= by_kind["palace"]
-    assert set(TRANG_SINH_ID.values()) <= by_kind["trang_sinh"]
+    assert set(TRANG_SINH_ID.values()) <= by_kind["life_stage"]
     assert {r["id"] for r in RULES} <= by_kind["cach"]
     for t in GLOSSARY:
         assert t["label"] and t["gloss"]

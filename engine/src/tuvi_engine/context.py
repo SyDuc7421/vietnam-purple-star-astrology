@@ -47,10 +47,10 @@ def chart_hash(chart: dict) -> str:
 
 def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]]:
     """(cung chính của section, các địa chi cần lấy facts)"""
-    tb = chart["thien_ban"]
+    tb = chart["center"]
     if section == "tong_quan":
-        b = tb["cung_menh"]
-        return b, [b, *trine_branches(b), tb["cung_than"]]
+        b = tb["life_branch"]
+        return b, [b, *trine_branches(b), tb["body_branch"]]
     if section.startswith("cung."):
         name = section.removeprefix("cung.")
         b = next(p["branch"] for p in chart["palaces"] if p["name"] == name)
@@ -60,7 +60,7 @@ def _focus(chart: dict, facts: list[dict], section: str) -> tuple[str, list[str]
         branches = [by_name[n] for n in TOPICS[section.removeprefix("chu_de.")]]
         return branches[0], branches
     if section == "hoi":
-        return tb["cung_menh"], [shift(tb["cung_menh"], i) for i in range(12)]
+        return tb["life_branch"], [shift(tb["life_branch"], i) for i in range(12)]
     if section == "luu_nguyet":
         months = sorted((f for f in facts if f["type"] == "luu_nguyet"), key=lambda f: f["thang"])
         return months[0]["branch"], [m["branch"] for m in months]
@@ -116,11 +116,11 @@ def build_context(chart: dict, section: str) -> dict:
     # KB theo thứ tự ưu tiên
     entries, kb_version = load_kb()
     keys: list[str] = []
-    focus_stars = [s for s in by_branch[focus]["stars"] if s["kind"] == "chinh" and not s.get("luu")]
+    focus_stars = [s for s in by_branch[focus]["stars"] if s["kind"] == "main" and not s.get("flowing")]
     vcd_from = None
     if not focus_stars:  # Vô Chính Diệu: mượn chính tinh cung xung chiếu
         vcd_from = by_branch[trine_branches(focus)[2]]
-        focus_stars = [s for s in vcd_from["stars"] if s["kind"] == "chinh"]
+        focus_stars = [s for s in vcd_from["stars"] if s["kind"] == "main"]
     for s in focus_stars:
         if s.get("brightness"):
             keys.append(f"{s['id']}.{focus_palace}.{brightness_group(s['brightness'])}")
@@ -138,7 +138,7 @@ def build_context(chart: dict, section: str) -> dict:
     for b in branches[1:]:
         p = by_branch[b]
         keys += [f"{s['id']}.{p['name']}.{brightness_group(s['brightness'])}"
-                 for s in p["stars"] if s["kind"] == "chinh" and not s.get("luu") and s.get("brightness")]
+                 for s in p["stars"] if s["kind"] == "main" and not s.get("flowing") and s.get("brightness")]
     # Tổ hợp sao của các cung đó: liên kết cung trọng tâm với cung hội chiếu (đuôi key là cung của tổ hợp)
     if section not in ("dai_han_hien_tai", "luu_nien", "luu_nguyet"):
         for b in branches[1:]:
@@ -153,11 +153,11 @@ def build_context(chart: dict, section: str) -> dict:
             keys.append(f"dai_han.{dai['palace']}")
     if section in ("dai_han_hien_tai", "luu_nien"):
         # Sao vào hạn (bài nhập hạn ca): chính tinh trước, rồi sao khác ở cung hạn
-        keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
+        keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
     if nguyet:
         # Mỗi tháng một cung: hướng dẫn hạn, ý nghĩa 12 cung theo thứ tự tháng, sao vào hạn của sao ở các cung đó
         keys += ["han.huong_dan", *(f"cung.{by_branch[b]['name']}" for b in branches)]
-        keys += [f"han_sao.{s['id']}" for b in branches for s in by_branch[b]["stars"] if not s.get("luu")]
+        keys += [f"han_sao.{s['id']}" for b in branches for s in by_branch[b]["stars"] if not s.get("flowing")]
     else:
         keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
     if topic or hoi:
@@ -165,9 +165,9 @@ def build_context(chart: dict, section: str) -> dict:
     # KB thông lệ: nghề nghiệp theo chính tinh tam hợp Mệnh–Tài–Quan; vùng cơ thể theo mọi sao ở Tật Ách
     if focus_palace == "quan_loc" and not nguyet:
         tam_hop = [focus, *trine_branches(focus)[:2]]
-        keys += [f"nghe.{s['id']}" for b in tam_hop for s in by_branch[b]["stars"] if s["kind"] == "chinh" and not s.get("luu")]
+        keys += [f"nghe.{s['id']}" for b in tam_hop for s in by_branch[b]["stars"] if s["kind"] == "main" and not s.get("flowing")]
     if focus_palace == "tat_ach" and not nguyet:
-        keys += [f"than_the.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("luu")]
+        keys += [f"than_the.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
     # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2). Chuyên đề, hỏi đáp: phụ tinh đồng cung của mọi cung liên quan
     # cũng tính là 0 (bài luận sẽ nhắc tới chúng, cần KB); nhóm "khac" chỉ lấy ở cung trọng tâm và các cung chuyên đề.
     position = {focus: 0, trine_branches(focus)[2]: 1, trine_branches(focus)[0]: 2, trine_branches(focus)[1]: 2}
@@ -198,7 +198,7 @@ def build_context(chart: dict, section: str) -> dict:
     for f in facts:
         # sat_tinh_hoi.stars là [{star, palace, branch}], các fact khác là [id]
         mentioned.update(s["star"] if isinstance(s, dict) else s for s in f.get("stars", []))
-    tb = chart["thien_ban"]
+    tb = chart["center"]
     age = tb["view_year"] - tb["lunar"]["y"] + 1
     return {
         "section": section,
@@ -210,15 +210,15 @@ def build_context(chart: dict, section: str) -> dict:
             "age": age,
             "view_year": tb["view_year"],
             "lunar_year": tb["lunar"]["y"],
-            "am_duong": tb["am_duong"],
-            "ban_menh": tb["ban_menh"],
+            "yin_yang": tb["yin_yang"],
+            "nayin": tb["nayin"],
             "cuc": tb["cuc"]["id"],
-            "can_chi_year": tb["can_chi"]["year"],
+            "stem_branch_year": tb["stem_branch"]["year"],
         },
         # Mốc hợp lệ cho validator (SPEC §7.5 mục 3)
         "limits": {
-            "ages": [1, max(p["dai_han"] + 9 for p in chart["palaces"])],
-            "years": [tb["lunar"]["y"], tb["lunar"]["y"] + max(p["dai_han"] + 9 for p in chart["palaces"])],
+            "ages": [1, max(p["decade_start"] + 9 for p in chart["palaces"])],
+            "years": [tb["lunar"]["y"], tb["lunar"]["y"] + max(p["decade_start"] + 9 for p in chart["palaces"])],
         },
         "facts": facts,
         "matches": matches,

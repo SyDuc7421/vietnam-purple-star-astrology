@@ -15,7 +15,7 @@ def test_chart_ok():
     r = client.post("/v1/chart", json={"dob": "1994-04-23", "hour": 8, "gender": "male", "view_year": 2026})
     assert r.status_code == 200
     body = r.json()
-    assert body["thien_ban"]["cung_menh"] == "than"
+    assert body["center"]["life_branch"] == "than"
     assert len(body["palaces"]) == 12
 
 
@@ -31,8 +31,8 @@ def test_chart_ngoai_khoang_nam():
     assert r.json()["error"]["code"] == "INVALID_DATE"
 
 
-def test_chart_ty_muon_sai_gio():
-    r = client.post("/v1/chart", json={"dob": "1994-04-23", "hour": 3, "gender": "male", "ty_muon": True})
+def test_chart_late_rat_hour_wrong_hour():
+    r = client.post("/v1/chart", json={"dob": "1994-04-23", "hour": 3, "gender": "male", "late_rat_hour": True})
     assert r.status_code == 422
     assert r.json()["error"]["code"] == "INVALID_HOUR"
 

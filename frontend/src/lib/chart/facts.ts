@@ -17,7 +17,7 @@ const palaceAt = (chart: Chart, b: Branch) => chart.palaces.find((p) => p.branch
 
 // Thứ tự 12 cung bắt đầu từ Mệnh, đi thuận địa chi
 export function palacesFromMenh(chart: Chart) {
-  return BRANCHES.map((_, i) => palaceAt(chart, shiftBranch(chart.thien_ban.cung_menh, i)));
+  return BRANCHES.map((_, i) => palaceAt(chart, shiftBranch(chart.center.life_branch, i)));
 }
 
 export type PalaceFacts = {
@@ -25,7 +25,7 @@ export type PalaceFacts = {
   majors: Star[];
   good: Star[];
   bad: Star[];
-  luu: Star[];
+  flowing: Star[];
   tuHoa: Star[];
   vcd: { from: Branch; stars: Star[] } | null;
   tuanTriet: ("tuan" | "triet")[];
@@ -36,25 +36,25 @@ export type PalaceFacts = {
 
 export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
   const palace = palaceAt(chart, branch);
-  const natal = palace.stars.filter((s) => !s.luu);
-  const majors = natal.filter((s) => s.kind === "chinh");
-  const minors = natal.filter((s) => s.kind === "phu");
+  const natal = palace.stars.filter((s) => !s.flowing);
+  const majors = natal.filter((s) => s.kind === "main");
+  const minors = natal.filter((s) => s.kind === "minor");
 
   const { tamHop, xung } = tamPhuong(branch);
   const xungPalace = palaceAt(chart, xung);
 
   const tuanTriet: PalaceFacts["tuanTriet"] = [];
-  if (chart.thien_ban.tuan.includes(branch)) tuanTriet.push("tuan");
-  if (chart.thien_ban.triet.includes(branch)) tuanTriet.push("triet");
+  if (chart.center.tuan.includes(branch)) tuanTriet.push("tuan");
+  if (chart.center.triet.includes(branch)) tuanTriet.push("triet");
 
   return {
     palace,
     majors,
-    good: minors.filter((s) => s.polarity !== "xau"),
-    bad: minors.filter((s) => s.polarity === "xau"),
-    luu: palace.stars.filter((s) => s.luu),
+    good: minors.filter((s) => s.polarity !== "bad"),
+    bad: minors.filter((s) => s.polarity === "bad"),
+    flowing: palace.stars.filter((s) => s.flowing),
     tuHoa: minors.filter((s) => TU_HOA.has(s.id)),
-    vcd: majors.length ? null : { from: xung, stars: xungPalace.stars.filter((s) => s.kind === "chinh") },
+    vcd: majors.length ? null : { from: xung, stars: xungPalace.stars.filter((s) => s.kind === "main") },
     tuanTriet,
     tamPhuong: [
       ...tamHop.map((b) => ({ role: "tam_hop" as const, palace: palaceAt(chart, b) })),
@@ -62,39 +62,39 @@ export function palaceFacts(chart: Chart, branch: Branch): PalaceFacts {
     ],
     satHoi: [branch, ...tamHop, xung].flatMap((b) =>
       palaceAt(chart, b)
-        .stars.filter((s) => !s.luu && SAT_TINH.has(s.id))
+        .stars.filter((s) => !s.flowing && SAT_TINH.has(s.id))
         .map((star) => ({ star, branch: b }))
     ),
-    daiHan: [palace.dai_han, palace.dai_han + 9],
+    daiHan: [palace.decade_start, palace.decade_start + 9],
   };
 }
 
 // Tóm tắt nhanh đầu trang /la-so (SPEC §2), không gọi AI
 export function quickSummary(chart: Chart) {
-  const tb = chart.thien_ban;
-  const menh = palaceAt(chart, tb.cung_menh);
+  const tb = chart.center;
+  const menh = palaceAt(chart, tb.life_branch);
   return {
-    menh: { branch: menh.branch, stem: menh.stem, majors: menh.stars.filter((s) => s.kind === "chinh" && !s.luu) },
-    than: { branch: tb.cung_than, palace: palaceAt(chart, tb.cung_than).name },
+    menh: { branch: menh.branch, stem: menh.stem, majors: menh.stars.filter((s) => s.kind === "main" && !s.flowing) },
+    than: { branch: tb.body_branch, palace: palaceAt(chart, tb.body_branch).name },
     cuc: tb.cuc.id,
-    banMenh: tb.ban_menh,
-    menhChu: tb.menh_chu,
-    thanChu: tb.than_chu,
-    amDuong: tb.am_duong,
-    thuanNghich: tb.thuan_nghich,
+    banMenh: tb.nayin,
+    menhChu: tb.life_ruler,
+    thanChu: tb.body_ruler,
+    amDuong: tb.yin_yang,
+    thuanNghich: tb.yin_yang_harmony,
   };
 }
 
 // Hạn tại năm xem (cùng quy ước với engine facts.py): tuổi âm = năm xem − năm âm sinh + 1
 export function hanInfo(chart: Chart) {
-  const tb = chart.thien_ban;
+  const tb = chart.center;
   const age = tb.view_year - tb.lunar.y + 1;
-  const dai = chart.palaces.find((p) => p.dai_han <= age && age <= p.dai_han + 9);
+  const dai = chart.palaces.find((p) => p.decade_start <= age && age <= p.decade_start + 9);
   const yearBranch = BRANCHES[(tb.view_year + 8) % 12];
-  const tieu = chart.palaces.find((p) => p.tieu_han === yearBranch)!;
+  const tieu = chart.palaces.find((p) => p.minor_limit_branch === yearBranch)!;
   return {
     age,
-    daiHan: dai ? { branch: dai.branch, range: [dai.dai_han, dai.dai_han + 9] as [number, number] } : null,
+    daiHan: dai ? { branch: dai.branch, range: [dai.decade_start, dai.decade_start + 9] as [number, number] } : null,
     tieuHan: { branch: tieu.branch, yearBranch },
   };
 }
@@ -102,7 +102,7 @@ export function hanInfo(chart: Chart) {
 // Lưu nguyệt (cùng quy ước engine facts.py, docs/decisions/010): tháng Giêng tại lưu Đẩu Quân =
 // Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0); các tháng sau đếm thuận. → cung nào có những tháng nào
 export function luuNguyet(chart: Chart): Partial<Record<Branch, number[]>> {
-  const tb = chart.thien_ban;
+  const tb = chart.center;
   const yearBranch = BRANCHES[(tb.view_year + 8) % 12];
   const start = shiftBranch(yearBranch, chart.meta.input.hour - (tb.lunar.m - 1));
   const out: Partial<Record<Branch, number[]>> = {};
@@ -130,10 +130,10 @@ export const LUU_HOA_LABEL = ["Lưu Lộc", "Lưu Quyền", "Lưu Khoa", "Lưu K
 
 // Lưu Tứ Hóa của năm xem (cùng engine facts.py f.han.luu_tu_hoa.*): cung của sao gốc được hóa → nhãn
 export function luuTuHoa(chart: Chart): Partial<Record<Branch, { hoa: string; star: string }[]>> {
-  const stem = STEMS[(chart.thien_ban.view_year + 6) % 10];
+  const stem = STEMS[(chart.center.view_year + 6) % 10];
   const out: Partial<Record<Branch, { hoa: string; star: string }[]>> = {};
   TU_HOA_BY_STEM[stem].forEach((star, i) => {
-    const p = chart.palaces.find((p) => p.stars.some((s) => s.id === star && !s.luu));
+    const p = chart.palaces.find((p) => p.stars.some((s) => s.id === star && !s.flowing));
     if (p) (out[p.branch] ??= []).push({ hoa: LUU_HOA_LABEL[i], star });
   });
   return out;

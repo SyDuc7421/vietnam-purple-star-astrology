@@ -22,7 +22,7 @@ function monthParagraphs(ctx: InterpretContext): Paragraph[] {
   return months.map((m) => {
     const palace = m.palace as string;
     const chinh = ctx.facts
-      .filter((f) => f.type === "star_in_palace" && f.palace === palace && f.kind === "chinh" && !f.luu)
+      .filter((f) => f.type === "star_in_palace" && f.palace === palace && f.kind === "main" && !f.luu)
       .map((f) => STAR_LABEL[f.star as string] ?? (f.star as string));
     const cung = ctx.kb.find((e) => e.key === `cung.${palace}`);
     const text = `Tháng ${m.thang} rơi vào cung ${PALACE_LABEL[palace] ?? palace}${chinh.length ? ` (${chinh.join(", ")})` : " (Vô Chính Diệu)"}. ${cung ? firstSentence(plain(cung.body)) : ""}`.trim();

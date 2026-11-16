@@ -10,7 +10,7 @@ export type EngineError = { code: string; message: string };
 export type EngineResult<T> = { ok: true; data: T } | { ok: false; status: number; error: EngineError };
 
 // Không gửi họ tên, công việc, mối quan hệ sang engine (SPEC §9)
-const engineInput = (q: ChartQuery) => ({ dob: q.dob, hour: q.hour, gender: q.gender, region: q.region ?? "bac", ty_muon: q.ty_muon ?? false });
+const engineInput = (q: ChartQuery) => ({ dob: q.dob, hour: q.hour, gender: q.gender, region: q.region ?? "north", late_rat_hour: q.late_rat_hour ?? false });
 
 async function post<T>(path: string, body: unknown): Promise<EngineResult<T>> {
   let res: Response;

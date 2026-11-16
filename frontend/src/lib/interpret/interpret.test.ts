@@ -10,7 +10,7 @@ const ctx: InterpretContext = {
   focus: { palace: "menh", branch: "than", vcd_from: null },
   chart_hash: "abc",
   versions: { engine: "0.1", rules: "r1", kb: "k1" },
-  subject: { gender: "male", age: 33, view_year: 2026, lunar_year: 1994, am_duong: "duong_nam", ban_menh: "kim", cuc: "thuy_nhi", can_chi_year: "giap_tuat" },
+  subject: { gender: "male", age: 33, view_year: 2026, lunar_year: 1994, yin_yang: "duong_nam", nayin: "kim", cuc: "thuy_nhi", stem_branch_year: "giap_tuat" },
   limits: { ages: [1, 120], years: [1994, 2114] },
   facts: [
     { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang" },
@@ -265,7 +265,7 @@ describe("fallbackOutput theo section", () => {
   it("lưu nguyệt ghép 12 tháng từ fact", () => {
     const facts = [
       ...Array.from({ length: 12 }, (_, i) => ({ id: `f.han.luu_nguyet.${i + 1}`, type: "luu_nguyet", thang: i + 1, palace: i ? "tai_bach" : "menh" })),
-      { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang", kind: "chinh", luu: false },
+      { id: "f.menh.tham_lang", type: "star_in_palace", palace: "menh", star: "tham_lang", kind: "main", luu: false },
     ];
     const out = fallbackOutput({ ...ctx, section: "luu_nguyet", facts, verses: [] });
     expect(out.paragraphs).toHaveLength(12);

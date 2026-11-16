@@ -2,7 +2,7 @@
 
 Không so ngũ hành sao (P7 chưa chốt). Thiên bàn chỉ so các trường có trong nguồn.
 `known_diffs` trong file golden: chỗ nguồn được đánh giá là sai, bỏ qua khi so (kèm lý do):
-    {"thien_ban": ["tuan"], "stars": ["co_than"], "reason": "..."}
+    {"center": ["tuan"], "stars": ["co_than"], "reason": "..."}
 Đắc tính ở các ô trong `BRIGHTNESS_BOOK` theo sách, không theo nguồn (docs/decisions/008, 009).
 """
 
@@ -20,27 +20,27 @@ GOLDEN = sorted((Path(__file__).parent / "golden").glob("*.json"))
 
 
 def _key(s: dict) -> tuple:
-    return (s["id"], s.get("brightness") or "", s["polarity"] or "", bool(s.get("luu")))
+    return (s["id"], s.get("brightness") or "", s["polarity"] or "", bool(s.get("flowing")))
 
 
 def _expected_key(s: dict, branch: str) -> tuple:
     book = BRIGHTNESS_BOOK.get(s["id"], {}).get(branch)
-    return _key({**s, "brightness": book} if book and not s.get("luu") else s)
+    return _key({**s, "brightness": book} if book and not s.get("flowing") else s)
 
 
 def _actual(chart: dict) -> tuple[dict, dict]:
-    tb = chart["thien_ban"]
-    thien_ban = {
+    tb = chart["center"]
+    center = {
         "lunar": {"m": tb["lunar"]["m"], "d": tb["lunar"]["d"]},
-        "can_chi": tb["can_chi"],
-        "am_duong": tb["am_duong"],
-        "ban_menh": tb["ban_menh"],
+        "stem_branch": tb["stem_branch"],
+        "yin_yang": tb["yin_yang"],
+        "nayin": tb["nayin"],
         "cuc": tb["cuc"]["id"],
-        "menh_chu": tb["menh_chu"],
-        "than_chu": tb["than_chu"],
-        "thuan_nghich": tb["thuan_nghich"],
-        "cung_menh": tb["cung_menh"],
-        "cung_than": tb["cung_than"],
+        "life_ruler": tb["life_ruler"],
+        "body_ruler": tb["body_ruler"],
+        "yin_yang_harmony": tb["yin_yang_harmony"],
+        "life_branch": tb["life_branch"],
+        "body_branch": tb["body_branch"],
         "tuan": tb["tuan"],
         "triet": tb["triet"],
     }
@@ -48,15 +48,15 @@ def _actual(chart: dict) -> tuple[dict, dict]:
         p["branch"]: {
             "name": p["name"],
             "stem": p["stem"],
-            "is_than": p["is_than"],
-            "dai_han": p["dai_han"],
-            "tieu_han": p["tieu_han"],
-            "trang_sinh": p["trang_sinh"],
+            "is_body": p["is_body"],
+            "decade_start": p["decade_start"],
+            "minor_limit_branch": p["minor_limit_branch"],
+            "life_stage": p["life_stage"],
             "stars": sorted(map(_key, p["stars"])),
         }
         for p in chart["palaces"]
     }
-    return thien_ban, palaces
+    return center, palaces
 
 
 @pytest.mark.parametrize("path", GOLDEN, ids=lambda p: p.stem)
@@ -69,22 +69,22 @@ def test_golden(path: Path):
             hour=inp["hour"],
             gender=inp["gender"],
             region=inp["region"],
-            ty_muon=inp["ty_muon"],
+            late_rat_hour=inp["late_rat_hour"],
             view_year=inp["view_year"],
         )
     )
     tb, palaces = _actual(chart)
     known = g.get("known_diffs", {})
     skip_stars = set(known.get("stars", []))
-    exp_tb = {k: v for k, v in g["expected"]["thien_ban"].items() if k not in known.get("thien_ban", [])}
+    exp_tb = {k: v for k, v in g["expected"]["center"].items() if k not in known.get("center", [])}
     # can chi: chỉ so các trường nguồn có (Tý muộn bỏ ngày/giờ)
-    tb["can_chi"] = {k: tb["can_chi"][k] for k in exp_tb.get("can_chi", {})}
+    tb["stem_branch"] = {k: tb["stem_branch"][k] for k in exp_tb.get("stem_branch", {})}
     assert {k: tb[k] for k in exp_tb} == exp_tb
 
     errors, total, ok = [], 0, 0
     for b, exp in g["expected"]["palaces"].items():
         got = palaces[b]
-        for field in ("name", "stem", "is_than", "dai_han", "tieu_han", "trang_sinh"):
+        for field in ("name", "stem", "is_body", "decade_start", "minor_limit_branch", "life_stage"):
             if got[field] != exp[field]:
                 errors.append(f"{b}.{field}: {got[field]!r} != {exp[field]!r}")
         got["stars"] = [s for s in got["stars"] if s[0] not in skip_stars]

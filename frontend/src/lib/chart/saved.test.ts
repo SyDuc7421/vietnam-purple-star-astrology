@@ -9,7 +9,7 @@ class MemoryStorage {
 }
 
 const A: ChartQuery = { name: "A", dob: "2000-01-01", hour: 1, gender: "male" };
-const B: ChartQuery = { name: "B", dob: "1968-01-30", hour: 5, gender: "female", region: "nam" };
+const B: ChartQuery = { name: "B", dob: "1968-01-30", hour: 5, gender: "female", region: "south" };
 
 let storage: MemoryStorage;
 beforeEach(() => {
@@ -66,5 +66,18 @@ describe("saved charts", () => {
     };
     expect(readSaved(broken)).toEqual([]);
     expect(() => saveChart(A, broken)).not.toThrow();
+  });
+});
+
+describe("lá số lưu trước decision 012", () => {
+  it("lá số lưu với query cũ vẫn đọc được", () => {
+    const old = { name: "C", dob: "1968-01-30", hour: 0, gender: "male", region: "nam", ty_muon: true };
+    storage.setItem("tuvi:saved-charts", JSON.stringify([{ query: old, savedAt: "2026-01-01T00:00:00.000Z" }]));
+    expect(readSaved(storage)).toEqual([
+      {
+        query: { name: "C", dob: "1968-01-30", hour: 0, gender: "male", region: "south", late_rat_hour: true },
+        savedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]);
   });
 });

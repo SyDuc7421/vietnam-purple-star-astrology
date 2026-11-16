@@ -2,7 +2,7 @@ id: than_menh_dong_cung
 name_key: cach.than_menh_dong_cung
 definition: Thân cư cùng cung với Mệnh.
 scope: menh
-when: {is_than: true}
+when: {is_body: true}
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

@@ -26,7 +26,7 @@ export function PalaceList({
   return (
     <Accordion type="single" collapsible value={selected} onValueChange={(v) => v && onSelect(v as Branch)}>
       {palacesFromMenh(chart).map((p) => {
-        const majors = p.stars.filter((s) => s.kind === "chinh");
+        const majors = p.stars.filter((s) => s.kind === "main");
         return (
           <AccordionItem key={p.branch} value={p.branch}>
             <AccordionTrigger>
@@ -35,7 +35,7 @@ export function PalaceList({
                   {PALACE_LABEL[p.name]}
                   <span className="ml-2 font-sans text-caption font-normal text-ink-soft">
                     {BRANCH_LABEL[p.branch]}
-                    {p.is_than && " · Thân cư"}
+                    {p.is_body && " · Thân cư"}
                   </span>
                 </span>
                 <span className="text-ui font-medium">{majors.length ? majors.map((s) => starLabel(s)).join(", ") : "Vô Chính Diệu"}</span>

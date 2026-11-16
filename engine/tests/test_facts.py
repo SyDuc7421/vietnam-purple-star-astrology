@@ -18,7 +18,7 @@ def test_ids_stable_and_unique():
 def test_star_in_palace():
     f = FACTS["f.menh.that_sat"]
     assert f["type"] == "star_in_palace"
-    assert (f["palace"], f["branch"], f["brightness"], f["kind"]) == ("menh", "than", "M", "chinh")
+    assert (f["palace"], f["branch"], f["brightness"], f["kind"]) == ("menh", "than", "M", "main")
     # sao lưu niên có id riêng
     assert FACTS["f.menh.thien_ma.luu"]["luu"] is True
 
@@ -117,7 +117,7 @@ def test_minor_stars_around_palace():
 
 def test_yearly_transformation_by_view_year_stem():
     # 2026 Bính Ngọ: Lưu Hóa Lộc Thiên Đồng, Quyền Thiên Cơ, Khoa Văn Xương, Kỵ Liêm Trinh; cung = cung sao đó trên lá số gốc
-    where = {s["id"]: p["name"] for p in CHART["palaces"] for s in p["stars"] if not s.get("luu")}
+    where = {s["id"]: p["name"] for p in CHART["palaces"] for s in p["stars"] if not s.get("flowing")}
     for hoa, star in (("loc", "thien_dong"), ("quyen", "thien_co"), ("khoa", "van_xuong"), ("ky", "liem_trinh")):
         f = FACTS[f"f.han.luu_tu_hoa.{hoa}"]
         assert (f["type"], f["hoa"], f["host_star"], f["palace"]) == ("luu_tu_hoa", f"hoa_{hoa}", star, where[star])
@@ -131,7 +131,7 @@ def test_monthly_starts_at_flowing_dau_quan():
     # (cùng công thức Đẩu Quân gốc của lasotuvi: chiNam − tháng + giờ); các tháng sau đếm thuận (docs/decisions/010).
     from tuvi_engine.chart import BRANCHES
 
-    tb = CHART["thien_ban"]
+    tb = CHART["center"]
     months = [FACTS[f"f.han.luu_nguyet.{k}"] for k in range(1, 13)]
     assert all(f["type"] == "luu_nguyet" and f["thang"] == k for k, f in enumerate(months, 1))
     start = (BRANCHES.index("ngo") - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12  # 2026 Bính Ngọ
@@ -140,7 +140,7 @@ def test_monthly_starts_at_flowing_dau_quan():
     assert all(f["palace"] == by_branch[f["branch"]] for f in months)
     # Đẩu Quân gốc trên lá số = công thức này áp cho năm sinh
     dau_quan = next(p["branch"] for p in CHART["palaces"] for s in p["stars"] if s["id"] == "dau_quan")
-    natal = (BRANCHES.index(tb["can_chi"]["year"].split("_")[1]) - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
+    natal = (BRANCHES.index(tb["stem_branch"]["year"].split("_")[1]) - (tb["lunar"]["m"] - 1) + CHART["meta"]["input"]["hour"]) % 12
     assert dau_quan == BRANCHES[natal]
 
 

@@ -144,7 +144,7 @@ export const ELEMENT_LABEL: Record<Element, string> = {
 
 export const MISC_LABEL: Record<string, string> = {
   duong_nam: "Dương Nam", am_nam: "Âm Nam", duong_nu: "Dương Nữ", am_nu: "Âm Nữ",
-  thuan_ly: "Âm Dương thuận lý", nghich_ly: "Âm Dương nghịch lý",
+  concordant: "Âm Dương thuận lý", discordant: "Âm Dương nghịch lý",
   // nạp âm (id theo engine, docs/decisions/003)
   hai_trung_kim: "Hải Trung Kim", kim_bach_kim: "Kim Bạch Kim", bach_lap_kim: "Bạch Lạp Kim",
   sa_trung_kim: "Sa Trung Kim", kiem_phong_kim: "Kiếm Phong Kim", thoa_xuyen_kim: "Thoa Xuyến Kim",
@@ -195,9 +195,9 @@ export const STAR_LABEL: Record<string, string> = {
 };
 
 // Sao lưu niên của năm xem có prefix "L."
-export function starLabel(star: Pick<Star, "id" | "luu">) {
+export function starLabel(star: Pick<Star, "id" | "flowing">) {
   const label = STAR_LABEL[star.id] ?? star.id;
-  return star.luu ? `L.${label}` : label;
+  return star.flowing ? `L.${label}` : label;
 }
 
 // "mau_than" → "Mậu Thân"

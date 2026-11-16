@@ -51,10 +51,10 @@ def element_of(sid: str, nguhanh: str) -> str:
 
 # saoLoai < 10 tốt, > 10 xấu (SPEC §5.4). Override theo lá số tham chiếu.
 POLARITY_OVERRIDE = {
-    "tuong_quan": "xau",
-    "phi_liem": "xau",
-    "dau_quan": "xau",
-    "hoa_cai": "tot",
+    "tuong_quan": "bad",
+    "phi_liem": "bad",
+    "dau_quan": "bad",
+    "hoa_cai": "good",
 }
 
 # Tứ Hóa theo can năm: (Lộc, Quyền, Khoa, Kỵ). Bảng lasotuvi, riêng Canh và Nhâm theo

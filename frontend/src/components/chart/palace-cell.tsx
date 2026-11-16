@@ -24,7 +24,7 @@ export type PalaceState = "default" | "selected" | "tam-phuong";
 
 export function StarName({ star }: { star: Star }) {
   return (
-    <span className={cn(ELEMENT_CLASS[star.element], star.luu && "italic")} title={`Hành ${ELEMENT_LABEL[star.element]}`}>
+    <span className={cn(ELEMENT_CLASS[star.element], star.flowing && "italic")} title={`Hành ${ELEMENT_LABEL[star.element]}`}>
       {starLabel(star)}
       {star.brightness && <span className="text-[0.8em]"> ({BRIGHTNESS_LABEL[star.brightness].short})</span>}
     </span>
@@ -32,12 +32,12 @@ export function StarName({ star }: { star: Star }) {
 }
 
 function ariaLabel(palace: Palace, majors: Star[], currentDaiHan: boolean) {
-  const name = `Cung ${PALACE_LABEL[palace.name]}${palace.is_than ? " (Thân cư)" : ""}`;
+  const name = `Cung ${PALACE_LABEL[palace.name]}${palace.is_body ? " (Thân cư)" : ""}`;
   const where = `${STEM_LABEL[palace.stem]} ${BRANCH_LABEL[palace.branch]}`;
   const stars = majors.length
     ? majors.map((s) => `${starLabel(s)}${s.brightness ? ` ${BRIGHTNESS_LABEL[s.brightness].name}` : ""}`).join(", ")
     : "Vô Chính Diệu";
-  return `${name}, ${where}, ${stars}, đại hạn ${palace.dai_han}${currentDaiHan ? " (đang chạy)" : ""}`;
+  return `${name}, ${where}, ${stars}, đại hạn ${palace.decade_start}${currentDaiHan ? " (đang chạy)" : ""}`;
 }
 
 /** Một ô cung trên bàn lá số (SPEC §3.3, DESIGN.md §7). Kích thước theo em của board. */
@@ -55,9 +55,9 @@ export function PalaceCell({
   months?: number[]; // tháng âm lịch của năm xem rơi vào cung (lưu nguyệt)
   luuHoa?: string[]; // Lưu Tứ Hóa của năm xem nhập cung ("Lưu Lộc"…)
 } & React.ComponentProps<"button">) {
-  const majors = palace.stars.filter((s) => s.kind === "chinh");
-  const good = palace.stars.filter((s) => s.kind === "phu" && s.polarity !== "xau");
-  const bad = palace.stars.filter((s) => s.kind === "phu" && s.polarity === "xau");
+  const majors = palace.stars.filter((s) => s.kind === "main");
+  const good = palace.stars.filter((s) => s.kind === "minor" && s.polarity !== "bad");
+  const bad = palace.stars.filter((s) => s.kind === "minor" && s.polarity === "bad");
 
   return (
     <button
@@ -90,7 +90,7 @@ export function PalaceCell({
 
       <ZodiacMark branch={palace.branch} className="absolute top-1/2 left-1/2 w-[70%] -translate-1/2" />
 
-      {palace.is_than && (
+      {palace.is_body && (
         <span className="absolute -top-[0.55em] left-1/2 z-10 -translate-x-1/2 rounded-[0.15em] border border-cinnabar bg-card px-[0.4em] text-[0.7em] leading-[1.4] font-semibold text-cinnabar-text">
           Thân
         </span>
@@ -106,10 +106,10 @@ export function PalaceCell({
           </span>
           {currentDaiHan ? (
             <span className="rounded-[0.2em] bg-cinnabar px-[0.3em] text-[0.95em] font-semibold text-card tabular-nums" title="Đại hạn đang chạy">
-              {palace.dai_han}
+              {palace.decade_start}
             </span>
           ) : (
-            <span className="text-[0.95em] text-ink-soft tabular-nums">{palace.dai_han}</span>
+            <span className="text-[0.95em] text-ink-soft tabular-nums">{palace.decade_start}</span>
           )}
         </span>
 
@@ -141,8 +141,8 @@ export function PalaceCell({
           </span>
         )}
         <span className={cn("flex justify-between pt-[0.25em] text-[1em] font-medium", !(months.length || luuHoa.length) && "mt-auto")}>
-          <span>{TRANG_SINH_LABEL[palace.trang_sinh]}</span>
-          <span className="text-ink-soft">{BRANCH_LABEL[palace.tieu_han]}</span>
+          <span>{TRANG_SINH_LABEL[palace.life_stage]}</span>
+          <span className="text-ink-soft">{BRANCH_LABEL[palace.minor_limit_branch]}</span>
         </span>
       </span>
     </button>

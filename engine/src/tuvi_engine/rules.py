@@ -4,14 +4,14 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   palace_has: sao | [sao]          palace_has_all: [sao]      palace_has_any: [sao]
   tam_phuong_has_all: [sao]        tam_phuong_has_any: [sao]  doi_cung_has_any: [sao]
   giap: [a, b]                     branch_in: [chi]           is_vcd: bool
-  is_than: bool                    tuan_triet: any|tuan|triet
+  is_body: bool                    tuan_triet: any|tuan|triet
   tuan_triet_on: sao               # cung có sao (trong tam phương) bị Tuần hoặc Triệt
   brightness_in: {star, levels: [M,V,D,B,H], where: palace|tam_phuong}
   star_at: {star, branch_in: [chi]}
   moi_cung_mot: {stars: [...], cung: tam_hop|lien_ke}   # mỗi sao một cung, phủ đủ Mệnh–Quan–Tài hoặc Huynh–Mệnh–Phụ
   dong_cung: {star, with_any: [...]}                    # star đồng cung với một trong with_any, trong tam phương
   count_at_least: {stars: [...], min: n, where: palace|tam_phuong}   # có ≥ n sao trong danh sách
-  hoa_of: {hoa, star, where: palace|tam_phuong}         # Hóa này đúng là Hóa của sao gốc `star`
+  transforms: {hoa, star, where: palace|tam_phuong}         # Hóa này đúng là Hóa của sao gốc `star`
   o_cung: {cung, when: đk}                              # xét `when` tại cung khác (liên kết giữa các cung)
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
@@ -37,7 +37,7 @@ class Context:
     def __init__(self, chart: dict, branch: str):
         self.chart = chart
         self.by_branch = {p["branch"]: p for p in chart["palaces"]}
-        self.tb = chart["thien_ban"]
+        self.tb = chart["center"]
         self.branch = branch
         self.palace = self.by_branch[branch]
         self.tam_phuong = [branch, _shift(branch, 4), _shift(branch, 8), _shift(branch, 6)]
@@ -46,7 +46,7 @@ class Context:
         return self.by_branch[b]["name"]
 
     def stars(self, b: str) -> dict[str, dict]:
-        return {s["id"]: s for s in self.by_branch[b]["stars"] if not s.get("luu")}
+        return {s["id"]: s for s in self.by_branch[b]["stars"] if not s.get("flowing")}
 
     def find(self, star: str, branches: list[str]) -> list[str]:
         return [b for b in branches if star in self.stars(b)]
@@ -90,10 +90,10 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     if op == "branch_in":
         return ctx.branch in arg, set()
     if op == "is_vcd":
-        vcd = not any(s["kind"] == "chinh" for s in ctx.palace["stars"])
+        vcd = not any(s["kind"] == "main" for s in ctx.palace["stars"])
         return vcd == arg, {f"f.{p}.vcd"} if vcd and arg else set()
-    if op == "is_than":
-        ok = (ctx.tb["cung_than"] == ctx.branch) == arg
+    if op == "is_body":
+        ok = (ctx.tb["body_branch"] == ctx.branch) == arg
         return ok, {"f.than_cu"} if ok and arg else set()
     if op == "tuan_triet":
         kinds = ["tuan", "triet"] if arg == "any" else [arg]
@@ -124,9 +124,9 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         found = [(b, s) for s in arg["stars"] for b in ctx.find(s, where)]
         ok = len(found) >= arg["min"]
         return ok, {ctx.fid(b, s) for b, s in found} if ok else set()
-    if op == "hoa_of":
+    if op == "transforms":
         where = here if arg.get("where", "palace") == "palace" else ctx.tam_phuong
-        bs = [b for b in ctx.find(arg["hoa"], where) if ctx.stars(b)[arg["hoa"]].get("hoa_of") == arg["star"]]
+        bs = [b for b in ctx.find(arg["hoa"], where) if ctx.stars(b)[arg["hoa"]].get("transforms") == arg["star"]]
         return bool(bs), {ctx.fid(b, arg["hoa"]) for b in bs}
     if op == "o_cung":
         other = next(b for b, p in ctx.by_branch.items() if p["name"] == arg["cung"])

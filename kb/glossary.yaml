@@ -655,73 +655,73 @@
   gloss: anh chị em, người ngang hàng
   forbidden_literal: []
 - id: truong_sinh
-  kind: trang_sinh
+  kind: life_stage
   label: Trường Sinh
   aliases: [Trường sinh, Trường-Sinh]
   gloss: giai đoạn khởi sinh, sức sống mới
   forbidden_literal: []
 - id: moc_duc
-  kind: trang_sinh
+  kind: life_stage
   label: Mộc Dục
   aliases: [Mộc dục, Mộc-Dục]
   gloss: giai đoạn non nớt, đa cảm
   forbidden_literal: []
 - id: quan_doi
-  kind: trang_sinh
+  kind: life_stage
   label: Quan Đới
   aliases: [Quan đới, Quan-Đới]
   gloss: giai đoạn trưởng thành, bắt đầu gánh vác
   forbidden_literal: []
 - id: lam_quan
-  kind: trang_sinh
+  kind: life_stage
   label: Lâm Quan
   aliases: [Lâm quan, Lâm-Quan]
   gloss: giai đoạn vững vàng, có vị thế
   forbidden_literal: []
 - id: de_vuong
-  kind: trang_sinh
+  kind: life_stage
   label: Đế Vượng
   aliases: [Đế vượng, Đế-Vượng]
   gloss: giai đoạn cực thịnh
   forbidden_literal: []
 - id: suy
-  kind: trang_sinh
+  kind: life_stage
   label: Suy
   aliases: []
   gloss: giai đoạn bắt đầu suy giảm
   forbidden_literal: []
 - id: benh
-  kind: trang_sinh
+  kind: life_stage
   label: Bệnh
   aliases: []
   gloss: giai đoạn yếu đi, cần giữ sức
   forbidden_literal: []
 - id: tu
-  kind: trang_sinh
+  kind: life_stage
   label: Tử
   aliases: []
   gloss: giai đoạn kết thúc một chu kỳ
   forbidden_literal: []
 - id: mo
-  kind: trang_sinh
+  kind: life_stage
   label: Mộ
   aliases: []
   gloss: giai đoạn tích lũy, cất giữ
   forbidden_literal: []
 - id: tuyet
-  kind: trang_sinh
+  kind: life_stage
   label: Tuyệt
   aliases: []
   gloss: giai đoạn đứt đoạn, chuyển tiếp
   forbidden_literal: []
 - id: thai
-  kind: trang_sinh
+  kind: life_stage
   label: Thai
   aliases: []
   gloss: giai đoạn thai nghén, chuẩn bị
   forbidden_literal: []
 - id: duong
-  kind: trang_sinh
+  kind: life_stage
   label: Dưỡng
   aliases: []
   gloss: giai đoạn nuôi dưỡng, chờ thời

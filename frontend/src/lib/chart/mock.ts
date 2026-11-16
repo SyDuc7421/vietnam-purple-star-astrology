@@ -4,34 +4,34 @@ import type { Brightness, Chart, Element, Star } from "./types";
 // Chép tay từ một lá số tham chiếu;
 // ngũ hành sao là tạm, chưa đối chiếu (SPEC §5.3 P7).
 
-const c = (id: string, brightness: Brightness, element: Element): Star => ({ id, kind: "chinh", brightness, element, polarity: null });
-const tot = (id: string, element: Element, brightness?: Brightness, luu?: boolean): Star => ({ id, kind: "phu", element, polarity: "tot", ...(brightness && { brightness }), ...(luu && { luu }) });
-const xau = (id: string, element: Element, brightness?: Brightness, luu?: boolean): Star => ({ id, kind: "phu", element, polarity: "xau", ...(brightness && { brightness }), ...(luu && { luu }) });
+const c = (id: string, brightness: Brightness, element: Element): Star => ({ id, kind: "main", brightness, element, polarity: null });
+const tot = (id: string, element: Element, brightness?: Brightness, flowing?: boolean): Star => ({ id, kind: "minor", element, polarity: "good", ...(brightness && { brightness }), ...(flowing && { flowing }) });
+const xau = (id: string, element: Element, brightness?: Brightness, flowing?: boolean): Star => ({ id, kind: "minor", element, polarity: "bad", ...(brightness && { brightness }), ...(flowing && { flowing }) });
 
 export const MOCK_CHART: Chart = {
   meta: {
     engine_version: "mock",
-    input: { dob: "2026-10-01", hour: 1, gender: "male", region: "bac", ty_muon: false, view_year: 2026 },
+    input: { dob: "2026-10-01", hour: 1, gender: "male", region: "north", late_rat_hour: false, view_year: 2026 },
   },
-  thien_ban: {
+  center: {
     solar: "2026-10-01",
     lunar: { y: 2026, m: 8, d: 21, leap: false },
-    can_chi: { year: "binh_ngo", month: "dinh_dau", day: "mau_than", hour: "quy_suu" },
-    am_duong: "duong_nam",
-    ban_menh: "thien_ha_thuy",
-    cuc: { id: "hoa_luc_cuc", so: 6 },
-    menh_chu: "pha_quan",
-    than_chu: "hoa_tinh",
-    cung_menh: "than",
-    cung_than: "tuat",
-    thuan_nghich: "thuan_ly",
+    stem_branch: { year: "binh_ngo", month: "dinh_dau", day: "mau_than", hour: "quy_suu" },
+    yin_yang: "duong_nam",
+    nayin: "thien_ha_thuy",
+    cuc: { id: "hoa_luc_cuc", number: 6 },
+    life_ruler: "pha_quan",
+    body_ruler: "hoa_tinh",
+    life_branch: "than",
+    body_branch: "tuat",
+    yin_yang_harmony: "concordant",
     tuan: ["dan", "mao"],
     triet: ["thin", "ti"],
     view_year: 2026,
   },
   palaces: [
     {
-      branch: "ty", stem: "canh", name: "quan_loc", is_than: false, dai_han: 46, tieu_han: "dan", trang_sinh: "thai",
+      branch: "ty", stem: "canh", name: "quan_loc", is_body: false, decade_start: 46, minor_limit_branch: "dan", life_stage: "thai",
       stars: [
         c("pha_quan", "M", "thuy"),
         tot("hy_than", "hoa"), tot("thien_phuc", "tho"), tot("thien_tru", "tho"),
@@ -40,7 +40,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "suu", stem: "tan", name: "no_boc", is_than: false, dai_han: 56, tieu_han: "mao", trang_sinh: "duong",
+      branch: "suu", stem: "tan", name: "no_boc", is_body: false, decade_start: 56, minor_limit_branch: "mao", life_stage: "duong",
       stars: [
         c("thien_co", "D", "moc"),
         tot("hoa_quyen", "moc", "D"), tot("quoc_an", "tho"), tot("long_duc", "thuy"),
@@ -48,7 +48,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "dan", stem: "canh", name: "thien_di", is_than: false, dai_han: 66, tieu_han: "thin", trang_sinh: "truong_sinh",
+      branch: "dan", stem: "canh", name: "thien_di", is_body: false, decade_start: 66, minor_limit_branch: "thin", life_stage: "truong_sinh",
       stars: [
         c("tu_vi", "M", "tho"), c("thien_phu", "M", "tho"),
         tot("thien_tai", "tho"), tot("dia_giai", "tho"),
@@ -57,7 +57,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "mao", stem: "tan", name: "tat_ach", is_than: false, dai_han: 76, tieu_han: "ti", trang_sinh: "moc_duc",
+      branch: "mao", stem: "tan", name: "tat_ach", is_body: false, decade_start: 76, minor_limit_branch: "ti", life_stage: "moc_duc",
       stars: [
         c("thai_am", "H", "thuy"),
         tot("huu_bat", "thuy"), tot("dao_hoa", "moc"), tot("thien_hy", "thuy"), tot("phuc_duc", "tho"),
@@ -66,7 +66,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "thin", stem: "nham", name: "tai_bach", is_than: false, dai_han: 86, tieu_han: "ngo", trang_sinh: "quan_doi",
+      branch: "thin", stem: "nham", name: "tai_bach", is_body: false, decade_start: 86, minor_limit_branch: "ngo", life_stage: "quan_doi",
       stars: [
         c("tham_lang", "V", "thuy"),
         tot("an_quang", "moc"), tot("phuong_cac", "tho"), tot("giai_than", "moc"), tot("thien_tho", "tho"),
@@ -75,7 +75,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "ti", stem: "quy", name: "tu_tuc", is_than: false, dai_han: 96, tieu_han: "mui", trang_sinh: "lam_quan",
+      branch: "ti", stem: "quy", name: "tu_tuc", is_body: false, decade_start: 96, minor_limit_branch: "mui", life_stage: "lam_quan",
       stars: [
         c("cu_mon", "H", "thuy"),
         tot("van_khuc", "thuy", "D"), tot("loc_ton", "tho", "D"), tot("bac_sy", "thuy"), tot("thien_quan", "hoa"),
@@ -84,7 +84,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "ngo", stem: "giap", name: "phu_the", is_than: false, dai_han: 106, tieu_han: "than", trang_sinh: "de_vuong",
+      branch: "ngo", stem: "giap", name: "phu_the", is_body: false, decade_start: 106, minor_limit_branch: "than", life_stage: "de_vuong",
       stars: [
         c("liem_trinh", "V", "hoa"), c("thien_tuong", "V", "thuy"),
         tot("luc_si", "hoa"),
@@ -93,7 +93,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "mui", stem: "at", name: "huynh_de", is_than: false, dai_han: 116, tieu_han: "dau", trang_sinh: "suy",
+      branch: "mui", stem: "at", name: "huynh_de", is_body: false, decade_start: 116, minor_limit_branch: "dau", life_stage: "suy",
       stars: [
         c("thien_luong", "D", "moc"),
         tot("tam_thai", "thuy"), tot("bat_toa", "moc"), tot("thanh_long", "thuy"), tot("thieu_duong", "hoa"), tot("thai_phu", "kim"),
@@ -101,7 +101,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "than", stem: "binh", name: "menh", is_than: false, dai_han: 6, tieu_han: "tuat", trang_sinh: "benh",
+      branch: "than", stem: "binh", name: "menh", is_body: false, decade_start: 6, minor_limit_branch: "tuat", life_stage: "benh",
       stars: [
         c("that_sat", "M", "kim"),
         tot("thien_ma", "hoa", "H"), tot("thien_y", "thuy"), tot("luu_nien_van_tinh", "hoa"), tot("thien_ma", "hoa", undefined, true),
@@ -110,7 +110,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "dau", stem: "dinh", name: "phu_mau", is_than: false, dai_han: 16, tieu_han: "hoi", trang_sinh: "tu",
+      branch: "dau", stem: "dinh", name: "phu_mau", is_body: false, decade_start: 16, minor_limit_branch: "hoi", life_stage: "tu",
       stars: [
         c("thien_dong", "H", "thuy"),
         tot("van_xuong", "kim", "H"), tot("thien_viet", "hoa"), tot("hoa_khoa", "thuy", "H"), tot("hoa_loc", "moc", "H"),
@@ -119,7 +119,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "tuat", stem: "mau", name: "phuc_duc", is_than: true, dai_han: 26, tieu_han: "ty", trang_sinh: "mo",
+      branch: "tuat", stem: "mau", name: "phuc_duc", is_body: true, decade_start: 26, minor_limit_branch: "ty", life_stage: "mo",
       stars: [
         c("vu_khuc", "M", "kim"),
         tot("thien_quy", "tho"), tot("tau_thu", "kim"), tot("duong_phu", "moc"), tot("long_tri", "thuy"), tot("hoa_cai", "kim"),
@@ -127,7 +127,7 @@ export const MOCK_CHART: Chart = {
       ],
     },
     {
-      branch: "hoi", stem: "ky", name: "dien_trach", is_than: false, dai_han: 36, tieu_han: "suu", trang_sinh: "tuyet",
+      branch: "hoi", stem: "ky", name: "dien_trach", is_body: false, decade_start: 36, minor_limit_branch: "suu", life_stage: "tuyet",
       stars: [
         c("thai_duong", "H", "hoa"),
         tot("ta_phu", "tho"), tot("thien_khoi", "hoa"), tot("nguyet_duc", "hoa"),

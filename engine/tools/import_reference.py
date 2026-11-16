@@ -1,7 +1,7 @@
 """Chuyển một lá số tham chiếu (JSON nhập tay, định dạng "Thiên bàn"/"Địa bàn") thành file golden.
 
     uv run python tools/import_reference.py ref.json --source "tuvidaiviet.com, nhập tay 2026-10-22" \
-        [--region bac|nam] > tests/golden/<id>.json
+        [--region north|south] > tests/golden/<id>.json
 
 Không ghi họ tên vào golden (SPEC §9). Không so ngũ hành (P7 chưa chốt).
 """
@@ -40,21 +40,21 @@ def star(label: str, polarity: str | None) -> dict:
     if bri:
         out["brightness"] = BRIGHTNESS[bri]
     if luu:
-        out["luu"] = True
+        out["flowing"] = True
     return out
 
 
 def palace_name(label: str) -> tuple[str, bool]:
-    is_than = "<Thân>" in label or "‹Thân›" in label
+    is_body = "<Thân>" in label or "‹Thân›" in label
     name = slug(re.sub(r"[<‹]Thân[>›]", "", label))
     # Nguồn viết tắt tên cung khi kèm <Thân>. Thân chỉ cư Mệnh/Phúc/Quan/Di/Tài/Phu Thê nên "Phu" là Phu Thê
     name = {"quan": "quan_loc", "di": "thien_di", "phuc": "phuc_duc", "tai": "tai_bach", "phu": "phu_the", "the": "phu_the"}.get(name, name)
     if name not in PALACES:
         raise SystemExit(f"Không nhận ra tên cung: {label!r}")
-    return name, is_than
+    return name, is_body
 
 
-def can_chi(label: str) -> str:
+def stem_branch(label: str) -> str:
     stem, chi = label.split()
     return f"{slug(stem)}_{branch(chi)}"
 
@@ -65,68 +65,68 @@ def convert(ref: dict, source: str, region: str) -> dict:
     solar_d, lunar_d = re.fullmatch(r"(\d+)\s*\((\d+)\)", tb["Ngày sinh"]).groups()
     hh = int(re.match(r"(\d+)", tb["Giờ sinh"]).group(1))
     hour = ((hh + 1) // 2) % 12
-    ty_muon = hh == 23
-    am_duong = slug(tb["Giới tính âm dương"])  # duong_nam …
+    late_rat_hour = hh == 23
+    yin_yang = slug(tb["Giới tính âm dương"])  # duong_nam …
     dob = f"{int(tb['Năm sinh']):04d}-{int(solar_m):02d}-{int(solar_d):02d}"
 
     palaces = {}
     for c in db["Danh sách Cung"]:
         stem_initial, chi = c["Can cung"].split(".")
         b = branch(chi)
-        name, is_than = palace_name(c["Tên"])
+        name, is_body = palace_name(c["Tên"])
         stars = [star(s, None) for s in c["Sao chính tinh"]]
         for s in stars:
             if s["id"] not in CHINH_TINH:
                 raise SystemExit(f"{s['id']} không phải chính tinh")
-        stars += [star(s["Tên"], "tot") for s in c["Sao tốt"]]
-        stars += [star(s["Tên"], "xau") for s in c["Sao xấu"]]
+        stars += [star(s["Tên"], "good") for s in c["Sao tốt"]]
+        stars += [star(s["Tên"], "bad") for s in c["Sao xấu"]]
         ts = slug(c["Sao trường sinh"])
         if ts not in KNOWN_TS:
             raise SystemExit(f"Không nhận ra sao Tràng Sinh: {c['Sao trường sinh']!r}")
         palaces[b] = {
             "name": name,
             "stem": STEM_BY_INITIAL[stem_initial],
-            "is_than": is_than,
-            "dai_han": c["Đại hạn"],
-            "tieu_han": branch(c["Tiểu hạn"]),
-            "trang_sinh": ts,
-            "stars": sorted(stars, key=lambda s: (s["id"], s.get("luu", False))),
+            "is_body": is_body,
+            "decade_start": c["Đại hạn"],
+            "minor_limit_branch": branch(c["Tiểu hạn"]),
+            "life_stage": ts,
+            "stars": sorted(stars, key=lambda s: (s["id"], s.get("flowing", False))),
         }
     if len(palaces) != 12:
         raise SystemExit("Thiếu cung")
 
     return {
-        "id": f"{dob}_{BRANCHES[hour]}_{am_duong}",
+        "id": f"{dob}_{BRANCHES[hour]}_{yin_yang}",
         "source": source,
         "input": {
             "dob": dob,
             "hour": hour,
-            "gender": "male" if am_duong.endswith("nam") else "female",
+            "gender": "male" if yin_yang.endswith("nam") else "female",
             "region": region,
-            "ty_muon": ty_muon,
+            "late_rat_hour": late_rat_hour,
             "view_year": int(tb["Năm xem"]),
         },
         "expected": {
-            "thien_ban": {
+            "center": {
                 "lunar": {"m": int(lunar_m), "d": int(lunar_d)},
-                "can_chi": {
-                    "year": can_chi(tb["Năm sinh can chi"]),
-                    "month": can_chi(tb["Tháng sinh can chi"]),
+                "stem_branch": {
+                    "year": stem_branch(tb["Năm sinh can chi"]),
+                    "month": stem_branch(tb["Tháng sinh can chi"]),
                     # Tý muộn: nguồn không đổi can chi ngày/giờ sang hôm sau, SPEC §5.2 thì đổi
                     # (docs/decisions/004) → không so hai trường này
-                    **({} if ty_muon else {
-                        "day": can_chi(tb["Ngày sinh can chi"]),
-                        "hour": can_chi(tb["Giờ sinh can chi"]),
+                    **({} if late_rat_hour else {
+                        "day": stem_branch(tb["Ngày sinh can chi"]),
+                        "hour": stem_branch(tb["Giờ sinh can chi"]),
                     }),
                 },
-                "am_duong": am_duong,
-                "ban_menh": slug(tb["Mệnh"]),
+                "yin_yang": yin_yang,
+                "nayin": slug(tb["Mệnh"]),
                 "cuc": slug(tb["Cục"]),
-                "menh_chu": slug(tb["Mệnh chủ"]),
-                "than_chu": slug(tb["Thân chủ"]),
-                **({"thuan_nghich": slug(tb["Thuận/Nghịch"]).removeprefix("am_duong_")} if "Thuận/Nghịch" in tb else {}),
-                "cung_menh": branch(db["Cung Mệnh an tại"]),
-                "cung_than": branch(db["Cung Thân an tại"]),
+                "life_ruler": slug(tb["Mệnh chủ"]),
+                "body_ruler": slug(tb["Thân chủ"]),
+                **({"yin_yang_harmony": {"thuan_ly": "concordant", "nghich_ly": "discordant"}[slug(tb["Thuận/Nghịch"]).removeprefix("am_duong_")]} if "Thuận/Nghịch" in tb else {}),
+                "life_branch": branch(db["Cung Mệnh an tại"]),
+                "body_branch": branch(db["Cung Thân an tại"]),
                 "tuan": sorted(map(branch, db["Sao Tuần an tại"]), key=BRANCHES.index),
                 "triet": sorted(map(branch, db["Sao Triệt an tại"]), key=BRANCHES.index),
             },
@@ -139,7 +139,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--source", required=True)
-    ap.add_argument("--region", default="bac", choices=["bac", "nam"])
+    ap.add_argument("--region", default="north", choices=["north", "south"])
     args = ap.parse_args()
     ref = json.load(open(args.file, encoding="utf-8"))
     json.dump(convert(ref, args.source, args.region), sys.stdout, ensure_ascii=False, indent=2)

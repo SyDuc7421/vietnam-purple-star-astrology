@@ -29,7 +29,7 @@ describe("starPalaceKeys", () => {
   it("Vô Chính Diệu mượn chính tinh cung xung chiếu", () => {
     const chart = {
       ...MOCK_CHART,
-      palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "chinh") } : p)),
+      palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "main") } : p)),
     };
     // Dần: Tử Vi (M), Thiên Phủ (M)
     expect(starPalaceKeys(chart, "than")).toEqual([
