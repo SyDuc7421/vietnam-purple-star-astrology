@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: thin, stars: {thin: ['pha_quan:V', kinh_duong], tuat: [linh_tinh]}}
 - {expect: false, at: thin, stars: {thin: ['pha_quan:V'], tuat: [linh_tinh], ty: [kinh_duong]}, note: sát tinh đều ở ngoài cung}

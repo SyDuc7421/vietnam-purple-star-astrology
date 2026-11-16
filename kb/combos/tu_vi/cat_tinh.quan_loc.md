@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tu_vi
   - brightness_in: {star: tu_vi, levels: [M, V]}
-  - count_at_least: {stars: [van_xuong, van_khuc, ta_phu, huu_bat, thien_khoi, thien_viet], min: 4, where: tam_phuong}
+  - count_at_least: {stars: [van_xuong, van_khuc, ta_phu, huu_bat, thien_khoi, thien_viet], min: 4, where: trine}
 tests:
 - {expect: true, at: thin, stars: {thin: ['tu_vi:V', 'thien_tuong:V', van_xuong, ta_phu], ty: [huu_bat], than: [thien_khoi]}}
 - {expect: false, at: thin, stars: {thin: ['tu_vi:V', 'thien_tuong:V', van_xuong, ta_phu], ty: [huu_bat]}, note: chỉ có ba cát tinh}

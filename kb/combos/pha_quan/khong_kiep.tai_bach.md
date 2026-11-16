@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: mui, stars: {mui: ['pha_quan:V', 'tu_vi:V', dia_kiep], hoi: [dia_khong]}}
 - {expect: false, at: mui, stars: {mui: ['pha_quan:V', 'tu_vi:V', dia_kiep]}, note: thiếu Địa Không}

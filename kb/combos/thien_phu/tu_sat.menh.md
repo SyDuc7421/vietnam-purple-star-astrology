@@ -11,10 +11,10 @@ when:
   all:
   - {palace_has: thien_phu}
   - any:
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: false, at: suu, stars: {suu: ['thien_phu:M', da_la]}, note: Thiên Phủ chế phục được một sát tinh đơn lẻ}
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M', hoa_tinh], mui: [linh_tinh]}, note: Linh Tinh xung chiếu}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_tuong
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: ti, stars: {ti: ['thien_tuong:D', huu_bat], dau: [ta_phu]}}
 - {expect: true, at: thin, stars: {thin: ['thien_tuong:V', tu_vi, ta_phu, huu_bat]}, note: Tả Hữu đồng cung}

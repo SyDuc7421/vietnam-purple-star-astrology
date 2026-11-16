@@ -7,9 +7,9 @@ scope: menh
 when:
   all:
   - palace_has: thien_luong
-  - brightness_in: {star: thai_duong, levels: [M, V], where: tam_phuong}
-  - tam_phuong_has_any: [van_xuong]
-  - tam_phuong_has_any: [loc_ton, hoa_loc]
+  - brightness_in: {star: thai_duong, levels: [M, V], where: trine}
+  - trine_has_any: [van_xuong]
+  - trine_has_any: [loc_ton, hoa_loc]
 tests:
 - {expect: true, at: ty, stars: {ty: ['thien_luong:V', van_xuong], ngo: ['thai_duong:M'], thin: [loc_ton]}}
 - {expect: false, at: ty, stars: {ty: ['thien_luong:V'], ngo: ['thai_duong:M'], thin: [loc_ton]}, note: thiếu Văn Xương}

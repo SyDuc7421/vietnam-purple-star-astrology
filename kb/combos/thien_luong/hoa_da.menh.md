@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: thien_luong
   - brightness_in: {star: thien_luong, levels: [H]}
-  - tam_phuong_has_all: [hoa_tinh, da_la]
+  - trine_has_all: [hoa_tinh, da_la]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_luong:H', hoa_tinh], mui: [da_la]}}
 - {expect: false, at: hoi, stars: {hoi: ['thien_luong:H', hoa_tinh]}, note: thiếu Đà La}

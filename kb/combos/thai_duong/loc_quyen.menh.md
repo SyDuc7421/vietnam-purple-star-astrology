@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_duong
   - brightness_in: {star: thai_duong, levels: [M, V]}
-  - tam_phuong_has_all: [hoa_loc, hoa_quyen]
+  - trine_has_all: [hoa_loc, hoa_quyen]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thai_duong:M', hoa_quyen], tuat: [hoa_loc]}}
 - {expect: false, at: ngo, stars: {ngo: ['thai_duong:M', hoa_quyen]}, note: thiếu Hóa Lộc}

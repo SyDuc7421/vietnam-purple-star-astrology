@@ -10,9 +10,9 @@ when:
   - count_at_least:
       stars: [thien_khoi, thien_viet, van_xuong, van_khuc]
       min: 2
-      where: tam_phuong
-  - tam_phuong_has_any: [thien_khoi, thien_viet]
-  - tam_phuong_has_any: [van_xuong, van_khuc]
+      where: trine
+  - trine_has_any: [thien_khoi, thien_viet]
+  - trine_has_any: [van_xuong, van_khuc]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_khoi"], "thin": ["van_xuong"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_khoi"]}}

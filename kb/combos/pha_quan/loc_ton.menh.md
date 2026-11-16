@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: pha_quan
-  - tam_phuong_has_any: [loc_ton]
+  - trine_has_any: [loc_ton]
 tests:
 - {expect: true, at: ty, stars: {ty: ['pha_quan:M', loc_ton]}}
 - {expect: true, at: dan, stars: {dan: ['pha_quan:H'], than: [loc_ton]}, note: Lộc Tồn xung chiếu}

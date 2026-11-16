@@ -9,7 +9,7 @@ scope: tat_ach
 when:
   all:
   - palace_has: thien_tuong
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: hoi, tuan: [hoi], stars: {hoi: ['thien_tuong:D']}}
 - {expect: false, at: hoi, stars: {hoi: ['thien_tuong:D']}, note: không có Tuần, Triệt}

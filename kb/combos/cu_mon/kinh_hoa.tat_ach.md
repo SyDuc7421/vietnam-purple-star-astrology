@@ -9,8 +9,8 @@ scope: tat_ach
 when:
   all:
   - palace_has: cu_mon
-  - tam_phuong_has_any: [kinh_duong]
-  - tam_phuong_has_any: [hoa_tinh]
+  - trine_has_any: [kinh_duong]
+  - trine_has_any: [hoa_tinh]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['cu_mon:V', kinh_duong], dan: ['hoa_tinh:M']}}
 - {expect: false, at: ngo, stars: {ngo: ['cu_mon:V', kinh_duong], dan: ['linh_tinh']}, note: Linh Tinh thay vì Hỏa Tinh}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: cu_mon
   - palace_has_any: [thien_khoc, thien_hu]
-  - tam_phuong_has_all: [thien_khoc, thien_hu]
+  - trine_has_all: [thien_khoc, thien_hu]
 tests:
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V', thien_khoc], ngo: [thien_hu]}}
 - {expect: false, at: ty, stars: {ty: ['cu_mon:V', thien_khoc]}, note: thiếu Thiên Hư}

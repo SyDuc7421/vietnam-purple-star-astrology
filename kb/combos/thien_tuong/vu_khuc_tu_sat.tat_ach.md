@@ -7,7 +7,7 @@ scope: tat_ach
 when:
   all:
   - palace_has_all: [thien_tuong, vu_khuc]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: dan, stars: {dan: ['thien_tuong:M', vu_khuc, da_la], ngo: [hoa_tinh]}}
 - {expect: false, at: dan, stars: {dan: ['thien_tuong:M', vu_khuc, da_la], mao: [hoa_tinh]}, note: Hỏa Tinh ngoài tam phương}

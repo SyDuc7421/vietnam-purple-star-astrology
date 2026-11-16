@@ -10,13 +10,13 @@ when:
   - any:
     - all:
       - palace_has_any: [ta_phu, huu_bat]
-      - tam_phuong_has_all: [ta_phu, huu_bat]
+      - trine_has_all: [ta_phu, huu_bat]
     - all:
       - palace_has_any: [van_xuong, van_khuc]
-      - tam_phuong_has_all: [van_xuong, van_khuc]
+      - trine_has_all: [van_xuong, van_khuc]
     - all:
       - palace_has_any: [thien_khoi, thien_viet]
-      - tam_phuong_has_all: [thien_khoi, thien_viet]
+      - trine_has_all: [thien_khoi, thien_viet]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_dong:M', van_xuong], mao: [van_khuc]}}
 - {expect: true, at: hoi, stars: {hoi: ['thien_dong:M', ta_phu], mao: [huu_bat]}, note: Tả Hữu}

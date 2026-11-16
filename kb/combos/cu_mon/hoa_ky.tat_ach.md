@@ -9,8 +9,8 @@ scope: tat_ach
 when:
   all:
   - palace_has: cu_mon
-  - tam_phuong_has_any: [hoa_ky]
-  - not: {tam_phuong_has_any: [thien_hinh]}
+  - trine_has_any: [hoa_ky]
+  - not: {trine_has_any: [thien_hinh]}
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['cu_mon:V', 'hoa_ky:H']}}
 - {expect: true, at: hoi, stars: {hoi: ['cu_mon:V'], ti: ['hoa_ky:H']}, note: Hóa Kỵ xung chiếu}

@@ -7,7 +7,7 @@ scope: dien_trach
 when:
   all:
   - palace_has: thien_phu
-  - count_at_least: {stars: [hoa_quyen, hoa_loc, loc_ton], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [hoa_quyen, hoa_loc, loc_ton], min: 2, where: trine}
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M'], ti: [hoa_quyen], dau: [loc_ton]}, note: Quyền, Lộc Tồn ở tam hợp}
 - {expect: false, at: suu, stars: {suu: ['thien_phu:M'], dau: [hoa_loc], thin: [loc_ton]}, note: Lộc Tồn ở cung ngoài tam phương}

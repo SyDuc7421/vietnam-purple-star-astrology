@@ -7,9 +7,9 @@ scope: tai_bach
 when:
   all:
   - palace_has: thien_co
-  - tam_phuong_has_any: [thien_luong]
-  - tam_phuong_has_any: [loc_ton, hoa_loc]
-  - tam_phuong_has_any: [thien_ma]
+  - trine_has_any: [thien_luong]
+  - trine_has_any: [loc_ton, hoa_loc]
+  - trine_has_any: [thien_ma]
 tests:
 - {expect: true, at: ty, stars: {ty: ['thien_co:M'], than: [thien_luong, loc_ton, thien_ma]}}
 - {expect: false, at: ty, stars: {ty: ['thien_co:M'], than: [thien_luong, loc_ton]}, note: thiếu Thiên Mã}

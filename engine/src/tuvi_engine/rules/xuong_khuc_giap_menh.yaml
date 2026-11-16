@@ -3,7 +3,7 @@ name_key: pattern.xuong_khuc_giap_menh
 definition: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
-  giap: [van_xuong, van_khuc]
+  flank: [van_xuong, van_khuc]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

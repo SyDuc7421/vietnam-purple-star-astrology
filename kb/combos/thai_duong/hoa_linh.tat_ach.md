@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_duong
   - palace_has_any: [hoa_tinh, linh_tinh]
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thai_duong:H', 'hoa_tinh:M'], dan: [linh_tinh]}}
 - {expect: false, at: tuat, stars: {tuat: ['thai_duong:H', 'hoa_tinh:M']}, note: thiếu Linh Tinh}

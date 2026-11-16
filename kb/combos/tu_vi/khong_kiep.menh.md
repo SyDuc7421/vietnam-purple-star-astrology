@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: tu_vi
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', dia_khong], hoi: [dia_kiep]}}
 - {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', dia_khong]}, note: thiếu Địa Kiếp}

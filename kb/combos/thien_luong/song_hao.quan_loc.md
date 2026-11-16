@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_luong
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: mui, stars: {mui: ['thien_luong:V', tieu_hao], suu: [dai_hao]}}
 - {expect: false, at: mui, stars: {mui: ['thien_luong:V'], dan: [dai_hao], than: [tieu_hao]}, note: Đại Hao, Tiểu Hao ngoài tam phương}

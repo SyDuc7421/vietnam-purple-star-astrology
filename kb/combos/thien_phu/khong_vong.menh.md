@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: thien_phu
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M']}, tuan: [ty, suu]}
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M']}, triet: [ty, suu]}

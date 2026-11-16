@@ -6,7 +6,7 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 scope: menh
 when:
   all:
-  - giap: [liem_trinh, that_sat]
+  - flank: [liem_trinh, that_sat]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_y"], "hoi": ["liem_trinh"], "suu": ["that_sat"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_y"], "hoi": ["liem_trinh"]}}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_tuong
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thien_tuong:V', tu_vi, van_khuc], ngo: [van_xuong]}}
 - {expect: false, at: tuat, stars: {tuat: ['thien_tuong:V', tu_vi, van_khuc], suu: [van_xuong]}, note: Văn Xương ngoài tam phương}

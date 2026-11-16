@@ -6,30 +6,30 @@ scope: menh
 when:
   all:
   - palace_has: thien_tuong
-  - tam_phuong_has_all: [thien_hinh, liem_trinh]
+  - trine_has_all: [thien_hinh, liem_trinh]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.hinh_tu_hiep_an.gap_sat
 - if:
-    tam_phuong_has_any: [kinh_duong]
-  effect: giam
+    trine_has_any: [kinh_duong]
+  effect: lower
   note_key: pattern.hinh_tu_hiep_an.gap_kinh_duong
 - if:
     all:
-    - brightness_in: {star: thien_hinh, levels: [M], where: tam_phuong}
-    - tam_phuong_has_any: [van_xuong, van_khuc]
-  effect: tang
+    - brightness_in: {star: thien_hinh, levels: [M], where: trine}
+    - trine_has_any: [van_xuong, van_khuc]
+  effect: raise
   note_key: pattern.hinh_tu_hiep_an.hinh_mieu_gap_van
 - if:
-    brightness_in: {star: liem_trinh, levels: [M, V], where: tam_phuong}
-  effect: tang
+    brightness_in: {star: liem_trinh, levels: [M, V], where: trine}
+  effect: raise
   note_key: pattern.hinh_tu_hiep_an.liem_mieu
-- if: {tuan_triet: triet}
-  effect: giam
+- if: {void: triet}
+  effect: lower
   note_key: pattern.hinh_tu_hiep_an.gap_triet
 status: draft
 review: {by: null, at: null, notes: null}
@@ -50,7 +50,7 @@ tests:
     mao: [thien_tuong]
     dau: [thien_hinh, liem_trinh]
     hoi: [kinh_duong]
-  effects: [giam]
+  effects: [lower]
   note: Kình Dương hội Liêm Trinh
 - expect: true
   menh: mao
@@ -58,7 +58,7 @@ tests:
     mao: [thien_tuong]
     dau: [thien_hinh:M, liem_trinh]
     mui: [van_xuong]
-  effects: [tang]
+  effects: [raise]
   note: Thiên Hình miếu gặp Văn Xương
 - expect: true
   menh: mao
@@ -80,7 +80,7 @@ tests:
   stars:
     mao: [thien_tuong]
     dau: [thien_hinh, liem_trinh:M]
-  effects: [tang]
+  effects: [raise]
   note: Liêm Trinh miếu
 - expect: true
   menh: mao
@@ -95,7 +95,7 @@ tests:
     mao: [thien_tuong]
     dau: [thien_hinh, liem_trinh]
   triet: [mao]
-  effects: [giam]
+  effects: [lower]
   note: Thiên Tướng gặp Triệt
 - expect: true
   menh: mao

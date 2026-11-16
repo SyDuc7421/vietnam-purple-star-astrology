@@ -9,7 +9,7 @@ when:
   - palace_has: cu_mon
   - brightness_in: {star: cu_mon, levels: [H]}
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['cu_mon:H', da_la], ngo: [dia_khong]}}
 - {expect: false, at: ty, stars: {ty: ['cu_mon:V', kinh_duong], thin: [dia_khong]}, note: Cự Môn không hãm}

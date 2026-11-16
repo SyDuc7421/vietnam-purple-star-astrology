@@ -8,9 +8,9 @@ scope: quan_loc
 when:
   all:
   - palace_has: thai_am
-  - tam_phuong_has_any: [thai_duong]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
-  - tam_phuong_has_any: [ta_phu, huu_bat]
+  - trine_has_any: [thai_duong]
+  - trine_has_all: [van_xuong, van_khuc]
+  - trine_has_any: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thai_am:M', van_xuong], mao: ['thai_duong:V', van_khuc], mui: [ta_phu]}}
 - {expect: false, at: hoi, stars: {hoi: ['thai_am:M', van_xuong], mao: ['thai_duong:V', van_khuc]}, note: thiếu Tả Phù, Hữu Bật}

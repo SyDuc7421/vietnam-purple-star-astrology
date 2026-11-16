@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_phu
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: mui, stars: {mui: ['thien_phu:M', van_xuong], suu: [van_khuc]}, note: Văn Khúc xung chiếu}
 - {expect: false, at: mui, stars: {mui: ['thien_phu:M'], suu: [van_xuong, van_khuc]}, note: Xương Khúc đều ở ngoài cung}

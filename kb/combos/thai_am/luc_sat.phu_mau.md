@@ -10,7 +10,7 @@ scope: phu_mau
 when:
   all:
   - palace_has: thai_am
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: dau, stars: {dau: ['thai_am:M', 'dia_kiep:H'], suu: ['dia_khong:H']}}
 - {expect: true, at: thin, stars: {thin: ['thai_am:H', 'da_la:D'], tuat: ['hoa_tinh:M']}}

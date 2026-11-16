@@ -7,36 +7,36 @@ definition: >-
 scope: menh
 when:
   any:
-  - dong_cung: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
+  - same_palace: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
   - all:
     - palace_has: thien_ma
-    - doi_cung_has_any: [loc_ton, hoa_loc]
+    - opposite_has_any: [loc_ton, hoa_loc]
   - all:
     - palace_has_any: [loc_ton, hoa_loc]
-    - doi_cung_has_any: [thien_ma]
+    - opposite_has_any: [thien_ma]
 modifiers:
 - if:
-    dong_cung: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
-  effect: tang
+    same_palace: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
+  effect: raise
   note_key: pattern.loc_ma_giao_tri.dong_cung
 - if:
-    tuan_triet_on: thien_ma
-  effect: giam
+    void_on: thien_ma
+  effect: lower
   note_key: pattern.loc_ma_giao_tri.ma_khong_vong
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.loc_ma_giao_tri.gap_sat
-- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
-  effect: giam
+- if: {same_palace: {star: thien_ma, with_any: [da_la]}}
+  effect: lower
   note_key: pattern.loc_ma_giao_tri.gap_da_la
-- if: {dong_cung: {star: thien_ma, with_any: [thien_hinh]}}
-  effect: giam
+- if: {same_palace: {star: thien_ma, with_any: [thien_hinh]}}
+  effect: lower
   note_key: pattern.loc_ma_giao_tri.gap_thien_hinh
-- if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
-  effect: tang
+- if: {trine_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
+  effect: raise
   note_key: pattern.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
 evidence: [trine]
 status: draft
@@ -46,12 +46,12 @@ tests:
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
-  effects: [tang]
+  effects: [raise]
 - expect: true
   menh: dan
   stars:
     ngo: [thien_ma, hoa_loc]
-  effects: [tang]
+  effects: [raise]
 - expect: true
   menh: dan
   stars:
@@ -65,7 +65,7 @@ tests:
     dan: [thien_ma]
     than: [loc_ton]
   tuan: [dan, mao]
-  effects: [giam]
+  effects: [lower]
   note: Mã lạc Không Vong
 - expect: false
   menh: dan
@@ -82,39 +82,39 @@ tests:
   menh: dan
   stars:
     dan: [thien_ma, loc_ton, da_la]
-  effects: [tang, giam]
+  effects: [raise, lower]
   note: Mã đồng cung Đà La
 - expect: true
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
     ngo: [da_la]
-  effects: [tang]
+  effects: [raise]
   note: Đà La khác cung Mã, không giảm
 - expect: true
   menh: dan
   stars:
     dan: [thien_ma, loc_ton, thien_hinh]
-  effects: [tang, giam]
+  effects: [raise, lower]
   note: Mã đồng cung Thiên Hình
 - expect: true
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
     ngo: [thien_hinh]
-  effects: [tang]
+  effects: [raise]
   note: Thiên Hình khác cung Mã, không giảm
 - expect: true
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
     tuat: [tu_vi]
-  effects: [tang, tang]
+  effects: [raise, raise]
   note: Tử Vi hội về Mệnh
 - expect: true
   menh: dan
   stars:
     dan: [thien_ma, loc_ton]
     mao: [tu_vi]
-  effects: [tang]
+  effects: [raise]
   note: Tử Vi ở Mão, ngoài tam phương Mệnh Dần

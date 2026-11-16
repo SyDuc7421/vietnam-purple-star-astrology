@@ -10,7 +10,7 @@ when:
   - count_at_least:
       stars: *id001
       min: 2
-      where: tam_phuong
+      where: trine
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["hoa_quyen"], "thin": ["hoa_loc"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["hoa_quyen"]}, "note": "chỉ có một sao"}

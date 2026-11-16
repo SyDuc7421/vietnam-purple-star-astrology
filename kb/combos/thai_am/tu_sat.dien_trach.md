@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_am
   - brightness_in: {star: thai_am, levels: [H]}
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: mao, stars: {mao: ['thai_am:H', 'kinh_duong:H'], mui: ['linh_tinh:H']}}
 - {expect: false, at: mao, stars: {mao: ['thai_am:H', 'kinh_duong:H']}, note: chỉ một sát tinh}

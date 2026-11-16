@@ -9,7 +9,7 @@ when:
   all:
   - palace_has_all: [thai_duong, thai_am]
   - not:
-      tam_phuong_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
+      trine_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
 tests:
 - {"expect": true, "at": "mui", "stars": {"mui": ["thai_duong:D", "thai_am:D"]}}
 - {"expect": false, "at": "mui", "stars": {"mui": ["thai_duong:D", "thai_am:D", "hoa_quyen"]}}

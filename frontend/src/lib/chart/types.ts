@@ -71,7 +71,7 @@ export type RuleMatch = {
   name_key: string;
   palace: string;
   branch: Branch;
-  effects: { effect: "tang" | "giam"; note_key: string }[];
+  effects: { effect: "raise" | "lower"; note_key: string }[];
   evidence_fact_ids: string[];
   status: "draft" | "agent_reviewed" | "expert_reviewed";
 };

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_luong
   - brightness_in: {star: thien_luong, levels: [M, V]}
-  - tam_phuong_has_any: [van_xuong, van_khuc]
+  - trine_has_any: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M'], ty: [van_khuc]}}
 - {expect: true, at: thin, stars: {thin: ['thien_luong:M', 'thien_co:B', van_xuong]}}

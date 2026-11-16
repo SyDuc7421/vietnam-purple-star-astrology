@@ -2,7 +2,7 @@ id: tuan_triet_an_menh
 name_key: pattern.tuan_triet_an_menh
 definition: Tuần hoặc Triệt án ngữ cung Mệnh.
 scope: menh
-when: {tuan_triet: any}
+when: {void: any}
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

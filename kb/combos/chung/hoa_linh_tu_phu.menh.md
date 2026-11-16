@@ -14,7 +14,7 @@ when:
     - brightness_in:
         star: linh_tinh
         levels: [M, V, D]
-  - tam_phuong_has_any: [tham_lang, tu_vi, thien_phu]
+  - trine_has_any: [tham_lang, tu_vi, thien_phu]
 tests:
 - {"expect": true, "at": "ngo", "stars": {"ngo": ["hoa_tinh:M"], "tuat": ["tham_lang"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["hoa_tinh:H"], "thin": ["tham_lang"]}}

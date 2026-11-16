@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: that_sat
   - brightness_in: {star: that_sat, levels: [H]}
-  - tam_phuong_has_any: [thien_hinh]
+  - trine_has_any: [thien_hinh]
 tests:
 - {expect: true, at: thin, stars: {thin: ['that_sat:H'], tuat: [thien_hinh]}}
 - {expect: true, at: dau, stars: {dau: ['that_sat:H', vu_khuc, thien_hinh]}}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: that_sat
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: ti, stars: {ti: ['that_sat:V', tu_vi, van_xuong], dau: [van_khuc]}}
 - {expect: true, at: mao, stars: {mao: ['that_sat:H', vu_khuc, van_khuc], hoi: [van_xuong]}}

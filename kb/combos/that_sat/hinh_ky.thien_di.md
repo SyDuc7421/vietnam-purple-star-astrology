@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: that_sat
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: ty, stars: {ty: ['that_sat:M', hoa_ky], than: [thien_hinh]}}
 - {expect: false, at: ty, stars: {ty: ['that_sat:M'], than: [thien_hinh], thin: [hoa_ky]}, note: Hình Kỵ đều ở ngoài cung}

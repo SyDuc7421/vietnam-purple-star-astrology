@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: thai_am
   - brightness_in: {star: thai_am, levels: [H]}
-  - tam_phuong_has_all: [da_la, bach_ho, thai_tue]
+  - trine_has_all: [da_la, bach_ho, thai_tue]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thai_am:H', thien_dong, thai_tue], dan: ['bach_ho:D'], tuat: ['da_la:D']}}
 - {expect: false, at: ngo, stars: {ngo: ['thai_am:H', thien_dong, thai_tue], dan: ['bach_ho:D']}, note: thiếu Đà La}

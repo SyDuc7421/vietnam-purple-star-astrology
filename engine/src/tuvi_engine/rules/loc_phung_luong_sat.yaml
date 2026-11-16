@@ -6,8 +6,8 @@ scope: menh
 when:
   all:
   - palace_has_any: [loc_ton, hoa_loc]
-  - tuan_triet: any
-  - tam_phuong_has_any: [dia_khong, dia_kiep]
+  - void: any
+  - trine_has_any: [dia_khong, dia_kiep]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

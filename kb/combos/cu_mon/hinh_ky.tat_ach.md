@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: cu_mon
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['cu_mon:H', 'hoa_ky:D'], dan: ['thien_hinh:M']}}
 - {expect: true, at: mao, stars: {mao: ['cu_mon:M', 'thien_co:M', 'thien_hinh:M', 'hoa_ky:V']}}

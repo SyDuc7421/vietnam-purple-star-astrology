@@ -7,13 +7,13 @@ scope: tat_ach
 when:
   all:
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
-  - o_cung:
-      cung: menh
+  - in_palace:
+      palace: menh
       when:
         count_at_least:
           stars: [kinh_duong, da_la, hoa_tinh, linh_tinh]
           min: 2
-          where: tam_phuong
+          where: trine
 tests:
 - {"expect": true, "at": "suu", "stars": {"suu": ["hoa_tinh"], "ngo": ["kinh_duong"], "tuat": ["linh_tinh"]}}
 - {"expect": false, "at": "suu", "stars": {"suu": ["hoa_tinh"], "ngo": ["kinh_duong"]}, "note": "Mệnh chỉ gặp một sát tinh"}

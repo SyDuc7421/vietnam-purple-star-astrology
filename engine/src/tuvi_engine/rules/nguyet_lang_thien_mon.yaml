@@ -10,16 +10,16 @@ modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.nguyet_lang_thien_mon.gap_sat
 - if:
-    count_at_least: {stars: [hoa_khoa, hoa_quyen, hoa_loc], min: 2, where: tam_phuong}
-  effect: tang
+    count_at_least: {stars: [hoa_khoa, hoa_quyen, hoa_loc], min: 2, where: trine}
+  effect: raise
   note_key: pattern.nguyet_lang_thien_mon.gap_khoa_quyen_loc
 - if:
     palace_has_any: [kinh_duong, da_la]
-  effect: giam
+  effect: lower
   note_key: pattern.nguyet_lang_thien_mon.gap_kinh_da
 status: draft
 review: {by: null, at: null, notes: null}
@@ -38,7 +38,7 @@ tests:
     hoi: ['thai_am:M']
     mao: [hoa_khoa]
     mui: [hoa_loc]
-  effects: [tang]
+  effects: [raise]
   note: Hai trong ba Khoa Quyền Lộc hội
 - expect: true
   menh: hoi
@@ -52,7 +52,7 @@ tests:
   menh: hoi
   stars:
     hoi: ['thai_am:M', kinh_duong]
-  effects: [giam]
+  effects: [lower]
   note: Kình Dương đồng cung
 - expect: true
   menh: hoi

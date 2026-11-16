@@ -10,7 +10,7 @@ scope: quan_loc
 when:
   all:
   - palace_has: [liem_trinh, pha_quan]
-  - tam_phuong_has_any: [hoa_tinh]
+  - trine_has_any: [hoa_tinh]
 tests:
 - {expect: true, at: dau, stars: {dau: ['liem_trinh:H', pha_quan, hoa_tinh]}}
 - {expect: false, at: dau, stars: {dau: ['liem_trinh:H', pha_quan, linh_tinh]}, note: chỉ có Linh Tinh, sách nói Hỏa Tinh}

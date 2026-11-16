@@ -8,7 +8,7 @@ const MATCH: RuleMatch = {
   name_key: "pattern.sat_pha_tham",
   palace: "menh",
   branch: "than",
-  effects: [{ effect: "giam", note_key: "pattern.sat_pha_tham.gap_sat" }],
+  effects: [{ effect: "lower", note_key: "pattern.sat_pha_tham.gap_sat" }],
   evidence_fact_ids: [],
   status: "draft",
 };

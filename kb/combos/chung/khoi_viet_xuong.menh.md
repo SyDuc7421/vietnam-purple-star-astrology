@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has_any: [thien_khoi, thien_viet]
-  - tam_phuong_has_any: [van_xuong]
+  - trine_has_any: [van_xuong]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_khoi"], "thin": ["van_xuong"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_khoi"]}}

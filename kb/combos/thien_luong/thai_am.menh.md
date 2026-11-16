@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: thien_luong
   - brightness_in: {star: thien_luong, levels: [H]}
-  - brightness_in: {star: thai_am, levels: [H], where: tam_phuong}
+  - brightness_in: {star: thai_am, levels: [H], where: trine}
 tests:
 - {expect: true, at: dau, stars: {dau: ['thien_luong:H', 'thai_duong:H'], ti: ['thai_am:H']}}
 - {expect: false, at: hoi, stars: {hoi: ['thien_luong:H'], mui: ['thai_am:D']}, note: Thái Âm không hãm}

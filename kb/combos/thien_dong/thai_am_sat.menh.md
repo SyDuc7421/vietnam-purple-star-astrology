@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: [thien_dong, thai_am]
   - brightness_in: {star: thai_am, levels: [H]}
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_dong:H', 'thai_am:H'], tuat: [hoa_tinh]}}
 - {expect: false, at: ngo, stars: {ngo: ['thien_dong:H', 'thai_am:H']}, note: không có sát tinh}

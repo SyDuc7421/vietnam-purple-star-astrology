@@ -12,7 +12,7 @@ when:
   - palace_has: liem_trinh
   - palace_has_any: [thien_phu, thien_tuong]
   # Liêm Phủ (Thìn Tuất), Liêm Tướng (Tý Ngọ): Không Kiếp không thể vừa đồng cung vừa đủ cặp trong tam phương, nên chỉ xét đủ cặp trong tam phương
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: thin, stars: {thin: ['liem_trinh:B', thien_phu], tuat: [dia_khong], ty: [dia_kiep]}}
 - {expect: false, at: thin, stars: {thin: ['liem_trinh:B', thien_phu], tuat: [dia_khong]}, note: thiếu Địa Kiếp}

@@ -11,7 +11,7 @@ when:
     - palace_has_any: [kinh_duong, da_la]
     - all:
       - palace_has_any: [dia_khong, dia_kiep]
-      - tam_phuong_has_all: [dia_khong, dia_kiep]
+      - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_dong:M', dia_khong, dia_kiep]}}
 - {expect: true, at: hoi, stars: {hoi: ['thien_dong:M', 'da_la:H']}, note: Đà La đồng cung}

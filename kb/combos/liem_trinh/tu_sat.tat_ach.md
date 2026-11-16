@@ -10,7 +10,7 @@ scope: tat_ach
 when:
   all:
   - palace_has: liem_trinh
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: mui, stars: {mui: ['liem_trinh:D', that_sat, kinh_duong], hoi: [hoa_tinh]}}
 - {expect: false, at: mui, stars: {mui: ['liem_trinh:D', that_sat, kinh_duong]}, note: chỉ một sát tinh}

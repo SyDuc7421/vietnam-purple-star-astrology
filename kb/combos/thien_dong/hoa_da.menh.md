@@ -11,7 +11,7 @@ when:
   - palace_has: thien_dong
   - brightness_in: {star: thien_dong, levels: [H]}
   - palace_has_any: [hoa_tinh, da_la]
-  - tam_phuong_has_all: [hoa_tinh, da_la]
+  - trine_has_all: [hoa_tinh, da_la]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thien_dong:H', 'da_la:D'], tuat: [hoa_tinh]}}
 - {expect: false, at: ti, stars: {ti: ['thien_dong:M', da_la], hoi: [hoa_tinh]}, note: Thiên Đồng miếu, không phải đất hãm}

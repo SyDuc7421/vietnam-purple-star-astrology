@@ -9,7 +9,7 @@ when:
   - palace_has: pha_quan
   - branch_in: [ty, ngo]
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: ty, stars: {ty: ['pha_quan:M', dai_hao], ngo: [tieu_hao]}}
 - {expect: false, at: ty, stars: {ty: ['pha_quan:M']}, note: không có Song Hao}

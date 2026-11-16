@@ -10,8 +10,8 @@ when:
   all:
   - {palace_has: thien_tuong}
   - any:
-    - tam_phuong_has_all: [liem_trinh, kinh_duong]
-    - giap: [liem_trinh, kinh_duong]
+    - trine_has_all: [liem_trinh, kinh_duong]
+    - flank: [liem_trinh, kinh_duong]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_tuong:V', liem_trinh, kinh_duong]}}
 - {expect: true, at: dau, stars: {dau: ['thien_tuong:H'], mao: [liem_trinh, pha_quan], suu: [kinh_duong]}, note: Liêm Trinh xung chiếu, Kình Dương tam hợp}

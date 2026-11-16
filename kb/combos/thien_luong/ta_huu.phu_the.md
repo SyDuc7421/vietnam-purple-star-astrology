@@ -8,7 +8,7 @@ when:
   all:
   - palace_has_all: [thien_luong, thai_duong]
   - brightness_in: {star: thai_duong, levels: [M, V]}
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: mao, stars: {mao: ['thien_luong:V', 'thai_duong:V', ta_phu], hoi: [huu_bat]}}
 - {expect: false, at: mao, stars: {mao: ['thien_luong:V', 'thai_duong:V', ta_phu]}, note: thiếu Hữu Bật}

@@ -7,7 +7,7 @@ scope: quan_loc
 when:
   all:
   - palace_has: cu_mon
-  - tam_phuong_has_all: [bach_ho, thai_tue, thien_hinh]
+  - trine_has_all: [bach_ho, thai_tue, thien_hinh]
 tests:
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V', thai_tue], than: [bach_ho], ngo: [thien_hinh]}}
 - {expect: false, at: ty, stars: {ty: ['cu_mon:V', thai_tue], than: [bach_ho]}, note: thiếu Thiên Hình}

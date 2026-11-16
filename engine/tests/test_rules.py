@@ -81,7 +81,7 @@ def test_transforms_distinguish_natal_star():
     assert evaluate({"transforms": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
     assert not evaluate({"transforms": {"hoa": "hoa_quyen", "star": "thien_phu"}}, ctx)[0]
     assert not evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am"}}, ctx)[0], "Hóa Kỵ không ở cung này"
-    assert evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am", "where": "tam_phuong"}}, ctx)[0]
+    assert evaluate({"transforms": {"hoa": "hoa_ky", "star": "thai_am", "where": "trine"}}, ctx)[0]
 
 
 def test_in_palace_checks_condition_at_other_palace():
@@ -89,7 +89,43 @@ def test_in_palace_checks_condition_at_other_palace():
     tat_ach = BRANCHES[(BRANCHES.index("ngo") + PALACE_NAMES.index("tat_ach")) % 12]
     chart = synth("ngo", {"ngo": ["tu_vi:M"]})
     ctx = Context(chart, tat_ach)
-    ok, ev = evaluate({"o_cung": {"cung": "menh", "when": {"palace_has": "tu_vi"}}}, ctx)
+    ok, ev = evaluate({"in_palace": {"palace": "menh", "when": {"palace_has": "tu_vi"}}}, ctx)
     assert ok and ev == {"f.menh.tu_vi"}
-    assert not evaluate({"o_cung": {"cung": "menh", "when": {"palace_has": "pha_quan"}}}, ctx)[0]
+    assert not evaluate({"in_palace": {"palace": "menh", "when": {"palace_has": "pha_quan"}}}, ctx)[0]
     assert not evaluate({"palace_has": "tu_vi"}, ctx)[0], "điều kiện thường vẫn xét tại cung hiện tại"
+
+
+DSL_OPS = {"palace_has", "palace_has_all", "palace_has_any", "trine_has_all", "trine_has_any", "opposite_has_any", "flank",
+           "branch_in", "no_main_star", "is_body", "void", "void_on", "brightness_in", "star_at", "one_per_palace",
+           "same_palace", "count_at_least", "transforms", "in_palace", "all", "any", "not"}
+
+
+def _ops(cond, out: set[str]) -> set[str]:
+    (op, arg), = cond.items()
+    out.add(op)
+    if op in ("all", "any"):
+        for c in arg:
+            _ops(c, out)
+    elif op == "not":
+        _ops(arg, out)
+    elif op == "in_palace":
+        _ops(arg["when"], out)
+    if isinstance(arg, dict) and "where" in arg:
+        assert arg["where"] in ("palace", "trine")
+    return out
+
+
+def test_rule_dsl_english():
+    from tuvi_engine.combos import load_combos
+
+    ops: set[str] = set()
+    effects = set()
+    for rule in load_rules()[0]:
+        _ops(rule["when"], ops)
+        for m in rule.get("modifiers", []):
+            _ops(m["if"], ops)
+            effects.add(m["effect"])
+    for combo in load_combos():
+        _ops(combo["when"], ops)
+    assert ops <= DSL_OPS, ops - DSL_OPS
+    assert effects == {"raise", "lower"}

@@ -3,17 +3,17 @@ name_key: pattern.khoi_viet_giap_menh
 definition: 'Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
-  giap: [thien_khoi, thien_viet]
+  flank: [thien_khoi, thien_viet]
 modifiers:
 - if:
-    tam_phuong_has_any: [hoa_khoa, hoa_quyen]
-  effect: tang
+    trine_has_any: [hoa_khoa, hoa_quyen]
+  effect: raise
   note_key: pattern.khoi_viet_giap_menh.gap_khoa_quyen
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.khoi_viet_giap_menh.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
@@ -51,7 +51,7 @@ tests:
     hoi: [thien_khoi]
     suu: [thien_viet]
     ngo: [hoa_khoa]
-  effects: [tang]
+  effects: [raise]
   note: Hóa Khoa hội về
 - expect: true
   menh: ty
@@ -66,7 +66,7 @@ tests:
     hoi: [thien_khoi]
     suu: [thien_viet]
     ty: [kinh_duong, hoa_tinh]
-  effects: [giam]
+  effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
   menh: ty

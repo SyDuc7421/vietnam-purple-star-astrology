@@ -34,8 +34,8 @@
     - any:
       - palace_has_all: [thai_duong, thai_am]
       - all:
-        - doi_cung_has_any: [thai_duong]
-        - doi_cung_has_any: [thai_am]
+        - opposite_has_any: [thai_duong]
+        - opposite_has_any: [thai_am]
   gloss: Mệnh ở Sửu có Thái Dương, Thái Âm thì Nhật Nguyệt ngồi ngay tại Mệnh chỉ là cách trung bình, còn nếu từ Mùi chiếu sang thì đẹp hơn, giàu sang mà ít tai họa.
   status: draft
   tests:

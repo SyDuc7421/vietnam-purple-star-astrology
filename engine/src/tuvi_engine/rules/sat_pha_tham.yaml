@@ -4,17 +4,17 @@ definition: Thất Sát, Phá Quân, Tham Lang hội ở tam phương tứ chín
 scope: menh
 when:
   all:
-  - tam_phuong_has_all: [that_sat, pha_quan, tham_lang]
+  - trine_has_all: [that_sat, pha_quan, tham_lang]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.sat_pha_tham.gap_sat
 - if:
-    tam_phuong_has_any: [hoa_loc, loc_ton]
-  effect: tang
+    trine_has_any: [hoa_loc, loc_ton]
+  effect: raise
   note_key: pattern.sat_pha_tham.gap_loc
 evidence: [trine]
 status: draft
@@ -33,14 +33,14 @@ tests:
     than: [that_sat, kinh_duong, dia_kiep]
     ty: [pha_quan]
     thin: [tham_lang]
-  effects: [giam]
+  effects: [lower]
 - expect: true
   menh: than
   stars:
     than: [that_sat, kinh_duong]
     ty: [pha_quan, hoa_tinh]
     thin: [tham_lang, dia_khong]
-  effects: [giam]
+  effects: [lower]
 - expect: true
   menh: than
   stars:
@@ -55,7 +55,7 @@ tests:
     than: [that_sat]
     ty: [pha_quan, hoa_loc]
     thin: [tham_lang]
-  effects: [tang]
+  effects: [raise]
 - expect: false
   menh: than
   stars:

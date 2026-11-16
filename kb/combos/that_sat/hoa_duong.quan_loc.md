@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: that_sat
   - palace_has_any: [hoa_tinh, kinh_duong]
-  - tam_phuong_has_all: [hoa_tinh, kinh_duong]
+  - trine_has_all: [hoa_tinh, kinh_duong]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['that_sat:H', hoa_tinh], thin: [kinh_duong]}}
 - {expect: false, at: tuat, stars: {tuat: ['that_sat:H', hoa_tinh], mao: [kinh_duong]}, note: Kình Dương không ở tam phương}

@@ -10,7 +10,7 @@ when:
   - palace_has: tham_lang
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - doi_cung_has_any: [kinh_duong, da_la]
+    - opposite_has_any: [kinh_duong, da_la]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['tham_lang:V'], ty: ['kinh_duong:H']}, note: Kình Dương xung chiếu}
 - {expect: true, at: hoi, stars: {hoi: ['tham_lang:H', 'liem_trinh:H', 'da_la:H']}}

@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: dan, stars: {dan: ['pha_quan:H', hoa_ky], ngo: [thien_hinh]}}
 - {expect: true, at: ngo, stars: {ngo: ['pha_quan:M', thien_hinh], ty: [hoa_ky]}, note: Hóa Kỵ xung chiếu}

@@ -58,7 +58,7 @@
   when:
     all:
     - palace_has_all: [thien_phu, vu_khuc]
-    - tam_phuong_has_any: [hoa_quyen, hoa_loc]
+    - trine_has_any: [hoa_quyen, hoa_loc]
   gloss: Thiên Phủ, Vũ Khúc ở Tài Bạch là hai tài tinh gặp nhau, thêm Hóa Quyền hoặc Hóa Lộc thì tiền của sung túc, giỏi quản lý tài sản.
   status: draft
   tests:
@@ -87,7 +87,7 @@
   when:
     all:
     - palace_has: thien_luong
-    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
   # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương ở Thiên Di có cát tinh hội chủ ra ngoài gặp nhiều may mắn, hợp buôn bán, giao thương lớn.
   status: draft

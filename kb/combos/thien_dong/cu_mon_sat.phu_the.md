@@ -9,7 +9,7 @@ scope: phu_the
 when:
   all:
   - palace_has: [thien_dong, cu_mon]
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_dong:H', 'cu_mon:H'], mui: [dia_kiep]}}
 - {expect: false, at: suu, stars: {suu: ['thien_dong:H', 'cu_mon:H']}, note: không có sát tinh}

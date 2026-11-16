@@ -13,7 +13,7 @@ when:
   - palace_has: that_sat
   - branch_in: [ngo, thin, tuat]
   - palace_has_any: [kinh_duong, thien_hinh]
-  - tam_phuong_has_all: [kinh_duong, thien_hinh]
+  - trine_has_all: [kinh_duong, thien_hinh]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['that_sat:M', kinh_duong], tuat: [thien_hinh]}}
 - {expect: true, at: tuat, stars: {tuat: ['that_sat:H', thien_hinh], ngo: [kinh_duong]}}

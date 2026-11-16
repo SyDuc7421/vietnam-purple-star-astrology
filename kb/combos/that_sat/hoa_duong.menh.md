@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: that_sat
   - palace_has_any: [hoa_tinh, kinh_duong]
-  - tam_phuong_has_all: [hoa_tinh, kinh_duong]
+  - trine_has_all: [hoa_tinh, kinh_duong]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['that_sat:M', kinh_duong], dan: [hoa_tinh]}}
 - {expect: false, at: ngo, stars: {ngo: ['that_sat:M', kinh_duong]}, note: thiếu Hỏa Tinh}

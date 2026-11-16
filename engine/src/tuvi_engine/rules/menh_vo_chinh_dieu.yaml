@@ -2,16 +2,16 @@ id: menh_vo_chinh_dieu
 name_key: pattern.menh_vo_chinh_dieu
 definition: Cung Mệnh không có chính tinh (mượn chính tinh cung xung chiếu).
 scope: menh
-when: {is_vcd: true}
+when: {no_main_star: true}
 modifiers:
 - if: {any: [{brightness_in: {star: kinh_duong, levels: [M, V, D]}}, {brightness_in: {star: da_la, levels: [M, V, D]}}, {brightness_in: {star: dia_khong, levels: [M, V, D]}}, {brightness_in: {star: dia_kiep, levels: [M, V, D]}}]}
-  effect: tang
+  effect: raise
   note_key: pattern.menh_vo_chinh_dieu.sat_dac_dia
-- if: {tuan_triet: any}
-  effect: giam
+- if: {void: any}
+  effect: lower
   note_key: pattern.menh_vo_chinh_dieu.gap_tuan_triet
-- if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
-  effect: giam
+- if: {trine_has_any: [dia_khong, dia_kiep]}
+  effect: lower
   note_key: pattern.menh_vo_chinh_dieu.gap_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
@@ -30,7 +30,7 @@ tests:
   stars:
     ty: ['kinh_duong:D']
     ngo: [thai_duong]
-  effects: [tang]
+  effects: [raise]
   note: sát tinh đắc địa tọa thủ Mệnh trống
 - expect: true
   menh: ty
@@ -45,14 +45,14 @@ tests:
     ty: [van_xuong]
     ngo: [thai_duong]
   tuan: [ty, suu]
-  effects: [giam]
+  effects: [lower]
   note: Mệnh bị Tuần
 - expect: true
   menh: ty
   stars:
     ty: [van_xuong]
     thin: [dia_kiep]
-  effects: [giam]
+  effects: [lower]
   note: Địa Kiếp hội về Mệnh
 - expect: true
   menh: ty

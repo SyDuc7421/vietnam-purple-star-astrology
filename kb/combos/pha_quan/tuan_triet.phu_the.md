@@ -7,7 +7,7 @@ scope: phu_the
 when:
   all:
   - palace_has: pha_quan
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['pha_quan:M']}, tuan: [ngo, mui]}
 - {expect: true, at: dan, stars: {dan: ['pha_quan:H']}, triet: [dan, mao]}

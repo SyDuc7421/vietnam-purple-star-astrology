@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['pha_quan:V', van_khuc], thin: [van_xuong]}}
 - {expect: false, at: tuat, stars: {tuat: ['pha_quan:V'], thin: [van_xuong, van_khuc]}, note: Xương Khúc đều ở ngoài cung}

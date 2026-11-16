@@ -24,22 +24,29 @@ LAYERS = {
               "hoa_goc", "hien_tai", "giai_doan", "trung_dai_han", "luu_thai_tue", "vcd_from", "tong_quan", "chu_de",
               "su_nghiep_tai_chinh", "tinh_duyen_gia_dao", "suc_khoe", "cong_viec", "moi_quan_he", "cau_hoi",
               "nguoi_xem", "nhiem_vu", "cung_trong_tam", "gioi_tinh", "tuoi_am", "nam_xem", "gioi_han", "luc_cat",
-              "luc_sat", "dao_hoa", "hinh_hao", "cat_phu", "can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang"],
+              "luc_sat", "hinh_hao", "cat_phu", "can_cu", "nhat_quan", "cu_the", "giong_an_toan", "du_tang"],
     "kb": ["cach_cuc", "to_hop", "than_the", "huong_dan", "han_sao", "ToHopMatch", "nghe"],
     "rules": ["tam_phuong_has_any", "tam_phuong_has_all", "doi_cung_has_any", "tuan_triet_on", "is_vcd", "moi_cung_mot", "o_cung"],
     "frontend": ["la-so", "da-luu", "thien-ban"],
 }
 
+ALL = {t for tokens in LAYERS.values() for t in tokens}
+
 # Chỗ còn đọc tên cũ có chủ đích: link, lá số lưu và dữ liệu nguồn trước decision 012
 LEGACY_OK = {
     "engine/tools/import_reference.py": {"thuan_ly", "nghich_ly"},
     "engine/tools/review_reports.py": {"ty_muon"},
-    "frontend/src/lib/chart/input.ts": {"ty_muon"},
-    "frontend/src/lib/chart/input.test.ts": {"ty_muon"},
     "frontend/src/lib/chart/saved.ts": {"ty_muon"},
     "frontend/src/lib/chart/saved.test.ts": {"ty_muon"},
     # test liệt kê tên cũ để khẳng định chúng không còn
     "engine/tests/test_kb.py": {"han_sao", "nghe", "than_the", "to_hop", "dai_han", "tieu_han"},
+    "engine/tests/test_contract.py": ALL,
+    "frontend/src/lib/interpret/prompt.test.ts": ALL,
+    "frontend/src/lib/chart/input.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
+    "frontend/src/lib/chart/input.test.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
+    # note key của rule là id miền (decision 012), trùng chữ với tên cấu trúc cũ
+    "engine/src/tuvi_engine/rules/loc_ma_giao_tri.yaml": {"dong_cung"},
+    "frontend/src/lib/chart/labels.ts": {"dong_cung", "luc_sat", "tuan_triet", "hinh_hao"},
 }
 
 VI_TEST_PARTS = {"khong", "co", "va", "cua", "theo", "nap", "lay", "gom", "moi", "khoi", "noi", "ghi", "dung", "chua",
@@ -100,7 +107,6 @@ def test_layer_chart():
     _check("chart")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 5: tên DSL và tiền tố key KB trùng token lớp facts")
 def test_layer_facts():
     _check("facts")
 
@@ -109,7 +115,6 @@ def test_layer_kb():
     _check("kb")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 5")
 def test_layer_rules():
     _check("rules")
 

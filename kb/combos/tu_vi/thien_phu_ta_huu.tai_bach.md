@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: [tu_vi, thien_phu]
-  - tam_phuong_has_any: [ta_phu, huu_bat]
+  - trine_has_any: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: than, stars: {than: ['tu_vi:M', 'thien_phu:B', ta_phu]}}
 - {expect: true, at: than, stars: {than: ['tu_vi:M', 'thien_phu:B'], ty: [huu_bat]}, note: Hữu Bật ở tam hợp}

@@ -7,9 +7,9 @@ scope: menh
 when:
   all:
   - palace_has: thai_am
-  - tam_phuong_has_any: [thai_duong]
+  - trine_has_any: [thai_duong]
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thai_am:M', van_xuong], mao: ['thai_duong:V', van_khuc]}}
 - {expect: true, at: suu, stars: {suu: ['thai_am:V', 'thai_duong:H', van_xuong, van_khuc]}}

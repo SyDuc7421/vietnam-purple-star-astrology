@@ -7,8 +7,8 @@ scope: menh
 when:
   all:
   - palace_has: vu_khuc
-  - tam_phuong_has_any: [dai_hao, tieu_hao]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - trine_has_any: [dai_hao, tieu_hao]
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: thin, stars: {thin: ['vu_khuc:M', dai_hao], tuat: [kinh_duong], ty: [dia_kiep]}}
 - {expect: false, at: thin, stars: {thin: ['vu_khuc:M', dai_hao], tuat: [kinh_duong]}, note: chỉ một sát tinh}

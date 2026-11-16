@@ -11,7 +11,7 @@
   when:
     all:
     - palace_has_any: [tu_vi, thien_phu]
-    - tam_phuong_has_any: [ta_phu, huu_bat]
+    - trine_has_any: [ta_phu, huu_bat]
   gloss: Tử Vi, Thiên Phủ là hai sao chủ, muốn phát huy cần có Tả Phù, Hữu Bật trợ lực; lá số có Tả Phù hoặc Hữu Bật hội về thì được người giúp, dễ thành việc lớn.
   status: draft
   tests:
@@ -35,7 +35,7 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
   scope: menh
   when:
-    giap: [tu_vi, thien_phu]
+    flank: [tu_vi, thien_phu]
   gloss: Tử Vi và Thiên Phủ đứng hai bên kẹp cung Mệnh là cách quý, chủ được người trên che chở, nâng đỡ.
   status: draft
   tests:
@@ -49,7 +49,7 @@
   when:
     all:
     - palace_has: tu_vi
-    - tam_phuong_has_all: [van_xuong, van_khuc]
+    - trine_has_all: [van_xuong, van_khuc]
   gloss: Tử Vi hội đủ Văn Xương, Văn Khúc thì có học vấn, tài văn chương, đường công danh và tiền bạc đều có triển vọng.
   status: draft
   tests:
@@ -63,7 +63,7 @@
   when:
     all:
     - palace_has_all: [tu_vi, that_sat]
-    - tam_phuong_has_any: [hoa_quyen]
+    - trine_has_any: [hoa_quyen]
   gloss: Tử Vi chế ngự được tính cương của Thất Sát, thêm Hóa Quyền thì cái mạnh mẽ ấy hóa thành uy quyền, dễ nắm vai trò lãnh đạo.
   status: draft
   tests:
@@ -77,7 +77,7 @@
   when:
     all:
     - palace_has_all: [tu_vi, that_sat]
-    - tuan_triet: any
+    - void: any
   gloss: Tử Vi, Thất Sát gặp Tuần hoặc Triệt thì uy thế bị giảm, danh nhiều hơn thực, nên dựa vào nền tảng sẵn có và làm việc chắc chắn.
   status: draft
   tests:
@@ -92,7 +92,7 @@
     all:
     - palace_has_all: [tu_vi, pha_quan]
     - branch_in: [suu, mui]
-    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    - trine_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
   gloss: Tử Vi, Phá Quân thủ Mệnh (chỉ đồng cung ở Sửu, Mùi) mà có thêm cát tinh thì tính phá cách được dẫn dắt thành sức đổi mới, có thể làm nên.
   status: draft
   tests:
@@ -107,7 +107,7 @@
   when:
     all:
     - palace_has_all: [thien_co, thien_luong]
-    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
   # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Cơ, Thiên Lương cùng thủ Mệnh lại có cát tinh hội thì người hiền lành, mưu trí, sung túc và được nể trọng.
   status: draft
@@ -123,7 +123,7 @@
   when:
     all:
     - palace_has_any: [thien_co, thien_luong]
-    - tam_phuong_has_all: [thien_co, thien_luong]
+    - trine_has_all: [thien_co, thien_luong]
   gloss: Thiên Cơ gặp Thiên Lương thì giỏi bàn luận, phân tích, có tài mưu lược và hoạch định.
   status: draft
   tests:
@@ -135,7 +135,7 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 24
   scope: menh
   when:
-    tam_phuong_has_all: [thien_co, thai_am, thien_dong, thien_luong]
+    trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]
   gloss: Tam phương hội đủ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương thì hợp việc hành chính, chuyên môn trong tổ chức, ổn định hơn là mạo hiểm.
   status: draft
   tests:
@@ -204,7 +204,7 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
   scope: menh
   when:
-    giap: [thai_duong, thai_am]
+    flank: [thai_duong, thai_am]
   gloss: Thái Dương và Thái Âm đứng hai bên kẹp cung Mệnh là quý cách, chủ được cả hai phía nâng đỡ; bản cung có sao tốt thì càng đẹp.
   status: draft
   tests:
@@ -231,7 +231,7 @@
   when:
     all:
     - palace_has_all: [vu_khuc, thien_tuong]
-    - tam_phuong_has_any: [van_xuong, van_khuc]
+    - trine_has_any: [van_xuong, van_khuc]
   gloss: Vũ Khúc, Thiên Tướng gặp Văn Xương hoặc Văn Khúc thì thông minh, khéo tay, giỏi tay nghề và kỹ thuật.
   status: draft
   tests:
@@ -245,8 +245,8 @@
   when:
     all:
     - palace_has: vu_khuc
-    - tam_phuong_has_any: [loc_ton, hoa_loc]
-    - tam_phuong_has_any: [thien_ma]
+    - trine_has_any: [loc_ton, hoa_loc]
+    - trine_has_any: [thien_ma]
   gloss: Vũ Khúc gặp Lộc và Thiên Mã thì tài lộc gắn với di chuyển, làm ăn xa quê hoặc mở rộng ra bên ngoài thì dễ phát.
   status: draft
   tests:
@@ -260,7 +260,7 @@
   when:
     all:
     - brightness_in: {star: vu_khuc, levels: [M, V]}
-    - tam_phuong_has_any: [thien_khoi, thien_viet]
+    - trine_has_any: [thien_khoi, thien_viet]
   gloss: Vũ Khúc miếu vượng gặp Thiên Khôi, Thiên Việt thì hợp nắm việc tiền bạc, tài chính trong tổ chức, có quý nhân giúp đỡ.
   status: draft
   tests:
@@ -299,7 +299,7 @@
   when:
     all:
     - brightness_in: {star: liem_trinh, levels: [M, V]}
-    - tam_phuong_has_any: [thien_tuong]
+    - trine_has_any: [thien_tuong]
   gloss: Liêm Trinh ở đất miếu (Dần, Thân, Tý, Ngọ) có Thiên Tướng đồng cung hoặc hội về chủ người dũng cảm, có khí phách, giữ được kỷ cương như bậc tướng.
   status: draft
   tests:
@@ -315,11 +315,11 @@
   when:
     all:
     - branch_in: [dan, than]
-    - tam_phuong_has_all: [thien_phu, thien_tuong]
+    - trine_has_all: [thien_phu, thien_tuong]
     - not:
         palace_has_any: [thien_phu, thien_tuong]
     - not:
-        doi_cung_has_any: [thien_phu, thien_tuong]
+        opposite_has_any: [thien_phu, thien_tuong]
   gloss: Thiên Phủ, Thiên Tướng từ Tài Bạch và Quan Lộc chầu về Mệnh là thượng cách, chủ bổng lộc ổn định, đời sống đầy đủ.
   status: draft
   tests:
@@ -333,8 +333,8 @@
   when:
     all:
     - palace_has: thien_phu
-    - tam_phuong_has_any: [loc_ton]
-    - tam_phuong_has_any: [van_xuong, van_khuc]
+    - trine_has_any: [loc_ton]
+    - trine_has_any: [van_xuong, van_khuc]
   gloss: Thiên Phủ là kho, gặp Lộc Tồn và Xương Khúc thì kho đầy, chủ tiền của dư dả nhờ tài năng và sự chắt chiu.
   status: draft
   tests:
@@ -348,8 +348,8 @@
   when:
     all:
     - palace_has: thien_phu
-    - tam_phuong_has_any: [van_xuong, van_khuc]
-    - tam_phuong_has_any: [ta_phu, huu_bat]
+    - trine_has_any: [van_xuong, van_khuc]
+    - trine_has_any: [ta_phu, huu_bat]
   gloss: Thiên Phủ gặp Xương Khúc và Tả Hữu chủ học hành đỗ đạt, được trọng dụng và vinh hiển.
   status: draft
   tests:
@@ -423,9 +423,9 @@
   when:
     all:
     - branch_in: [dan]
-    - is_vcd: true
-    - doi_cung_has_any: [cu_mon]
-    - doi_cung_has_any: [thai_duong]
+    - no_main_star: true
+    - opposite_has_any: [cu_mon]
+    - opposite_has_any: [thai_duong]
   gloss: Mệnh ở Dần không có chính tinh, mượn Cự Môn, Thái Dương từ Thân chiếu sang, vẫn được xem là cách có danh có lộc.
   status: draft
   tests:
@@ -440,7 +440,7 @@
     all:
     - branch_in: [ti]
     - palace_has: thai_duong
-    - doi_cung_has_any: [cu_mon]
+    - opposite_has_any: [cu_mon]
   gloss: Thái Dương thủ Mệnh ở Tỵ đang sáng, Cự Môn ở Hợi chiếu về bị ánh sáng ấy hóa giải, chủ có danh tiếng và bổng lộc.
   status: draft
   tests:
@@ -455,7 +455,7 @@
     all:
     - branch_in: [hoi]
     - palace_has: thai_duong
-    - doi_cung_has_any: [cu_mon]
+    - opposite_has_any: [cu_mon]
   gloss: Thái Dương ở Hợi đã lặn, không đủ sáng để hóa giải Cự Môn từ Tỵ chiếu sang, nên dễ gặp thị phi, việc thành chậm; cần kiên nhẫn và cẩn trọng lời nói.
   status: draft
   tests:
@@ -470,7 +470,7 @@
     all:
     - palace_has: cu_mon
     - branch_in: [ty, ngo]
-    - tam_phuong_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
+    - trine_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
   gloss: Cự Môn ở Tý Ngọ gặp Khoa, Quyền hoặc Lộc là ngọc ẩn trong đá, tài năng lúc đầu chưa lộ, càng mài giũa càng sáng, phúc về sau.
   status: draft
   tests:
@@ -484,7 +484,7 @@
   when:
     all:
     - brightness_in: {star: cu_mon, levels: [H]}
-    - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
+    - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
   gloss: Cự Môn hãm địa lại gặp sát tinh thì tính đa nghi, dễ vướng tranh cãi, kiện cáo; cần thận trọng lời nói và giấy tờ.
   status: draft
   tests:
@@ -513,8 +513,8 @@
     all:
     - any:
       - palace_has: thien_luong
-      - doi_cung_has_any: [thien_luong]
-    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: tam_phuong}
+      - opposite_has_any: [thien_luong]
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
   # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương là sao ấm che chở, thủ hoặc chiếu Mệnh mà gặp cát tinh thì một đời nhiều phúc, gặp nạn có người giúp.
   status: draft
@@ -544,7 +544,7 @@
   when:
     all:
     - branch_in: [dan, than]
-    - tam_phuong_has_all: [thien_co, thai_am, thien_dong, thien_luong]
+    - trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]
   gloss: Bộ Cơ Nguyệt Đồng Lương hội Mệnh ở Dần Thân chủ người sáng suốt, làm ăn trôi chảy, hợp công việc cần sự tỉ mỉ, ổn định.
   status: draft
   tests:
@@ -558,8 +558,8 @@
   when:
     all:
     - palace_has_any: [thien_luong, thai_duong]
-    - tam_phuong_has_all: [thien_luong, thai_duong, van_xuong]
-    - tam_phuong_has_any: [loc_ton, hoa_loc]
+    - trine_has_all: [thien_luong, thai_duong, van_xuong]
+    - trine_has_any: [loc_ton, hoa_loc]
   gloss: Thái Dương, Thiên Lương hội Văn Xương và Lộc là cách học hành thi cử xuất sắc, dễ đứng đầu trong lĩnh vực mình theo.
   status: draft
   tests:
@@ -573,7 +573,7 @@
   when:
     all:
     - brightness_in: {star: thien_luong, levels: [M, V]}
-    - tam_phuong_has_any: [van_xuong]
+    - trine_has_any: [van_xuong]
   gloss: Thiên Lương miếu vượng gặp Văn Xương chủ có học thức, chính trực, dễ được giao chức vụ có trách nhiệm.
   status: draft
   tests:
@@ -587,7 +587,7 @@
   when:
     all:
     - palace_has: thien_luong
-    - tam_phuong_has_any: [thien_ma]
+    - trine_has_any: [thien_ma]
   gloss: Thiên Lương gặp Thiên Mã chủ thích đi đây đi đó, tính phóng khoáng, khó ở yên một chỗ; hợp công việc di chuyển nhiều.
   status: draft
   tests:
@@ -619,7 +619,7 @@
     all:
     - palace_has: that_sat
     - branch_in: [ty, ngo]
-    - tam_phuong_has_any: [ta_phu, huu_bat]
+    - trine_has_any: [ta_phu, huu_bat]
   gloss: Thất Sát ở Tý Ngọ có Tả Phù, Hữu Bật trợ giúp thì sức mạnh có người cùng gánh vác; thêm Văn Khúc thì cách càng thanh nhã.
   status: draft
   tests:
@@ -633,7 +633,7 @@
   when:
     all:
     - palace_has_any: [that_sat, pha_quan]
-    - tam_phuong_has_all: [that_sat, pha_quan]
+    - trine_has_all: [that_sat, pha_quan]
   gloss: Thất Sát và Phá Quân đều là sao biến động, hợp ra ngoài lập nghiệp, đi xa hoặc làm việc nhiều thay đổi hơn là ở yên một chỗ.
   status: draft
   tests:
@@ -650,7 +650,7 @@
     - palace_has: pha_quan
     - branch_in: [ty, ngo]
     - not:
-        tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
+        trine_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]
   gloss: Phá Quân ở Tý Ngọ là miếu địa, không bị sát tinh quấy nhiễu thì tính đổi mới thành tài khai phá, có thể lên địa vị cao.
   status: draft
   tests:
@@ -695,10 +695,10 @@
     any:
     - all:
       - palace_has: thien_khoi
-      - doi_cung_has_any: [thien_viet]
+      - opposite_has_any: [thien_viet]
     - all:
       - palace_has: thien_viet
-      - doi_cung_has_any: [thien_khoi]
+      - opposite_has_any: [thien_khoi]
   gloss: Thiên Khôi, Thiên Việt một sao ở Mệnh, một sao ở Thiên Di chiếu về là cách được quý nhân phù trợ cả trong lẫn ngoài.
   status: draft
   tests:
@@ -724,7 +724,7 @@
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
   scope: menh
   when:
-    tam_phuong_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
+    trine_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
   gloss: Hóa Khoa, Hóa Quyền, Hóa Lộc cùng hội về tam phương Mệnh là quý cách, chủ danh tiếng, quyền hành và tài lộc đều có.
   status: draft
   tests:
@@ -740,7 +740,7 @@
     all:
     - palace_has: thien_phu
     - branch_in: [tuat]
-    - tam_phuong_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    - trine_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
   gloss: Thiên Phủ thủ Mệnh ở Tuất, có cát tinh phò trợ thì dễ có chức vị, được trọng dụng; chỗ khác sách lại cho Thiên Phủ ở Tuất giàu hơn sang, nên danh vị cần thêm cát tinh mới vững.
   status: draft
   tests:
@@ -768,7 +768,7 @@
   when:
     all:
     - palace_has: thien_ma
-    - tuan_triet: any
+    - void: any
   gloss: Thiên Mã ở Mệnh gặp Tuần hoặc Triệt thì đời nhiều bôn ba, đi nhiều mà khó đến đích; nên chọn hướng rõ, làm chậm mà chắc.
   status: draft
   tests:

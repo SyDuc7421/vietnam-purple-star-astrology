@@ -3,7 +3,7 @@ name_key: pattern.ta_huu_giap_menh
 definition: 'Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
-  giap: [ta_phu, huu_bat]
+  flank: [ta_phu, huu_bat]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

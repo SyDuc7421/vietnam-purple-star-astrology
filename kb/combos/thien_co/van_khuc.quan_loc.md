@@ -9,7 +9,7 @@ when:
   all:
   - palace_has: thien_co
   - brightness_in: {star: thien_co, levels: [M, V]}
-  - tam_phuong_has_any: [van_khuc]
+  - trine_has_any: [van_khuc]
 tests:
 - {expect: true, at: mao, stars: {mao: ['thien_co:M', cu_mon], hoi: [van_khuc]}}
 - {expect: false, at: suu, stars: {suu: ['thien_co:H', van_khuc]}, note: Thiên Cơ hãm}

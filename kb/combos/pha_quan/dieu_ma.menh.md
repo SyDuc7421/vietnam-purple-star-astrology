@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [thien_dieu, thien_ma]
-  - tam_phuong_has_all: [thien_dieu, thien_ma]
+  - trine_has_all: [thien_dieu, thien_ma]
 tests:
 - {expect: true, at: than, stars: {than: ['pha_quan:H', thien_ma], ty: [thien_dieu]}}
 - {expect: false, at: than, stars: {than: ['pha_quan:H', thien_ma]}, note: thiếu Thiên Diêu}

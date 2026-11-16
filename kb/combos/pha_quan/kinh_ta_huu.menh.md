@@ -11,8 +11,8 @@ when:
   - palace_has: pha_quan
   - branch_in: [mao, dau]
   - palace_has_any: [kinh_duong, ta_phu, huu_bat]
-  - tam_phuong_has_any: [kinh_duong]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_any: [kinh_duong]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: mao, stars: {mao: ['pha_quan:H', 'liem_trinh:H', kinh_duong], mui: [ta_phu], hoi: [huu_bat]}}
 - {expect: false, at: mao, stars: {mao: ['pha_quan:H', 'liem_trinh:H', kinh_duong], mui: [ta_phu]}, note: thiếu Hữu Bật}

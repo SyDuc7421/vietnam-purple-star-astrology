@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: vu_khuc
   - palace_has_any: [hoa_tinh, linh_tinh]
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: thin, stars: {thin: ['vu_khuc:M', linh_tinh], than: [hoa_tinh]}}
 - {expect: false, at: thin, stars: {thin: ['vu_khuc:M', linh_tinh]}, note: thiếu Hỏa Tinh}

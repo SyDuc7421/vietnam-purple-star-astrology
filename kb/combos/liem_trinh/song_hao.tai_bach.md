@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: liem_trinh
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: dan, stars: {dan: ['liem_trinh:V', tieu_hao], than: [dai_hao]}}
 - {expect: false, at: dan, stars: {dan: ['liem_trinh:V', tieu_hao]}, note: thiếu Đại Hao}

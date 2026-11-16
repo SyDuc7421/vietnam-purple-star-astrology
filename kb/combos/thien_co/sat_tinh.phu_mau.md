@@ -12,7 +12,7 @@ when:
   - brightness_in: {star: thien_co, levels: [H]}
   - any:
     - palace_has_any: [dia_khong, dia_kiep, kinh_duong, da_la]
-    - count_at_least: {stars: [dia_khong, dia_kiep, kinh_duong, da_la], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [dia_khong, dia_kiep, kinh_duong, da_la], min: 2, where: trine}
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_co:H', dia_kiep]}}
 - {expect: true, at: mui, stars: {mui: ['thien_co:H'], suu: [dia_khong], mao: [dia_kiep]}, note: Không Kiếp chiếu về}

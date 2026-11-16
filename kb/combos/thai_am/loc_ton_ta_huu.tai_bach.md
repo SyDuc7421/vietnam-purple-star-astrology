@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_am
   - palace_has_any: [loc_ton, ta_phu, huu_bat]
-  - tam_phuong_has_all: [loc_ton, ta_phu, huu_bat]
+  - trine_has_all: [loc_ton, ta_phu, huu_bat]
 tests:
 - {expect: true, at: dau, stars: {dau: ['thai_am:M', ta_phu, 'loc_ton:B'], ti: [huu_bat]}}
 - {expect: false, at: dau, stars: {dau: ['thai_am:M', ta_phu, 'loc_ton:B']}, note: thiếu Hữu Bật}

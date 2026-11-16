@@ -7,7 +7,7 @@ scope: phuc_duc
 when:
   all:
   - palace_has: thien_luong
-  - brightness_in: {star: thai_duong, levels: [M, V], where: tam_phuong}
+  - brightness_in: {star: thai_duong, levels: [M, V], where: trine}
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_luong:V'], ti: ['thai_duong:M']}}
 - {expect: true, at: mao, stars: {mao: ['thien_luong:V', 'thai_duong:V']}}

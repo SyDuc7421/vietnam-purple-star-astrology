@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: thien_phu
-  - count_at_least: {stars: [hoa_quyen, hoa_loc, loc_ton], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [hoa_quyen, hoa_loc, loc_ton], min: 2, where: trine}
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['liem_trinh:B', 'thien_phu:V', hoa_loc], dan: [loc_ton]}, note: Hóa Lộc đồng cung, Lộc Tồn ở tam hợp}
 - {expect: true, at: tuat, stars: {tuat: ['liem_trinh:B', 'thien_phu:V'], thin: [hoa_quyen], ngo: [loc_ton]}, note: Quyền và Lộc Tồn chiếu về}

@@ -6,7 +6,7 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 scope: huynh_de
 when:
   all:
-  - {tuan_triet: any}
+  - {void: any}
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_y"]}, "tuan": ["ty"]}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_y"]}}

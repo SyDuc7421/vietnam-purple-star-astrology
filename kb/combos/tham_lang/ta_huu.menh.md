@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
   - any:
     - branch_in: [thin, tuat, suu, mui]
     - palace_has: tu_vi

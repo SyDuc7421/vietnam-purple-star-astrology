@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: that_sat
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['that_sat:H', hoa_ky], thin: [thien_hinh]}}
 - {expect: true, at: ty, stars: {ty: ['that_sat:M', thien_hinh], than: [hoa_ky]}}

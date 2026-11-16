@@ -10,13 +10,13 @@ when:
   - any:
     - any:
       - palace_has_any: [kinh_duong, da_la]
-      - tam_phuong_has_all: [kinh_duong, da_la]
+      - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
     - all:
       - palace_has_any: [dia_khong, dia_kiep]
-      - tam_phuong_has_all: [dia_khong, dia_kiep]
+      - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: ty, stars: {ty: ['tu_vi:V', kinh_duong]}}
 - {expect: true, at: ty, stars: {ty: ['tu_vi:V', linh_tinh], than: [hoa_tinh]}, note: Hỏa Linh}

@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: liem_trinh
-  - tam_phuong_has_any: [van_xuong]
+  - trine_has_any: [van_xuong]
   - not:
       branch_in: [ti, hoi]
 tests:

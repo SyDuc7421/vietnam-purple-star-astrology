@@ -14,7 +14,7 @@ when:
   - count_at_least:
       stars: [hoa_khoa, hoa_quyen, hoa_loc]
       min: 2
-      where: tam_phuong
+      where: trine
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_co:M", "hoa_khoa"], "thin": ["hoa_loc"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_co:M", "hoa_khoa"]}, "note": "chỉ một Hóa"}

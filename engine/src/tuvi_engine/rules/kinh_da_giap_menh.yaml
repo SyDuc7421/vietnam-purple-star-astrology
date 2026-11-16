@@ -3,15 +3,15 @@ name_key: pattern.kinh_da_giap_menh
 definition: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
-  giap: [kinh_duong, da_la]
+  flank: [kinh_duong, da_la]
 modifiers:
 - if:
     palace_has: hoa_ky
-  effect: giam
+  effect: lower
   note_key: pattern.kinh_da_giap_menh.gap_ky
 - if:
-    count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
-  effect: giam
+    count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
+  effect: lower
   note_key: pattern.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
@@ -49,7 +49,7 @@ tests:
     hoi: [kinh_duong]
     suu: [da_la]
     ty: [hoa_ky]
-  effects: [giam]
+  effects: [lower]
   note: Mệnh có Hóa Kỵ
 - expect: true
   menh: ty
@@ -66,7 +66,7 @@ tests:
     suu: [da_la]
     thin: [hoa_tinh]
     than: [dia_khong]
-  effects: [giam]
+  effects: [lower]
   note: Hỏa Tinh, Địa Không xung phá
 - expect: true
   menh: ty

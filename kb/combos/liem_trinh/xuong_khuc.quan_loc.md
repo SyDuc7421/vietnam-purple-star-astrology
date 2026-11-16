@@ -11,7 +11,7 @@ when:
   - palace_has: liem_trinh
   - branch_in: [ti, hoi]
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: ti, stars: {ti: ['liem_trinh:H', tham_lang, van_xuong, van_khuc]}}
 - {expect: false, at: ty, stars: {ty: ['liem_trinh:V', thien_tuong, van_xuong, van_khuc]}, note: không ở Tỵ Hợi}

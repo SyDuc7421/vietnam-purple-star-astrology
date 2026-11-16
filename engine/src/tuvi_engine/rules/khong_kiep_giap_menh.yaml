@@ -3,11 +3,11 @@ name_key: pattern.khong_kiep_giap_menh
 definition: 'Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
-  giap: [dia_khong, dia_kiep]
+  flank: [dia_khong, dia_kiep]
 modifiers:
 - if:
     palace_has_any: [loc_ton, hoa_loc]
-  effect: giam
+  effect: lower
   note_key: pattern.khong_kiep_giap_menh.gap_loc
 status: draft
 review: {by: null, at: null, notes: null}
@@ -45,7 +45,7 @@ tests:
     hoi: [dia_khong]
     suu: [dia_kiep]
     ty: [loc_ton]
-  effects: [giam]
+  effects: [lower]
   note: Lộc Tồn ở Mệnh
 - expect: true
   menh: ty
@@ -53,7 +53,7 @@ tests:
     hoi: [dia_khong]
     suu: [dia_kiep]
     ty: [hoa_loc]
-  effects: [giam]
+  effects: [lower]
   note: Hóa Lộc ở Mệnh
 - expect: true
   menh: ty

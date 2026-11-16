@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: that_sat
-  - tam_phuong_has_any: [thai_tue]
+  - trine_has_any: [thai_tue]
 tests:
 - {expect: true, at: dan, stars: {dan: ['that_sat:M', thai_tue]}}
 - {expect: true, at: dan, stars: {dan: ['that_sat:M'], than: [thai_tue]}}

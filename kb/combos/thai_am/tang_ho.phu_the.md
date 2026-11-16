@@ -11,7 +11,7 @@ when:
   - palace_has: thai_am
   - brightness_in: {star: thai_am, levels: [H]}
   - palace_has_any: [tang_mon, bach_ho]
-  - tam_phuong_has_all: [tang_mon, bach_ho]
+  - trine_has_all: [tang_mon, bach_ho]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thai_am:H', 'tang_mon:H'], tuat: ['bach_ho:H']}}
 - {expect: false, at: thin, stars: {thin: ['thai_am:H', 'tang_mon:H']}, note: thiếu Bạch Hổ}

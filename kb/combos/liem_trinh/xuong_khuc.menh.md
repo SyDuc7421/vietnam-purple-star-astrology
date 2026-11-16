@@ -12,7 +12,7 @@ when:
   - palace_has: liem_trinh
   - branch_in: [ti, hoi]
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['liem_trinh:H', tham_lang, van_khuc], mao: [van_xuong]}}
 - {expect: false, at: hoi, stars: {hoi: ['liem_trinh:H', tham_lang, van_khuc]}, note: thiếu Văn Xương}

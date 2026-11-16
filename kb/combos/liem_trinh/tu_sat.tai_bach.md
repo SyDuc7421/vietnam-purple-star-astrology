@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: liem_trinh
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: than, stars: {than: ['liem_trinh:V', hoa_tinh], ty: [linh_tinh]}}
 - {expect: true, at: hoi, stars: {hoi: ['liem_trinh:H', tham_lang], mui: [kinh_duong], ti: [da_la]}, note: Lộc Tồn ở Ngọ}

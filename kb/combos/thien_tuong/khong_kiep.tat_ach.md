@@ -7,9 +7,9 @@ scope: tat_ach
 when:
   all:
   - palace_has: thien_tuong
-  - tam_phuong_has_any: [liem_trinh]
+  - trine_has_any: [liem_trinh]
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: dau, stars: {dau: ['thien_tuong:H', dia_khong], mao: [liem_trinh, pha_quan], suu: [dia_kiep]}}
 - {expect: true, at: ty, stars: {ty: ['thien_tuong:V', liem_trinh, dia_kiep, dia_khong]}, note: Không Kiếp đồng cung}

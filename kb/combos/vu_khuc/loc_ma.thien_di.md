@@ -8,8 +8,8 @@ when:
   all:
   - palace_has: vu_khuc
   - palace_has_any: [loc_ton, hoa_loc, thien_ma]
-  - tam_phuong_has_any: [loc_ton, hoa_loc]
-  - tam_phuong_has_any: [thien_ma]
+  - trine_has_any: [loc_ton, hoa_loc]
+  - trine_has_any: [thien_ma]
 tests:
 - {expect: true, at: dan, stars: {dan: ['vu_khuc:V', 'thien_tuong:M', thien_ma, loc_ton]}}
 - {expect: false, at: dan, stars: {dan: ['vu_khuc:V', 'thien_tuong:M', thien_ma]}, note: thiếu Lộc}

@@ -12,10 +12,10 @@ when:
   - any:
     - any:
       - palace_has_any: [kinh_duong, da_la]
-      - tam_phuong_has_all: [kinh_duong, da_la]
+      - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: mao, stars: {mao: ['tu_vi:B', 'tham_lang:H', da_la]}}
 - {expect: true, at: mao, stars: {mao: ['tu_vi:B', 'tham_lang:H', hoa_tinh], dau: [linh_tinh]}, note: Hỏa Linh}

@@ -10,7 +10,7 @@ when:
   - brightness_in: {star: tham_lang, levels: [M, V]}
   - any:
     - palace_has_any: [hoa_tinh, linh_tinh]
-    - doi_cung_has_any: [hoa_tinh, linh_tinh]
+    - opposite_has_any: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['tham_lang:V', 'linh_tinh:H']}}
 - {expect: true, at: suu, stars: {suu: ['tham_lang:M', 'vu_khuc:M'], mui: ['hoa_tinh:H']}, note: Hỏa Tinh xung chiếu}

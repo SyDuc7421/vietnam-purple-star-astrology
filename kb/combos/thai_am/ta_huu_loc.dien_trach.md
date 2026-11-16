@@ -8,8 +8,8 @@ when:
   all:
   - palace_has: thai_am
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
-  - tam_phuong_has_any: [loc_ton, hoa_loc, hoa_quyen]
+  - trine_has_all: [ta_phu, huu_bat]
+  - trine_has_any: [loc_ton, hoa_loc, hoa_quyen]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thai_am:M', ta_phu], thin: [huu_bat, 'hoa_quyen:B']}}
 - {expect: false, at: tuat, stars: {tuat: ['thai_am:M', ta_phu], thin: [huu_bat]}, note: thiếu Lộc Tồn, Hóa Lộc, Hóa Quyền}

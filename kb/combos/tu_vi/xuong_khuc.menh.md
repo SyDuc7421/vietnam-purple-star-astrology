@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tu_vi
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['tu_vi:M', van_xuong], tuat: [van_khuc]}}
 - {expect: false, at: ngo, stars: {ngo: ['tu_vi:M', van_xuong]}, note: thiếu Văn Khúc}

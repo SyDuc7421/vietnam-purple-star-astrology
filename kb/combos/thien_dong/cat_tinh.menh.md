@@ -14,7 +14,7 @@ when:
   - count_at_least:
       stars: [van_xuong, ta_phu, huu_bat, thien_khoi, thien_viet, van_khuc]
       min: 2
-      where: tam_phuong
+      where: trine
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thien_dong:V", "van_khuc"], "thin": ["thien_khoi"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thien_dong:V", "van_khuc"]}}

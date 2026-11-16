@@ -6,17 +6,17 @@ scope: menh
 when:
   all:
   - palace_has: vu_khuc
-  - giap: [thai_duong, thai_am]
+  - flank: [thai_duong, thai_am]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.nhat_nguyet_hiep_tai.gap_sat
 - if:
-    tam_phuong_has_all: [loc_ton, thien_ma]
-  effect: tang
+    trine_has_all: [loc_ton, thien_ma]
+  effect: raise
   note_key: pattern.nhat_nguyet_hiep_tai.gap_loc_ma
 status: draft
 review: {by: null, at: null, notes: null}
@@ -39,7 +39,7 @@ tests:
     dan: [thai_duong]
     ty: [thai_am]
     dau: [thien_ma]
-  effects: [tang]
+  effects: [raise]
   note: Lộc Tồn và Thiên Mã cùng hội
 - expect: true
   menh: suu

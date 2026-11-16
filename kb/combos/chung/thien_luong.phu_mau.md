@@ -10,7 +10,7 @@ when:
   - brightness_in:
       star: thien_luong
       levels: [M, V]
-      where: tam_phuong
+      where: trine
   - not:
       palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
 tests:

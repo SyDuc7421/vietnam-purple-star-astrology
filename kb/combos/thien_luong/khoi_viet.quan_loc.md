@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_luong
   - brightness_in: {star: thien_luong, levels: [M]}
-  - tam_phuong_has_all: [thien_khoi, thien_viet]
+  - trine_has_all: [thien_khoi, thien_viet]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M', thien_khoi], dan: [thien_viet]}}
 - {expect: false, at: ngo, stars: {ngo: ['thien_luong:M', thien_khoi]}, note: thiếu Thiên Việt}

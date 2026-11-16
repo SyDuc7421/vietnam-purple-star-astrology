@@ -9,7 +9,7 @@ scope: menh
 when:
   all:
   - palace_has: liem_trinh
-  - tam_phuong_has_any: [bach_ho]
+  - trine_has_any: [bach_ho]
 tests:
 - {expect: true, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], dau: [bach_ho]}}
 - {expect: false, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], thin: [bach_ho]}, note: Bạch Hổ ở ngoài tam phương}

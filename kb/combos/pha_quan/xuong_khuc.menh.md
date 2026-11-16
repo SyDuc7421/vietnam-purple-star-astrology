@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: thin, stars: {thin: ['pha_quan:V', van_xuong], ty: [van_khuc]}}
 - {expect: false, at: thin, stars: {thin: ['pha_quan:V', van_xuong]}, note: thiếu Văn Khúc}

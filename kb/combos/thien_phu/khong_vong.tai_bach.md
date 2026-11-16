@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: thien_phu
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: mui, stars: {mui: ['thien_phu:M']}, triet: [ngo, mui]}
 - {expect: false, at: mui, stars: {mui: ['thien_phu:M']}, note: không có Tuần, Triệt}

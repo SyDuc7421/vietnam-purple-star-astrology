@@ -5,7 +5,7 @@ scope: menh
 when:
   all:
   - branch_in: [mui]
-  - {is_vcd: true}
+  - {no_main_star: true}
   - star_at:
       star: thai_duong
       branch_in: [mao]
@@ -16,16 +16,16 @@ modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.minh_chau_xuat_hai.gap_sat
 - if:
-    tuan_triet: any
-  effect: giam
+    void: any
+  effect: lower
   note_key: pattern.minh_chau_xuat_hai.gap_tuan_triet
 - if:
-    tam_phuong_has_any: [dia_khong, dia_kiep]
-  effect: giam
+    trine_has_any: [dia_khong, dia_kiep]
+  effect: lower
   note_key: pattern.minh_chau_xuat_hai.gap_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
@@ -48,7 +48,7 @@ tests:
     mao: [thai_duong]
     hoi: [thai_am]
   tuan: [mui, thin]
-  effects: [giam]
+  effects: [lower]
   note: Mệnh bị Tuần
 - expect: true
   menh: mui
@@ -64,7 +64,7 @@ tests:
     mui: [dia_kiep]
     mao: [thai_duong]
     hoi: [thai_am]
-  effects: [giam]
+  effects: [lower]
   note: Địa Kiếp thủ Mệnh
 - expect: true
   menh: mui

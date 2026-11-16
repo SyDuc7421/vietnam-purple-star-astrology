@@ -9,7 +9,7 @@ when:
   - palace_has: vu_khuc
   - any:
     - palace_has: tham_lang
-    - doi_cung_has_any: [tham_lang]
+    - opposite_has_any: [tham_lang]
   - not:
       palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep]
 tests:

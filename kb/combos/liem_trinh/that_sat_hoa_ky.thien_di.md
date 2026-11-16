@@ -9,8 +9,8 @@ scope: thien_di
 when:
   all:
   - palace_has: [liem_trinh, that_sat]
-  - tam_phuong_has_any: [hoa_ky]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, dai_hao, tieu_hao], min: 1, where: tam_phuong}
+  - trine_has_any: [hoa_ky]
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, dai_hao, tieu_hao], min: 1, where: trine}
 tests:
 - {expect: true, at: mui, stars: {mui: ['liem_trinh:D', that_sat], suu: [hoa_ky], hoi: [da_la]}}
 - {expect: false, at: mui, stars: {mui: ['liem_trinh:D', that_sat], hoi: [da_la]}, note: thiếu Hóa Kỵ}

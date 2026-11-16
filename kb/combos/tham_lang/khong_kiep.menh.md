@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: dan, stars: {dan: ['tham_lang:D', dia_kiep], than: [dia_khong]}}
 - {expect: false, at: dan, stars: {dan: ['tham_lang:D', dia_kiep]}, note: thiếu Địa Không}

@@ -6,13 +6,13 @@ scope: menh
 when:
   all:
   - palace_has_all: [tu_vi, ta_phu, huu_bat]
-  - tam_phuong_has_all: [vu_khuc, thien_tuong]
+  - trine_has_all: [vu_khuc, thien_tuong]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.quan_than_khanh_hoi.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}

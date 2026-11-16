@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [van_xuong, van_khuc]
-  - tam_phuong_has_all: [van_xuong, van_khuc]
+  - trine_has_all: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: thin, stars: {thin: ['tham_lang:V', van_xuong], tuat: [van_khuc]}}
 - {expect: false, at: thin, stars: {thin: ['tham_lang:V', van_xuong]}, note: thiếu Văn Khúc}

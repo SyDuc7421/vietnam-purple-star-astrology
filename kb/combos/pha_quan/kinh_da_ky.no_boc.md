@@ -8,8 +8,8 @@ when:
   all:
   - palace_has: pha_quan
   - brightness_in: {star: pha_quan, levels: [H]}
-  - tam_phuong_has_any: [kinh_duong, da_la]
-  - tam_phuong_has_any: [hoa_ky]
+  - trine_has_any: [kinh_duong, da_la]
+  - trine_has_any: [hoa_ky]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['pha_quan:H', 'vu_khuc:B', hoa_ky], mao: [kinh_duong]}}
 - {expect: false, at: hoi, stars: {hoi: ['pha_quan:H', 'vu_khuc:B'], mao: [kinh_duong]}, note: thiếu Hóa Kỵ}

@@ -10,7 +10,7 @@ when:
   all:
   - branch_in: [dan]
   - palace_has_all: [thai_am, thien_co]
-  - tam_phuong_has_any: [van_xuong, van_khuc]
+  - trine_has_any: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: dan, stars: {dan: ['thai_am:H', thien_co], ngo: [van_xuong]}}
 - {expect: false, at: dan, stars: {dan: ['thai_am:H', thien_co]}, note: không có Văn Xương, Văn Khúc}

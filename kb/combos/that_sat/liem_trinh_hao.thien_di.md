@@ -10,7 +10,7 @@ scope: thien_di
 when:
   all:
   - palace_has_all: [that_sat, liem_trinh]
-  - tam_phuong_has_any: [dai_hao, tieu_hao]
+  - trine_has_any: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: suu, stars: {suu: ['that_sat:D', 'liem_trinh:D'], ti: [dai_hao]}}
 - {expect: true, at: mui, stars: {mui: ['that_sat:D', 'liem_trinh:D'], mao: [tieu_hao]}}

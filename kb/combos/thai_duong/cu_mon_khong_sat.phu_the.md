@@ -9,7 +9,7 @@ when:
   all:
   - palace_has_all: [thai_duong, cu_mon]
   - not:
-      tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
+      trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
 tests:
 - {"expect": true, "at": "dan", "stars": {"dan": ["thai_duong:V", "cu_mon:V"]}}
 - {"expect": false, "at": "dan", "stars": {"dan": ["thai_duong:V", "cu_mon:V", "kinh_duong"]}}

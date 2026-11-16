@@ -8,7 +8,7 @@ scope: menh
 when:
   all:
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["ta_phu"], "ngo": ["da_la"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["ta_phu"]}}

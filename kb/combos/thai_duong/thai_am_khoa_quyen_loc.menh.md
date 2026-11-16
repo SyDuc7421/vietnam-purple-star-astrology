@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has_all: [thai_duong, thai_am]
-  - tam_phuong_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
+  - trine_has_any: [hoa_khoa, hoa_quyen, hoa_loc]
 tests:
 - {"expect": true, "at": "suu", "stars": {"suu": ["thai_duong:D", "thai_am:V", "hoa_khoa"]}}
 - {"expect": false, "at": "suu", "stars": {"suu": ["thai_duong:D", "thai_am:V"]}}

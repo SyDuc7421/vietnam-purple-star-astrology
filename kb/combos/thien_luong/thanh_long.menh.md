@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: thien_luong
-  - tam_phuong_has_any: [thanh_long]
+  - trine_has_any: [thanh_long]
 tests:
 - {expect: true, at: suu, stars: {suu: ['thien_luong:V', thanh_long]}}
 - {expect: true, at: suu, stars: {suu: ['thien_luong:V'], dau: [thanh_long]}, note: Thanh Long ở tam hợp}

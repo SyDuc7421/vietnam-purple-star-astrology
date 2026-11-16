@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: liem_trinh
   - brightness_in: {star: liem_trinh, levels: [B, H]}
-  - tam_phuong_has_any: [kinh_duong]
+  - trine_has_any: [kinh_duong]
 tests:
 - {expect: true, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], mui: [kinh_duong]}}
 - {expect: false, at: than, stars: {than: ['liem_trinh:V', kinh_duong]}, note: Liêm Trinh miếu vượng}

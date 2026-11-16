@@ -12,7 +12,7 @@ when:
   all:
   - palace_has: tu_vi
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 3, where: trine}
 tests:
 - {expect: true, at: mao, stars: {mao: ['tu_vi:B', 'tham_lang:H', hoa_tinh], mui: [kinh_duong], dau: [da_la]}}
 - {expect: false, at: mao, stars: {mao: ['tu_vi:B', 'tham_lang:H', hoa_tinh], mui: [kinh_duong]}, note: chỉ có hai sát tinh}

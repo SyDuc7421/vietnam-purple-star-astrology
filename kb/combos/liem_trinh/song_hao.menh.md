@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: liem_trinh
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['liem_trinh:V', thien_tuong, dai_hao], ty: [tieu_hao]}}
 - {expect: false, at: ngo, stars: {ngo: ['liem_trinh:V', thien_tuong], ty: [tieu_hao]}, note: Song Hao không có sao nào trong cung}

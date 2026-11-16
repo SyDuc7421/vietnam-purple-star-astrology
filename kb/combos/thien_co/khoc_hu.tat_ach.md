@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: thien_co
   - palace_has_any: [thien_khoc, thien_hu]
-  - tam_phuong_has_all: [thien_khoc, thien_hu]
+  - trine_has_all: [thien_khoc, thien_hu]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_co:M', thien_khoc, thien_hu]}}
 - {expect: true, at: ty, stars: {ty: ['thien_co:M', thien_hu], thin: [thien_khoc]}, note: Thiên Khốc ở tam hợp}

@@ -11,7 +11,7 @@ when:
   - count_at_least:
       stars: [van_xuong, ta_phu, huu_bat, thien_khoi, thien_viet]
       min: 2
-      where: tam_phuong
+      where: trine
 tests:
 - {"expect": true, "at": "ngo", "stars": {"ngo": ["that_sat:M", "ta_phu"], "dan": ["van_xuong"]}}
 - {"expect": false, "at": "ngo", "stars": {"ngo": ["that_sat:M", "ta_phu"]}}

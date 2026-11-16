@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: thien_phu
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_phu:D', dia_khong, dia_kiep]}}
 - {expect: true, at: suu, stars: {suu: ['thien_phu:M', dia_kiep], dau: [dia_khong]}, note: Địa Không ở tam hợp}

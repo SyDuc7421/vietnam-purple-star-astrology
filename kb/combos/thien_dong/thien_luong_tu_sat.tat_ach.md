@@ -11,7 +11,7 @@ when:
     - palace_has_any: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: dan, stars: {dan: ['thien_dong:V', 'thien_luong:M', da_la]}}
 - {expect: true, at: dan, stars: {dan: ['thien_dong:V', 'thien_luong:M', hoa_tinh], tuat: [linh_tinh]}, note: Hỏa Linh}

@@ -6,10 +6,10 @@ scope: menh
 when:
   all:
   - palace_has: thien_ma
-  - tuan_triet: any
+  - void: any
 modifiers:
-- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
-  effect: giam
+- if: {same_palace: {star: thien_ma, with_any: [da_la]}}
+  effect: lower
   note_key: pattern.ma_lac_khong_vong.gap_da_la
 status: draft
 review: {by: null, at: null, notes: null}
@@ -28,7 +28,7 @@ tests:
   stars:
     dan: [thien_ma, da_la]
   triet: [dan, mao]
-  effects: [giam]
+  effects: [lower]
   note: Mã đồng cung Đà La
 - expect: true
   menh: dan

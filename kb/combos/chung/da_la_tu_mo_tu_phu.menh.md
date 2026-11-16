@@ -8,7 +8,7 @@ when:
   all:
   - {palace_has: da_la}
   - branch_in: [thin, tuat, suu, mui]
-  - tam_phuong_has_any: [tu_vi, thien_phu]
+  - trine_has_any: [tu_vi, thien_phu]
 tests:
 - {"expect": true, "at": "thin", "stars": {"thin": ["da_la"], "than": ["tu_vi"]}}
 - {"expect": false, "at": "mao", "stars": {"mao": ["da_la"], "hoi": ["tu_vi"]}}

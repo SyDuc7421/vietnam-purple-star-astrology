@@ -6,17 +6,17 @@ definition: >-
 scope: menh
 when:
   any:
-  - moi_cung_mot: {stars: [hoa_loc, hoa_quyen, hoa_khoa], cung: tam_hop}
-  - moi_cung_mot: {stars: [hoa_loc, hoa_quyen, hoa_khoa], cung: lien_ke}
+  - one_per_palace: {stars: [hoa_loc, hoa_quyen, hoa_khoa], palaces: trine}
+  - one_per_palace: {stars: [hoa_loc, hoa_quyen, hoa_khoa], palaces: adjacent}
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.tam_hoa_lien_chau.gap_sat
-- if: {tuan_triet_on: hoa_quyen}
-  effect: giam
+- if: {void_on: hoa_quyen}
+  effect: lower
   note_key: pattern.tam_hoa_lien_chau.quyen_tuan_triet
 evidence: [trine]
 status: draft
@@ -61,7 +61,7 @@ tests:
     thin: [hoa_quyen]
     than: [hoa_loc]
   triet: [thin]
-  effects: [giam]
+  effects: [lower]
   note: Hóa Quyền ở Thìn bị Triệt
 - expect: true
   menh: ty

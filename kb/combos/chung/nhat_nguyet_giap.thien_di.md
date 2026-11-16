@@ -6,7 +6,7 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 scope: thien_di
 when:
   all:
-  - giap: [thai_duong, thai_am]
+  - flank: [thai_duong, thai_am]
 tests:
 - {"expect": true, "at": "dan", "stars": {"dan": ["thien_y"], "suu": ["thai_duong"], "mao": ["thai_am"]}}
 - {"expect": false, "at": "dan", "stars": {"dan": ["thien_y"], "suu": ["thai_duong"]}}

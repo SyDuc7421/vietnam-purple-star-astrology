@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: vu_khuc
   - palace_has_any: [hoa_tinh, linh_tinh]
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M', linh_tinh], ngo: [hoa_tinh]}}
 - {expect: false, at: tuat, stars: {tuat: ['vu_khuc:M'], ngo: [hoa_tinh], dan: [linh_tinh]}, note: Hỏa Linh đều ở ngoài cung}

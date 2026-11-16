@@ -10,8 +10,8 @@ scope: menh
 when:
   all:
   - palace_has: [liem_trinh, that_sat]
-  - tam_phuong_has_any: [hoa_ky]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, dai_hao, tieu_hao], min: 1, where: tam_phuong}
+  - trine_has_any: [hoa_ky]
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, dai_hao, tieu_hao], min: 1, where: trine}
 tests:
 - {expect: true, at: suu, stars: {suu: ['liem_trinh:D', that_sat, hoa_ky], mui: [dia_kiep]}}
 - {expect: false, at: suu, stars: {suu: ['liem_trinh:D', that_sat, hoa_ky]}, note: thiếu hao, sát tinh}

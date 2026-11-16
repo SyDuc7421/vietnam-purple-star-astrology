@@ -9,7 +9,7 @@ when:
   - {palace_has: loc_ton}
   - any:
     - palace_has_any: [dai_hao, tieu_hao]
-    - tam_phuong_has_any: [hoa_tinh, linh_tinh]
+    - trine_has_any: [hoa_tinh, linh_tinh]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["loc_ton", "dai_hao"]}}
 - {"expect": true, "at": "ty", "stars": {"ty": ["loc_ton"], "thin": ["hoa_tinh"]}, "note": "Hỏa Tinh hội về"}

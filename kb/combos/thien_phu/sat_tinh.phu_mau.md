@@ -11,13 +11,13 @@ when:
   - palace_has: thien_phu
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
     - all:
       - palace_has_any: [dia_khong, dia_kiep]
-      - tam_phuong_has_all: [dia_khong, dia_kiep]
+      - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: mao, stars: {mao: ['thien_phu:V', kinh_duong]}}
 - {expect: true, at: mao, stars: {mao: ['thien_phu:V', dia_khong], hoi: [dia_kiep]}, note: Địa Kiếp ở tam hợp}

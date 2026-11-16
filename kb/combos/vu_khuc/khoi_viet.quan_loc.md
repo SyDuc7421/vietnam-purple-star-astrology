@@ -9,7 +9,7 @@ when:
   - palace_has: vu_khuc
   - brightness_in: {star: vu_khuc, levels: [M, V]}
   - palace_has_any: [thien_khoi, thien_viet]
-  - tam_phuong_has_all: [thien_khoi, thien_viet]
+  - trine_has_all: [thien_khoi, thien_viet]
 tests:
 - {expect: true, at: suu, stars: {suu: ['vu_khuc:M', 'tham_lang:M', thien_khoi], mui: [thien_viet]}}
 - {expect: false, at: suu, stars: {suu: ['vu_khuc:M', 'tham_lang:M', thien_khoi]}, note: thiếu Thiên Việt}

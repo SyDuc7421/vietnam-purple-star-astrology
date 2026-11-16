@@ -15,7 +15,7 @@ when:
     - count_at_least:
         stars: *id001
         min: 2
-        where: tam_phuong
+        where: trine
 tests:
 - {"expect": true, "at": "thin", "stars": {"thin": ["that_sat:H", "linh_tinh"]}}
 - {"expect": false, "at": "thin", "stars": {"thin": ["that_sat:H"]}}

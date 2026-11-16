@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_am
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: mao, stars: {mao: ['thai_am:H', 'dia_kiep:H'], mui: ['dia_khong:H']}}
 - {expect: true, at: hoi, stars: {hoi: ['thai_am:M', 'dia_khong:D', 'dia_kiep:D']}}

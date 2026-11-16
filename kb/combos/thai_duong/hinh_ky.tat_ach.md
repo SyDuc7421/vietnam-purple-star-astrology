@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_duong
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thai_duong:H', hoa_ky], ti: [thien_hinh]}}
 - {expect: false, at: hoi, stars: {hoi: ['thai_duong:H'], ti: [thien_hinh]}, note: thiếu Hóa Kỵ}

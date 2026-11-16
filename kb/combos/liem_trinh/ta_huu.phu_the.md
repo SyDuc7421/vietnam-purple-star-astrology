@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: liem_trinh
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: thin, stars: {thin: ['liem_trinh:B', thien_phu, ta_phu], ty: [huu_bat]}}
 - {expect: false, at: thin, stars: {thin: ['liem_trinh:B', thien_phu, ta_phu]}, note: thiếu Hữu Bật}

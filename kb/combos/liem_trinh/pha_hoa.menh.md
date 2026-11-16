@@ -11,7 +11,7 @@ scope: menh
 when:
   all:
   - palace_has: [liem_trinh, pha_quan]
-  - tam_phuong_has_any: [hoa_tinh]
+  - trine_has_any: [hoa_tinh]
 tests:
 - {expect: true, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], hoi: [hoa_tinh]}}
 - {expect: false, at: mao, stars: {mao: ['liem_trinh:H', pha_quan], thin: [hoa_tinh]}, note: Hỏa Tinh ở ngoài tam phương}

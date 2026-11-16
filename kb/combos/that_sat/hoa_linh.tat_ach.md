@@ -11,7 +11,7 @@ when:
   - palace_has: that_sat
   - brightness_in: {star: that_sat, levels: [H]}
   - palace_has_any: [hoa_tinh, linh_tinh]
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: thin, stars: {thin: ['that_sat:H', hoa_tinh], tuat: [linh_tinh]}}
 - {expect: false, at: ty, stars: {ty: ['that_sat:M', hoa_tinh], ngo: [linh_tinh]}, note: Thất Sát miếu, không hãm}

@@ -11,7 +11,7 @@ when:
   - palace_has: thien_co
   - any:
     - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thien_co:B', 'thien_luong:M', da_la]}}
 - {expect: true, at: tuat, stars: {tuat: ['thien_co:B', 'thien_luong:M'], thin: [linh_tinh], ngo: [kinh_duong]}, note: hai sát tinh chiếu về}

@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: [tu_vi, that_sat]
-  - tam_phuong_has_any: [hoa_quyen]
+  - trine_has_any: [hoa_quyen]
 tests:
 - {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', hoa_quyen]}}
 - {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V'], mao: [hoa_quyen]}, note: Hóa Quyền ở tam hợp}

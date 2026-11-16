@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: thien_tuong
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: than, stars: {than: ['thien_tuong:M', vu_khuc, hoa_tinh], ty: [da_la]}}
 - {expect: false, at: than, stars: {than: ['thien_tuong:M', vu_khuc, hoa_tinh], ty: [dia_khong]}, note: Địa Không không thuộc Kình Đà, Hỏa Linh}

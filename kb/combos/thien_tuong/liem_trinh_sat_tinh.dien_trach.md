@@ -7,7 +7,7 @@ scope: dien_trach
 when:
   all:
   - palace_has_all: [thien_tuong, liem_trinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_tuong:V', liem_trinh, dia_khong], tuat: [kinh_duong]}}
 - {expect: false, at: ngo, stars: {ngo: ['thien_tuong:V', liem_trinh, dia_khong]}, note: chỉ một sát tinh}

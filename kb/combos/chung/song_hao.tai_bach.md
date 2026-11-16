@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["dai_hao"], "than": ["tieu_hao"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["dai_hao"]}}

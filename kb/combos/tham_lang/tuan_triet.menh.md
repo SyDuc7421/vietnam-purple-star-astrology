@@ -9,7 +9,7 @@ scope: menh
 when:
   all:
   - palace_has: tham_lang
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: ty, stars: {ty: ['tham_lang:V']}, triet: [ty, suu]}
 - {expect: true, at: ngo, stars: {ngo: ['tham_lang:V']}, tuan: [ngo, mui]}

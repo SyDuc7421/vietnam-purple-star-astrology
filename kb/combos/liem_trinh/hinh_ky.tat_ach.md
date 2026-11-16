@@ -9,7 +9,7 @@ when:
   all:
   - palace_has: liem_trinh
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: dan, stars: {dan: ['liem_trinh:V', thien_hinh], ngo: [hoa_ky]}}
 - {expect: false, at: dan, stars: {dan: ['liem_trinh:V', thien_hinh], mao: [hoa_ky]}, note: Hóa Kỵ ở ngoài tam phương}

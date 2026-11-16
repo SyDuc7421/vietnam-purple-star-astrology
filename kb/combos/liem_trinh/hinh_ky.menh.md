@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: liem_trinh
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: ti, stars: {ti: ['liem_trinh:H', tham_lang, hoa_ky], dau: [thien_hinh]}}
 - {expect: false, at: ti, stars: {ti: ['liem_trinh:H', tham_lang, hoa_ky]}, note: thiếu Thiên Hình}

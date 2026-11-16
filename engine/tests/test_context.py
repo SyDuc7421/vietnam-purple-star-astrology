@@ -188,7 +188,7 @@ def test_topic_general_kb(chart):
     keys = [e["key"] for e in build_context(chart, "topic.health")["kb"]]
     assert any(k.startswith("body.") for k in keys)
     with pytest.raises(ValueError, match="INVALID_SECTION"):
-        build_context(chart, "chu_de.khac")
+        build_context(chart, "topic.other")
 
 
 def test_period_section_has_flowing_star_kb(chart):

@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: thien_phu
-  - tam_phuong_has_any: [loc_ton]
+  - trine_has_any: [loc_ton]
 tests:
 - {expect: true, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M', loc_ton]}}
 - {expect: true, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M'], than: [loc_ton]}, note: Lộc Tồn ở tam hợp}

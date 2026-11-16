@@ -11,7 +11,7 @@ when:
   all:
   - palace_has: cu_mon
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V', linh_tinh], ngo: [hoa_tinh]}}
 - {expect: false, at: ty, stars: {ty: ['cu_mon:V'], ngo: [hoa_tinh, linh_tinh]}, note: không có sát tinh trong cung}

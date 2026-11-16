@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_luong
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thien_luong:M', 'thien_co:B', dia_kiep], thin: [linh_tinh]}}
 - {expect: false, at: tuat, stars: {tuat: ['thien_luong:M', 'thien_co:B', dia_kiep]}, note: chỉ một sát tinh}

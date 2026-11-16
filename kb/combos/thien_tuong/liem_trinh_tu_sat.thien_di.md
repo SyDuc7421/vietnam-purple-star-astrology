@@ -7,7 +7,7 @@ scope: thien_di
 when:
   all:
   - palace_has_all: [thien_tuong, liem_trinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: ty, stars: {ty: ['thien_tuong:V', liem_trinh, da_la], thin: [hoa_tinh]}}
 - {expect: false, at: ty, stars: {ty: ['thien_tuong:V', liem_trinh, da_la]}, note: chỉ một sát tinh}

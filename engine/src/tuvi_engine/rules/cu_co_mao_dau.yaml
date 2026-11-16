@@ -9,13 +9,13 @@ when:
 modifiers:
 - if:
     branch_in: [dau]
-  effect: giam
+  effect: lower
   note_key: pattern.cu_co_mao_dau.dau
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.cu_co_mao_dau.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
@@ -29,7 +29,7 @@ tests:
   menh: dau
   stars:
     dau: [cu_mon, thien_co]
-  effects: [giam]
+  effects: [lower]
 - expect: false
   menh: mao
   stars:

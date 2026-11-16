@@ -12,13 +12,13 @@ when:
   - any:
     - any:
       - palace_has_any: [kinh_duong, da_la]
-      - tam_phuong_has_all: [kinh_duong, da_la]
+      - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
     - all:
       - palace_has_any: [dia_khong, dia_kiep]
-      - tam_phuong_has_all: [dia_khong, dia_kiep]
+      - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: than, stars: {than: ['tu_vi:M', 'thien_phu:B', da_la]}}
 - {expect: true, at: than, stars: {than: ['tu_vi:M', 'thien_phu:B', dia_khong], dan: [dia_kiep]}, note: Không Kiếp xung chiếu}

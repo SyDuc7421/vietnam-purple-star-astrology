@@ -9,9 +9,9 @@ scope: menh
 when:
   all:
   - palace_has: pha_quan
-  - tam_phuong_has_any: [tham_lang]
-  - tam_phuong_has_any: [loc_ton, hoa_loc]
-  - tam_phuong_has_any: [thien_ma]
+  - trine_has_any: [tham_lang]
+  - trine_has_any: [loc_ton, hoa_loc]
+  - trine_has_any: [thien_ma]
 tests:
 - {expect: true, at: dan, stars: {dan: ['pha_quan:H', thien_ma], ngo: [tham_lang], tuat: [that_sat], than: [loc_ton]}}
 - {expect: false, at: dan, stars: {dan: ['pha_quan:H'], ngo: [tham_lang], tuat: [that_sat], than: [loc_ton]}, note: thiếu Thiên Mã}

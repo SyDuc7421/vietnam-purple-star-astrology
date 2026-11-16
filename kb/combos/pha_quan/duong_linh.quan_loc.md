@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [kinh_duong, linh_tinh]
-  - tam_phuong_has_all: [kinh_duong, linh_tinh]
+  - trine_has_all: [kinh_duong, linh_tinh]
 tests:
 - {expect: true, at: dau, stars: {dau: ['pha_quan:H', 'liem_trinh:H', kinh_duong], suu: [linh_tinh]}}
 - {expect: false, at: dau, stars: {dau: ['pha_quan:H', 'liem_trinh:H', kinh_duong], suu: [hoa_tinh]}, note: Hỏa Tinh thay vì Linh Tinh}

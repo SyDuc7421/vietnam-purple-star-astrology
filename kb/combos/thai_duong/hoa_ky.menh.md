@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thai_duong
   - brightness_in: {star: thai_duong, levels: [H]}
-  - tam_phuong_has_any: [hoa_ky]
+  - trine_has_any: [hoa_ky]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thai_duong:H'], mao: [hoa_ky]}}
 - {expect: true, at: dau, stars: {dau: ['thai_duong:H', hoa_ky]}}

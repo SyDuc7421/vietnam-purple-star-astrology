@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_dong
   - palace_has_any: [da_la, hoa_ky]
-  - tam_phuong_has_all: [da_la, hoa_ky]
+  - trine_has_all: [da_la, hoa_ky]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['thien_dong:H', 'da_la:D', hoa_ky]}}
 - {expect: true, at: tuat, stars: {tuat: ['thien_dong:H', hoa_ky], thin: ['da_la:D']}, note: Đà La xung chiếu}

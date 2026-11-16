@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: ty, stars: {ty: ['tham_lang:V', hoa_ky], thin: [thien_hinh]}}
 - {expect: false, at: ty, stars: {ty: ['tham_lang:V'], thin: [thien_hinh]}, note: thiếu Hóa Kỵ}

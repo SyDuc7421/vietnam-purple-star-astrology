@@ -13,7 +13,7 @@ when:
     - palace_has_any: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: dau, stars: {dau: ['thien_dong:H', hoa_tinh], mao: [linh_tinh]}}
 - {expect: true, at: dau, stars: {dau: ['thien_dong:H', da_la]}, note: Đà La đồng cung}

@@ -9,7 +9,7 @@ when:
   all:
   - palace_has: thien_dong
   - palace_has_any: [ta_phu, huu_bat, van_xuong]
-  - tam_phuong_has_all: [ta_phu, huu_bat, van_xuong]
+  - trine_has_all: [ta_phu, huu_bat, van_xuong]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_dong:M', ta_phu], mao: [huu_bat], mui: [van_xuong]}}
 - {expect: false, at: hoi, stars: {hoi: ['thien_dong:M', ta_phu], mao: [huu_bat]}, note: thiếu Văn Xương}

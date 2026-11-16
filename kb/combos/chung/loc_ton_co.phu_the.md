@@ -9,7 +9,7 @@ when:
   - {palace_has: loc_ton}
   - any:
     - palace_has_any: [hoa_tinh, linh_tinh]
-    - {tuan_triet: any}
+    - {void: any}
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["loc_ton", "hoa_tinh"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["loc_ton"]}}

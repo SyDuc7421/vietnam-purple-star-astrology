@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has_all: [thien_tuong, vu_khuc]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: than, stars: {than: ['thien_tuong:M', vu_khuc, linh_tinh], dan: [kinh_duong]}}
 - {expect: false, at: than, stars: {than: ['thien_tuong:M', vu_khuc, linh_tinh]}, note: chỉ một sát tinh}

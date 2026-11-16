@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: vu_khuc
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', dia_kiep], mui: [dia_khong]}}
 - {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', dia_kiep]}, note: thiếu Địa Không}

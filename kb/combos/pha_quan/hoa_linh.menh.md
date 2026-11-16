@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [hoa_tinh, linh_tinh]
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: dan, stars: {dan: ['pha_quan:H', linh_tinh], tuat: [hoa_tinh]}}
 - {expect: true, at: ty, stars: {ty: ['pha_quan:M', hoa_tinh, linh_tinh]}}

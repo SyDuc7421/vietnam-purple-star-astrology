@@ -5,25 +5,25 @@ scope: menh
 when:
   all:
   - branch_in: [dan, than]
-  - tam_phuong_has_all: [thien_phu, thien_tuong]
+  - trine_has_all: [thien_phu, thien_tuong]
   # Phủ, Tướng phải ở hai cung tam hợp (Tài, Quan), không đóng tại Mệnh hay Thiên Di
   - not:
       palace_has_any: [thien_phu, thien_tuong]
   - not:
-      doi_cung_has_any: [thien_phu, thien_tuong]
+      opposite_has_any: [thien_phu, thien_tuong]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.phu_tuong_trieu_vien.gap_sat
 - if:
-    tam_phuong_has_any: [hoa_ky]
-  effect: giam
+    trine_has_any: [hoa_ky]
+  effect: lower
   note_key: pattern.phu_tuong_trieu_vien.gap_ky
-- if: {tuan_triet: any}
-  effect: giam
+- if: {void: any}
+  effect: lower
   note_key: pattern.phu_tuong_trieu_vien.gap_tuan_triet
 evidence: [trine]
 status: draft
@@ -41,7 +41,7 @@ tests:
   stars:
     ngo: [thien_phu, hoa_ky]
     tuat: [thien_tuong]
-  effects: [giam]
+  effects: [lower]
   note: gặp Hóa Kỵ
 - expect: false
   menh: ty

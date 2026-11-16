@@ -7,7 +7,7 @@ scope: dien_trach
 when:
   all:
   - palace_has: thien_phu
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M']}, tuan: [tuat, hoi, ty]}
 - {expect: false, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M']}, triet: [dan, mao], note: Triệt ở cung khác}

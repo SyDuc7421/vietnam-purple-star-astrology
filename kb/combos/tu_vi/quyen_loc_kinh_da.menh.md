@@ -10,10 +10,10 @@ scope: menh
 when:
   all:
   - palace_has: tu_vi
-  - tam_phuong_has_all: [hoa_quyen, hoa_loc]
+  - trine_has_all: [hoa_quyen, hoa_loc]
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['tu_vi:M', hoa_quyen, kinh_duong], tuat: [hoa_loc]}}
 - {expect: true, at: ngo, stars: {ngo: ['tu_vi:M', hoa_loc, hoa_quyen], dan: [kinh_duong], ty: [da_la]}, note: Kình Đà hội ở tam phương}

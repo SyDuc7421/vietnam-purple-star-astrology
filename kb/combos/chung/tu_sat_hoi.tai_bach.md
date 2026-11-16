@@ -11,7 +11,7 @@ when:
   - count_at_least:
       stars: *id001
       min: 2
-      where: tam_phuong
+      where: trine
 tests:
 - {"expect": true, "at": "hoi", "stars": {"hoi": ["hoa_tinh"], "mao": ["linh_tinh"]}}
 - {"expect": false, "at": "hoi", "stars": {"hoi": ["hoa_tinh"]}, "note": "một sát tinh đơn lẻ"}

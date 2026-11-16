@@ -9,9 +9,9 @@ when:
   - palace_has: vu_khuc
   - any:
     - palace_has: tham_lang
-    - doi_cung_has_any: [tham_lang]
-  - tam_phuong_has_any: [hoa_ky]
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
+    - opposite_has_any: [tham_lang]
+  - trine_has_any: [hoa_ky]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
 - {expect: true, at: mui, stars: {mui: ['vu_khuc:M', 'tham_lang:M', hoa_ky], mao: [dia_kiep]}}
 - {expect: false, at: mui, stars: {mui: ['vu_khuc:M', 'tham_lang:M'], mao: [dia_kiep]}, note: thiếu Hóa Kỵ}

@@ -16,7 +16,7 @@ when:
     - count_at_least:
         stars: *id001
         min: 2
-        where: tam_phuong
+        where: trine
 tests:
 - {"expect": true, "at": "hoi", "stars": {"hoi": ["thai_duong:H", "da_la"]}}
 - {"expect": false, "at": "hoi", "stars": {"hoi": ["thai_duong:H"]}}

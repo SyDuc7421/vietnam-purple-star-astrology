@@ -11,13 +11,13 @@ when:
   - palace_has: thien_phu
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
     - all:
       - palace_has_any: [hoa_tinh, linh_tinh]
-      - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+      - trine_has_all: [hoa_tinh, linh_tinh]
     - all:
       - palace_has_any: [dia_khong, dia_kiep]
-      - tam_phuong_has_all: [dia_khong, dia_kiep]
+      - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M', da_la]}}
 - {expect: true, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M', hoa_tinh], than: [linh_tinh]}, note: Linh Tinh ở tam hợp}

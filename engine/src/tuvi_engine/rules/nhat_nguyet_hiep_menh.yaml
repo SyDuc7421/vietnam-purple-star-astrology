@@ -4,21 +4,21 @@ definition: >-
   Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
 when:
-  giap: [thai_duong, thai_am]
+  flank: [thai_duong, thai_am]
 modifiers:
 - if:
     palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
-  effect: tang
+  effect: raise
   note_key: pattern.nhat_nguyet_hiep_menh.gap_cat
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.nhat_nguyet_hiep_menh.gap_sat
 - if:
-    tuan_triet: any
-  effect: giam
+    void: any
+  effect: lower
   note_key: pattern.nhat_nguyet_hiep_menh.gap_tuan_triet
 status: draft
 review: {by: null, at: null, notes: null}
@@ -34,14 +34,14 @@ tests:
     ty: [thai_duong]
     dan: [thai_am]
   tuan: [ty, suu]
-  effects: [giam]
+  effects: [lower]
 - expect: true
   menh: suu
   stars:
     suu: [van_xuong]
     ty: [thai_duong]
     dan: [thai_am]
-  effects: [tang]
+  effects: [raise]
 - expect: false
   menh: suu
   stars:

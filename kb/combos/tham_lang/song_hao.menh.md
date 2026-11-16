@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_all: [dai_hao, tieu_hao]
+  - trine_has_all: [dai_hao, tieu_hao]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['tham_lang:V', 'dai_hao:H'], ty: ['tieu_hao:H']}}
 - {expect: false, at: ngo, stars: {ngo: ['dai_hao:H'], ty: ['tham_lang:V', 'tieu_hao:H']}, note: Tham Lang ở đối cung, không thủ Mệnh}

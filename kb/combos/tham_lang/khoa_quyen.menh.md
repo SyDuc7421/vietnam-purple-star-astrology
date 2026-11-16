@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [hoa_khoa, hoa_quyen]
-  - tam_phuong_has_all: [hoa_khoa, hoa_quyen]
+  - trine_has_all: [hoa_khoa, hoa_quyen]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['tham_lang:V', hoa_quyen], tuat: [hoa_khoa]}}
 - {expect: false, at: ngo, stars: {ngo: ['tham_lang:V', hoa_quyen]}, note: thiếu Hóa Khoa}

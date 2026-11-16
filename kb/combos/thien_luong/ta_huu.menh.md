@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: thien_luong
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thien_luong:M', 'thien_co:B', ta_phu], tuat: [huu_bat]}}
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M'], dan: [ta_phu], ty: [huu_bat]}, note: Tả Hữu cùng chiếu về}

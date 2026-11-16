@@ -11,7 +11,7 @@ when:
   - palace_has: pha_quan
   - brightness_in: {star: pha_quan, levels: [H]}
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: mao, stars: {mao: ['pha_quan:H', 'liem_trinh:H', hoa_ky], hoi: [thien_hinh]}}
 - {expect: false, at: tuat, stars: {tuat: ['pha_quan:V', hoa_ky], ngo: [thien_hinh]}, note: Phá Quân không hãm}

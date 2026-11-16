@@ -15,28 +15,28 @@ modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.nhat_xuat_phu_tang.gap_sat
 - if:
-    tam_phuong_has_any: [van_xuong, van_khuc]
-  effect: tang
+    trine_has_any: [van_xuong, van_khuc]
+  effect: raise
   note_key: pattern.nhat_xuat_phu_tang.gap_xuong_khuc
 - if:
-    tam_phuong_has_any: [thien_khoi, thien_viet]
-  effect: tang
+    trine_has_any: [thien_khoi, thien_viet]
+  effect: raise
   note_key: pattern.nhat_xuat_phu_tang.gap_khoi_viet
 - if:
-    tam_phuong_has_any: [ta_phu, huu_bat]
-  effect: tang
+    trine_has_any: [ta_phu, huu_bat]
+  effect: raise
   note_key: pattern.nhat_xuat_phu_tang.gap_ta_huu
 - if:
-    tam_phuong_has_any: [loc_ton]
-  effect: tang
+    trine_has_any: [loc_ton]
+  effect: raise
   note_key: pattern.nhat_xuat_phu_tang.gap_loc_ton
 - if:
-    dong_cung: {star: thai_duong, with_any: [hoa_ky]}
-  effect: giam
+    same_palace: {star: thai_duong, with_any: [hoa_ky]}
+  effect: lower
   note_key: pattern.nhat_xuat_phu_tang.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
@@ -65,7 +65,7 @@ tests:
   stars:
     mao: ['thai_duong:V']
     mui: [van_khuc]
-  effects: [tang]
+  effects: [raise]
   note: Văn Khúc hội chiếu
 - expect: true
   menh: mao
@@ -79,7 +79,7 @@ tests:
   stars:
     mao: ['thai_duong:V', thien_khoi]
     hoi: [thien_viet]
-  effects: [tang]
+  effects: [raise]
   note: Khôi Việt hội
 - expect: true
   menh: mao
@@ -92,7 +92,7 @@ tests:
   menh: mao
   stars:
     mao: ['thai_duong:V', ta_phu]
-  effects: [tang]
+  effects: [raise]
   note: Tả Phụ đồng cung
 - expect: true
   menh: mao
@@ -106,7 +106,7 @@ tests:
   stars:
     mao: ['thai_duong:V']
     dau: [loc_ton]
-  effects: [tang]
+  effects: [raise]
   note: Lộc Tồn hội chiếu
 - expect: true
   menh: mao
@@ -119,7 +119,7 @@ tests:
   menh: mao
   stars:
     mao: ['thai_duong:V', hoa_ky]
-  effects: [giam]
+  effects: [lower]
   note: Hóa Kỵ đồng cung Thái Dương
 - expect: true
   menh: mao

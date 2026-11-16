@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has: vu_khuc
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: ngo, tuan: [ngo, mui], stars: {ngo: ['vu_khuc:V', 'thien_phu:M']}}
 - {expect: true, at: ngo, triet: [ti, ngo], stars: {ngo: ['vu_khuc:V', 'thien_phu:M']}}

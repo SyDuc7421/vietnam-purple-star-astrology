@@ -9,8 +9,8 @@ when:
   - palace_has: vu_khuc
   - brightness_in: {star: vu_khuc, levels: [M, V]}
   - palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc]
-  - tam_phuong_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_any: [van_xuong, van_khuc]
+  - trine_has_any: [ta_phu, huu_bat]
+  - trine_has_any: [van_xuong, van_khuc]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M', ta_phu], ngo: [van_khuc]}}
 - {expect: false, at: tuat, stars: {tuat: ['vu_khuc:M', ta_phu], thin: [huu_bat]}, note: thiếu Văn Xương, Văn Khúc}

@@ -6,22 +6,22 @@ scope: menh
 when:
   all:
   - palace_has: thien_ma
-  - giap: [vu_khuc, hoa_loc]
+  - flank: [vu_khuc, hoa_loc]
 modifiers:
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
-  effect: giam
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
   note_key: pattern.tai_loc_hiep_ma.gap_sat
-- if: {tuan_triet_on: thien_ma}
-  effect: giam
+- if: {void_on: thien_ma}
+  effect: lower
   note_key: pattern.tai_loc_hiep_ma.ma_khong_vong
-- if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
-  effect: giam
+- if: {same_palace: {star: thien_ma, with_any: [da_la]}}
+  effect: lower
   note_key: pattern.tai_loc_hiep_ma.gap_da_la
-- if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
-  effect: tang
+- if: {trine_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
+  effect: raise
   note_key: pattern.tai_loc_hiep_ma.gap_tu_phu_xuong_khuc
 status: draft
 review: {by: null, at: null, notes: null}
@@ -52,7 +52,7 @@ tests:
     ty: [vu_khuc]
     tuat: [hoa_loc]
   triet: [hoi, tuat]
-  effects: [giam]
+  effects: [lower]
   note: Mã gặp Triệt (Mã lạc Không Vong)
 - expect: true
   menh: hoi
@@ -60,7 +60,7 @@ tests:
     hoi: [thien_ma, da_la]
     ty: [vu_khuc]
     tuat: [hoa_loc]
-  effects: [giam]
+  effects: [lower]
   note: Mã đồng cung Đà La
 - expect: true
   menh: hoi
@@ -78,7 +78,7 @@ tests:
     ty: [vu_khuc]
     tuat: [hoa_loc]
     mui: [tu_vi]
-  effects: [tang]
+  effects: [raise]
   note: Tử Vi hội về Mệnh
 - expect: true
   menh: hoi

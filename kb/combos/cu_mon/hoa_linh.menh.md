@@ -9,10 +9,10 @@ scope: menh
 when:
   all:
   - palace_has: cu_mon
-  - tam_phuong_has_all: [hoa_tinh, linh_tinh]
+  - trine_has_all: [hoa_tinh, linh_tinh]
   - any:
-    - tam_phuong_has_any: [bach_ho]
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+    - trine_has_any: [bach_ho]
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V'], ngo: [hoa_tinh, linh_tinh], than: [bach_ho]}}
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V', linh_tinh], ngo: [hoa_tinh, kinh_duong], thin: [da_la]}, note: sát tinh tụ thay cho Bạch Hổ}

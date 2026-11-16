@@ -13,7 +13,7 @@ when:
   - brightness_in: {star: thien_co, levels: [H]}
   - any:
     - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: mui, stars: {mui: ['thien_co:H', kinh_duong]}}
 - {expect: true, at: suu, stars: {suu: ['thien_co:H'], ti: [hoa_tinh], mui: [linh_tinh]}, note: hai sát tinh chiếu về}

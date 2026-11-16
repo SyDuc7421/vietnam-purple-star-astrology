@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: [tu_vi, that_sat]
-  - tam_phuong_has_any: [thien_khong]
+  - trine_has_any: [thien_khong]
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V', thien_khong]}}
 - {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V'], hoi: [thien_khong]}, note: Thiên Không xung chiếu}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: pha_quan
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['pha_quan:M', thien_hinh], tuat: [hoa_ky]}}
 - {expect: false, at: ngo, stars: {ngo: ['pha_quan:M'], ty: [hoa_ky, thien_hinh]}, note: Hình Kỵ đều ở ngoài cung}

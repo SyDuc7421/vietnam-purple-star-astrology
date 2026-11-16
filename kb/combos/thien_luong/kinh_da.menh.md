@@ -9,7 +9,7 @@ when:
   - palace_has: thien_luong
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M', kinh_duong]}}
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M'], ty: [kinh_duong], tuat: [da_la]}, note: Kình Đà cùng chiếu về}

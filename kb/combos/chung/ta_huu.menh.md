@@ -8,7 +8,7 @@ when:
   all:
   - palace_has_any: [ta_phu, huu_bat]
   - not:
-      tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, hoa_ky]
+      trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, hoa_ky]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["huu_bat"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["huu_bat", "kinh_duong"]}}

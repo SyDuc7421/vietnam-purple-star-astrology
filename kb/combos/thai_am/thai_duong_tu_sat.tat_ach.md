@@ -7,7 +7,7 @@ scope: tat_ach
 when:
   all:
   - palace_has_all: [thai_am, thai_duong]
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: suu, stars: {suu: ['thai_am:V', 'thai_duong:H', 'da_la:D']}}
 - {expect: true, at: mui, stars: {mui: ['thai_am:D', 'thai_duong:D'], hoi: ['hoa_tinh:H']}}

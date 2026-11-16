@@ -9,7 +9,7 @@ scope: tat_ach
 when:
   all:
   - palace_has: [thai_duong, hoa_ky]
-  - not: {tam_phuong_has_any: [thien_hinh]}
+  - not: {trine_has_any: [thien_hinh]}
 tests:
 - {expect: true, at: ty, stars: {ty: ['thai_duong:H', 'hoa_ky:M']}}
 - {expect: false, at: ty, stars: {ty: ['thai_duong:H', 'hoa_ky:M'], than: [thien_hinh]}, note: có Thiên Hình thì thuộc tổ hợp hinh_ky}

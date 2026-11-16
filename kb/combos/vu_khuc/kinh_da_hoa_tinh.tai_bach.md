@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: vu_khuc
   - palace_has_any: [kinh_duong, da_la]
-  - tam_phuong_has_any: [hoa_tinh]
+  - trine_has_any: [hoa_tinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M', da_la], ngo: [hoa_tinh]}}
 - {expect: false, at: tuat, stars: {tuat: ['vu_khuc:M', da_la]}, note: thiếu Hỏa Tinh}

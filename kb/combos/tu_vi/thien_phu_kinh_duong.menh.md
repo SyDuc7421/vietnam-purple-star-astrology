@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: tu_vi
-  - tam_phuong_has_all: [thien_phu, kinh_duong]
+  - trine_has_all: [thien_phu, kinh_duong]
 tests:
 - {expect: true, at: dan, stars: {dan: ['tu_vi:M', 'thien_phu:M', kinh_duong]}}
 - {expect: true, at: ty, stars: {ty: ['tu_vi:V'], thin: ['thien_phu:V'], ngo: [kinh_duong]}, note: Thiên Phủ ở tam hợp, Kình Dương xung chiếu}

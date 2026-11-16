@@ -11,7 +11,7 @@ when:
   - palace_has: thai_am
   - brightness_in: {star: thai_am, levels: [H]}
   - palace_has_any: [thien_hinh, thien_dieu]
-  - tam_phuong_has_all: [thien_hinh, thien_dieu]
+  - trine_has_all: [thien_hinh, thien_dieu]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thai_am:H', 'thien_dieu:H'], ty: [thien_hinh]}}
 - {expect: false, at: thin, stars: {thin: ['thai_am:H', 'thien_dieu:H']}, note: thiếu Thiên Hình}

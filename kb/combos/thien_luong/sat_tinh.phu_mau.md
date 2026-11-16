@@ -11,7 +11,7 @@ when:
   - palace_has: thien_luong
   - brightness_in: {star: thien_luong, levels: [H]}
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]
-  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: tam_phuong}
+  - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
 tests:
 - {expect: true, at: ti, stars: {ti: ['thien_luong:H', da_la], hoi: [linh_tinh]}}
 - {expect: false, at: ti, stars: {ti: ['thien_luong:H', da_la]}, note: chỉ một sát tinh}

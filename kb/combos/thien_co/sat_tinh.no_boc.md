@@ -9,7 +9,7 @@ when:
   - palace_has: thien_co
   - any:
     - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
-    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
+    - count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
 tests:
 - {expect: true, at: hoi, stars: {hoi: ['thien_co:B', da_la]}}
 - {expect: true, at: hoi, stars: {hoi: ['thien_co:B'], mao: [dia_kiep], ti: [hoa_tinh]}, note: hai sát tinh chiếu về}

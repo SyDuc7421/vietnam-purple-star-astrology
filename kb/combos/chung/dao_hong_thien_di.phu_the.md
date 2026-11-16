@@ -6,8 +6,8 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 scope: phu_the
 when:
   all:
-  - o_cung:
-      cung: thien_di
+  - in_palace:
+      palace: thien_di
       when:
         palace_has_any: [dao_hoa, hong_loan]
 tests:

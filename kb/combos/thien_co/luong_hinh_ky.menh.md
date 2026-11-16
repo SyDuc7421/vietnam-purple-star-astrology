@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: [thien_co, thien_luong]
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thien_co:B', 'thien_luong:M', thien_hinh], tuat: [hoa_ky]}}
 - {expect: false, at: thin, stars: {thin: ['thien_co:B', 'thien_luong:M', thien_hinh]}, note: thiếu Hóa Kỵ}

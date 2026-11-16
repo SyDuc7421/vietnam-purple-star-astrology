@@ -2,28 +2,28 @@ id: hoa_ky_thu_menh
 name_key: pattern.hoa_ky_thu_menh
 definition: >-
   Hóa Kỵ thủ Mệnh. Kỵ nhập miếu lại thành hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.49);
-  modifier `tang` ở đây nghĩa là bớt xấu.
+  modifier `raise` ở đây nghĩa là bớt xấu.
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
 - if:
     brightness_in: {star: hoa_ky, levels: [M, V, D]}
-  effect: tang
+  effect: raise
   note_key: pattern.hoa_ky_thu_menh.dac_dia
-- if: {tuan_triet: any}
-  effect: tang
+- if: {void: any}
+  effect: raise
   note_key: pattern.hoa_ky_thu_menh.gap_tuan_triet
 - if:
-    count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 4, where: tam_phuong}
-  effect: giam
+    count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 4, where: trine}
+  effect: lower
   note_key: pattern.hoa_ky_thu_menh.gap_tu_sat
 - if:
-    tam_phuong_has_any: [hoa_quyen]
-  effect: tang
+    trine_has_any: [hoa_quyen]
+  effect: raise
   note_key: pattern.hoa_ky_thu_menh.gap_quyen
 - if:
-    giap: [kinh_duong, da_la]
-  effect: giam
+    flank: [kinh_duong, da_la]
+  effect: lower
   note_key: pattern.hoa_ky_thu_menh.kinh_da_giap
 status: draft
 review: {by: null, at: null, notes: null}
@@ -38,7 +38,7 @@ tests:
   stars:
     ty: [hoa_ky]
   tuan: [ty, suu]
-  effects: [tang]
+  effects: [raise]
   note: gặp Tuần giảm xấu
 - expect: false
   menh: ty
@@ -51,7 +51,7 @@ tests:
     thin: [kinh_duong]
     than: [da_la]
     ngo: [hoa_tinh]
-  effects: [giam]
+  effects: [lower]
   note: đủ Kình Đà Hỏa Linh
 - expect: true
   menh: ty
@@ -66,7 +66,7 @@ tests:
   stars:
     ty: [hoa_ky]
     ngo: [hoa_quyen]
-  effects: [tang]
+  effects: [raise]
   note: Hóa Quyền hội về
 - expect: true
   menh: ty
@@ -81,7 +81,7 @@ tests:
     ty: [hoa_ky]
     hoi: [kinh_duong]
     suu: [da_la]
-  effects: [giam]
+  effects: [lower]
   note: Kình Đà giáp Mệnh có Hóa Kỵ
 - expect: true
   menh: ty

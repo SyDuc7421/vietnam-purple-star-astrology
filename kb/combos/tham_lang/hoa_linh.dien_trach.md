@@ -9,7 +9,7 @@ when:
   - palace_has: tham_lang
   - any:
     - palace_has_any: [hoa_tinh, linh_tinh]
-    - doi_cung_has_any: [hoa_tinh, linh_tinh]
+    - opposite_has_any: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: suu, stars: {suu: ['tham_lang:M', 'vu_khuc:M', 'hoa_tinh:B']}}
 - {expect: false, at: suu, stars: {suu: ['tham_lang:M', 'vu_khuc:M'], ti: ['linh_tinh:D']}, note: Linh Tinh chỉ ở tam hợp}

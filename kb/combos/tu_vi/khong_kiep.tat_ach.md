@@ -10,7 +10,7 @@ when:
   all:
   - palace_has: tu_vi
   - palace_has_any: [dia_khong, dia_kiep]
-  - tam_phuong_has_all: [dia_khong, dia_kiep]
+  - trine_has_all: [dia_khong, dia_kiep]
 tests:
 - {expect: true, at: dan, stars: {dan: ['tu_vi:M', 'thien_phu:M', dia_kiep], than: [dia_khong]}}
 - {expect: false, at: dan, stars: {dan: ['tu_vi:M', 'thien_phu:M'], than: [dia_khong, dia_kiep]}, note: Không Kiếp đều ở ngoài cung}

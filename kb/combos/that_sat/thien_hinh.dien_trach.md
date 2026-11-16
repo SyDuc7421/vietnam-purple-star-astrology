@@ -7,7 +7,7 @@ scope: dien_trach
 when:
   all:
   - palace_has: that_sat
-  - tam_phuong_has_any: [thien_hinh]
+  - trine_has_any: [thien_hinh]
 tests:
 - {expect: true, at: than, stars: {than: ['that_sat:M', thien_hinh]}}
 - {expect: true, at: suu, stars: {suu: ['that_sat:D', liem_trinh], dau: [thien_hinh]}}

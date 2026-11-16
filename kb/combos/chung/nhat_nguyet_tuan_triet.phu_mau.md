@@ -8,7 +8,7 @@ scope: phu_mau
 when:
   all:
   - palace_has_any: [thai_duong, thai_am]
-  - {tuan_triet: any}
+  - {void: any}
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["thai_am"]}, "tuan": ["ty"]}
 - {"expect": false, "at": "ty", "stars": {"ty": ["thai_am"]}}

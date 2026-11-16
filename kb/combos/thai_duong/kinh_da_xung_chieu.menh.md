@@ -8,7 +8,7 @@ when:
   all:
   - branch_in: [ty]
   - palace_has: thai_duong
-  - tam_phuong_has_all: [kinh_duong, da_la]
+  - trine_has_all: [kinh_duong, da_la]
 tests:
 - {expect: true, at: ty, stars: {ty: ['thai_duong:H'], ngo: ['kinh_duong:H'], thin: ['da_la:D']}}
 - {expect: false, at: ty, stars: {ty: ['thai_duong:H'], ngo: ['kinh_duong:H']}, note: thiếu Đà La}

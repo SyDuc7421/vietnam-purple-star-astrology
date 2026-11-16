@@ -10,10 +10,10 @@ scope: menh
 when:
   all:
   - palace_has: tu_vi
-  - tam_phuong_has_any: [pha_quan]
+  - trine_has_any: [pha_quan]
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
 tests:
 - {expect: true, at: suu, stars: {suu: ['tu_vi:V', 'pha_quan:V', kinh_duong]}}
 - {expect: false, at: suu, stars: {suu: ['tu_vi:V', 'pha_quan:V'], mao: [kinh_duong]}, note: Kình Dương ở ngoài tam phương}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_tuong
   - palace_has_any: [ta_phu, huu_bat]
-  - tam_phuong_has_all: [ta_phu, huu_bat]
+  - trine_has_all: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: dan, stars: {dan: ['thien_tuong:M', vu_khuc, ta_phu], ngo: [huu_bat]}}
 - {expect: false, at: dan, stars: {dan: ['thien_tuong:M', vu_khuc], ngo: [ta_phu, huu_bat]}, note: Tả Hữu đều ở ngoài cung}

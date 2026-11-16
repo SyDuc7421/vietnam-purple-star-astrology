@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: thien_dong
   - palace_has_any: [da_la, hoa_ky]
-  - tam_phuong_has_all: [da_la, hoa_ky]
+  - trine_has_all: [da_la, hoa_ky]
 tests:
 - {expect: true, at: mao, stars: {mao: ['thien_dong:D', hoa_ky], dau: [da_la]}}
 - {expect: false, at: mao, stars: {mao: ['thien_dong:D', hoa_ky]}, note: thiếu Đà La}

@@ -10,8 +10,8 @@ scope: menh
 when:
   all:
   - palace_has: cu_mon
-  - tam_phuong_has_any: [kinh_duong]
-  - tam_phuong_has_any: [hoa_tinh, linh_tinh]
+  - trine_has_any: [kinh_duong]
+  - trine_has_any: [hoa_tinh, linh_tinh]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['cu_mon:V', kinh_duong], tuat: [hoa_tinh]}}
 - {expect: true, at: thin, stars: {thin: ['cu_mon:H', linh_tinh], tuat: [kinh_duong]}}

@@ -39,8 +39,8 @@ function CachCucList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium">{cachLabel(m.rule_id)}</span>
             {m.effects.map((e) => (
-              <Badge key={e.note_key} variant={e.effect === "tang" ? "secondary" : "outline"}>
-                {e.effect === "tang" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
+              <Badge key={e.note_key} variant={e.effect === "raise" ? "secondary" : "outline"}>
+                {e.effect === "raise" ? "▲" : "▼"} {cachNoteLabel(e.note_key)}
               </Badge>
             ))}
             {m.status === "draft" && <span className="text-caption text-ink-soft">(định nghĩa nháp)</span>}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: tham_lang
   - palace_has_any: [hoa_ky, thien_hinh]
-  - tam_phuong_has_all: [hoa_ky, thien_hinh]
+  - trine_has_all: [hoa_ky, thien_hinh]
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['tham_lang:V', 'thien_hinh:M'], thin: [hoa_ky]}}
 - {expect: false, at: tuat, stars: {tuat: ['tham_lang:V'], thin: [hoa_ky, thien_hinh]}, note: Hình Kỵ đều ở ngoài cung}

@@ -7,7 +7,7 @@ scope: tai_bach
 when:
   all:
   - palace_has_all: [vu_khuc, kiep_sat]
-  - tam_phuong_has_any: [kinh_duong]
+  - trine_has_any: [kinh_duong]
 tests:
 - {expect: true, at: than, stars: {than: ['vu_khuc:V', 'thien_tuong:M', kiep_sat], ty: [kinh_duong]}}
 - {expect: false, at: than, stars: {than: ['vu_khuc:V', 'thien_tuong:M', kiep_sat]}, note: thiếu Kình Dương}

@@ -9,7 +9,7 @@ scope: phu_mau
 when:
   all:
   - palace_has: that_sat
-  - tam_phuong_has_any: [thien_hinh]
+  - trine_has_any: [thien_hinh]
 tests:
 - {expect: true, at: mao, stars: {mao: ['that_sat:H', vu_khuc], dau: [thien_hinh]}}
 - {expect: true, at: dan, stars: {dan: ['that_sat:M', thien_hinh]}}

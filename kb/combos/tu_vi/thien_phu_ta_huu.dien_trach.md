@@ -7,7 +7,7 @@ scope: dien_trach
 when:
   all:
   - palace_has: [tu_vi, thien_phu]
-  - tam_phuong_has_any: [ta_phu, huu_bat]
+  - trine_has_any: [ta_phu, huu_bat]
 tests:
 - {expect: true, at: dan, stars: {dan: ['tu_vi:M', 'thien_phu:M', huu_bat]}}
 - {expect: true, at: dan, stars: {dan: ['tu_vi:M', 'thien_phu:M'], ngo: [ta_phu]}, note: Tả Phù ở tam hợp}

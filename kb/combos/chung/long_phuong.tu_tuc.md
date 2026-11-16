@@ -7,7 +7,7 @@ scope: tu_tuc
 when:
   all:
   - palace_has_any: [long_tri, phuong_cac]
-  - tam_phuong_has_all: [long_tri, phuong_cac]
+  - trine_has_all: [long_tri, phuong_cac]
 tests:
 - {"expect": true, "at": "ty", "stars": {"ty": ["long_tri"], "thin": ["phuong_cac"]}}
 - {"expect": false, "at": "ty", "stars": {"ty": ["long_tri"]}}

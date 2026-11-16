@@ -4,23 +4,23 @@ definition: Lộc Tồn thủ Mệnh.
 scope: menh
 when: {palace_has: loc_ton}
 modifiers:
-- if: {tuan_triet: any}
-  effect: giam
+- if: {void: any}
+  effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_tuan_triet
-- if: {tam_phuong_has_any: [van_xuong, van_khuc]}
-  effect: tang
+- if: {trine_has_any: [van_xuong, van_khuc]}
+  effect: raise
   note_key: pattern.loc_ton_thu_menh.gap_xuong_khuc
 - if: {palace_has: hoa_loc}
-  effect: tang
+  effect: raise
   note_key: pattern.loc_ton_thu_menh.gap_hoa_loc
-- if: {tam_phuong_has_any: [hoa_tinh]}
-  effect: giam
+- if: {trine_has_any: [hoa_tinh]}
+  effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_hoa_tinh
-- if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
-  effect: giam
+- if: {trine_has_any: [dia_khong, dia_kiep]}
+  effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_khong_kiep
-- if: {all: [{tam_phuong_has_any: [thien_co]}, {tam_phuong_has_any: [dia_khong, dia_kiep]}, {tam_phuong_has_any: [hoa_ky]}]}
-  effect: giam
+- if: {all: [{trine_has_any: [thien_co]}, {trine_has_any: [dia_khong, dia_kiep]}, {trine_has_any: [hoa_ky]}]}
+  effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_co_khong_kiep_ky
 status: draft
 review: {by: null, at: null, notes: null}
@@ -35,7 +35,7 @@ tests:
   stars:
     dan: [loc_ton]
   triet: [dan, mao]
-  effects: [giam]
+  effects: [lower]
   note: Lộc gặp Triệt
 - expect: false
   menh: dan
@@ -46,7 +46,7 @@ tests:
   stars:
     dan: [loc_ton]
     ngo: [van_xuong]
-  effects: [tang]
+  effects: [raise]
   note: Văn Xương hội về Mệnh
 - expect: true
   menh: dan
@@ -59,7 +59,7 @@ tests:
   menh: dan
   stars:
     dan: [loc_ton, hoa_loc]
-  effects: [tang]
+  effects: [raise]
   note: Hóa Lộc đồng cung (song lộc)
 - expect: true
   menh: dan
@@ -73,7 +73,7 @@ tests:
   stars:
     dan: [loc_ton]
     ngo: [hoa_tinh]
-  effects: [giam]
+  effects: [lower]
   note: Hỏa Tinh hội về Mệnh
 - expect: true
   menh: dan
@@ -87,7 +87,7 @@ tests:
   stars:
     dan: [loc_ton]
     than: [dia_kiep]
-  effects: [giam]
+  effects: [lower]
   note: Địa Kiếp hội về Mệnh
 - expect: true
   menh: dan
@@ -103,7 +103,7 @@ tests:
     ngo: [thien_co]
     than: [dia_khong]
     tuat: [hoa_ky]
-  effects: [giam, giam]
+  effects: [lower, lower]
   note: Thiên Cơ, Địa Không, Hóa Kỵ cùng hội, thêm tổ hợp Cơ Không Kiếp Kỵ
 - expect: true
   menh: dan
@@ -111,5 +111,5 @@ tests:
     dan: [loc_ton]
     ngo: [thien_co]
     than: [dia_khong]
-  effects: [giam]
+  effects: [lower]
   note: Thiên Cơ, Địa Không nhưng thiếu Hóa Kỵ, chỉ tính Địa Không

@@ -7,9 +7,9 @@ scope: menh
 when:
   all:
   - palace_has: thien_luong
-  - tam_phuong_has_any: [thien_co]
-  - tam_phuong_has_any: [dai_hao, tieu_hao]
-  - tam_phuong_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
+  - trine_has_any: [thien_co]
+  - trine_has_any: [dai_hao, tieu_hao]
+  - trine_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
 - {expect: true, at: thin, stars: {thin: ['thien_luong:M', 'thien_co:B', dai_hao], tuat: [tieu_hao, dia_kiep]}}
 - {expect: true, at: ty, stars: {ty: ['thien_luong:V', tieu_hao], than: ['thien_co:V'], ngo: [dai_hao], thin: [linh_tinh]}}

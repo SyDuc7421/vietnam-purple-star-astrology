@@ -12,7 +12,7 @@ when:
   - palace_has: cu_mon
   - any:
     - palace_has_any: [kinh_duong, da_la]
-    - tam_phuong_has_all: [kinh_duong, da_la]
+    - trine_has_all: [kinh_duong, da_la]
 tests:
 - {expect: true, at: ty, stars: {ty: ['cu_mon:V'], ngo: [kinh_duong], thin: [da_la]}}
 - {expect: true, at: tuat, stars: {tuat: ['cu_mon:H'], ngo: [kinh_duong], thin: [da_la]}, note: cả hai ở ngoài cung}

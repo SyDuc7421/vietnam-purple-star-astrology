@@ -7,7 +7,7 @@ scope: menh
 when:
   all:
   - palace_has: thien_luong
-  - tam_phuong_has_any: [tau_thu]
+  - trine_has_any: [tau_thu]
 tests:
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M', tau_thu]}}
 - {expect: true, at: ngo, stars: {ngo: ['thien_luong:M'], ty: [tau_thu]}, note: Tấu Thư xung chiếu}

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has: liem_trinh
   - brightness_in: {star: liem_trinh, levels: [M, V, D]}
-  - tam_phuong_has_any: [loc_ton]
+  - trine_has_any: [loc_ton]
 tests:
 - {expect: true, at: than, stars: {than: ['liem_trinh:V', loc_ton]}}
 - {expect: true, at: suu, stars: {suu: ['liem_trinh:D', that_sat], dau: [loc_ton]}}

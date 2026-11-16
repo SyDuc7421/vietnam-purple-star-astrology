@@ -9,7 +9,7 @@ scope: menh
 when:
   all:
   - palace_has: thien_tuong
-  - tuan_triet: any
+  - void: any
 tests:
 - {expect: true, at: ti, triet: [ti], stars: {ti: ['thien_tuong:D']}}
 - {expect: true, at: ngo, tuan: [ngo], stars: {ngo: ['thien_tuong:V', liem_trinh]}}
