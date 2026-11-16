@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcwIcon, SparklesIcon } from "lucide-react";
+import { MessageCircleQuestionIcon, RotateCcwIcon, ScrollTextIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { DrumLoader } from "@/components/ornaments/drum-watermark";
@@ -43,7 +43,7 @@ export function InterpretationBlock({
   if (state.status === "idle") {
     return startLabel ? (
       <Button variant="outline" className="w-full" onClick={start}>
-        <SparklesIcon />
+        <ScrollTextIcon />
         {startLabel}
       </Button>
     ) : null;
@@ -155,7 +155,7 @@ export function ChartInterpretation({
       <h2 className="font-serif text-h2 font-bold">Luận giải</h2>
       {!started ? (
         <Button className="w-full sm:w-auto" onClick={() => setStarted(true)}>
-          <SparklesIcon />
+          <ScrollTextIcon />
           Luận giải tổng quan
         </Button>
       ) : (
@@ -223,7 +223,7 @@ export function ChartInterpretation({
                     onChange={(e) => setDraft(e.target.value)}
                   />
                   <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={!draft.trim()}>
-                    <SparklesIcon />
+                    <MessageCircleQuestionIcon />
                     Hỏi
                   </Button>
                   {question && (
