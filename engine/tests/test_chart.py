@@ -13,7 +13,7 @@ def where(c, sid, luu=False):
     return sorted(p["branch"] for p in c["palaces"] for s in p["stars"] if s["id"] == sid and bool(s.get("luu")) == luu)
 
 
-def test_cau_truc_12_cung():
+def test_twelve_palace_structure():
     c = chart()
     assert [p["branch"] for p in c["palaces"]] == BRANCHES
     assert sorted(p["name"] for p in c["palaces"]) == sorted(
@@ -26,14 +26,14 @@ def test_cau_truc_12_cung():
     assert c["meta"]["engine_version"]
 
 
-def test_p5_nghich_ly_khi_am_duong_nam_khac_cung_menh():
+def test_p5_discordant_when_year_yin_yang_differs_life_palace():
     # Giáp (dương) năm, giờ Dậu → Mệnh ở Mùi (âm)
     c = chart(hour=9)
     assert c["thien_ban"]["cung_menh"] == "mui"
     assert c["thien_ban"]["thuan_nghich"] == "nghich_ly"
 
 
-def test_p8_sao_luu_theo_nam_xem():
+def test_p8_flowing_stars_by_view_year():
     c = chart(view_year=2027)  # Đinh Mùi
     assert where(c, "thai_tue", luu=True) == ["mui"]
     assert where(c, "loc_ton", luu=True) == ["ngo"]
@@ -46,7 +46,7 @@ def test_p8_sao_luu_theo_nam_xem():
     assert where(c, "thien_hu", luu=True) == ["suu"]
 
 
-def test_tu_hoa_ghi_sao_di_kem():
+def test_transformations_note_companion_star():
     c = chart()  # Giáp: Lộc Liêm Trinh, Quyền Phá Quân, Khoa Vũ Khúc, Kỵ Thái Dương
     hoa = {s["id"]: s["hoa_of"] for p in c["palaces"] for s in p["stars"] if "hoa_of" in s}
     assert hoa == {"hoa_loc": "liem_trinh", "hoa_quyen": "pha_quan", "hoa_khoa": "vu_khuc", "hoa_ky": "thai_duong"}
@@ -55,32 +55,32 @@ def test_tu_hoa_ghi_sao_di_kem():
         assert where(c, hid) == where(c, host)
 
 
-def test_ty_muon_doi_can_chi_ngay():
+def test_late_rat_hour_changes_day_stem_branch():
     sớm = build_chart(ChartInput(dob=date(2026, 9, 30), hour=0, gender="male"))
     muộn = build_chart(ChartInput(dob=date(2026, 9, 30), hour=0, gender="male", ty_muon=True))
-    ngay_sau = build_chart(ChartInput(dob=date(2026, 10, 1), hour=0, gender="male"))
-    assert muộn["thien_ban"]["can_chi"]["day"] == ngay_sau["thien_ban"]["can_chi"]["day"]
+    next_day = build_chart(ChartInput(dob=date(2026, 10, 1), hour=0, gender="male"))
+    assert muộn["thien_ban"]["can_chi"]["day"] == next_day["thien_ban"]["can_chi"]["day"]
     assert muộn["thien_ban"]["can_chi"]["day"] != sớm["thien_ban"]["can_chi"]["day"]
     assert muộn["thien_ban"]["solar"] == "2026-09-30"  # vẫn hiển thị ngày như giấy tờ
 
 
-def test_khong_chua_ho_ten():
+def test_no_personal_names():
     assert "name" not in chart()["meta"]["input"]
 
 
-def test_nap_am_id_chuan():
+def test_nayin_ids_canonical():
     # Bính Tý (1996): Giản Hạ Thủy
     assert chart(dob=date(1996, 6, 1))["thien_ban"]["ban_menh"] == "gian_ha_thuy"
     # Giáp Thân / Ất Dậu: Tuyền Trung Thủy
     assert chart(dob=date(2004, 6, 1))["thien_ban"]["ban_menh"] == "tuyen_trung_thuy"
 
 
-def test_than_chu_nam_ty_la_hoa_tinh():
+def test_body_ruler_ty_year_is_hoa_tinh():
     # Tý–Ngọ: Hỏa Tinh (lasotuvi gốc ghi Tý: Linh Tinh)
     assert chart(dob=date(1984, 6, 1))["thien_ban"]["than_chu"] == "hoa_tinh"
 
 
-def test_tu_hoa_canh_nham_ghi_sao_di_kem():
+def test_transformations_canh_nham_note_companion_star():
     def hoa(c):
         return {s["id"]: s["hoa_of"] for p in c["palaces"] for s in p["stars"] if "hoa_of" in s}
 
@@ -89,7 +89,7 @@ def test_tu_hoa_canh_nham_ghi_sao_di_kem():
     assert hoa(chart(dob=date(1992, 9, 9)))["hoa_khoa"] == "ta_phu"
 
 
-def test_e1_ngu_hanh_theo_da_so_nguon():
+def test_e1_element_per_majority_sources():
     # docs/decisions/006 E1: 6 sao theo đa số nguồn khác lasotuvi
     from tuvi_engine.chart import _ELEMENT_OF
     expected = {"bat_toa": "moc", "huu_bat": "thuy", "tam_thai": "thuy", "thien_khong": "hoa",
@@ -104,7 +104,7 @@ def test_e1_ngu_hanh_theo_da_so_nguon():
                 assert s["element"] == expected[s["id"]], s
 
 
-def test_dac_tinh_theo_sach():
+def test_brightness_per_book():
     # docs/decisions/008: các ô trong BRIGHTNESS_BOOK đè bảng lasotuvi
     from tuvi_engine.stars import BRIGHTNESS_BOOK
 

@@ -16,7 +16,7 @@ from lasotuvi.AmDuong import (
     timCuc,
     timThienMa,
 )
-import lasotuvi.Sao as lasotuvi_sao
+import lasotuvi.Sao as lasotuvi_stars
 from lasotuvi.App import lapDiaBan
 from lasotuvi.DiaBan import diaBan
 from lasotuvi.Lich_HND import jdFromDate
@@ -63,8 +63,8 @@ THAN_CHU = ["hoa_tinh", "thien_tuong", "thien_luong", "thien_dong", "van_xuong",
 # id → hành theo bảng lasotuvi (dùng cho sao lưu niên)
 _ELEMENT_OF = {
     STAR_ID[o.saoID]: element_of(STAR_ID[o.saoID], o.saoNguHanh)
-    for o in vars(lasotuvi_sao).values()
-    if isinstance(o, lasotuvi_sao.Sao) and o.saoID in STAR_ID
+    for o in vars(lasotuvi_stars).values()
+    if isinstance(o, lasotuvi_stars.Sao) and o.saoID in STAR_ID
 }
 
 
@@ -76,19 +76,19 @@ def _stem(n: int) -> str:
     return STEMS[(n - 1) % 10]
 
 
-def _polarity(sid: str, sao_loai: int) -> str | None:
+def _polarity(sid: str, star_kind: int) -> str | None:
     if sid in CHINH_TINH:
         return None
-    return POLARITY_OVERRIDE.get(sid, "tot" if sao_loai < 10 else "xau")
+    return POLARITY_OVERRIDE.get(sid, "tot" if star_kind < 10 else "xau")
 
 
-def _palace_stem(can_nam: int, cung: int) -> str:
+def _palace_stem(year_stem: int, cung: int) -> str:
     # Can cung Dần theo can năm (Giáp Kỷ → Bính Dần, …), rồi đếm thuận
-    can_dan = (can_nam * 2 + 1) % 10 or 10
-    return _stem(can_dan + (cung - 3) % 12)
+    dan_stem = (year_stem * 2 + 1) % 10 or 10
+    return _stem(dan_stem + (cung - 3) % 12)
 
 
-def _luu_positions(view_year: int) -> dict[str, int]:
+def _flowing_positions(view_year: int) -> dict[str, int]:
     can = (view_year + 6) % 10 + 1
     chi = (view_year + 8) % 12 + 1
     loc_ton = thienCan[can]["vitriDiaBan"]
@@ -105,8 +105,8 @@ def _luu_positions(view_year: int) -> dict[str, int]:
     }
 
 
-def _ban_menh(chi_nam: int, can_nam: int) -> str:
-    sid = slug(nguHanhNapAm(chi_nam, can_nam, True))
+def _nayin(year_branch: int, year_stem: int) -> str:
+    sid = slug(nguHanhNapAm(year_branch, year_stem, True))
     return NAP_AM_FIX.get(sid, sid)
 
 
@@ -119,16 +119,16 @@ def build_chart(inp: ChartInput) -> dict:
     # Truyền thẳng ngày âm đã đổi theo múi giờ lịch sử (duongLich=False)
     db = lapDiaBan(diaBan, n.lunar_d, n.lunar_m, n.lunar_y, gio, gioi_tinh, False, n.tz)
 
-    can_thang, can_nam, chi_nam = ngayThangNamCanChi(n.lunar_d, n.lunar_m, n.lunar_y, False, n.tz)
-    can_ngay, chi_ngay = canChiNgay(n.solar.day, n.solar.month, n.solar.year, True, n.tz)
-    can_gio = ((jdFromDate(n.solar.day, n.solar.month, n.solar.year) - 1) * 2 % 10 + gio) % 10 or 10
+    month_stem, year_stem, year_branch = ngayThangNamCanChi(n.lunar_d, n.lunar_m, n.lunar_y, False, n.tz)
+    day_stem, day_branch = canChiNgay(n.solar.day, n.solar.month, n.solar.year, True, n.tz)
+    hour_stem = ((jdFromDate(n.solar.day, n.solar.month, n.solar.year) - 1) * 2 % 10 + gio) % 10 or 10
     # P1: chi tháng — tháng Giêng là Dần
-    chi_thang = dichCung(3, n.lunar_m - 1)
+    month_branch = dichCung(3, n.lunar_m - 1)
 
-    am_duong_nam = thienCan[can_nam]["amDuong"]
-    am_duong_menh = 1 if db.cungMenh % 2 == 1 else -1
-    cuc = nguHanh(timCuc(db.cungMenh, can_nam))
-    hoa_of = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TU_HOA[can_nam]))
+    year_yin_yang = thienCan[year_stem]["amDuong"]
+    life_yin_yang = 1 if db.cungMenh % 2 == 1 else -1
+    cuc = nguHanh(timCuc(db.cungMenh, year_stem))
+    hoa_of = dict(zip(("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"), TU_HOA[year_stem]))
 
     palaces = []
     tuan, triet = [], []
@@ -167,7 +167,7 @@ def build_chart(inp: ChartInput) -> dict:
         palaces.append(
             {
                 "branch": b,
-                "stem": _palace_stem(can_nam, cung),
+                "stem": _palace_stem(year_stem, cung),
                 "name": PALACE_NAMES[(cung - db.cungMenh) % 12],
                 "is_than": cell.cungThan,
                 "dai_han": cell.cungDaiHan,
@@ -178,7 +178,7 @@ def build_chart(inp: ChartInput) -> dict:
         )
 
     # P8: sao lưu niên của năm xem
-    for sid, cung in _luu_positions(view_year).items():
+    for sid, cung in _flowing_positions(view_year).items():
         palaces[cung - 1]["stars"].append(
             {
                 "id": sid,
@@ -206,20 +206,20 @@ def build_chart(inp: ChartInput) -> dict:
             "solar": inp.dob.isoformat(),
             "lunar": {"y": n.lunar_y, "m": n.lunar_m, "d": n.lunar_d, "leap": n.leap},
             "can_chi": {
-                "year": f"{_stem(can_nam)}_{_branch(chi_nam)}",
-                "month": f"{_stem(can_thang)}_{_branch(chi_thang)}",
-                "day": f"{_stem(can_ngay)}_{_branch(chi_ngay)}",
-                "hour": f"{_stem(can_gio)}_{_branch(gio)}",
+                "year": f"{_stem(year_stem)}_{_branch(year_branch)}",
+                "month": f"{_stem(month_stem)}_{_branch(month_branch)}",
+                "day": f"{_stem(day_stem)}_{_branch(day_branch)}",
+                "hour": f"{_stem(hour_stem)}_{_branch(gio)}",
             },
-            "am_duong": f"{'duong' if am_duong_nam == 1 else 'am'}_{'nam' if gioi_tinh == 1 else 'nu'}",
-            "ban_menh": _ban_menh(chi_nam, can_nam),
+            "am_duong": f"{'duong' if year_yin_yang == 1 else 'am'}_{'nam' if gioi_tinh == 1 else 'nu'}",
+            "ban_menh": _nayin(year_branch, year_stem),
             "cuc": {"id": CUC_ID[cuc["id"]], "so": cuc["cuc"]},
-            "menh_chu": MENH_CHU[chi_nam - 1],
-            "than_chu": THAN_CHU[chi_nam - 1],
+            "menh_chu": MENH_CHU[year_branch - 1],
+            "than_chu": THAN_CHU[year_branch - 1],
             "cung_menh": _branch(db.cungMenh),
             "cung_than": _branch(db.cungThan),
             # P5: thuận lý khi âm dương năm sinh trùng âm dương cung Mệnh
-            "thuan_nghich": "thuan_ly" if am_duong_nam == am_duong_menh else "nghich_ly",
+            "thuan_nghich": "thuan_ly" if year_yin_yang == life_yin_yang else "nghich_ly",
             "tuan": tuan,
             "triet": triet,
             "view_year": view_year,

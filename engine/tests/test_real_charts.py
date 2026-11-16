@@ -8,12 +8,12 @@ from datetime import date, timedelta
 
 from tuvi_engine.chart import build_chart
 from tuvi_engine.normalize import ChartInput
-from tuvi_engine.phu import load_phu, verse_matches
+from tuvi_engine.verses import load_verses, verse_matches
 from tuvi_engine.rules import load_rules, match_rule
 
 
-def test_rule_va_cau_phu_deu_khop_la_so_that():
-    rules, verses = list(load_rules()[0]), list(load_phu())
+def test_rules_and_verses_match_real_charts():
+    rules, verses = list(load_rules()[0]), list(load_verses())
     d = date(1984, 2, 2)
     while d < date(1994, 2, 10) and (rules or verses):
         for h in range(12):

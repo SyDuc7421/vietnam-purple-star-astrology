@@ -19,7 +19,7 @@ def test_chart_ok():
     assert len(body["palaces"]) == 12
 
 
-def test_chart_ngay_khong_hop_le():
+def test_chart_invalid_date():
     r = client.post("/v1/chart", json={"dob": "1994-02-30", "hour": 8, "gender": "male"})
     assert r.status_code == 422
     assert r.json()["error"]["code"] == "INVALID_INPUT"
@@ -46,7 +46,7 @@ def test_facts_kem_cach_cuc():
     assert "sat_pha_tham" in {m["rule_id"] for m in body["matches"]}
 
 
-def test_facts_kem_to_hop():
+def test_facts_with_combos():
     # Golden 1981-03-10 giờ Ngọ: Thái Dương hãm + Hình Kỵ ở Phụ Mẫu
     r = client.post("/v1/facts", json={"dob": "1981-03-10", "hour": 6, "gender": "male", "view_year": 2026})
     got = {t["key"]: t for t in r.json()["to_hop"]}

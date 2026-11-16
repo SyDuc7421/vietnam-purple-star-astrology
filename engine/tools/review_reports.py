@@ -109,7 +109,7 @@ def review(key: str, model: str, ctx: dict, report: dict) -> dict:
         "matches": [{"rule_id": m["rule_id"], "palace": m["palace"]} for m in ctx["matches"]],
         "kb": ctx["kb"],
         "co_thu_co_san": [{"id": v["id"], "text": v["text"]} for v in ctx["verses"]],
-        "bai_luan": {"paragraphs": report["paragraphs"], "co_thu": report.get("co_thu", []), "summary": report.get("summary")},
+        "report": {"paragraphs": report["paragraphs"], "co_thu": report.get("co_thu", []), "summary": report.get("summary")},
     }
     body = {
         "model": model,

@@ -9,11 +9,11 @@ from tuvi_engine.chart import BRANCHES, PALACE_NAMES, build_chart
 from tuvi_engine.context import build_context
 from tuvi_engine.kb import load_glossary
 from tuvi_engine.normalize import ChartInput
-from tuvi_engine.phu import load_phu, verse_matches
+from tuvi_engine.verses import load_verses, verse_matches
 
 from test_rules import synth
 
-VERSES = load_phu()
+VERSES = load_verses()
 CASES = [(v, i, t) for v in VERSES for i, t in enumerate(v["tests"])]
 
 
@@ -26,13 +26,13 @@ def test_verse_case(verse, i, case):
     assert verse_matches(verse, chart, case["at"]) == case["expect"]
 
 
-def test_id_duy_nhat_va_scope_la_cung():
+def test_unique_ids_and_scope_is_palace():
     assert len(VERSES) >= 50
     assert all(v["scope"] in PALACE_NAMES for v in VERSES)
     assert all(v["source"].startswith("Tử Vi Đẩu Số Toàn Thư, tr.") for v in VERSES)
 
 
-def test_gloss_khong_dich_nghia_den_va_khong_chu_han():
+def test_gloss_no_literal_translation_no_chinese_chars():
     forbidden = {p.lower(): t["label"] for t in load_glossary() for p in t["forbidden_literal"]}
     han = re.compile(r"[㐀-鿿]")
     for v in VERSES:
@@ -41,7 +41,7 @@ def test_gloss_khong_dich_nghia_den_va_khong_chu_han():
         assert not han.search(v["gloss"] + v["text"]), v["id"]
 
 
-def test_context_co_verses_chi_o_tong_quan_va_cung():
+def test_context_verses_only_overview_and_palace():
     # Golden 1994: Mệnh Thân có Thất Sát → "Thất Sát Dần Thân Tí Ngọ…"
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
     ids = [v["id"] for v in build_context(chart, "tong_quan")["verses"]]

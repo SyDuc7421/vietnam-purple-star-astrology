@@ -12,7 +12,7 @@ def chart():
     return build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
 
 
-def test_tong_quan_lay_menh_va_tam_phuong(chart):
+def test_overview_takes_menh_and_trine(chart):
     ctx = build_context(chart, "tong_quan")
     assert ctx["focus"]["palace"] == "menh"
     palaces = {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"}
@@ -24,13 +24,13 @@ def test_tong_quan_lay_menh_va_tam_phuong(chart):
     assert ctx["kb"][-1]["key"].startswith(("cung.", "sao.")) or len(ctx["kb"]) > 1
 
 
-def test_kb_uu_tien_chinh_tinh_truoc(chart):
+def test_kb_main_stars_first(chart):
     ctx = build_context(chart, "tong_quan")
     first = ctx["kb"][0]["key"]
     assert first.count(".") == 2 and first.split(".")[1] == "menh"
 
 
-def test_cung_va_han(chart):
+def test_palace_and_period(chart):
     assert build_context(chart, "cung.tai_bach")["focus"]["palace"] == "tai_bach"
     dai = build_context(chart, "dai_han_hien_tai")
     assert any(f["id"] == "f.han.dai_han_hien_tai" for f in dai["facts"])
@@ -42,16 +42,16 @@ def test_cung_va_han(chart):
 
 def test_section_sai(chart):
     with pytest.raises(ValueError, match="INVALID_SECTION"):
-        build_context(chart, "cung.khong_co")
+        build_context(chart, "cung.missing")
 
 
-def test_hash_on_dinh_va_khac_nam_xem(chart):
+def test_hash_stable_and_differs_by_view_year(chart):
     other = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2027))
     assert chart_hash(chart) == chart_hash(build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026)))
     assert chart_hash(chart) != chart_hash(other)
 
 
-def test_lexicon_du_glossary_va_glossary_chi_thuat_ngu_lien_quan(chart):
+def test_lexicon_covers_glossary_and_glossary_only_relevant_terms(chart):
     ctx = build_context(chart, "tong_quan")
     assert len(ctx["lexicon"]) > len(ctx["glossary"]) > 0
     assert all("gloss" in g for g in ctx["glossary"])
@@ -69,7 +69,7 @@ def test_api_context():
 
 
 @pytest.mark.parametrize("section", ["tong_quan", "dai_han_hien_tai", "luu_nien", "cung.tai_bach"])
-def test_la_so_co_sat_tinh_hoi(section):
+def test_chart_has_malefic_convergence(section):
     # sat_tinh_hoi.stars là danh sách {star, palace, branch}, không phải id
     c = build_chart(ChartInput(dob=date(2002, 4, 24), hour=3, gender="male", view_year=2026))
     ctx = build_context(c, section)
@@ -80,7 +80,7 @@ def test_la_so_co_sat_tinh_hoi(section):
         assert {s["star"] for s in f["stars"]} <= ids
 
 
-def test_kb_co_phu_tinh_dong_cung_truoc(chart):
+def test_kb_minor_stars_same_palace_first(chart):
     ctx = build_context(chart, "tong_quan")
     keys = [e["key"] for e in ctx["kb"]]
     phu = [k for k in keys if k.startswith("sao.") and k != "sao.that_sat"]
@@ -89,7 +89,7 @@ def test_kb_co_phu_tinh_dong_cung_truoc(chart):
     assert phu.index("sao.huu_bat") < 3
 
 
-def test_kb_thong_le_nghe_va_than_the(chart):
+def test_kb_general_careers_and_body(chart):
     """Quan Lộc: nghề theo chính tinh tam hợp Mệnh–Tài–Quan. Tật Ách: vùng cơ thể theo sao ở cung."""
     by = {p["name"]: p for p in chart["palaces"]}
     chinh = {s["id"] for n in ("menh", "tai_bach", "quan_loc") for s in by[n]["stars"] if s["kind"] == "chinh" and not s.get("luu")}
@@ -100,7 +100,7 @@ def test_kb_thong_le_nghe_va_than_the(chart):
     assert not any(k.startswith("nghe.") for k in keys)
 
 
-def test_han_co_sao_nhap_han(chart):
+def test_period_has_entering_stars(chart):
     """Đại hạn, lưu niên: thêm han_sao.<sao> (bài nhập hạn ca) cho chính tinh ở cung hạn."""
     for section in ("dai_han_hien_tai", "luu_nien"):
         ctx = build_context(chart, section)
@@ -111,7 +111,7 @@ def test_han_co_sao_nhap_han(chart):
         assert all(f"han_sao.{s}" in keys for s in chinh)
 
 
-def test_kb_co_chinh_tinh_tam_phuong(chart):
+def test_kb_has_trine_main_stars(chart):
     """KB không cắt theo ngân sách: có ý nghĩa chính tinh của các cung tam phương, đúng cung của nó."""
     ctx = build_context(chart, "cung.tai_bach")
     by = {p["name"]: p for p in chart["palaces"]}
@@ -122,7 +122,7 @@ def test_kb_co_chinh_tinh_tam_phuong(chart):
                 assert any(k.startswith(f"{s['id']}.{name}.") for k in keys)
 
 
-def test_luu_nien_co_boi_canh_dai_han_va_luu_tu_hoa(chart):
+def test_yearly_has_decade_context_and_yearly_transformation(chart):
     # Thứ tự luận hạn: lá số gốc → đại hạn → tiểu hạn. Lưu niên phải thấy đại hạn đang chạy và Lưu Tứ Hóa năm xem.
     luu = build_context(chart, "luu_nien")
     ids = {f["id"] for f in luu["facts"]}
@@ -152,7 +152,7 @@ def test_luu_nien_co_boi_canh_dai_han_va_luu_tu_hoa(chart):
         ("suc_khoe", "tat_ach", {"tat_ach", "menh", "phuc_duc"}),
     ],
 )
-def test_chu_de_gom_nhieu_cung(chart, topic, focus, palaces):
+def test_topic_spans_palaces(chart, topic, focus, palaces):
     ctx = build_context(chart, f"chu_de.{topic}")
     assert ctx["focus"]["palace"] == focus
     stars = {f["palace"] for f in ctx["facts"] if f["type"] == "star_in_palace"}
@@ -169,7 +169,7 @@ def test_chu_de_gom_nhieu_cung(chart, topic, focus, palaces):
     assert len({v["id"] for v in ctx["verses"]}) == len(ctx["verses"])
 
 
-def test_chu_de_va_hoi_co_kb_phu_tinh_moi_cung(chart):
+def test_topic_and_ask_have_minor_star_kb_each_palace(chart):
     # Phụ tinh đồng cung ở cung chuyên đề ngoài tam phương cung chính (Nô Bộc khi luận sự nghiệp) vẫn có KB sao.*
     ctx = build_context(chart, "chu_de.su_nghiep_tai_chinh")
     keys = {e["key"] for e in ctx["kb"]}
@@ -182,7 +182,7 @@ def test_chu_de_va_hoi_co_kb_phu_tinh_moi_cung(chart):
     assert all(f"sao.{s}" in hoi for s in no_boc if s in STAR_GROUP)
 
 
-def test_chu_de_kb_thong_le(chart):
+def test_topic_general_kb(chart):
     keys = [e["key"] for e in build_context(chart, "chu_de.su_nghiep_tai_chinh")["kb"]]
     assert any(k.startswith("nghe.") for k in keys)
     keys = [e["key"] for e in build_context(chart, "chu_de.suc_khoe")["kb"]]
@@ -191,7 +191,7 @@ def test_chu_de_kb_thong_le(chart):
         build_context(chart, "chu_de.khac")
 
 
-def test_section_han_co_kb_sao_luu(chart):
+def test_period_section_has_flowing_star_kb(chart):
     for section in ("luu_nien", "luu_nguyet", "hoi"):
         ctx = build_context(chart, section)
         keys = {e["key"] for e in ctx["kb"]}
@@ -200,7 +200,7 @@ def test_section_han_co_kb_sao_luu(chart):
     assert "sao.thai_tue" not in {e["key"] for e in build_context(chart, "tong_quan")["kb"]}
 
 
-def test_luu_nguyet_section(chart):
+def test_monthly_section(chart):
     ctx = build_context(chart, "luu_nguyet")
     months = [f for f in ctx["facts"] if f["type"] == "luu_nguyet"]
     assert [m["thang"] for m in months] == list(range(1, 13)) and ctx["focus"]["branch"] == months[0]["branch"]
@@ -215,7 +215,7 @@ def test_luu_nguyet_section(chart):
     assert any(k.startswith("han_sao.") for k in keys)
 
 
-def test_hoi_toan_la_so(chart):
+def test_ask_whole_chart(chart):
     # Hỏi đáp: không biết trước câu hỏi chạm cung nào nên lấy cả lá số: sao mọi cung (kể cả sao lưu), fact tổng hợp
     # và cách cục mọi cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; KB chính tinh theo cung, cung.*, hạn; câu phú mọi cung
     ctx = build_context(chart, "hoi")
@@ -230,7 +230,7 @@ def test_hoi_toan_la_so(chart):
     assert len(ctx["verses"]) >= len(build_context(chart, "tong_quan")["verses"])
 
 
-def test_tong_quan_co_ban_do_dai_han(chart):
+def test_overview_has_decade_map(chart):
     ctx = build_context(chart, "tong_quan")
     chang = [f for f in ctx["facts"] if f["type"] == "dai_han"]
     assert len(chang) == 12 and chang == sorted(chang, key=lambda f: f["range"][0])
@@ -238,7 +238,7 @@ def test_tong_quan_co_ban_do_dai_han(chart):
     assert len([f for f in build_context(chart, "hoi")["facts"] if f["type"] == "dai_han"]) == 12
 
 
-def test_huong_dan_han_noi_thang_chu_diem_luu_nguyet(chart):
+def test_period_guide_names_monthly_key_months(chart):
     ctx = build_context(chart, "luu_nguyet")
     kb = next(e for e in ctx["kb"] if e["key"] == "han.huong_dan")
     text = " ".join(str(v) for v in kb.values())

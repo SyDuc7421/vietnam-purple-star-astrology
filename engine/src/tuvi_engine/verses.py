@@ -27,7 +27,7 @@ def _validate(verse: dict, source: str) -> dict:
 
 
 @cache
-def load_phu() -> tuple[dict, ...]:
+def load_verses() -> tuple[dict, ...]:
     verses, ids = [], set()
     for path in sorted((kb_dir() / "phu").glob("*.yaml")):
         for v in yaml.safe_load(path.read_text("utf-8")):
@@ -43,11 +43,11 @@ def verse_matches(verse: dict, chart: dict, branch: str) -> bool:
     return evaluate(verse["when"], Context(chart, branch))[0]
 
 
-def match_phu(chart: dict, palace: str) -> list[dict]:
+def match_verses(chart: dict, palace: str) -> list[dict]:
     """Câu phú có scope = cung `palace` và điều kiện đúng tại cung đó."""
     branch = next(p["branch"] for p in chart["palaces"] if p["name"] == palace)
     return [
         {k: v[k] for k in ("id", "text", "source", "gloss")}
-        for v in load_phu()
+        for v in load_verses()
         if v["scope"] == palace and verse_matches(v, chart, branch)
     ]

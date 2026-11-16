@@ -43,14 +43,14 @@ def test_rule_case(rule, i, case):
         assert sorted(e["effect"] for e in matches[0]["effects"]) == sorted(case["effects"])
 
 
-def test_du_30_cach_cuc_va_id_duy_nhat():
+def test_thirty_patterns_unique_ids():
     ids = [r["id"] for r in RULES]
     assert len(ids) == len(set(ids)) >= 30
     assert all(r["name_key"] == f"cach.{r['id']}" for r in RULES)
     assert len(VERSION) == 12
 
 
-def test_evidence_la_fact_id_co_that():
+def test_evidence_is_real_fact_id():
     # Mọi fact id rule trả ra phải tồn tại trong FactSheet của lá số đó
     for path in sorted((Path(__file__).parent / "golden").glob("*.json")):
         i = json.loads(path.read_text("utf-8"))["input"]
@@ -64,7 +64,7 @@ def test_evidence_la_fact_id_co_that():
 def test_primitive_la_bao_loi():
     ctx = Context(synth("ty", {}), "ty")
     with pytest.raises(ValueError, match="không hỗ trợ"):
-        evaluate({"khong_co": 1}, ctx)
+        evaluate({"missing": 1}, ctx)
 
 
 def test_sat_pha_tham_tren_la_so_that():
@@ -75,7 +75,7 @@ def test_sat_pha_tham_tren_la_so_that():
     assert {"f.menh.that_sat", "f.quan_loc.pha_quan", "f.tai_bach.tham_lang", "f.menh.tam_phuong"} <= set(m["evidence_fact_ids"])
 
 
-def test_hoa_of_phan_biet_sao_goc():
+def test_transforms_distinguish_natal_star():
     chart = synth("ngo", {"ngo": ["vu_khuc:V", "thien_phu:M", "hoa_quyen@vu_khuc"], "dan": ["hoa_ky@thai_am"]})
     ctx = Context(chart, "ngo")
     assert evaluate({"hoa_of": {"hoa": "hoa_quyen", "star": "vu_khuc"}}, ctx)[0]
@@ -84,7 +84,7 @@ def test_hoa_of_phan_biet_sao_goc():
     assert evaluate({"hoa_of": {"hoa": "hoa_ky", "star": "thai_am", "where": "tam_phuong"}}, ctx)[0]
 
 
-def test_o_cung_xet_dieu_kien_tai_cung_khac():
+def test_in_palace_checks_condition_at_other_palace():
     # Mệnh ở Ngọ thì Tật Ách ở Sửu (cách Mệnh 7 theo thứ tự PALACE_NAMES)
     tat_ach = BRANCHES[(BRANCHES.index("ngo") + PALACE_NAMES.index("tat_ach")) % 12]
     chart = synth("ngo", {"ngo": ["tu_vi:M"]})

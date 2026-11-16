@@ -9,7 +9,7 @@ CHART = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", vie
 FACTS = {f["id"]: f for f in build_facts(CHART)["facts"]}
 
 
-def test_id_on_dinh_va_duy_nhat():
+def test_ids_stable_and_unique():
     ids = [f["id"] for f in build_facts(CHART)["facts"]]
     assert len(ids) == len(set(ids))
     assert ids == [f["id"] for f in build_facts(CHART)["facts"]]
@@ -23,7 +23,7 @@ def test_star_in_palace():
     assert FACTS["f.menh.thien_ma.luu"]["luu"] is True
 
 
-def test_tam_phuong():
+def test_trine():
     f = FACTS["f.menh.tam_phuong"]
     assert [p["palace"] for p in f["tam_hop"]] == ["quan_loc", "tai_bach"]
     assert f["xung"]["palace"] == "thien_di"
@@ -36,14 +36,14 @@ def test_tu_hoa():
     assert FACTS["f.tu_hoa.loc"]["host_star"] == "liem_trinh"
 
 
-def test_sat_tinh_hoi():
+def test_malefic_convergence():
     # tam phương Thân–Tý–Thìn–Dần không có lục sát
     assert FACTS["f.menh.sat_hoi"]["stars"] == []
     # Huynh Đệ (Mùi): Địa Kiếp, Linh Tinh tại cung
     assert {s["star"] for s in FACTS["f.huynh_de.sat_hoi"]["stars"]} >= {"dia_kiep", "linh_tinh"}
 
 
-def test_giap_cung():
+def test_flanking():
     # Tài Bạch (Thìn) giáp Mão (Kình Dương) và Tỵ — không có cặp đủ hai sao
     f = FACTS["f.tai_bach.giap"]
     assert {f["left"]["branch"], f["right"]["branch"]} == {"mao", "ti"}
@@ -51,24 +51,24 @@ def test_giap_cung():
     assert "xuong_khuc" in FACTS["f.no_boc.giap"]["pairs"]
 
 
-def test_tuan_triet():
+def test_voids():
     assert FACTS["f.menh.tuan"]["type"] == "tuan_triet"
     assert "f.menh.triet" in FACTS
     assert "f.quan_loc.tuan" not in FACTS
 
 
-def test_vcd_chi_khi_vo_chinh_dieu():
+def test_no_main_star_only_when_empty_palace():
     assert not any(f["type"] == "vcd" for f in FACTS.values())
 
 
-def test_han_dai_han_tieu_han():
+def test_period_decade_minor_limit():
     dh = FACTS["f.han.dai_han_hien_tai"]
     assert (dh["age"], dh["palace"], dh["range"]) == (33, "phuc_duc", [24, 33])
     th = FACTS["f.han.tieu_han"]
     assert (th["palace"], th["year_branch"]) == ("quan_loc", "ngo")
 
 
-def test_han_doi_chieu_la_so_goc():
+def test_period_compared_with_natal():
     # Lớp đối chiếu hạn với lá số gốc: tam phương của cung hạn, trùng Mệnh/Thân, Tuần Triệt, giai đoạn trong đại hạn
     dh = FACTS["f.han.dai_han_hien_tai"]
     assert [p["palace"] for p in dh["tam_hop"]] == ["thien_di", "phu_the"] and dh["xung"]["palace"] == "tai_bach"
@@ -80,7 +80,7 @@ def test_han_doi_chieu_la_so_goc():
     assert [p["palace"] for p in th["tam_hop"]] == ["tai_bach", "menh"] and th["xung"]["palace"] == "phu_the"
 
 
-def test_han_trung_dai_han():
+def test_period_coincides_decade():
     # 1994-04-23 giờ Thân nam, năm xem 2024 (Giáp Thìn): tiểu hạn ở cung có tiểu hạn Thìn
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2024))
     facts = {f["id"]: f for f in build_facts(chart)["facts"]}
@@ -90,11 +90,11 @@ def test_han_trung_dai_han():
     assert th["trung_dai_han"] == expected and dh["giai_doan"] == "cuoi"  # 31 tuổi: năm thứ 8 của hạn 24–33
 
 
-def test_than_cu():
+def test_body_palace():
     assert (FACTS["f.than_cu"]["palace"], FACTS["f.than_cu"]["branch"]) == ("quan_loc", "ty")
 
 
-def test_group_phu_tinh():
+def test_group_minor_stars():
     from tuvi_engine.facts import STAR_GROUP
     from tuvi_engine.stars import STAR_ID
 
@@ -106,7 +106,7 @@ def test_group_phu_tinh():
     assert by_id["f.menh.thien_ma"]["group"] == "loc_ma"
 
 
-def test_phu_tinh_quanh_cung():
+def test_minor_stars_around_palace():
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
     f = next(f for f in build_facts(chart)["facts"] if f["id"] == "f.menh.phu_tinh")
     assert [c["star"] for c in f["chinh"]] == ["that_sat"] and f["chinh"][0]["brightness"] == "M"
@@ -115,7 +115,7 @@ def test_phu_tinh_quanh_cung():
     assert "khac" not in f["xung_chieu"] and "khac" not in f["tam_hop"]
 
 
-def test_luu_tu_hoa_theo_can_nam_xem():
+def test_yearly_transformation_by_view_year_stem():
     # 2026 Bính Ngọ: Lưu Hóa Lộc Thiên Đồng, Quyền Thiên Cơ, Khoa Văn Xương, Kỵ Liêm Trinh; cung = cung sao đó trên lá số gốc
     where = {s["id"]: p["name"] for p in CHART["palaces"] for s in p["stars"] if not s.get("luu")}
     for hoa, star in (("loc", "thien_dong"), ("quyen", "thien_co"), ("khoa", "van_xuong"), ("ky", "liem_trinh")):
@@ -126,7 +126,7 @@ def test_luu_tu_hoa_theo_can_nam_xem():
     assert FACTS["f.han.luu_tu_hoa.loc"]["hoa_goc"] == []
 
 
-def test_luu_nguyet_khoi_tu_luu_dau_quan():
+def test_monthly_starts_at_flowing_dau_quan():
     # Tháng Giêng năm xem = lưu Đẩu Quân: từ Thái Tuế năm xem đếm nghịch tới tháng sinh, rồi thuận tới giờ sinh
     # (cùng công thức Đẩu Quân gốc của lasotuvi: chiNam − tháng + giờ); các tháng sau đếm thuận (docs/decisions/010).
     from tuvi_engine.chart import BRANCHES
@@ -144,7 +144,7 @@ def test_luu_nguyet_khoi_tu_luu_dau_quan():
     assert dau_quan == BRANCHES[natal]
 
 
-def test_ban_do_dai_han():
+def test_decade_map():
     # 12 chặng đại hạn theo thứ tự tuổi, mỗi chặng 10 năm, chính tinh kèm đắc tính, chặng hiện tại đánh dấu
     chang = sorted((f for f in FACTS.values() if f["type"] == "dai_han"), key=lambda f: f["range"][0])
     assert len(chang) == 12 and all(f["id"] == f"f.han.dai_han.{f['palace']}" for f in chang)

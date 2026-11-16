@@ -59,7 +59,7 @@ def natal(palace: dict) -> list[str]:
     return [s["id"] for s in palace["stars"] if not s.get("luu")]
 
 
-def tam_phuong_branches(branch: str) -> tuple[str, str, str]:
+def trine_branches(branch: str) -> tuple[str, str, str]:
     """(tam hợp 1, tam hợp 2, xung chiếu)"""
     return shift(branch, 4), shift(branch, 8), shift(branch, 6)
 
@@ -91,7 +91,7 @@ def build_facts(chart: dict) -> dict:
                 }
             )
 
-        th1, th2, xung = tam_phuong_branches(b)
+        th1, th2, xung = trine_branches(b)
         group = (b, th1, th2, xung)
         facts.append(
             {
@@ -147,12 +147,12 @@ def build_facts(chart: dict) -> dict:
 
         # Phụ tinh quanh cung theo vị trí và nhóm, kèm chính tinh (Vô Chính Diệu thì mượn xung chiếu),
         # để luận phụ tinh tác động lên chính tinh. Nhóm "khac" chỉ tính khi đồng cung.
-        def phu(branches: list[str], with_khac: bool) -> dict[str, list[str]]:
+        def phu(branches: list[str], with_other: bool) -> dict[str, list[str]]:
             out: dict[str, list[str]] = {}
             for g in branches:
                 for st in by_branch[g]["stars"]:
                     grp = star_group(st)
-                    if st.get("luu") or grp == "chinh" or (grp == "khac" and not with_khac):
+                    if st.get("luu") or grp == "chinh" or (grp == "khac" and not with_other):
                         continue
                     out.setdefault(grp, []).append(st["id"])
             return out
@@ -196,8 +196,8 @@ def build_facts(chart: dict) -> dict:
     # Hạn tại năm xem: tuổi âm = năm xem − năm âm sinh + 1
     age = tb["view_year"] - tb["lunar"]["y"] + 1
 
-    def han_overlay(b: str) -> dict:
-        th1, th2, xung = tam_phuong_branches(b)
+    def period_overlay(b: str) -> dict:
+        th1, th2, xung = trine_branches(b)
         return {
             **ref(b),
             "tam_hop": [ref(th1), ref(th2)],
@@ -228,7 +228,7 @@ def build_facts(chart: dict) -> dict:
                 "age": age,
                 "range": [dai_han["dai_han"], dai_han["dai_han"] + 9],
                 "giai_doan": "dau" if offset <= 2 else "giua" if offset <= 6 else "cuoi",
-                **han_overlay(dai_han["branch"]),
+                **period_overlay(dai_han["branch"]),
             }
         )
     year_branch = BRANCHES[(tb["view_year"] + 8) % 12]
@@ -237,7 +237,7 @@ def build_facts(chart: dict) -> dict:
     if dai_han:
         if tieu_han["branch"] == dai_han["branch"]:
             trung_dai_han = "dong_cung"
-        elif tieu_han["branch"] in tam_phuong_branches(dai_han["branch"]):
+        elif tieu_han["branch"] in trine_branches(dai_han["branch"]):
             trung_dai_han = "tam_phuong"
     facts.append(
         {
@@ -247,7 +247,7 @@ def build_facts(chart: dict) -> dict:
             "year_branch": year_branch,
             "trung_dai_han": trung_dai_han,
             "luu_thai_tue": ref(year_branch),
-            **han_overlay(tieu_han["branch"]),
+            **period_overlay(tieu_han["branch"]),
         }
     )
 

@@ -15,7 +15,7 @@ PREFIX = "to_hop."
 
 
 @cache
-def load_to_hop() -> tuple[dict, ...]:
+def load_combos() -> tuple[dict, ...]:
     entries, _ = load_kb()
     combos = []
     for key, e in sorted(entries.items()):
@@ -36,17 +36,17 @@ def combo_matches(combo: dict, chart: dict, branch: str) -> bool:
     return evaluate(combo["when"], Context(chart, branch))[0]
 
 
-def match_to_hop(chart: dict, palace: str) -> list[str]:
+def match_combos(chart: dict, palace: str) -> list[str]:
     """Key các tổ hợp có scope = `palace` và điều kiện đúng tại cung đó."""
     branch = next(p["branch"] for p in chart["palaces"] if p["name"] == palace)
-    return [c["key"] for c in load_to_hop() if c["scope"] == palace and combo_matches(c, chart, branch)]
+    return [c["key"] for c in load_combos() if c["scope"] == palace and combo_matches(c, chart, branch)]
 
 
-def match_to_hop_all(chart: dict) -> list[dict]:
+def match_combos_all(chart: dict) -> list[dict]:
     """Mọi tổ hợp khớp trên lá số: [{key, palace, branch}] (panel cung)."""
     by_name = {p["name"]: p["branch"] for p in chart["palaces"]}
     return [
         {"key": c["key"], "palace": c["scope"], "branch": by_name[c["scope"]]}
-        for c in load_to_hop()
+        for c in load_combos()
         if combo_matches(c, chart, by_name[c["scope"]])
     ]

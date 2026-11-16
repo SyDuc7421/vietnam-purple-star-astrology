@@ -18,7 +18,7 @@ GLOSSARY = load_glossary()
 RULES, _ = load_rules()
 
 
-def test_entry_hop_le():
+def test_entries_valid():
     assert len(KB_VERSION) == 12
     for key, e in KB.items():
         assert e["key"] == key
@@ -26,7 +26,7 @@ def test_entry_hop_le():
         assert e["sources"] and e["version"] >= 1 and e["body"].strip()
 
 
-def test_moi_key_rule_tham_chieu_deu_co_entry():
+def test_every_rule_key_has_entry():
     # Tiêu chí thoát M4 (SPEC §11)
     keys = {r["name_key"] for r in RULES} | {m["note_key"] for r in RULES for m in r.get("modifiers", [])}
     assert sorted(keys - KB.keys()) == []
@@ -60,7 +60,7 @@ def test_du_star_palace_star_general_palace():
     assert [s for s in CHINH_TINH if any(f"{k}.{s}" not in KB for k in ("nghe", "than_the", "han_sao"))] == []
 
 
-def test_glossary_phu_moi_id():
+def test_glossary_covers_every_id():
     by_kind = {}
     for t in GLOSSARY:
         by_kind.setdefault(t["kind"], set()).add(t["id"])
@@ -72,7 +72,7 @@ def test_glossary_phu_moi_id():
         assert t["label"] and t["gloss"]
 
 
-def test_khong_dich_nghia_den_va_khong_chu_han():
+def test_no_literal_translation_no_chinese_chars():
     forbidden = {phrase.lower(): t["label"] for t in GLOSSARY for phrase in t["forbidden_literal"]}
     han = re.compile(r"[㐀-鿿]")
     for key, e in KB.items():
@@ -89,11 +89,11 @@ CAM = re.compile(
 )
 
 
-def test_khong_sinh_menh_va_quyet_dinh_lon():
+def test_no_life_or_major_decisions():
     assert [(k, m.group()) for k, e in KB.items() if (m := CAM.search(e["body"].lower()))] == []
 
 
-def test_can_luu_y_rieng_tung_cung():
+def test_cautions_per_palace():
     """Lỗi cũ: một câu "Cần lưu ý" chép cho cả 12 cung của một sao."""
     seen = {}
     for k in KB:
@@ -102,7 +102,7 @@ def test_can_luu_y_rieng_tung_cung():
     assert [ks for ks in seen.values() if len(ks) > 1] == []
 
 
-def test_star_palace_dung_nhan_chuan():
+def test_star_palace_uses_canonical_labels():
     label = {t["id"]: t["label"] for t in GLOSSARY if t["kind"] == "star"}
     for s in CHINH_TINH:
         assert label[s] in KB[f"{s}.menh.mieu_vuong"]["body"]
@@ -122,23 +122,23 @@ def test_api_kb_get():
     assert r.status_code == 200
     assert r.json()["entry"]["key"] == "that_sat.menh.mieu_vuong"
     assert r.json()["kb_version"] == KB_VERSION
-    assert client.get("/v1/kb/khong_co").json()["error"]["code"] == "KB_NOT_FOUND"
+    assert client.get("/v1/kb/missing").json()["error"]["code"] == "KB_NOT_FOUND"
 
 
 def test_api_kb_lookup():
-    r = client.post("/v1/kb/lookup", json={"keys": ["cung.menh", "cach.sat_pha_tham", "khong_co"]})
+    r = client.post("/v1/kb/lookup", json={"keys": ["cung.menh", "cach.sat_pha_tham", "missing"]})
     body = r.json()
     assert set(body["entries"]) == {"cung.menh", "cach.sat_pha_tham"}
-    assert body["missing"] == ["khong_co"]
+    assert body["missing"] == ["missing"]
 
 
-def test_tu_hoa_theo_cung_va_luan_han():
+def test_transformations_by_palace_and_period():
     hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
     han = [f"{k}.{p}" for k in ("dai_han", "tieu_han") for p in PALACE_NAMES] + ["han.huong_dan"]
     assert [k for k in hoa + han if k not in KB] == []
 
 
-def test_book_notes_khong_lo_ra_api():
+def test_book_notes_hidden_from_api():
     """Ý gốc của sách (tù tội, chết…) chỉ lưu trong KB, không trả qua API, không vào body."""
     key = "liem_trinh.menh.ham"
     assert KB[key]["book_notes"]
@@ -147,7 +147,7 @@ def test_book_notes_khong_lo_ra_api():
     assert not any(n in KB[key]["body"] for n in KB[key]["book_notes"])
 
 
-def test_quan_phu_hai_vong_tach_bang_gloss():
+def test_quan_phu_two_rings_split_by_gloss():
     g = {t["id"]: t for t in GLOSSARY}
     assert "vòng Thái Tuế" in g["quan_phu"]["gloss"]
     assert "vòng Bác Sĩ" in g["quan_phu_bs"]["gloss"]
