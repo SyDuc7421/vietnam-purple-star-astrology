@@ -19,7 +19,10 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 
 (điền sau mỗi đợt; mức: cao/vừa/nhỏ)
 
-### Đợt 1 — 4/4 revise, chưa sửa
+### Đợt 1 — 4/4 revise, đã sửa
+Sửa xong (agent tự kiểm lại): lỗi "KB đảo vị trí sao" của phu_tuong_trieu_vien là báo cáo sai (KB đúng: Vũ+Phủ ở Tài Bạch, Tử Vi+Tướng ở Quan Lộc); tr.118 đúng, thêm tr.117; tr.27, tr.158, tr.45 đúng. Quyết định: giữ tu_phu_vu_tuong, ba rule chồng chỉ ghi chú. Còn mở: quan_than_khanh_hoi trùng phu_bat_cung_chu khi Tả Hữu đồng cung Mệnh (kiểm ở đợt 10).
+
+Lỗi ban đầu:
 - tu_phu_dong_cung: (vừa) thiếu modifier Tuần/Triệt, sách part-08 tr.160 "Tử Phủ đồng cung ... hiềm nội trở Triệt Tuần"; (vừa) 2 test, thiếu dương Thân, dương có modifier, âm chỉ Phủ, biên Phủ ở xung; (nhỏ) definition thiếu trang (tr.22, tr.160), sách tr.22 dòng 39 ghi Tỵ Hợi là lỗi sách.
 - tu_phu_vu_tuong: (cao) sách không gọi tên cách này, definition không ghi nguồn, **cần người quyết giữ/bỏ**; (vừa) trùng tu_phu_dong_cung ở Dần/Thân; (vừa) 2 test; (nhỏ) KB dẫn tr.27 chưa xác minh.
 - phu_tuong_trieu_vien: (cao) KB đảo vị trí sao: Tử Vi+Tướng ở Tài Bạch, Vũ+Phủ ở Quan Lộc (KB viết ngược); (vừa) KB dẫn tr.118 đúng là tr.117, nghĩa "con quý chồng hiền"; (vừa) test chỉ phủ Hóa Kỵ; (vừa) gap_ky, gap_tuan_triet không có căn cứ sách.

@@ -1,6 +1,11 @@
 id: tu_phu_dong_cung
 name_key: pattern.tu_phu_dong_cung
-definition: Tử Vi và Thiên Phủ cùng thủ Mệnh (chỉ ở Dần, Thân).
+definition: >-
+  Tử Vi và Thiên Phủ cùng thủ Mệnh (chỉ ở Dần, Thân). Sách khen là phúc hậu, cần không gặp sát tinh
+  (tr.22, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch), và chỉ hiềm Tuần, Triệt cản trở (tr.160, modifier
+  gap_tuan_triet). Câu phú tr.22 còn ghi "Tử Phủ đồng cung lâm Tỵ Hợi" là lỗi của sách: theo cách an
+  sao Tử Vi và Thiên Phủ chỉ chung cung ở Dần, Thân; rule không xét Tỵ, Hợi. Ở Mệnh Dần, Thân rule
+  này cùng khớp với tu_phu_vu_tuong và phu_tuong_trieu_vien (xem định nghĩa hai rule đó).
 scope: menh
 when:
   palace_has_all: [tu_vi, thien_phu]
@@ -11,6 +16,9 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.tu_phu_dong_cung.gap_sat
+- if: {void: any}
+  effect: lower
+  note_key: pattern.tu_phu_dong_cung.gap_tuan_triet
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -23,3 +31,46 @@ tests:
   stars:
     dan: [tu_vi]
     ngo: [thien_phu]
+- expect: true
+  menh: than
+  stars:
+    than: [tu_vi, thien_phu]
+  effects: []
+  note: dương ở Thân
+- expect: true
+  menh: dan
+  stars:
+    dan: [tu_vi, thien_phu]
+  tuan: [dan, mao]
+  effects: [lower]
+  note: Mệnh bị Tuần (tr.160)
+- expect: true
+  menh: dan
+  stars:
+    dan: [tu_vi, thien_phu]
+  triet: [dan]
+  effects: [lower]
+  note: Mệnh bị Triệt (tr.160)
+- expect: false
+  menh: dan
+  stars:
+    dan: [tu_vi]
+  note: chỉ Tử Vi ở Mệnh
+- expect: false
+  menh: dan
+  stars:
+    dan: [thien_phu]
+  note: chỉ Thiên Phủ ở Mệnh
+- expect: false
+  menh: dan
+  stars:
+    dan: [tu_vi]
+    than: [thien_phu]
+  note: Thiên Phủ ở cung xung, không đồng cung
+- expect: true
+  menh: dan
+  stars:
+    dan: [tu_vi, thien_phu]
+  tuan: [ngo]
+  effects: []
+  note: Tuần ở cung khác Mệnh không tính

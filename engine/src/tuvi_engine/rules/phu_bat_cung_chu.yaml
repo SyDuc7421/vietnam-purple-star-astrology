@@ -2,6 +2,10 @@ id: phu_bat_cung_chu
 name_key: pattern.phu_bat_cung_chu
 definition: >-
   Tử Vi thủ Mệnh, Tả Phù và Hữu Bật hội ở tam phương tứ chính. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Sách tr.142 nêu hai dạng: Tả Hữu chiếu, xung về Mệnh có Tử Vi; và Tử Vi cùng Tả Hữu ở Mệnh (kèm Vũ
+  Khúc, Thiên Tướng chiếu). Rule dùng trine_has_all nên gồm cả Tả Hữu đồng cung Mệnh, chiếu, xung;
+  dạng đồng cung đủ Tử Vi, Tả, Hữu kèm Vũ Khúc, Thiên Tướng chiếu trùng với quan_than_khanh_hoi.
+  Rule không phân biệt đồng cung mạnh hơn chiếu (tr.22).
 scope: menh
 when:
   all:
@@ -14,6 +18,7 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.phu_bat_cung_chu.gap_sat
+evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -26,3 +31,36 @@ tests:
   menh: ti
   stars:
     ti: [tu_vi, ta_phu]
+- expect: true
+  menh: ti
+  stars:
+    ti: [tu_vi, ta_phu, huu_bat]
+  effects: []
+  note: Tả Hữu đồng cung Mệnh (trùng quan_than_khanh_hoi khi có Vũ Tướng chiếu)
+- expect: true
+  menh: ti
+  stars:
+    ti: [tu_vi]
+    dau: [ta_phu]
+    hoi: [huu_bat]
+  effects: []
+  note: Tả Hữu ở tam hợp và xung chiếu (Hợi là Thiên Di của Mệnh Tỵ)
+- expect: true
+  menh: ti
+  stars:
+    ti: [tu_vi, kinh_duong, hoa_tinh, ta_phu]
+    dau: [huu_bat]
+  effects: [lower]
+  note: hai sát tinh đồng cung Mệnh
+- expect: false
+  menh: ti
+  stars:
+    ti: [tu_vi]
+    ngo: [ta_phu, huu_bat]
+  note: Tả Hữu ở cung ngoài tam phương tứ chính
+- expect: false
+  menh: ti
+  stars:
+    ti: [ta_phu, huu_bat]
+    dau: [tu_vi]
+  note: Tử Vi không ở Mệnh

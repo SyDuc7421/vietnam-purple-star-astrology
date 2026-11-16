@@ -1,6 +1,11 @@
 id: phu_tuong_trieu_vien
 name_key: pattern.phu_tuong_trieu_vien
-definition: Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.31).
+definition: >-
+  Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số
+  Toàn Thư, Vũ Tài Lục dịch, tr.31; tr.118 phú nữ mệnh cũng nhắc "Phủ Tướng triều viên"). Modifier
+  gap_sat và gap_ky, gap_tuan_triet là thông lệ, chưa có trang sách nêu riêng cho cách này. Ở Mệnh
+  Dần, Thân rule này cùng khớp với tu_phu_dong_cung và tu_phu_vu_tuong (ba rule chồng nhau, chủ ý
+  giữ nguyên, không gộp); khi Phủ, Tướng đứng đúng Tài, Quan thì Tử Vi, Vũ Khúc đứng cùng họ.
 scope: menh
 when:
   all:
@@ -55,3 +60,64 @@ tests:
     ngo: [thien_phu]
     than: [thien_tuong]
   note: Thiên Tướng ở Thiên Di, không phải Tài/Quan
+- expect: true
+  menh: dan
+  stars:
+    ngo: [thien_phu, kinh_duong]
+    tuat: [thien_tuong, da_la]
+  effects: []
+  note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh, kinh_duong]
+    ngo: [thien_phu, da_la]
+    tuat: [thien_tuong, hoa_tinh]
+  effects: [lower]
+  note: ba sát tinh ở tam phương
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh, kinh_duong, hoa_tinh]
+    ngo: [thien_phu]
+    tuat: [thien_tuong]
+  effects: [lower]
+  note: hai sát tinh đồng cung Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh]
+    ngo: [thien_phu]
+    tuat: [thien_tuong]
+  tuan: [dan]
+  effects: [lower]
+  note: Mệnh bị Tuần
+- expect: true
+  menh: dan
+  stars:
+    dan: [liem_trinh]
+    ngo: [thien_phu]
+    tuat: [thien_tuong]
+  triet: [dan]
+  effects: [lower]
+  note: Mệnh bị Triệt
+- expect: true
+  menh: than
+  stars:
+    than: [liem_trinh]
+    ty: [thien_phu]
+    thin: [thien_tuong]
+  effects: []
+  note: dương Mệnh Thân (Phủ ở Tài Bạch, Tướng ở Quan Lộc)
+- expect: false
+  menh: dan
+  stars:
+    dan: [thien_phu]
+    tuat: [thien_tuong]
+  note: Phủ đóng tại Mệnh, không phải chầu về
+- expect: false
+  menh: dan
+  stars:
+    than: [thien_phu]
+    tuat: [thien_tuong]
+  note: Phủ ở Thiên Di (cung xung), không phải Tài/Quan

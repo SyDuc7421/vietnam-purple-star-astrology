@@ -1,6 +1,11 @@
 id: tu_phu_vu_tuong
 name_key: pattern.tu_phu_vu_tuong
-definition: Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội đủ ở tam phương tứ chính Mệnh.
+definition: >-
+  Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội đủ ở tam phương tứ chính Mệnh. Đây là cách tổng hợp,
+  sách không gọi tên: nguồn gián tiếp từ các câu nói Tử Vi được Phủ Tướng trợ thì quyền quý (tr.20),
+  Thiên Phủ gặp Vũ Khúc thì giàu (tr.31), Tử Vi Phủ Tướng gặp cát tinh củng chiếu (tr.150) và quý cách
+  quân thần khánh hội (tr.142). Ở Mệnh Dần, Thân rule này cùng khớp với tu_phu_dong_cung và
+  phu_tuong_trieu_vien (ba rule chồng nhau, chủ ý giữ nguyên, không gộp).
 scope: menh
 when:
   trine_has_all: [tu_vi, thien_phu, vu_khuc, thien_tuong]
@@ -27,3 +32,52 @@ tests:
     ty: [tu_vi]
     thin: [thien_phu]
     than: [vu_khuc]
+- expect: true
+  menh: ngo
+  stars:
+    ngo: [tu_vi, thien_tuong]
+    dan: [thien_phu]
+    tuat: [vu_khuc]
+  effects: []
+  note: dương Mệnh Ngọ
+- expect: true
+  menh: dan
+  stars:
+    dan: [tu_vi, thien_phu]
+    ngo: [vu_khuc]
+    tuat: [thien_tuong]
+  effects: []
+  note: dương Mệnh Dần, Tử Phủ đồng cung (cùng khớp tu_phu_dong_cung)
+- expect: true
+  menh: ty
+  stars:
+    ty: [tu_vi, kinh_duong, da_la]
+    thin: [thien_phu]
+    than: [vu_khuc, thien_tuong]
+  effects: [lower]
+  note: hai sát tinh đồng cung Mệnh
+- expect: true
+  menh: ty
+  stars:
+    ty: [tu_vi]
+    thin: [thien_phu, kinh_duong]
+    than: [vu_khuc, thien_tuong, da_la]
+    ngo: [hoa_tinh]
+  effects: [lower]
+  note: ba sát tinh ở tam phương
+- expect: false
+  menh: ty
+  stars:
+    ty: [tu_vi]
+    thin: [thien_phu]
+    than: [vu_khuc]
+    mao: [thien_tuong]
+  note: Thiên Tướng ở cung không thuộc tam phương tứ chính
+- expect: false
+  menh: ty
+  stars:
+    ty: [tu_vi]
+    thin: [thien_phu]
+    than: [thien_tuong]
+    mao: [vu_khuc]
+  note: thiếu Vũ Khúc trong tam phương

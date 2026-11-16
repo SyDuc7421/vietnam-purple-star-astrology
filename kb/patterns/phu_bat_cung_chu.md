@@ -1,6 +1,6 @@
 ---
 key: pattern.phu_bat_cung_chu
-version: 3
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -9,7 +9,7 @@ book_notes:
 - 'tr.21: sách cho Tử Vi tụ với Kình Dương, Hỏa Tinh, Linh Tinh là giao du với phường trộm vặt, du thủ du thực.'
 - 'tr.22, tr.159: sách cho Tử Vi có Quyền Lộc mà gặp Kình Dương, Đà La, Hóa Kỵ, Địa Kiếp thì sang nhưng tâm thuật bất chính.'
 ---
-**Tính chất:** Tử Vi thủ Mệnh, Tả Phù và Hữu Bật có mặt trong tam phương tứ chính (ngay Mệnh, Tài Bạch, Quan Lộc hoặc Thiên Di). Sách xếp vào quý cách (tr.142). Lý do: Tử Vi là sao đế tọa, sách nói phải có tướng tá mới dùng được, thiếu Tả Phù, Hữu Bật thì như vua bị vây, các sao xấu lấn chủ (tr.21); ngược lại Tả Phù, Hữu Bật cần có vua để phò, đứng chầu Tử Vi thì tước lộc lớn (tr.45). Sách còn có câu Phụ Bật kẹp Đế là thượng phẩm (tr.158).
+**Tính chất:** Tử Vi thủ Mệnh, Tả Phù và Hữu Bật có mặt trong tam phương tứ chính (ngay Mệnh, Tài Bạch, Quan Lộc hoặc Thiên Di). Sách xếp vào quý cách (tr.142), nêu cả dạng Tả Hữu chiếu, xung về Mệnh có Tử Vi lẫn dạng Tả Hữu cùng ở Mệnh với Tử Vi; rule gộp cả hai, nên lá số có Tả Hữu đồng cung Mệnh và Vũ Khúc, Thiên Tướng chiếu sẽ đồng thời khớp cách Quân Thần Khánh Hội. Lý do: Tử Vi là sao đế tọa, sách nói phải có tướng tá mới dùng được, thiếu Tả Phù, Hữu Bật thì như vua bị vây, các sao xấu lấn chủ (tr.21); ngược lại Tả Phù, Hữu Bật cần có vua để phò, đứng chầu Tử Vi thì tước lộc lớn (tr.45). Sách còn có câu Phụ Bật kẹp Đế là thượng phẩm (tr.158).
 
 **Biểu hiện:** Người có dáng làm chủ, quen đứng giữa điều phối, hay được giao vai trưởng nhóm, quản lý, người giữ việc chung. Điểm mạnh không nằm ở tự làm hết mà ở chỗ có người chịu theo: cộng sự, cấp phó, bạn cũ sẵn lòng đỡ một tay khi cần. Hợp việc trong tổ chức có thứ bậc (cơ quan, doanh nghiệp lớn, đoàn thể) và việc cần uy tín để quy tụ người. Tiền bạc thường đến theo vị trí và lòng tin người khác đặt vào, ít khi nhờ đầu cơ. Lúc đầu có thể phải tự gánh; khi đã có nhóm người tin cậy thì việc mới lên rõ.
 
