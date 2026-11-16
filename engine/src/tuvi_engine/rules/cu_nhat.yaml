@@ -1,8 +1,10 @@
 id: cu_nhat
 name_key: pattern.cu_nhat
 definition: >-
-  Cự Môn và Thái Dương cùng thủ Mệnh (Dần, Thân). Sách chỉ khen Mệnh Dần (Thái Dương vượng);
-  ở Thân Thái Dương hãm (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34).
+  Cự Môn và Thái Dương cùng thủ Mệnh (Dần, Thân). Sách chỉ khen Mệnh Dần; sách không nêu
+  riêng trường hợp Mệnh Thân (tr.34, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch). Độ sáng Thái Dương
+  hãm ở Thân lấy từ bảng đắc tính của engine, không phải từ sách. Thế Cự Nhật ở Thân chiếu
+  Mệnh Dần, sách cũng khen (tr.34), rule này không xét.
 scope: menh
 when:
   palace_has_all: [cu_mon, thai_duong]
@@ -52,3 +54,26 @@ tests:
     than: [hoa_ky]
   effects: []
   note: Hóa Kỵ ở cung đối không tính
+- expect: true
+  menh: dan
+  stars:
+    dan: [cu_mon, thai_duong:V, kinh_duong, da_la]
+  effects: [lower]
+  note: hai sát tinh đồng cung Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: [cu_mon, thai_duong:V]
+    ngo: [kinh_duong]
+    tuat: [da_la]
+    than: [hoa_tinh]
+  effects: [lower]
+  note: ba sát tinh ở tam phương
+- expect: true
+  menh: dan
+  stars:
+    dan: [cu_mon, thai_duong:V]
+    ngo: [kinh_duong]
+    tuat: [da_la]
+  effects: []
+  note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng

@@ -4,7 +4,7 @@ version: 5
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34 (Cự Nhật thủ Mệnh ở Dần có tiếng và lộc; Cự Nhật ở Thân chiếu Mệnh Dần cũng tốt; Cự Môn gặp Thái Dương tốt xấu lẫn lộn; Cự Môn gặp tứ sát hãm thì hung), tr.143–144 (Mệnh Dần có Cự Nhật việc gì cũng thông), tr.146 (Dần cung rất mừng gặp Thái Dương, Cự Môn), tr.25 (Thái Dương ghét Cự Môn hãm che ánh sáng), tr.66 (Thái Dương hãm gặp Cự Môn thì trái ngược, thêm Hóa Kỵ việc trục trặc, có Hóa Lộc thì đỡ), tr.157 (Cự Môn đi cùng Hóa Kỵ không tốt); phần còn lại theo thông lệ']
 book_notes:
-- 'tr.34: Cự Môn gặp Kình Dương, Đà La ở Mệnh Thân, sách cho ốm đau triền miên hoặc sa vào đường bất chính.'
+- 'tr.34: Cự Môn đi với Kình Dương, Đà La, sách cho trai ăn trộm, gái ăn sương (sa vào đường bất chính); có Hỏa, Linh xung chiếu hoặc tam hợp sát tinh thì hỏa ách.'
 ---
 **Tính chất:** Cự Môn và Thái Dương cùng đóng ở Mệnh; trên lá số thế này chỉ có ở Dần hoặc Thân. Cự Môn hóa khí là ám, chủ lời nói, thị phi; Thái Dương là ánh sáng, chủ danh. Thái Dương sáng thì xua được cái tối của Cự Môn, biến lời nói thành tiếng tăm. Sách khen Mệnh Dần: có danh, có lộc, việc gì cũng thông; ở Thân Thái Dương hãm, sách không khen. Phú gốc cho Cự Môn gặp Thái Dương là tốt xấu lẫn lộn.
 
