@@ -61,7 +61,7 @@ cd frontend
 pnpm dev
 ```
 
-Mở http://localhost:3000, nhập ngày giờ sinh → `/la-so`. Ví dụ có sẵn: http://localhost:3000/la-so?name=A&dob=1994-04-23&hour=8&gender=male
+Mở http://localhost:3000, nhập ngày giờ sinh → `/chart`. Ví dụ có sẵn: http://localhost:3000/chart?name=A&dob=1994-04-23&hour=8&gender=male
 
 Kiểm tra nhanh engine:
 
@@ -71,7 +71,7 @@ curl -s localhost:8000/v1/chart -H 'content-type: application/json' \
   -d '{"dob":"1994-04-23","hour":8,"gender":"male"}' | head -c 300
 ```
 
-Nếu engine chưa chạy, trang `/la-so` báo "Không kết nối được máy tính lá số" và giữ form để thử lại.
+Nếu engine chưa chạy, trang `/chart` báo "Không kết nối được máy tính lá số" và giữ form để thử lại.
 
 ## Test
 
@@ -96,7 +96,7 @@ cd frontend && pnpm lint && pnpm build
 
 ## Sự cố
 
-- **`/la-so` báo không kết nối được**: engine chưa chạy hoặc `ENGINE_URL` sai cổng.
+- **`/chart` báo không kết nối được**: engine chưa chạy hoặc `ENGINE_URL` sai cổng.
 - **`… is not a function` sau khi sửa file trong `frontend/src/lib`**: cache hot-reload của Next giữ bản cũ. Dừng `pnpm dev` và chạy lại.
 - **Bấm nút không có phản hồi khi mở bằng `http://127.0.0.1:3000`**: Next dev chặn tài nguyên dev từ origin này nên trang không hydrate. Mở bằng `http://localhost:3000`.
 - **Luận giải hiện "chưa có luận giải AI"**: chưa đặt `OPENAI_API_KEY`, model lỗi (xem log `[interpret]` của `pnpm dev`), hoặc kết quả không qua validator sau 3 lần.

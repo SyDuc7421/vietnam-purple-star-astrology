@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { fetchChart } from "@/lib/chart/engine";
 import { parseChartQuery } from "@/lib/chart/input";
 
-// GET /api/chart?name&dob&hour&gender[&region&ty_muon] → Chart JSON (SPEC §8)
+// GET /api/chart?name&dob&hour&gender[&region&late_rat_hour] → Chart JSON (SPEC §8)
 export async function GET(request: NextRequest) {
   const query = parseChartQuery(request.nextUrl.searchParams);
   if (!query) {

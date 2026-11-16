@@ -41,7 +41,7 @@
   [Lập lá số]
         │
         ▼
-[/la-so?name=…&dob=YYYY-MM-DD&hour=0..11&gender=male|female&region=bac|nam&ty_muon=1]
+[/chart?name=…&dob=YYYY-MM-DD&hour=0..11&gender=male|female&region=north|south&late_rat_hour=1]
   ├─ Bàn lá số 12 cung (render ngay, < 1s)
   ├─ Tóm tắt nhanh (rule-based, không gọi AI): Mệnh/Thân/Cục/Mệnh chủ/Thân chủ, chính tinh cung Mệnh, cách cục phát hiện được
   ├─ Click 1 cung → panel "Giải thích cung" (KB lookup ngay; nút "Luận giải AI" → stream)
@@ -108,8 +108,8 @@
 | Route | Nội dung |
 |---|---|
 | `/` | Hero ngắn + form lập lá số (§2). Validate client-side; ngày không hợp lệ / tương lai → báo lỗi inline. |
-| `/la-so` | Bàn lá số + tóm tắt + panel cung + luận giải AI. |
-| `/da-luu` | Danh sách lá số đã lưu (localStorage). |
+| `/chart` | Bàn lá số + tóm tắt + panel cung + luận giải AI. |
+| `/saved` | Danh sách lá số đã lưu (localStorage). |
 
 ### 3.3 Bàn lá số (Board)
 Layout 4×4, 12 cung theo địa chi cố định, ô trung tâm 2×2 là **Thiên bàn**:
@@ -159,7 +159,7 @@ Layout 4×4, 12 cung theo địa chi cố định, ô trung tâm 2×2 là **Thi�
 
 ```
 Next.js (App Router, shadcn/ui, Tailwind)
-  ├─ UI: /, /la-so, /da-luu
+  ├─ UI: /, /chart, /saved
   └─ Route handlers (BFF): /api/chart, /api/interpret (SSE)
             │ HTTP (internal)
             ▼
@@ -187,19 +187,19 @@ Interpretation worker (trong Next.js hoặc service riêng)
 ### 5.1 Input contract
 ```json
 { "dob": "YYYY-MM-DD", "hour": 0, "gender": "male|female",
-  "region": "bac|nam", "ty_muon": false, "view_year": 2026 }
+  "region": "north|south", "late_rat_hour": false, "view_year": 2026 }
 ```
 - `hour`: 0=Tý (23:00–00:59), 1=Sửu, …, 11=Hợi. Chuyển sang lasotuvi: `gioSinh = hour + 1`.
-- `ty_muon`: chỉ đi với `hour = 0`; sinh 23:00–23:59 (xem docs/decisions/004). Họ tên không gửi sang engine (§9).
+- `late_rat_hour`: chỉ đi với `hour = 0`; sinh 23:00–23:59 (xem docs/decisions/004). Họ tên không gửi sang engine (§9).
 - `view_year`: mặc định năm hiện tại; dùng cho tiểu hạn, sao lưu niên.
 
 ### 5.2 Normalization
 - Dương → âm lịch: thuật toán Hồ Ngọc Đức (đã có trong lasotuvi `Lich_HND`, nhận tham số `timeZone`).
 - **Timezone lịch sử: hỗ trợ ở MVP.**
-  - Form thêm field **"Nơi sinh"**: `bac` (mặc định) | `nam`. Field chỉ hiện khi năm sinh < 1976.
+  - Form thêm field **"Nơi sinh"**: `north` (mặc định) | `south`. Field chỉ hiện khi năm sinh < 1976.
   - Offset tra từ `data/vn_tz_history.yaml`, sau đó truyền vào `timeZone` cho phần đổi lịch:
 
-    | Giai đoạn | `nam` (Sài Gòn, theo tzdata `Asia/Ho_Chi_Minh`) | `bac` (Hà Nội) |
+    | Giai đoạn | `south` (Sài Gòn, theo tzdata `Asia/Ho_Chi_Minh`) | `north` (Hà Nội) |
     |---|---|---|
     | 1911-05-01 → 1942-12-31 | +7 | +7 |
     | 1943-01-01 → 1945-03-14 | +8 | +8 |
@@ -212,8 +212,8 @@ Interpretation worker (trong Next.js hoặc service riêng)
     | từ 1975-06-13 | +7 | +7 |
 
   - Nguồn: IANA tzdata (`Asia/Ho_Chi_Minh`); mốc miền Bắc 08/08/1967 theo thread IANA tz mailing list 05/2011. Các ô "cần xác minh" giữ giống miền Nam cho đến khi có nguồn tốt hơn.
-  - Golden test bắt buộc: **Tết Mậu Thân 1968** phải ra hai ngày khác nhau cho `bac` và `nam`.
-- **Giờ Tý muộn (23:00–23:59): tính sang ngày hôm sau** (cả ngày âm lẫn can chi ngày). Form tách "Tý sớm" / "Tý muộn", gửi `ty_muon=1` (docs/decisions/004).
+  - Golden test bắt buộc: **Tết Mậu Thân 1968** phải ra hai ngày khác nhau cho `north` và `south`.
+- **Giờ Tý muộn (23:00–23:59): tính sang ngày hôm sau** (cả ngày âm lẫn can chi ngày). Form tách "Tý sớm" / "Tý muộn", gửi `late_rat_hour=1` (docs/decisions/004).
 - Validate: năm 1900–2100, ngày hợp lệ.
 
 ### 5.3 Base engine & patches
@@ -265,23 +265,23 @@ Fork [`doanguyen/lasotuvi`](https://github.com/doanguyen/lasotuvi) (MIT, giữ L
 ### 5.4 Output: Chart JSON (canonical)
 ```json
 {
-  "meta": { "engine_version": "0.1.0", "input": {…} },
-  "thien_ban": {
+  "meta": { "engine_version": "0.2.0", "input": {…} },
+  "center": {
     "solar": "2026-10-01", "lunar": { "y": 2026, "m": 8, "d": 21, "leap": false },
-    "can_chi": { "year": "binh_ngo", "month": "dinh_dau", "day": "mau_than", "hour": "at_mao" },
-    "am_duong": "duong_nu", "ban_menh": "thien_ha_thuy", "cuc": { "id": "kim_tu_cuc", "so": 4 },
-    "menh_chu": "pha_quan", "than_chu": "hoa_tinh",
-    "cung_menh": "ngo", "cung_than": "ty", "thuan_nghich": "thuan_ly",
+    "stem_branch": { "year": "binh_ngo", "month": "dinh_dau", "day": "mau_than", "hour": "at_mao" },
+    "yin_yang": "duong_nu", "nayin": "thien_ha_thuy", "cuc": { "id": "kim_tu_cuc", "number": 4 },
+    "life_ruler": "pha_quan", "body_ruler": "hoa_tinh",
+    "life_branch": "ngo", "body_branch": "ty", "yin_yang_harmony": "concordant",
     "tuan": ["dan", "mao"], "triet": ["thin", "ti"], "view_year": 2026
   },
   "palaces": [
     {
-      "branch": "ngo", "stem": "giap", "name": "menh", "is_than": false,
-      "dai_han": 4, "tieu_han": "thin", "trang_sinh": "duong",
+      "branch": "ngo", "stem": "giap", "name": "menh", "is_body": false,
+      "decade_start": 4, "minor_limit_branch": "thin", "life_stage": "duong",
       "stars": [
-        { "id": "that_sat", "kind": "chinh", "brightness": "M", "element": "kim", "polarity": null },
-        { "id": "kinh_duong", "kind": "phu", "brightness": "H", "element": "kim", "polarity": "xau" },
-        { "id": "thai_tue", "kind": "phu", "element": "hoa", "polarity": "xau", "luu": true }
+        { "id": "that_sat", "kind": "main", "brightness": "M", "element": "kim", "polarity": null },
+        { "id": "kinh_duong", "kind": "minor", "brightness": "H", "element": "kim", "polarity": "bad" },
+        { "id": "thai_tue", "kind": "minor", "element": "hoa", "polarity": "bad", "flowing": true }
       ]
     }
   ]
@@ -300,36 +300,36 @@ Pure function `Chart → FactSheet`. Mỗi fact có `id` ổn định để AI t
 | Fact type | Ví dụ id | Nội dung |
 |---|---|---|
 | `star_in_palace` | `f.menh.that_sat` | sao, cung, đắc tính |
-| `tam_phuong` | `f.menh.tam_phuong` | 4 cung tam phương tứ chính + sao trong đó |
-| `tu_hoa` | `f.tu_hoa.ky` | Hóa X ở cung nào, đi với sao nào |
-| `sat_tinh_hoi` | `f.menh.sat_hoi` | Kình/Đà/Không/Kiếp/Hỏa/Linh trong tam phương |
-| `giap_cung` | `f.menh.giap` | cặp sao giáp cung (Tả Hữu, Xương Khúc, Kình Đà…) |
-| `vcd` | `f.phu_mau.vcd` | Vô Chính Diệu + chính tinh mượn từ đối cung |
-| `tuan_triet` | `f.tai_bach.tuan` | cung bị Tuần/Triệt |
-| `han` | `f.han.dai_han_hien_tai` | đại hạn/tiểu hạn theo tuổi tại `view_year` |
-| `than_cu` | `f.than_cu` | Thân cư cung nào |
+| `trine` | `f.menh.trine` | 4 cung tam phương tứ chính + sao trong đó |
+| `transformation` | `f.transformation.ky` | Hóa X ở cung nào, đi với sao nào |
+| `malefic_convergence` | `f.menh.malefic_convergence` | Kình/Đà/Không/Kiếp/Hỏa/Linh trong tam phương |
+| `flanking` | `f.menh.flank` | cặp sao giáp cung (Tả Hữu, Xương Khúc, Kình Đà…) |
+| `no_main_star` | `f.phu_mau.no_main_star` | Vô Chính Diệu + chính tinh mượn từ đối cung |
+| `voids` | `f.tai_bach.tuan` | cung bị Tuần/Triệt |
+| `period` | `f.period.current_decade` | đại hạn/tiểu hạn theo tuổi tại `view_year` |
+| `body_palace` | `f.body_palace` | Thân cư cung nào |
 
 ### 6.2 Rule DSL (cách cục)
 File YAML trong `rules/`, mỗi rule một file, có version:
 ```yaml
 id: sat_pha_tham
-name_key: cach.sat_pha_tham          # label + mô tả nằm trong KB
+name_key: pattern.sat_pha_tham       # label + mô tả nằm trong KB
 scope: menh                           # palace được xét (hoặc "any")
 when:
   all:
-    - tam_phuong_has_all: [that_sat, pha_quan, tham_lang]
+    - trine_has_all: [that_sat, pha_quan, tham_lang]
 modifiers:
-  - if: { tam_phuong_has_any: [kinh_duong, da_la, dia_khong, dia_kiep] }
-    effect: giam
-    note_key: cach.sat_pha_tham.gap_sat
-  - if: { tam_phuong_has_any: [hoa_loc, loc_ton] }
-    effect: tang
-    note_key: cach.sat_pha_tham.gap_loc
-evidence: [tam_phuong]                # fact types dùng làm căn cứ
+  - if: { trine_has_any: [kinh_duong, da_la, dia_khong, dia_kiep] }
+    effect: lower
+    note_key: pattern.sat_pha_tham.gap_sat
+  - if: { trine_has_any: [hoa_loc, loc_ton] }
+    effect: raise
+    note_key: pattern.sat_pha_tham.gap_loc
+evidence: [trine]                     # fact types dùng làm căn cứ
 status: draft                         # draft | agent_reviewed | expert_reviewed
 review: { by: null, at: null, notes: null }
 ```
-- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `tam_phuong_has_all/any`, `doi_cung_has`, `giap`, `brightness_in`, `branch_in`, `is_vcd`, `not`, `all/any`. Bản cài đặt thêm `is_than`, `tuan_triet`, `star_at`, `moi_cung_mot`, `dong_cung` (engine/src/tuvi_engine/rules.py).
+- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `trine_has_all/any`, `opposite_has_any`, `flank`, `brightness_in`, `branch_in`, `no_main_star`, `not`, `all/any`. Bản cài đặt thêm `is_body`, `void`, `void_on`, `star_at`, `one_per_palace`, `same_palace`, `count_at_least`, `transforms`, `in_palace` (engine/src/tuvi_engine/rules.py).
 - Test dương/âm khai báo ngay trong file rule (`tests:` — lá số tổng hợp theo `menh`, `stars`, `than`, `tuan`, `triet`).
 - Output: `RuleMatch { rule_id, palace, effect[], evidence_fact_ids[] }`.
 
@@ -346,12 +346,12 @@ Structured content, tra theo key (không dùng vector search cho luận giải l
 | Collection | Key | Ước lượng số entry |
 |---|---|---|
 | `star_palace` | `{star}.{palace}.{brightness_group}` | 14 chính tinh × 12 cung × {miếu-vượng, đắc-bình, hãm} |
-| `star_general` | `sao.{star}` | tất cả sao (ý nghĩa chung, tính chất, ngũ hành) |
-| `palace` | `cung.{palace}` | 12 cung: chủ đề, câu hỏi cung trả lời |
-| `cach_cuc` | `cach.{id}[.{modifier}]` | ~30 cách cục + biến thể |
-| `tu_hoa` | `hoa_{x}.{palace}` | 4 × 12 |
-| `to_hop` | `to_hop.{id}.{palace}` | tổ hợp sao tại cung (chính tinh + sát/hóa/cát cụ thể), có điều kiện `when` + test; nội dung cụ thể hơn `star_palace` (biểu hiện, mức nặng nhẹ) |
-| `han` | `dai_han.{palace}`, `tieu_han.*` | hướng dẫn luận hạn |
+| `star_general` | `star.{star}` | tất cả sao (ý nghĩa chung, tính chất, ngũ hành) |
+| `palace` | `palace.{palace}` | 12 cung: chủ đề, câu hỏi cung trả lời |
+| `patterns` | `pattern.{id}[.{modifier}]` | ~30 cách cục + biến thể |
+| `transformations` | `hoa_{x}.{palace}` | 4 × 12 |
+| `combos` | `combo.{id}.{palace}` | tổ hợp sao tại cung (chính tinh + sát/hóa/cát cụ thể), có điều kiện `when` + test; nội dung cụ thể hơn `star_palace` (biểu hiện, mức nặng nhẹ) |
+| `periods` | `decade.{palace}`, `minor_limit.*`, `period.guide`, `period_star.*` | hướng dẫn luận hạn |
 
 Entry format (Markdown + front-matter):
 ```markdown
@@ -374,27 +374,27 @@ sources: ["tự biên soạn", "tham khảo: <sách/tác giả>"]
 - Cần đánh giá kỹ các file `REASONING_ENGINE.md`, `STAR_KNOWLEDGE_BASE.md`, `PALACE_CROSS_REFERENCE.md`, `OUTPUT_CONTRACT.md` trước khi tái sử dụng (giữ attribution MIT).
 
 ### 7.2 Context assembly
-Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snippets (key lookup)` + `user_context {age, gender, cong_viec?, moi_quan_he?}` → prompt. Không cắt KB theo ngân sách token: nạp mọi entry liên quan (chính tinh cung trọng tâm, cách cục, Tứ Hóa, chính tinh các cung tam phương trong đúng cung của nó, cung, phụ tinh), xếp theo thứ tự đó; câu phú khớp đưa hết, model tự chọn câu sát. Ưu tiên độ sâu của luận giải hơn chi phí token.
+Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snippets (key lookup)` + `user_context {age, gender, occupation?, relationship?}` → prompt. Không cắt KB theo ngân sách token: nạp mọi entry liên quan (chính tinh cung trọng tâm, cách cục, Tứ Hóa, chính tinh các cung tam phương trong đúng cung của nó, cung, phụ tinh), xếp theo thứ tự đó; câu phú khớp đưa hết, model tự chọn câu sát. Ưu tiên độ sâu của luận giải hơn chi phí token.
 
 ### 7.3 Sections (MVP)
 | Section id | Nội dung | Fact chính |
 |---|---|---|
-| `tong_quan` | Bản mệnh, khí chất, điểm nổi bật của lá số | Mệnh, Thân, tam phương Mệnh, cách cục |
-| `cung.{palace}` | Luận 1 cung (on-demand khi click) | star_in_palace, tam phương, Tứ Hóa, Tuần/Triệt |
-| `dai_han_hien_tai` | Đại hạn đang chạy (10 năm) | han, cung đại hạn + tam phương |
-| `luu_nien` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
-| `luu_nguyet` | 12 tháng âm lịch của năm xem (on-demand) | tháng Giêng tại lưu Đẩu Quân (docs/decisions/010), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa |
-| `hoi` | Câu hỏi tự do của người xem (`cau_hoi`, ≤ 300 ký tự, nằm trong cache key) | cả lá số: sao, fact tổng hợp, cách cục, tổ hợp, câu phú 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; model tự chọn cung liên quan; trả lời theo mẫu kết luận tạm → căn cứ → phản chứng → thời điểm → điều cần để ý |
-| `chu_de.{topic}` | Chuyên đề xuyên cung (on-demand): `su_nghiep_tai_chinh`, `tinh_duyen_gia_dao`, `suc_khoe` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
+| `overview` | Bản mệnh, khí chất, điểm nổi bật của lá số | Mệnh, Thân, tam phương Mệnh, cách cục |
+| `palace.{palace}` | Luận 1 cung (on-demand khi click) | star_in_palace, tam phương, Tứ Hóa, Tuần/Triệt |
+| `current_decade` | Đại hạn đang chạy (10 năm) | period, cung đại hạn + tam phương |
+| `yearly` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
+| `monthly` | 12 tháng âm lịch của năm xem (on-demand) | tháng Giêng tại lưu Đẩu Quân (docs/decisions/010), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa |
+| `ask` | Câu hỏi tự do của người xem (`question`, ≤ 300 ký tự, nằm trong cache key) | cả lá số: sao, fact tổng hợp, cách cục, tổ hợp, câu phú 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; model tự chọn cung liên quan; trả lời theo mẫu kết luận tạm → căn cứ → phản chứng → thời điểm → điều cần để ý |
+| `topic.{topic}` | Chuyên đề xuyên cung (on-demand): `career_finance`, `love_family`, `health` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
 
 ### 7.4 Prompt & output contract
 - System prompt cố định theo `prompt_version`: vai trò, giọng văn (tiếng Việt, rõ ràng, không hù dọa, không phán định mệnh tuyệt đối; lời khuyên chỉ ở dạng gợi ý gắn với xu hướng lá số, không đụng sinh mạng và quyết định lớn — chi tiết ở `kb/README.md` mục "Lời khuyên"), **chỉ được dùng facts/rules/KB được cung cấp**.
 - **Quy tắc ngôn ngữ trong prompt**: giữ nguyên thuật ngữ Hán Việt đúng như `label` trong glossary; không dịch nghĩa đen tên sao/cung/cách cục; không chen tiếng Anh/Trung; khi giải thích thì dùng `gloss`. Prompt luôn kèm phần glossary của các sao có trong context.
-- **Độ sâu**: không giới hạn số đoạn. Prompt yêu cầu đi hết các tầng xét (§7.1.1) mà lá số có dữ kiện; mỗi nhận định đi từ căn cứ (sao, vị trí, đắc tính, phối hợp) tới biểu hiện cụ thể trong đời sống của chủ đề cung; nói rõ sao nào tăng/giảm/đổi tính chất sao nào, cách cục thành trọn hay bị giảm vì gì; áp vào `cong_viec`/`moi_quan_he` nếu có; kết bằng đoạn tổng hợp. Mỗi đoạn có `heading`.
+- **Độ sâu**: không giới hạn số đoạn. Prompt yêu cầu đi hết các tầng xét (§7.1.1) mà lá số có dữ kiện; mỗi nhận định đi từ căn cứ (sao, vị trí, đắc tính, phối hợp) tới biểu hiện cụ thể trong đời sống của chủ đề cung; nói rõ sao nào tăng/giảm/đổi tính chất sao nào, cách cục thành trọn hay bị giảm vì gì; áp vào `occupation`/`relationship` nếu có; kết bằng đoạn tổng hợp. Mỗi đoạn có `heading`.
 - Output **structured JSON** (JSON schema / tool call), không phải văn bản tự do:
 ```json
 {
-  "section": "tong_quan",
+  "section": "overview",
   "paragraphs": [
     { "heading": "Chính tinh tại Mệnh", "text": "…", "claims": [
         { "statement": "Thất Sát miếu tại Mệnh…", "fact_ids": ["f.menh.that_sat"], "kb_keys": ["that_sat.menh.mieu_vuong"] } ] }
@@ -444,7 +444,7 @@ Thay cho chuyên gia ở MVP: một **LLM agent review offline** (không chạy 
 |---|---|---|
 | GET | `/api/chart?name&dob&hour&gender&view_year` | → Chart JSON + display labels. Cacheable. |
 | GET | `/api/facts?…` | → FactSheet + RuleMatch[] (debug + panel cung). |
-| POST | `/api/interpret` | body `{ input, section }` (`input` = query string của `/la-so`; công việc, mối quan hệ lấy từ đó làm `user_context`) → **SSE**: `section_start`, `paragraph`, `validating`, `section_done` (`source: ai|cache|fallback`), `error`. |
+| POST | `/api/interpret` | body `{ input, section }` (`input` = query string của `/chart`; công việc, mối quan hệ lấy từ đó làm `user_context`) → **SSE**: `section_start`, `paragraph`, `validating`, `section_done` (`source: ai|cache|fallback`), `error`. |
 | GET | `/api/kb/{key}` | → KB entry (panel cung). |
 
 Engine service (internal): `POST /v1/chart`, `POST /v1/facts`, `POST /v1/rules/match`, `POST /v1/context` (context theo section, §7.2), `GET /v1/kb/{key}`, `POST /v1/kb/lookup`.
@@ -485,9 +485,9 @@ Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 | Phase | Deliverable | Exit criteria |
 |---|---|---|
 | **M1 — Engine** | lasotuvi fork + patches P1–P10 + Chart JSON + `/api/chart` | Golden 100% trên bộ đã khóa |
-| **M2 — Board UI** | `/`, `/la-so`, `/da-luu`, board 12 cung, panel cung (facts only) | Render đúng mọi golden case; mobile list view |
+| **M2 — Board UI** | `/`, `/chart`, `/saved`, board 12 cung, panel cung (facts only) | Render đúng mọi golden case; mobile list view |
 | **M3 — Facts & Rules** | FactSheet + rule engine + 30 cách cục (draft) | Test rules pass; panel hiển thị cách cục |
-| **M4 — KB** | KB `star_palace` + `star_general` + `palace` + `cach_cuc` (draft) | Mọi key được rule/facts tham chiếu đều có entry |
+| **M4 — KB** | KB `star_palace` + `star_general` + `palace` + `patterns` (draft) | Mọi key được rule/facts tham chiếu đều có entry |
 | **M5 — AI** | `/api/interpret` SSE, 4 section, validator, cache | Validator pass ≥ ngưỡng chốt sau đợt chấm đầu |
 | Phase 2 | Chat theo lá số, PDF, email | — |
 | Phase 3 | Bát Tự + đối chiếu, port engine sang TS (tùy chọn) | — |

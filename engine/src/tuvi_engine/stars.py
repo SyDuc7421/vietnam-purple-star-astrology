@@ -1,6 +1,6 @@
 """Bảng sao: saoID của lasotuvi → canonical id (SPEC §1.3), override tốt/xấu."""
 
-# saoID lasotuvi → id ASCII. Vòng Tràng Sinh (39–50) không phải sao trên ô cung, xuất ở palace.trang_sinh.
+# saoID lasotuvi → id ASCII. Vòng Tràng Sinh (39–50) không phải sao trên ô cung, xuất ở palace.life_stage.
 STAR_ID: dict[int, str] = {
     # chính tinh
     1: "tu_vi", 2: "liem_trinh", 3: "thien_dong", 4: "vu_khuc", 5: "thai_duong", 6: "thien_co",

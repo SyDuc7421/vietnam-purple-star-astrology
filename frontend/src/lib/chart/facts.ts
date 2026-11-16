@@ -128,7 +128,7 @@ const TU_HOA_BY_STEM: Record<(typeof STEMS)[number], [string, string, string, st
 };
 export const LUU_HOA_LABEL = ["Lưu Lộc", "Lưu Quyền", "Lưu Khoa", "Lưu Kỵ"] as const;
 
-// Lưu Tứ Hóa của năm xem (cùng engine facts.py f.han.luu_tu_hoa.*): cung của sao gốc được hóa → nhãn
+// Lưu Tứ Hóa của năm xem (cùng engine facts.py f.period.yearly_transformation.*): cung của sao gốc được hóa → nhãn
 export function luuTuHoa(chart: Chart): Partial<Record<Branch, { hoa: string; star: string }[]>> {
   const stem = STEMS[(chart.center.view_year + 6) % 10];
   const out: Partial<Record<Branch, { hoa: string; star: string }[]>> = {};

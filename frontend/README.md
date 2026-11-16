@@ -1,6 +1,6 @@
 # frontend — Tử Vi
 
-Next.js (App Router) + Tailwind v4 + shadcn/ui. Giao diện `/`, `/la-so`, `/da-luu` và BFF `/api/chart`, `/api/facts` gọi sang engine.
+Next.js (App Router) + Tailwind v4 + shadcn/ui. Giao diện `/`, `/chart`, `/saved` và BFF `/api/chart`, `/api/facts` gọi sang engine.
 
 Hướng dẫn cài và chạy cả hệ thống: [README gốc](../README.md). Thiết kế: [DESIGN.md](DESIGN.md).
 
