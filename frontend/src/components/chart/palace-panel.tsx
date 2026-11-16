@@ -3,6 +3,7 @@ import { StarName } from "@/components/chart/palace-cell";
 import { KbBody } from "@/components/chart/kb-body";
 import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { hanInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
 import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel, comboTitle } from "@/lib/chart/labels";
@@ -11,7 +12,7 @@ import type { SectionId } from "@/lib/interpret/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2 border-t border-wood pt-4">
+    <section className="space-y-2 border-t border-wood pt-4 first:border-t-0 first:pt-0">
       <h3 className="font-serif text-lg font-semibold">{title}</h3>
       {children}
     </section>
@@ -103,185 +104,218 @@ export function PalacePanel({
 
       {kb?.[`palace.${palace.name}`] && <KbBody body={kb[`palace.${palace.name}`].body} />}
 
-      <Section title="Chính tinh">
-        {f.majors.length ? (
-          <ul className="space-y-1">
-            {f.majors.map((s) => (
-              <li key={s.id} className="text-base font-semibold">
-                <StarName star={s} />
-                {s.brightness && <span className="font-normal text-ink-soft"> · {BRIGHTNESS_LABEL[s.brightness].name}</span>}
-              </li>
+      <Tabs defaultValue="stars" className="gap-4">
+        <div className="-mx-1 overflow-x-auto px-1">
+          <TabsList variant="line" className="h-auto w-max min-w-full justify-start gap-1 border-b border-wood pb-0">
+            {[
+              ["stars", "Sao"],
+              ["trine", "Tam phương"],
+              ["patterns", "Cách cục"],
+              ["meaning", "Ý nghĩa sao"],
+              ["period", "Vận hạn"],
+              ...(input ? [["ai", "Luận giải AI"]] : []),
+            ].map(([v, label]) => (
+              <TabsTrigger
+                key={v}
+                value={v}
+                className="h-auto flex-none px-3 py-2 font-serif text-base data-active:text-cinnabar-text group-data-[variant=line]/tabs-list:data-active:after:bg-cinnabar after:-bottom-px"
+              >
+                {label}
+              </TabsTrigger>
             ))}
-          </ul>
-        ) : (
-          <p>
-            Vô Chính Diệu. Mượn chính tinh cung xung chiếu ({BRANCH_LABEL[f.vcd!.from]}):{" "}
-            <StarList stars={f.vcd!.stars} empty="cũng không có chính tinh" />
-          </p>
-        )}
-      </Section>
-
-      <Section title="Phụ tinh">
-        <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
-          <dt className="text-ink-soft">Sao tốt</dt>
-          <dd>
-            <StarList stars={f.good} />
-          </dd>
-          <dt className="text-ink-soft">Sao xấu</dt>
-          <dd>
-            <StarList stars={f.bad} />
-          </dd>
-          {f.flowing.length > 0 && (
-            <>
-              <dt className="text-ink-soft">Lưu niên</dt>
-              <dd>
-                <StarList stars={f.flowing} />
-              </dd>
-            </>
+          </TabsList>
+        </div>
+        <TabsContent value="stars" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+        <Section title="Chính tinh">
+          {f.majors.length ? (
+            <ul className="space-y-1">
+              {f.majors.map((s) => (
+                <li key={s.id} className="text-base font-semibold">
+                  <StarName star={s} />
+                  {s.brightness && <span className="font-normal text-ink-soft"> · {BRIGHTNESS_LABEL[s.brightness].name}</span>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              Vô Chính Diệu. Mượn chính tinh cung xung chiếu ({BRANCH_LABEL[f.vcd!.from]}):{" "}
+              <StarList stars={f.vcd!.stars} empty="cũng không có chính tinh" />
+            </p>
           )}
-        </dl>
-      </Section>
+        </Section>
 
-      <Section title="Tứ Hóa, Tuần, Triệt">
-        <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
-          <dt className="text-ink-soft">Tứ Hóa</dt>
-          <dd>
-            <StarList stars={f.tuHoa} />
-          </dd>
-          <dt className="text-ink-soft">Tuần / Triệt</dt>
-          <dd className="flex gap-2">
-            {f.tuanTriet.length ? (
-              f.tuanTriet.map((t) => (
-                <SealBadge key={t} className="text-sm">
-                  {t === "tuan" ? "Tuần" : "Triệt"}
-                </SealBadge>
-              ))
-            ) : (
-              <span className="text-ink-soft">Không bị án ngữ</span>
+        <Section title="Phụ tinh">
+          <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
+            <dt className="text-ink-soft">Sao tốt</dt>
+            <dd>
+              <StarList stars={f.good} />
+            </dd>
+            <dt className="text-ink-soft">Sao xấu</dt>
+            <dd>
+              <StarList stars={f.bad} />
+            </dd>
+            {f.flowing.length > 0 && (
+              <>
+                <dt className="text-ink-soft">Lưu niên</dt>
+                <dd>
+                  <StarList stars={f.flowing} />
+                </dd>
+              </>
             )}
-          </dd>
-        </dl>
-        {f.tuHoa.map((s) => {
-          const entry = kb?.[`${s.id}.${palace.name}`];
-          return entry && <KbBody key={s.id} body={entry.body} className="text-ui" />;
-        })}
-      </Section>
+          </dl>
+        </Section>
 
-      <Section title="Tam phương tứ chính">
-        <ul className="space-y-1">
-          {f.tamPhuong.map(({ role, palace: p }) => {
-            const majors = p.stars.filter((s) => s.kind === "main");
-            return (
-              <li key={p.branch}>
-                <button
-                  type="button"
-                  onClick={() => onSelect?.(p.branch)}
-                  className="grid w-full grid-cols-[6rem_1fr] gap-2 rounded-[var(--radius)] px-1 py-0.5 text-left hover:bg-muted"
-                >
-                  <span className="text-ink-soft">{role === "trine" ? "Tam hợp" : "Xung chiếu"}</span>
-                  <span>
-                    <span className="font-medium">
-                      {PALACE_LABEL[p.name]} ({BRANCH_LABEL[p.branch]})
-                    </span>
-                    {": "}
-                    {majors.length ? majors.map((s) => starLabel(s)).join(", ") : "VCD"}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="text-caption text-ink-soft">
-          Sát tinh hội chiếu:{" "}
-          {f.satHoi.length
-            ? f.satHoi.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
-            : "không có"}
-        </p>
-      </Section>
-
-      <Section title="Vận hạn">
-        {(() => {
-          const han = hanInfo(chart);
-          const current = han.daiHan?.branch === palace.branch;
-          const tieu = han.tieuHan.branch === palace.branch;
-          const dai = kb?.[`decade.${palace.name}`];
-          const tieuEntry = kb?.[`minor_limit.${palace.name}`];
-          return (
-            <div className="space-y-3">
-              <p className="font-medium">
-                Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
-                {current && <Badge className="ml-2">Đang chạy · {han.age} tuổi</Badge>}
-                {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.center.view_year}</Badge>}
-              </p>
-              {dai && <KbBody body={dai.body} className="text-ui" />}
-              {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}
-              {kb?.["period.guide"] && (
-                <details className="text-ui">
-                  <summary className="cursor-pointer text-ink-soft">Cách luận hạn</summary>
-                  <KbBody body={kb["period.guide"].body} className="mt-2 text-ui" />
-                </details>
+        <Section title="Tứ Hóa, Tuần, Triệt">
+          <dl className="grid gap-2 sm:grid-cols-[6rem_1fr]">
+            <dt className="text-ink-soft">Tứ Hóa</dt>
+            <dd>
+              <StarList stars={f.tuHoa} />
+            </dd>
+            <dt className="text-ink-soft">Tuần / Triệt</dt>
+            <dd className="flex gap-2">
+              {f.tuanTriet.length ? (
+                f.tuanTriet.map((t) => (
+                  <SealBadge key={t} className="text-sm">
+                    {t === "tuan" ? "Tuần" : "Triệt"}
+                  </SealBadge>
+                ))
+              ) : (
+                <span className="text-ink-soft">Không bị án ngữ</span>
               )}
+            </dd>
+          </dl>
+          {f.tuHoa.map((s) => {
+            const entry = kb?.[`${s.id}.${palace.name}`];
+            return entry && <KbBody key={s.id} body={entry.body} className="text-ui" />;
+          })}
+        </Section>
+
+        </TabsContent>
+        <TabsContent value="trine" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+        <Section title="Tam phương tứ chính">
+          <ul className="space-y-1">
+            {f.tamPhuong.map(({ role, palace: p }) => {
+              const majors = p.stars.filter((s) => s.kind === "main");
+              return (
+                <li key={p.branch}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect?.(p.branch)}
+                    className="grid w-full grid-cols-[6rem_1fr] gap-2 rounded-[var(--radius)] px-1 py-0.5 text-left hover:bg-muted"
+                  >
+                    <span className="text-ink-soft">{role === "trine" ? "Tam hợp" : "Xung chiếu"}</span>
+                    <span>
+                      <span className="font-medium">
+                        {PALACE_LABEL[p.name]} ({BRANCH_LABEL[p.branch]})
+                      </span>
+                      {": "}
+                      {majors.length ? majors.map((s) => starLabel(s)).join(", ") : "VCD"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-caption text-ink-soft">
+            Sát tinh hội chiếu:{" "}
+            {f.satHoi.length
+              ? f.satHoi.map(({ star, branch: b }) => `${starLabel(star)} (${BRANCH_LABEL[b]})`).join(", ")
+              : "không có"}
+          </p>
+        </Section>
+
+        </TabsContent>
+        <TabsContent value="patterns" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+        <Section title="Cách cục">
+          {matches === null ? (
+            <Pending>Không tải được cách cục.</Pending>
+          ) : (
+            (() => {
+              const here = matches.filter((m) => m.branch === palace.branch);
+              return here.length ? <CachCucList matches={here} kb={kb} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
+            })()
+          )}
+        </Section>
+
+        {kb && combos?.some((t) => t.branch === palace.branch && kb[t.key]) && (
+          <Section title="Tổ hợp sao tại cung">
+            <div className="space-y-4">
+              {combos
+                .filter((t) => t.branch === palace.branch && kb[t.key])
+                .map((t) => (
+                  <div key={t.key} className="space-y-1">
+                    <h4 className="font-semibold">{comboTitle(t.key)}</h4>
+                    <KbBody body={kb[t.key].body} />
+                  </div>
+                ))}
             </div>
-          );
-        })()}
-      </Section>
-
-      <Section title="Cách cục">
-        {matches === null ? (
-          <Pending>Không tải được cách cục.</Pending>
-        ) : (
-          (() => {
-            const here = matches.filter((m) => m.branch === palace.branch);
-            return here.length ? <CachCucList matches={here} kb={kb} /> : <Pending>Không có cách cục nào xét tại cung này.</Pending>;
-          })()
+          </Section>
         )}
-      </Section>
 
-      {kb && combos?.some((t) => t.branch === palace.branch && kb[t.key]) && (
-        <Section title="Tổ hợp sao tại cung">
-          <div className="space-y-4">
-            {combos
-              .filter((t) => t.branch === palace.branch && kb[t.key])
-              .map((t) => (
-                <div key={t.key} className="space-y-1">
-                  <h4 className="font-semibold">{comboTitle(t.key)}</h4>
-                  <KbBody body={kb[t.key].body} />
+        </TabsContent>
+        <TabsContent value="meaning" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+        <Section title="Ý nghĩa sao trong cung">
+          {kb === null ? (
+            <Pending>Không tải được nội dung.</Pending>
+          ) : (
+            <div className="space-y-4">
+              {starPalaceKeys(chart, branch).map(({ star, key, borrowed }) => (
+                <div key={key} className="space-y-1">
+                  <h4 className="font-semibold">
+                    {STAR_LABEL[star]}
+                    {borrowed && <span className="font-normal text-ink-soft"> (mượn từ cung xung chiếu)</span>}
+                  </h4>
+                  {kb[key] ? <KbBody body={kb[key].body} /> : <Pending>Chưa có nội dung.</Pending>}
                 </div>
               ))}
-          </div>
+              <DraftNote />
+            </div>
+          )}
         </Section>
-      )}
 
-      <Section title="Ý nghĩa sao trong cung">
-        {kb === null ? (
-          <Pending>Không tải được nội dung.</Pending>
-        ) : (
-          <div className="space-y-4">
-            {starPalaceKeys(chart, branch).map(({ star, key, borrowed }) => (
-              <div key={key} className="space-y-1">
-                <h4 className="font-semibold">
-                  {STAR_LABEL[star]}
-                  {borrowed && <span className="font-normal text-ink-soft"> (mượn từ cung xung chiếu)</span>}
-                </h4>
-                {kb[key] ? <KbBody body={kb[key].body} /> : <Pending>Chưa có nội dung.</Pending>}
+        </TabsContent>
+        <TabsContent value="period" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+        <Section title="Vận hạn">
+          {(() => {
+            const han = hanInfo(chart);
+            const current = han.daiHan?.branch === palace.branch;
+            const tieu = han.tieuHan.branch === palace.branch;
+            const dai = kb?.[`decade.${palace.name}`];
+            const tieuEntry = kb?.[`minor_limit.${palace.name}`];
+            return (
+              <div className="space-y-3">
+                <p className="font-medium">
+                  Đại hạn {f.daiHan[0]}–{f.daiHan[1]} tuổi
+                  {current && <Badge className="ml-2">Đang chạy · {han.age} tuổi</Badge>}
+                  {tieu && <Badge variant="secondary" className="ml-2">Tiểu hạn năm {chart.center.view_year}</Badge>}
+                </p>
+                {dai && <KbBody body={dai.body} className="text-ui" />}
+                {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}
+                {kb?.["period.guide"] && (
+                  <details className="text-ui">
+                    <summary className="cursor-pointer text-ink-soft">Cách luận hạn</summary>
+                    <KbBody body={kb["period.guide"].body} className="mt-2 text-ui" />
+                  </details>
+                )}
               </div>
-            ))}
-            <DraftNote />
-          </div>
-        )}
-      </Section>
+            );
+          })()}
+        </Section>
 
-      {input && (
-        <div className="border-t border-wood pt-4">
-          <InterpretationBlock
-            key={f.palace.name}
-            input={input}
-            section={`palace.${f.palace.name}` as SectionId}
-            startLabel="Luận giải AI cho cung này"
-            onSelectPalace={onSelect && ((name) => onSelect(chart.palaces.find((p) => p.name === name)!.branch))}
-          />
-        </div>
-      )}
+        </TabsContent>
+
+        {input && (
+          <TabsContent value="ai" forceMount className="space-y-4 text-ui data-[state=inactive]:hidden">
+            <InterpretationBlock
+              key={f.palace.name}
+              input={input}
+              section={`palace.${f.palace.name}` as SectionId}
+              startLabel="Luận giải AI cho cung này"
+              onSelectPalace={onSelect && ((name) => onSelect(chart.palaces.find((p) => p.name === name)!.branch))}
+            />
+          </TabsContent>
+        )}
+      </Tabs>
     </div>
   );
 }
