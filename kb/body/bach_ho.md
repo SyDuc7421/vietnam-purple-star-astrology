@@ -1,0 +1,9 @@
+---
+key: body.bach_ho
+version: 2
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi hiện đại, ngũ hành Đông y; không phải lời Tử Vi Đẩu Số Toàn Thư']
+---
+**Tính chất:** Bạch Hổ ở Tật Ách, theo ngũ hành Đông y: Kim: máu huyết, xương khớp, té ngã.
+
+**Cần lưu ý:** Nên cẩn thận khi tham gia giao thông, leo trèo.

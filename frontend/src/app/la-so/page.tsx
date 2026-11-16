@@ -45,9 +45,9 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchPa
   }
   // Facts lỗi vẫn hiện lá số; phần cách cục báo không tải được
   const matches = facts.ok ? facts.data.matches : null;
-  const toHop = facts.ok ? facts.data.to_hop ?? [] : null;
+  const combos = facts.ok ? facts.data.combos ?? [] : null;
   // Nội dung knowledge base cho toàn bộ cung + cách cục của lá số, tra một lần (SPEC §7.1)
-  const kb = await fetchKb(kbKeysFor(result.data, matches, toHop));
+  const kb = await fetchKb(kbKeysFor(result.data, matches, combos));
   return (
     <>
       <QuickSummary chart={result.data} matches={matches} />
@@ -55,7 +55,7 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/la-so">, "searchPa
         chart={result.data}
         name={query.name}
         matches={matches}
-        toHop={toHop}
+        combos={combos}
         kb={kb.ok ? kb.data.entries : null}
         input={chartHref(query).split("?")[1]}
       />

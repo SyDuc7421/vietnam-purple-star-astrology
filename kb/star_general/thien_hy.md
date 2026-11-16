@@ -1,6 +1,6 @@
 ---
-key: sao.thien_hy
-version: 4
+key: star.thien_hy
+version: 5
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'theo thông lệ Tử Vi Việt; Tử Vi Đẩu Số Toàn Thư không có lời giải riêng cho sao này (tr.61–62)']
 ---

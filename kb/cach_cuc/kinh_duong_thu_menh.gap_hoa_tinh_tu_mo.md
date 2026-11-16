@@ -1,9 +1,0 @@
----
-key: cach.kinh_duong_thu_menh.gap_hoa_tinh_tu_mo
-version: 1
-status: draft
-sources:
-- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50 (Kình Dương ở Thìn Tuất Sửu Mùi đồng cung Hỏa Tinh thì uy quyền lớn); phần còn lại theo thông lệ'
----
-Điều kiện: Kình Dương ở Mệnh tại Thìn, Tuất, Sửu hoặc Mùi và đồng cung Hỏa Tinh. Cách Kình Dương thủ Mệnh được tăng: sách nói Kình Dương ở tứ mộ đồng cung Hỏa Tinh thì uy quyền áp chúng (tr.50). Sức mạnh và nóng tính của hai sao được cái nền tứ mộ giữ lại, thành quyết đoán, dám nhận việc khó, hợp vai chỉ huy hoặc nghề cần hành động nhanh. Mặt trái là nóng nảy, nói lời khó nghe. Nên giữ kỷ luật bản thân, nghe góp ý trước khi quyết và dành lúc nghỉ cho cơ thể sau những đợt làm gắt.

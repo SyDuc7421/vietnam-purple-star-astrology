@@ -79,8 +79,7 @@ describe("p19", () => {
     expect(PROMPT_VERSION).toBe("p19");
     const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
     expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "facts", "matches", "kb", "verses", "glossary"]);
-    // Tiền tố key KB (kb dai_han.*) đổi ở Task 4 của plan English identifiers
-    const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_.])`).test(SYSTEM_PROMPT));
+    const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_])`).test(SYSTEM_PROMPT));
     expect(old).toEqual([]);
   });
 });

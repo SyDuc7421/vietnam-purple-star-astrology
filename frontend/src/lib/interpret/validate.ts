@@ -91,7 +91,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     for (const s of mentionedTerms(text, ctx.lexicon, "star")) {
       if (!stars.has(s) && !extra?.stars.has(s)) errors.push(`${at}: nhắc sao ${label(ctx, s)} không có trong dữ kiện`);
     }
-    for (const r of mentionedTerms(text, ctx.lexicon, "cach")) {
+    for (const r of mentionedTerms(text, ctx.lexicon, "pattern")) {
       if (!cach.has(r) && !extra?.cach.has(r)) errors.push(`${at}: nhắc cách ${label(ctx, r)} không có trong cách cục đã khớp`);
     }
     // 3. mốc tuổi, năm
@@ -147,7 +147,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     const source = `${verse.text} ${verse.gloss}`;
     checkText(n.explanation, at, {
       stars: mentionedTerms(source, ctx.lexicon, "star"),
-      cach: mentionedTerms(source, ctx.lexicon, "cach"),
+      cach: mentionedTerms(source, ctx.lexicon, "pattern"),
     });
   });
   return errors;

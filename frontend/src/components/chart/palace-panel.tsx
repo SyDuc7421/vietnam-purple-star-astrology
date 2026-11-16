@@ -5,8 +5,8 @@ import { SealBadge } from "@/components/ornaments/seal-badge";
 import { Badge } from "@/components/ui/badge";
 import { hanInfo, palaceFacts } from "@/lib/chart/facts";
 import { type KbMap, starPalaceKeys } from "@/lib/chart/kb";
-import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel, toHopTitle } from "@/lib/chart/labels";
-import type { Branch, Chart, RuleMatch, Star, ToHopMatch } from "@/lib/chart/types";
+import { BRANCH_LABEL, BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL, STEM_LABEL, cachLabel, cachNoteLabel, starLabel, comboTitle } from "@/lib/chart/labels";
+import type { Branch, Chart, RuleMatch, Star, ComboMatch } from "@/lib/chart/types";
 import type { SectionId } from "@/lib/interpret/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -67,7 +67,7 @@ const DraftNote = () => <p className="text-caption text-ink-soft italic">Nội d
 export function PalacePanel({
   chart,
   matches,
-  toHop,
+  combos,
   kb,
   branch,
   onSelect,
@@ -76,7 +76,7 @@ export function PalacePanel({
 }: {
   chart: Chart;
   matches: RuleMatch[] | null;
-  toHop: ToHopMatch[] | null;
+  combos: ComboMatch[] | null;
   kb: KbMap | null;
   branch: Branch;
   onSelect?: (branch: Branch) => void;
@@ -101,7 +101,7 @@ export function PalacePanel({
         </header>
       )}
 
-      {kb?.[`cung.${palace.name}`] && <KbBody body={kb[`cung.${palace.name}`].body} />}
+      {kb?.[`palace.${palace.name}`] && <KbBody body={kb[`palace.${palace.name}`].body} />}
 
       <Section title="Chính tinh">
         {f.majors.length ? (
@@ -204,8 +204,8 @@ export function PalacePanel({
           const han = hanInfo(chart);
           const current = han.daiHan?.branch === palace.branch;
           const tieu = han.tieuHan.branch === palace.branch;
-          const dai = kb?.[`dai_han.${palace.name}`];
-          const tieuEntry = kb?.[`tieu_han.${palace.name}`];
+          const dai = kb?.[`decade.${palace.name}`];
+          const tieuEntry = kb?.[`minor_limit.${palace.name}`];
           return (
             <div className="space-y-3">
               <p className="font-medium">
@@ -215,10 +215,10 @@ export function PalacePanel({
               </p>
               {dai && <KbBody body={dai.body} className="text-ui" />}
               {tieu && tieuEntry && <KbBody body={tieuEntry.body} className="text-ui" />}
-              {kb?.["han.huong_dan"] && (
+              {kb?.["period.guide"] && (
                 <details className="text-ui">
                   <summary className="cursor-pointer text-ink-soft">Cách luận hạn</summary>
-                  <KbBody body={kb["han.huong_dan"].body} className="mt-2 text-ui" />
+                  <KbBody body={kb["period.guide"].body} className="mt-2 text-ui" />
                 </details>
               )}
             </div>
@@ -237,14 +237,14 @@ export function PalacePanel({
         )}
       </Section>
 
-      {kb && toHop?.some((t) => t.branch === palace.branch && kb[t.key]) && (
+      {kb && combos?.some((t) => t.branch === palace.branch && kb[t.key]) && (
         <Section title="Tổ hợp sao tại cung">
           <div className="space-y-4">
-            {toHop
+            {combos
               .filter((t) => t.branch === palace.branch && kb[t.key])
               .map((t) => (
                 <div key={t.key} className="space-y-1">
-                  <h4 className="font-semibold">{toHopTitle(t.key)}</h4>
+                  <h4 className="font-semibold">{comboTitle(t.key)}</h4>
                   <KbBody body={kb[t.key].body} />
                 </div>
               ))}
@@ -276,7 +276,7 @@ export function PalacePanel({
           <InterpretationBlock
             key={f.palace.name}
             input={input}
-            section={`cung.${f.palace.name}` as SectionId}
+            section={`palace.${f.palace.name}` as SectionId}
             startLabel="Luận giải AI cho cung này"
             onSelectPalace={onSelect && ((name) => onSelect(chart.palaces.find((p) => p.name === name)!.branch))}
           />

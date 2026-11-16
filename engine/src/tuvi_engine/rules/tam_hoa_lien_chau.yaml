@@ -1,5 +1,5 @@
 id: tam_hoa_lien_chau
-name_key: cach.tam_hoa_lien_chau
+name_key: pattern.tam_hoa_lien_chau
 definition: >-
   Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh
   (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu). docs/decisions/007.
@@ -14,10 +14,10 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.tam_hoa_lien_chau.gap_sat
+  note_key: pattern.tam_hoa_lien_chau.gap_sat
 - if: {tuan_triet_on: hoa_quyen}
   effect: giam
-  note_key: cach.tam_hoa_lien_chau.quyen_tuan_triet
+  note_key: pattern.tam_hoa_lien_chau.quyen_tuan_triet
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

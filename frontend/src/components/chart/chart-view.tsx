@@ -7,21 +7,21 @@ import { PalaceList } from "@/components/chart/palace-list";
 import { PalacePanel } from "@/components/chart/palace-panel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { KbMap } from "@/lib/chart/kb";
-import type { Branch, Chart, RuleMatch, ToHopMatch } from "@/lib/chart/types";
+import type { Branch, Chart, RuleMatch, ComboMatch } from "@/lib/chart/types";
 
 /** Bàn lá số ở giữa, giải thích cung đang chọn ở ngay bên dưới (DESIGN.md §9). */
 export function ChartView({
   chart,
   name,
   matches,
-  toHop,
+  combos,
   kb,
   input,
 }: {
   chart: Chart;
   name: string;
   matches: RuleMatch[] | null;
-  toHop: ToHopMatch[] | null;
+  combos: ComboMatch[] | null;
   kb: KbMap | null;
   input: string; // query string /la-so, gửi cho /api/interpret
 }) {
@@ -47,14 +47,14 @@ export function ChartView({
           <p className="mt-2 text-caption text-ink-soft">Chạm vào một cung, phần giải thích hiện bên dưới. Có thể phóng to bằng hai ngón tay.</p>
         </TabsContent>
         <TabsContent value="list">
-          <PalaceList chart={chart} matches={matches} toHop={toHop} kb={kb} selected={selected} onSelect={setSelected} input={input} />
+          <PalaceList chart={chart} matches={matches} combos={combos} kb={kb} selected={selected} onSelect={setSelected} input={input} />
         </TabsContent>
       </Tabs>
 
       <div className="hidden sm:block">{board}</div>
 
       <section aria-label="Giải thích cung" className="rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
-        <PalacePanel chart={chart} matches={matches} toHop={toHop} kb={kb} branch={selected} onSelect={setSelected} input={input} />
+        <PalacePanel chart={chart} matches={matches} combos={combos} kb={kb} branch={selected} onSelect={setSelected} input={input} />
       </section>
 
       <ChartInterpretation input={input} viewYear={chart.center.view_year} onSelectPalace={selectPalace} />

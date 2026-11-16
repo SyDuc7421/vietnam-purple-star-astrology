@@ -74,7 +74,7 @@ def chart(req: ChartRequest):
 @app.post("/v1/facts")
 def facts(req: ChartRequest):
     """FactSheet + cách cục khớp + tổ hợp sao khớp (cho panel cung và luận giải)."""
-    return _with_chart(req, lambda c: {**build_facts(c), **match_rules(c), "to_hop": match_combos_all(c)})
+    return _with_chart(req, lambda c: {**build_facts(c), **match_rules(c), "combos": match_combos_all(c)})
 
 
 @app.post("/v1/rules/match")

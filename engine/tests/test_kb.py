@@ -55,9 +55,9 @@ def test_du_star_palace_star_general_palace():
     have = {k for k in KB if k.split(".")[0] in CHINH_TINH and k.count(".") == 2}
     assert sorted(want - have) == []
     assert sorted(have - want) == []
-    assert [s for s in STAR_ID.values() if f"sao.{s}" not in KB] == []
-    assert [p for p in PALACE_NAMES if f"cung.{p}" not in KB] == []
-    assert [s for s in CHINH_TINH if any(f"{k}.{s}" not in KB for k in ("nghe", "than_the", "han_sao"))] == []
+    assert [s for s in STAR_ID.values() if f"star.{s}" not in KB] == []
+    assert [p for p in PALACE_NAMES if f"palace.{p}" not in KB] == []
+    assert [s for s in CHINH_TINH if any(f"{k}.{s}" not in KB for k in ("career", "body", "period_star"))] == []
 
 
 def test_glossary_covers_every_id():
@@ -67,7 +67,7 @@ def test_glossary_covers_every_id():
     assert set(STAR_ID.values()) <= by_kind["star"]
     assert set(PALACE_NAMES) <= by_kind["palace"]
     assert set(TRANG_SINH_ID.values()) <= by_kind["life_stage"]
-    assert {r["id"] for r in RULES} <= by_kind["cach"]
+    assert {r["id"] for r in RULES} <= by_kind["pattern"]
     for t in GLOSSARY:
         assert t["label"] and t["gloss"]
 
@@ -126,16 +126,16 @@ def test_api_kb_get():
 
 
 def test_api_kb_lookup():
-    r = client.post("/v1/kb/lookup", json={"keys": ["cung.menh", "cach.sat_pha_tham", "missing"]})
+    r = client.post("/v1/kb/lookup", json={"keys": ["palace.menh", "pattern.sat_pha_tham", "missing"]})
     body = r.json()
-    assert set(body["entries"]) == {"cung.menh", "cach.sat_pha_tham"}
+    assert set(body["entries"]) == {"palace.menh", "pattern.sat_pha_tham"}
     assert body["missing"] == ["missing"]
 
 
 def test_transformations_by_palace_and_period():
     hoa = [f"{h}.{p}" for h in ("hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky") for p in PALACE_NAMES]
-    han = [f"{k}.{p}" for k in ("dai_han", "tieu_han") for p in PALACE_NAMES] + ["han.huong_dan"]
-    assert [k for k in hoa + han if k not in KB] == []
+    periods = [f"{k}.{p}" for k in ("decade", "minor_limit") for p in PALACE_NAMES] + ["period.guide"]
+    assert [k for k in hoa + periods if k not in KB] == []
 
 
 def test_book_notes_hidden_from_api():
@@ -151,3 +151,13 @@ def test_quan_phu_two_rings_split_by_gloss():
     g = {t["id"]: t for t in GLOSSARY}
     assert "vòng Thái Tuế" in g["quan_phu"]["gloss"]
     assert "vòng Bác Sĩ" in g["quan_phu_bs"]["gloss"]
+
+
+def test_kb_dirs_and_key_prefixes_english():
+    from tuvi_engine.kb import kb_dir, load_kb
+
+    dirs = {p.name for p in kb_dir().iterdir() if p.is_dir()}
+    assert dirs == {"patterns", "periods", "careers", "palace", "verses", "star_general", "star_palace", "body", "combos",
+                    "transformations"}
+    prefixes = {k.split(".")[0] for k in load_kb()[0]}
+    assert not prefixes & {"cung", "sao", "han", "han_sao", "dai_han", "tieu_han", "nghe", "than_the", "to_hop", "cach"}

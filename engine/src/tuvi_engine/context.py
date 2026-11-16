@@ -4,14 +4,14 @@ Section (SPEC §7.3): overview · palace.<cung> · current_decade · yearly · m
 Hỏi đáp (ask): câu hỏi tự do của người xem, không biết trước chạm cung nào nên lấy cả lá số: sao, fact tổng hợp, cách cục,
 tổ hợp, câu phú của 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; cung Mệnh đứng đầu.
 Lưu nguyệt (monthly): 12 tháng âm lịch của năm xem (fact monthly), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa; không có fact
-tổng hợp từng cung, không có câu phú; KB: hướng dẫn hạn, cung.* của 12 cung, han_sao.* của sao ở các cung tháng.
+tổng hợp từng cung, không có câu phú; KB: hướng dẫn hạn (period.guide), palace.* của 12 cung, period_star.* của sao ở các cung tháng.
 Chuyên đề (topic.*) gom nhiều cung: cung chính đứng đầu TOPICS, các cung còn lại luận liên kết; fact tổng hợp, cách cục,
 tổ hợp, câu phú lấy cho mọi cung của chuyên đề; kèm fact hạn hiện tại để gắn chủ đề với giai đoạn.
 KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > tổ hợp sao tại cung > cách cục > Tứ Hóa >
 chính tinh các cung tam phương > tổ hợp các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "other" chỉ lấy khi đồng cung.
 Câu phú (verses) chỉ có ở overview và palace.<cung>: phú luận cung gốc, không luận hạn.
-Hạn luận theo thứ tự lá số gốc → đại hạn → tiểu hạn: yearly mang cả fact đại hạn, chính tinh cung đại hạn, KB dai_han.<cung>
+Hạn luận theo thứ tự lá số gốc → đại hạn → tiểu hạn: yearly mang cả fact đại hạn, chính tinh cung đại hạn, KB decade.<cung>
 và Lưu Tứ Hóa năm xem (fact yearly_transformation + KB hoa_<x>.<cung>).
 """
 
@@ -124,7 +124,7 @@ def build_context(chart: dict, section: str) -> dict:
     for s in focus_stars:
         if s.get("brightness"):
             keys.append(f"{s['id']}.{focus_palace}.{brightness_group(s['brightness'])}")
-    # Tổ hợp sao tại cung (to_hop): luận cung gốc, như câu phú
+    # Tổ hợp sao tại cung (combo): luận cung gốc, như câu phú
     if section not in ("current_decade", "yearly", "monthly"):
         keys += match_combos(chart, focus_palace)
     for m in matches:
@@ -144,30 +144,30 @@ def build_context(chart: dict, section: str) -> dict:
         for b in branches[1:]:
             keys += match_combos(chart, by_branch[b]["name"])
     if section == "current_decade":
-        keys += [f"dai_han.{focus_palace}", "han.huong_dan"]
+        keys += [f"decade.{focus_palace}", "period.guide"]
     if section == "yearly" or ask:
         minor_limit = next(f for f in facts if f["id"] == "f.period.minor_limit")
-        keys += [f"tieu_han.{minor_limit['palace']}", "han.huong_dan"]
+        keys += [f"minor_limit.{minor_limit['palace']}", "period.guide"]
         decade = next((f for f in facts if f["id"] == "f.period.current_decade"), None)
         if decade:
-            keys.append(f"dai_han.{decade['palace']}")
+            keys.append(f"decade.{decade['palace']}")
     if section in ("current_decade", "yearly"):
         # Sao vào hạn (bài nhập hạn ca): chính tinh trước, rồi sao khác ở cung hạn
-        keys += [f"han_sao.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
+        keys += [f"period_star.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
     if monthly:
         # Mỗi tháng một cung: hướng dẫn hạn, ý nghĩa 12 cung theo thứ tự tháng, sao vào hạn của sao ở các cung đó
-        keys += ["han.huong_dan", *(f"cung.{by_branch[b]['name']}" for b in branches)]
-        keys += [f"han_sao.{s['id']}" for b in branches for s in by_branch[b]["stars"] if not s.get("flowing")]
+        keys += ["period.guide", *(f"palace.{by_branch[b]['name']}" for b in branches)]
+        keys += [f"period_star.{s['id']}" for b in branches for s in by_branch[b]["stars"] if not s.get("flowing")]
     else:
-        keys += [f"cung.{focus_palace}", *(f"sao.{s['id']}" for s in focus_stars)]
+        keys += [f"palace.{focus_palace}", *(f"star.{s['id']}" for s in focus_stars)]
     if topic or ask:
-        keys += [f"cung.{by_branch[b]['name']}" for b in branches[1:]]
+        keys += [f"palace.{by_branch[b]['name']}" for b in branches[1:]]
     # KB thông lệ: nghề nghiệp theo chính tinh tam hợp Mệnh–Tài–Quan; vùng cơ thể theo mọi sao ở Tật Ách
     if focus_palace == "quan_loc" and not monthly:
         trine_palaces = [focus, *trine_branches(focus)[:2]]
-        keys += [f"nghe.{s['id']}" for b in trine_palaces for s in by_branch[b]["stars"] if s["kind"] == "main" and not s.get("flowing")]
+        keys += [f"career.{s['id']}" for b in trine_palaces for s in by_branch[b]["stars"] if s["kind"] == "main" and not s.get("flowing")]
     if focus_palace == "tat_ach" and not monthly:
-        keys += [f"than_the.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
+        keys += [f"body.{s['id']}" for s in (*focus_stars, *by_branch[focus]["stars"]) if not s.get("flowing")]
     # Phụ tinh: đồng cung (0) > xung chiếu (1) > tam hợp (2). Chuyên đề, hỏi đáp: phụ tinh đồng cung của mọi cung liên quan
     # cũng tính là 0 (bài luận sẽ nhắc tới chúng, cần KB); nhóm "other" chỉ lấy ở cung trọng tâm và các cung chuyên đề.
     position = {focus: 0, trine_branches(focus)[2]: 1, trine_branches(focus)[0]: 2, trine_branches(focus)[1]: 2}
@@ -183,10 +183,10 @@ def build_context(chart: dict, section: str) -> dict:
         )
     )
     if not monthly:
-        keys += [f"sao.{star}" for _, _, star in minor]
+        keys += [f"star.{star}" for _, _, star in minor]
     if flowing:
         # Sao lưu niên (Lưu Thái Tuế, Lộc Tồn, Kình Đà, Thiên Mã, Tang Hổ, Khốc Hư): KB chung của sao, bài luận hạn sẽ dẫn tới
-        keys += [f"sao.{f['star']}" for f in facts if f["type"] == "star_in_palace" and f["flowing"]]
+        keys += [f"star.{f['star']}" for f in facts if f["type"] == "star_in_palace" and f["flowing"]]
 
     kb = [{"key": k, "body": entries[k]["body"]} for k in dict.fromkeys(keys) if k in entries]
     # Key được xếp mà KB chưa có entry: để tools/scan_context.py tìm chỗ thiếu; prompt không dùng

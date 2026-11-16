@@ -1,6 +1,6 @@
 ---
-key: sao.kinh_duong
-version: 4
+key: star.kinh_duong
+version: 5
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50; phần còn lại theo thông lệ']
 book_notes:

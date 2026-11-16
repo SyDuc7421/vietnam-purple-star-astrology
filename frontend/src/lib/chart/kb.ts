@@ -1,6 +1,6 @@
 // Key knowledge base cần cho một lá số (SPEC §7.1, cùng quy ước với engine/src/tuvi_engine/kb.py).
 import { hanInfo, tamPhuong } from "./facts";
-import type { Branch, Brightness, Chart, RuleMatch, ToHopMatch } from "./types";
+import type { Branch, Brightness, Chart, RuleMatch, ComboMatch } from "./types";
 
 export type KbEntry = { key: string; version: number; status: string; sources: string[]; body: string };
 export type KbMap = Record<string, KbEntry>;
@@ -22,22 +22,22 @@ export function starPalaceKeys(chart: Chart, branch: Branch) {
 
 const HOA = new Set(["hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"]);
 
-export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, toHop: ToHopMatch[] | null = null) {
-  const keys = new Set<string>(["han.huong_dan"]);
+export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, combos: ComboMatch[] | null = null) {
+  const keys = new Set<string>(["period.guide"]);
   for (const p of chart.palaces) {
-    keys.add(`cung.${p.name}`);
-    keys.add(`dai_han.${p.name}`);
+    keys.add(`palace.${p.name}`);
+    keys.add(`decade.${p.name}`);
     for (const { key } of starPalaceKeys(chart, p.branch)) keys.add(key);
     // Tứ Hóa theo cung
     for (const s of p.stars) if (HOA.has(s.id) && !s.flowing) keys.add(`${s.id}.${p.name}`);
   }
   const tieu = chart.palaces.find((p) => p.branch === hanInfo(chart).tieuHan.branch)!;
-  keys.add(`tieu_han.${tieu.name}`);
+  keys.add(`minor_limit.${tieu.name}`);
   for (const m of matches ?? []) {
     keys.add(m.name_key);
     for (const e of m.effects) keys.add(e.note_key);
   }
-  for (const t of toHop ?? []) keys.add(t.key);
+  for (const t of combos ?? []) keys.add(t.key);
   return [...keys];
 }
 

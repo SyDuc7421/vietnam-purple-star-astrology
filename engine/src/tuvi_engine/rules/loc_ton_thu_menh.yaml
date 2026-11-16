@@ -1,27 +1,27 @@
 id: loc_ton_thu_menh
-name_key: cach.loc_ton_thu_menh
+name_key: pattern.loc_ton_thu_menh
 definition: Lộc Tồn thủ Mệnh.
 scope: menh
 when: {palace_has: loc_ton}
 modifiers:
 - if: {tuan_triet: any}
   effect: giam
-  note_key: cach.loc_ton_thu_menh.gap_tuan_triet
+  note_key: pattern.loc_ton_thu_menh.gap_tuan_triet
 - if: {tam_phuong_has_any: [van_xuong, van_khuc]}
   effect: tang
-  note_key: cach.loc_ton_thu_menh.gap_xuong_khuc
+  note_key: pattern.loc_ton_thu_menh.gap_xuong_khuc
 - if: {palace_has: hoa_loc}
   effect: tang
-  note_key: cach.loc_ton_thu_menh.gap_hoa_loc
+  note_key: pattern.loc_ton_thu_menh.gap_hoa_loc
 - if: {tam_phuong_has_any: [hoa_tinh]}
   effect: giam
-  note_key: cach.loc_ton_thu_menh.gap_hoa_tinh
+  note_key: pattern.loc_ton_thu_menh.gap_hoa_tinh
 - if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
   effect: giam
-  note_key: cach.loc_ton_thu_menh.gap_khong_kiep
+  note_key: pattern.loc_ton_thu_menh.gap_khong_kiep
 - if: {all: [{tam_phuong_has_any: [thien_co]}, {tam_phuong_has_any: [dia_khong, dia_kiep]}, {tam_phuong_has_any: [hoa_ky]}]}
   effect: giam
-  note_key: cach.loc_ton_thu_menh.gap_co_khong_kiep_ky
+  note_key: pattern.loc_ton_thu_menh.gap_co_khong_kiep_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

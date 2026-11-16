@@ -1,0 +1,9 @@
+---
+key: pattern.cu_nhat.gap_sat
+version: 3
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34 (Cự Môn gặp tứ sát hãm thì hung; Cự Môn gặp Kình Dương, Đà La ở Mệnh Thân xấu); phần còn lại theo thông lệ']
+book_notes:
+- 'tr.34: Cự Môn gặp Kình Dương, Đà La ở Mệnh Thân, sách cho ốm đau triền miên hoặc sa vào đường bất chính.'
+---
+Điều kiện: từ hai sao Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh đóng ngay Mệnh, hoặc từ ba sao hội ở tam phương. Cự Môn vốn chủ thị phi; thêm sát tinh thì lời nói thành tranh cãi, dễ dính chuyện giấy tờ, khiếu nại, danh tiếng lên xuống thất thường. Kình Dương, Hỏa Tinh làm nóng nảy; Đà La, Linh Tinh làm ấm ức kéo dài; Địa Không, Địa Kiếp làm công sức dễ hao. Sách nói Cự Môn gặp tứ sát hãm thì hung, nặng nhất khi Kình Dương, Đà La cùng ở Mệnh Thân. Nên giữ bình tĩnh khi tranh luận, tìm hiểu kỹ trước khi ký kết, để ý sức khỏe khi làm việc căng thẳng kéo dài.

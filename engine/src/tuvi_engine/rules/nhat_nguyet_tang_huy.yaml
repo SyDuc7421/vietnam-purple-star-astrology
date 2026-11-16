@@ -1,5 +1,5 @@
 id: nhat_nguyet_tang_huy
-name_key: cach.nhat_nguyet_tang_huy
+name_key: pattern.nhat_nguyet_tang_huy
 definition: >-
   Cự Môn thủ Mệnh, Thái Dương hoặc Thái Âm hãm ở tam phương (sách ghi "Thái Âm, Thái Dương hãm địa gặp Cự Môn"; cả hai cùng hãm không xảy ra trên lá số thật nên hiểu là một trong hai). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
 scope: menh
@@ -15,13 +15,13 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.nhat_nguyet_tang_huy.gap_sat
+  note_key: pattern.nhat_nguyet_tang_huy.gap_sat
 - if:
     all:
     - {dong_cung: {star: thai_duong, with_any: [hoa_ky]}}
     - {brightness_in: {star: thai_duong, levels: [H], where: tam_phuong}}
   effect: giam
-  note_key: cach.nhat_nguyet_tang_huy.nhat_ham_ky
+  note_key: pattern.nhat_nguyet_tang_huy.nhat_ham_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

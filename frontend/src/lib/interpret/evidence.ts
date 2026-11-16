@@ -1,5 +1,5 @@
 // Chip "căn cứ" cho mỗi đoạn luận giải (SPEC §3.4): nhãn đọc được + cung để highlight trên bàn lá số.
-import { PALACE_LABEL, STAR_LABEL, cachLabel, toHopTitle } from "@/lib/chart/labels";
+import { PALACE_LABEL, STAR_LABEL, cachLabel, comboTitle } from "@/lib/chart/labels";
 import type { Claim } from "./types";
 
 export type Evidence = { id: string; label: string; palace: string | null };
@@ -34,16 +34,16 @@ export function factEvidence(id: string): Evidence {
 export function kbEvidence(key: string): Evidence {
   const parts = key.split(".");
   const [a, b, c] = parts;
-  if (a === "cung") return { id: key, label: `Cung ${palace(b)}`, palace: b };
-  if (a === "sao") return { id: key, label: star(b), palace: null };
-  if (a === "cach") return { id: key, label: cachLabel(b), palace: null };
-  if (a === "dai_han") return { id: key, label: `Đại hạn ở ${palace(b)}`, palace: b };
-  if (a === "tieu_han") return { id: key, label: `Tiểu hạn ở ${palace(b)}`, palace: b };
-  if (a === "han") return { id: key, label: "Cách luận hạn", palace: null };
-  if (a === "han_sao") return { id: key, label: `${star(b)} vào hạn`, palace: null };
-  if (a === "nghe") return { id: key, label: `Nghề hợp ${star(b)}`, palace: null };
-  if (a === "than_the") return { id: key, label: `${star(b)} ở Tật Ách`, palace: "tat_ach" };
-  if (a === "to_hop") return { id: key, label: `${toHopTitle(key)} · ${palace(c)}`, palace: c };
+  if (a === "palace") return { id: key, label: `Cung ${palace(b)}`, palace: b };
+  if (a === "star") return { id: key, label: star(b), palace: null };
+  if (a === "pattern") return { id: key, label: cachLabel(b), palace: null };
+  if (a === "decade") return { id: key, label: `Đại hạn ở ${palace(b)}`, palace: b };
+  if (a === "minor_limit") return { id: key, label: `Tiểu hạn ở ${palace(b)}`, palace: b };
+  if (a === "period") return { id: key, label: "Cách luận hạn", palace: null };
+  if (a === "period_star") return { id: key, label: `${star(b)} vào hạn`, palace: null };
+  if (a === "career") return { id: key, label: `Nghề hợp ${star(b)}`, palace: null };
+  if (a === "body") return { id: key, label: `${star(b)} ở Tật Ách`, palace: "tat_ach" };
+  if (a === "combo") return { id: key, label: `${comboTitle(key)} · ${palace(c)}`, palace: c };
   if (parts.length === 3) return { id: key, label: `${star(a)} ${GROUP_LABEL[c] ?? c} tại ${palace(b)}`, palace: b };
   return { id: key, label: `${star(a)} tại ${palace(b)}`, palace: b };
 }

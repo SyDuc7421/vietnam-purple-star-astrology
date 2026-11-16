@@ -1,4 +1,4 @@
-"""Tổ hợp sao tại cung (kb/to_hop): test dương/âm khai báo trong front-matter, context."""
+"""Tổ hợp sao tại cung (kb/combos): test dương/âm khai báo trong front-matter, context."""
 
 from datetime import date
 

@@ -29,7 +29,7 @@ def _validate(verse: dict, source: str) -> dict:
 @cache
 def load_verses() -> tuple[dict, ...]:
     verses, ids = [], set()
-    for path in sorted((kb_dir() / "phu").glob("*.yaml")):
+    for path in sorted((kb_dir() / "verses").glob("*.yaml")):
         for v in yaml.safe_load(path.read_text("utf-8")):
             _validate(v, path.name)
             if v["id"] in ids:

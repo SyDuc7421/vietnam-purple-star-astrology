@@ -1,5 +1,5 @@
 id: nhat_sinh_co_ban
-name_key: cach.nhat_sinh_co_ban
+name_key: pattern.nhat_sinh_co_ban
 definition: >-
   Phá Quân hãm thủ Mệnh. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
 scope: menh
@@ -11,25 +11,25 @@ modifiers:
 - if:
     tam_phuong_has_any: [loc_ton]
   effect: tang
-  note_key: cach.nhat_sinh_co_ban.gap_loc_ton
+  note_key: pattern.nhat_sinh_co_ban.gap_loc_ton
 - if:
     count_at_least: {stars: [hoa_khoa, hoa_quyen, hoa_loc], min: 2, where: tam_phuong}
   effect: tang
-  note_key: cach.nhat_sinh_co_ban.gap_khoa_quyen_loc
+  note_key: pattern.nhat_sinh_co_ban.gap_khoa_quyen_loc
 - if:
     palace_has_any: [van_xuong, van_khuc]
   effect: giam
-  note_key: cach.nhat_sinh_co_ban.gap_xuong_khuc
+  note_key: pattern.nhat_sinh_co_ban.gap_xuong_khuc
 - if:
     palace_has_any: [hoa_tinh, linh_tinh]
   effect: giam
-  note_key: cach.nhat_sinh_co_ban.gap_hoa_linh
+  note_key: pattern.nhat_sinh_co_ban.gap_hoa_linh
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.nhat_sinh_co_ban.gap_sat
+  note_key: pattern.nhat_sinh_co_ban.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

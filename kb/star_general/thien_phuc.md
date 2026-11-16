@@ -1,6 +1,6 @@
 ---
-key: sao.thien_phuc
-version: 3
+key: star.thien_phuc
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CACH_LABEL, CACH_NOTE_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL, toHopTitle } from "./labels";
+import { CACH_LABEL, CACH_NOTE_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, TRANG_SINH_LABEL, comboTitle } from "./labels";
 
 // Mọi id engine trả về trong golden phải có nhãn tiếng Việt
 const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
@@ -46,31 +46,31 @@ describe("nhãn khớp glossary (SPEC §7.1: glossary là nguồn của label)",
     const text = readFileSync(join(__dirname, "../../../../kb/glossary.yaml"), "utf-8");
     const terms = [...text.matchAll(/^- id: (\S+)\n {2}kind: (\S+)\n {2}label: (.+)$/gm)].map(([, id, kind, label]) => ({ id, kind, label }));
     expect(terms.length).toBeGreaterThan(100);
-    const maps: Record<string, Record<string, string>> = { star: STAR_LABEL, palace: PALACE_LABEL, cach: CACH_LABEL, life_stage: TRANG_SINH_LABEL };
+    const maps: Record<string, Record<string, string>> = { star: STAR_LABEL, palace: PALACE_LABEL, pattern: CACH_LABEL, life_stage: TRANG_SINH_LABEL };
     const diff = terms.filter((t) => maps[t.kind]?.[t.id] !== t.label).map((t) => `${t.kind}:${t.id} ${maps[t.kind]?.[t.id]} ≠ ${t.label}`);
     expect(diff).toEqual([]);
   });
 });
 
-describe("tên tổ hợp sao (kb/to_hop)", () => {
-  const KB_TO_HOP = join(__dirname, "../../../../kb/to_hop");
-  const keys = readdirSync(KB_TO_HOP).flatMap((star) =>
-    readdirSync(join(KB_TO_HOP, star))
+describe("tên tổ hợp sao (kb/combos)", () => {
+  const KB_COMBOS = join(__dirname, "../../../../kb/combos");
+  const keys = readdirSync(KB_COMBOS).flatMap((star) =>
+    readdirSync(join(KB_COMBOS, star))
       .filter((f) => f.endsWith(".md"))
-      .map((f) => `to_hop.${star}_${f.replace(/\.md$/, "")}`)
+      .map((f) => `combo.${star}_${f.replace(/\.md$/, "")}`)
   );
 
   it("mọi entry có tên tiếng Việt, không lộ id", () => {
     expect(keys.length).toBeGreaterThan(200);
-    for (const key of keys) expect(toHopTitle(key), key).not.toMatch(/_/);
+    for (const key of keys) expect(comboTitle(key), key).not.toMatch(/_/);
   });
 
   it("nhóm chung không có sao chủ", () => {
-    expect(toHopTitle("to_hop.chung_khong_kiep.huynh_de")).toBe("Địa Không, Địa Kiếp");
+    expect(comboTitle("combo.chung_khong_kiep.huynh_de")).toBe("Địa Không, Địa Kiếp");
   });
 
   it("ghép sao chủ với tổ hợp", () => {
-    expect(toHopTitle("to_hop.thai_duong_hinh_ky.phu_mau")).toBe("Thái Dương + Thiên Hình, Hóa Kỵ");
+    expect(comboTitle("combo.thai_duong_hinh_ky.phu_mau")).toBe("Thái Dương + Thiên Hình, Hóa Kỵ");
   });
 });
 
@@ -79,7 +79,7 @@ describe("nhãn modifier cách cục", () => {
   const tails = new Set(
     readdirSync(RULES)
       .filter((f) => f.endsWith(".yaml"))
-      .flatMap((f) => [...readFileSync(join(RULES, f), "utf-8").matchAll(/note_key:\s*cach\.\w+\.(\w+)/g)].map((m) => m[1]))
+      .flatMap((f) => [...readFileSync(join(RULES, f), "utf-8").matchAll(/note_key:\s*pattern\.\w+\.(\w+)/g)].map((m) => m[1]))
   );
 
   it("mọi modifier của rule có nhãn tiếng Việt", () => {

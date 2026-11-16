@@ -38,6 +38,8 @@ LEGACY_OK = {
     "frontend/src/lib/chart/input.test.ts": {"ty_muon"},
     "frontend/src/lib/chart/saved.ts": {"ty_muon"},
     "frontend/src/lib/chart/saved.test.ts": {"ty_muon"},
+    # test liệt kê tên cũ để khẳng định chúng không còn
+    "engine/tests/test_kb.py": {"han_sao", "nghe", "than_the", "to_hop", "dai_han", "tieu_han"},
 }
 
 VI_TEST_PARTS = {"khong", "co", "va", "cua", "theo", "nap", "lay", "gom", "moi", "khoi", "noi", "ghi", "dung", "chua",
@@ -103,7 +105,6 @@ def test_layer_facts():
     _check("facts")
 
 
-@pytest.mark.xfail(strict=True, reason="Task 4")
 def test_layer_kb():
     _check("kb")
 

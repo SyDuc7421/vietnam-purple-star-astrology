@@ -1,5 +1,5 @@
 id: van_que_van_hoa
-name_key: cach.van_que_van_hoa
+name_key: pattern.van_que_van_hoa
 definition: Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi.
 scope: menh
 when:
@@ -12,7 +12,7 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.van_que_van_hoa.gap_sat
+  note_key: pattern.van_que_van_hoa.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

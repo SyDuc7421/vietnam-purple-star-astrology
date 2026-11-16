@@ -1,5 +1,5 @@
 id: phu_bat_cung_chu
-name_key: cach.phu_bat_cung_chu
+name_key: pattern.phu_bat_cung_chu
 definition: >-
   Tử Vi thủ Mệnh, Tả Phù và Hữu Bật hội ở tam phương tứ chính. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
@@ -13,7 +13,7 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.phu_bat_cung_chu.gap_sat
+  note_key: pattern.phu_bat_cung_chu.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

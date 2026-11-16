@@ -1,5 +1,5 @@
 id: ta_huu_giap_menh
-name_key: cach.ta_huu_giap_menh
+name_key: pattern.ta_huu_giap_menh
 definition: 'Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:

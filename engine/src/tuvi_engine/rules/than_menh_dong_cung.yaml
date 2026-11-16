@@ -1,5 +1,5 @@
 id: than_menh_dong_cung
-name_key: cach.than_menh_dong_cung
+name_key: pattern.than_menh_dong_cung
 definition: Thân cư cùng cung với Mệnh.
 scope: menh
 when: {is_body: true}

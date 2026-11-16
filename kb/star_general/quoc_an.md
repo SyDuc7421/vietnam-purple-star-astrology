@@ -1,6 +1,6 @@
 ---
-key: sao.quoc_an
-version: 1
+key: star.quoc_an
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---

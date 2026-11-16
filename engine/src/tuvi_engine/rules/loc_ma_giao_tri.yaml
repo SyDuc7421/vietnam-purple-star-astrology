@@ -1,5 +1,5 @@
 id: loc_ma_giao_tri
-name_key: cach.loc_ma_giao_tri
+name_key: pattern.loc_ma_giao_tri
 definition: >-
   Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc
   xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143).
@@ -18,26 +18,26 @@ modifiers:
 - if:
     dong_cung: {star: thien_ma, with_any: [loc_ton, hoa_loc]}
   effect: tang
-  note_key: cach.loc_ma_giao_tri.dong_cung
+  note_key: pattern.loc_ma_giao_tri.dong_cung
 - if:
     tuan_triet_on: thien_ma
   effect: giam
-  note_key: cach.loc_ma_giao_tri.ma_khong_vong
+  note_key: pattern.loc_ma_giao_tri.ma_khong_vong
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.loc_ma_giao_tri.gap_sat
+  note_key: pattern.loc_ma_giao_tri.gap_sat
 - if: {dong_cung: {star: thien_ma, with_any: [da_la]}}
   effect: giam
-  note_key: cach.loc_ma_giao_tri.gap_da_la
+  note_key: pattern.loc_ma_giao_tri.gap_da_la
 - if: {dong_cung: {star: thien_ma, with_any: [thien_hinh]}}
   effect: giam
-  note_key: cach.loc_ma_giao_tri.gap_thien_hinh
+  note_key: pattern.loc_ma_giao_tri.gap_thien_hinh
 - if: {tam_phuong_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
   effect: tang
-  note_key: cach.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
+  note_key: pattern.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

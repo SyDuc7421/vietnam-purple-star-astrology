@@ -1,5 +1,5 @@
 id: sat_pha_tham
-name_key: cach.sat_pha_tham
+name_key: pattern.sat_pha_tham
 definition: Thất Sát, Phá Quân, Tham Lang hội ở tam phương tứ chính Mệnh.
 scope: menh
 when:
@@ -11,11 +11,11 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.sat_pha_tham.gap_sat
+  note_key: pattern.sat_pha_tham.gap_sat
 - if:
     tam_phuong_has_any: [hoa_loc, loc_ton]
   effect: tang
-  note_key: cach.sat_pha_tham.gap_loc
+  note_key: pattern.sat_pha_tham.gap_loc
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

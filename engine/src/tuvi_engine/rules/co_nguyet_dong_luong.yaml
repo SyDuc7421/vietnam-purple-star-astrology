@@ -1,5 +1,5 @@
 id: co_nguyet_dong_luong
-name_key: cach.co_nguyet_dong_luong
+name_key: pattern.co_nguyet_dong_luong
 definition: Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh.
 scope: menh
 when:
@@ -10,7 +10,7 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.co_nguyet_dong_luong.gap_sat
+  note_key: pattern.co_nguyet_dong_luong.gap_sat
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

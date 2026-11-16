@@ -1,6 +1,6 @@
 ---
-key: sao.thieu_am
-version: 3
+key: star.thieu_am
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)

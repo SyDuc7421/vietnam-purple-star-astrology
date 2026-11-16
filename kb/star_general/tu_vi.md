@@ -1,6 +1,6 @@
 ---
-key: sao.tu_vi
-version: 3
+key: star.tu_vi
+version: 4
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20–23; phần còn lại theo thông lệ']
 ---

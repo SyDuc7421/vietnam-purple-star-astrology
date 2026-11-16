@@ -21,7 +21,7 @@ def test_overview_takes_menh_and_trine(chart):
     assert not any(f.get("flowing") for f in ctx["facts"])
     assert {m["palace"] for m in ctx["matches"]} <= {"menh"}
     assert ctx["kb"] and len({e["key"] for e in ctx["kb"]}) == len(ctx["kb"])
-    assert ctx["kb"][-1]["key"].startswith(("cung.", "sao.")) or len(ctx["kb"]) > 1
+    assert ctx["kb"][-1]["key"].startswith(("palace.", "star.")) or len(ctx["kb"]) > 1
 
 
 def test_kb_main_stars_first(chart):
@@ -34,7 +34,7 @@ def test_palace_and_period(chart):
     assert build_context(chart, "palace.tai_bach")["focus"]["palace"] == "tai_bach"
     dai = build_context(chart, "current_decade")
     assert any(f["id"] == "f.period.current_decade" for f in dai["facts"])
-    assert any(e["key"] == "han.huong_dan" for e in dai["kb"])
+    assert any(e["key"] == "period.guide" for e in dai["kb"])
     luu = build_context(chart, "yearly")
     assert any(f["id"] == "f.period.minor_limit" for f in luu["facts"])
     assert any(f.get("flowing") for f in luu["facts"])
@@ -83,10 +83,10 @@ def test_chart_has_malefic_convergence(section):
 def test_kb_minor_stars_same_palace_first(chart):
     ctx = build_context(chart, "overview")
     keys = [e["key"] for e in ctx["kb"]]
-    phu = [k for k in keys if k.startswith("sao.") and k != "sao.that_sat"]
+    phu = [k for k in keys if k.startswith("star.") and k != "star.that_sat"]
     # Mệnh Thân có Hữu Bật, Thiên Mã đồng cung → có KB, xếp trước phụ tinh ở cung khác
-    assert {"sao.huu_bat", "sao.thien_ma"} <= set(phu)
-    assert phu.index("sao.huu_bat") < 3
+    assert {"star.huu_bat", "star.thien_ma"} <= set(phu)
+    assert phu.index("star.huu_bat") < 3
 
 
 def test_kb_general_careers_and_body(chart):
@@ -94,21 +94,21 @@ def test_kb_general_careers_and_body(chart):
     by = {p["name"]: p for p in chart["palaces"]}
     chinh = {s["id"] for n in ("menh", "tai_bach", "quan_loc") for s in by[n]["stars"] if s["kind"] == "main" and not s.get("flowing")}
     keys = {e["key"] for e in build_context(chart, "palace.quan_loc")["kb"]}
-    assert chinh and {f"nghe.{s}" for s in chinh} <= keys
+    assert chinh and {f"career.{s}" for s in chinh} <= keys
     keys = {e["key"] for e in build_context(chart, "palace.tat_ach")["kb"]}
-    assert any(k.startswith("than_the.") for k in keys)
-    assert not any(k.startswith("nghe.") for k in keys)
+    assert any(k.startswith("body.") for k in keys)
+    assert not any(k.startswith("career.") for k in keys)
 
 
 def test_period_has_entering_stars(chart):
-    """Đại hạn, lưu niên: thêm han_sao.<sao> (bài nhập hạn ca) cho chính tinh ở cung hạn."""
+    """Đại hạn, lưu niên: thêm period_star.<sao> (bài nhập hạn ca) cho chính tinh ở cung hạn."""
     for section in ("current_decade", "yearly"):
         ctx = build_context(chart, section)
         focus = next(p for p in chart["palaces"] if p["branch"] == ctx["focus"]["branch"])
         chinh = [s["id"] for s in focus["stars"] if s["kind"] == "main" and not s.get("flowing")]
         keys = {e["key"] for e in ctx["kb"]}
-        assert any(k.startswith("han_sao.") for k in keys)
-        assert all(f"han_sao.{s}" in keys for s in chinh)
+        assert any(k.startswith("period_star.") for k in keys)
+        assert all(f"period_star.{s}" in keys for s in chinh)
 
 
 def test_kb_has_trine_main_stars(chart):
@@ -132,7 +132,7 @@ def test_yearly_has_decade_context_and_yearly_transformation(chart):
     # Chính tinh cung đại hạn (Phúc Đức) có mặt dù không nằm trong tam phương tiểu hạn (Quan Lộc)
     assert any(f["type"] == "star_in_palace" and f["palace"] == dai["palace"] and f["kind"] == "main" for f in luu["facts"])
     keys = [e["key"] for e in luu["kb"]]
-    assert f"dai_han.{dai['palace']}" in keys
+    assert f"decade.{dai['palace']}" in keys
     # KB Hóa theo cung cho cả cung Lưu Tứ Hóa nhập
     for f in luu["facts"]:
         if f["type"] == "yearly_transformation":
@@ -162,7 +162,7 @@ def test_topic_spans_palaces(chart, topic, focus, palaces):
     assert {m["palace"] for m in ctx["matches"]} <= palaces
     keys = [e["key"] for e in ctx["kb"]]
     for p in palaces:
-        assert f"cung.{p}" in keys
+        assert f"palace.{p}" in keys
     # Hạn hiện tại đi kèm để gắn chủ đề với giai đoạn
     assert {"f.period.current_decade", "f.period.minor_limit"} <= {f["id"] for f in ctx["facts"]}
     assert not any(f["type"] == "yearly_transformation" for f in ctx["facts"])
@@ -174,19 +174,19 @@ def test_topic_and_ask_have_minor_star_kb_each_palace(chart):
     ctx = build_context(chart, "topic.career_finance")
     keys = {e["key"] for e in ctx["kb"]}
     no_boc = [f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["palace"] == "no_boc" and f["kind"] == "minor" and not f["flowing"]]
-    assert no_boc and all(f"sao.{s}" in keys for s in no_boc)
+    assert no_boc and all(f"star.{s}" in keys for s in no_boc)
     # Hỏi đáp: như trên nhưng bỏ nhóm "other" ngoài cung Mệnh để context không phình
     from tuvi_engine.facts import STAR_GROUP
 
     hoi = {e["key"] for e in build_context(chart, "ask")["kb"]}
-    assert all(f"sao.{s}" in hoi for s in no_boc if s in STAR_GROUP)
+    assert all(f"star.{s}" in hoi for s in no_boc if s in STAR_GROUP)
 
 
 def test_topic_general_kb(chart):
     keys = [e["key"] for e in build_context(chart, "topic.career_finance")["kb"]]
-    assert any(k.startswith("nghe.") for k in keys)
+    assert any(k.startswith("career.") for k in keys)
     keys = [e["key"] for e in build_context(chart, "topic.health")["kb"]]
-    assert any(k.startswith("than_the.") for k in keys)
+    assert any(k.startswith("body.") for k in keys)
     with pytest.raises(ValueError, match="INVALID_SECTION"):
         build_context(chart, "chu_de.khac")
 
@@ -196,8 +196,8 @@ def test_period_section_has_flowing_star_kb(chart):
         ctx = build_context(chart, section)
         keys = {e["key"] for e in ctx["kb"]}
         luu = {f["star"] for f in ctx["facts"] if f["type"] == "star_in_palace" and f["flowing"]}
-        assert luu and all(f"sao.{s}" in keys for s in luu)
-    assert "sao.thai_tue" not in {e["key"] for e in build_context(chart, "overview")["kb"]}
+        assert luu and all(f"star.{s}" in keys for s in luu)
+    assert "star.thai_tue" not in {e["key"] for e in build_context(chart, "overview")["kb"]}
 
 
 def test_monthly_section(chart):
@@ -211,8 +211,8 @@ def test_monthly_section(chart):
     assert {"period", "yearly_transformation", "voids", "transformation"} <= types and not types & {"trine", "minor_stars", "flanking"}
     assert ctx["verses"] == [] and ctx["matches"] == []
     keys = [e["key"] for e in ctx["kb"]]
-    assert "han.huong_dan" in keys and all(f"cung.{p}" in keys for p in PALACES)
-    assert any(k.startswith("han_sao.") for k in keys)
+    assert "period.guide" in keys and all(f"palace.{p}" in keys for p in PALACES)
+    assert any(k.startswith("period_star.") for k in keys)
 
 
 def test_ask_whole_chart(chart):
@@ -225,8 +225,8 @@ def test_ask_whole_chart(chart):
     types = {f["type"] for f in ctx["facts"]}
     assert {"period", "yearly_transformation", "monthly", "transformation"} <= types and any(f.get("flowing") for f in ctx["facts"])
     keys = [e["key"] for e in ctx["kb"]]
-    assert all(f"cung.{p}" in keys for p in PALACES) and "han.huong_dan" in keys
-    assert any(k.startswith("dai_han.") for k in keys) and any(k.startswith("tieu_han.") for k in keys)
+    assert all(f"palace.{p}" in keys for p in PALACES) and "period.guide" in keys
+    assert any(k.startswith("decade.") for k in keys) and any(k.startswith("minor_limit.") for k in keys)
     assert len(ctx["verses"]) >= len(build_context(chart, "overview")["verses"])
 
 
@@ -240,6 +240,6 @@ def test_overview_has_decade_map(chart):
 
 def test_period_guide_names_monthly_key_months(chart):
     ctx = build_context(chart, "monthly")
-    kb = next(e for e in ctx["kb"] if e["key"] == "han.huong_dan")
+    kb = next(e for e in ctx["kb"] if e["key"] == "period.guide")
     text = " ".join(str(v) for v in kb.values())
     assert "Lưu nguyệt" in text and "chủ điểm" in text

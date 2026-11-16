@@ -1,18 +1,18 @@
 id: menh_vo_chinh_dieu
-name_key: cach.menh_vo_chinh_dieu
+name_key: pattern.menh_vo_chinh_dieu
 definition: Cung Mệnh không có chính tinh (mượn chính tinh cung xung chiếu).
 scope: menh
 when: {is_vcd: true}
 modifiers:
 - if: {any: [{brightness_in: {star: kinh_duong, levels: [M, V, D]}}, {brightness_in: {star: da_la, levels: [M, V, D]}}, {brightness_in: {star: dia_khong, levels: [M, V, D]}}, {brightness_in: {star: dia_kiep, levels: [M, V, D]}}]}
   effect: tang
-  note_key: cach.menh_vo_chinh_dieu.sat_dac_dia
+  note_key: pattern.menh_vo_chinh_dieu.sat_dac_dia
 - if: {tuan_triet: any}
   effect: giam
-  note_key: cach.menh_vo_chinh_dieu.gap_tuan_triet
+  note_key: pattern.menh_vo_chinh_dieu.gap_tuan_triet
 - if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
   effect: giam
-  note_key: cach.menh_vo_chinh_dieu.gap_khong_kiep
+  note_key: pattern.menh_vo_chinh_dieu.gap_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

@@ -1,5 +1,5 @@
 id: cu_co_mao_dau
-name_key: cach.cu_co_mao_dau
+name_key: pattern.cu_co_mao_dau
 definition: Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu.
 scope: menh
 when:
@@ -10,13 +10,13 @@ modifiers:
 - if:
     branch_in: [dau]
   effect: giam
-  note_key: cach.cu_co_mao_dau.dau
+  note_key: pattern.cu_co_mao_dau.dau
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.cu_co_mao_dau.gap_sat
+  note_key: pattern.cu_co_mao_dau.gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

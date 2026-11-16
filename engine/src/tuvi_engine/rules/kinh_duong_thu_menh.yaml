@@ -1,5 +1,5 @@
 id: kinh_duong_thu_menh
-name_key: cach.kinh_duong_thu_menh
+name_key: pattern.kinh_duong_thu_menh
 definition: Kình Dương thủ Mệnh.
 scope: menh
 when: {palace_has: kinh_duong}
@@ -9,25 +9,25 @@ modifiers:
       star: kinh_duong
       levels: [M, V, D]
   effect: tang
-  note_key: cach.kinh_duong_thu_menh.dac_dia
+  note_key: pattern.kinh_duong_thu_menh.dac_dia
 - if:
     brightness_in:
       star: kinh_duong
       levels: [H]
   effect: giam
-  note_key: cach.kinh_duong_thu_menh.ham_dia
+  note_key: pattern.kinh_duong_thu_menh.ham_dia
 - if: {all: [{branch_in: [thin, tuat, suu, mui]}, {palace_has: hoa_tinh}]}
   effect: tang
-  note_key: cach.kinh_duong_thu_menh.gap_hoa_tinh_tu_mo
+  note_key: pattern.kinh_duong_thu_menh.gap_hoa_tinh_tu_mo
 - if: {all: [{branch_in: [thin, tuat, suu, mui]}, {tam_phuong_has_any: [tu_vi, thien_phu]}]}
   effect: tang
-  note_key: cach.kinh_duong_thu_menh.gap_tu_phu
+  note_key: pattern.kinh_duong_thu_menh.gap_tu_phu
 - if: {tam_phuong_has_any: [dia_khong, dia_kiep]}
   effect: giam
-  note_key: cach.kinh_duong_thu_menh.gap_khong_kiep
+  note_key: pattern.kinh_duong_thu_menh.gap_khong_kiep
 - if: {tam_phuong_has_any: [hoa_ky]}
   effect: giam
-  note_key: cach.kinh_duong_thu_menh.gap_ky
+  note_key: pattern.kinh_duong_thu_menh.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

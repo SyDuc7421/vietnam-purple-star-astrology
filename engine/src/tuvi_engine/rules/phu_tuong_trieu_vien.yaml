@@ -1,5 +1,5 @@
 id: phu_tuong_trieu_vien
-name_key: cach.phu_tuong_trieu_vien
+name_key: pattern.phu_tuong_trieu_vien
 definition: Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.31).
 scope: menh
 when:
@@ -17,14 +17,14 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.phu_tuong_trieu_vien.gap_sat
+  note_key: pattern.phu_tuong_trieu_vien.gap_sat
 - if:
     tam_phuong_has_any: [hoa_ky]
   effect: giam
-  note_key: cach.phu_tuong_trieu_vien.gap_ky
+  note_key: pattern.phu_tuong_trieu_vien.gap_ky
 - if: {tuan_triet: any}
   effect: giam
-  note_key: cach.phu_tuong_trieu_vien.gap_tuan_triet
+  note_key: pattern.phu_tuong_trieu_vien.gap_tuan_triet
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

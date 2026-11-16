@@ -5,10 +5,10 @@ import type { Brightness, RuleMatch } from "./types";
 
 const MATCH: RuleMatch = {
   rule_id: "sat_pha_tham",
-  name_key: "cach.sat_pha_tham",
+  name_key: "pattern.sat_pha_tham",
   palace: "menh",
   branch: "than",
-  effects: [{ effect: "giam", note_key: "cach.sat_pha_tham.gap_sat" }],
+  effects: [{ effect: "giam", note_key: "pattern.sat_pha_tham.gap_sat" }],
   evidence_fact_ids: [],
   status: "draft",
 };
@@ -42,23 +42,23 @@ describe("starPalaceKeys", () => {
 describe("kbKeysFor", () => {
   it("cung, sao trong cung, cách cục và ghi chú", () => {
     const keys = kbKeysFor(MOCK_CHART, [MATCH]);
-    expect(keys).toContain("cung.menh");
-    expect(keys).toContain("cung.huynh_de");
+    expect(keys).toContain("palace.menh");
+    expect(keys).toContain("palace.huynh_de");
     expect(keys).toContain("that_sat.menh.mieu_vuong");
-    expect(keys).toContain("cach.sat_pha_tham");
-    expect(keys).toContain("cach.sat_pha_tham.gap_sat");
+    expect(keys).toContain("pattern.sat_pha_tham");
+    expect(keys).toContain("pattern.sat_pha_tham.gap_sat");
     // Tứ Hóa theo cung (fixture: Hóa Kỵ ở Phu Thê, Hóa Khoa/Lộc ở Phụ Mẫu) và hạn
     expect(keys).toContain("hoa_ky.phu_the");
     expect(keys).toContain("hoa_loc.phu_mau");
-    expect(keys).toContain("dai_han.menh");
-    expect(keys).toContain("tieu_han.tai_bach");
-    expect(keys).toContain("han.huong_dan");
+    expect(keys).toContain("decade.menh");
+    expect(keys).toContain("minor_limit.tai_bach");
+    expect(keys).toContain("period.guide");
     expect(new Set(keys).size).toBe(keys.length);
   });
 
   it("thêm key tổ hợp sao khớp", () => {
-    const keys = kbKeysFor(MOCK_CHART, [MATCH], [{ key: "to_hop.thai_duong_hinh_ky.phu_mau", palace: "phu_mau", branch: "ty" }]);
-    expect(keys).toContain("to_hop.thai_duong_hinh_ky.phu_mau");
+    const keys = kbKeysFor(MOCK_CHART, [MATCH], [{ key: "combo.thai_duong_hinh_ky.phu_mau", palace: "phu_mau", branch: "ty" }]);
+    expect(keys).toContain("combo.thai_duong_hinh_ky.phu_mau");
   });
 });
 

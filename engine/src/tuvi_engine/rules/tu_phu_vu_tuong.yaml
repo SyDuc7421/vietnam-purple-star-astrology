@@ -1,5 +1,5 @@
 id: tu_phu_vu_tuong
-name_key: cach.tu_phu_vu_tuong
+name_key: pattern.tu_phu_vu_tuong
 definition: Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội đủ ở tam phương tứ chính Mệnh.
 scope: menh
 when:
@@ -10,7 +10,7 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.tu_phu_vu_tuong.gap_sat
+  note_key: pattern.tu_phu_vu_tuong.gap_sat
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

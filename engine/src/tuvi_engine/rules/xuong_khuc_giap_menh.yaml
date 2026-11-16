@@ -1,5 +1,5 @@
 id: xuong_khuc_giap_menh
-name_key: cach.xuong_khuc_giap_menh
+name_key: pattern.xuong_khuc_giap_menh
 definition: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:

@@ -17,14 +17,14 @@ describe("factEvidence", () => {
 
 describe("kbEvidence", () => {
   it("KB thông lệ nghề nghiệp và vùng cơ thể có nhãn đọc được", () => {
-    expect(kbEvidence("nghe.vu_khuc")).toEqual({ id: "nghe.vu_khuc", label: "Nghề hợp Vũ Khúc", palace: null });
-    expect(kbEvidence("han_sao.tu_vi").label).toBe("Tử Vi vào hạn");
-    expect(kbEvidence("than_the.kinh_duong")).toEqual({ id: "than_the.kinh_duong", label: "Kình Dương ở Tật Ách", palace: "tat_ach" });
+    expect(kbEvidence("career.vu_khuc")).toEqual({ id: "career.vu_khuc", label: "Nghề hợp Vũ Khúc", palace: null });
+    expect(kbEvidence("period_star.tu_vi").label).toBe("Tử Vi vào hạn");
+    expect(kbEvidence("body.kinh_duong")).toEqual({ id: "body.kinh_duong", label: "Kình Dương ở Tật Ách", palace: "tat_ach" });
   });
 
   it("tổ hợp sao có nhãn đọc được và trỏ đúng cung", () => {
-    expect(kbEvidence("to_hop.thai_duong_hinh_ky.phu_mau")).toEqual({
-      id: "to_hop.thai_duong_hinh_ky.phu_mau",
+    expect(kbEvidence("combo.thai_duong_hinh_ky.phu_mau")).toEqual({
+      id: "combo.thai_duong_hinh_ky.phu_mau",
       label: "Thái Dương + Thiên Hình, Hóa Kỵ · Phụ Mẫu",
       palace: "phu_mau",
     });

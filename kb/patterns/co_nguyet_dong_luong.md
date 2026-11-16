@@ -1,0 +1,13 @@
+---
+key: pattern.co_nguyet_dong_luong
+version: 3
+status: draft
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.24 (bốn sao hội Mệnh, thiếu cát tinh chỉ làm chức nhỏ; gặp Địa Không, Địa Kiếp, Hóa Kỵ xuống hạ cách; bốn sao hội thì ngày đêm tính toán buôn bán, gặp hung tinh phải bôn ba), tr.37 (ở Dần, Thân suốt đời làm ăn suôn sẻ, sáng suốt), tr.154 (hội ở Dần, Thân thường làm lại viên, công chức), tr.65 (Cơ Nguyệt Lương hợp Thái Dương, thêm Khoa Quyền Lộc thì chức cao), tr.28 (phú nôm: cách Đồng Lương Cơ Nguyệt quan sang lộc trọng), tr.80 (Đồng Lương hội chiếu Dần Thân tay trắng nên giàu); phần còn lại theo thông lệ']
+---
+**Tính chất:** Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương cùng có mặt ở tam phương tứ chính Mệnh (Mệnh, Tài Bạch, Quan Lộc, Thiên Di). Bốn sao đều hiền: Thiên Cơ chủ trí tính toán, Thái Âm chủ sự kín đáo và tích lũy, Thiên Đồng chủ tính hòa, Thiên Lương chủ nếp che chở, giữ phép. Hợp lại thành một bộ ổn định, thiên về làm việc trong khuôn khổ. Sách nhắc cách này nhiều nhất ở Dần, Thân, xếp vào loại người làm việc trong bộ máy: bốn sao hội thì làm lại viên, công chức; ở Dần, Thân thì suốt đời làm ăn suôn sẻ, sáng suốt. Tự thân đây là cách ổn, không phải cách đại phú đại quý.
+
+**Biểu hiện:** Người ôn hòa, chu đáo, thích làm có quy trình, giỏi lên kế hoạch, sắp xếp sổ sách, giấy tờ. Hợp hành chính, nhân sự, kế toán, giáo dục, y tế, nghiên cứu, tư vấn, các vị trí tham mưu hơn là người đứng mũi chịu sào. Tiền đến chủ yếu từ lương và tích góp đều đặn; sách cũng có câu bốn sao hội thì ngày đêm tính toán buôn bán, nên nhiều người làm thêm việc kinh doanh nhỏ bên cạnh nghề chính. Quan hệ rộng mà nhẹ nhàng, được đồng nghiệp tin cậy. Sự nghiệp lên dần theo thâm niên, ít bước nhảy vọt; dễ chững lại khi phải tự quyết việc lớn hoặc phải cạnh tranh gắt.
+
+**Thành cách, phá cách:** Theo rule, gặp nhiều sát tinh (từ hai sao Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh ngay Mệnh, hoặc từ ba sao ở tam phương) thì cách giảm: lo nghĩ nhiều, công việc hay đổi, phải bôn ba. Sách nói thêm: không có cát tinh trợ lực thì chỉ ở chức nhỏ; gặp Địa Không, Địa Kiếp, Hóa Kỵ thì xuống hạ cách; ngược lại hợp với Thái Dương sáng và được Hóa Khoa, Hóa Quyền, Hóa Lộc thì có thể lên chức cao, phú nôm cho quan sang lộc trọng.
+
+**Cần lưu ý:** Thế mạnh là bền bỉ và cẩn thận, nên chọn môi trường có lộ trình thăng tiến rõ và đầu tư vào chuyên môn để không bị giới hạn ở việc sự vụ. Khi có cơ hội phụ trách, có thể nhận từng phần nhỏ để quen việc tự quyết. Nên để ý thói suy tính quá lâu đến lỡ thời điểm.

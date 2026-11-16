@@ -1,5 +1,5 @@
 id: cu_nhat
-name_key: cach.cu_nhat
+name_key: pattern.cu_nhat
 definition: >-
   Cự Môn và Thái Dương cùng thủ Mệnh (Dần, Thân). Sách chỉ khen Mệnh Dần (Thái Dương vượng);
   ở Thân Thái Dương hãm (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34).
@@ -10,17 +10,17 @@ modifiers:
 - if:
     brightness_in: {star: thai_duong, levels: [H]}
   effect: giam
-  note_key: cach.cu_nhat.nhat_ham
+  note_key: pattern.cu_nhat.nhat_ham
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.cu_nhat.gap_sat
+  note_key: pattern.cu_nhat.gap_sat
 - if:
     palace_has: hoa_ky
   effect: giam
-  note_key: cach.cu_nhat.gap_ky
+  note_key: pattern.cu_nhat.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

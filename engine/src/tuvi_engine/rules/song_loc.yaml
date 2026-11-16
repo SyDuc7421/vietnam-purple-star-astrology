@@ -1,5 +1,5 @@
 id: song_loc
-name_key: cach.song_loc
+name_key: pattern.song_loc
 definition: Lộc Tồn và Hóa Lộc cùng hội ở tam phương tứ chính Mệnh.
 scope: menh
 when:
@@ -10,11 +10,11 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.song_loc.gap_sat
+  note_key: pattern.song_loc.gap_sat
 - if:
     tuan_triet_on: loc_ton
   effect: giam
-  note_key: cach.song_loc.loc_ton_tuan_triet
+  note_key: pattern.song_loc.loc_ton_tuan_triet
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}

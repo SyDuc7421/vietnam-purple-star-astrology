@@ -1,5 +1,5 @@
 id: hinh_tu_hiep_an
-name_key: cach.hinh_tu_hiep_an
+name_key: pattern.hinh_tu_hiep_an
 definition: >-
   Thiên Tướng thủ Mệnh, Thiên Hình và Liêm Trinh hội ở tam phương: quý về võ cách. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
@@ -13,24 +13,24 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.hinh_tu_hiep_an.gap_sat
+  note_key: pattern.hinh_tu_hiep_an.gap_sat
 - if:
     tam_phuong_has_any: [kinh_duong]
   effect: giam
-  note_key: cach.hinh_tu_hiep_an.gap_kinh_duong
+  note_key: pattern.hinh_tu_hiep_an.gap_kinh_duong
 - if:
     all:
     - brightness_in: {star: thien_hinh, levels: [M], where: tam_phuong}
     - tam_phuong_has_any: [van_xuong, van_khuc]
   effect: tang
-  note_key: cach.hinh_tu_hiep_an.hinh_mieu_gap_van
+  note_key: pattern.hinh_tu_hiep_an.hinh_mieu_gap_van
 - if:
     brightness_in: {star: liem_trinh, levels: [M, V], where: tam_phuong}
   effect: tang
-  note_key: cach.hinh_tu_hiep_an.liem_mieu
+  note_key: pattern.hinh_tu_hiep_an.liem_mieu
 - if: {tuan_triet: triet}
   effect: giam
-  note_key: cach.hinh_tu_hiep_an.gap_triet
+  note_key: pattern.hinh_tu_hiep_an.gap_triet
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

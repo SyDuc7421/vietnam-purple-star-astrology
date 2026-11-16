@@ -1,5 +1,5 @@
 id: sinh_bat_phung_thoi
-name_key: cach.sinh_bat_phung_thoi
+name_key: pattern.sinh_bat_phung_thoi
 definition: >-
   Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
 scope: menh
@@ -11,19 +11,19 @@ modifiers:
 - if:
     palace_has: hoa_tinh
   effect: giam
-  note_key: cach.sinh_bat_phung_thoi.gap_hoa_tinh
+  note_key: pattern.sinh_bat_phung_thoi.gap_hoa_tinh
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.sinh_bat_phung_thoi.gap_sat
+  note_key: pattern.sinh_bat_phung_thoi.gap_sat
 - if:
     all:
     - palace_has: tham_lang
     - branch_in: [ti, hoi]
   effect: tang
-  note_key: cach.sinh_bat_phung_thoi.liem_tham_ty_hoi
+  note_key: pattern.sinh_bat_phung_thoi.liem_tham_ty_hoi
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

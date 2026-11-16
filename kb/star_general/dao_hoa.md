@@ -1,6 +1,6 @@
 ---
-key: sao.dao_hoa
-version: 1
+key: star.dao_hoa
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---

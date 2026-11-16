@@ -1,9 +1,10 @@
 """[5] kb: knowledge base tra theo key (SPEC §7.1). Không dùng vector search.
 
 Nội dung ở <repo>/kb/ (Markdown + front-matter), đổi bằng biến môi trường TUVI_KB_DIR.
-Key: <sao>.<cung>.<nhóm đắc tính> · sao.<sao> · cung.<cung> · cach.<id>[.<ghi chú>] · to_hop.<id>
-(sao.* / cung.* có tiền tố vì "phuc_duc" vừa là sao vừa là cung.)
-kb_version = hash nội dung toàn bộ entry + glossary + câu phú (phu/*.yaml).
+Key: <sao>.<cung>.<nhóm đắc tính> · star.<sao> · palace.<cung> · pattern.<id>[.<ghi chú>] · combo.<id>
+    · decade.<cung> · minor_limit.<cung> · period.guide · period_star.<sao> · career.<sao> · body.<sao>
+(star.* / palace.* có tiền tố vì "phuc_duc" vừa là sao vừa là cung.)
+kb_version = hash nội dung toàn bộ entry + glossary + câu phú (verses/*.yaml).
 """
 
 import hashlib
@@ -56,14 +57,14 @@ def load_kb() -> tuple[dict[str, dict], str]:
         if entry["key"] in entries:
             raise ValueError(f"{path}: key trùng {entry['key']}")
         entries[entry["key"]] = entry
-    for path in sorted(root.glob("phu/*.yaml")):
+    for path in sorted(root.glob("verses/*.yaml")):
         digest.update(str(path.relative_to(root)).encode() + b"\0" + path.read_bytes())
     digest.update((root / "glossary.yaml").read_bytes())
     return entries, digest.hexdigest()[:12]
 
 
 # Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách");
-# when, tests của to_hop chỉ engine dùng
+# when, tests của combo chỉ engine dùng
 PRIVATE = {"book_notes", "when", "tests"}
 
 

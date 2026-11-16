@@ -1,5 +1,5 @@
 id: khong_kiep_giap_menh
-name_key: cach.khong_kiep_giap_menh
+name_key: pattern.khong_kiep_giap_menh
 definition: 'Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
@@ -8,7 +8,7 @@ modifiers:
 - if:
     palace_has_any: [loc_ton, hoa_loc]
   effect: giam
-  note_key: cach.khong_kiep_giap_menh.gap_loc
+  note_key: pattern.khong_kiep_giap_menh.gap_loc
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

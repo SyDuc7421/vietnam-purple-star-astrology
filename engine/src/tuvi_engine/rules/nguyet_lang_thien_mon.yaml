@@ -1,5 +1,5 @@
 id: nguyet_lang_thien_mon
-name_key: cach.nguyet_lang_thien_mon
+name_key: pattern.nguyet_lang_thien_mon
 definition: Thái Âm thủ Mệnh tại Hợi.
 scope: menh
 when:
@@ -12,15 +12,15 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: tam_phuong}
   effect: giam
-  note_key: cach.nguyet_lang_thien_mon.gap_sat
+  note_key: pattern.nguyet_lang_thien_mon.gap_sat
 - if:
     count_at_least: {stars: [hoa_khoa, hoa_quyen, hoa_loc], min: 2, where: tam_phuong}
   effect: tang
-  note_key: cach.nguyet_lang_thien_mon.gap_khoa_quyen_loc
+  note_key: pattern.nguyet_lang_thien_mon.gap_khoa_quyen_loc
 - if:
     palace_has_any: [kinh_duong, da_la]
   effect: giam
-  note_key: cach.nguyet_lang_thien_mon.gap_kinh_da
+  note_key: pattern.nguyet_lang_thien_mon.gap_kinh_da
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

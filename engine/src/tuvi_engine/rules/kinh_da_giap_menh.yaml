@@ -1,5 +1,5 @@
 id: kinh_da_giap_menh
-name_key: cach.kinh_da_giap_menh
+name_key: pattern.kinh_da_giap_menh
 definition: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
 scope: menh
 when:
@@ -8,11 +8,11 @@ modifiers:
 - if:
     palace_has: hoa_ky
   effect: giam
-  note_key: cach.kinh_da_giap_menh.gap_ky
+  note_key: pattern.kinh_da_giap_menh.gap_ky
 - if:
     count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: tam_phuong}
   effect: giam
-  note_key: cach.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
+  note_key: pattern.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
 status: draft
 review: {by: null, at: null, notes: null}
 tests:

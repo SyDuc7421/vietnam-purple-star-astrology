@@ -52,7 +52,7 @@ export const CACH_NOTE_LABEL: Record<string, string> = {
   quyen_tuan_triet: "Hóa Quyền gặp Tuần/Triệt", sat_dac_dia: "sát tinh đắc địa tọa thủ",
 };
 
-// Tổ hợp sao (kb/to_hop): phần sau sao chủ trong key `to_hop.<sao>_<tổ hợp>.<cung>` → tên hiển thị
+// Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị
 export const TO_HOP_LABEL: Record<string, string> = {
   ac_sat: "ác sát tinh", bach_ho: "Bạch Hổ", cat_tinh: "cát tinh", co_hao: "Thiên Cơ, Đại/Tiểu Hao",
   co_loc_ma: "Thiên Cơ, Lộc, Mã", cu_mon_sat: "Cự Môn, sát tinh", da_ho_tue: "Đà La, Bạch Hổ, Thái Tuế",
@@ -110,9 +110,9 @@ const CHINH_TINH = [
   "thai_am", "tham_lang", "cu_mon", "thien_luong", "that_sat", "thien_tuong", "pha_quan",
 ];
 
-/** `to_hop.thai_duong_hinh_ky.phu_mau` → "Thái Dương + Thiên Hình, Hóa Kỵ" */
-export function toHopTitle(key: string) {
-  const rest = key.replace(/^to_hop\./, "").split(".")[0];
+/** `combo.thai_duong_hinh_ky.phu_mau` → "Thái Dương + Thiên Hình, Hóa Kỵ" */
+export function comboTitle(key: string) {
+  const rest = key.replace(/^combo\./, "").split(".")[0];
   // Nhóm `chung`: câu sách không gắn với chính tinh nào
   if (rest.startsWith("chung_")) return TO_HOP_LABEL[rest.slice(6)] ?? rest;
   const star = CHINH_TINH.find((s) => rest.startsWith(`${s}_`));

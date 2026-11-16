@@ -1,7 +1,7 @@
-"""[7] to_hop: tổ hợp sao tại một cung (vd Thái Dương gặp Thiên Hình, Hóa Kỵ ở Phụ Mẫu), dùng cho luận giải (SPEC §7.1).
+"""[7] combos: tổ hợp sao tại một cung (vd Thái Dương gặp Thiên Hình, Hóa Kỵ ở Phụ Mẫu), dùng cho luận giải (SPEC §7.1).
 
-Entry KB ở <kb>/to_hop/<sao chủ>/<id>.md, key `to_hop.<id>`. Front-matter thêm:
-  scope (cung xét), when (DSL của rules.py, xét tại cung scope), tests (dương/âm, như kb/phu).
+Entry KB ở <kb>/combos/<sao chủ>/<id>.md, key `combo.<id>`. Front-matter thêm:
+  scope (cung xét), when (DSL của rules.py, xét tại cung scope), tests (dương/âm, như kb/verses).
 Nội dung cụ thể hơn star_palace: biểu hiện trong chủ đề của cung, mức nặng nhẹ, cách ứng xử.
 """
 
@@ -11,7 +11,7 @@ from tuvi_engine.chart import PALACE_NAMES
 from tuvi_engine.kb import load_kb
 from tuvi_engine.rules import Context, evaluate
 
-PREFIX = "to_hop."
+PREFIX = "combo."
 
 
 @cache

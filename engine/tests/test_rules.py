@@ -46,7 +46,7 @@ def test_rule_case(rule, i, case):
 def test_thirty_patterns_unique_ids():
     ids = [r["id"] for r in RULES]
     assert len(ids) == len(set(ids)) >= 30
-    assert all(r["name_key"] == f"cach.{r['id']}" for r in RULES)
+    assert all(r["name_key"] == f"pattern.{r['id']}" for r in RULES)
     assert len(VERSION) == 12
 
 

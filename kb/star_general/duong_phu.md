@@ -1,6 +1,6 @@
 ---
-key: sao.duong_phu
-version: 2
+key: star.duong_phu
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---

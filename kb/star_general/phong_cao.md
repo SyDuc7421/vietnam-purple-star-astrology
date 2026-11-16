@@ -1,6 +1,6 @@
 ---
-key: sao.phong_cao
-version: 2
+key: star.phong_cao
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)']
 ---

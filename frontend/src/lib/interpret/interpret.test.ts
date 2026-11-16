@@ -20,7 +20,7 @@ const ctx: InterpretContext = {
   matches: [],
   kb: [
     { key: "tham_lang.menh.mieu_vuong", body: "**Tính chất:** Tham Lang miếu vượng tại Mệnh. Đa tài.\n\n**Cần lưu ý:** dễ ham vui." },
-    { key: "cung.menh", body: "Cung Mệnh nói về bản chất." },
+    { key: "palace.menh", body: "Cung Mệnh nói về bản chất." },
   ],
   verses: [
     {
@@ -39,7 +39,7 @@ const ctx: InterpretContext = {
     { id: "luu_loc_ton", kind: "star", label: "Lưu Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "kinh_duong", kind: "star", label: "Kình Dương", aliases: [], forbidden_literal: [] },
     { id: "hoa_tinh", kind: "star", label: "Hỏa Tinh", aliases: ["Hoả Tinh"], forbidden_literal: [] },
-    { id: "sat_pha_tham", kind: "cach", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
+    { id: "sat_pha_tham", kind: "pattern", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
     { id: "phuc_duc", kind: "star", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
     { id: "phuc_duc", kind: "palace", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
   ],
@@ -271,7 +271,7 @@ describe("fallbackOutput theo section", () => {
     expect(out.paragraphs).toHaveLength(12);
     expect(out.paragraphs[0].heading).toBe("Tháng 1");
     expect(out.paragraphs[0].text).toMatch(/^Tháng 1 rơi vào cung Mệnh \(Tham Lang\)\. Cung Mệnh nói về bản chất\./);
-    expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.period.monthly.1"], kb_keys: ["cung.menh"] });
+    expect(out.paragraphs[0].claims[0]).toEqual({ statement: out.paragraphs[0].text, fact_ids: ["f.period.monthly.1"], kb_keys: ["palace.menh"] });
     expect(validateOutput(out, { ...ctx, section: "monthly", facts, verses: [] })).toEqual([]);
   });
 });
