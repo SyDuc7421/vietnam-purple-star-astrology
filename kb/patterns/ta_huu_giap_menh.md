@@ -1,15 +1,20 @@
 ---
 key: pattern.ta_huu_giap_menh
-version: 3
+version: 4
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.45 (Tả Hữu hiệp mệnh là quý cách; Tả Hữu cần vua, không vua thì vô dụng), tr.17–18 (giáp là sao ở hai cung kề; lân phương tốt là hai bên phù trợ), tr.116 (phú nôm giáp Tả giáp Hữu có quý nhân), tr.153 (Mệnh Thìn Tuất Sửu Mùi có Tả Hữu), tr.155 (Nhật Nguyệt Sửu Mùi có Xương Khúc, Tả Hữu giáp); vị trí Mệnh suy từ cách an Tả Hữu; phần còn lại theo thông lệ'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.45 (Tả Hữu hiệp mệnh là quý cách; Tả Hữu cần vua để phò, không vua thì vô dụng; đứng chầu Tử Vi tước lộc lớn, đứng bên Nhật Nguyệt cũng tốt; Tả Hữu cùng Văn Xương là bậc tam đài), tr.17 (giáp là sao ở hai cung kề; Tả Hữu cần giáp), tr.116 (phú nôm giáp Tả giáp Hữu có quý nhân), tr.155 (Nhật Nguyệt thủ Mệnh Sửu Mùi có Xương Khúc hoặc Tả Hữu giáp thì sang quý); vị trí Mệnh và vị trí Xương Khúc suy từ cách an sao; phần còn lại theo thông lệ'
 ---
-**Tính chất:** Tả Phù và Hữu Bật đóng ở hai cung kề Mệnh, mỗi bên một sao. Sách ghi Tả Hữu kẹp Mệnh là quý cách (tr.45); phú nôm cũng nói giáp Tả giáp Hữu thì có quý nhân (tr.116). Sách giải thích hai cung kề tốt là "hai bên hàng xóm phù trợ" (tr.18). Theo cách an sao, Tả Phù và Hữu Bật luôn đối xứng qua trục Sửu–Mùi, nên cách này chỉ có khi Mệnh an ở Sửu hoặc Mùi. Sách có câu Thái Dương, Thái Âm thủ Mệnh Sửu, Mùi được Xương Khúc, Tả Hữu giáp thì sang quý (tr.155), và Mệnh ở Thìn Tuất Sửu Mùi có Tả Hữu thì chức vị khá cao (tr.153).
+**Tính chất:** Tả Phù và Hữu Bật đóng ở hai cung kề Mệnh (Huynh Đệ và Phụ Mẫu), mỗi bên một sao. Sách xếp Tả Hữu kẹp Mệnh vào quý cách (tr.45) và nói hai sao này "cần giáp" hơn cần ngồi ngay Mệnh (tr.17). Tả Hữu là sao phụ tá: bản thân không làm nên việc lớn, mà làm cho người có thực lực đi xa hơn nhờ có người phụ giúp. Theo cách an sao, cách này chỉ có khi Mệnh ở Sửu hoặc Mùi.
 
-**Biểu hiện:** Quý nhân thường ở gần hơn ở xa: hai cung kề Mệnh là Huynh Đệ và Phụ Mẫu, nên người giúp hay là anh chị em, cha mẹ, bậc trên trong nhà, rồi đến bạn cũ, đồng nghiệp ngồi cạnh. Gặp việc khó thường có người đỡ, giới thiệu, gánh bớt. Hợp làm việc theo nhóm, vai điều phối, việc cần quan hệ và lời giới thiệu. Tiền bạc ít khi đến từ một mình xoay xở mà qua mối quen. Tính tình mềm, dễ hòa, ít gây thù.
+**Biểu hiện:**
+- Con người: dễ hòa, biết lắng nghe, ít gây thù; người khác thấy đáng tin để giao việc và sẵn lòng góp tay.
+- Sự nghiệp: hợp làm việc theo nhóm, vai điều phối, quản lý dự án, việc cần lời giới thiệu và mạng lưới. Thăng tiến thường nhờ có người đỡ ở bước ngoặt hơn là nhờ một mình bứt phá.
+- Tiền bạc: tiền hay đến qua mối quen, việc được giới thiệu, hợp tác; ít khi đến từ xoay xở đơn độc.
+- Gia đạo: hai cung kề Mệnh là Huynh Đệ và Phụ Mẫu, nên người giúp hay là anh chị em, cha mẹ, bậc trên trong nhà, rồi đến bạn cũ, đồng nghiệp ngồi cạnh.
+- Thời vận: lúc khó thường có người đỡ, gánh bớt; giai đoạn lên hay trùng lúc có một nhóm người cùng làm.
 
-**Thành cách, phá cách:** Sách nói Tả Phù, Hữu Bật cần có chính tinh để phò, không có thì vô dụng (tr.45): Mệnh có chính tinh tốt, sáng (như Thái Dương, Thái Âm đắc địa, Tử Vi, Thiên Phủ) thì cách mạnh; Mệnh vô chính diệu hoặc chính tinh hãm thì người giúp có mà việc chính khó thành. Rule hiện không có điều kiện tăng giảm. Theo thông lệ, Mệnh có nhiều sát tinh hoặc Hóa Kỵ, hay hai cung giáp bị Tuần, Triệt thì sự trợ giúp giảm hoặc đến muộn.
+**Khi nào mạnh, yếu:** Sách nói Tả Hữu phải có "vua" để phò (tr.45). Mệnh có Tử Vi (ở Sửu, Mùi luôn đi cùng Phá Quân) hoặc Thái Dương, Thái Âm thì cách mạnh rõ (ghi chú phò chính tinh). Mệnh vô chính diệu thì người giúp có mà việc chính khó thành hình (ghi chú Mệnh trống). Theo cách an sao, khi Tả Hữu giáp Mệnh thì Văn Xương, Văn Khúc luôn ở một trong bốn thế: cùng ngồi Mệnh, cùng ở Thiên Di, chia hai cung Tài Bạch và Quan Lộc, hoặc chia Phu Thê và Phúc Đức; ba thế đầu là văn tinh hội về Mệnh, cộng thêm sức học, giấy tờ (sách: Tả Hữu cùng Văn Xương là bậc tam đài, tr.45). Theo thông lệ, Mệnh có nhiều sát tinh hoặc Hóa Kỵ thì sự giúp đỡ đến muộn hoặc kèm điều kiện; rule chưa xét điều này.
 
-**Cần lưu ý:** Nên giữ gìn quan hệ với gia đình và người thân cận, đáp lại sự giúp đỡ sòng phẳng; tránh ỷ lại để người khác quyết thay việc của mình.
+**Cần lưu ý:** Nên giữ quan hệ với gia đình, người thân cận và đáp lại sự giúp đỡ sòng phẳng. Tránh ỷ lại để người khác quyết thay việc của mình: cách này mạnh nhất khi bản thân có hướng đi rõ và người xung quanh đỡ thêm.

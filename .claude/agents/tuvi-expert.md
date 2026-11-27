@@ -133,6 +133,11 @@ Dùng để loại cấu hình test không thể có:
 - Lộc Tồn không ở Thìn, Tuất, Sửu, Mùi. Thiên Mã chỉ ở Dần, Thân, Tỵ, Hợi.
 - Khôi Việt đi theo can năm (vd Giáp/Mậu/Canh: Khôi Sửu, Việt Mùi); không đặt cặp tùy ý.
 - Thái Âm ở Tý luôn đồng cung Thiên Đồng. Thiên Lương không bao giờ ở tam phương của Phá Quân.
+- Tả Hữu chỉ đồng cung ở Sửu/Mùi; Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá.
+- Xương Khúc giáp Mệnh chỉ ở Mệnh Sửu (giờ Thân, Tuất) hoặc Mùi (giờ Dần, Thìn), hai sao giáp luôn hãm, Địa Không hoặc Địa Kiếp luôn ở tam phương Mệnh.
+- Khôi Việt giáp Mệnh chỉ ở Mệnh Tuất (Bính, Đinh) hoặc Thìn (Nhâm, Quý); Kình Đà không bao giờ ngồi Mệnh đó.
+- Không Kiếp chỉ giáp được Mệnh Tỵ/Hợi.
+- Thái Dương ở Mão kéo theo Tử Vi Ngọ, Thái Âm Hợi, Mùi trống, Đồng Cự hãm ở Sửu.
 
 Gặp quan hệ mới thì kiểm bằng quét rồi báo để bổ sung vào đây.
 

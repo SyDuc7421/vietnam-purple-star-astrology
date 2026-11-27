@@ -1,36 +1,105 @@
 id: xuong_khuc_giap_menh
 name_key: pattern.xuong_khuc_giap_menh
-definition: 'Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+definition: >-
+  Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách: "Xương Khúc hiệp mệnh tối vi kỳ", Mệnh giáp Xương Khúc là số kỳ lạ (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.43); tr.155 "Xương Khúc hiệp trì": Thái Dương, Thái Âm thủ Mệnh Sửu Mùi có Xương Khúc hoặc Tả Hữu giáp thì sang quý (rule dùng làm điều kiện tăng; "nam mệnh" chưa mô hình hóa). Sách nói Xương Khúc tối kỵ bị Kình Dương, Đà La, Hỏa Tinh vây hãm (tr.43); rule đọc là một cung giáp có từ hai sao trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, tức Xương hoặc Khúc bị sát vây ngay tại chỗ (diễn giải, ngưỡng hai theo quy ước chung). Theo cách an sao: cách chỉ có ở Mệnh Sửu (sinh giờ Thân, Tuất) hoặc Mệnh Mùi (giờ Dần, Thìn); hai sao giáp luôn ở Tý, Dần, Ngọ, Thân và đều hãm theo bảng đắc tính engine (sách tr.43 ghi Văn Khúc miếu ở Tý nhưng decision 009 giữ bảng cũ vì sách tự mâu thuẫn); Địa Không hoặc Địa Kiếp luôn có trong tam phương Mệnh (giờ Thìn, Tuất thì Địa Không thủ Mệnh), nên rule không dùng ngưỡng sát tinh chung cho Mệnh. Không bao giờ cùng lá số với ta_huu_giap_menh. Tuần, Triệt (tr.43 "Không Vong") chưa xét: Tuần Triệt rơi vào một cung giáp ở khoảng 60% lá khớp, không phân biệt được. Chồng cách: hay đi cùng nhat_nguyet_hiep_menh, minh_chau_xuat_hai, menh_vo_chinh_dieu.
 scope: menh
 when:
   flank: [van_xuong, van_khuc]
+modifiers:
+- if:
+    palace_has_all: [thai_duong, thai_am]
+  effect: raise
+  note_key: pattern.xuong_khuc_giap_menh.nhat_nguyet_thu_menh
+- if:
+    any:
+    - in_palace:
+        palace: huynh_de
+        when: {count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: palace}}
+    - in_palace:
+        palace: phu_mau
+        when: {count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: palace}}
+  effect: lower
+  note_key: pattern.xuong_khuc_giap_menh.van_tinh_gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: suu
   stars:
+    suu: ['thien_co:H', dia_khong]
+    ty: [van_xuong]
+    dan: [van_khuc]
+    dau: [dia_kiep]
+  effects: []
+  note: Mệnh Sửu giờ Tuất, Địa Không thủ Mệnh, Địa Kiếp ở tam phương
+- expect: true
+  menh: mui
+  stars:
+    mui: ['thien_luong:V']
+    than: [van_xuong]
+    ngo: [van_khuc]
+    suu: [dia_kiep]
+    dau: [dia_khong]
+  effects: []
+  note: Mệnh Mùi giờ Dần, đổi bên vẫn là giáp
+- expect: true
+  menh: suu
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V']
     dan: [van_xuong]
     ty: [van_khuc]
-  note: bố cục có trên lá số thật; các test Mệnh Tý dưới chỉ kiểm DSL
+    mui: [dia_kiep]
+    mao: [dia_khong]
+  effects: [raise]
+  note: Nhật Nguyệt thủ Mệnh Sửu giờ Thân, Xương Khúc giáp (hiệp trì)
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    hoi: [van_xuong]
-    suu: [van_khuc]
+    mui: ['thien_luong:V', dia_khong]
+    ngo: [van_xuong]
+    than: [van_khuc, hoa_tinh, da_la]
+    mao: [dia_kiep]
+  effects: [lower]
+  note: Văn Khúc bị Hỏa Tinh, Đà La vây tại cung giáp
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    hoi: [van_khuc]
-    suu: [van_xuong]
-  note: đổi bên vẫn là giáp
+    mui: ['thien_luong:V', dia_khong]
+    ngo: [van_xuong, kinh_duong]
+    than: [van_khuc, hoa_tinh]
+    mao: [dia_kiep]
+  effects: []
+  note: mỗi cung giáp một sát, chưa đủ vây
+- expect: true
+  menh: mui
+  stars:
+    mui: ['thien_luong:V', dia_khong, kinh_duong, linh_tinh]
+    ngo: [van_xuong]
+    than: [van_khuc]
+    mao: [dia_kiep]
+  effects: []
+  note: sát tinh ở Mệnh, không ở cung giáp, không tính vây văn tinh
 - expect: false
-  menh: ty
+  menh: suu
   stars:
-    hoi: [van_xuong, van_khuc]
-  note: cùng một bên không phải giáp
+    suu: ['thien_co:H']
+    dan: [van_xuong]
+  note: thiếu Văn Khúc
 - expect: false
-  menh: ty
+  menh: suu
   stars:
-    ty: [van_xuong]
-    suu: [van_khuc]
+    suu: ['thien_phu:M', van_xuong, van_khuc]
+  note: Xương Khúc đồng cung Mệnh, không phải giáp
+- expect: false
+  menh: suu
+  stars:
+    suu: ['thien_phu:M']
+    ti: [van_xuong]
+    dau: [van_khuc]
+  note: Xương Khúc hợp chiếu từ tam phương, không phải giáp
+- expect: false
+  menh: than
+  stars:
+    than: [thien_co, thai_am, van_khuc]
+    ngo: [van_xuong]
+  note: Khúc tọa Mệnh Thân, Xương cách một cung; sai cung

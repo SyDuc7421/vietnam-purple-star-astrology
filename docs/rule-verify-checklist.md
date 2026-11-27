@@ -8,7 +8,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
 - [x] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
 - [x] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
-- [ ] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
+- [x] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
 - [ ] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
 - [ ] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
 - [ ] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
@@ -68,3 +68,13 @@ Lỗi ban đầu:
 - nhat_nguyet_tang_huy: (vừa) definition sai: Thái Âm không bao giờ hội Cự Môn, vế Thái Âm chết; (vừa) test 2 (Nhật Tuất V), test 7 không thể có; (vừa) thiếu Hóa Lộc giải tr.66 ("Mệnh cường" chưa mô hình hóa); (vừa) chồng trái chiều với thach_trung_an_ngoc (Mệnh Ngọ), cu_nhat (Mệnh Thân); KB ghi "chưa xét" sai; (nhỏ) thêm tr.34, 155, 26, 66; tr.148 "Mệnh Mùi Cự Nhật tọa" nghi sách chép sai.
 - nhat_sinh_co_ban: (vừa) thiếu lower Hình/Kỵ đồng độ tr.40; (vừa) ngưỡng Khoa Quyền Lộc ≥ 2 là quy ước, tr.71 nói Phá Quân đơn thủ; (vừa) test Hóa Quyền Tuất, Kình Đà đồng cung không thể có, thiếu test Liêm Phá, Vũ Phá, Phá Thìn V, biên tam phương, gap_sat tam phương; (vừa) KB "chưa xét" sai, "tính hao" sách viết "tính điên"; (nhỏ) chồng với nguyet_sinh_thuong_hai (luôn kèm ở Mệnh Dậu); tuổi Giáp Quý chưa mô hình hóa.
 - **Cần người quyết (để sau, đang giữ mặc định):** thêm modifier sáng/hãm cho hai cách giáp (thông lệ, sách không nói); nhat_nguyet_tang_huy có đòi Cự Môn hãm không (tr.26 không rõ; nếu không đòi thì Mệnh Ngọ, Thân vừa quý cách vừa bần tiện cách); "Mệnh cường" ở tr.66.
+
+### Đợt 6 — 4/4 revise, đã sửa (agent bản mới, 6335eb1)
+Không rule nào sai `when`. Thay test không thể có (Mệnh Tý, hai sao cùng một bên), thêm 6 modifier có nguồn (tr.45, 43, 155) hoặc theo thông lệ, KB viết lại theo từng mảng cho người xem. Quét 57.258 lá (1940–2000, đủ 12 giờ, hai giới).
+
+Lỗi ban đầu:
+- ta_huu_giap_menh (khớp 2,76%, chỉ Mệnh Sửu/Mùi): (vừa) 3 test Mệnh Tý và test "cùng một bên" không thể có; (vừa) thiếu modifier tr.45 (Tả Hữu cần chính tinh để phò; chầu Tử Vi, Nhật Nguyệt thì tốt), tr.155; (nhỏ) thiếu test biên, trang, chồng cách. Thêm raise `phu_chu_tinh` (18%), lower `vo_chinh_dieu` (24%, diễn giải "vua" là chính tinh).
+- xuong_khuc_giap_menh (2,79%): (vừa) 3 test Mệnh Tý không thể có; (vừa) không có modifier, tr.155, tr.43 nói rõ; (vừa) ngưỡng sát tinh chung khớp 66% vì Không/Kiếp luôn ở tam phương Mệnh của cách; (nhỏ) hai sao giáp luôn hãm theo bảng engine, khác tr.43 (giữ theo decision 009); Tuần/Triệt rơi cung giáp ở 60% nên không thêm. Thêm raise `nhat_nguyet_thu_menh` (9%), lower `van_tinh_gap_sat` (11%, ≥ 2 Kình Đà Hỏa Linh ở một cung giáp).
+- khoi_viet_giap_menh (3,29%, Mệnh Thìn tuổi Nhâm Quý, Mệnh Tuất tuổi Bính Đinh): (vừa) 6 test Khôi Hợi Việt Sửu và test "cùng một bên" không thể có, test Kình Dương ở Mệnh không thể có; (vừa) thiếu raise Tả Hữu hội (tr.45). Thêm `gap_ta_huu` (17%); (vừa) gap_sat khớp 44% (tuổi Bính, Nhâm luôn có Kình hoặc Đà ở tam phương), giữ ngưỡng, ghi chú; (nhỏ) gap_khoa_quyen khớp 51%.
+- minh_chau_xuat_hai (0,84%, luôn Mệnh Mùi vô chính diệu): (vừa) KB ghi sai "sách không có mục riêng", tr.154 câu 34 có; (vừa) test Tham Lang ở Mùi và cặp Tuần [mui, thin] không thể có; (vừa) hai modifier trùng menh_vo_chinh_dieu (luôn khớp kèm 100%), chồng 100% nhat_nguyet_tinh_minh; (vừa) thiếu Tuần/Triệt đóng Mão/Hợi chắn sáng (thông lệ). Thêm lower `nhat_nguyet_tuan_triet` (39%); sau sửa 83% lá có ít nhất một điều kiện giảm, KB viết theo thực tế này.
+- **Cần người quyết:** Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt: tr.156 nói bôn ba (giảm), thông lệ Việt (dẫn tr.151) nói đắc Tam Không là thượng cách (tăng). Rule đang theo tr.156, xét lại cùng menh_vo_chinh_dieu ở đợt 11.

@@ -1,6 +1,7 @@
 id: minh_chau_xuat_hai
 name_key: pattern.minh_chau_xuat_hai
-definition: Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu.
+definition: >-
+  Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu từ Tài Bạch, Quan Lộc. Sách có mục riêng: "Tam hợp minh châu sinh vượng địa": an Mệnh ở Mùi, Nhật tại Mão, Nguyệt tại Hợi chiếu gọi là cách minh châu (xuất) hải, tiền bạc danh phận đều hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.154 câu 34; bản dịch chép "minh châu hải", nghi thiếu chữ). Bổ trợ: tr.142 Thái Dương Mão, Thái Âm Hợi đều thuộc quý cách; tr.143 Nhật Nguyệt chiếu hơn chính tọa; tr.151 Mệnh trống được Nhật Nguyệt chiếu thì thông minh nhưng cơ nghiệp chưa chắc. Theo cách an sao, Thái Dương ở Mão kéo theo Tử Vi ở Ngọ, Thái Âm ở Hợi và Mùi luôn trống, nên vế Thái Âm và vế vô chính diệu là hệ quả, giữ cho dễ đọc; Thái Dương Mão luôn vượng, Thái Âm Hợi luôn miếu (đắc tính engine). "Sinh vượng địa" trong câu phú chưa rõ nghĩa, chưa mô hình hóa. Giảm: sát tinh theo ngưỡng chung; Tuần, Triệt đóng Mệnh và Địa Không, Địa Kiếp ở tam phương theo tr.156 (Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt thì bôn ba); Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142). Hai điều kiện Tuần Triệt Mệnh và Không Kiếp trùng hệt modifier của menh_vo_chinh_dieu, rule luôn khớp kèm (chồng hiệu ứng, cùng chiều). Thông lệ Việt (sách dẫn tr.151) cho Mệnh trống đắc Tam Không là thượng cách, ngược chiều với tr.156; rule đang theo tr.156, chờ người quyết ở đợt Mệnh Thân. Chồng cách: luôn khớp kèm nhat_nguyet_tinh_minh và menh_vo_chinh_dieu; hay đi cùng xuong_khuc_giap_menh, ta_huu_giap_menh, kinh_duong_thu_menh.
 scope: menh
 when:
   all:
@@ -27,50 +28,93 @@ modifiers:
     trine_has_any: [dia_khong, dia_kiep]
   effect: lower
   note_key: pattern.minh_chau_xuat_hai.gap_khong_kiep
+- if:
+    any:
+    - void_on: thai_duong
+    - void_on: thai_am
+  effect: lower
+  note_key: pattern.minh_chau_xuat_hai.nhat_nguyet_tuan_triet
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: mui
   stars:
-    mao: [thai_duong]
-    hoi: [thai_am]
-- expect: false
-  menh: mui
-  stars:
-    mui: [tham_lang]
-    mao: [thai_duong]
-    hoi: [thai_am]
-  note: Mệnh có chính tinh
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+    suu: ['thien_dong:H', 'cu_mon:H']
+  effects: []
+  note: bố cục đủ, Thiên Di có Đồng Cự
 - expect: true
   menh: mui
   stars:
-    mao: [thai_duong]
-    hoi: [thai_am]
-  tuan: [mui, thin]
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+  tuan: [ngo, mui]
   effects: [lower]
-  note: Mệnh bị Tuần
+  note: Tuần đóng Mệnh
 - expect: true
   menh: mui
   stars:
-    mao: [thai_duong]
-    hoi: [thai_am]
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
   triet: [ty, suu]
   effects: []
-  note: Tuần Triệt không đóng ở Mệnh
+  note: Triệt ở Thiên Di, không đóng Mệnh hay cung Nhật Nguyệt
+- expect: true
+  menh: mui
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+  triet: [dan, mao]
+  effects: [lower]
+  note: Triệt đóng Mão, chắn Thái Dương
+- expect: true
+  menh: mui
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+  tuan: [tuat, hoi]
+  effects: [lower]
+  note: Tuần đóng Hợi, chắn Thái Âm
 - expect: true
   menh: mui
   stars:
     mui: [dia_kiep]
-    mao: [thai_duong]
-    hoi: [thai_am]
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
   effects: [lower]
   note: Địa Kiếp thủ Mệnh
 - expect: true
   menh: mui
   stars:
-    mao: [thai_duong]
-    hoi: [thai_am]
+    mui: [kinh_duong, dia_khong]
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+  effects: [lower, lower]
+  note: hai sát tinh ngay Mệnh, trong đó có Địa Không
+- expect: true
+  menh: mui
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
     ty: [dia_khong]
   effects: []
   note: Địa Không ở Tý, ngoài tam phương
+- expect: false
+  menh: mui
+  stars:
+    dan: [thai_duong]
+    ty: [thien_dong, thai_am]
+  note: Mệnh Mùi trống nhưng Thái Dương ở Dần, Thái Âm ở Tý
+- expect: false
+  menh: mui
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V']
+  note: Nhật Nguyệt đồng cung Sửu xung chiếu, không phải hợp chiếu Mão Hợi
+- expect: false
+  menh: mao
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['thai_am:M']
+  note: Thái Dương tọa Mệnh Mão, sai cung

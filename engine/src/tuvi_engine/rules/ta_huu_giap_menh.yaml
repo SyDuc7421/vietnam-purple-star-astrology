@@ -1,36 +1,83 @@
 id: ta_huu_giap_menh
 name_key: pattern.ta_huu_giap_menh
-definition: 'Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+definition: >-
+  Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách xếp quý cách (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.45 "Tả Hữu hiệp mệnh vi quí cách"; tr.17 Tả Hữu cần giáp; tr.116 phú nôm giáp Tả giáp Hữu có quý nhân). Theo cách an sao, cách chỉ có ở Mệnh Sửu hoặc Mùi; Tả Hữu đồng cung (chỉ ở Sửu, Mùi) hay hội tam phương không tính là giáp. Sách nói Tả Hữu phải có vua để phò, không vua thì vô dụng, đứng chầu Tử Vi thì tước lộc lớn, đứng bên Nhật Nguyệt cũng tốt (tr.45); tr.155 Nhật Nguyệt thủ Mệnh Sửu Mùi có Xương Khúc, Tả Hữu giáp thì sang quý. Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải). Sát tinh làm giảm chỉ có theo thông lệ (tr.80 nói Tả Hữu ở Quan Lộc gặp sát, không nói cách giáp) nên chưa đưa vào. "Nam mệnh" ở tr.155 chưa mô hình hóa. Theo cách an sao, Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá số; khi Tả Hữu giáp thì Xương Khúc luôn đồng cung Mệnh, đồng cung Thiên Di, chia hai cung Tài Bạch và Quan Lộc, hoặc chia Phu Thê và Phúc Đức. Khi Xương Khúc đồng cung Mệnh thì khớp thêm van_que_van_hoa (tr.45 Tả Hữu Văn Xương là bậc tam đài, cùng chiều). Chồng cách: hay đi cùng nhat_nguyet_hiep_menh (hai thế giáp cùng lúc), minh_chau_xuat_hai và menh_vo_chinh_dieu (Mệnh Mùi trống).
 scope: menh
 when:
   flank: [ta_phu, huu_bat]
+modifiers:
+- if:
+    palace_has_any: [tu_vi, thai_duong, thai_am]
+  effect: raise
+  note_key: pattern.ta_huu_giap_menh.phu_chu_tinh
+- if: {no_main_star: true}
+  effect: lower
+  note_key: pattern.ta_huu_giap_menh.vo_chinh_dieu
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: suu
   stars:
+    suu: ['thien_phu:M']
     dan: [ta_phu]
     ty: [huu_bat]
-  note: bố cục có trên lá số thật; các test Mệnh Tý dưới chỉ kiểm DSL
+  effects: []
+  note: Mệnh Sửu Thiên Phủ, Tả Dần Hữu Tý
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    hoi: [ta_phu]
-    suu: [huu_bat]
+    mui: ['thien_luong:V']
+    ngo: [huu_bat]
+    than: [ta_phu]
+  effects: []
+  note: Mệnh Mùi, đổi bên vẫn là giáp
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    hoi: [huu_bat]
-    suu: [ta_phu]
-  note: đổi bên vẫn là giáp
+    mui: ['tu_vi:V', 'pha_quan:V']
+    ngo: [ta_phu]
+    than: [huu_bat]
+  effects: [raise]
+  note: Tả Hữu chầu Tử Vi
+- expect: true
+  menh: suu
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V']
+    dan: [ta_phu]
+    ty: [huu_bat]
+  effects: [raise]
+  note: Tả Hữu đứng bên Nhật Nguyệt thủ Mệnh
+- expect: true
+  menh: mui
+  stars:
+    ngo: [ta_phu]
+    than: [huu_bat]
+    mao: ['thai_duong:V']
+    hoi: ['thai_am:M']
+  effects: [lower]
+  note: Mệnh trống, Nhật Nguyệt chỉ chiếu từ tam phương không tính là phò
 - expect: false
-  menh: ty
+  menh: suu
   stars:
-    hoi: [ta_phu, huu_bat]
-  note: cùng một bên không phải giáp
+    suu: ['thien_phu:M']
+    dan: [ta_phu]
+  note: thiếu Hữu Bật
 - expect: false
-  menh: ty
+  menh: suu
   stars:
-    ty: [ta_phu]
-    suu: [huu_bat]
+    suu: ['thien_phu:M', ta_phu, huu_bat]
+  note: Tả Hữu đồng cung Mệnh, không phải giáp
+- expect: false
+  menh: suu
+  stars:
+    suu: ['thien_phu:M']
+    ti: [ta_phu]
+    dau: [huu_bat]
+  note: Tả Hữu hợp chiếu từ tam phương, không phải giáp
+- expect: false
+  menh: than
+  stars:
+    than: [thien_co, thai_am, huu_bat]
+    ngo: [ta_phu]
+  note: Hữu tọa Mệnh Thân, Tả cách một cung; sai cung

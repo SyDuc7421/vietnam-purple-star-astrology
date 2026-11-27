@@ -1,6 +1,7 @@
 id: khoi_viet_giap_menh
 name_key: pattern.khoi_viet_giap_menh
-definition: 'Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+definition: >-
+  Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách: "Khôi Việt hiệp mệnh vi kỳ cách" (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.46); tr.157 Khôi Việt giáp nhau nên đỗ sớm. Theo cách an sao (Khôi Việt theo can năm), cách chỉ có ở Mệnh Tuất (tuổi Bính, Đinh: Khôi Hợi, Việt Dậu) hoặc Mệnh Thìn (tuổi Nhâm, Quý: Khôi Mão, Việt Tỵ). Tăng: Hóa Khoa hoặc Hóa Quyền ở tam phương (tr.156 Khoa Quyền gặp Khôi Việt dễ thành công); Tả Phù và Hữu Bật cùng hội tam phương (tr.45 Khôi Việt hội Tả Hữu thì phú quý, "Tả Hữu Khôi Việt vi phúc thọ"); ở Mệnh Thìn, Tuất, Tả Hữu cùng hội chỉ có dạng một sao ở Mệnh, một sao ở Thiên Di. Giảm: Mệnh có từ hai, hoặc tam phương có từ ba sát tinh (tr.46 Khôi Việt gặp Dương Đà, Hỏa Linh, Không Kiếp thì hay có tật; đọc thành ngưỡng chung là diễn giải). Kình Dương, Đà La không bao giờ đóng Mệnh của cách này; tuổi Bính, Nhâm luôn có một trong hai sao ở tam phương, tuổi Đinh, Quý thì Lộc Tồn ở tam phương, nên điều kiện giảm khớp khá nhiều (khoảng 44% lá khớp). Theo thông lệ, cách giáp kém Khôi Việt tọa Mệnh (tr.46 chỉ so tọa Mệnh với tam hợp chiếu, không nói về giáp). Chồng cách: không bao giờ cùng lá với ta_huu_giap_menh, xuong_khuc_giap_menh (khác chi Mệnh); hay đi cùng sat_pha_tham, co_nguyet_dong_luong, tu_phu_vu_tuong, song_loc (theo chính tinh Mệnh Thìn, Tuất), không có cặp trái chiều thường gặp.
 scope: menh
 when:
   flank: [thien_khoi, thien_viet]
@@ -9,6 +10,10 @@ modifiers:
     trine_has_any: [hoa_khoa, hoa_quyen]
   effect: raise
   note_key: pattern.khoi_viet_giap_menh.gap_khoa_quyen
+- if:
+    trine_has_all: [ta_phu, huu_bat]
+  effect: raise
+  note_key: pattern.khoi_viet_giap_menh.gap_ta_huu
 - if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
@@ -21,58 +26,95 @@ tests:
 - expect: true
   menh: thin
   stars:
+    thin: ['that_sat:H']
     mao: [thien_khoi]
     ti: [thien_viet]
-  note: bố cục có trên lá số thật; các test Mệnh Tý dưới chỉ kiểm DSL
+  effects: []
+  note: Mệnh Thìn tuổi Nhâm Quý, Khôi Mão Việt Tỵ
 - expect: true
-  menh: ty
+  menh: tuat
   stars:
+    tuat: ['pha_quan:V']
     hoi: [thien_khoi]
-    suu: [thien_viet]
+    dau: [thien_viet]
+  effects: []
+  note: Mệnh Tuất tuổi Bính Đinh, Khôi Hợi Việt Dậu
 - expect: true
-  menh: ty
+  menh: tuat
   stars:
-    hoi: [thien_viet]
-    suu: [thien_khoi]
-  note: đổi bên vẫn là giáp
+    tuat: ['pha_quan:V']
+    hoi: [thien_khoi]
+    dau: [thien_viet]
+    ngo: [hoa_khoa]
+  effects: [raise]
+  note: Hóa Khoa hội về từ tam phương
+- expect: true
+  menh: tuat
+  stars:
+    tuat: ['pha_quan:V']
+    hoi: [thien_khoi, hoa_quyen]
+    dau: [thien_viet]
+  effects: []
+  note: Hóa Quyền ở cung giáp, ngoài tam phương, không tính
+- expect: true
+  menh: thin
+  stars:
+    thin: ['that_sat:H', ta_phu]
+    tuat: [huu_bat]
+    mao: [thien_khoi]
+    ti: [thien_viet]
+  effects: [raise]
+  note: Tả Phù tọa Mệnh, Hữu Bật ở Thiên Di
+- expect: true
+  menh: thin
+  stars:
+    thin: ['that_sat:H', ta_phu]
+    mao: [thien_khoi]
+    ti: [thien_viet]
+  effects: []
+  note: chỉ có Tả Phù, thiếu Hữu Bật
+- expect: true
+  menh: thin
+  stars:
+    thin: ['that_sat:H', hoa_tinh, dia_kiep]
+    mao: [thien_khoi]
+    ti: [thien_viet]
+  effects: [lower]
+  note: hai sát tinh ngay Mệnh
+- expect: true
+  menh: tuat
+  stars:
+    tuat: ['pha_quan:V']
+    hoi: [thien_khoi]
+    dau: [thien_viet]
+    thin: [da_la]
+    dan: [dia_khong]
+    ngo: [linh_tinh]
+  effects: [lower]
+  note: ba sát tinh ở tam phương, Đà La xung chiếu (tuổi Bính)
+- expect: true
+  menh: thin
+  stars:
+    thin: ['that_sat:H', hoa_tinh]
+    mao: [thien_khoi]
+    ti: [thien_viet]
+  effects: []
+  note: một sát tinh chưa đủ giảm
 - expect: false
-  menh: ty
+  menh: thin
   stars:
-    hoi: [thien_khoi, thien_viet]
-  note: cùng một bên không phải giáp
+    thin: ['that_sat:H']
+    mao: [thien_khoi]
+  note: thiếu Thiên Việt
 - expect: false
   menh: ty
   stars:
     ty: [thien_khoi]
-    suu: [thien_viet]
-- expect: true
-  menh: ty
+    than: [thien_viet]
+  note: Khôi tọa Mệnh, Việt hợp chiếu (tuổi Ất Kỷ), không phải giáp
+- expect: false
+  menh: mao
   stars:
-    hoi: [thien_khoi]
-    suu: [thien_viet]
-    ngo: [hoa_khoa]
-  effects: [raise]
-  note: Hóa Khoa hội về
-- expect: true
-  menh: ty
-  stars:
-    hoi: [thien_khoi]
-    suu: [thien_viet, hoa_quyen]
-  effects: []
-  note: Hóa Quyền ở cung giáp, ngoài tam phương, không tính
-- expect: true
-  menh: ty
-  stars:
-    hoi: [thien_khoi]
-    suu: [thien_viet]
-    ty: [kinh_duong, hoa_tinh]
-  effects: [lower]
-  note: hai sát tinh ngay Mệnh
-- expect: true
-  menh: ty
-  stars:
-    hoi: [thien_khoi]
-    suu: [thien_viet]
-    ty: [kinh_duong]
-  effects: []
-  note: một sát tinh chưa đủ giảm
+    mao: [thien_khoi]
+    ti: [thien_viet]
+  note: Khôi tọa Mệnh Mão, Việt cách một cung; sai cung
