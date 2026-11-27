@@ -1,6 +1,6 @@
 ---
 key: pattern.minh_chau_xuat_hai
-version: 5
+version: 6
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.154 câu 34 (Mệnh Mùi, Nhật Mão, Nguyệt Hợi chiếu là cách minh châu xuất hải, tiền bạc danh phận đều hay), tr.142 (Thái Dương ở Mão, Thái Âm ở Hợi đều thuộc quý cách), tr.143 (Nhật Nguyệt chiếu hơn chính tọa), tr.151 (Mệnh vô chính diệu được Nhật Nguyệt chiếu thì thông minh, nhiều tài nhưng cơ nghiệp chưa chắc), tr.156 (Mệnh trống gặp Không Kiếp, Tuần Triệt thì bôn ba); vị trí các sao suy từ cách an sao; phần còn lại theo thông lệ']
 ---
@@ -13,6 +13,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 - Quan hệ bên ngoài: Thiên Di có Thiên Đồng, Cự Môn (đều hãm) nên ra ngoài dễ gặp chuyện lời qua tiếng lại, cần giữ lời (theo thông lệ).
 - Thời vận: Mệnh trống nên tuổi trẻ thường còn dò đường, càng về sau càng rõ nét (theo thông lệ); sách cũng nhắc cơ nghiệp của Mệnh trống chưa thật chắc (tr.151).
 
-**Khi nào mạnh, yếu:** Cách giảm khi gặp nhiều sát tinh, khi Tuần hoặc Triệt đóng Mệnh, khi Địa Không, Địa Kiếp hội tam phương (tr.156), và khi Tuần hoặc Triệt đóng ngay cung có Thái Dương hay Thái Âm làm ánh sáng chiếu về bị chắn (theo thông lệ). Phần lớn lá có cách này gặp ít nhất một điều kiện giảm, nên thường thấy là "có sáng mà sáng không đều", hiếm khi trọn vẹn. Theo thông lệ, có Văn Xương, Văn Khúc, Hóa Khoa, Hóa Lộc, Thiên Khôi, Thiên Việt hội thì đẹp hơn; Thái Dương hay Thái Âm hóa Kỵ thì có danh mà nhiều phiền (rule chưa xét hai điều này). Lưu ý: thông lệ Việt còn có cách đọc Mệnh trống gặp đủ "Tam Không" lại thành tốt, ngược với tr.156; rule đang theo sách.
+**Khi nào mạnh, yếu:** Cách giảm khi gặp nhiều sát tinh, khi Tuần hoặc Triệt đóng Mệnh, khi Địa Không, Địa Kiếp hội tam phương (tr.156), và khi Tuần hoặc Triệt đóng ngay cung có Thái Dương hay Thái Âm làm ánh sáng chiếu về bị chắn (theo thông lệ). Phần lớn lá có cách này gặp ít nhất một điều kiện giảm, nên thường thấy là "có sáng mà sáng không đều", hiếm khi trọn vẹn. Theo thông lệ, có Văn Xương, Văn Khúc, Hóa Khoa, Hóa Lộc, Thiên Khôi, Thiên Việt hội thì đẹp hơn; Thái Dương hay Thái Âm hóa Kỵ thì có danh mà nhiều phiền (rule chưa xét hai điều này). Lưu ý: thông lệ Việt còn có cách đọc Mệnh trống gặp đủ "Tam Không" (Tuần, Triệt, Địa Không: một ở Mệnh, hai chiếu về) lại thành tốt, ngược với tr.156; rule đang theo sách. Dạng này có ở khoảng 1 trên 18 lá có cách Minh Châu Xuất Hải. Cách Mệnh Vô Chính Diệu luôn hiện cùng, và luôn có ghi chú tăng "Nhật Nguyệt chiếu": cùng một ý ánh sáng mượn, không phải điểm cộng thêm.
 
 **Cần lưu ý:** Nên lấy học vấn, chuyên môn làm gốc thay vì dựa vào quan hệ; giữ uy tín, nói ít mà chắc ở môi trường bên ngoài. Cơ nghiệp nên xây từng bước, giữ khoản dự phòng.

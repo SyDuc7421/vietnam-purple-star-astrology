@@ -1,21 +1,80 @@
 id: tuan_triet_an_menh
 name_key: pattern.tuan_triet_an_menh
-definition: Tuần hoặc Triệt án ngữ cung Mệnh.
+definition: >-
+  Tuần hoặc Triệt án ngữ cung Mệnh. Toàn Thư không có lời giải riêng, chỉ kể Tuần, Triệt là một loại không vong, tác
+  dụng như Thiên Không hãm (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.57); phú tr.161 câu 124: Tuần Triệt vào Mệnh
+  thì tuổi thiếu niên vất vả. Tăng: Mệnh bị Triệt mà tam phương có từ ba sát tinh (tr.57, phú tiền nhân Việt "tam
+  phương xung sát hạnh nhất Triệt nhi khả bằng": Triệt hóa giải được xung sát; câu chỉ nói Triệt nên không xét Tuần;
+  ngưỡng ba sát tinh ở tam phương theo ngưỡng chung của các rule khác). Theo cách an sao Triệt không bao giờ ở Tuất,
+  Hợi nên Mệnh Tuất, Hợi chỉ có thể bị Tuần; Tuần và Triệt cùng đóng Mệnh ở 8,7% số lá khớp. Chưa mô hình hóa: Tuần
+  Triệt làm giảm sao tốt ở Mệnh (tr.57, tr.143, tr.157, tr.160) đã nằm trong modifier gap_tuan_triet của từng cách
+  (tu_phu_dong_cung, sat_pha_tham, loc_ton_thu_menh, hoa_ky_thu_menh, menh_vo_chinh_dieu…), không lặp ở đây; Phá Quân
+  gặp Triệt ít hại (tr.57, cần tách sao). Chồng cách: luôn khớp kèm ma_lac_khong_vong, loc_phung_luong_sat,
+  sinh_bat_phung_thoi (Tuần Triệt Mệnh là điều kiện chính của ba cách đó); 62% lá khớp có ít nhất một cách khác đọc
+  Tuần Triệt ở Mệnh; khớp kèm sat_pha_tham 25%, menh_vo_chinh_dieu 17%, than_menh_dong_cung 17%. Quét 57.258 lá: khớp
+  30,66%.
 scope: menh
 when: {void: any}
+modifiers:
+- if:
+    all:
+    - void: triet
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: raise
+  note_key: pattern.tuan_triet_an_menh.triet_giai_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: ty
+  menh: ngo
   stars: {}
-  tuan: [ty, suu]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: Tuần đóng Mệnh Ngọ
+- expect: true
+  menh: ti
+  stars: {}
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: Triệt đóng Mệnh Tỵ, tam phương ít sát tinh
+- expect: true
+  menh: mui
+  stars:
+    mao: ['dia_khong:H']
+    mui: ['da_la:D', 'dia_kiep:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: Triệt đóng Mệnh, tam phương có Đà La, Địa Kiếp, Địa Không
+- expect: true
+  menh: dau
+  stars:
+    mao: ['linh_tinh:D']
+    dau: ['kinh_duong:H', 'hoa_tinh:B']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: Tuần (không phải Triệt) đóng Mệnh có ba sát tinh, không tăng
+- expect: true
+  menh: dau
+  stars:
+    mao: ['dia_kiep:H']
+    ti: ['da_la:H', 'hoa_tinh:D']
+  tuan: [than, dau]
+  triet: [than, dau]
+  effects: [raise]
+  note: Tuần và Triệt cùng đóng Mệnh, có ba sát tinh hội
 - expect: false
   menh: ty
   stars: {}
-  triet: [than, dau]
-  note: Triệt ở Thân–Dậu không án Tý
-- expect: true
-  menh: ty
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Triệt ở Thiên Di (xung chiếu), không án Mệnh
+- expect: false
+  menh: hoi
   stars: {}
-  triet: [ty, suu]
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  note: Mệnh Hợi, Tuần Triệt đều ở cung khác

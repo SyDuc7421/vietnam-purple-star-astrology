@@ -1,6 +1,21 @@
 id: menh_vo_chinh_dieu
 name_key: pattern.menh_vo_chinh_dieu
-definition: Cung Mệnh không có chính tinh (mượn chính tinh cung xung chiếu).
+definition: >-
+  Cung Mệnh không có chính tinh nào trong mười bốn sao (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.16). Mượn chính
+  tinh cung xung chiếu (Thiên Di) mà luận là thông lệ, tr.16 chỉ định nghĩa. Sách không có lời giải riêng, qua các
+  câu phú thì đại lược là kém (tr.151). Tăng: một trong Kình Dương, Đà La, Địa Không, Địa Kiếp đắc địa tọa thủ thì
+  phát nhanh nhưng không bền (tr.151); Thái Dương và Thái Âm cùng ở tam phương, không hãm (tr.151: được Nhật Nguyệt
+  chiếu thì thông minh, nhiều tài nghệ nhưng cơ nghiệp chưa chắc; câu này đứng sau câu về nữ mệnh, rule đọc chung cho
+  cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng). Giảm: Mệnh bị Tuần hoặc Triệt, Địa Không hoặc Địa
+  Kiếp ở tam phương (tr.156 câu 60 "Không lý phùng Không": Mệnh trống gặp Kiếp, Không, Tuần, Triệt thì bôn ba; "gặp"
+  đọc là hội tam phương, kể cả tọa thủ). Sao "Không" đọc là Địa Không theo thông lệ Việt; danh sách sao của Toàn Thư ở
+  tr.16 có Thiên Không mà không có Địa Không, rule không xét Thiên Không. Khi Địa Không, Địa Kiếp đắc địa tọa Mệnh
+  thì vừa tăng vừa giảm (lên nhanh mà không yên). Chưa mô hình hóa: Tam Không (tr.151, thông lệ Việt cho một Không thủ
+  Mệnh, hai Không chiếu là thượng cách, ngược chiều tr.156 và tr.161 "Tam Không đơn thủ, phú quý nan toàn"; chờ người
+  quyết, rule đang theo tr.156); ngũ hành Mệnh gặp Không (tr.158 câu 85, sách không nói cách tính); câu riêng cho nữ
+  mệnh (tr.118, tr.151, DSL không có giới tính). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
+  trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm nhat_nguyet_tinh_minh 19%,
+  than_menh_dong_cung 17%. Quét 57.258 lá: khớp 16,33%.
 scope: menh
 when: {no_main_star: true}
 modifiers:
@@ -13,51 +28,102 @@ modifiers:
 - if: {trine_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.menh_vo_chinh_dieu.gap_khong_kiep
+- if:
+    all:
+    - brightness_in: {star: thai_duong, levels: [M, V, D], where: trine}
+    - brightness_in: {star: thai_am, levels: [M, V, D], where: trine}
+  effect: raise
+  note_key: pattern.menh_vo_chinh_dieu.nhat_nguyet_chieu
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: ty
-  stars:
-    ty: [van_xuong]
-    ngo: [thai_duong]
+  menh: mao
+  stars: {}
+  tuan: [than, dau]
+  triet: [thin, ti]
+  effects: []
+  note: Mệnh Mão trống, không Tuần Triệt, không Không Kiếp hội, không đủ Nhật Nguyệt sáng chiếu
 - expect: false
-  menh: ty
+  menh: mao
   stars:
-    ty: [thien_co]
+    mao: ['thien_co:M']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  note: Mệnh có Thiên Cơ, không phải vô chính diệu
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    ty: ['kinh_duong:D']
-    ngo: [thai_duong]
+    mui: ['kinh_duong:D']
+  tuan: [thin, ti]
+  triet: [dan, mao]
   effects: [raise]
-  note: sát tinh đắc địa tọa thủ Mệnh trống
+  note: Kình Dương đắc địa tọa thủ Mệnh Mùi trống
 - expect: true
-  menh: ty
+  menh: dau
   stars:
-    ty: ['kinh_duong:H']
-    ngo: [thai_duong]
+    dau: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: []
-  note: Kình Dương hãm, không tính đắc địa
+  note: Kình Dương hãm ở Dậu, không tính đắc địa
 - expect: true
-  menh: ty
+  menh: mui
+  stars: {}
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Tuần đóng Mệnh, Triệt ở cung khác
+- expect: true
+  menh: suu
   stars:
-    ty: [van_xuong]
-    ngo: [thai_duong]
+    mui: ['dia_kiep:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  effects: [lower]
+  note: Địa Kiếp xung chiếu từ Thiên Di
+- expect: true
+  menh: hoi
+  stars:
+    ty: ['dia_kiep:H']
+    tuat: ['thai_duong:H', 'dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: Không Kiếp giáp Mệnh Hợi, ngoài tam phương, không tính
+- expect: true
+  menh: dan
+  stars:
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: Thái Dương miếu ở Quan Lộc, Thái Âm vượng ở Thiên Di cùng chiếu Mệnh trống
+- expect: true
+  menh: dan
+  stars:
+    ngo: ['thai_am:H']
+    than: ['thai_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: Nhật Nguyệt cùng chiếu nhưng đều hãm, không tăng
+- expect: true
+  menh: dan
+  stars:
+    dan: ['dia_khong:D']
+    than: ['dia_kiep:D']
+    tuat: ['thai_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower, raise]
+  note: Địa Không đắc địa tọa Mệnh, vừa tăng (tr.151) vừa giảm (tr.156)
+- expect: true
+  menh: suu
+  stars:
+    mui: ['dia_khong:H']
   tuan: [ty, suu]
-  effects: [lower]
-  note: Mệnh bị Tuần
-- expect: true
-  menh: ty
-  stars:
-    ty: [van_xuong]
-    thin: [dia_kiep]
-  effects: [lower]
-  note: Địa Kiếp hội về Mệnh
-- expect: true
-  menh: ty
-  stars:
-    ty: [van_xuong]
-    mao: [dia_kiep]
-  effects: []
-  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Tý
+  triet: [thin, ti]
+  effects: [lower, lower]
+  note: Tuần thủ Mệnh, Triệt ở Tỵ và Địa Không ở Mùi chiếu về (dạng Tam Không theo thông lệ); rule đang theo tr.156

@@ -1,17 +1,26 @@
 ---
 key: pattern.menh_vo_chinh_dieu
-version: 4
+version: 5
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.16 (định nghĩa mệnh vô chính diệu), tr.151 (mục Mệnh Vô Chính Diệu: đại lược là kém; sát tinh đắc địa tọa thủ; Tam Không; Nhật Nguyệt chiếu), tr.156 (Mệnh trống gặp Không Kiếp, Tuần Triệt), tr.161 (Tam Không đơn thủ); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.16 (định nghĩa mệnh vô chính diệu; danh sách sao của Toàn Thư có Thiên Không, không có Địa Không), tr.151 (mục Mệnh Vô Chính Diệu: đại lược là kém; sát tinh đắc địa tọa thủ; Tam Không theo sách Việt; Nhật Nguyệt chiếu), tr.156 câu 60 (Mệnh trống gặp Không Kiếp, Tuần Triệt), tr.161 câu 124 (Tam Không đơn thủ); mượn chính tinh Thiên Di và cách đọc Tam Không theo thông lệ Tử Vi Việt; số liệu quét 57.258 lá; phần còn lại theo thông lệ']
 book_notes:
 - 'tr.151: ba Không cùng vào Mệnh mà xung phá thì sách cho không yểu cũng nghèo; nữ mệnh vô chính diệu dễ vào phận lẽ mọn.'
 - 'tr.118: nữ mệnh vô chính diệu mà sát tinh ở Mệnh, tam phương và cung Phu Thê thì sách cho suốt đời ly khắc.'
 - 'tr.156: Mệnh trống gặp Không Kiếp hay Tuần Triệt thì sách cho bôn ba hoặc bệnh tật dai dẳng.'
 ---
-**Tính chất:** Cung Mệnh không có chính tinh nào trong mười bốn sao; theo cách đọc chung, mượn chính tinh ở cung xung chiếu (Thiên Di) mà luận (tr.16). Sách cho biết Tử Vi Đẩu Số Toàn Thư không có lời giải riêng cho cách này, qua các câu phú rải rác thì đại lược Mệnh trống là kém (tr.151). Đây không phải phú cách hay quý cách: tốt xấu tùy phụ tinh ở Mệnh, chính tinh ở Thiên Di và tam phương.
+**Tính chất:** Cung Mệnh không có chính tinh nào trong mười bốn sao (tr.16). Khoảng 1 trên 6 lá số có Mệnh như vậy. Theo thông lệ, Mệnh trống mượn chính tinh ở cung Thiên Di (xung chiếu) mà luận, nên tính cách và đường đời chịu ảnh hưởng mạnh của môi trường bên ngoài. Sách không có lời giải riêng, qua các câu phú thì đại lược là kém (tr.151); hiểu cho đúng là Mệnh thiếu một trục cố định, không phải số xấu. Tốt hay không tùy phụ tinh ở Mệnh, chính tinh ở Thiên Di và tam phương.
 
-**Biểu hiện:** Tính cách dễ chịu ảnh hưởng của môi trường và người xung quanh; biết thích nghi, học nhanh, làm được nhiều việc, nhưng dễ đổi hướng và khó tự định vị sớm. Thường làm tốt khi có khuôn khổ, người dẫn dắt, môi trường rõ ràng; nghề nghiệp hay đổi vài lần trước khi ổn. Tiền bạc theo nhịp công việc, dễ hụt khi chạy theo nhiều thứ cùng lúc. Sách cho được Thái Dương, Thái Âm chiếu thì thông minh, nhiều tài nghệ nhưng cơ nghiệp chưa thật chắc (tr.151).
+**Biểu hiện:**
+- Con người: dễ thích nghi, học nhanh, làm được nhiều việc, biết đọc người; mặt kia là dễ chịu ảnh hưởng, hay đổi ý, khó tự định vị sớm. Người ngoài thường thấy mình mềm mỏng, dễ gần.
+- Sự nghiệp: làm tốt khi có khuôn khổ, người dẫn dắt, môi trường rõ ràng; hay đổi nghề vài lần trước khi ổn. Nghề cụ thể nên xem theo chính tinh Thiên Di và Quan Lộc.
+- Tiền bạc: thu nhập theo nhịp công việc, dễ hụt khi chạy nhiều hướng cùng lúc.
+- Tình duyên, gia đạo: người bạn đời và gia đình ảnh hưởng nhiều tới lựa chọn; nên chọn người vững vàng, cùng hướng.
+- Thời vận: tuổi trẻ thường còn dò đường, rõ nét dần khi tìm được việc và môi trường hợp (theo thông lệ).
 
-**Thành cách, phá cách:** Rule tăng khi có một sát tinh đắc địa như Kình Dương, Đà La, Địa Không, Địa Kiếp tọa thủ: phát nhanh, rực rỡ nhưng không bền (tr.151). Rule giảm khi Mệnh trống lại gặp Địa Không, Địa Kiếp hoặc Tuần, Triệt thì dễ nay đây mai đó, sức khỏe hay có chuyện vặt (tr.156); hai điều này có thể cùng hiện khi Địa Không hoặc Địa Kiếp đắc địa tọa thủ: lên nhanh mà không yên. Sách nói thêm, rule chưa xét: được Tam Không (một Không ở Mệnh, hai Không chiếu về) thì rất tốt, còn ba Không cùng ở Mệnh mà xung phá thì xấu (tr.151), Tam Không đơn thủ cũng khó trọn giàu sang (tr.161); sách không nói rõ Tam Không gồm sao nào nên chưa đưa vào rule.
+**Thành cách, phá cách:** Cách tăng khi một sát tinh đắc địa (Kình Dương, Đà La, Địa Không, Địa Kiếp) ngồi ngay Mệnh: phát nhanh, rực rỡ nhưng không bền (tr.151); và khi Thái Dương, Thái Âm sáng cùng chiếu về: thông minh, nhiều tài nghệ, dù cơ nghiệp chưa thật chắc (tr.151). Cách giảm khi Mệnh bị Tuần hoặc Triệt, hoặc Địa Không, Địa Kiếp hội về: dễ nay đây mai đó, kế hoạch hay đứt đoạn, sức khỏe hay có chuyện vặt (tr.156). Hai chiều này hay cùng có mặt: khoảng 30% lá Mệnh trống vừa có điều kiện tăng vừa có điều kiện giảm, khi đó đọc là có tài, có lúc bứt lên nhưng không yên ổn; 32% chỉ có điều kiện giảm, 15% chỉ có điều kiện tăng, 22% không có điều kiện nào.
+
+**Tam Không, hai cách đọc:** Sách Việt (sách dẫn tr.151) cho Mệnh trống "đắc Tam Không" là thượng cách, giàu sang: một Không ở Mệnh, hai Không chiếu về; còn ba Không cùng dồn vào Mệnh mà bị xung phá thì xấu. Câu phú tr.156 lại cho Mệnh trống gặp Không là bôn ba, và tr.161 nói Tam Không thủ Mệnh khó trọn giàu sang. Sách không nói Tam Không gồm sao nào; thông lệ thường kể Tuần, Triệt, Địa Không (có người tính Thiên Không). Rule hiện theo tr.156: lá có dạng Tam Không (khoảng 6% lá Mệnh trống) được ghi giảm. Nếu lá của bạn có Tuần hoặc Triệt ở Mệnh, cung kia của Tuần Triệt cùng Địa Không rơi vào Tài Bạch, Quan Lộc hoặc Thiên Di, nên biết có trường phái đọc đây là thế tốt: nhiều biến động mà có thể làm nên việc lớn.
+
+**Đọc cùng các cách khác:** Mệnh trống bị Tuần Triệt thì lá luôn hiện cả cách Tuần Triệt Án Mệnh: đó là cùng một dữ kiện, cách kia nói thêm về tuổi trẻ trắc trở. Khoảng 1 trên 5 lá Mệnh trống có cả Nhật Nguyệt Tịnh Minh (Nhật Nguyệt miếu vượng chiếu): cùng ý "mượn ánh sáng". Mệnh Mùi có Thái Dương ở Mão, Thái Âm ở Hợi là cách riêng Minh Châu Xuất Hải.
 
 **Cần lưu ý:** Nên xem kỹ chính tinh ở Thiên Di và tam phương để biết mình mượn được gì. Có thể sớm chọn một nghề chính, một giá trị cốt lõi để bám; chọn môi trường và người cộng sự tốt vì ảnh hưởng từ ngoài rất mạnh; tránh quyết theo cảm hứng nhất thời.

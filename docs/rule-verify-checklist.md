@@ -13,7 +13,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
 - [x] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
 - [x] 10. Văn tinh, tạp: linh_xuong_da_vu, van_que_van_hoa, thach_trung_an_ngoc, quan_than_khanh_hoi
-- [ ] 11. Mệnh Thân, Tuần Triệt: menh_vo_chinh_dieu, than_menh_dong_cung, tuan_triet_an_menh
+- [x] 11. Mệnh Thân, Tuần Triệt: menh_vo_chinh_dieu, than_menh_dong_cung, tuan_triet_an_menh
 
 ## Kết quả
 
@@ -120,6 +120,22 @@ Lỗi ban đầu:
 - quan_than_khanh_hoi (0,10%): (vừa) luôn kèm phu_bat_cung_chu và sat_pha_tham, ghi chú ở cả hai rule (dạng mạnh nhất của Phụ Bật Củng Chủ, tr.22), không gộp; (vừa) test "có Tả thiếu Hữu ở Mùi" không thể có; (vừa) thêm lower `gap_ky` (tr.159, 27%); (nhỏ) bộ sao khác cùng tên ở tr.159 chưa mô hình hóa.
 - phu_bat_cung_chu (ngoài đợt): thay test Mệnh Tỵ Tử Vi Tả Hữu; **còn 5/7 test không thể có, chưa sửa**.
 - **Cần người quyết:** không có việc mới.
+
+### Đợt 11 — 3/3 revise, đã sửa
+Thay 6/7 test không thể có của menh_vo_chinh_dieu, thêm 2 modifier có nguồn, KB có mục "Đọc cùng". Phần Tam Không giữ hành vi. Quét 57.258 lá.
+
+Lỗi ban đầu:
+- menh_vo_chinh_dieu (16,33%): (vừa) 6/7 test không thể có, thay bằng 11 test lá thật; (vừa) definition một câu, thêm tr.16, 151, 156, 158, 161; (vừa) thiếu "Nhật Nguyệt chiếu" (tr.151), thêm raise `nhat_nguyet_chieu` (Nhật Nguyệt cùng ở tam phương, không hãm, 37%; đọc chung nam nữ là diễn giải); (nhỏ) "mượn Thiên Di" là thông lệ; "Không" đọc là Địa Không. Sau sửa 32% chỉ giảm, 30% vừa tăng vừa giảm, 15% chỉ tăng.
+- than_menh_dong_cung (16,67%, giờ Tý/Ngọ): (vừa) 2 test, thêm biên; (nhỏ) thiếu tr.64; không thêm modifier; Tràng Sinh/Đế Vượng (tr.151) cần primitive.
+- tuan_triet_an_menh (30,66%): (vừa) độ phân biệt thấp, luôn kèm ma_lac_khong_vong, loc_phung_luong_sat, sinh_bat_phung_thoi; 62% lá đã có cách khác đọc Tuần Triệt Mệnh, KB "Đọc cùng": một dữ kiện, không cộng dồn; (vừa) KB "Tuần Triệt đỡ phần hung (tr.57)" sai, tr.57 chỉ nói Triệt; thêm raise `triet_giai_sat` (Triệt ở Mệnh, ≥ 3 sát tam phương, 17%).
+- **Cần người quyết:** Tam Không (từ đợt 6). tr.156, tr.161 cho giảm; sách Việt dẫn tr.151 cho "một Không thủ, hai Không chiếu" là thượng cách. Bộ Tuần + Triệt + Địa Không có ở 589 lá (6,3% Mệnh trống), cả 589 đang bị giảm. Agent đề xuất: giữ lower, thêm raise `dac_tam_khong` (thông lệ) và lower `tam_khong_thu_menh` (ba Không cùng ở Mệnh, 25 lá), card nói cả hai mặt.
+
+## Tổng hợp việc cần người quyết (sau đợt 11)
+1. Thêm primitive: can năm sinh, sinh ngày/đêm (đợt 3, 4); vòng Tràng Sinh `palace.life_stage` (đợt 8, 11); tách Tuần/Triệt trên Phá Quân (đợt 2).
+2. Tam Không cho Mệnh vô chính diệu (đợt 6, 11): giữ giảm hay thêm raise thông lệ.
+3. Chồng cách tương đương: loc_ton_thu_menh / kinh_da_giap_menh (đợt 7, 8), nhat_nguyet_tinh_minh / nhat_xuat_phu_tang / nguyet_lang_thien_mon (đợt 4): gộp hay giữ chú thích.
+4. Cách đọc sách hai chiều: hinh_tu_hiep_an "Hình" là Thiên Hình hay Kình Dương (đợt 7); kinh_duong_thu_menh Kình Ngọ (đợt 9); tam_hoa_lien_chau Hóa Khoa gặp hung tinh (đợt 9); nhat_nguyet_tang_huy đòi Cự Môn hãm (đợt 5); kinh_da_giap_menh thu hẹp thành "Dương Đà giáp Kỵ" (đợt 7).
+5. Phạm vi: nhat_nguyet_tinh_minh thu hẹp về chiếu (đợt 4); modifier sáng/hãm hai sao giáp (đợt 5); Tuần/Triệt Điền Trạch phú nôm (đợt 4).
 
 ## Việc sau đợt 11
 - Đợt 0–3 verify bằng agent bản cũ, chưa kiểm test có xảy ra được trên lá thật (`feas8.py`): phu_bat_cung_chu còn 5/7 test không thể có; nên quét lại test cả 13 rule đợt 0–3.

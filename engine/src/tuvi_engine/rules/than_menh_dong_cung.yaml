@@ -1,6 +1,12 @@
 id: than_menh_dong_cung
 name_key: pattern.than_menh_dong_cung
-definition: Thân cư cùng cung với Mệnh.
+definition: >-
+  Cung Thân an cùng cung Mệnh. Sách: Mệnh là thể, Thân là dụng; Thân Mệnh đồng cung thì tốt tăng tốt, xấu càng xấu
+  (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.64). Theo cách an sao chỉ xảy ra với người sinh giờ Tý hoặc Ngọ (quét:
+  100% lá khớp sinh giờ Tý, Ngọ), đều ở cả 12 chi. Không có modifier: sách chỉ nói cách này khuếch đại cung Mệnh, không
+  nêu điều kiện riêng; "tốt, xấu" xem ở chính tinh, phụ tinh cung Mệnh và các cách khác cùng khớp. Chưa mô hình hóa:
+  Thân Mệnh ở Tràng Sinh, Đế Vượng có cát tinh (tr.151 câu 2, DSL chưa đọc vòng Tràng Sinh). Chồng cách: khớp kèm
+  tuan_triet_an_menh 31%, sat_pha_tham 25%, menh_vo_chinh_dieu 16%. Quét 57.258 lá: khớp 16,67%.
 scope: menh
 when: {is_body: true}
 status: draft
@@ -10,7 +16,24 @@ tests:
   menh: ty
   stars: {}
   than: ty
+  note: Thân cư Mệnh tại Tý
+- expect: true
+  menh: mao
+  stars: {}
+  than: mao
+  note: Thân cư Mệnh tại Mão
 - expect: false
   menh: ty
   stars: {}
   than: thin
+  note: Thân ở Quan Lộc (tam phương), không phải đồng cung
+- expect: false
+  menh: ty
+  stars: {}
+  than: ngo
+  note: Thân ở Thiên Di (xung chiếu), không phải đồng cung
+- expect: false
+  menh: ty
+  stars: {}
+  than: than
+  note: Thân ở Tài Bạch
