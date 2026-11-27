@@ -51,6 +51,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   liem_tham_ty_hoi: "Liêm Tham Tỵ Hợi", loc_ton_tuan_triet: "Lộc Tồn gặp Tuần/Triệt", nhat_ham_ky: "Thái Dương hãm hóa Kỵ",
   quyen_tuan_triet: "Hóa Quyền gặp Tuần/Triệt", sat_dac_dia: "sát tinh đắc địa tọa thủ",
   hoa_loc_hoi: "Hóa Lộc hội", gap_hinh_ky: "gặp Thiên Hình/Hóa Kỵ",
+  khong_kiep_ky: "gặp Không, Kiếp, Hóa Kỵ", cu_mon_hoa_ky: "Cự Môn hóa Kỵ", hoa_linh_tu_mo: "Hỏa/Linh không gặp Kình Dương",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị
