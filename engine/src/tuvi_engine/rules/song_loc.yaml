@@ -1,6 +1,19 @@
 id: song_loc
 name_key: pattern.song_loc
-definition: Lộc Tồn và Hóa Lộc cùng hội ở tam phương tứ chính Mệnh.
+definition: >-
+  Lộc Tồn và Hóa Lộc cùng hội ở tam phương tứ chính Mệnh (Mệnh, Tài Bạch, Quan Lộc, Thiên Di). Nguồn (Tử Vi
+  Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.47 "song lộc trùng phùng chung thân phú quý", lời giảng là Thân Mệnh có Lộc
+  Tồn thêm Hóa Lộc, và "song Lộc thủ Mệnh" (có thế lực); tr.162 song Lộc thì buôn bán dễ giàu; tr.46 Lộc Tồn hãm khi
+  gặp Không Vong, Hỏa Tinh, Không Kiếp; tr.47 Lộc gặp xung phá thì tốt hóa xấu; tr.48 Hóa Lộc không sợ Dương Đà, Hỏa,
+  Kỵ xung chiếu; tr.143 Lưỡng Trùng Hoa Cái (Lộc Tồn, Hóa Lộc gặp Không Kiếp); tr.157 Lộc Tồn gặp Tuần Triệt gia nghiệp
+  đổ nát. Rule đọc rộng hơn sách: sách nói hai Lộc cùng ở Mệnh/Thân, rule tính hai Lộc ở đâu trong tam phương (theo
+  thông lệ: Lộc hội chiếu cũng là song lộc, chỉ nhẹ hơn). Bản đúng chữ sách (hai Lộc đồng cung Mệnh) hiện ở
+  loc_ton_thu_menh.gap_hoa_loc, không lặp ở đây; Thân là cung khác Mệnh chưa mô hình hóa. Giảm khi Mệnh có ≥ 2 hoặc
+  tam phương có ≥ 3 sát tinh (ngưỡng chung, diễn giải "xung phá"); khi cung Lộc Tồn bị Tuần/Triệt (tr.157; tuổi Bính,
+  Quý Lộc Tồn luôn bị Triệt); khi Địa Không, Địa Kiếp đồng cung với một trong hai Lộc (tr.143, tr.46; "gặp" đọc là
+  đồng cung như luong_trung_hoa_cai, diễn giải). Hóa Lộc bị Tuần/Triệt không giảm (sách không nói riêng). Chồng cách:
+  kèm tuan_triet_an_menh 32%, loc_ton_thu_menh và kinh_da_giap_menh 26%, loc_ma_giao_tri 19%; trái chiều với
+  loc_phung_luong_sat (8%) và luong_trung_hoa_cai, khi đó đọc cách xấu là lớp chặn lộc của chính cách này.
 scope: menh
 when:
   trine_has_all: [loc_ton, hoa_loc]
@@ -15,41 +28,87 @@ modifiers:
     void_on: loc_ton
   effect: lower
   note_key: pattern.song_loc.loc_ton_tuan_triet
+- if:
+    any:
+    - same_palace: {star: loc_ton, with_any: [dia_khong, dia_kiep]}
+    - same_palace: {star: hoa_loc, with_any: [dia_khong, dia_kiep]}
+  effect: lower
+  note_key: pattern.song_loc.gap_khong_kiep
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: ty
+  menh: mui
   stars:
-    ty: [loc_ton]
-    ngo: [hoa_loc]
-- expect: false
-  menh: ty
-  stars:
-    ty: [loc_ton]
-    suu: [hoa_loc]
+    mui: ['hoa_loc:B@thien_luong']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: []
+  note: tuổi Nhâm Ngọ, Hóa Lộc ở Mệnh, Lộc Tồn ở Quan Lộc, không điều kiện giảm
 - expect: true
-  menh: ty
+  menh: ti
   stars:
-    ty: [loc_ton]
-    ngo: [hoa_loc]
-  tuan: [ty]
+    suu: ['dia_khong:H', 'linh_tinh:H']
+    dau: ['dia_kiep:H']
+    hoi: ['loc_ton:D', 'hoa_loc:H@thien_luong']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
-  note: Lộc Tồn gặp Tuần
+  note: ba sát tinh ở tam phương (Không, Linh Sửu; Kiếp Dậu)
 - expect: true
   menh: ty
   stars:
-    ty: [loc_ton]
-    ngo: [hoa_loc]
-  triet: [ngo, thin]
+    ngo: ['hoa_loc:M@thai_duong']
+    than: ['loc_ton:B']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: tuổi Canh Thìn, Lộc Tồn Thân gặp Tuần; Hóa Lộc Ngọ gặp Triệt không tính
+- expect: true
+  menh: ngo
+  stars:
+    dan: ['loc_ton:M', 'dia_khong:D']
+    ngo: ['hoa_loc:M@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: Địa Không đồng cung Lộc Tồn (Lưỡng Trùng Hoa Cái tr.143); Tuần ở Mệnh nhưng cung Lộc Tồn không bị
+- expect: false
+  menh: hoi
+  stars:
+    ty: ['kinh_duong:H']
+    tuat: ['da_la:D']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: Lộc Tồn thủ Mệnh, Hóa Lộc ngoài tam phương
+- expect: false
+  menh: ngo
+  stars:
+    ngo: ['hoa_loc:M@thai_duong']
+    mui: ['da_la:D']
+    than: ['loc_ton:B']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: tuổi Canh, Hóa Lộc ở Mệnh, Lộc Tồn ở Thân ngoài tam phương Mệnh Ngọ
+- expect: true
+  menh: ti
+  stars:
+    dau: ['hoa_loc:M@thien_luong']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: []
-  note: Triệt ở cung Hóa Lộc, không ở cung Lộc Tồn
+  note: Hóa Lộc ở Quan Lộc gặp Tuần, rule chỉ giảm khi cung Lộc Tồn bị Tuần/Triệt
 - expect: true
   menh: ty
   stars:
-    ty: [loc_ton]
-    ngo: [hoa_loc]
-  triet: [suu]
+    ty: ['dia_kiep:H']
+    thin: ['hoa_loc:V@vu_khuc']
+    ngo: ['loc_ton:M']
+  tuan: [than, dau]
+  triet: [than, dau]
   effects: []
-  note: Triệt ở cung ngoài tam phương không tính
+  note: Địa Kiếp ở Mệnh, không đồng cung Lộc nào, chưa đủ ngưỡng sát tinh

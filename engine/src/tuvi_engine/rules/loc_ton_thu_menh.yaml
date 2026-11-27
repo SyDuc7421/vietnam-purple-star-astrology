@@ -1,6 +1,19 @@
 id: loc_ton_thu_menh
 name_key: pattern.loc_ton_thu_menh
-definition: Lộc Tồn thủ Mệnh.
+definition: >-
+  Lộc Tồn thủ Mệnh. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.46–47 Lộc Tồn chủ quý tước, phúc lộc, thủ
+  Thân Mệnh là thượng cách, không sang cũng giàu; một mình ở Mệnh dễ thành người giữ của; có Tử Vi, Thiên Phủ, Thiên
+  Đồng hợp thì càng hay; hãm khi gặp Không Vong, Hỏa Tinh, Không Kiếp; tr.47 có thêm Hóa Lộc là song lộc; tr.73 (Nam
+  Mệnh Lộc Tồn ca) Xương Khúc hội thì y lộc, Lộc Tồn thủ Mệnh không nên gặp xung, bị Dương Đà vây, Đà Hỏa cùng đến thì
+  phúc không trọn, rất sợ Thiên Cơ cùng Không Kiếp, Hóa Kỵ; tr.157 Tuần Triệt gặp Lộc Tồn thì gia nghiệp đổ nát.
+  Diễn giải: "hợp tác" của Tử Phủ Đồng đọc là đồng cung (như "phò" ở tr.46); "Xương Khúc hội" đọc là một trong hai sao
+  ở tam phương; Hỏa, Không Kiếp, Kỵ ở tam phương (gồm xung chiếu). Chưa mô hình hóa: cung Thân, "một mình" (sách không
+  rõ là không chính tinh hay không cát tinh), Linh Tinh và Hóa Kỵ xung riêng. Quan hệ cố định: Kình Dương, Đà La luôn
+  kẹp Lộc Tồn nên rule này luôn khớp kèm kinh_da_giap_menh (100%, cùng một cấu hình, sách tr.73 cũng đọc chung "bị Dương
+  Đà vây"); tuổi Bính (Lộc Tồn Tỵ) và Quý (Lộc Tồn Tý) Lộc Tồn luôn bị Triệt, nên Mệnh Tỵ, Tý tuổi đó luôn có
+  gap_tuan_triet. Chồng cách: song_loc 35%, tuan_triet_an_menh 34%, loc_ma_giao_tri 22%; trái chiều loc_phung_luong_sat
+  15% (Lộc ở Mệnh bị Tuần Triệt lại gặp Không Kiếp), khi đó đọc cách xấu là lớp chặn lộc của chính cách này. 97% lá có
+  ít nhất một ghi chú tăng/giảm.
 scope: menh
 when: {palace_has: loc_ton}
 modifiers:
@@ -13,6 +26,9 @@ modifiers:
 - if: {palace_has: hoa_loc}
   effect: raise
   note_key: pattern.loc_ton_thu_menh.gap_hoa_loc
+- if: {palace_has_any: [tu_vi, thien_phu, thien_dong]}
+  effect: raise
+  note_key: pattern.loc_ton_thu_menh.gap_tu_phu_dong
 - if: {trine_has_any: [hoa_tinh]}
   effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_hoa_tinh
@@ -26,90 +42,125 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [loc_ton]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H']
+  tuan: [ty, suu]
+  triet: [ty, suu]
   effects: []
+  note: tuổi Mậu Ngọ, Lộc Tồn Tỵ, Kình Ngọ, Đà Thìn, không điều kiện nào
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [loc_ton]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  effects: [lower]
+  note: tuổi Mậu Tuất, Tuần ở Mệnh
+- expect: true
+  menh: ti
+  stars:
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H']
+  tuan: [thin, ti]
+  triet: [thin, ti]
+  effects: [lower]
+  note: tuổi Bính Thân, Lộc Tồn Tỵ luôn bị Triệt; Tuần Triệt cùng ở Mệnh chỉ tính một lần
+- expect: true
+  menh: ti
+  stars:
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H']
+    hoi: ['van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [raise]
+  note: Văn Xương ở Thiên Di xung chiếu
+- expect: true
+  menh: ti
+  stars:
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H', 'van_xuong:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: []
+  note: Văn Xương ở Ngọ (cung giáp), ngoài tam phương Mệnh Tỵ
+- expect: true
+  menh: ti
+  stars:
+    suu: ['tu_vi:V']
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'hoa_loc:D@tham_lang']
+    ngo: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [raise]
+  note: tuổi Mậu, Hóa Lộc (Tham Lang) đồng cung Lộc Tồn; Tử Vi ở Sửu chỉ hội, không tính Tử Phủ Đồng
+- expect: true
+  menh: hoi
+  stars:
+    ty: ['thien_dong:V', 'kinh_duong:H']
+    ti: ['tu_vi:M']
+    tuat: ['da_la:D']
+    hoi: ['thien_phu:D', 'loc_ton:D']
+  tuan: [than, dau]
   triet: [dan, mao]
-  effects: [lower]
-  note: Lộc gặp Triệt
-- expect: false
-  menh: dan
-  stars:
-    mao: [loc_ton]
-- expect: true
-  menh: dan
-  stars:
-    dan: [loc_ton]
-    ngo: [van_xuong]
   effects: [raise]
-  note: Văn Xương hội về Mệnh
+  note: tuổi Nhâm, Thiên Phủ đồng cung Lộc Tồn
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [loc_ton]
-    mao: [van_xuong]
+    suu: ['thien_phu:M']
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H']
+  tuan: [dan, mao]
+  triet: [ty, suu]
   effects: []
-  note: Văn Xương ở Mão, ngoài tam phương Mệnh Dần
+  note: Thiên Phủ ở Sửu chỉ hội về Mệnh, không đồng cung
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [loc_ton, hoa_loc]
-  effects: [raise]
-  note: Hóa Lộc đồng cung (song lộc)
-- expect: true
-  menh: dan
-  stars:
-    dan: [loc_ton]
-    ngo: [hoa_loc]
-  effects: []
-  note: Hóa Lộc khác cung Mệnh, chưa là song lộc thủ Mệnh
-- expect: true
-  menh: dan
-  stars:
-    dan: [loc_ton]
-    ngo: [hoa_tinh]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'hoa_tinh:D']
+    ngo: ['kinh_duong:H']
+  tuan: [tuat, hoi]
+  triet: [ty, suu]
   effects: [lower]
-  note: Hỏa Tinh hội về Mệnh
+  note: Hỏa Tinh đồng cung Lộc Tồn
 - expect: true
   menh: dan
   stars:
-    dan: [loc_ton]
-    mao: [hoa_tinh]
-  effects: []
-  note: Hỏa Tinh ở Mão, ngoài tam phương Mệnh Dần
-- expect: true
-  menh: dan
-  stars:
-    dan: [loc_ton]
-    than: [dia_kiep]
+    suu: ['da_la:D']
+    dan: ['loc_ton:M']
+    mao: ['kinh_duong:H']
+    ngo: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: [lower]
-  note: Địa Kiếp hội về Mệnh
+  note: tuổi Giáp, Địa Không ở Ngọ hội về Mệnh Dần
 - expect: true
-  menh: dan
+  menh: ngo
   stars:
-    dan: [loc_ton]
-    mao: [dia_kiep]
-  effects: []
-  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Dần
-- expect: true
-  menh: dan
-  stars:
-    dan: [loc_ton]
-    ngo: [thien_co]
-    than: [dia_khong]
-    tuat: [hoa_ky]
+    ty: ['thien_co:M']
+    ti: ['da_la:H']
+    ngo: ['loc_ton:M', 'dia_kiep:H', 'hoa_ky:H@cu_mon']
+    mui: ['kinh_duong:D']
+  tuan: [thin, ti]
+  triet: [dan, mao]
   effects: [lower, lower]
-  note: Thiên Cơ, Địa Không, Hóa Kỵ cùng hội, thêm tổ hợp Cơ Không Kiếp Kỵ
-- expect: true
-  menh: dan
+  note: tuổi Đinh, Thiên Cơ xung chiếu, Địa Kiếp và Hóa Kỵ (Cự Môn) đồng cung, thêm tổ hợp Cơ Không Kiếp Kỵ
+- expect: false
+  menh: hoi
   stars:
-    dan: [loc_ton]
-    ngo: [thien_co]
-    than: [dia_khong]
-  effects: [lower]
-  note: Thiên Cơ, Địa Không nhưng thiếu Hóa Kỵ, chỉ tính Địa Không
+    ti: ['loc_ton:D']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  note: Lộc Tồn ở Thiên Di xung chiếu, không thủ Mệnh

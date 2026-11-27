@@ -3,7 +3,12 @@ name_key: pattern.loc_ma_giao_tri
 definition: >-
   Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc
   xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143).
-  Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng.
+  Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ
+  (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa
+  què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã)
+  sách không xếp xấu, không xét. Chưa mô hình hóa: Mã ở đất Tuyệt, Tử (tr.47, tr.162; DSL chưa đọc vòng Tràng Sinh).
+  Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị
+  Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
 scope: menh
 when:
   any:
@@ -43,78 +48,102 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [thien_ma, loc_ton]
+    thin: ['da_la:D', 'dia_khong:H']
+    than: ['thien_ma:H', 'hoa_loc:D@tham_lang']
+  tuan: [thin, ti]
+  triet: [ty, suu]
   effects: [raise]
+  note: tuổi Mậu, Mã và Hóa Lộc (Tham Lang) đồng cung Mệnh
+- expect: true
+  menh: tuat
+  stars:
+    dan: ['loc_ton:M', 'dia_kiep:D', 'thien_ma:D']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  effects: [raise]
+  note: tuổi Giáp Tý, Lộc Mã đồng cung ở Dần (Quan Lộc của Mệnh Tuất); một Địa Kiếp chưa đủ ngưỡng sát
 - expect: true
   menh: dan
   stars:
-    ngo: [thien_ma, hoa_loc]
-  effects: [raise]
-- expect: true
-  menh: dan
-  stars:
-    dan: [thien_ma]
-    than: [hoa_loc]
+    dan: ['dia_kiep:D', 'thien_ma:D']
+    than: ['loc_ton:B', 'dia_khong:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
   effects: []
-  note: Mã thủ Mệnh, Lộc xung chiếu từ Thiên Di
+  note: tuổi Canh Thìn, Mã thủ Mệnh, Lộc Tồn xung chiếu từ Thiên Di (bị Tuần, nhưng chỉ xét Tuần Triệt trên Mã)
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [thien_ma]
-    than: [loc_ton]
+    ti: ['thien_ma:D', 'hoa_loc:D@cu_mon']
+    dau: ['loc_ton:B']
   tuan: [dan, mao]
+  triet: [thin, ti]
+  effects: [lower, raise]
+  note: tuổi Tân Hợi, Mã Hóa Lộc đồng cung Mệnh bị Triệt (Mã lạc Không Vong)
+- expect: true
+  menh: ti
+  stars:
+    thin: ['thien_phu:V']
+    ti: ['da_la:H', 'thien_ma:D', 'hoa_loc:D@thai_am']
+    ngo: ['loc_ton:M']
+  tuan: [dan, mao]
+  triet: [dan, mao]
+  effects: [lower, raise]
+  note: tuổi Đinh, Mã đồng cung Đà La; Thiên Phủ ở Thìn là cung giáp, không tính
+- expect: true
+  menh: hoi
+  stars:
+    mao: ['thien_hinh:M']
+    ti: ['da_la:H', 'thien_ma:D']
+    mui: ['kinh_duong:D']
+    tuat: ['thien_phu:V']
+    hoi: ['hoa_loc:H@thai_am']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
   effects: [lower]
-  note: Mã lạc Không Vong
-- expect: false
-  menh: dan
-  stars:
-    ngo: [thien_ma]
-    than: [hoa_loc]
-  note: Mã và Lộc chỉ cùng tam phương, không đồng cung, không xung chiếu
-- expect: false
-  menh: dan
-  stars:
-    dan: [thien_ma]
-    mao: [loc_ton]
+  note: Hóa Lộc thủ Mệnh, Mã xung chiếu đồng cung Đà La; Thiên Hình ở Mão không cùng cung Mã
 - expect: true
-  menh: dan
+  menh: tuat
   stars:
-    dan: [thien_ma, loc_ton, da_la]
-  effects: [raise, lower]
-  note: Mã đồng cung Đà La
-- expect: true
-  menh: dan
-  stars:
-    dan: [thien_ma, loc_ton]
-    ngo: [da_la]
-  effects: [raise]
-  note: Đà La khác cung Mã, không giảm
-- expect: true
-  menh: dan
-  stars:
-    dan: [thien_ma, loc_ton, thien_hinh]
-  effects: [raise, lower]
+    dan: ['loc_ton:M', 'dia_khong:D', 'thien_hinh:M', 'thien_ma:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower, raise]
   note: Mã đồng cung Thiên Hình
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [thien_ma, loc_ton]
-    ngo: [thien_hinh]
-  effects: [raise]
-  note: Thiên Hình khác cung Mã, không giảm
-- expect: true
-  menh: dan
-  stars:
-    dan: [thien_ma, loc_ton]
-    tuat: [tu_vi]
+    dan: ['loc_ton:M', 'hoa_tinh:M', 'thien_ma:D']
+    thin: ['van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: [raise, raise]
-  note: Tử Vi hội về Mệnh
+  note: Lộc Mã ở Thiên Di, Văn Khúc hội; Hỏa Tinh đồng cung Mã (chiến mã) không giảm
 - expect: true
-  menh: dan
+  menh: thin
   stars:
-    dan: [thien_ma, loc_ton]
-    mao: [tu_vi]
-  effects: [raise]
-  note: Tử Vi ở Mão, ngoài tam phương Mệnh Dần
+    ty: ['linh_tinh:H']
+    thin: ['hoa_tinh:D']
+    than: ['loc_ton:B', 'dia_khong:D', 'thien_ma:H']
+  tuan: [dan, mao]
+  triet: [ngo, mui]
+  effects: [lower, raise]
+  note: ba sát tinh ở tam phương
+- expect: false
+  menh: mao
+  stars:
+    dau: ['loc_ton:B', 'dia_khong:H']
+    hoi: ['thien_ma:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  note: Lộc ở Thiên Di, Mã ở Quan Lộc, cùng tam phương nhưng không đồng cung, không xung chiếu
+- expect: false
+  menh: ti
+  stars:
+    ti: ['da_la:H', 'thien_ma:D']
+    ngo: ['loc_ton:M']
+  tuan: [ty, suu]
+  triet: [than, dau]
+  note: Mã thủ Mệnh, Lộc Tồn ở cung giáp, không phải giao trì

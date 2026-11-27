@@ -1,22 +1,78 @@
 id: loc_phung_luong_sat
 name_key: pattern.loc_phung_luong_sat
 definition: >-
-  Lộc (Lộc Tồn hoặc Hóa Lộc) ở Mệnh bị Tuần hoặc Triệt, lại gặp Địa Không, Địa Kiếp. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+  Lộc (Lộc Tồn hoặc Hóa Lộc) ở Mệnh bị Tuần hoặc Triệt, lại gặp Địa Không, Địa Kiếp. (Bần tiện cách, Tử Vi Đẩu Số Toàn
+  Thư, Vũ Tài Lục dịch, tr.143: "Lộc tọa Không Vong, Tuần Triệt gặp thêm Không Kiếp"; sách tự giảng Không Vong là Tuần
+  Triệt nên không tính Thiên Không. tr.46 Lộc Tồn hãm khi gặp Không Vong, Không Kiếp; tr.157 Tuần Triệt gặp Lộc Tồn gia
+  nghiệp đổ nát; tr.81 Lộc Tồn gặp Không Kiếp đầu khó sau có tiền.) Diễn giải: "gặp" Không Kiếp đọc là tam phương tứ
+  chính (luong_trung_hoa_cai đọc "gặp" là đồng cung); để giữ khác biệt nặng nhẹ, rule giảm thêm khi Không Kiếp đóng ngay
+  Mệnh (theo thông lệ: đồng cung nặng hơn chiếu). Quan hệ cố định: tuổi Bính (Lộc Tồn Tỵ) và Quý (Lộc Tồn Tý) Lộc Tồn
+  luôn bị Triệt, nên hai nhóm này chiếm 27% lá khớp. Chưa mô hình hóa: cát tinh hay chính tinh miếu vượng đỡ (chỉ là
+  thông lệ, không nguồn sách). Chồng cách: luôn kèm tuan_triet_an_menh (100%); trái chiều loc_ton_thu_menh 49%, song_loc
+  35%, loc_ma_giao_tri 17%: khi đó đọc cách này là lớp chặn lộc của các cách tốt kia.
 scope: menh
 when:
   all:
   - palace_has_any: [loc_ton, hoa_loc]
   - void: any
   - trine_has_any: [dia_khong, dia_kiep]
+modifiers:
+- if: {palace_has_any: [dia_khong, dia_kiep]}
+  effect: lower
+  note_key: pattern.loc_phung_luong_sat.khong_kiep_thu_menh
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  menh: ty
+  stars:
+    ty: ['loc_ton:M']
+    suu: ['kinh_duong:D']
+    than: ['dia_khong:D']
+    hoi: ['da_la:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  effects: []
+  note: tuổi Quý, Lộc Tồn Tý luôn bị Triệt, Địa Không ở Thân hội về
+- expect: true
+  menh: than
+  stars:
+    ty: ['kinh_duong:H', 'dia_kiep:H']
+    than: ['hoa_loc:D@thien_luong']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: []
+  note: tuổi Nhâm Ngọ, Hóa Lộc (Thiên Lương) ở Mệnh gặp Tuần, Địa Kiếp ở Tý hội về
+- expect: true
   menh: ngo
   stars:
-    ngo: [loc_ton, dia_kiep]
-  tuan: [ngo, mui]
+    ngo: ['dia_khong:H', 'hoa_loc:M@thai_duong']
+    mui: ['da_la:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: tuổi Canh, Hóa Lộc gặp Triệt, Địa Không đồng cung Mệnh
 - expect: false
   menh: ngo
   stars:
-    ngo: [loc_ton, dia_kiep]
+    ngo: ['hoa_loc:M@thai_duong']
+    mui: ['da_la:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Lộc ở Mệnh bị Triệt nhưng tam phương không có Không Kiếp
+- expect: false
+  menh: ty
+  stars:
+    ty: ['dia_kiep:H', 'hoa_loc:M@vu_khuc']
+    ngo: ['loc_ton:M']
+  tuan: [than, dau]
+  triet: [than, dau]
+  note: Lộc gặp Địa Kiếp nhưng Mệnh không bị Tuần Triệt
+- expect: false
+  menh: dan
+  stars:
+    than: ['loc_ton:B']
+    tuat: ['dia_khong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Lộc Tồn ở Thiên Di bị Tuần, có Địa Không hội, nhưng Mệnh không có Lộc

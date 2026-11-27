@@ -25,10 +25,10 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 
 Đã thêm 67 modifier cho 25/45 rule (tổng 108 entry ghi chú trong `kb/cach_cuc/`), mỗi modifier có entry KB, test đúng/sai trong YAML rule, nhãn UI (`CACH_NOTE_LABEL`), và khớp ít nhất một lá số thật. Chưa thêm (sách không nói rõ hoặc DSL không diễn đạt được):
 
-- `ta_huu_giap_menh`, `loc_phung_luong_sat`: sách không nói điều kiện thêm (chỉ là thông lệ).
+- `ta_huu_giap_menh`: sách không nói điều kiện thêm (chỉ là thông lệ). `loc_phung_luong_sat`: đợt verify 8 thêm `khong_kiep_thu_menh` (thông lệ: Không Kiếp ở Mệnh nặng hơn chiếu); cát tinh đỡ chưa thêm (không nguồn sách).
 - `nhat_nguyet_hiep_menh`, `nhat_nguyet_hiep_tai`: "hai sao giáp sáng hay hãm" — đo được bằng primitive có sẵn (`in_palace` + `brightness_in`, hoặc `star_at` vì hai sao giáp luôn cùng sáng/cùng hãm) nhưng sách không nói, chờ người quyết.
 - `nhat_nguyet_tang_huy`: Hóa Lộc đỡ — đã thêm `hoa_loc_hoi` (Hóa Lộc ở tam phương, đợt verify 5); phần "Mệnh vững" chưa mô hình hóa.
-- `tai_loc_hiep_ma`, `ma_lac_khong_vong`: Tràng Sinh, Đế Vượng, đất Tuyệt — DSL chưa có vòng Tràng Sinh.
+- `tai_loc_hiep_ma`, `ma_lac_khong_vong`: engine có `palace.life_stage` nhưng DSL chưa có primitive đọc vòng Tràng Sinh. Quét đợt 8: Mệnh của `tai_loc_hiep_ma` luôn ở Lâm Quan hoặc Tuyệt (Đế Vượng không bao giờ ở Dần Thân Tỵ Hợi), nên vế "Tràng Sinh, Đế Vượng càng hay" (tr.142) không xảy ra; vế còn đáng làm là Mã ở đất Tuyệt (tr.162, 57% lá) — cần primitive mới.
 - `tam_hoa_lien_chau`: Hóa Khoa gặp hung tinh (DSL không gắn Hóa với cung của sao gốc). Hóa Quyền gặp Tuần Triệt chỉ nhận khi Hóa Quyền nằm trong tam phương Mệnh.
 - `menh_vo_chinh_dieu`: Tam Không (sách không định nghĩa sao), Nhật Nguyệt chiếu (sách nói cho nữ mệnh).
 - `cu_nhat`: Hóa Lộc đỡ khi Thái Dương hãm + Kỵ (điều kiện ba lớp, quá hẹp). `hoa_ky_thu_menh`: "cát tinh hội thì đỡ" — đã bỏ vì khớp ~80% lá số có Hóa Kỵ thủ Mệnh nên không phân biệt được gì.

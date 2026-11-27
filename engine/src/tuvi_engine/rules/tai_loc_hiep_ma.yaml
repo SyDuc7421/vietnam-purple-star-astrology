@@ -1,7 +1,14 @@
 id: tai_loc_hiep_ma
 name_key: pattern.tai_loc_hiep_ma
 definition: >-
-  Thiên Mã thủ Mệnh, Vũ Khúc và Hóa Lộc giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Thiên Mã thủ Mệnh, Vũ Khúc và Hóa Lộc giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.26–27
+  Vũ Khúc gặp Lộc Mã phát tài nơi xa; tr.47 Mã cần Lộc Tồn, Tử Phủ, Xương Khúc, gặp Đà La là ngựa què; tr.143, tr.48 Mã
+  gặp Tuần Triệt.) Quan hệ cố định (quét 57.258 lá, khớp 76 lá, 0,13%): chỉ có ở tuổi Quý, Hóa Lộc là của Phá Quân, Mệnh
+  ở Tỵ hoặc Hợi; Mệnh Hợi luôn có Đà La đồng cung Mã, Mệnh Tỵ luôn có Kình Dương ở Tài Bạch và Đà La ở Thiên Di; Triệt
+  (Tý Sửu) không bao giờ ở Mệnh. Sách nói Mệnh ở đất Tràng Sinh, Đế Vượng càng hay: theo vòng Tràng Sinh engine dựng, Mệnh
+  của cách này luôn ở Lâm Quan hoặc Tuyệt, nên vế này không xảy ra (Đế Vượng không bao giờ ở Dần Thân Tỵ Hợi); đọc là
+  "tứ sinh địa" thì luôn đúng. Chưa mô hình hóa: Mã ở đất Tuyệt thì cùng đường (phú nôm tr.162), 57% lá có cách này ở
+  Tuyệt, cần primitive đọc vòng Tràng Sinh. Chồng cách: ma_lac_khong_vong 30% (trái chiều), tuan_triet_an_menh 30%.
 scope: menh
 when:
   all:
@@ -27,65 +34,84 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: hoi
+  menh: ti
   stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-- expect: false
-  menh: hoi
-  stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-- expect: true
-  menh: hoi
-  stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-  effects: []
-  note: nền, không modifier nào
-- expect: true
-  menh: hoi
-  stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-  triet: [hoi, tuat]
-  effects: [lower]
-  note: Mã gặp Triệt (Mã lạc Không Vong)
-- expect: true
-  menh: hoi
-  stars:
-    hoi: [thien_ma, da_la]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-  effects: [lower]
-  note: Mã đồng cung Đà La
-- expect: true
-  menh: hoi
-  stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-    mao: [da_la]
-  effects: []
-  note: Đà La ở tam phương, không đồng cung Mã
-- expect: true
-  menh: hoi
-  stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-    mui: [tu_vi]
+    suu: ['kinh_duong:D', 'van_khuc:D', 'van_xuong:D']
+    thin: ['vu_khuc:M']
+    ti: ['thien_ma:D']
+    ngo: ['hoa_loc:M@pha_quan']
+    hoi: ['da_la:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [raise]
-  note: Tử Vi hội về Mệnh
+  note: tuổi Quý, Mệnh Tỵ, Vũ Khúc Thìn, Phá Quân hóa Lộc Ngọ, Xương Khúc hội; Đà La xung chiếu không đồng cung Mã
 - expect: true
   menh: hoi
   stars:
-    hoi: [thien_ma]
-    ty: [vu_khuc]
-    tuat: [hoa_loc]
-    ngo: [tu_vi]
-  effects: []
-  note: Tử Vi ở Ngọ, ngoài tam phương Mệnh Hợi
+    ty: ['vu_khuc:V', 'thien_phu:M', 'linh_tinh:H']
+    tuat: ['hoa_loc:V@pha_quan']
+    hoi: ['da_la:H', 'thien_ma:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [lower]
+  note: Mệnh Hợi luôn có Đà La đồng cung Mã (ngựa què)
+- expect: true
+  menh: hoi
+  stars:
+    ty: ['hoa_loc:M@pha_quan']
+    mui: ['linh_tinh:H']
+    tuat: ['vu_khuc:M']
+    hoi: ['da_la:H', 'thien_ma:H']
+  tuan: [tuat, hoi]
+  triet: [ty, suu]
+  effects: [lower, lower]
+  note: tuổi Quý Dậu, Tuần ở Mệnh (Mã lạc Không Vong) và Đà La
+- expect: true
+  menh: ti
+  stars:
+    suu: ['kinh_duong:D', 'linh_tinh:H']
+    thin: ['vu_khuc:M']
+    ti: ['thien_ma:D']
+    ngo: ['hoa_tinh:M', 'hoa_loc:M@pha_quan']
+    hoi: ['da_la:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  effects: [lower]
+  note: Kình Linh ở Tài Bạch, Đà La ở Thiên Di, ba sát tinh hội; Hỏa Tinh ở cung giáp không tính
+- expect: true
+  menh: hoi
+  stars:
+    ty: ['hoa_loc:M@pha_quan']
+    mao: ['dia_kiep:H']
+    mui: ['dia_khong:H']
+    tuat: ['vu_khuc:M']
+    hoi: ['da_la:H', 'hoa_tinh:H', 'thien_ma:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [lower, lower]
+  note: Đà Hỏa ở Mệnh, Không Kiếp ở Quan, Tài
+- expect: false
+  menh: dan
+  stars:
+    dan: ['thien_ma:D']
+    mao: ['vu_khuc:D']
+    ngo: ['dia_khong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Mã thủ Mệnh, Vũ Khúc giáp một bên, bên kia không có Hóa Lộc
+- expect: false
+  menh: suu
+  stars:
+    ty: ['hoa_loc:M@tham_lang']
+    dan: ['vu_khuc:V']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  note: Vũ Khúc và Hóa Lộc giáp Mệnh nhưng Mệnh Sửu không có Mã
+- expect: false
+  menh: ti
+  stars:
+    thin: ['vu_khuc:M', 'hoa_loc:V@vu_khuc']
+    ti: ['da_la:H', 'thien_ma:D']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  note: tuổi Kỷ, Vũ Khúc hóa Lộc nằm cùng một bên, không đủ thế giáp hai bên

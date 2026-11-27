@@ -1,15 +1,22 @@
 ---
 key: pattern.loc_ton_thu_menh
-version: 4
+version: 5
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.46–47 (sao Lộc Tồn: tính chất, không hãm, bài ca, các câu phú song lộc, xung phá), tr.73 (Nam Mệnh Lộc Tồn ca), tr.74 (Kình Dương trước Lộc một cung), tr.157 (Tuần Triệt gặp Lộc Tồn); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.46–47 (sao Lộc Tồn: tính chất, không hãm, một mình ở Mệnh dễ thành người giữ của, Tử Phủ Đồng hợp thì càng hay, các câu phú song lộc, xung phá), tr.73 (Nam Mệnh Lộc Tồn ca: Xương Khúc hội, không nên gặp xung, bị Dương Đà vây, Đà Hỏa, Cơ Không Kiếp Kỵ), tr.74 (Kình Dương trước Lộc một cung), tr.143 (Lộc phùng lưỡng sát), tr.157 (Tuần Triệt gặp Lộc Tồn); vị trí Kình, Đà, Triệt suy từ cách an sao; phần còn lại theo thông lệ']
 book_notes:
 - 'tr.73: Lộc Tồn thủ Mệnh gặp Thiên Cơ, Địa Không, Địa Kiếp, Hóa Kỵ thì sách cho chỉ nên vào cửa chùa mới được thanh nhàn.'
 ---
-**Tính chất:** Lộc Tồn đóng ở Mệnh. Sách gọi Lộc Tồn là sao Bắc Đẩu chủ quý tước, phúc lộc; ở mười hai cung đều miếu, không có hãm địa; thủ Thân Mệnh là thượng cách, không sang cũng giàu (tr.46–47). Kình Dương luôn đứng trước, Đà La đứng sau Lộc Tồn một cung (tr.74), nên Mệnh có Lộc Tồn thì luôn bị Kình Đà kẹp hai bên: của có nhưng phải giữ.
+**Tính chất:** Lộc Tồn đóng ở Mệnh. Sách gọi Lộc Tồn là sao chủ quý tước, phúc lộc; ở mười hai cung đều miếu; thủ Thân Mệnh là thượng cách, không sang cũng giàu (tr.46–47). Đây là sao giữ của: cái gì đã vào tay thì ít khi để mất vô cớ.
 
-**Biểu hiện:** Sách tả người đầy đặn, sống sung túc (tr.47), tính quả quyết, làm việc dễ thành (tr.73). Chắc chắn, tiết kiệm, ít bốc đồng. Sách cũng nói một mình Lộc Tồn ở Mệnh dễ thành người giữ của, chặt chẽ quá (tr.46). Hợp tài chính, ngân hàng, kế toán, quản lý tài sản, kinh doanh ổn định (theo thông lệ). Quan hệ: chọn bạn kỹ, ít mở lòng, dễ bị cho là khép kín hay tính toán. Thường tích lũy dần, khá hơn từ trung niên (theo thông lệ).
+**Đọc cùng Kình Đà Giáp Mệnh:** Theo cách an sao, Kình Dương luôn đứng ngay sau, Đà La ngay trước Lộc Tồn (tr.74), nên mọi lá có Lộc Tồn thủ Mệnh đều hiện thêm cách Kình Đà Giáp Mệnh, và ngược lại. Hai tên là hai mặt của một cấu hình, không phải hai lời phán trái nhau. Sách cũng đọc chung như vậy: Lộc Tồn ở Mệnh "bị Dương Đà vây" (tr.73). Mặt Lộc Tồn là có của và biết giữ; mặt Kình Đà là của ấy có người canh, phải giữ gìn, khó nở ra nhanh. Lời nặng của cách Kình Đà chủ yếu ứng khi Mệnh có thêm Hóa Kỵ; khi không có, nét chung là sự dè dặt và áp lực từ cha mẹ, anh em hơn là thiếu thốn.
 
-**Thành cách, phá cách:** Rule tăng khi tam phương có Văn Xương, Văn Khúc, thì có danh, nhà cửa bề thế (tr.73), và khi Hóa Lộc đồng cung là song lộc, suốt đời khá giả (tr.47); có Tử Vi, Thiên Phủ, Thiên Đồng hợp thì càng hay (tr.46), rule chưa xét. Rule giảm khi Tuần, Triệt ở Mệnh: lộc bị chặn, sách cho cơ nghiệp dễ đổ vỡ (tr.157); khi tam phương có Hỏa Tinh hoặc Địa Không, Địa Kiếp, vì Lộc Tồn như bị hãm (tr.46); và nặng hơn khi Thiên Cơ, Địa Không hoặc Địa Kiếp, Hóa Kỵ cùng hội (tr.73). Sách nói thêm, rule chưa xét: Lộc gặp xung phá thì tốt hóa xấu (tr.47).
+**Biểu hiện:**
+- Con người: quả quyết, làm việc dễ thành (tr.73), chắc chắn, tiết kiệm, ít bốc đồng. Sách nói một mình Lộc Tồn ở Mệnh dễ thành người giữ của, chặt chẽ quá (tr.46); người ngoài có thể thấy là khép kín, tính toán.
+- Sự nghiệp: hợp tài chính, ngân hàng, kế toán, quản lý tài sản, kho vận, kinh doanh ổn định lâu năm (theo thông lệ). Thăng tiến đều, ít bứt phá.
+- Tiền bạc: tích lũy chậm mà chắc, có của để dành; sách tả người sống sung túc (tr.47). Chỗ dễ hao là chuyện tiền với người thân hai bên (cha mẹ, anh em).
+- Tình duyên, gia đạo: chọn người kỹ, chậm mở lòng; cần học cách chia sẻ để người gần không thấy bị giữ khoảng cách.
+- Thời vận: thường khá dần từ trung niên (theo thông lệ). Mệnh có Tuần Triệt thì tuổi trẻ vất vả hơn.
 
-**Cần lưu ý:** Sự chặt chẽ là thế mạnh, nhưng có thể dành phần chi cho các mối quan hệ và việc học để của cải sinh thêm cơ hội. Cởi mở hơn với người thân giúp bớt cảm giác cô độc. Khi Mệnh có sát tinh hoặc Tuần Triệt, nên tích lũy đều, tránh bảo lãnh, xem kỹ trước khi góp vốn.
+**Khi nào mạnh, yếu:** Gần như mọi lá (97%) có ít nhất một ghi chú, nhiều lá có cả tăng lẫn giảm, nên đọc theo từng ghi chú chứ không kết luận chung. Tăng khi tam phương có Văn Xương, Văn Khúc (y lộc, có danh, tr.73), khi Hóa Lộc đồng cung (song lộc, tr.47), khi Tử Vi, Thiên Phủ hoặc Thiên Đồng cùng ngồi Mệnh (tr.46). Giảm khi Mệnh bị Tuần Triệt (tr.157); tuổi Bính có Lộc Tồn ở Tỵ và tuổi Quý có Lộc Tồn ở Tý luôn bị Triệt, nên các lá này luôn có ghi chú này. Giảm khi tam phương có Hỏa Tinh, Địa Không, Địa Kiếp (tr.46), nặng hơn khi Thiên Cơ, Không Kiếp, Hóa Kỵ cùng hội (tr.73). Khi Lộc ở Mệnh vừa bị Tuần Triệt vừa gặp Không Kiếp, lá còn hiện cách Lộc Phùng Lưỡng Sát: đó là lớp chặn lộc của chính cách này, nghĩa là có khiếu giữ của nhưng tiền về chậm, phải tích lũy muộn. Sách nói thêm, rule chưa xét: Lộc gặp xung phá thì tốt hóa xấu (tr.47); phần Hỏa Tinh, Không Kiếp xung chiếu đã nằm trong điều kiện tam phương.
+
+**Cần lưu ý:** Sự chặt chẽ là thế mạnh, nhưng có thể dành phần chi cho việc học và các mối quan hệ để của cải sinh thêm cơ hội. Chuyện tiền bạc với cha mẹ, anh em nên rõ ràng từ đầu. Khi Mệnh có sát tinh hoặc Tuần Triệt, nên tích lũy đều, tránh bảo lãnh, xem kỹ trước khi góp vốn.
