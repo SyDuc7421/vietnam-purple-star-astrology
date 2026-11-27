@@ -7,7 +7,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
 - [x] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
 - [x] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
-- [ ] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
+- [x] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
 - [ ] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
 - [ ] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
 - [ ] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
@@ -58,3 +58,13 @@ Lỗi ban đầu:
 - nhat_xuat_phu_tang: (vừa) chồng 100% với tinh_minh, gần "Nhật chiếu lôi môn" tr.154; (nhỏ) sinh ban ngày (tr.25), tuổi Canh Tân Ất (tr.154) chưa mô hình hóa; (vừa) thiếu test gap_sat, âm Nhật Mão xung chiếu Mệnh Dậu, modifier nhánh Mệnh Hợi, Tả Hữu tam phương; (nhỏ) test Khôi Mão Việt Hợi không thể có.
 - nguyet_sinh_thuong_hai: (vừa) Tuần/Triệt như trên; (nhỏ) raise đọc "cùng" thành tam phương; definition thiếu tr.89, 31, 158; sách viết "sương hải" (nghi lỗi chép); (vừa) thiếu test gap_sat, Triệt, âm sai chi, biên xung chiếu.
 - **Cần người quyết (để sau, đang giữ mặc định):** thu hẹp nhat_nguyet_tinh_minh về chiếu không tọa (tr.143); gộp tinh_minh / nhat_xuat_phu_tang / nguyet_lang_thien_mon; giữ hay bỏ Tuần/Triệt Điền Trạch (phú nôm); primitive ngày/đêm và can năm (chung với đợt 3).
+
+### Đợt 5 — 4/4 revise
+Sửa theo mặc định thận trọng: thêm modifier có nguồn trực tiếp (Hóa Lộc giải tr.66 cho nhat_nguyet_tang_huy, Thiên Hình/Hóa Kỵ đồng cung tr.40 cho nhat_sinh_co_ban), bỏ vế không bao giờ khớp, chưa thêm modifier sáng/hãm cho hai cách giáp. Quét 10.512 lá: Nhật Nguyệt chỉ giáp Mệnh Sửu/Mùi; Thái Âm luôn đứng trước Cự Môn hai cung (không bao giờ hội tam phương); Lộc Tồn không ở tứ mộ.
+
+Lỗi ban đầu:
+- nhat_nguyet_hiep_menh: (vừa) kb-todo §2 sai: DSL đo được sáng/hãm cung giáp (`star_at`, `in_palace` + `brightness_in`), vướng là sách tr.142 không nói; (vừa) 4 test, không đắc tính, test Nhật Nguyệt đồng cung Tý không thể có; (nhỏ) `gap_cat` có `loc_ton` không bao giờ ở Sửu/Mùi; "phải có sao tốt" đọc thành raise cát tinh là diễn giải; gap_sat căn cứ tr.157, 163; thiếu tr.155, chồng cách với hiep_tai, tham_vu_dong_hanh, sat_pha_tham.
+- nhat_nguyet_hiep_tai: (vừa) test Lộc Tồn Sửu không thể có; (vừa) thiếu test âm Thiên Phủ giáp Nhật Nguyệt, gap_sat, Mệnh Mùi, Vũ ở tam phương; (vừa) KB ghi "chưa xét Lộc Mã" sai, câu Hóa Kỵ/Tuần/Triệt chưa xác minh trang; (nhỏ) thiếu tr.155, 26, 27, chồng 100% hiep_menh.
+- nhat_nguyet_tang_huy: (vừa) definition sai: Thái Âm không bao giờ hội Cự Môn, vế Thái Âm chết; (vừa) test 2 (Nhật Tuất V), test 7 không thể có; (vừa) thiếu Hóa Lộc giải tr.66 ("Mệnh cường" chưa mô hình hóa); (vừa) chồng trái chiều với thach_trung_an_ngoc (Mệnh Ngọ), cu_nhat (Mệnh Thân); KB ghi "chưa xét" sai; (nhỏ) thêm tr.34, 155, 26, 66; tr.148 "Mệnh Mùi Cự Nhật tọa" nghi sách chép sai.
+- nhat_sinh_co_ban: (vừa) thiếu lower Hình/Kỵ đồng độ tr.40; (vừa) ngưỡng Khoa Quyền Lộc ≥ 2 là quy ước, tr.71 nói Phá Quân đơn thủ; (vừa) test Hóa Quyền Tuất, Kình Đà đồng cung không thể có, thiếu test Liêm Phá, Vũ Phá, Phá Thìn V, biên tam phương, gap_sat tam phương; (vừa) KB "chưa xét" sai, "tính hao" sách viết "tính điên"; (nhỏ) chồng với nguyet_sinh_thuong_hai (luôn kèm ở Mệnh Dậu); tuổi Giáp Quý chưa mô hình hóa.
+- **Cần người quyết (để sau, đang giữ mặc định):** thêm modifier sáng/hãm cho hai cách giáp (thông lệ, sách không nói); nhat_nguyet_tang_huy có đòi Cự Môn hãm không (tr.26 không rõ; nếu không đòi thì Mệnh Ngọ, Thân vừa quý cách vừa bần tiện cách); "Mệnh cường" ở tr.66.
