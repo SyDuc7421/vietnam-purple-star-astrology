@@ -1,13 +1,13 @@
 id: nhat_nguyet_hiep_menh
 name_key: pattern.nhat_nguyet_hiep_menh
 definition: >-
-  Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao, thế giáp này chỉ có ở Mệnh Sửu hoặc Mùi, Mệnh luôn có Thiên Phủ hoặc Vũ Khúc, Tham Lang. "Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải; Lộc Tồn không bao giờ đóng Sửu, Mùi nên không xét). "Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải). Sát tinh theo tr.157, tr.163. Chưa xét hai sao giáp sáng hay hãm: sách không nói (đo được bằng primitive có sẵn, chờ người quyết). Chồng cách: Mệnh Vũ Khúc, Tham Lang luôn khớp thêm nhat_nguyet_hiep_tai, tham_vu_dong_hanh, sat_pha_tham.
 scope: menh
 when:
   flank: [thai_duong, thai_am]
 modifiers:
 - if:
-    palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+    palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, hoa_loc, hoa_quyen, hoa_khoa]
   effect: raise
   note_key: pattern.nhat_nguyet_hiep_menh.gap_cat
 - if:
@@ -26,23 +26,85 @@ tests:
 - expect: true
   menh: suu
   stars:
-    ty: [thai_duong]
-    dan: [thai_am]
+    suu: ['thien_phu:M']
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
+  effects: []
+  note: Mệnh Sửu Thiên Phủ, hai sao giáp đều hãm
+- expect: true
+  menh: mui
+  stars:
+    mui: ['vu_khuc:M', 'tham_lang:M']
+    than: ['thai_duong:H']
+    ngo: ['thai_am:H']
+  effects: []
+  note: Mệnh Mùi Vũ Tham
 - expect: true
   menh: suu
   stars:
-    ty: [thai_duong]
-    dan: [thai_am]
+    suu: ['thien_phu:M']
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
   tuan: [ty, suu]
   effects: [lower]
+  note: Tuần đóng Mệnh
+- expect: true
+  menh: mui
+  stars:
+    mui: ['thien_phu:M']
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+  triet: [ngo, mui]
+  effects: [lower]
+  note: Triệt đóng Mệnh
 - expect: true
   menh: suu
   stars:
-    suu: [van_xuong]
-    ty: [thai_duong]
-    dan: [thai_am]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+  tuan: [dan, mao]
+  effects: []
+  note: Tuần ở cung giáp, không ở Mệnh
+- expect: true
+  menh: suu
+  stars:
+    suu: ['thien_phu:M', van_xuong]
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
   effects: [raise]
+  note: Văn Xương đồng cung Mệnh
+- expect: true
+  menh: suu
+  stars:
+    suu: ['thien_phu:M']
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
+    ti: [van_xuong]
+  effects: []
+  note: Văn Xương ở tam phương không tính
+- expect: true
+  menh: suu
+  stars:
+    suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong, hoa_tinh]
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+  effects: [lower]
+  note: Hai sát tinh thủ Mệnh
 - expect: false
   menh: suu
   stars:
-    ty: [thai_duong, thai_am]
+    suu: ['thien_phu:M']
+    ty: ['thai_duong:H']
+  note: Thiếu Thái Âm
+- expect: false
+  menh: dan
+  stars:
+    dan: ['thai_am:H']
+    ty: ['thai_duong:H']
+  note: Nhật Nguyệt giáp Sửu, không giáp Mệnh Dần
+- expect: false
+  menh: dan
+  stars:
+    suu: [thai_duong, 'thai_am:V']
+  note: Nhật Nguyệt đồng cung Sửu kề Mệnh, không phải thế giáp

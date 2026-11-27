@@ -1,7 +1,7 @@
 id: nhat_sinh_co_ban
 name_key: pattern.nhat_sinh_co_ban
 definition: >-
-  Phá Quân hãm thủ Mệnh. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143.)
+  Phá Quân hãm thủ Mệnh. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143; tr.40 Phá Quân hãm ở Tỵ, Hợi, Dần, Thân, Mão, Dậu.) Lộc Tồn giải tính điên của Phá Quân (tr.40); sách không nói đồng cung, rule xét tam phương là diễn giải. Khoa Quyền Lộc hội thì tốt khác thường (tr.71); sách nói Phá Quân đơn thủ, ngưỡng hai trong ba Hóa ở tam phương là quy ước của rule. Văn tinh, Hỏa Linh, Thiên Hình, Hóa Kỵ đồng cung thì giảm (tr.40; tr.154 Phá Liêm gặp Hỏa). Sát tinh theo tr.40, tr.71. Chưa mô hình hóa: tuổi Giáp, Quý hợp cách (tr.40); Mão, Dậu xấu riêng (tr.70, tr.149). Thiên Lương chế được Phá Quân (tr.40) nhưng không bao giờ ở tam phương của Phá Quân nên không xét. Chồng cách: Mệnh Dậu Liêm Trinh, Phá Quân luôn có Thái Âm ở Tý tại Điền Trạch, nên luôn khớp cùng nguyet_sinh_thuong_hai.
 scope: menh
 when:
   all:
@@ -25,6 +25,10 @@ modifiers:
   effect: lower
   note_key: pattern.nhat_sinh_co_ban.gap_hoa_linh
 - if:
+    palace_has_any: [thien_hinh, hoa_ky]
+  effect: lower
+  note_key: pattern.nhat_sinh_co_ban.gap_hinh_ky
+- if:
     any:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
@@ -37,10 +41,34 @@ tests:
   menh: dan
   stars:
     dan: ['pha_quan:H']
+  effects: []
+- expect: true
+  menh: mao
+  stars:
+    mao: ['liem_trinh:H', 'pha_quan:H']
+  effects: []
+  note: Liêm Phá ở Mão
+- expect: true
+  menh: hoi
+  stars:
+    hoi: ['vu_khuc:B', 'pha_quan:H']
+  effects: []
+  note: Vũ Phá ở Hợi
 - expect: false
   menh: ty
   stars:
     ty: ['pha_quan:M']
+  note: Phá Quân miếu ở Tý
+- expect: false
+  menh: thin
+  stars:
+    thin: ['pha_quan:V']
+  note: Phá Quân vượng ở Thìn
+- expect: false
+  menh: dan
+  stars:
+    than: ['pha_quan:H']
+  note: Phá Quân hãm ở cung đối, không thủ Mệnh
 - expect: true
   menh: dan
   stars:
@@ -52,17 +80,17 @@ tests:
   menh: dan
   stars:
     dan: ['pha_quan:H']
-    ty: [loc_ton]
+    ti: [loc_ton]
   effects: []
   note: Lộc Tồn ngoài tam phương
 - expect: true
   menh: dan
   stars:
     dan: ['pha_quan:H']
-    ngo: [hoa_khoa]
-    tuat: [hoa_quyen]
+    ngo: ['tham_lang:V', hoa_quyen]
+    than: [vu_khuc, hoa_loc]
   effects: [raise]
-  note: Hai trong ba Khoa Quyền Lộc hội
+  note: Tuổi Kỷ, Tham Lang hóa Quyền, Vũ Khúc hóa Lộc cùng hội
 - expect: true
   menh: dan
   stars:
@@ -97,8 +125,42 @@ tests:
   effects: []
   note: Linh Tinh chỉ hội chiếu
 - expect: true
+  menh: dau
+  stars:
+    dau: ['liem_trinh:H', 'pha_quan:H', thien_hinh]
+  effects: [lower]
+  note: Thiên Hình đồng cung Mệnh
+- expect: true
+  menh: mao
+  stars:
+    mao: ['liem_trinh:H', 'pha_quan:H', hoa_ky]
+  effects: [lower]
+  note: Liêm Trinh hóa Kỵ đồng cung (tuổi Bính)
+- expect: true
   menh: dan
   stars:
-    dan: ['pha_quan:H', kinh_duong, da_la]
+    dan: ['pha_quan:H']
+    than: [hoa_ky]
+  effects: []
+  note: Hóa Kỵ ở cung đối không tính
+- expect: true
+  menh: dan
+  stars:
+    dan: ['pha_quan:H', da_la, dia_kiep]
   effects: [lower]
   note: Hai sát tinh thủ Mệnh
+- expect: true
+  menh: dan
+  stars:
+    dan: ['pha_quan:H', da_la, hoa_tinh]
+  effects: [lower, lower]
+  note: Hỏa Tinh vừa tính riêng vừa tính vào sát tinh
+- expect: true
+  menh: dan
+  stars:
+    dan: ['pha_quan:H']
+    ngo: [kinh_duong]
+    tuat: [linh_tinh]
+    than: [dia_kiep]
+  effects: [lower]
+  note: Ba sát tinh ở tam phương

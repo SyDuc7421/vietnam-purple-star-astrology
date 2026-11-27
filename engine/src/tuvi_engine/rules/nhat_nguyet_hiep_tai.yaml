@@ -1,7 +1,7 @@
 id: nhat_nguyet_hiep_tai
 name_key: pattern.nhat_nguyet_hiep_tai
 definition: >-
-  Vũ Khúc thủ Mệnh, Thái Dương và Thái Âm giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Vũ Khúc thủ Mệnh, Thái Dương và Thái Âm giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao chỉ có ở Mệnh Sửu, Mùi, Vũ Khúc luôn đồng cung Tham Lang. Sát tinh theo tr.26 (Vũ Khúc gặp Kình Đà thì cô khắc). Lộc Tồn, Thiên Mã hội theo tr.26, tr.27 (Vũ Khúc gặp Lộc Mã thì phát tài); sách nói "gặp", rule đọc thành tam phương là diễn giải. Chưa xét hai sao giáp sáng hay hãm: sách không nói (chờ người quyết). Chồng cách: luôn khớp cùng nhat_nguyet_hiep_menh (Tuần, Triệt và cát tinh xét ở rule đó), tham_vu_dong_hanh, sat_pha_tham.
 scope: menh
 when:
   all:
@@ -24,28 +24,63 @@ tests:
 - expect: true
   menh: suu
   stars:
-    suu: [vu_khuc]
-    dan: [thai_duong]
-    ty: [thai_am]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+  effects: []
+- expect: true
+  menh: mui
+  stars:
+    mui: ['vu_khuc:M', 'tham_lang:M']
+    than: ['thai_duong:H']
+    ngo: ['thai_am:H']
+  effects: []
+  note: Mệnh Mùi, hai sao giáp hãm
 - expect: false
   menh: suu
   stars:
-    suu: [vu_khuc]
-    dan: [thai_duong]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V']
+  note: Thiếu Thái Âm
+- expect: false
+  menh: suu
+  stars:
+    suu: ['thien_phu:M']
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
+  note: Có thế giáp nhưng Mệnh là Thiên Phủ, không có Vũ Khúc
 - expect: true
   menh: suu
   stars:
-    suu: [vu_khuc, loc_ton]
-    dan: [thai_duong]
-    ty: [thai_am]
-    dau: [thien_ma]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+    dau: [loc_ton]
+    ti: [thien_ma]
   effects: [raise]
-  note: Lộc Tồn và Thiên Mã cùng hội
+  note: Lộc Tồn ở Dậu, Thiên Mã ở Tỵ cùng hội (tuổi Tân Hợi, Tân Mão, Tân Mùi)
 - expect: true
   menh: suu
   stars:
-    suu: [vu_khuc, loc_ton]
-    dan: [thai_duong]
-    ty: [thai_am]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+    dau: [loc_ton]
   effects: []
   note: Chỉ có Lộc Tồn, thiếu Thiên Mã
+- expect: true
+  menh: suu
+  stars:
+    suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong, linh_tinh]
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+  effects: [lower]
+  note: Hai sát tinh thủ Mệnh
+- expect: true
+  menh: suu
+  stars:
+    suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong]
+    dan: ['thai_duong:V']
+    ty: ['thai_am:V']
+  effects: []
+  note: Một sát tinh chưa đủ giảm

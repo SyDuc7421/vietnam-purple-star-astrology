@@ -59,7 +59,7 @@ Lỗi ban đầu:
 - nguyet_sinh_thuong_hai: (vừa) Tuần/Triệt như trên; (nhỏ) raise đọc "cùng" thành tam phương; definition thiếu tr.89, 31, 158; sách viết "sương hải" (nghi lỗi chép); (vừa) thiếu test gap_sat, Triệt, âm sai chi, biên xung chiếu.
 - **Cần người quyết (để sau, đang giữ mặc định):** thu hẹp nhat_nguyet_tinh_minh về chiếu không tọa (tr.143); gộp tinh_minh / nhat_xuat_phu_tang / nguyet_lang_thien_mon; giữ hay bỏ Tuần/Triệt Điền Trạch (phú nôm); primitive ngày/đêm và can năm (chung với đợt 3).
 
-### Đợt 5 — 4/4 revise
+### Đợt 5 — 4/4 revise, đã sửa
 Sửa theo mặc định thận trọng: thêm modifier có nguồn trực tiếp (Hóa Lộc giải tr.66 cho nhat_nguyet_tang_huy, Thiên Hình/Hóa Kỵ đồng cung tr.40 cho nhat_sinh_co_ban), bỏ vế không bao giờ khớp, chưa thêm modifier sáng/hãm cho hai cách giáp. Quét 10.512 lá: Nhật Nguyệt chỉ giáp Mệnh Sửu/Mùi; Thái Âm luôn đứng trước Cự Môn hai cung (không bao giờ hội tam phương); Lộc Tồn không ở tứ mộ.
 
 Lỗi ban đầu:

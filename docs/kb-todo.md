@@ -26,8 +26,8 @@ Cập nhật 2026-10-31. Đã xong: bỏ giới hạn độ dài (prompt p7); `k
 Đã thêm 67 modifier cho 25/45 rule (tổng 108 entry ghi chú trong `kb/cach_cuc/`), mỗi modifier có entry KB, test đúng/sai trong YAML rule, nhãn UI (`CACH_NOTE_LABEL`), và khớp ít nhất một lá số thật. Chưa thêm (sách không nói rõ hoặc DSL không diễn đạt được):
 
 - `ta_huu_giap_menh`, `loc_phung_luong_sat`: sách không nói điều kiện thêm (chỉ là thông lệ).
-- `nhat_nguyet_hiep_menh`, `nhat_nguyet_hiep_tai`: "hai sao giáp sáng hay hãm" — DSL không đo được độ sáng ở cung kề.
-- `nhat_nguyet_tang_huy`: Hóa Lộc đỡ (sách đặt điều kiện "Mệnh vững").
+- `nhat_nguyet_hiep_menh`, `nhat_nguyet_hiep_tai`: "hai sao giáp sáng hay hãm" — đo được bằng primitive có sẵn (`in_palace` + `brightness_in`, hoặc `star_at` vì hai sao giáp luôn cùng sáng/cùng hãm) nhưng sách không nói, chờ người quyết.
+- `nhat_nguyet_tang_huy`: Hóa Lộc đỡ — đã thêm `hoa_loc_hoi` (Hóa Lộc ở tam phương, đợt verify 5); phần "Mệnh vững" chưa mô hình hóa.
 - `tai_loc_hiep_ma`, `ma_lac_khong_vong`: Tràng Sinh, Đế Vượng, đất Tuyệt — DSL chưa có vòng Tràng Sinh.
 - `tam_hoa_lien_chau`: Hóa Khoa gặp hung tinh (DSL không gắn Hóa với cung của sao gốc). Hóa Quyền gặp Tuần Triệt chỉ nhận khi Hóa Quyền nằm trong tam phương Mệnh.
 - `menh_vo_chinh_dieu`: Tam Không (sách không định nghĩa sao), Nhật Nguyệt chiếu (sách nói cho nữ mệnh).
