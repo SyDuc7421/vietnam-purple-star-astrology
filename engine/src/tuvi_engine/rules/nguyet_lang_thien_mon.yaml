@@ -1,7 +1,7 @@
 id: nguyet_lang_thien_mon
 name_key: pattern.nguyet_lang_thien_mon
 definition: >-
-  Thái Âm thủ Mệnh tại Hợi (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142 xếp quý cách "Nguyệt lạc Hợi cung"; tr.32, tr.154, tr.163 nói thêm). Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc ở modifier raise cũng là quy ước, không phải sách. gap_sat và gap_kinh_da chồng hiệu ứng khi Kình Dương, Đà La đồng cung với Thái Âm (hai lần lower, không dedupe). Chưa mô hình hóa: sinh ban đêm, can năm Bính Đinh Nhâm Quý.
+  Thái Âm thủ Mệnh tại Hợi (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142 xếp quý cách "Nguyệt lạc Hợi cung"; tr.32, tr.154, tr.163 nói thêm). Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc ở modifier raise cũng là quy ước, không phải sách. gap_sat và gap_kinh_da chồng hiệu ứng khi Kình Dương, Đà La đồng cung với Thái Âm (hai lần lower, không dedupe). Trên lá thật Kình Dương không bao giờ ở Hợi, nên gap_kinh_da chỉ do Đà La và chồng gap_sat khi Đà La cùng một sát tinh khác ở Mệnh. Chưa mô hình hóa: sinh ban đêm, can năm Bính Đinh Nhâm Quý.
 scope: menh
 when:
   all:
@@ -47,9 +47,10 @@ tests:
 - expect: true
   menh: hoi
   stars:
+    ti: ['hoa_quyen:B@thien_co', 'hoa_khoa:D@van_xuong']
     hoi: ['thai_am:M']
-    mao: [hoa_khoa]
-    mui: [hoa_loc]
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: [raise]
   note: Hai trong ba Khoa Quyền Lộc hội
 - expect: true
@@ -63,37 +64,41 @@ tests:
 - expect: true
   menh: hoi
   stars:
-    hoi: ['thai_am:M', kinh_duong]
-  effects: [lower]
-  note: Kình Dương đồng cung
-- expect: true
-  menh: hoi
-  stars:
+    mao: ['kinh_duong:H']
+    tuat: ['hoa_loc:V@liem_trinh']
     hoi: ['thai_am:M']
-    mao: [da_la]
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
-  note: Đà La chỉ hội chiếu
+  note: Kình/Đà chỉ hội chiếu, không đồng cung
 - expect: true
   menh: hoi
   stars:
-    hoi: ['thai_am:M', dia_khong, hoa_tinh]
+    mao: ['hoa_quyen:V@thai_duong']
+    tuat: ['kinh_duong:D', 'linh_tinh:H']
+    hoi: ['thai_am:M', 'dia_kiep:D', 'dia_khong:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: [lower]
   note: hai sát tinh đồng cung (gap_sat), không có Kình Đà
 - expect: true
   menh: hoi
   stars:
+    mao: ['kinh_duong:H']
+    ti: ['dia_kiep:D', 'dia_khong:D']
+    tuat: ['hoa_loc:V@liem_trinh']
     hoi: ['thai_am:M']
-    mao: [dia_khong]
-    mui: [hoa_tinh]
-    ti: [linh_tinh]
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: [lower]
   note: ba sát tinh ở tam phương, gồm xung chiếu (gap_sat)
 - expect: true
   menh: hoi
   stars:
-    hoi: ['thai_am:M']
-    mao: [dia_khong]
-    mui: [hoa_tinh]
+    ti: ['linh_tinh:D', 'hoa_quyen:B@thien_co']
+    hoi: ['thai_am:M', 'hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
@@ -105,9 +110,12 @@ tests:
 - expect: true
   menh: hoi
   stars:
-    hoi: ['thai_am:M', kinh_duong, da_la]
+    tuat: ['linh_tinh:H']
+    hoi: ['thai_am:M', 'da_la:H', 'dia_kiep:D', 'dia_khong:D', 'hoa_khoa:B@thai_am']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [lower, lower]
-  note: Kình và Đà đồng cung, gap_sat và gap_kinh_da chồng (không dedupe)
+  note: Đà La cùng Không Kiếp đồng cung, gap_sat và gap_kinh_da chồng (không dedupe)
 - expect: true
   menh: hoi
   stars:

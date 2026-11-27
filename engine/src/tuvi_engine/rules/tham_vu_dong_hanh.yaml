@@ -27,10 +27,14 @@ tests:
   stars:
     suu: [tham_lang, vu_khuc]
 - expect: false
-  menh: suu
+  menh: tuat
   stars:
-    suu: [tham_lang]
-    mui: [vu_khuc]
+    dan: ['dia_kiep:D']
+    thin: ['vu_khuc:M']
+    tuat: ['tham_lang:V']
+  tuan: [than, dau]
+  triet: [than, dau]
+  note: Vũ Khúc xung chiếu, không đồng cung (Tham Vũ chỉ đồng cung ở Sửu Mùi)
 - expect: true
   menh: mui
   stars:
@@ -38,26 +42,32 @@ tests:
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: [tham_lang, vu_khuc]
-    dau: [kinh_duong]
-    ti: [da_la, dia_khong]
+    suu: ['da_la:D', 'dia_khong:H']
+    mao: ['kinh_duong:H']
+    mui: ['vu_khuc:M', 'tham_lang:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: [lower]
-  note: ba sát tinh ở tam phương (Sửu, Tỵ, Dậu)
+  note: ba sát tinh ở tam phương, không có ở Mệnh
 - expect: true
   menh: suu
   stars:
-    suu: [tham_lang, vu_khuc, kinh_duong]
-    dau: [da_la, dia_khong]
+    suu: ['vu_khuc:M', 'tham_lang:M', 'kinh_duong:D']
+    ti: ['dia_kiep:D', 'dia_khong:D']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [lower]
   note: một sát tinh ở Mệnh cộng hai ở tam phương là đủ ba trong tam phương (tam phương gồm cả cung Mệnh)
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: [tham_lang, vu_khuc, hoa_tinh, linh_tinh]
+    mui: ['vu_khuc:M', 'tham_lang:M', 'da_la:D', 'hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: [raise]
-  note: Hỏa Linh ở tứ mộ không bị tính là sát tinh gây giảm
+  note: Hỏa/Linh ở tứ mộ không bị tính là sát tinh gây giảm
 - expect: true
   menh: mui
   stars:

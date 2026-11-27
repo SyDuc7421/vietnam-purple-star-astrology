@@ -37,10 +37,13 @@ tests:
     than: [cu_mon, thai_duong:H]
   effects: [lower]
 - expect: false
-  menh: dan
+  menh: ti
   stars:
-    dan: [cu_mon]
-    than: [thai_duong]
+    ti: ['cu_mon:H']
+    hoi: ['thai_duong:H']
+  tuan: [dan, mao]
+  triet: [thin, ti]
+  note: Thái Dương xung chiếu (Cự Tỵ, Nhật Hợi), không đồng cung; Cự Môn ở Dần Thân luôn có Thái Dương cùng cung nên không có test thiếu vế tại Dần
 - expect: true
   menh: dan
   stars:
@@ -57,23 +60,35 @@ tests:
 - expect: true
   menh: dan
   stars:
-    dan: [cu_mon, thai_duong:V, kinh_duong, da_la]
+    dan: ['thai_duong:V', 'cu_mon:V', 'da_la:H', 'hoa_tinh:M']
+    tuat: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
   menh: dan
   stars:
-    dan: [cu_mon, thai_duong:V]
-    ngo: [kinh_duong]
-    tuat: [da_la]
-    than: [hoa_tinh]
+    dan: ['thai_duong:V', 'cu_mon:V', 'da_la:H']
+    ngo: ['dia_khong:H']
+    than: ['hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: true
   menh: dan
   stars:
-    dan: [cu_mon, thai_duong:V]
-    ngo: [kinh_duong]
-    tuat: [da_la]
+    dan: ['thai_duong:V', 'cu_mon:V', 'hoa_tinh:M']
+    tuat: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
+- expect: false
+  menh: suu
+  stars:
+    suu: ['cu_mon:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  note: Cự Môn thủ Mệnh không có Thái Dương (thiếu vế)

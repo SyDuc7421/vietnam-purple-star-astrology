@@ -29,9 +29,13 @@ tests:
     ti: [tu_vi, ta_phu]
     dau: [huu_bat]
 - expect: false
-  menh: ti
+  menh: ty
   stars:
-    ti: [tu_vi, ta_phu]
+    ty: ['tu_vi:V']
+    thin: [huu_bat]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: chỉ một trong Tả Hữu ở tam phương
 - expect: true
   menh: mui
   stars:
@@ -43,29 +47,36 @@ tests:
   effects: []
   note: Tả Hữu đồng cung Mệnh (chỉ có ở Sửu Mùi), lá luôn khớp kèm quan_than_khanh_hoi
 - expect: true
-  menh: ti
+  menh: ty
   stars:
-    ti: [tu_vi]
-    dau: [ta_phu]
-    hoi: [huu_bat]
+    ty: ['tu_vi:V']
+    ngo: [huu_bat]
+    than: [ta_phu]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: []
-  note: Tả Hữu ở tam hợp và xung chiếu (Hợi là Thiên Di của Mệnh Tỵ)
+  note: một trong Tả Hữu ở xung chiếu vẫn tính vào tam phương tứ chính
 - expect: true
-  menh: ti
+  menh: hoi
   stars:
-    ti: [tu_vi, kinh_duong, hoa_tinh, ta_phu]
-    dau: [huu_bat]
+    mao: [huu_bat]
+    hoi: ['tu_vi:V', 'da_la:H', 'hoa_tinh:H', ta_phu]
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: false
-  menh: ti
+  menh: mui
   stars:
-    ti: [tu_vi]
-    ngo: [ta_phu, huu_bat]
+    mui: ['tu_vi:V']
+  tuan: [than, dau]
+  triet: [dan, mao]
   note: Tả Hữu ở cung ngoài tam phương tứ chính
 - expect: false
-  menh: ti
+  menh: ty
   stars:
-    ti: [ta_phu, huu_bat]
-    dau: [tu_vi]
-  note: Tử Vi không ở Mệnh
+    ngo: [ta_phu]
+    than: [huu_bat]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Tử Vi không ở Mệnh, Tả Hữu đủ ở tam phương

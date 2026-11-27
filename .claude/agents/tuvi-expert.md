@@ -146,6 +146,10 @@ Dùng để loại cấu hình test không thể có:
 - Kình Dương chỉ ở Tý Ngọ Mão Dậu (luôn hãm) hoặc Thìn Tuất Sửu Mùi (luôn đắc), không bao giờ ở Dần Thân Tỵ Hợi. Kình đồng cung Hỏa ở Mệnh tứ mộ thì Không hoặc Kiếp luôn ở tam phương.
 - Tả Phù + Hữu Bật và Văn Xương + Văn Khúc đều luôn bằng 2 (mod 12): đối xứng qua trục Sửu–Mùi, chỉ đồng cung ở Sửu/Mùi; Tả (Xương) ở cung khác thì Hữu (Khúc) ở tam phương của nó. Xương Khúc đồng cung thì Không Kiếp ở Dần, Thân.
 - Vũ Khúc không bao giờ hãm.
+- Cự Môn ở Dần, Thân luôn đồng cung Thái Dương (Nhật ≡ 4 − Cự mod 12). Cự Cơ chỉ đồng cung ở Mão, Dậu; Cự hoặc Cơ ở Mão/Dậu thì luôn đi cùng nhau.
+- Tử Vi ở Dần, Thân luôn đồng cung Thiên Phủ; Tử Phủ chỉ xung chiếu ở trục Tỵ–Hợi. Liêm Tham chỉ đồng cung ở Tỵ, Hợi (Liêm ở Tỵ/Hợi luôn có Tham). Tham Vũ chỉ đồng cung ở Sửu, Mùi.
+- Sát Phá Tham luôn tam hợp nhau: tam phương Mệnh có đủ ba, đúng một (qua xung chiếu), hoặc không sao nào. Tử Phủ Vũ Tướng hoặc Cơ Nguyệt Đồng Lương đủ bốn sao thì nằm ở Mệnh, Tài, Quan, không sao nào ở xung chiếu.
+- Đà La không bao giờ ở Tý, Ngọ, Mão, Dậu.
 - Tuần, Triệt mỗi bên phủ tối đa một cung trong tam phương tứ chính Mệnh. Thân cư Mệnh chỉ khi sinh giờ Tý, Ngọ.
 - Quân Thần Khánh Hội (Tử Vi + Tả Hữu ở Mệnh) chỉ ở Mệnh Sửu/Mùi, luôn giờ Tuất.
 - Sao Hóa luôn đóng cùng cung sao gốc: `same_palace`, `transforms`, `hoa_of` đều gắn được Hóa với sao.

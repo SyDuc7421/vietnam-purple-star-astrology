@@ -27,10 +27,13 @@ tests:
   stars:
     dan: [tu_vi, thien_phu]
 - expect: false
-  menh: dan
+  menh: ty
   stars:
-    dan: [tu_vi]
-    ngo: [thien_phu]
+    ty: ['tu_vi:V']
+    thin: ['thien_phu:V']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Thiên Phủ ở tam phương, không đồng cung
 - expect: true
   menh: than
   stars:
@@ -45,32 +48,50 @@ tests:
   effects: [lower]
   note: Mệnh bị Tuần (tr.160)
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [tu_vi, thien_phu]
-  triet: [dan]
+    than: ['tu_vi:M', 'thien_phu:B']
+  tuan: [thin, ti]
+  triet: [than, dau]
   effects: [lower]
   note: Mệnh bị Triệt (tr.160)
 - expect: false
-  menh: dan
+  menh: mui
   stars:
-    dan: [tu_vi]
-  note: chỉ Tử Vi ở Mệnh
+    mui: ['tu_vi:V']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: chỉ Tử Vi ở Mệnh, Thiên Phủ ngoài tam phương (Tử Vi ở Dần Thân luôn có Thiên Phủ cùng cung)
 - expect: false
-  menh: dan
+  menh: suu
   stars:
-    dan: [thien_phu]
+    suu: ['thien_phu:M']
+  tuan: [than, dau]
+  triet: [thin, ti]
   note: chỉ Thiên Phủ ở Mệnh
 - expect: false
-  menh: dan
+  menh: hoi
   stars:
-    dan: [tu_vi]
-    than: [thien_phu]
-  note: Thiên Phủ ở cung xung, không đồng cung
+    ti: ['thien_phu:D']
+    hoi: ['tu_vi:V']
+  tuan: [thin, ti]
+  triet: [ngo, mui]
+  note: Thiên Phủ ở cung xung (Tử Phủ chỉ đối nhau ở trục Tỵ Hợi), không đồng cung
 - expect: true
   menh: dan
   stars:
-    dan: [tu_vi, thien_phu]
-  tuan: [ngo]
+    dan: ['tu_vi:M', 'thien_phu:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
-  note: Tuần ở cung khác Mệnh không tính
+  note: Tuần, Triệt ở cung khác trong tam phương, không ở Mệnh, không tính
+- expect: true
+  menh: dan
+  stars:
+    dan: ['tu_vi:M', 'thien_phu:M']
+    than: ['da_la:H']
+    tuat: ['kinh_duong:D', 'dia_kiep:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  effects: [lower]
+  note: gặp sát tinh (gap_sat)

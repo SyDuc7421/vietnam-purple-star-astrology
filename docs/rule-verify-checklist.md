@@ -137,5 +137,12 @@ Lỗi ban đầu:
 4. Cách đọc sách hai chiều: hinh_tu_hiep_an "Hình" là Thiên Hình hay Kình Dương (đợt 7); kinh_duong_thu_menh Kình Ngọ (đợt 9); tam_hoa_lien_chau Hóa Khoa gặp hung tinh (đợt 9); nhat_nguyet_tang_huy đòi Cự Môn hãm (đợt 5); kinh_da_giap_menh thu hẹp thành "Dương Đà giáp Kỵ" (đợt 7).
 5. Phạm vi: nhat_nguyet_tinh_minh thu hẹp về chiếu (đợt 4); modifier sáng/hãm hai sao giáp (đợt 5); Tuần/Triệt Điền Trạch phú nôm (đợt 4).
 
-## Việc sau đợt 11
-- Đợt 0–3 verify bằng agent bản cũ, chưa kiểm test có xảy ra được trên lá thật (`feas8.py`): phu_bat_cung_chu còn 5/7 test không thể có; nên quét lại test cả 13 rule đợt 0–3.
+## Kiểm lại test đợt 0–3 (2026-11-28)
+81/133 test của 13 rule đợt 0–3 không thể có trên lá thật. Đã thay bằng test sinh từ lá thật, giữ ý định ban đầu; bỏ 4 test có ý định không bao giờ xảy ra (Liêm Tham giả lập ở Dần; Thiên Lương xung chiếu khi đủ Cơ Nguyệt Đồng Lương; Cự Cơ sai chi Mùi; Kình Dương ở Hợi). Sau sửa 131/131 test xảy ra được. Không đổi `when`, modifier, KB; 4 definition thêm chú thích quan hệ vị trí.
+
+Lỗi rule phát hiện (chưa sửa, xét ở đợt sau):
+- (vừa) sat_pha_tham khớp 24,91%: ba sao luôn tam hợp, `trine_has_all` thực chất chỉ đòi một sao; `gap_tuan_triet` 57%, `gap_loc` 58%.
+- (vừa) co_nguyet_dong_luong.khong_kiep_ky khớp 76% lá của rule, gần như không phân biệt; đề xuất chỉ xét đồng cung hoặc ngưỡng 2.
+- (vừa/nhỏ) cu_co_mao_dau: `branch_in [mao, dau]` luôn thỏa; "Cự Cơ Sửu Mùi hạ cách" (tr.34) không bao giờ xảy ra đồng cung, có thể sách nói thế chiếu (chưa xác minh).
+- (nhỏ) sinh_bat_phung_thoi.liem_tham_ty_hoi: vế chi luôn thỏa.
+- (nhỏ) nguyet_lang_thien_mon.gap_kinh_da thực tế chỉ do Đà La (29/536 lá).

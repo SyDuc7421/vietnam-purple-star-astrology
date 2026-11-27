@@ -26,33 +26,41 @@ tests:
   stars:
     thin: ['that_sat:H']
 - expect: true
-  menh: ngo
+  menh: ty
   stars:
-    ngo: [that_sat, kinh_duong, da_la]
+    ty: ['that_sat:M', 'kinh_duong:H', 'dia_kiep:H']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
-  menh: ty
+  menh: dan
   stars:
-    ty: [that_sat, hoa_tinh]
-    thin: [kinh_duong]
-    than: [dia_kiep]
+    dan: ['that_sat:M', 'dia_kiep:D']
+    than: ['dia_khong:D']
+    tuat: ['da_la:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
   note: Mệnh một sát tinh, tam phương thêm hai là đủ ba trong tam phương
 - expect: true
   menh: dan
   stars:
-    dan: [that_sat, kinh_duong]
-    ngo: [dia_khong]
+    dan: ['that_sat:M']
+    tuat: ['dia_kiep:H', 'hoa_tinh:M']
+  tuan: [than, dau]
+  triet: [than, dau]
   effects: []
   note: tổng hai sát tinh trong tam phương, chưa đủ ba
 - expect: true
-  menh: than
+  menh: dan
   stars:
-    than: [that_sat]
-    hoi: [kinh_duong, da_la, hoa_tinh]
+    suu: ['kinh_duong:D', 'dia_kiep:H']
+    dan: ['that_sat:M']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: []
-  note: sát tinh ở cung ngoài tam phương không tính
+  note: sát tinh ở hai cung giáp, ngoài tam phương, không tính
 - expect: false
   menh: thin
   stars:

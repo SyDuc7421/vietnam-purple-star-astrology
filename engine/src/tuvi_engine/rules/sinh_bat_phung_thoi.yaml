@@ -1,7 +1,7 @@
 id: sinh_bat_phung_thoi
 name_key: pattern.sinh_bat_phung_thoi
 definition: >-
-  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
+  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). Trên lá thật Liêm Trinh ở Tỵ, Hợi luôn đồng cung Tham Lang và Liêm Tham chỉ đồng cung ở hai chi này, nên vế chi của modifier luôn thỏa. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
 scope: menh
 when:
   all:
@@ -44,77 +44,79 @@ tests:
   effects: [lower]
   note: Hỏa Tinh cùng Liêm Trinh ở Mệnh
 - expect: true
-  menh: dan
+  menh: ngo
   stars:
-    dan: [liem_trinh]
-    ngo: [hoa_tinh]
-  tuan: [dan, mao]
+    ty: ['hoa_tinh:H', 'linh_tinh:H']
+    ngo: ['liem_trinh:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
-  note: Hỏa Tinh ở cung ngoài Mệnh không tính
+  note: Hỏa Tinh ở cung ngoài Mệnh (tam phương) không tính
 - expect: true
-  menh: dan
+  menh: thin
   stars:
-    dan: [liem_trinh, kinh_duong, da_la]
-  tuan: [dan, mao]
+    thin: ['liem_trinh:B', 'da_la:D', 'dia_khong:H']
+    tuat: ['linh_tinh:H']
+  tuan: [thin, ti]
+  triet: [ty, suu]
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
-  menh: dan
+  menh: ngo
   stars:
-    dan: [liem_trinh, kinh_duong]
-  tuan: [dan, mao]
+    ngo: ['liem_trinh:V', 'dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
   note: một sát tinh chưa đủ giảm
 - expect: true
   menh: ti
   stars:
-    ti: [liem_trinh, tham_lang]
-  triet: [ti]
+    ti: ['liem_trinh:H', 'tham_lang:H']
+  tuan: [tuat, hoi]
+  triet: [thin, ti]
   effects: [raise]
   note: Liêm Tham ở Tỵ gặp Triệt
 - expect: true
-  menh: ti
+  menh: hoi
   stars:
-    ti: [liem_trinh]
-  triet: [ti]
-  effects: []
-  note: Liêm Trinh ở Tỵ không có Tham Lang
-- expect: true
-  menh: dan
-  stars:
-    dan: [liem_trinh, tham_lang]
-  tuan: [dan]
-  effects: []
-  note: giả lập, Liêm Tham chỉ đồng cung thật ở Tỵ, Hợi; ở đây chỉ kiểm điều kiện chi
+    hoi: ['liem_trinh:H', 'tham_lang:H']
+  tuan: [tuat, hoi]
+  triet: [thin, ti]
+  effects: [raise]
+  note: Liêm Tham ở Hợi gặp Tuần/Triệt; Liêm Trinh ở Tỵ Hợi luôn đồng cung Tham Lang nên không có test Liêm Tỵ thiếu Tham
 - expect: false
-  menh: dan
+  menh: mui
   stars:
-    dan: [tham_lang]
-    ngo: [liem_trinh]
-  tuan: [dan, mao]
+    suu: ['liem_trinh:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   note: Mệnh không có Liêm Trinh, Liêm Trinh ở tam phương không tính
 - expect: false
-  menh: dan
+  menh: ty
   stars:
-    dan: [liem_trinh]
+    ty: ['liem_trinh:V']
   tuan: [thin, ti]
-  triet: [mui, than]
-  note: Tuần, Triệt ở cung khác, không ở Mệnh
+  triet: [than, dau]
+  note: Tuần, Triệt ở cung khác trong tam phương, không ở Mệnh
 - expect: true
-  menh: dan
+  menh: thin
   stars:
-    dan: [liem_trinh, kinh_duong]
-    ngo: [da_la]
-    tuat: [dia_khong]
-  triet: [dan, than]
+    ty: ['dia_khong:H']
+    thin: ['liem_trinh:B', 'da_la:D']
+    tuat: ['dia_kiep:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: [lower]
   note: ba sát tinh trong tam phương (một ở Mệnh, hai ở cung khác), tam phương gồm cả Mệnh
 - expect: true
-  menh: dan
+  menh: thin
   stars:
-    dan: [liem_trinh]
-    ngo: [kinh_duong, da_la]
-    tuat: [dia_khong]
-  triet: [dan, than]
+    ty: ['linh_tinh:H']
+    thin: ['liem_trinh:B']
+    than: ['da_la:H']
+    tuat: ['kinh_duong:D']
+  tuan: [than, dau]
+  triet: [thin, ti]
   effects: [lower]
   note: ba sát tinh ở các cung tam phương khác Mệnh thì giảm

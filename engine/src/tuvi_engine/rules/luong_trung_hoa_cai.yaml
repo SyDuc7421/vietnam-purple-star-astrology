@@ -30,9 +30,15 @@ tests:
   stars:
     ngo: [loc_ton, hoa_loc, dia_khong]
 - expect: true
-  menh: ngo
+  menh: ti
   stars:
-    ngo: [loc_ton, hoa_loc, dia_khong, dia_kiep]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'dia_kiep:D', 'dia_khong:D', 'hoa_loc:D@thien_dong']
+    ngo: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: Lộc Tồn, Hóa Lộc, Địa Không, Địa Kiếp cùng ở Mệnh (Không Kiếp chỉ đồng cung ở Tỵ Hợi)
 - expect: false
   menh: ngo
   stars:
@@ -50,7 +56,11 @@ tests:
     ty: [dia_khong]
   note: Địa Không ở xung chiếu, không đồng cung
 - expect: false
-  menh: ngo
+  menh: ti
   stars:
-    ngo: [loc_ton, hoa_loc, kinh_duong, hoa_tinh]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'hoa_tinh:D', 'hoa_loc:D@tham_lang']
+    ngo: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
   note: sát tinh khác ngoài Không Kiếp thì không khớp

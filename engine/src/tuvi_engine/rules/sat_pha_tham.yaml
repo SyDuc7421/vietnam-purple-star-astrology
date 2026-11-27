@@ -37,23 +37,32 @@ tests:
 - expect: true
   menh: than
   stars:
-    than: [that_sat, kinh_duong, dia_kiep]
-    ty: [pha_quan]
-    thin: [tham_lang]
+    ty: ['tham_lang:V', 'kinh_duong:H']
+    thin: ['that_sat:H', 'dia_kiep:H']
+    than: ['pha_quan:H', 'hoa_tinh:H', 'linh_tinh:H']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
+  note: hai sát tinh đồng cung Mệnh
 - expect: true
   menh: than
   stars:
-    than: [that_sat, kinh_duong]
-    ty: [pha_quan, hoa_tinh]
-    thin: [tham_lang, dia_khong]
+    ty: ['tham_lang:V', 'kinh_duong:H']
+    dan: ['dia_khong:D']
+    thin: ['that_sat:H']
+    than: ['pha_quan:H', 'dia_kiep:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
+  note: ba sát tinh ở tam phương
 - expect: true
   menh: than
   stars:
-    than: [that_sat, kinh_duong]
-    ty: [pha_quan]
-    thin: [tham_lang]
+    ty: ['tham_lang:V', 'kinh_duong:H']
+    thin: ['that_sat:H']
+    than: ['pha_quan:H']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: []
   note: một sát tinh chưa đủ giảm cách
 - expect: true
@@ -64,10 +73,13 @@ tests:
     thin: [tham_lang]
   effects: [raise]
 - expect: false
-  menh: than
+  menh: dan
   stars:
-    than: [that_sat]
-    ty: [pha_quan]
+    than: ['that_sat:M']
+    tuat: ['da_la:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: chỉ một sao của bộ ba ở xung chiếu, thiếu hai vế (ba sao luôn tam hợp nhau nên không có trường hợp đủ hai thiếu một)
 - expect: false
   menh: dan
   stars:
@@ -78,9 +90,12 @@ tests:
 - expect: true
   menh: than
   stars:
-    than: [that_sat, kinh_duong]
-    ty: [pha_quan, hoa_tinh]
-    thin: [tham_lang]
+    ty: ['tham_lang:V', 'dia_khong:H']
+    thin: ['that_sat:H']
+    mui: ['kinh_duong:D']
+    than: ['pha_quan:H', 'hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
   effects: []
   note: hai sát tinh nhưng một ở Mệnh, một ở tam phương, chưa đủ hai ở Mệnh hay ba ở tam phương
 - expect: true
@@ -101,29 +116,34 @@ tests:
   effects: [lower]
   note: Tuần ở cung Thất Sát
 - expect: true
-  menh: than
+  menh: hoi
   stars:
-    than: [that_sat]
-    ty: [pha_quan]
-    thin: [tham_lang]
-  triet: [thin, tuat]
+    mao: ['pha_quan:H']
+    mui: ['tham_lang:M', 'da_la:D']
+    hoi: ['that_sat:V']
+  tuan: [than, dau]
+  triet: [ngo, mui]
   effects: [lower]
   note: Triệt ở cung Tham Lang
 - expect: true
-  menh: than
+  menh: ty
   stars:
-    than: [that_sat]
-    ty: [pha_quan]
-    thin: [tham_lang]
-  triet: [ty, ngo]
+    ty: ['tham_lang:V']
+    suu: ['da_la:D']
+    thin: ['that_sat:H']
+    than: ['pha_quan:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
   note: Triệt chỉ ở Phá Quân, ngoại lệ ít bị hại (tr.57) nên không giảm
 - expect: true
-  menh: than
+  menh: suu
   stars:
-    than: [that_sat]
-    ty: [pha_quan]
-    thin: [tham_lang]
-  tuan: [mao, dau]
+    suu: ['that_sat:D']
+    dan: ['da_la:H']
+    ti: ['pha_quan:H']
+    dau: ['tham_lang:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: []
-  note: Tuần ở cung Dậu, Mão không có sao của bộ ba
+  note: Tuần/Triệt ở cung xung chiếu không có sao của bộ ba

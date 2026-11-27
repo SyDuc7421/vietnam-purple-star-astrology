@@ -27,57 +27,70 @@ tests:
     thin: [thien_phu]
     than: [vu_khuc, thien_tuong]
 - expect: false
-  menh: ty
+  menh: mui
   stars:
-    ty: [tu_vi]
-    thin: [thien_phu]
-    than: [vu_khuc]
+    suu: ['thien_phu:M']
+    mao: ['tu_vi:B']
+    hoi: ['vu_khuc:B']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  note: thiếu Thiên Tướng
 - expect: true
   menh: ngo
   stars:
-    ngo: [tu_vi, thien_tuong]
-    dan: [thien_phu]
-    tuat: [vu_khuc]
+    dan: ['vu_khuc:V', 'thien_tuong:M']
+    ngo: ['tu_vi:M']
+    tuat: ['thien_phu:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
   note: dương Mệnh Ngọ
 - expect: true
   menh: dan
   stars:
-    dan: [tu_vi, thien_phu]
-    ngo: [vu_khuc]
-    tuat: [thien_tuong]
+    dan: ['tu_vi:M', 'thien_phu:M']
+    ngo: ['thien_tuong:V']
+    tuat: ['vu_khuc:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: []
   note: dương Mệnh Dần, Tử Phủ đồng cung (cùng khớp tu_phu_dong_cung)
 - expect: true
   menh: ty
   stars:
-    ty: [tu_vi, kinh_duong, da_la]
-    thin: [thien_phu]
-    than: [vu_khuc, thien_tuong]
+    ty: ['thien_tuong:V', 'kinh_duong:H', 'dia_kiep:H']
+    thin: ['vu_khuc:M']
+    than: ['tu_vi:M', 'thien_phu:B']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
-  menh: ty
+  menh: thin
   stars:
-    ty: [tu_vi]
-    thin: [thien_phu, kinh_duong]
-    than: [vu_khuc, thien_tuong, da_la]
-    ngo: [hoa_tinh]
+    ty: ['thien_tuong:V', 'linh_tinh:H']
+    thin: ['vu_khuc:M']
+    than: ['tu_vi:M', 'thien_phu:B', 'da_la:H']
+    tuat: ['kinh_duong:D']
+  tuan: [than, dau]
+  triet: [thin, ti]
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: false
-  menh: ty
+  menh: ti
   stars:
-    ty: [tu_vi]
-    thin: [thien_phu]
-    than: [vu_khuc]
-    mao: [thien_tuong]
-  note: Thiên Tướng ở cung không thuộc tam phương tứ chính
+    suu: ['thien_phu:M']
+    ti: ['thien_tuong:D']
+    hoi: ['vu_khuc:B']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: thiếu Tử Vi trong tam phương
 - expect: false
-  menh: ty
+  menh: ti
   stars:
-    ty: [tu_vi]
-    thin: [thien_phu]
-    than: [thien_tuong]
-    mao: [vu_khuc]
+    ti: ['thien_phu:D']
+    dau: ['thien_tuong:H']
+    hoi: ['tu_vi:V']
+  tuan: [than, dau]
+  triet: [dan, mao]
   note: thiếu Vũ Khúc trong tam phương

@@ -55,50 +55,61 @@ tests:
     than: [thien_tuong]
   note: Mệnh không ở Dần, Thân
 - expect: false
-  menh: dan
+  menh: than
   stars:
-    ngo: [thien_phu]
-    than: [thien_tuong]
+    dan: ['thien_tuong:M']
+  tuan: [ty, suu]
+  triet: [than, dau]
   note: Thiên Tướng ở Thiên Di, không phải Tài/Quan
 - expect: true
   menh: dan
   stars:
-    ngo: [thien_phu, kinh_duong]
-    tuat: [thien_tuong, da_la]
+    dan: ['dia_kiep:D']
+    ngo: ['thien_phu:M']
+    than: ['dia_khong:D']
+    tuat: ['thien_tuong:V']
+  tuan: [than, dau]
+  triet: [ngo, mui]
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [liem_trinh, kinh_duong]
-    ngo: [thien_phu, da_la]
-    tuat: [thien_tuong, hoa_tinh]
+    ty: ['thien_phu:M']
+    dan: ['dia_khong:D']
+    thin: ['thien_tuong:V', 'da_la:D']
+    than: ['dia_kiep:D']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [liem_trinh, kinh_duong, hoa_tinh]
-    ngo: [thien_phu]
-    tuat: [thien_tuong]
+    ty: ['thien_phu:M']
+    dan: ['dia_khong:D']
+    thin: ['thien_tuong:V']
+    than: ['da_la:H', 'dia_kiep:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
   menh: dan
   stars:
-    dan: [liem_trinh]
-    ngo: [thien_phu]
-    tuat: [thien_tuong]
-  tuan: [dan]
+    ngo: ['thien_phu:M']
+    tuat: ['thien_tuong:V', 'dia_khong:H']
+  tuan: [dan, mao]
+  triet: [than, dau]
   effects: [lower]
   note: Mệnh bị Tuần
 - expect: true
-  menh: dan
+  menh: than
   stars:
-    dan: [liem_trinh]
-    ngo: [thien_phu]
-    tuat: [thien_tuong]
-  triet: [dan]
+    ty: ['thien_phu:M']
+    thin: ['thien_tuong:V']
+  tuan: [ty, suu]
+  triet: [than, dau]
   effects: [lower]
   note: Mệnh bị Triệt
 - expect: true
@@ -110,14 +121,17 @@ tests:
   effects: []
   note: dương Mệnh Thân (Phủ ở Tài Bạch, Tướng ở Quan Lộc)
 - expect: false
-  menh: dan
+  menh: than
   stars:
-    dan: [thien_phu]
-    tuat: [thien_tuong]
+    ty: ['thien_tuong:V']
+    than: ['thien_phu:B']
+  tuan: [thin, ti]
+  triet: [than, dau]
   note: Phủ đóng tại Mệnh, không phải chầu về
 - expect: false
-  menh: dan
+  menh: than
   stars:
-    than: [thien_phu]
-    tuat: [thien_tuong]
+    dan: ['thien_phu:M']
+  tuan: [thin, ti]
+  triet: [than, dau]
   note: Phủ ở Thiên Di (cung xung), không phải Tài/Quan
