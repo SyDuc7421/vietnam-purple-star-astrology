@@ -6,7 +6,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 1. Tử Phủ, Phủ Tướng: tu_phu_dong_cung, tu_phu_vu_tuong, phu_tuong_trieu_vien, phu_bat_cung_chu
 - [x] 2. Sát Phá Tham, Tham Vũ: sat_pha_tham, that_sat_trieu_dau, tham_vu_dong_hanh, sinh_bat_phung_thoi
 - [x] 3. Cơ Nguyệt Đồng Lương, Cự: co_nguyet_dong_luong, cu_co_mao_dau, luong_trung_hoa_cai, nguyet_lang_thien_mon
-- [ ] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
+- [x] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
 - [ ] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
 - [ ] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
 - [ ] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
@@ -48,3 +48,13 @@ Lỗi ban đầu:
 - luong_trung_hoa_cai: (vừa) tr.143 "gặp Không Kiếp" rule chọn đồng cung, chưa ghi là diễn giải; (vừa) thiếu test (dia_khong, âm thiếu Lộc Tồn, âm không Không/Kiếp); (nhỏ) KB tr.46 "như bị hãm" chưa xác minh.
 - nguyet_lang_thien_mon — pass: (nhỏ) thiếu test gap_sat, Đà La, biên; gap_sat và gap_kinh_da chồng hiệu ứng khi Kình+Đà đồng cung; ngưỡng 2/3 Khoa Quyền Lộc là quy ước; definition thiếu trang (tr.142).
 - **Cần người quyết:** thêm primitive can năm sinh và sinh ngày/đêm không; giữ ngưỡng sát tinh chung (≥2/≥3) hay sát nghĩa sách (Không Kiếp Kỵ); luong_trung_hoa_cai "gặp" = đồng cung hay tam phương.
+
+### Đợt 4 — 4/4 revise
+Không có lỗi `when` mức cao; thiếu chủ yếu ở test, ghi trang, chồng cách. Sửa theo mặc định thận trọng (như đợt 3): giữ phạm vi, ghi chồng cách và diễn giải vào definition, giữ Tuần/Triệt Điền Trạch kèm nguồn phú nôm, ngày/đêm và can năm ghi "chưa mô hình hóa".
+
+Lỗi ban đầu:
+- nhat_nguyet_tinh_minh: (vừa) đọc rộng (tam phương, kể cả tọa Mệnh), khớp ~8% lá số, cả 12 chi Mệnh; tr.142 chỉ nói "chiếu sáng", tr.143 nói chiếu tốt hơn tọa; (vừa) chồng 100% với nhat_xuat_phu_tang (Mệnh Mão, Hợi) và nguyet_lang_thien_mon (Mệnh Hợi); (vừa) test đặt Nhật Thìn Nguyệt Thân (không thể có); (vừa) thiếu test âm Thái Dương hãm, thiếu một sao, gap_sat tam phương, biên 1 sát; (nhỏ) gap_kinh_duong và gap_sat chồng hiệu ứng; definition thiếu tr.143, 154.
+- nhat_nguyet_chieu_bich: (vừa) definition thiếu tr.88, 89 (căn cứ "Thái Dương hãm thì giảm"); (vừa) Tuần/Triệt từ phú nôm tr.89, không phải Toàn Thư; (nhỏ) raise Tả Hữu, Quyền Lộc, Lộc Tồn đọc "cùng" thành tam phương; (vừa) thiếu test âm sai chi, gap_sat, Triệt, biên Thìn, test chưa ghi đắc tính.
+- nhat_xuat_phu_tang: (vừa) chồng 100% với tinh_minh, gần "Nhật chiếu lôi môn" tr.154; (nhỏ) sinh ban ngày (tr.25), tuổi Canh Tân Ất (tr.154) chưa mô hình hóa; (vừa) thiếu test gap_sat, âm Nhật Mão xung chiếu Mệnh Dậu, modifier nhánh Mệnh Hợi, Tả Hữu tam phương; (nhỏ) test Khôi Mão Việt Hợi không thể có.
+- nguyet_sinh_thuong_hai: (vừa) Tuần/Triệt như trên; (nhỏ) raise đọc "cùng" thành tam phương; definition thiếu tr.89, 31, 158; sách viết "sương hải" (nghi lỗi chép); (vừa) thiếu test gap_sat, Triệt, âm sai chi, biên xung chiếu.
+- **Cần người quyết (để sau, đang giữ mặc định):** thu hẹp nhat_nguyet_tinh_minh về chiếu không tọa (tr.143); gộp tinh_minh / nhat_xuat_phu_tang / nguyet_lang_thien_mon; giữ hay bỏ Tuần/Triệt Điền Trạch (phú nôm); primitive ngày/đêm và can năm (chung với đợt 3).
