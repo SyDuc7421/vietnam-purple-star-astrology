@@ -1,7 +1,7 @@
 id: nhat_xuat_phu_tang
 name_key: pattern.nhat_xuat_phu_tang
 definition: >-
-  Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.) tr.154 có cách gần như cùng nghĩa: Thái Dương ở Mão, tam phương có Xương Khúc, Khôi Việt thì quý hiển. Chưa mô hình hóa: sinh ban ngày (tr.25) và hợp tuổi Canh, Tân, Ất (tr.154). Modifier: sát tinh theo tr.25, tr.79; Xương Khúc, Khôi Việt theo tr.25, tr.154; Tả Hữu, Lộc Tồn theo tr.25; Hóa Kỵ đồng cung Thái Dương theo tr.26. Chồng cách: luôn khớp cả nhat_nguyet_tinh_minh (Nhật Mão đi cùng Nguyệt Hợi); Mệnh Hợi còn khớp nguyet_lang_thien_mon.
 scope: menh
 when:
   any:
@@ -48,7 +48,7 @@ tests:
 - expect: true
   menh: hoi
   stars:
-    hoi: [thai_am]
+    hoi: ['thai_am:M']
     mao: ['thai_duong:V']
   note: Thái Dương ở Mão tại Quan Lộc
 - expect: false
@@ -60,6 +60,40 @@ tests:
   menh: dau
   stars:
     dau: ['thai_duong:H']
+  note: Thái Dương ở Dậu, sai chi
+- expect: false
+  menh: dau
+  stars:
+    mao: ['thai_duong:V']
+  note: Thái Dương ở Mão chỉ xung chiếu Mệnh Dậu
+- expect: true
+  menh: hoi
+  stars:
+    hoi: ['thai_am:M']
+    mao: ['thai_duong:V', hoa_ky]
+  effects: [lower]
+  note: Nhánh Mệnh Hợi, Hóa Kỵ đồng cung Thái Dương ở Quan Lộc
+- expect: true
+  menh: mao
+  stars:
+    mao: ['thai_duong:V', hoa_tinh, dia_kiep]
+  effects: [lower]
+  note: Hai sát tinh thủ Mệnh
+- expect: true
+  menh: mao
+  stars:
+    mao: ['thai_duong:V']
+    mui: [dia_khong]
+    hoi: [linh_tinh]
+    dau: [da_la]
+  effects: [lower]
+  note: Ba sát tinh trong tam phương
+- expect: true
+  menh: mao
+  stars:
+    mao: ['thai_duong:V', hoa_tinh]
+  effects: []
+  note: Một sát tinh chưa hạ cách
 - expect: true
   menh: mao
   stars:
@@ -78,9 +112,17 @@ tests:
   menh: mao
   stars:
     mao: ['thai_duong:V', thien_khoi]
-    hoi: [thien_viet]
+    ti: [thien_viet]
   effects: [raise]
-  note: Khôi Việt hội
+  note: Thiên Khôi đồng cung (Khôi Mão, Việt Tỵ)
+- expect: true
+  menh: mao
+  stars:
+    mao: ['thai_duong:V']
+    suu: [thien_khoi]
+    mui: [thien_viet]
+  effects: [raise]
+  note: Chỉ Thiên Việt trong tam phương (Khôi Sửu, Việt Mùi)
 - expect: true
   menh: mao
   stars:
@@ -94,6 +136,13 @@ tests:
     mao: ['thai_duong:V', ta_phu]
   effects: [raise]
   note: Tả Phụ đồng cung
+- expect: true
+  menh: mao
+  stars:
+    mao: ['thai_duong:V']
+    mui: [huu_bat]
+  effects: [raise]
+  note: Hữu Bật hội từ tam phương
 - expect: true
   menh: mao
   stars:

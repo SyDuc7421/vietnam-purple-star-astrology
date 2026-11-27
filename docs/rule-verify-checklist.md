@@ -49,7 +49,7 @@ Lỗi ban đầu:
 - nguyet_lang_thien_mon — pass: (nhỏ) thiếu test gap_sat, Đà La, biên; gap_sat và gap_kinh_da chồng hiệu ứng khi Kình+Đà đồng cung; ngưỡng 2/3 Khoa Quyền Lộc là quy ước; definition thiếu trang (tr.142).
 - **Cần người quyết:** thêm primitive can năm sinh và sinh ngày/đêm không; giữ ngưỡng sát tinh chung (≥2/≥3) hay sát nghĩa sách (Không Kiếp Kỵ); luong_trung_hoa_cai "gặp" = đồng cung hay tam phương.
 
-### Đợt 4 — 4/4 revise
+### Đợt 4 — 4/4 revise, đã sửa
 Không có lỗi `when` mức cao; thiếu chủ yếu ở test, ghi trang, chồng cách. Sửa theo mặc định thận trọng (như đợt 3): giữ phạm vi, ghi chồng cách và diễn giải vào definition, giữ Tuần/Triệt Điền Trạch kèm nguồn phú nôm, ngày/đêm và can năm ghi "chưa mô hình hóa".
 
 Lỗi ban đầu:

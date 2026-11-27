@@ -1,7 +1,7 @@
 id: nguyet_sinh_thuong_hai
 name_key: pattern.nguyet_sinh_thuong_hai
 definition: >-
-  Thái Âm ở Tý tại cung Điền Trạch. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Thái Âm ở Tý tại cung Điền Trạch. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; sách in "sương hải", tên thường dùng là "thương hải".) Thái Âm ở Tý luôn đồng cung Thiên Đồng, vượng địa (tr.31); tr.158 gọi Thái Âm ở Tý là cách thanh quý. Chưa mô hình hóa: tuổi Bính, Đinh và sinh ban đêm hợp cách hơn (tr.31). Sát tinh theo tr.31, tr.89. Tả Hữu, Quyền Lộc, Lộc Tồn theo tr.89 (Thái Âm ở Điền Trạch); sách nói "cùng", rule đọc thành tam phương là diễn giải. Tuần, Triệt đóng Điền Trạch thì giảm theo phú nôm của người Việt chép ở tr.89 (không phải lời Toàn Thư): của cha mẹ khó truyền đến.
 scope: dien_trach
 when:
   all:
@@ -37,17 +37,31 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
+  effects: []
 - expect: false
   menh: dau
   at: ty
   stars:
-    ty: [thai_duong]
+    ty: ['thai_duong:H']
+  note: Điền Trạch Tý không có Thái Âm
+- expect: false
+  menh: mao
+  at: ngo
+  stars:
+    ngo: ['thai_am:H', thien_dong]
+  note: Thái Âm ở Điền Trạch Ngọ, sai chi
+- expect: false
+  menh: dau
+  at: ty
+  stars:
+    ngo: ['thai_am:H', thien_dong]
+  note: Thái Âm ở Ngọ chỉ xung chiếu Điền Trạch Tý
 - expect: true
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     thin: [ta_phu]
   effects: [raise]
   note: Tả Phụ hội
@@ -55,7 +69,7 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     dan: [ta_phu]
   effects: []
   note: Tả Phụ ngoài tam phương
@@ -63,7 +77,7 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     thin: [hoa_quyen]
   effects: [raise]
   note: Hóa Quyền hội
@@ -71,7 +85,7 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     dan: [hoa_quyen]
   effects: []
   note: Hóa Quyền ngoài tam phương
@@ -79,7 +93,7 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     thin: [loc_ton]
   effects: [raise]
   note: Lộc Tồn hội
@@ -87,7 +101,7 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
     dan: [loc_ton]
   effects: []
   note: Lộc Tồn ngoài tam phương
@@ -95,7 +109,31 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong, kinh_duong, dia_khong]
+  effects: [lower]
+  note: Hai sát tinh đồng cung Điền Trạch
+- expect: true
+  menh: dau
+  at: ty
+  stars:
+    ty: ['thai_am:V', thien_dong]
+    thin: [dia_kiep]
+    than: [hoa_tinh]
+    ngo: [linh_tinh]
+  effects: [lower]
+  note: Ba sát tinh trong tam phương
+- expect: true
+  menh: dau
+  at: ty
+  stars:
+    ty: ['thai_am:V', thien_dong, hoa_tinh]
+  effects: []
+  note: Một sát tinh chưa hạ cách
+- expect: true
+  menh: dau
+  at: ty
+  stars:
+    ty: ['thai_am:V', thien_dong]
   tuan: [ty]
   effects: [lower]
   note: Tuần đóng Điền Trạch
@@ -103,7 +141,15 @@ tests:
   menh: dau
   at: ty
   stars:
-    ty: [thai_am]
+    ty: ['thai_am:V', thien_dong]
+  triet: [ty]
+  effects: [lower]
+  note: Triệt đóng Điền Trạch
+- expect: true
+  menh: dau
+  at: ty
+  stars:
+    ty: ['thai_am:V', thien_dong]
   tuan: [suu]
   effects: []
   note: Tuần không đóng Điền Trạch

@@ -1,6 +1,7 @@
 id: nhat_nguyet_tinh_minh
 name_key: pattern.nhat_nguyet_tinh_minh
-definition: Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142).
+definition: >-
+  Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142). Đọc rộng: hai sao nằm trong tam phương tứ chính của Mệnh, kể cả tọa Mệnh; tr.143 nói Nhật Nguyệt chiếu Mệnh tốt hơn chính tọa, tr.154 nêu riêng Mệnh Mùi có Nhật Mão Nguyệt Hợi chiếu và Mệnh Thìn có Nhật thủ, Nguyệt Tuất chiếu. Chồng cách: Mệnh Mão luôn khớp cả nhat_xuat_phu_tang; Mệnh Hợi luôn khớp cả nhat_xuat_phu_tang và nguyet_lang_thien_mon. Kình Dương theo tr.157 (Nhật Nguyệt gặp Kình Dương thì đau ốm), sát tinh theo tr.163, Xương Khúc theo tr.156, Quyền Lộc theo tr.25. Khi Kình Dương đi cùng sát tinh khác, gap_kinh_duong và gap_sat cùng hạ cách.
 scope: menh
 when:
   all:
@@ -38,73 +39,113 @@ tests:
 - expect: true
   menh: ty
   stars:
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+  note: Nhật Ngọ, Nguyệt Thân chiếu Mệnh Tý
+- expect: true
+  menh: thin
+  stars:
     thin: ['thai_duong:V']
-    than: ['thai_am:M']
+    tuat: ['thai_am:M']
+  note: Nhật tọa Mệnh Thìn, Nguyệt Tuất xung chiếu (đọc rộng, kể cả tọa Mệnh)
 - expect: false
   menh: ty
   stars:
-    thin: ['thai_duong:V']
+    ngo: ['thai_duong:M']
     than: ['thai_am:D']
   note: Thái Âm chỉ đắc, chưa miếu vượng
 - expect: false
   menh: ty
   stars:
-    thin: ['thai_duong:V']
+    ngo: ['thai_duong:M']
     than: ['thai_am:H']
   note: Thái Âm hãm
-- expect: true
+- expect: false
+  menh: than
+  stars:
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H']
+  note: Nhật Tý, Nguyệt Dần đều hãm
+- expect: false
+  menh: ty
+  stars:
+    ngo: ['thai_duong:M']
+  note: Thiếu Thái Âm
+- expect: false
   menh: ty
   stars:
     thin: ['thai_duong:V']
-    than: ['thai_am:M']
-    ngo: [van_xuong]
+    tuat: ['thai_am:M']
+  note: Nguyệt ở Tuất, ngoài tam phương Mệnh Tý
+- expect: true
+  menh: ty
+  stars:
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+    thin: [van_xuong]
   effects: [raise]
   note: Văn Xương hội chiếu
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
     dan: [van_xuong]
   effects: []
   note: Văn Xương ngoài tam phương
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
-    ngo: [hoa_quyen]
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+    thin: [hoa_quyen]
   effects: [raise]
   note: Hóa Quyền hội chiếu
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
     dan: [hoa_loc]
   effects: []
   note: Hóa Lộc ngoài tam phương
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
     ty: [hoa_tinh, linh_tinh]
   effects: [lower]
   note: Hai sát tinh thủ Mệnh
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
-    ngo: [kinh_duong]
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+    ty: [hoa_tinh]
+  effects: []
+  note: Một sát tinh ở Mệnh chưa hạ cách
+- expect: true
+  menh: ty
+  stars:
+    ngo: ['thai_duong:M', hoa_tinh]
+    than: ['thai_am:V']
+    thin: [dia_khong, dia_kiep]
+  effects: [lower]
+  note: Ba sát tinh trong tam phương
+- expect: true
+  menh: ty
+  stars:
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
+    thin: [kinh_duong]
   effects: [lower]
   note: Kình Dương hội chiếu
 - expect: true
   menh: ty
   stars:
-    thin: ['thai_duong:V']
-    than: ['thai_am:M']
+    ngo: ['thai_duong:M']
+    than: ['thai_am:V']
     dan: [kinh_duong]
   effects: []
   note: Kình Dương ngoài tam phương
