@@ -1,7 +1,7 @@
 id: hinh_tu_hiep_an
 name_key: pattern.hinh_tu_hiep_an
 definition: >-
-  Thiên Tướng thủ Mệnh, Thiên Hình và Liêm Trinh hội ở tam phương: quý về võ cách. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Thiên Tướng thủ Mệnh, Thiên Hình và Liêm Trinh hội ở tam phương tứ chính (gồm cả đồng cung): quý về võ cách (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142, quý cách). Sách tự giảng hai cách cho cùng tên: tr.142 đọc "Hình" là Thiên Hình, cho quý về võ; tr.158 câu 93 đọc "Hình" là Kình Dương (hóa khí là hình), cho Thiên Tướng gặp Liêm Trinh, Kình Dương thì dễ vướng hình phạt; tr.35 Thiên Tướng giáp Liêm Trinh, Kình Dương cũng đoán xấu. Rule theo tr.142 và đưa Kình Dương vào modifier giảm. Modifier: gap_kinh_duong (tr.158, tr.35; "hội hiệp" đọc là tam phương), gap_sat (ngưỡng chung, sát tinh nặng phần hình; trùng một phần với gap_kinh_duong), gap_triet (tr.36 Thiên Tướng không kỵ sát tinh, chỉ hiềm Triệt), liem_mieu (tr.29 Liêm Trinh nhập miếu hội Thiên Tướng thì oai dũng), hinh_mieu_gap_van (tr.55 Thiên Hình nhập miếu Dần Mão Dậu Tuất gặp Xương Khúc thành nghiệp lớn), liem_hoa_ky (tr.29 Liêm Trinh gặp Thiên Hình, Hóa Kỵ hay mắc chứng huyết; tr.158 câu 106 Hình, sát hội Liêm Trinh là xấu). Theo cách an sao Thiên Hình luôn cách Mệnh (7 + giờ sinh) cung, nên cách chỉ có khi sinh giờ Sửu, Tỵ, Dậu, Hợi. Chưa mô hình hóa: Thiên Tướng thủ Thân (tr.142 nói Mệnh Thân); bản đọc tr.158 không cần Thiên Hình (Liêm Tướng đồng cung Tý Ngọ có Kình Dương, khoảng 0,25% lá số, phần lớn không khớp rule này). Chồng cách: khớp kèm tu_phu_vu_tuong ở 75% lá (Thiên Tướng luôn thuộc chòm Tử Phủ Vũ Tướng), hay kèm tuan_triet_an_menh, kinh_duong_thu_menh, loc_ton_thu_menh.
 scope: menh
 when:
   all:
@@ -31,77 +31,126 @@ modifiers:
 - if: {void: triet}
   effect: lower
   note_key: pattern.hinh_tu_hiep_an.gap_triet
+- if:
+    transforms: {transformation: hoa_ky, star: liem_trinh, where: trine}
+  effect: lower
+  note_key: pattern.hinh_tu_hiep_an.liem_hoa_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    hoi: ['thien_phu:D', thien_hinh]
+  effects: []
+  note: giờ Sửu, Thiên Tướng Mão, Liêm Phá chiếu, Thiên Hình Hợi
 - expect: false
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [liem_trinh]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+  note: thiếu Thiên Hình
+- expect: false
+  menh: mao
+  stars:
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    thin: [thien_hinh]
+  note: Thiên Hình ở cung giáp, không ở tam phương
+- expect: false
+  menh: dau
+  stars:
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    mao: ['thien_tuong:H', 'thien_hinh:M']
+  note: Thiên Tướng chỉ xung chiếu, không thủ Mệnh
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh]
-    hoi: [kinh_duong]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    mui: ['kinh_duong:D', thien_hinh]
+    ngo: ['loc_ton:M']
+    ti: ['da_la:H']
   effects: [lower]
-  note: Kình Dương hội Liêm Trinh
+  note: Kình Dương hội Liêm Trinh (tr.158); Đà ở Tỵ ngoài tam phương
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh:M, liem_trinh]
-    mui: [van_xuong]
+    mao: ['thien_tuong:H', 'thien_hinh:M']
+    dau: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H']
   effects: [raise]
-  note: Thiên Hình miếu gặp Văn Xương
+  note: Thiên Hình miếu gặp Văn Khúc (tr.55)
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh:M, liem_trinh]
+    mao: ['thien_tuong:H', 'thien_hinh:M']
+    dau: ['liem_trinh:H', 'pha_quan:H']
   effects: []
   note: Thiên Hình miếu nhưng chưa gặp Xương Khúc
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh]
-    mui: [van_khuc]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H']
+    hoi: [thien_hinh]
   effects: []
-  note: Thiên Hình không miếu thì Xương Khúc không tính
+  note: Thiên Hình ở Hợi không miếu thì Xương Khúc không tính
 - expect: true
-  menh: mao
+  menh: thin
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh:M]
+    thin: ['tu_vi:V', 'thien_tuong:V']
+    than: ['liem_trinh:V']
+    ty: ['vu_khuc:V', 'thien_phu:M', thien_hinh]
   effects: [raise]
-  note: Liêm Trinh miếu
+  note: Tử Tướng Thìn, Liêm Trinh Thân vượng (tr.29)
 - expect: true
-  menh: mao
+  menh: dan
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh:B]
+    dan: ['vu_khuc:V', 'thien_tuong:M']
+    tuat: ['liem_trinh:B', 'thien_phu:V']
+    than: ['thien_hinh:D']
   effects: []
-  note: Liêm Trinh bình không tăng
+  note: Liêm Trinh Tuất bình không tăng
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh]
-  triet: [mao]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    hoi: [thien_hinh]
+  triet: [dan, mao]
   effects: [lower]
-  note: Thiên Tướng gặp Triệt
+  note: Thiên Tướng gặp Triệt (tr.36)
 - expect: true
   menh: mao
   stars:
-    mao: [thien_tuong]
-    dau: [thien_hinh, liem_trinh]
-  tuan: [mao]
+    mao: ['thien_tuong:H']
+    dau: ['liem_trinh:H', 'pha_quan:H']
+    hoi: [thien_hinh]
+  tuan: [dan, mao]
   effects: []
   note: Tuần không phải Triệt
+- expect: true
+  menh: dau
+  stars:
+    dau: ['thien_tuong:H', 'thien_hinh:M']
+    mao: ['liem_trinh:H', 'pha_quan:H', 'hoa_ky:V@liem_trinh']
+  effects: [lower]
+  note: tuổi Bính, Liêm Trinh hóa Kỵ chiếu Thiên Hình (tr.29)
+- expect: true
+  menh: dau
+  stars:
+    dau: ['thien_tuong:H', 'thien_hinh:M']
+    mao: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H', 'hoa_ky:V@van_khuc']
+  effects: [raise]
+  note: tuổi Kỷ, Hóa Kỵ của Văn Khúc đồng cung Liêm Trinh không tính; chỉ còn Hình miếu gặp Văn Khúc
+- expect: true
+  menh: thin
+  stars:
+    thin: ['tu_vi:V', 'thien_tuong:V']
+    than: ['liem_trinh:V']
+    ty: ['vu_khuc:V', 'thien_phu:M', 'kinh_duong:H', 'dia_kiep:H', thien_hinh]
+    tuat: ['pha_quan:V', 'da_la:D', 'dia_khong:H']
+  effects: [lower, lower, raise]
+  note: Kình Dương và ba sát tinh tam phương, Liêm Trinh vượng

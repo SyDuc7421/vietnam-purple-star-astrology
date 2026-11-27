@@ -47,7 +47,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   gap_khong_kiep: "gặp Địa Không/Địa Kiếp", gap_kinh_duong: "gặp Kình Dương", gap_kinh_da: "Kình/Đà đồng cung",
   gap_tu_sat: "gặp đủ tứ sát", gap_co_khong_kiep_ky: "gặp Cơ, Không Kiếp, Kỵ", gap_hoa_loc: "Hóa Lộc đồng cung",
   gap_hoa_tinh_tu_mo: "Hỏa Tinh đồng cung ở tứ mộ", gap_da_la: "Mã đồng cung Đà La", gap_thien_hinh: "Mã đồng cung Thiên Hình",
-  hinh_mieu_gap_van: "Hình miếu gặp Xương Khúc", liem_mieu: "Liêm Trinh miếu", kinh_da_giap: "Kình Đà giáp Mệnh",
+  hinh_mieu_gap_van: "Hình miếu gặp Xương Khúc", liem_mieu: "Liêm Trinh miếu", liem_hoa_ky: "Liêm Trinh hóa Kỵ", kinh_da_giap: "Kình Đà giáp Mệnh",
   liem_tham_ty_hoi: "Liêm Tham Tỵ Hợi", loc_ton_tuan_triet: "Lộc Tồn gặp Tuần/Triệt", nhat_ham_ky: "Thái Dương hãm hóa Kỵ",
   quyen_tuan_triet: "Hóa Quyền gặp Tuần/Triệt", sat_dac_dia: "sát tinh đắc địa tọa thủ",
   hoa_loc_hoi: "Hóa Lộc hội", gap_hinh_ky: "gặp Thiên Hình/Hóa Kỵ",

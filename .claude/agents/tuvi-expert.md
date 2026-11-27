@@ -136,7 +136,10 @@ Dùng để loại cấu hình test không thể có:
 - Tả Hữu chỉ đồng cung ở Sửu/Mùi; Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá.
 - Xương Khúc giáp Mệnh chỉ ở Mệnh Sửu (giờ Thân, Tuất) hoặc Mùi (giờ Dần, Thìn), hai sao giáp luôn hãm, Địa Không hoặc Địa Kiếp luôn ở tam phương Mệnh.
 - Khôi Việt giáp Mệnh chỉ ở Mệnh Tuất (Bính, Đinh) hoặc Thìn (Nhâm, Quý); Kình Đà không bao giờ ngồi Mệnh đó.
-- Không Kiếp chỉ giáp được Mệnh Tỵ/Hợi.
+- Địa Không, Địa Kiếp đối xứng qua trục Tỵ–Hợi: chỉ đồng cung ở Tỵ/Hợi (giờ Tý, Ngọ), chỉ giáp Mệnh Tỵ/Hợi (giờ Sửu, Tỵ, Mùi, Hợi).
+- Hỏa Tinh, Linh Tinh chỉ đồng cung và chỉ giáp Mệnh ở Tý, Ngọ, Dần, Thân; khi giáp, Hỏa Tinh không bao giờ miếu.
+- Thiên Hình ở tam phương Mệnh chỉ khi sinh giờ Sửu, Tỵ, Dậu, Hợi; thủ Mệnh chỉ giờ Tỵ.
+- Kình Đà giáp Mệnh tương đương Lộc Tồn thủ Mệnh (Kình ở Phụ Mẫu, Đà ở Huynh Đệ).
 - Thái Dương ở Mão kéo theo Tử Vi Ngọ, Thái Âm Hợi, Mùi trống, Đồng Cự hãm ở Sửu.
 
 Gặp quan hệ mới thì kiểm bằng quét rồi báo để bổ sung vào đây.

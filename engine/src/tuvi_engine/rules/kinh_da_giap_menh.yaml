@@ -1,6 +1,7 @@
 id: kinh_da_giap_menh
 name_key: pattern.kinh_da_giap_menh
-definition: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+definition: >-
+  Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao Kình Dương luôn ở cung sau Lộc Tồn, Đà La ở cung trước, nên cách này khớp đúng khi Lộc Tồn thủ Mệnh (Kình ở Phụ Mẫu, Đà ở Huynh Đệ; Mệnh chỉ ở Tý, Dần, Mão, Tỵ, Ngọ, Thân, Dậu, Hợi) và luôn khớp kèm loc_ton_thu_menh. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.50 "Dương Đà hiệp Kị vi bại cục" (Mệnh có Hóa Kỵ lại giáp Kình Đà); tr.152 câu 4 phú cho giáp Dương giáp Đà là hạ cách, lời giảng gắn thêm điều kiện Mệnh có Hóa Kỵ; tr.162 phú nôm cho Kình Đà giáp Mệnh là xấu không kèm điều kiện; tr.103 Kình Đà giáp Mệnh hay Thân, thêm Hỏa Linh, Không Kiếp xung phá, Lộc Tồn không ở sinh vượng địa thì xấu. Rule giữ cách giáp làm điều kiện chính (theo tr.162, tr.152 câu phú) và giảm khi có Hóa Kỵ đồng cung Mệnh (tr.50) hoặc từ hai sao Hỏa Linh, Không Kiếp ở tam phương (tr.103; ngưỡng hai sao và "xung phá" = tam phương tứ chính là diễn giải). Chưa mô hình hóa: giáp Thân (tr.103), điều kiện Lộc Tồn sinh vượng (tr.103, không rõ là độ sáng hay vòng Tràng Sinh). Chồng cách: luôn kèm loc_ton_thu_menh (cùng chiều giữ của, khác giọng); gap_hoa_linh_khong_kiep trùng ý với hai modifier sát tinh của loc_ton_thu_menh; hay kèm song_loc, tuan_triet_an_menh, hoa_ky_thu_menh (khi có Hóa Kỵ).
 scope: menh
 when:
   flank: [kinh_duong, da_la]
@@ -19,60 +20,66 @@ tests:
 - expect: true
   menh: ngo
   stars:
-    mui: [kinh_duong]
-    ti: [da_la]
-  note: bố cục có trên lá số thật; các test Mệnh Tý dưới chỉ kiểm DSL
-- expect: true
-  menh: ty
-  stars:
-    hoi: [kinh_duong]
-    suu: [da_la]
-- expect: true
-  menh: ty
-  stars:
-    hoi: [da_la]
-    suu: [kinh_duong]
-  note: đổi bên vẫn là giáp
-- expect: false
-  menh: ty
-  stars:
-    hoi: [kinh_duong, da_la]
-  note: cùng một bên không phải giáp
-- expect: false
-  menh: ty
-  stars:
-    ty: [kinh_duong]
-    suu: [da_la]
-- expect: true
-  menh: ty
-  stars:
-    hoi: [kinh_duong]
-    suu: [da_la]
-    ty: [hoa_ky]
-  effects: [lower]
-  note: Mệnh có Hóa Kỵ
-- expect: true
-  menh: ty
-  stars:
-    hoi: [kinh_duong]
-    suu: [da_la]
-    ngo: [hoa_ky]
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
   effects: []
-  note: Hóa Kỵ ở cung đối không tính
+  note: tuổi Đinh/Kỷ, Lộc Tồn Ngọ, Kình Mùi, Đà Tỵ
 - expect: true
   menh: ty
   stars:
-    hoi: [kinh_duong]
-    suu: [da_la]
-    thin: [hoa_tinh]
-    than: [dia_khong]
-  effects: [lower]
-  note: Hỏa Tinh, Địa Không xung phá
-- expect: true
-  menh: ty
-  stars:
-    hoi: [kinh_duong]
-    suu: [da_la]
-    thin: [hoa_tinh]
+    ty: ['pha_quan:M', 'loc_ton:M']
+    suu: ['kinh_duong:D']
+    hoi: ['da_la:H']
   effects: []
-  note: mới một sát tinh xung phá
+  note: tuổi Quý, Lộc Tồn Tý, Kình Sửu, Đà Hợi
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['loc_ton:M', 'hoa_ky:H']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+  effects: [lower]
+  note: Dương Đà giáp Kỵ (tr.50)
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+    tuat: ['hoa_ky:D']
+  effects: []
+  note: Hóa Kỵ ở tam phương, không đồng cung Mệnh thì không tính
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+    dan: ['hoa_tinh:M']
+    tuat: ['dia_khong:H']
+  effects: [lower]
+  note: Hỏa Tinh, Địa Không ở tam phương (tr.103)
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+    dan: ['hoa_tinh:M']
+  effects: []
+  note: mới một sao Hỏa Linh, Không Kiếp
+- expect: false
+  menh: mui
+  stars:
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+  note: Kình tọa Mệnh Mùi, Đà cách một cung; sai cung
+- expect: false
+  menh: than
+  stars:
+    ngo: ['loc_ton:M']
+    mui: ['kinh_duong:D']
+    ti: ['da_la:H']
+  note: Mệnh Thân chỉ có Kình bên Mùi, bên Dậu trống; thiếu một vế

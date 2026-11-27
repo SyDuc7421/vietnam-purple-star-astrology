@@ -9,7 +9,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 4. Nhật Nguyệt (1): nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, nhat_xuat_phu_tang, nguyet_sinh_thuong_hai
 - [x] 5. Nhật Nguyệt (2): nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_tang_huy, nhat_sinh_co_ban
 - [x] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
-- [ ] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
+- [x] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
 - [ ] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
 - [ ] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
 - [ ] 10. Văn tinh, tạp: linh_xuong_da_vu, van_que_van_hoa, thach_trung_an_ngoc, quan_than_khanh_hoi
@@ -78,3 +78,13 @@ Lỗi ban đầu:
 - khoi_viet_giap_menh (3,29%, Mệnh Thìn tuổi Nhâm Quý, Mệnh Tuất tuổi Bính Đinh): (vừa) 6 test Khôi Hợi Việt Sửu và test "cùng một bên" không thể có, test Kình Dương ở Mệnh không thể có; (vừa) thiếu raise Tả Hữu hội (tr.45). Thêm `gap_ta_huu` (17%); (vừa) gap_sat khớp 44% (tuổi Bính, Nhâm luôn có Kình hoặc Đà ở tam phương), giữ ngưỡng, ghi chú; (nhỏ) gap_khoa_quyen khớp 51%.
 - minh_chau_xuat_hai (0,84%, luôn Mệnh Mùi vô chính diệu): (vừa) KB ghi sai "sách không có mục riêng", tr.154 câu 34 có; (vừa) test Tham Lang ở Mùi và cặp Tuần [mui, thin] không thể có; (vừa) hai modifier trùng menh_vo_chinh_dieu (luôn khớp kèm 100%), chồng 100% nhat_nguyet_tinh_minh; (vừa) thiếu Tuần/Triệt đóng Mão/Hợi chắn sáng (thông lệ). Thêm lower `nhat_nguyet_tuan_triet` (39%); sau sửa 83% lá có ít nhất một điều kiện giảm, KB viết theo thực tế này.
 - **Cần người quyết:** Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt: tr.156 nói bôn ba (giảm), thông lệ Việt (dẫn tr.151) nói đắc Tam Không là thượng cách (tăng). Rule đang theo tr.156, xét lại cùng menh_vo_chinh_dieu ở đợt 11.
+
+### Đợt 7 — 4/4 revise, đã sửa
+Không rule nào sai `when`. Thay test không thể có, bổ sung nguồn tr.152, tr.162, sửa KB nói sai về sách, thêm 2 modifier có nguồn. Quét 57.258 lá.
+
+Lỗi ban đầu:
+- kinh_da_giap_menh (8,33%): (vừa) tương đương logic loc_ton_thu_menh (khớp kèm 100%, Kình Đà luôn kẹp Lộc Tồn), người xem thấy một cách giữ của và một cách xấu trên cùng lá, definition/KB chưa nói; (vừa) KB ghi sai "sách không xếp phú hay bại", tr.152 câu 4 và tr.162 cho là xấu; (vừa) 7/9 test không thể có; (nhỏ) ngưỡng ≥ 2, "xung phá" đọc tam phương là diễn giải; tr.103 (giáp Thân, Lộc Tồn sinh vượng) chưa mô hình hóa.
+- khong_kiep_giap_menh (2,67%, chỉ Mệnh Tỵ/Hợi): (vừa) 7/8 test Mệnh Tý không thể có; (nhỏ) thiếu tr.152, 162; chồng kinh_da_giap_menh 15% khi Lộc Tồn thủ Mệnh; thế giải chỉ có theo thông lệ, không thêm.
+- hoa_linh_giap_menh (1,40%, Mệnh Tý Ngọ Dần Thân): (vừa) thiếu Hóa Kỵ (lời giảng tr.152), thêm lower `gap_ky` (11%); (vừa) test Kình Đà cùng ở Mệnh không thể có; (nhỏ) KB "Hỏa Linh đắc địa thì nhẹ" sai thực tế: Hỏa Tinh ở cung giáp không bao giờ miếu.
+- hinh_tu_hiep_an (1,85%, giờ Sửu Tỵ Dậu Hợi): (vừa) test Kình Hợi, Liêm Dậu M/B, Triệt một cung không thể có; (vừa) thiếu Liêm Trinh gặp Hóa Kỵ (tr.29, tr.158), thêm lower `liem_hoa_ky` (11%); (vừa) chồng tu_phu_vu_tuong 75%; (nhỏ) 64% lá có điểm tăng, 63% có điểm giảm, KB viết lại: đọc theo ghi chú, không kết luận chung; Mệnh Thân (tr.142) chưa mô hình hóa.
+- **Cần người quyết:** (1) hinh_tu_hiep_an: tr.142 đọc "Hình" là Thiên Hình (quý cách võ), tr.158 câu 93 đọc là Kình Dương (xấu); rule theo tr.142, có thêm rule riêng cho bản tr.158 (Liêm Tướng Kình Dương đồng cung Mệnh, 142 lá) không. (2) kinh_da_giap_menh: giữ giáp là điều kiện chính (tr.152, 162) hay thu hẹp thành "Dương Đà giáp Kỵ" (bắt buộc Hóa Kỵ ở Mệnh, tr.50, còn 0,85%); khác kết luận ở 90% lá.
