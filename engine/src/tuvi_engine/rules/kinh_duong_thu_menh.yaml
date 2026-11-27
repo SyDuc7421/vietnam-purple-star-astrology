@@ -1,6 +1,18 @@
 id: kinh_duong_thu_menh
 name_key: pattern.kinh_duong_thu_menh
-definition: Kình Dương thủ Mệnh.
+definition: >-
+  Kình Dương thủ Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.50, tr.73–74). Kình Dương chỉ đóng Tý Ngọ Mão Dậu
+  (bảng engine: hãm) hoặc Thìn Tuất Sửu Mùi (đắc), nên `dac_dia`/`ham_dia` chia lá theo đúng hai nhóm này. Sách: nhập
+  miếu phú quý (tr.50), quý cách Kình Dương đơn thủ tứ mộ (tr.142); Tý Ngọ Mão Dậu hay gây thương tổn, Ngọ nặng nhất
+  (tr.50; câu "vượng Tý" cùng trang trái với câu này, engine theo hãm); ở tứ mộ đồng cung Hỏa Tinh uy quyền lớn (tr.50);
+  ở tứ mộ có Tử Phủ hội thì của cải đầy (tr.73–74); thêm quý nhân thủ chiếu thì binh quyền (tr.73; diễn giải: quý nhân là
+  đủ Thiên Khôi, Thiên Việt ở tam phương); "một mình rơi vào nhàn cung, bị Đà Hỏa xung" thì hung, thêm Kiếp Không càng
+  nặng (tr.74; diễn giải: nhàn cung là Tý Ngọ Mão Dậu; Đà La luôn cách Kình Dương hai cung nên không bao giờ ở tam
+  phương, chỉ còn Hỏa Tinh); thêm Hóa Kỵ, Kiếp Không xung phá thì rất xấu (tr.50). "Xung phá" đọc là tam phương.
+  Chưa xét: Kình Dương gặp Lực Sĩ (tr.50, "Lý Quảng nan phong"; Lực Sĩ đồng cung ở đúng nửa số lá, theo chiều vòng Bác
+  Sĩ); tuổi tứ mộ (tr.73, năm sinh); phú nôm Việt "Mệnh viên Ngọ tọa Kình Dương, Mã đầu đới kiếm" cho Kình Dương ở Ngọ là
+  cách uy võ, trái câu Ngọ nặng nhất (tr.50, chờ người quyết). Quét 57.258 lá: khớp 8,33%; Hỏa Tinh đồng cung ở tứ mộ
+  luôn kèm Không/Kiếp ở tam phương (204/204 lá).
 scope: menh
 when: {palace_has: kinh_duong}
 modifiers:
@@ -28,74 +40,155 @@ modifiers:
 - if: {trine_has_any: [hoa_ky]}
   effect: lower
   note_key: pattern.kinh_duong_thu_menh.gap_ky
+- if: {all: [{branch_in: [ty, ngo, mao, dau]}, {trine_has_any: [hoa_tinh]}]}
+  effect: lower
+  note_key: pattern.kinh_duong_thu_menh.gap_hoa_tinh
+- if: {trine_has_all: [thien_khoi, thien_viet]}
+  effect: raise
+  note_key: pattern.kinh_duong_thu_menh.gap_khoi_viet
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: thin
+  menh: suu
   stars:
-    thin: ['kinh_duong:D']
+    suu: ['kinh_duong:D']
+    ti: [thien_viet]
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [raise]
+  note: đắc địa ở Sửu (tuổi Quý); một mình Thiên Việt ở tam phương chưa đủ quý nhân
+- expect: true
+  menh: dau
+  stars:
+    dau: ['kinh_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: hãm địa ở Dậu (tuổi Canh)
 - expect: true
   menh: ngo
   stars:
     ngo: ['kinh_duong:H']
+    mui: ['tu_vi:V']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: [lower]
-- expect: false
-  menh: thin
-  stars:
-    mao: ['kinh_duong:H']
+  note: hãm ở Ngọ; Tử Vi ở Phụ Mẫu ngoài tam phương
 - expect: true
-  menh: thin
+  menh: suu
   stars:
-    thin: ['kinh_duong:D', hoa_tinh]
+    suu: ['kinh_duong:D', 'hoa_tinh:B']
+    ti: [thien_viet]
+    mui: ['dia_khong:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  effects: [lower, raise, raise]
+  note: Kình Hỏa đồng cung ở tứ mộ — luôn kèm Không/Kiếp ở tam phương trên lá thật
+- expect: true
+  menh: dau
+  stars:
+    dau: ['kinh_duong:H', 'hoa_tinh:B']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower, lower]
+  note: Hỏa Tinh đồng cung nhưng ở Dậu, không phải tứ mộ — thành xung phá
+- expect: true
+  menh: dau
+  stars:
+    suu: ['hoa_tinh:B']
+    dau: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [lower, lower]
+  note: Hỏa Tinh ở Quan Lộc (tam phương), Kình Dương hãm
+- expect: true
+  menh: mui
+  stars:
+    mao: ['hoa_tinh:D']
+    mui: ['kinh_duong:D']
+    than: [thien_viet]
+  tuan: [than, dau]
+  triet: [than, dau]
+  effects: [raise]
+  note: biên — Hỏa Tinh ở tam phương nhưng Kình Dương ở tứ mộ, không tính xung phá
+- expect: true
+  menh: mui
+  stars:
+    mui: ['tu_vi:V', 'kinh_duong:D']
+    hoi: [thien_khoi]
+  tuan: [ngo, mui]
+  triet: [dan, mao]
   effects: [raise, raise]
-  note: Kình Dương đồng cung Hỏa Tinh ở tứ mộ
+  note: Tử Vi đồng cung, Kình Dương ở tứ mộ
 - expect: true
-  menh: ngo
+  menh: dau
   stars:
-    ngo: ['kinh_duong:H', hoa_tinh]
+    dau: ['thien_phu:B', 'kinh_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
   effects: [lower]
-  note: Hỏa Tinh đồng cung nhưng ở Ngọ, không phải tứ mộ
+  note: Thiên Phủ đồng cung nhưng Kình Dương không ở tứ mộ
+- expect: true
+  menh: dau
+  stars:
+    mao: ['dia_kiep:H']
+    dau: ['kinh_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower, lower]
+  note: Địa Kiếp ở Thiên Di xung chiếu
+- expect: true
+  menh: ty
+  stars:
+    ty: ['kinh_duong:H']
+    suu: ['dia_kiep:H']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: [lower]
+  note: biên — Địa Kiếp ở Phụ Mẫu, ngoài tam phương
+- expect: true
+  menh: dau
+  stars:
+    dau: ['kinh_duong:H', 'hoa_ky:V@thien_dong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower, lower]
+  note: Hóa Kỵ đồng cung (tuổi Canh)
+- expect: true
+  menh: mui
+  stars:
+    mao: ['hoa_ky:V@van_khuc']
+    mui: ['kinh_duong:D']
+    than: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower, raise]
+  note: Hóa Kỵ ở Tài Bạch, Kình Dương đắc địa
 - expect: true
   menh: thin
   stars:
+    ty: [thien_khoi]
+    mao: ['hoa_ky:V@thai_am']
     thin: ['kinh_duong:D']
-    than: [tu_vi]
+    than: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
   effects: [raise, raise]
-  note: Tử Vi hội, Kình Dương ở tứ mộ
-- expect: true
-  menh: ngo
+  note: đủ Khôi Việt ở tam phương (tuổi Ất); Hóa Kỵ ở Huynh Đệ ngoài tam phương
+- expect: false
+  menh: hoi
   stars:
-    ngo: ['kinh_duong:H']
-    dan: [tu_vi]
-  effects: [lower]
-  note: Tử Vi hội nhưng Kình Dương không ở tứ mộ
-- expect: true
-  menh: ngo
+    tuat: ['kinh_duong:D']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  note: Kình Dương ở Huynh Đệ (cung giáp), không thủ Mệnh
+- expect: false
+  menh: mao
   stars:
-    ngo: ['kinh_duong:H']
-    dan: [dia_kiep]
-  effects: [lower, lower]
-  note: Địa Kiếp ở tam phương
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['kinh_duong:H']
-    mao: [dia_kiep]
-  effects: [lower]
-  note: Địa Kiếp ở Mão, ngoài tam phương Mệnh Ngọ
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['kinh_duong:H']
-    tuat: [hoa_ky]
-  effects: [lower, lower]
-  note: Hóa Kỵ ở tam phương
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['kinh_duong:H']
-    mao: [hoa_ky]
-  effects: [lower]
-  note: Hóa Kỵ ở Mão, ngoài tam phương Mệnh Ngọ
+    dan: [thien_viet]
+    mui: ['da_la:D']
+    dau: ['kinh_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: biên — Kình Dương ở Thiên Di xung chiếu, không thủ Mệnh

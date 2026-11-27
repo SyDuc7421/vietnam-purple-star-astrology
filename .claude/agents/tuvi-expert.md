@@ -143,6 +143,8 @@ Dùng để loại cấu hình test không thể có:
 - Tuần, Triệt luôn phủ đúng một cặp Tý Sửu, Dần Mão, Thìn Tỵ, Ngọ Mùi, Thân Dậu, Tuất Hợi; Triệt không bao giờ ở Tuất Hợi. Lộc Tồn bị Triệt chỉ ở tuổi Bính, Quý.
 - Vòng Tràng Sinh: Đế Vượng không bao giờ ở Dần, Thân, Tỵ, Hợi (cung có Thiên Mã không bao giờ Đế Vượng).
 - Thái Dương luôn đứng sau Thiên Cơ hai cung.
+- Kình Dương chỉ ở Tý Ngọ Mão Dậu (luôn hãm) hoặc Thìn Tuất Sửu Mùi (luôn đắc), không bao giờ ở Dần Thân Tỵ Hợi. Kình đồng cung Hỏa ở Mệnh tứ mộ thì Không hoặc Kiếp luôn ở tam phương.
+- Sao Hóa luôn đóng cùng cung sao gốc: `same_palace`, `transforms`, `hoa_of` đều gắn được Hóa với sao.
 - Thái Dương ở Mão kéo theo Tử Vi Ngọ, Thái Âm Hợi, Mùi trống, Đồng Cự hãm ở Sửu.
 
 Gặp quan hệ mới thì kiểm bằng quét rồi báo để bổ sung vào đây.

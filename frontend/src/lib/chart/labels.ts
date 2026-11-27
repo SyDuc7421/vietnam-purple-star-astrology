@@ -54,6 +54,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   khong_kiep_ky: "gặp Không, Kiếp, Hóa Kỵ", cu_mon_hoa_ky: "Cự Môn hóa Kỵ", hoa_linh_tu_mo: "Hỏa/Linh không gặp Kình Dương",
   phu_chu_tinh: "phò Tử Vi/Nhật Nguyệt", vo_chinh_dieu: "Mệnh vô chính diệu", nhat_nguyet_thu_menh: "Nhật Nguyệt thủ Mệnh",
   van_tinh_gap_sat: "Xương/Khúc bị sát vây", nhat_nguyet_tuan_triet: "Nhật/Nguyệt gặp Tuần/Triệt",
+  gap_cu_mon: "Cự Môn đồng cung", gap_long: "gặp Thanh Long/Long Đức",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

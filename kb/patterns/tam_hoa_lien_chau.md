@@ -1,6 +1,6 @@
 ---
 key: pattern.tam_hoa_lien_chau
-version: 5
+version: 6
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -13,6 +13,8 @@ book_notes:
 
 **Biểu hiện:** Ba mặt tiền, quyền, tiếng thường đi cùng nhau: có chuyên môn được công nhận, rồi có chức, rồi có thu nhập tương xứng. Hợp con đường thăng tiến trong tổ chức, nghề chuyên môn cần bằng cấp, giảng dạy, quản lý. Dạng cùng Mệnh nghiêng về tự thân: Hóa ở Tài Bạch cho tiền, ở Quan Lộc cho việc. Dạng liên châu nghiêng về gia đình: cha mẹ, anh em nâng đỡ, có nền từ nhỏ. Sách nói Hóa Khoa ở Mệnh, Hóa Quyền chiếu thì đỗ đạt danh giá (tr.49).
 
-**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc, quyền, danh vẫn đến nhưng kèm va chạm. Sách nói vừa có Khoa Quyền Lộc vừa gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La thì như ngọc có vết, trong thành có phá (tr.18); Hóa Quyền bị Kình Dương, Đà La, Địa Không, Địa Kiếp xung phá thì vì nghe lời xu nịnh mà vướng thị phi, mất chức (tr.48). Rule cũng giảm khi Hóa Quyền bị Tuần hoặc Triệt, vì sách nói sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139); điều kiện này chỉ nhận ra khi Hóa Quyền nằm trong tam phương Mệnh. Rule chưa xét Hóa Kỵ.
+**Thành cách, phá cách:** Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba: lộc, quyền, danh vẫn đến nhưng kèm va chạm. Sách nói vừa có Khoa Quyền Lộc vừa gặp Hỏa Tinh, Linh Tinh, Kình Dương, Đà La thì như ngọc có vết, trong thành có phá (tr.18); Hóa Quyền bị Kình Dương, Đà La, Địa Không, Địa Kiếp xung phá thì vì nghe lời xu nịnh mà vướng thị phi, mất chức (tr.48). Rule cũng giảm khi Hóa Quyền rơi vào cung có Tuần hoặc Triệt, vì sách nói sao chủ quyền rơi vào Không Vong thì mất uy lực (tr.139); với dạng liên châu, Hóa Quyền ở Huynh Đệ hay Phụ Mẫu cũng được xét. Hóa Kỵ không làm giảm cách này: sách cho Hóa Lộc không sợ Kình Đà, Hỏa, Kỵ xung chiếu (tr.48). Hóa Khoa gặp hung tinh thì sách nói hai đằng: một chỗ cho Khoa rơi vào giữa Kình Đà Không Kiếp thì khổ về thi cử (tr.49), chỗ khác cho Khoa ở Mệnh gặp Quyền Lộc dù gặp sát vẫn hơn người (tr.48); rule chưa xét, chờ người duyệt.
 
-**Cần lưu ý:** Nên giữ uy tín làm gốc: hỏng một mặt dễ kéo theo hai mặt kia; khi có quyền, nên giữ người góp ý thẳng bên cạnh.
+**Đọc cùng cách khác:** Khoảng 4 trên 10 lá có cách này cũng có Sát Phá Tham hoặc Cơ Nguyệt Đồng Lương ở Mệnh. Hai bộ sao này nói kiểu người (xông pha, đổi mới hay ổn định, chuyên môn), Tam Hóa Liên Châu nói mức được công nhận: Sát Phá Tham đi với Tam Hóa thường là người lập nghiệp nhanh, có quyền sớm; Cơ Nguyệt Đồng Lương đi với Tam Hóa thường lên bằng chuyên môn và uy tín trong tổ chức. Khoảng 3 trên 10 lá còn có Tuần hoặc Triệt ở Mệnh: phần tốt đến chậm hơn, thường rõ từ trung niên.
+
+**Cần lưu ý:** Nên giữ uy tín làm gốc: hỏng một mặt dễ kéo theo hai mặt kia; khi có quyền, nên giữ người góp ý thẳng bên cạnh. Với dạng liên châu, phần nâng đỡ đến từ gia đình nên giữ hòa khí với cha mẹ, anh em; tiền nong chung trong nhà nên rõ ràng.

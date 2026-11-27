@@ -2,7 +2,16 @@ id: tam_hoa_lien_chau
 name_key: pattern.tam_hoa_lien_chau
 definition: >-
   Hóa Lộc, Hóa Quyền, Hóa Khoa mỗi sao đóng một cung, nối liền về Mệnh — dạng cùng Mệnh
-  (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu). docs/decisions/007.
+  (Mệnh, Tài Bạch, Quan Lộc) hoặc dạng liên châu (Huynh Đệ, Mệnh, Phụ Mẫu); hai dạng theo thông lệ
+  (sonchu.vn, lyso.vn, docs/decisions/007). Toàn Thư không có tên cách này; ý gần nhất: Khoa Quyền Lộc hợp chiếu
+  thì giàu sang trọn vẹn (tr.49), quý cách Khoa Quyền Lộc củng (tr.142), cách thành mà gặp tứ sát là ngọc có vết
+  (tr.18). Giảm khi sát tinh nhiều (ngưỡng chung ≥ 2 ở Mệnh hoặc ≥ 3 ở tam phương; tr.18, tr.48 Hóa Quyền bị Dương Đà
+  Không Kiếp xung phá) và khi Hóa Quyền rơi vào cung có Tuần/Triệt (tr.139), xét cả Hóa Quyền ở Huynh Đệ, Phụ Mẫu của
+  dạng liên châu. Không xét Hóa Kỵ: sách cho Hóa Lộc không sợ Dương Đà Hỏa Kỵ xung chiếu (tr.48). Chưa thêm "Hóa Khoa
+  gặp hung tinh": tr.49 cho Khoa rơi vào hung thần (Kình Đà Không Kiếp) thì khổ về thi cử, nhưng tr.48 cho Khoa thủ
+  Mệnh gặp Quyền Lộc dù gặp ác sát vẫn xuất chúng — sách tự trái nhau (chờ người quyết). Quét 57.258 lá: khớp 1,47%,
+  chủ yếu tuổi Ất, Giáp, Đinh, Canh; hay đi cùng sat_pha_tham (39%), co_nguyet_dong_luong (38%),
+  tuan_triet_an_menh (31%).
 scope: menh
 when:
   any:
@@ -15,7 +24,11 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.tam_hoa_lien_chau.gap_sat
-- if: {void_on: hoa_quyen}
+- if:
+    any:
+    - void_on: hoa_quyen
+    - in_palace: {palace: huynh_de, when: {all: [{palace_has: hoa_quyen}, {void: any}]}}
+    - in_palace: {palace: phu_mau, when: {all: [{palace_has: hoa_quyen}, {void: any}]}}
   effect: lower
   note_key: pattern.tam_hoa_lien_chau.quyen_tuan_triet
 evidence: [trine]
@@ -23,52 +36,87 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: ty
+  menh: hoi
   stars:
-    ty: [hoa_khoa]
-    thin: [hoa_quyen]
-    than: [hoa_loc]
-  note: dạng cùng Mệnh — Mệnh, Quan, Tài
-- expect: true
-  menh: ty
-  stars:
-    hoi: [hoa_loc]
-    ty: [hoa_khoa]
-    suu: [hoa_quyen]
-  note: dạng liên châu — Huynh Đệ, Mệnh, Phụ Mẫu
-- expect: false
-  menh: ty
-  stars:
-    thin: [hoa_quyen, hoa_khoa]
-    than: [hoa_loc]
-  note: hai Hóa chung một cung
-- expect: false
-  menh: ty
-  stars:
-    ty: [hoa_khoa]
-    thin: [hoa_quyen]
-    ngo: [hoa_loc]
-  note: Hóa Lộc ở Thiên Di, không phải Tài Bạch
-- expect: false
-  menh: ty
-  stars:
-    ty: [hoa_loc]
-    thin: [hoa_quyen]
-- expect: true
-  menh: ty
-  stars:
-    ty: [hoa_khoa]
-    thin: [hoa_quyen]
-    than: [hoa_loc]
-  triet: [thin]
-  effects: [lower]
-  note: Hóa Quyền ở Thìn bị Triệt
-- expect: true
-  menh: ty
-  stars:
-    ty: [hoa_khoa]
-    thin: [hoa_quyen]
-    than: [hoa_loc]
-  triet: [mao]
+    mao: ['hoa_khoa:V@van_xuong']
+    mui: ['hoa_loc:B@thien_dong']
+    hoi: ['hoa_quyen:B@thien_co']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
   effects: []
-  note: Triệt ở cung khác Hóa Quyền, không giảm
+  note: dạng cùng Mệnh — Quyền ở Mệnh, Khoa ở Quan Lộc, Lộc ở Tài Bạch (tuổi Bính)
+- expect: true
+  menh: mui
+  stars:
+    ngo: ['kinh_duong:H', hoa_khoa@huu_bat]
+    mui: ['hoa_quyen:V@thai_am']
+    than: ['hoa_loc:D@tham_lang']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  effects: []
+  note: dạng liên châu — Huynh Đệ, Mệnh, Phụ Mẫu (tuổi Mậu); Kình Dương ở Huynh Đệ ngoài tam phương, không tính sát
+- expect: true
+  menh: suu
+  stars:
+    suu: ['da_la:D', 'hoa_tinh:B', 'hoa_quyen:D@pha_quan']
+    ti: ['hoa_loc:D@liem_trinh']
+    dau: ['hoa_khoa:H@vu_khuc']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  effects: [lower]
+  note: Đà La, Hỏa Tinh cùng ở Mệnh — gặp sát tinh
+- expect: true
+  menh: dan
+  stars:
+    dan: ['hoa_quyen:V@thien_dong']
+    ngo: [hoa_khoa@thien_co]
+    tuat: ['hoa_loc:V@thai_am']
+  tuan: [thin, ti]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Hóa Quyền ở Mệnh Dần bị Triệt
+- expect: true
+  menh: suu
+  stars:
+    ty: ['hoa_quyen:H@thai_am']
+    suu: ['linh_tinh:H', 'hoa_loc:D@tham_lang']
+    dan: ['dia_khong:D', 'hoa_khoa:V@huu_bat']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [lower]
+  note: dạng liên châu, Hóa Quyền ở Huynh Đệ (Tý) bị Triệt — cung ngoài tam phương vẫn tính
+- expect: true
+  menh: ti
+  stars:
+    suu: ['da_la:D', 'hoa_quyen:D@pha_quan']
+    ti: ['hoa_loc:D@liem_trinh']
+    dau: ['hoa_khoa:H@vu_khuc']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  effects: []
+  note: Tuần ở Mệnh (Hóa Lộc) nhưng Hóa Quyền ở Sửu không bị — không giảm
+- expect: false
+  menh: dan
+  stars:
+    dan: ['hoa_loc:V@thai_am', 'hoa_khoa:V@thien_co']
+    tuat: ['hoa_quyen:V@thien_dong']
+  tuan: [thin, ti]
+  triet: [dan, mao]
+  note: hai Hóa chung cung Mệnh — không đủ mỗi cung một Hóa
+- expect: false
+  menh: ngo
+  stars:
+    ty: ['hoa_quyen:H@pha_quan']
+    ngo: ['hoa_loc:M@liem_trinh']
+    tuat: ['hoa_khoa:V@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: biên — Hóa Quyền ở Thiên Di xung chiếu, không phải Tài Bạch hay Quan Lộc
+- expect: false
+  menh: ti
+  stars:
+    thin: ['hoa_quyen:B@tu_vi']
+    ti: ['hoa_loc:D@thien_luong']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: Lộc ở Mệnh, Quyền ở Huynh Đệ nhưng Khoa không ở Phụ Mẫu (tuổi Nhâm)

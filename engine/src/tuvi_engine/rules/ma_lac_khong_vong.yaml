@@ -1,7 +1,15 @@
 id: ma_lac_khong_vong
 name_key: pattern.ma_lac_khong_vong
 definition: >-
-  Thiên Mã ở Mệnh bị Tuần hoặc Triệt; có Lộc xung chiếu cũng khó dùng. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.48, tr.143.)
+  Thiên Mã ở Mệnh bị Tuần hoặc Triệt. Bần tiện cách "Mã lạc Không Vong": Thiên Mã gặp Triệt Tuần thì dù có Lộc Tồn,
+  Hóa Lộc xung chiếu cũng vô ích (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143); Mã gặp Không Vong là ngựa lạc đường
+  (tr.47), suốt đời bôn tẩu (tr.48, tr.157); phú nôm "Tuần Triệt hội Mã mệnh viên" (tr.162), "Mã ngộ Không là tính phiêu
+  bồng" (tr.119). Mã đồng cung Đà La là ngựa què, đồng cung Hình là ngựa mang xác (tr.47, tr.162), rule giảm thêm, giống
+  loc_ma_giao_tri. Không có modifier Lộc: theo tr.143, Lộc không cứu được cách này; khi Lộc đồng cung hoặc xung chiếu Mã
+  thì lá còn khớp loc_ma_giao_tri (34% lá của rule này) kèm ghi chú `ma_khong_vong` bên đó — hai rule cùng nói một ý (có
+  cơ hội đi xa kiếm tiền nhưng hay lỡ nhịp), không trái nhau. Luôn khớp kèm tuan_triet_an_menh (100%, cùng điều kiện
+  Tuần/Triệt ở Mệnh). Chưa mô hình hóa: Mã ở đất Tuyệt, Tử (tr.47, tr.162; DSL chưa đọc vòng Tràng Sinh); "Không Vong"
+  gồm cả Thiên Không theo lời chú tr.139 (rule chỉ lấy Tuần/Triệt như tr.143). Quét 57.258 lá: khớp 2,62%.
 scope: menh
 when:
   all:
@@ -11,30 +19,91 @@ modifiers:
 - if: {same_palace: {star: thien_ma, with_any: [da_la]}}
   effect: lower
   note_key: pattern.ma_lac_khong_vong.gap_da_la
+- if: {same_palace: {star: thien_ma, with_any: [thien_hinh]}}
+  effect: lower
+  note_key: pattern.ma_lac_khong_vong.gap_thien_hinh
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: dan
+  menh: ti
   stars:
-    dan: [thien_ma]
-  triet: [dan, mao]
-- expect: false
-  menh: dan
-  stars:
-    dan: [thien_ma]
+    ti: ['thien_ma:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: Mã ở Mệnh Tỵ bị Triệt
 - expect: true
-  menh: dan
+  menh: hoi
   stars:
-    dan: [thien_ma, da_la]
-  triet: [dan, mao]
+    hoi: ['thien_ma:H']
+  tuan: [tuat, hoi]
+  triet: [ngo, mui]
+  effects: []
+  note: Mã ở Mệnh Hợi bị Tuần
+- expect: true
+  menh: ti
+  stars:
+    ti: ['thien_ma:D', 'hoa_loc:D@cu_mon']
+    dau: ['loc_ton:B']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: Hóa Lộc đồng cung Mã — không tăng (tr.143), lá còn khớp loc_ma_giao_tri
+- expect: true
+  menh: than
+  stars:
+    dan: ['loc_ton:M']
+    than: ['thien_ma:H']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  effects: []
+  note: Lộc Tồn xung chiếu từ Thiên Di — không tăng (tr.143)
+- expect: true
+  menh: ti
+  stars:
+    ti: ['da_la:H', 'thien_ma:D']
+  tuan: [thin, ti]
+  triet: [than, dau]
   effects: [lower]
   note: Mã đồng cung Đà La
 - expect: true
   menh: dan
   stars:
-    dan: [thien_ma]
-    ngo: [da_la]
+    dan: ['thien_ma:D']
+    tuat: ['da_la:D']
+  tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
-  note: Đà La khác cung Mã, không thêm giảm
+  note: biên — Đà La ở tam phương, không đồng cung Mã
+- expect: true
+  menh: ti
+  stars:
+    ti: [thien_hinh, 'thien_ma:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [lower]
+  note: Mã đồng cung Thiên Hình
+- expect: true
+  menh: ti
+  stars:
+    ti: ['thien_ma:D']
+    dau: ['thien_hinh:M']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: biên — Thiên Hình ở tam phương, không đồng cung Mã
+- expect: false
+  menh: dan
+  stars:
+    dan: ['thien_ma:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: Mã ở Mệnh nhưng Mệnh không có Tuần, Triệt
+- expect: false
+  menh: ti
+  stars:
+    hoi: ['thien_ma:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  note: biên — Mệnh bị Triệt nhưng Mã ở Thiên Di xung chiếu

@@ -11,7 +11,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 6. Giáp cung cát: ta_huu_giap_menh, xuong_khuc_giap_menh, khoi_viet_giap_menh, minh_chau_xuat_hai
 - [x] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
 - [x] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
-- [ ] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
+- [x] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
 - [ ] 10. Văn tinh, tạp: linh_xuong_da_vu, van_que_van_hoa, thach_trung_an_ngoc, quan_than_khanh_hoi
 - [ ] 11. Mệnh Thân, Tuần Triệt: menh_vo_chinh_dieu, than_menh_dong_cung, tuan_triet_an_menh
 
@@ -99,3 +99,13 @@ Lỗi ban đầu:
 - tai_loc_hiep_ma (0,13%): (vừa) KB chưa nói hình dạng cố định (chỉ tuổi Quý, Mệnh Tỵ/Hợi, Hóa Lộc của Phá Quân, 96% lá có điều kiện giảm); (vừa) "Mệnh Tràng Sinh, Đế Vượng" (tr.142) không bao giờ xảy ra; dữ liệu vòng Tràng Sinh đã có (`palace.life_stage`), thiếu primitive; (vừa) 5/8 test không thể có; (nhỏ) KB dẫn tr.167 đúng là tr.162.
 - loc_phung_luong_sat (2,51%): (vừa) 2 test; (vừa) "gặp Không Kiếp" đọc tam phương (luong_trung_hoa_cai đọc đồng cung), thêm lower `khong_kiep_thu_menh` (34%, thông lệ); (vừa) luôn kèm tuan_triet_an_menh, trái chiều loc_ton_thu_menh 49%, song_loc 35%.
 - **Cần người quyết:** (1) thêm primitive vòng Tràng Sinh (`palace.life_stage`) cho Mã đất Tuyệt (tr.162), tử mã (tr.47), Lộc Tồn sinh vượng (tr.103); nếu thêm, tai_loc_hiep_ma có giảm ở hơn nửa số lá. (2) loc_ton_thu_menh và kinh_da_giap_menh tương đương logic (từ đợt 7), đang chỉ chú thích.
+
+### Đợt 9 — 4/4 revise, đã sửa
+Không rule nào sai `when`. Thay 21/31 test không thể có (sau sửa cả 51 test tìm được lá thật), thêm 6 modifier có nguồn, mở rộng 1, thu hẹp `hoa_ky_thu_menh.dac_dia` (đổi hành vi). Quét 57.258 lá.
+
+Lỗi ban đầu:
+- tam_hoa_lien_chau (1,47%): (vừa) 6/7 test không thể có; (vừa) `quyen_tuan_triet` bỏ sót Hóa Quyền ở Huynh Đệ, Phụ Mẫu, mở rộng bằng `in_palace` (31% → 35%); (nhỏ) kb-todo ghi sai "DSL không gắn Hóa với cung sao gốc"; không thêm Hóa Kỵ (tr.48: Hóa Lộc không sợ Kỵ xung); thiếu nguồn tr.18, 48, 49, 139, 142, chồng sat_pha_tham 39%, co_nguyet_dong_luong 38%.
+- hoa_ky_thu_menh (8,65%): (cao) `dac_dia` lấy cả đắc ở tứ mộ, khớp 85% lá; sách tr.49–50 chỉ nêu Tý Hợi miếu, Dần Mão Thân Dậu vượng; đổi thành `[M, V]`, còn 53%; (vừa) 8/9 test không thể có; (vừa) thêm `gap_cat` (≥ 3 Tử Phủ, Xương Khúc, Tả Hữu ở tam phương, tr.49, 36%, ngưỡng diễn giải), `gap_long` (Thanh Long/Long Đức đồng cung, 16%), `gap_cu_mon` (tr.157, 16%).
+- kinh_duong_thu_menh (8,33%): (vừa) definition một câu, không nguồn; (vừa) thêm `gap_hoa_tinh` (Kình hãm, Hỏa ở tam phương, tr.73–74, 17%), `gap_khoi_viet` (đủ Khôi Việt tam phương, 20%, chỉ khi Kình ở tứ mộ); (nhỏ) test Kình Hỏa đồng cung tứ mộ không thể có; tr.50 tự mâu thuẫn Tý vượng/hãm, engine theo hãm; Lực Sĩ có ở đúng 50% lá, chỉ ghi chú.
+- ma_lac_khong_vong (2,62%): (vừa) chồng loc_ma_giao_tri 34%, thêm KB "Đọc cùng Lộc Mã Giao Trì" (hai lớp một ý); không thêm Lộc (tr.143: Lộc không cứu); (vừa) 2/4 test không thể có; (vừa) thêm `gap_thien_hinh` (tr.47, 162, 8%); (nhỏ) luôn kèm tuan_triet_an_menh; Mã đất Tuyệt chưa mô hình hóa.
+- **Cần người quyết:** (1) tam_hoa_lien_chau "Hóa Khoa gặp hung tinh": tr.49 nói khổ thi cử, tr.48 nói Khoa gặp Quyền Lộc thì dù ác sát vẫn xuất chúng; đọc đồng cung thì giảm 34% lá. (2) kinh_duong_thu_menh: phú nôm "Mã đầu đới kiếm" (tr.50) cho Kình Ngọ là uy võ, trái "Ngọ nặng nhất"; rule đang giảm ở Ngọ, KB ghi cả hai.
