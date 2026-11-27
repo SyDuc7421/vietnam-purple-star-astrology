@@ -1,14 +1,26 @@
 id: thach_trung_an_ngoc
 name_key: pattern.thach_trung_an_ngoc
-definition: Cự Môn thủ Mệnh tại Tý hoặc Ngọ.
+definition: >-
+  Cự Môn thủ Mệnh tại Tý hoặc Ngọ. Câu phú "Cự Môn Tý Ngọ, Khoa Quyền Lộc, thạch trung ẩn ngọc" (Tử Vi Đẩu Số Toàn Thư,
+  Vũ Tài Lục dịch, tr.34), bài ca Cự Môn tr.69 (Tý Ngọ vinh hiển, tam hợp xung chiếu có Khoa Quyền Lộc thì quan cao), tên
+  cách nhắc lại ở tr.123. Theo cách an sao Cự Môn ở đây luôn vượng, xung chiếu luôn là Thiên Cơ, Tài Bạch luôn vô chính
+  diệu, Quan Lộc luôn có Thái Dương: Mệnh Tý thì Thái Dương ở Thìn vượng, Mệnh Ngọ thì Thái Dương ở Tuất hãm. Vì vậy
+  Mệnh Ngọ luôn khớp kèm nhat_nguyet_tang_huy (bần tiện cách tr.143; 393/393 lá Mệnh Ngọ, 48% lá của rule này). Hai rule
+  không mâu thuẫn mà nói hai mặt: tài thật ở Mệnh (Cự vượng), nhưng đường công danh (Quan Lộc) bị che, ngọc lộ chậm
+  hơn Mệnh Tý (diễn giải); sách tr.25 nói Thái Dương ghét Cự Môn hãm che sáng, ở đây Cự không hãm nên đọc cách này là
+  chính, tàng huy là điểm phải bù. Câu "Cự Môn Tý Ngọ hợp mệnh cục" (tr.69) chưa mô hình hóa. Tăng: từ hai trong Hóa
+  Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương (đọc "Khoa Quyền Lộc" như cách đọc "quyền lộc" ở các rule khác, diễn
+  giải; khớp 42% lá: tuổi Tân, Quý, Đinh luôn thỏa, tuổi Giáp, Ất, Mậu, Kỷ, Nhâm không bao giờ; bản cũ "có ít nhất
+  một" khớp 80%, không còn phân biệt). Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam phương (tr.34, tr.69 Cự gặp Kình Dương, Hỏa
+  Linh, Dương Đà); Hóa Kỵ đồng cung Mệnh (tr.157 câu "Cự Môn Kị tinh giai bất cát"; 12% lá, gần hết là Cự Môn hóa Kỵ tuổi Đinh,
+  lá còn khớp hoa_ky_thu_menh). Quét 57.258 lá: khớp 1,42%.
 scope: menh
 when:
   all:
   - {palace_has: cu_mon}
   - branch_in: [ty, ngo]
 modifiers:
-- if:
-    trine_has_any: [hoa_loc, hoa_quyen, hoa_khoa, loc_ton]
+- if: {count_at_least: {stars: [hoa_loc, hoa_quyen, hoa_khoa, loc_ton], min: 2, where: trine}}
   effect: raise
   note_key: pattern.thach_trung_an_ngoc.gap_cat
 - if:
@@ -17,21 +29,89 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.thach_trung_an_ngoc.gap_sat
+- if: {palace_has: hoa_ky}
+  effect: lower
+  note_key: pattern.thach_trung_an_ngoc.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: ty
   stars:
-    ty: [cu_mon]
+    ty: ['cu_mon:V', 'kinh_duong:H']
+    thin: ['thai_duong:V']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: []
+  note: Mệnh Tý, Thái Dương vượng ở Quan Lộc Thìn; Lộc Tồn ở cung giáp không tính
 - expect: true
   menh: ngo
   stars:
-    ngo: [cu_mon]
-    tuat: [hoa_loc]
+    ty: ['loc_ton:M']
+    ti: ['hoa_ky:H@tham_lang']
+    ngo: ['cu_mon:V', 'hoa_quyen:B@cu_mon']
+    tuat: ['thai_duong:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [raise]
+  note: tuổi Quý — Cự Môn hóa Quyền, Lộc Tồn ở Thiên Di; Mệnh Ngọ (Thái Dương hãm, lá còn khớp nhat_nguyet_tang_huy)
+- expect: true
+  menh: ngo
+  stars:
+    ngo: ['cu_mon:V']
+    mui: ['da_la:D']
+    tuat: ['thai_duong:H', 'hoa_loc:V@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: chỉ một Hóa Lộc ở tam phương, chưa đủ hai để tăng
+- expect: true
+  menh: ty
+  stars:
+    ty: ['cu_mon:V', 'kinh_duong:H', 'dia_kiep:H']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Kình Dương, Địa Kiếp đồng cung Mệnh (gap_sat)
+- expect: true
+  menh: ty
+  stars:
+    ty: ['cu_mon:V', 'hoa_ky:M@cu_mon']
+    thin: ['linh_tinh:D']
+    ngo: ['loc_ton:M', hoa_khoa@thien_co]
+  tuan: [thin, ti]
+  triet: [dan, mao]
+  effects: [lower, raise]
+  note: tuổi Đinh — Cự Môn hóa Kỵ (gap_ky), Lộc Tồn và Hóa Khoa ở Thiên Di (gap_cat)
+- expect: true
+  menh: ty
+  stars:
+    ty: ['cu_mon:V', 'kinh_duong:H']
+    ngo: [hoa_khoa@ta_phu]
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: []
+  note: biên — một Hóa Khoa ở tam phương, Lộc Tồn ở cung giáp không tính
 - expect: false
   menh: thin
   stars:
-    thin: [cu_mon]
+    mao: ['hoa_quyen:V@tham_lang']
+    thin: ['cu_mon:H']
+    ti: ['da_la:H']
+    than: ['dia_kiep:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Cự Môn thủ Mệnh Thìn (sai chi)
+- expect: false
+  menh: ngo
+  stars:
+    ty: ['cu_mon:V']
+    dan: ['loc_ton:M']
+    ngo: ['thien_co:M']
+    mui: ['hoa_quyen:V@pha_quan']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  note: biên — Cự Môn ở Tý xung chiếu Mệnh Ngọ, không thủ Mệnh

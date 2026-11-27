@@ -12,7 +12,7 @@ Verify bằng agent tuvi-expert (`.claude/agents/tuvi-expert.md`), chỉ báo c�
 - [x] 7. Giáp cung sát: kinh_da_giap_menh, khong_kiep_giap_menh, hoa_linh_giap_menh, hinh_tu_hiep_an
 - [x] 8. Lộc: song_loc, loc_ton_thu_menh, loc_ma_giao_tri, tai_loc_hiep_ma, loc_phung_luong_sat
 - [x] 9. Tứ Hóa, sát thủ Mệnh: tam_hoa_lien_chau, hoa_ky_thu_menh, kinh_duong_thu_menh, ma_lac_khong_vong
-- [ ] 10. Văn tinh, tạp: linh_xuong_da_vu, van_que_van_hoa, thach_trung_an_ngoc, quan_than_khanh_hoi
+- [x] 10. Văn tinh, tạp: linh_xuong_da_vu, van_que_van_hoa, thach_trung_an_ngoc, quan_than_khanh_hoi
 - [ ] 11. Mệnh Thân, Tuần Triệt: menh_vo_chinh_dieu, than_menh_dong_cung, tuan_triet_an_menh
 
 ## Kết quả
@@ -109,3 +109,17 @@ Lỗi ban đầu:
 - kinh_duong_thu_menh (8,33%): (vừa) definition một câu, không nguồn; (vừa) thêm `gap_hoa_tinh` (Kình hãm, Hỏa ở tam phương, tr.73–74, 17%), `gap_khoi_viet` (đủ Khôi Việt tam phương, 20%, chỉ khi Kình ở tứ mộ); (nhỏ) test Kình Hỏa đồng cung tứ mộ không thể có; tr.50 tự mâu thuẫn Tý vượng/hãm, engine theo hãm; Lực Sĩ có ở đúng 50% lá, chỉ ghi chú.
 - ma_lac_khong_vong (2,62%): (vừa) chồng loc_ma_giao_tri 34%, thêm KB "Đọc cùng Lộc Mã Giao Trì" (hai lớp một ý); không thêm Lộc (tr.143: Lộc không cứu); (vừa) 2/4 test không thể có; (vừa) thêm `gap_thien_hinh` (tr.47, 162, 8%); (nhỏ) luôn kèm tuan_triet_an_menh; Mã đất Tuyệt chưa mô hình hóa.
 - **Cần người quyết:** (1) tam_hoa_lien_chau "Hóa Khoa gặp hung tinh": tr.49 nói khổ thi cử, tr.48 nói Khoa gặp Quyền Lộc thì dù ác sát vẫn xuất chúng; đọc đồng cung thì giảm 34% lá. (2) kinh_duong_thu_menh: phú nôm "Mã đầu đới kiếm" (tr.50) cho Kình Ngọ là uy võ, trái "Ngọ nặng nhất"; rule đang giảm ở Ngọ, KB ghi cả hai.
+
+### Đợt 10 — 4/4 revise, đã sửa
+Thay test không thể có (6/9 test ban đầu không có lá thật), thêm 8 modifier có nguồn, thu hẹp `thach_trung_an_ngoc.gap_cat` (đổi hành vi), KB có mục "Đọc cùng" cho chồng cách. Quét 57.258 lá.
+
+Lỗi ban đầu:
+- linh_xuong_da_vu (2,23%): (vừa) câu sách duy nhất (tr.155 câu 58) nói về hạn; definition một câu, không nguồn; (vừa) 2/2 test không thể có; (vừa) KB "Vũ Khúc hãm thì nặng" sai: Vũ Khúc không bao giờ hãm. Thêm lower `xuong_ham` (tr.43, 47%), `xuong_vu_hoa_ky` (tr.72, 22%); không thêm giải cách (thông lệ khớp 91%).
+- van_que_van_hoa (1,32%, Mệnh Mùi giờ Mão, Mệnh Sửu giờ Dậu): (vừa) test Mệnh Thìn có Xương Khúc không thể có; (vừa) KB nêu tr.41–44 mà rule chưa xét. Thêm lower `xuong_khuc_hoa_ky` (21%), `gap_tuan_triet` (34%), raise `xuong_khuc_hoa_khoa` (20%), `gap_loc_ton` (25%); tuổi Tân luôn vừa tăng vừa giảm, KB giải thích.
+- thach_trung_an_ngoc (1,42%): (vừa) Mệnh Ngọ luôn kèm nhat_nguyet_tang_huy (Thái Dương Quan Lộc Tuất luôn hãm), KB thêm "Mệnh Tý và Mệnh Ngọ khác nhau thế nào"; (vừa) `gap_cat` một sao khớp 80%, thu hẹp thành ≥ 2 trong Hóa Lộc, Quyền, Khoa, Lộc Tồn (42%); (vừa) thêm lower `gap_ky` (tr.157, 12%).
+- quan_than_khanh_hoi (0,10%): (vừa) luôn kèm phu_bat_cung_chu và sat_pha_tham, ghi chú ở cả hai rule (dạng mạnh nhất của Phụ Bật Củng Chủ, tr.22), không gộp; (vừa) test "có Tả thiếu Hữu ở Mùi" không thể có; (vừa) thêm lower `gap_ky` (tr.159, 27%); (nhỏ) bộ sao khác cùng tên ở tr.159 chưa mô hình hóa.
+- phu_bat_cung_chu (ngoài đợt): thay test Mệnh Tỵ Tử Vi Tả Hữu; **còn 5/7 test không thể có, chưa sửa**.
+- **Cần người quyết:** không có việc mới.
+
+## Việc sau đợt 11
+- Đợt 0–3 verify bằng agent bản cũ, chưa kiểm test có xảy ra được trên lá thật (`feas8.py`): phu_bat_cung_chu còn 5/7 test không thể có; nên quét lại test cả 13 rule đợt 0–3.

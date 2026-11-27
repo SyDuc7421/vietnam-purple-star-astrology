@@ -1,16 +1,23 @@
 ---
 key: pattern.van_que_van_hoa
-version: 3
+version: 4
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.41 (Văn Xương chủ khoa giáp, nho nhã, trước khó sau dễ, cần Quyền Lộc), tr.42 (Văn Khúc tài hoa, ưa đi cặp Văn Xương; đơn thủ gặp sao hung chỉ khéo miệng), tr.43 (bài ca Xương Khúc: Thân Mệnh cực tốt, kỵ Dương Đà, Hỏa Linh và Không Vong; phú: Xương Khúc ở Sửu Mùi người sinh giờ Mão, Dậu được gần vua), tr.44 (Xương Khúc gặp Lộc Tồn là kỳ cách), tr.118 (nữ mệnh), tr.156 (Xương Khúc cần Thái Dương, Thái Âm mới đắc lực); phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tên cách theo thông lệ Tử Vi Việt', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.41 (Văn Xương chủ khoa giáp, trước khó sau dễ, trung niên có danh, cần Quyền Lộc; gặp Thái Dương Thái Âm thi đỗ cao), tr.42 (Văn Khúc tài hoa, ưa đi cặp Văn Xương; Văn Xương gặp Hóa Khoa đỗ sớm), tr.43 (bài ca Xương Khúc: Thân Mệnh cực tốt, kỵ Dương Đà, Hỏa Linh, bị Không Vong xung phá thì đường quan gián đoạn; phú: Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu được gần vua), tr.44 (Xương Khúc gặp Lộc Tồn là kỳ cách), tr.72, tr.160 câu 119 (Văn Xương, Văn Khúc gặp Hóa Kỵ), tr.118 (nữ mệnh), tr.156 (Xương Khúc cần Nhật Nguyệt); số liệu quét 57.258 lá; phần còn lại theo thông lệ']
 book_notes:
 - 'tr.43, tr.44, tr.118: sách nhiều lần cho nữ mệnh Xương Khúc thông minh, giàu sang nhưng đa dâm, phúc không toàn.'
 - 'tr.44: Xương Khúc thủ Mệnh người tuổi Kỷ, Tân, Nhâm hạn gặp Thìn Tuất sách dặn phòng nạn sông nước.'
+- 'tr.160: Văn Khúc gặp Hóa Kỵ, hạn xấu sách cho nam mệnh phòng yểu.'
 ---
-**Tính chất:** Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Theo cách an sao, hai sao chỉ gặp nhau ở hai cung này, với người sinh giờ Mão hoặc giờ Dậu, nên điều kiện sách nêu "Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu thì được gần vua" (tr.43) luôn được thỏa. Văn Xương chủ khoa giáp, Văn Khúc chủ tài hoa, hai sao ưa đi cặp (tr.41–42); đứng chung một cung là văn tinh hội đủ. Sách xếp đây là cách quý về đường học vấn, danh tiếng (tr.43).
+**Tính chất:** Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Theo cách an sao, hai sao chỉ gặp nhau ở hai cung này: Mệnh Mùi khi sinh giờ Mão, Mệnh Sửu khi sinh giờ Dậu. Vì vậy câu sách "Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu thì được gần vua" (tr.43) luôn đúng với cách này. Văn Xương chủ học hành, thi cử; Văn Khúc chủ tài hoa, ăn nói; hai sao ưa đi cặp (tr.41–42), ngồi chung một cung là văn tinh hội đủ. Tên Văn Quế Văn Hoa là cách gọi của thông lệ Việt.
 
-**Biểu hiện:** Người sáng dạ, ham đọc, nói viết lưu loát, có khiếu nghệ thuật hoặc ngôn ngữ, phong thái nho nhã. Hợp giáo dục, báo chí, xuất bản, luật, hành chính văn phòng, thiết kế, nghệ thuật biểu diễn, nghề cần thi cử và bằng cấp. Sách nói Văn Xương làm việc trước khó sau dễ, trung niên trở đi mới có danh (tr.41). Tiền thường đến qua chữ nghĩa, chuyên môn, ít khi từ buôn bán liều. Tính đào hoa, dễ được cảm mến (tr.43); điểm yếu là hay mơ mộng, nói hay hơn làm.
+**Biểu hiện:**
+- Con người: sáng dạ, ham đọc, nói và viết trôi chảy, phong thái nho nhã, dễ gây thiện cảm. Điểm yếu: hay mơ mộng, nói hay hơn làm, dễ mềm lòng.
+- Nghề: hợp giáo dục, nghiên cứu, báo chí, xuất bản, luật, hành chính, truyền thông, thiết kế, nghệ thuật, các nghề cần thi cử và bằng cấp. Sách nói Văn Xương làm việc trước khó sau dễ, từ trung niên mới có danh (tr.41).
+- Tiền bạc: tiền đến qua chuyên môn, chữ nghĩa, uy tín nghề nghiệp, ít khi từ buôn bán liều.
+- Tình duyên: có duyên, dễ được để ý (tính đào hoa của Xương Khúc, tr.43); nên giữ chừng mực để tránh rắc rối tình cảm.
 
-**Thành cách, phá cách:** Mệnh có từ hai, hoặc tam phương có từ ba sao trong Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh thì rule giảm cách; sách ví Xương Khúc bị Dương Đà, Hỏa Linh vây như cây tốt mà không ra trái (tr.43). Sách nói thêm, rule chưa xét: Xương Khúc cần Hóa Quyền, Hóa Lộc (tr.41), gặp Lộc Tồn là kỳ cách (tr.44), cần Thái Dương, Thái Âm mới đắc lực (tr.156); bị Không Vong xung phá thì đường công danh hay bị gián đoạn (tr.43). Chính tinh trong Mệnh (hoặc Mệnh vô chính diệu) cũng quyết định nhiều.
+**Thành cách, phá cách:** Cách tốt hơn khi Văn Xương hoặc Văn Khúc hóa Khoa (tuổi Bính, Tân): thi cử, bằng cấp, tiếng tốt đến sớm (tr.42); và khi Lộc Tồn chiếu từ tam phương, sách gọi là kỳ cách (tr.44): chữ nghĩa ra được tiền. Cách yếu đi khi Văn Xương hoặc Văn Khúc hóa Kỵ (tuổi Tân, Kỷ; tr.72, tr.160): giấy tờ, thi cử trục trặc; khi Mệnh bị Tuần hoặc Triệt (tr.43, "Không Vong" xung phá): đường học, đường công danh hay đứt đoạn; và khi sát tinh vây (tr.43): tài văn dễ thành tài cãi. Người tuổi Tân có cả Văn Khúc hóa Khoa lẫn Văn Xương hóa Kỵ ngay Mệnh: giỏi mà hay vướng giấy tờ, nên đọc cả hai ghi chú. Sách còn nói Văn Xương cần Hóa Quyền, Hóa Lộc (tr.41), gặp Thái Dương, Thái Âm thì thi đỗ cao (tr.41, tr.156); rule chưa xét hai ý này. Chính tinh trong Mệnh (khoảng 1 trên 5 lá là Mệnh vô chính diệu) cũng quyết định nhiều.
 
-**Cần lưu ý:** Nên đầu tư vào bằng cấp, chứng chỉ, sản phẩm viết hoặc tác phẩm cụ thể để tài năng có chỗ ghi nhận. Tập biến ý tưởng thành kế hoạch có hạn chót, và giữ chừng mực trong các mối quan hệ tình cảm.
+**Đọc cùng các cách khác:** Cũng do giờ sinh Mão, Dậu, Địa Không hoặc Địa Kiếp luôn đứng ở một cung giáp Mệnh, nên tài văn có lúc bị hụt hơi, mất cơ hội vào phút cuối. Nửa số lá có cách này cũng có Tả Phù, Hữu Bật giáp Mệnh (được người nâng đỡ), và khoảng 1 trên 4 lá có Hóa Kỵ thủ Mệnh (cách Hóa Kỵ thủ Mệnh hiện cùng, nói thêm về thị phi, lo nghĩ).
+
+**Cần lưu ý:** Nên đầu tư vào bằng cấp, chứng chỉ, sản phẩm viết hoặc tác phẩm cụ thể để tài năng có chỗ ghi nhận. Tập biến ý tưởng thành kế hoạch có hạn chót. Với giấy tờ quan trọng, nên soát kỹ hoặc nhờ người xem lại trước khi ký.

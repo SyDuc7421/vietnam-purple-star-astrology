@@ -1,21 +1,83 @@
 id: linh_xuong_da_vu
 name_key: pattern.linh_xuong_da_vu
-definition: Linh Tinh, Văn Xương, Đà La, Vũ Khúc hội ở tam phương tứ chính Mệnh.
+definition: >-
+  Linh Tinh, Văn Xương, Đà La, Vũ Khúc cùng có mặt ở tam phương tứ chính Mệnh. Nguồn sách duy nhất là câu phú
+  "Linh, Xương, La, Vũ hạn chí đầu hà" (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.155, câu 58), nói về hạn chứ không
+  nói về Mệnh; sách không xếp vào danh sách phú, quý, bần tiện cách (tr.142–143). Dùng cho Mệnh theo thông lệ Việt
+  (đã quyết, docs/kb-todo.md §1); "hội" đọc là tam phương tứ chính (diễn giải). Giảm thêm khi Văn Xương hãm (tr.43: Xương
+  Khúc hãm gặp hung sát thì danh nghiệp đổ, như cây có mầm không ra trái) hoặc Văn Xương, Vũ Khúc hóa Kỵ (tr.72: Văn Xương
+  gặp Hóa Kỵ thì hạn xấu; Vũ Khúc hóa Kỵ theo thông lệ). Không có giải cách: sách không nêu, thông lệ "có Lộc, Khoa thì
+  nhẹ" chưa xác minh nguồn và khớp tới 91% lá nên không thêm. Vũ Khúc không bao giờ hãm theo bảng đắc tính engine. Chưa mô
+  hình hóa: phần hạn (đại hạn, tiểu hạn đi qua bộ sao), là ý chính của câu sách. Chồng cách: khớp kèm sat_pha_tham 48%,
+  tu_phu_vu_tuong 41%. Quét 57.258 lá: khớp 2,23%.
 scope: menh
 when:
   trine_has_all: [linh_tinh, van_xuong, da_la, vu_khuc]
+modifiers:
+- if: {brightness_in: {star: van_xuong, levels: [H], where: trine}}
+  effect: lower
+  note_key: pattern.linh_xuong_da_vu.xuong_ham
+- if:
+    any:
+    - transforms: {transformation: hoa_ky, star: van_xuong, where: trine}
+    - transforms: {transformation: hoa_ky, star: vu_khuc, where: trine}
+  effect: lower
+  note_key: pattern.linh_xuong_da_vu.xuong_vu_hoa_ky
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: thin
+  menh: hoi
   stars:
-    thin: [vu_khuc, linh_tinh]
-    ty: [van_xuong]
-    tuat: [da_la]
+    mui: ['vu_khuc:M', 'da_la:D', 'linh_tinh:H', 'van_xuong:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: đủ bốn sao ở cung tam hợp Mùi, Văn Xương đắc, không Hóa Kỵ
+- expect: true
+  menh: mui
+  stars:
+    suu: ['vu_khuc:M']
+    mao: ['linh_tinh:D', 'van_xuong:H']
+    mui: ['da_la:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: Văn Xương hãm ở Mão (xuong_ham)
+- expect: true
+  menh: ty
+  stars:
+    ty: ['vu_khuc:V']
+    thin: ['linh_tinh:D', 'van_xuong:D', 'hoa_ky:D@van_xuong']
+    than: ['da_la:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  effects: [lower]
+  note: Văn Xương hóa Kỵ (tuổi Tân)
+- expect: true
+  menh: dan
+  stars:
+    dan: ['vu_khuc:V', 'hoa_ky:V@vu_khuc']
+    tuat: ['da_la:D', 'linh_tinh:H', 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Vũ Khúc hóa Kỵ ngay Mệnh (tuổi Nhâm)
 - expect: false
-  menh: thin
+  menh: than
   stars:
-    thin: [vu_khuc, linh_tinh]
-    ty: [van_xuong]
+    thin: ['linh_tinh:D', 'van_xuong:D']
+    than: ['vu_khuc:V']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  note: thiếu Đà La ở tam phương
+- expect: false
+  menh: ngo
+  stars:
+    dan: ['linh_tinh:D', 'van_xuong:H']
+    mui: ['da_la:D']
+    tuat: ['vu_khuc:M']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: biên — Đà La giáp Mệnh (Mùi), không ở tam phương

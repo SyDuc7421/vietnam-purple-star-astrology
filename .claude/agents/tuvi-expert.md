@@ -144,6 +144,9 @@ Dùng để loại cấu hình test không thể có:
 - Vòng Tràng Sinh: Đế Vượng không bao giờ ở Dần, Thân, Tỵ, Hợi (cung có Thiên Mã không bao giờ Đế Vượng).
 - Thái Dương luôn đứng sau Thiên Cơ hai cung.
 - Kình Dương chỉ ở Tý Ngọ Mão Dậu (luôn hãm) hoặc Thìn Tuất Sửu Mùi (luôn đắc), không bao giờ ở Dần Thân Tỵ Hợi. Kình đồng cung Hỏa ở Mệnh tứ mộ thì Không hoặc Kiếp luôn ở tam phương.
+- Tả Phù + Hữu Bật và Văn Xương + Văn Khúc đều luôn bằng 2 (mod 12): đối xứng qua trục Sửu–Mùi, chỉ đồng cung ở Sửu/Mùi; Tả (Xương) ở cung khác thì Hữu (Khúc) ở tam phương của nó. Xương Khúc đồng cung thì Không Kiếp ở Dần, Thân.
+- Vũ Khúc không bao giờ hãm.
+- Quân Thần Khánh Hội (Tử Vi + Tả Hữu ở Mệnh) chỉ ở Mệnh Sửu/Mùi, luôn giờ Tuất.
 - Sao Hóa luôn đóng cùng cung sao gốc: `same_palace`, `transforms`, `hoa_of` đều gắn được Hóa với sao.
 - Thái Dương ở Mão kéo theo Tử Vi Ngọ, Thái Âm Hợi, Mùi trống, Đồng Cự hãm ở Sửu.
 

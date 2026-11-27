@@ -4,7 +4,8 @@ definition: >-
   Tử Vi thủ Mệnh, Tả Phù và Hữu Bật hội ở tam phương tứ chính. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
   Sách tr.142 nêu hai dạng: Tả Hữu chiếu, xung về Mệnh có Tử Vi; và Tử Vi cùng Tả Hữu ở Mệnh (kèm Vũ
   Khúc, Thiên Tướng chiếu). Rule dùng trine_has_all nên gồm cả Tả Hữu đồng cung Mệnh, chiếu, xung;
-  dạng đồng cung đủ Tử Vi, Tả, Hữu kèm Vũ Khúc, Thiên Tướng chiếu trùng với quan_than_khanh_hoi.
+  dạng đồng cung đủ Tử Vi, Tả, Hữu (chỉ có ở Mệnh Sửu Mùi, Vũ Khúc, Thiên Tướng luôn chiếu) luôn trùng
+  quan_than_khanh_hoi (59/1.064 lá, quét 57.258 lá); giữ cả hai, đọc quan_than_khanh_hoi là dạng mạnh nhất của cách này.
   Rule không phân biệt đồng cung mạnh hơn chiếu (tr.22).
 scope: menh
 when:
@@ -32,11 +33,15 @@ tests:
   stars:
     ti: [tu_vi, ta_phu]
 - expect: true
-  menh: ti
+  menh: mui
   stars:
-    ti: [tu_vi, ta_phu, huu_bat]
+    suu: ['thien_tuong:D', 'dia_khong:H']
+    mao: ['vu_khuc:D']
+    mui: ['tu_vi:V', 'pha_quan:V', ta_phu, huu_bat]
+  tuan: [ngo, mui]
+  triet: [dan, mao]
   effects: []
-  note: Tả Hữu đồng cung Mệnh (trùng quan_than_khanh_hoi khi có Vũ Tướng chiếu)
+  note: Tả Hữu đồng cung Mệnh (chỉ có ở Sửu Mùi), lá luôn khớp kèm quan_than_khanh_hoi
 - expect: true
   menh: ti
   stars:

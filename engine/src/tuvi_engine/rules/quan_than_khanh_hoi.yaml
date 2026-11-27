@@ -1,7 +1,15 @@
 id: quan_than_khanh_hoi
 name_key: pattern.quan_than_khanh_hoi
 definition: >-
-  Tử Vi, Tả Phù, Hữu Bật cùng ở Mệnh, có Vũ Khúc, Thiên Tướng chiếu về. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Tử Vi, Tả Phù, Hữu Bật cùng ở Mệnh, có Vũ Khúc, Thiên Tướng chiếu về. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục
+  dịch, tr.142.) Theo cách an sao Tả Hữu chỉ đồng cung ở Sửu Mùi, nên cách chỉ có ở Mệnh Sửu hoặc Mùi, Tử Vi đồng cung
+  Phá Quân, và luôn sinh giờ Tuất: Địa Không luôn ở Sửu (ngay Mệnh nếu Mệnh Sửu, ở Thiên Di nếu Mệnh Mùi), Địa Kiếp ở
+  Dậu, Văn Xương Văn Khúc không bao giờ ở tam phương. Vế Vũ Khúc, Thiên Tướng luôn thỏa khi vế đầu thỏa; giữ để bám câu
+  sách. Chồng cách: luôn khớp kèm phu_bat_cung_chu (đây là dạng đồng cung, mạnh nhất của Phụ Bật Củng Chủ, tr.22) và
+  sat_pha_tham (100%); Mệnh Sửu luôn khớp kèm xuong_khuc_giap_menh. Câu phú tr.159 dùng cùng tên với nghĩa khác (Tử Vi
+  thủ Mệnh có Xương Khúc, Phủ, Tướng, Lương, Đồng trợ), chưa mô hình hóa. Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam
+  phương, Hóa Kỵ ở tam phương (tr.159: gặp Tứ Sát, Không Kiếp, Hóa Kỵ thì đảo thành người dưới lấn chủ). Quét 57.258 lá:
+  khớp 0,10% (59 lá).
 scope: menh
 when:
   all:
@@ -14,18 +22,58 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.quan_than_khanh_hoi.gap_sat
+- if: {trine_has_any: [hoa_ky]}
+  effect: lower
+  note_key: pattern.quan_than_khanh_hoi.gap_ky
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
   menh: mui
   stars:
-    mui: [tu_vi, ta_phu, huu_bat]
-    mao: [vu_khuc]
-    suu: [thien_tuong]
+    suu: ['thien_tuong:D', 'dia_khong:H']
+    mao: ['vu_khuc:D']
+    mui: ['tu_vi:V', 'pha_quan:V', ta_phu, huu_bat]
+    than: ['linh_tinh:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: []
+  note: Mệnh Mùi, Địa Không ở Thiên Di (luôn có), chưa tới ngưỡng sát
+- expect: true
+  menh: suu
+  stars:
+    suu: ['tu_vi:V', 'pha_quan:V', 'dia_khong:H', ta_phu, huu_bat]
+    mui: ['thien_tuong:D', 'da_la:D']
+    dau: ['vu_khuc:D', 'kinh_duong:H', 'dia_kiep:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: Mệnh Sửu, Địa Không thủ Mệnh, Kình Đà Kiếp ở tam phương (gap_sat)
+- expect: true
+  menh: mui
+  stars:
+    suu: ['thien_tuong:D', 'dia_khong:H']
+    mao: ['vu_khuc:D', 'hoa_ky:V@vu_khuc']
+    mui: ['tu_vi:V', ta_phu, huu_bat]
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Vũ Khúc hóa Kỵ ở Tài Bạch (tuổi Nhâm, gap_ky)
+- expect: false
+  menh: suu
+  stars:
+    suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D']
+    mui: ['thien_tuong:D', 'dia_khong:H', ta_phu, huu_bat]
+    dau: ['vu_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: biên — Tả Hữu ở Thiên Di xung chiếu, không đồng cung Mệnh (lá vẫn khớp phu_bat_cung_chu)
 - expect: false
   menh: mui
   stars:
-    mui: [tu_vi, ta_phu]
-    mao: [vu_khuc]
-    suu: [thien_tuong]
+    suu: ['dia_khong:H']
+    ngo: ['thien_tuong:V']
+    mui: [ta_phu, huu_bat]
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  note: Tả Hữu đồng cung Mệnh nhưng không có Tử Vi
