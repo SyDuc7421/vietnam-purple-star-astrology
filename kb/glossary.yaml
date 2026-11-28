@@ -891,7 +891,7 @@
 - id: tuan_triet_an_menh
   kind: pattern
   label: Tuần Triệt án Mệnh
-  aliases: [Tuần án Mệnh, Triệt án Mệnh, Tuần/Triệt án Mệnh]
+  aliases: [Tuần/Triệt án Mệnh]
   gloss: Tuần hoặc Triệt án ngữ cung Mệnh.
   forbidden_literal: []
 - id: van_que_van_hoa
