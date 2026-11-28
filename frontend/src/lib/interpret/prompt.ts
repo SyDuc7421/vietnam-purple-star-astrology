@@ -1,7 +1,9 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
+import { BRANCH_LABEL } from "@/lib/chart/labels";
+import type { Branch } from "@/lib/chart/types";
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p22";
+export const PROMPT_VERSION = "p23";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -31,6 +33,7 @@ Nguyên tắc:
 - Mỗi đoạn có heading ngắn (vài chữ) nêu chủ đề đoạn, vd "Chính tinh tại Mệnh", "Tam phương hội chiếu", "Công việc và tiền bạc". Mỗi đoạn đi trọn một ý, thường 4–8 câu.
 - Đi hết các tầng trong thứ tự xét ở trên mà lá số có dữ kiện; tầng nào có nhiều sao, nhiều cách cục thì tách thành nhiều đoạn.
 - Mỗi nhận định đi từ căn cứ tới biểu hiện: sao nào, ở đâu, đắc tính gì → tính chất đó lộ ra thế nào trong đời sống (tính cách, cách làm việc, tiền bạc, quan hệ, sức khỏe… tùy cung). Nêu tình huống cụ thể, tránh câu chung chung như "cuộc sống có nhiều thuận lợi", "cần cố gắng".
+- Địa chi: chi của mỗi cung lấy ở palace_branch, không suy từ câu phú hay kb. "Cung Thân" là cung an Thân (fact body_palace, viết "Thân cư <cung>"), khác chi Thân; khi nói chi thì viết "tại Thân", "ở chi Thân".
 - Tam phương và xung chiếu: tam phương là hai cung trong trine_palaces, xung chiếu là cung opposite; khi liệt kê sao hội chiếu, ghi đúng cung của từng sao theo fact (trine, flank, period), không gộp sao cung xung chiếu vào "tam phương", không thêm sao fact không ghi ở cung đó.
 - Phối hợp sao: nói rõ sao này làm tăng, giảm hay đổi tính chất sao kia; cùng một chính tinh mà miếu hay hãm, gặp cát hay gặp sát thì khác nhau ra sao.
 - Cách cục khớp: nêu cách thành ở đâu, mức độ (thành trọn, bị giảm vì gì, được tăng vì gì) và hệ quả cụ thể.
@@ -139,6 +142,14 @@ function compactFact(fact: Record<string, unknown>) {
   return f;
 }
 
+// Địa chi của từng cung (facts đã bỏ branch): câu phú, KB hay nhắc chi, thiếu bảng này model đoán sai (eval14)
+function palaceBranch(ctx: InterpretContext) {
+  const out: Record<string, string> = {};
+  for (const f of ctx.facts)
+    if (typeof f.palace === "string" && typeof f.branch === "string" && f.branch in BRANCH_LABEL) out[f.palace] = BRANCH_LABEL[f.branch as Branch];
+  return out;
+}
+
 export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
   const data = {
     task: sectionBrief(ctx.section, ctx),
@@ -153,6 +164,7 @@ export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
       ...(user.question && { question: user.question }),
     },
     limits: ctx.limits,
+    palace_branch: palaceBranch(ctx),
     facts: ctx.facts.map(compactFact),
     matches: ctx.matches.map((m) => ({ rule_id: m.rule_id, name_key: m.name_key, effects: m.effects, evidence: m.evidence_fact_ids })),
     kb: ctx.kb,

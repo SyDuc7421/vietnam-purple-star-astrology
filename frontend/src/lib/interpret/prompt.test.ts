@@ -76,9 +76,9 @@ const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "
 
 describe("p19", () => {
   it("p19: payload key tiếng Anh, prompt không nhắc field cũ", () => {
-    expect(PROMPT_VERSION).toBe("p22");
+    expect(PROMPT_VERSION).toBe("p23");
     const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
-    expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "facts", "matches", "kb", "verses", "glossary"]);
+    expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "palace_branch", "facts", "matches", "kb", "verses", "glossary"]);
     const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_])`).test(SYSTEM_PROMPT));
     expect(old).toEqual([]);
   });
@@ -90,6 +90,9 @@ describe("p19", () => {
     expect(SYSTEM_PROMPT).toMatch(/tam phương và xung chiếu cung hạn/);
     expect(SYSTEM_PROMPT).toMatch(/không gộp sao cung xung chiếu vào "tam phương"/);
     expect(SYSTEM_PROMPT).toMatch(/Hội chiếu cung hạn/);
+    const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, matches: [], kb: [], verses: [], glossary: [],
+      facts: [{ id: "f.menh.that_sat", palace: "menh", branch: "than" }, { id: "f.quan_loc.x", palace: "quan_loc", branch: "ty" }] } as unknown as InterpretContext;
+    expect(JSON.parse(buildUserPrompt(ctx, {})).palace_branch).toEqual({ menh: "Thân", quan_loc: "Tý" });
     expect(SYSTEM_PROMPT).toMatch(/chỉ dùng khi cách đó có trong matches/);
   });
 });
