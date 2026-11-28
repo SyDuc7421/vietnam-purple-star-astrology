@@ -168,17 +168,32 @@ describe("validateOutput", () => {
     const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.hoa_tinh", type: "star_in_palace", palace: "menh", star: "hoa_tinh", brightness: "đắc" }, { id: "x", type: "star_in_palace", star: "tham_lang", brightness: "miếu" }] };
     const fix = (t: string) => repairText(withText(t), c).paragraphs[0].text;
     expect(fix("Kình Dương và Hỏa Tinh đắc làm việc gấp.")).toBe("Hỏa Tinh đắc cùng Kình Dương làm việc gấp.");
-    expect(fix("Kình Dương, Hỏa Tinh hãm.")).toBe("Hỏa Tinh hãm cùng Kình Dương.");
+    expect(fix("Kình Dương, Hỏa Tinh đắc.")).toBe("Hỏa Tinh đắc cùng Kình Dương.");
     expect(fix("Kình Dương, Hóa Lộc và Hỏa Tinh đắc.")).toBe("Hỏa Tinh đắc cùng Kình Dương, Hóa Lộc.");
-    expect(repairText(withText("x", [{ statement: "Kình Dương, Hỏa Tinh hãm.", fact_ids: [], kb_keys: [] }]), c).paragraphs[0].claims[0].statement).toBe("Hỏa Tinh hãm cùng Kình Dương.");
+    expect(repairText(withText("x", [{ statement: "Kình Dương, Hỏa Tinh đắc.", fact_ids: [], kb_keys: [] }]), c).paragraphs[0].claims[0].statement).toBe("Hỏa Tinh đắc cùng Kình Dương.");
     expect(fix("Hỏa Tinh đắc và Kình Dương.")).toBe("Hỏa Tinh đắc và Kình Dương.");
     expect(fix("Hỏa Tinh và Tham Lang miếu.")).toBe("Hỏa Tinh và Tham Lang miếu.");
+  });
+
+  it("đổi chữ đắc tính lệch với fact", () => {
+    const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.tham_lang", type: "star_in_palace", star: "tham_lang", brightness: "M" }] };
+    const fix = (t: string) => repairText(withText(t), c).paragraphs[0].text;
+    expect(fix("Tham Lang đắc ở Mệnh.")).toBe("Tham Lang miếu ở Mệnh.");
+    expect(fix("Tham Lang miếu ở Mệnh.")).toBe("Tham Lang miếu ở Mệnh.");
+    expect(fix("Tham Lang đắc địa ở Mệnh.")).toBe("Tham Lang đắc địa ở Mệnh.");
+  });
+
+  it("bỏ kb_key không có trong kb khi claim còn căn cứ khác", () => {
+    const out = withText("Tham Lang.", [{ statement: "x", fact_ids: ["f.menh.tham_lang"], kb_keys: ["star.bia", "palace.menh"] }]);
+    expect(repairKbKeys(out, ctx).paragraphs[0].claims[0].kb_keys).toEqual(["palace.menh"]);
+    const bare = withText("Tham Lang.", [{ statement: "x", fact_ids: [], kb_keys: ["star.bia"] }]);
+    expect(repairKbKeys(bare, ctx).paragraphs[0].claims[0].kb_keys).toEqual(["star.bia"]);
   });
 
   it("sửa kb_key thiếu tiền tố khi chỉ có một key khớp", () => {
     const c = { ...ctx, kb: [...ctx.kb, { key: "pattern.sat_pha_tham", body: "x" }] };
     const out = withText("Tham Lang.", [{ statement: "x", fact_ids: [], kb_keys: ["sat_pha_tham", "palace.menh", "bia"] }]);
-    expect(repairKbKeys(out, c).paragraphs[0].claims[0].kb_keys).toEqual(["pattern.sat_pha_tham", "palace.menh", "bia"]);
+    expect(repairKbKeys(out, c).paragraphs[0].claims[0].kb_keys).toEqual(["pattern.sat_pha_tham", "palace.menh"]);
   });
 
   it("cổ thư luận: câu phú phải có trong danh sách, không trùng, có câu khớp thì phải chọn", () => {

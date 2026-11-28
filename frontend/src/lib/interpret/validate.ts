@@ -53,7 +53,7 @@ export function normalizeTerms(text: string, lexicon: LexiconTerm[]) {
   return out;
 }
 
-/** kb_key thiếu tiền tố (vd "sat_pha_tham" thay vì "pattern.sat_pha_tham"): sửa khi chỉ có đúng một key khớp. */
+/** kb_key thiếu tiền tố (vd "sat_pha_tham" thay vì "pattern.sat_pha_tham"): sửa khi chỉ có đúng một key khớp; key không có trong kb thì bỏ nếu claim còn căn cứ khác. */
 export function repairKbKeys(out: SectionOutput, ctx: InterpretContext): SectionOutput {
   const keys = new Set(ctx.kb.map((e) => e.key));
   const fix = (k: string) => {
@@ -61,7 +61,14 @@ export function repairKbKeys(out: SectionOutput, ctx: InterpretContext): Section
     const hits = [...keys].filter((x) => x.endsWith(`.${k}`) && x.split(".").length === k.split(".").length + 1);
     return hits.length === 1 ? hits[0] : k;
   };
-  return { ...out, paragraphs: out.paragraphs.map((p) => ({ ...p, claims: p.claims.map((c) => ({ ...c, kb_keys: c.kb_keys.map(fix) })) })) };
+  const facts = new Set(ctx.facts.map((f) => f.id));
+  const claim = (c: SectionOutput["paragraphs"][number]["claims"][number]) => {
+    const kb = c.kb_keys.map(fix);
+    // kb_key không có trong kb mà claim vẫn còn căn cứ khác (fact_id, kb_key đúng): bỏ trích dẫn sai thay vì bắt viết lại
+    const grounded = c.fact_ids.some((id) => facts.has(id)) || kb.some((k) => keys.has(k));
+    return { ...c, kb_keys: grounded ? kb.filter((k) => keys.has(k)) : kb };
+  };
+  return { ...out, paragraphs: out.paragraphs.map((p) => ({ ...p, claims: p.claims.map(claim) })) };
 }
 
 export function validateOutput(out: SectionOutput, ctx: InterpretContext): string[] {
@@ -192,9 +199,33 @@ function fixSharedBrightness(text: string, ctx: InterpretContext) {
   });
 }
 
+const LEVEL_WORD: Record<string, string> = { M: "miếu", V: "vượng", D: "đắc", B: "bình", H: "hãm" };
+
+// "Vũ Khúc đắc" khi fact ghi miếu: mỗi sao gốc có một đắc tính nên đổi chữ theo fact ("đắc địa", "hãm địa" giữ nguyên)
+function fixBrightnessWord(text: string, ctx: InterpretContext) {
+  const level = new Map<string, Set<string>>();
+  for (const f of ctx.facts) {
+    if (typeof f.star === "string" && typeof f.brightness === "string" && !f.flowing) {
+      const w = LEVEL_WORD[f.brightness] ?? f.brightness;
+      level.set(f.star, (level.get(f.star) ?? new Set()).add(w));
+    }
+  }
+  let out = text;
+  for (const t of ctx.lexicon) {
+    const ws = t.kind === "star" ? level.get(t.id) : undefined;
+    if (ws?.size !== 1) continue;
+    const want = [...ws][0];
+    for (const n of [t.label, ...t.aliases]) {
+      const re = new RegExp(`${B}(${escape(n)})\\s+(miếu|vượng|đắc|bình|hãm)(?!\\s+(?:địa|lưu)${E})${E}`, "gu");
+      out = out.replace(re, (m, name: string, w: string) => (w === want ? m : `${name} ${want}`));
+    }
+  }
+  return out;
+}
+
 /** Sửa tại chỗ lỗi trình bày mà model sửa lại không ổn định: đắc tính đặt sau cụm sao. */
 export function repairText(out: SectionOutput, ctx: InterpretContext): SectionOutput {
-  const fix = (t: string) => fixSharedBrightness(t, ctx);
+  const fix = (t: string) => fixBrightnessWord(fixSharedBrightness(t, ctx), ctx);
   return {
     ...out,
     paragraphs: out.paragraphs.map((p) => ({
