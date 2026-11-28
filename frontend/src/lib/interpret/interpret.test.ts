@@ -167,8 +167,10 @@ describe("validateOutput", () => {
   it("đảo đắc tính đặt sau cụm sao mà sao đầu không có đắc tính", () => {
     const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.hoa_tinh", type: "star_in_palace", palace: "menh", star: "hoa_tinh", brightness: "đắc" }, { id: "x", type: "star_in_palace", star: "tham_lang", brightness: "miếu" }] };
     const fix = (t: string) => repairText(withText(t), c).paragraphs[0].text;
-    expect(fix("Kình Dương và Hỏa Tinh đắc làm việc gấp.")).toBe("Hỏa Tinh đắc và Kình Dương làm việc gấp.");
-    expect(fix("Kình Dương, Hỏa Tinh hãm.")).toBe("Hỏa Tinh hãm, Kình Dương.");
+    expect(fix("Kình Dương và Hỏa Tinh đắc làm việc gấp.")).toBe("Hỏa Tinh đắc cùng Kình Dương làm việc gấp.");
+    expect(fix("Kình Dương, Hỏa Tinh hãm.")).toBe("Hỏa Tinh hãm cùng Kình Dương.");
+    expect(fix("Kình Dương, Hóa Lộc và Hỏa Tinh đắc.")).toBe("Hỏa Tinh đắc cùng Kình Dương, Hóa Lộc.");
+    expect(repairText(withText("x", [{ statement: "Kình Dương, Hỏa Tinh hãm.", fact_ids: [], kb_keys: [] }]), c).paragraphs[0].claims[0].statement).toBe("Hỏa Tinh hãm cùng Kình Dương.");
     expect(fix("Hỏa Tinh đắc và Kình Dương.")).toBe("Hỏa Tinh đắc và Kình Dương.");
     expect(fix("Hỏa Tinh và Tham Lang miếu.")).toBe("Hỏa Tinh và Tham Lang miếu.");
   });

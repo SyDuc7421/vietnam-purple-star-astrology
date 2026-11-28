@@ -182,11 +182,13 @@ function fixSharedBrightness(text: string, ctx: InterpretContext) {
     .sort((a, b) => b.n.length - a.n.length);
   const alt = names.map((x) => escape(x.n)).join("|");
   const byName = new Map(names.map((x) => [x.n.toLowerCase(), x.id]));
-  const re = new RegExp(`${B}(${alt})(\\s*,\\s*|\\s+và\\s+)(${alt})\\s+(miếu|vượng|đắc|bình|hãm)${E}`, "giu");
-  return text.replace(re, (m, a: string, sep: string, b: string, lv: string) => {
-    const id = byName.get(a.toLowerCase());
-    // sao lưu do flowingBrightness bắt lỗi; chỉ đảo khi sao đầu là sao gốc không có đắc tính
-    return id && !bright.has(id) ? `${b} ${lv}${sep.includes(",") ? ", " : " và "}${a}` : m;
+  const sep = "(?:\\s*,\\s*|\\s+và\\s+)";
+  const re = new RegExp(`${B}((?:${alt})(?:${sep}(?:${alt}))*)${sep}(${alt})\\s+(miếu|vượng|đắc|bình|hãm)${E}`, "giu");
+  const one = new RegExp(`${B}(?:${alt})${E}`, "giu");
+  return text.replace(re, (m, head: string, last: string, lv: string) => {
+    const ids = [...head.matchAll(one)].map((x) => byName.get(x[0].toLowerCase()));
+    // sao lưu do flowingBrightness bắt lỗi; chỉ đảo khi có sao gốc đứng trước không có đắc tính
+    return ids.some((id) => id && !bright.has(id)) ? `${last} ${lv} cùng ${head}` : m;
   });
 }
 
@@ -195,7 +197,12 @@ export function repairText(out: SectionOutput, ctx: InterpretContext): SectionOu
   const fix = (t: string) => fixSharedBrightness(t, ctx);
   return {
     ...out,
-    paragraphs: out.paragraphs.map((p) => ({ ...p, heading: p.heading && fix(p.heading), text: fix(p.text) })),
+    paragraphs: out.paragraphs.map((p) => ({
+      ...p,
+      heading: p.heading && fix(p.heading),
+      text: fix(p.text),
+      claims: p.claims.map((c) => ({ ...c, statement: fix(c.statement) })),
+    })),
     co_thu: out.co_thu?.map((n) => ({ ...n, explanation: fix(n.explanation) })),
   };
 }

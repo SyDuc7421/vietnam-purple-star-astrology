@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p20";
+export const PROMPT_VERSION = "p21";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -31,6 +31,7 @@ Nguyên tắc:
 - Mỗi đoạn có heading ngắn (vài chữ) nêu chủ đề đoạn, vd "Chính tinh tại Mệnh", "Tam phương hội chiếu", "Công việc và tiền bạc". Mỗi đoạn đi trọn một ý, thường 4–8 câu.
 - Đi hết các tầng trong thứ tự xét ở trên mà lá số có dữ kiện; tầng nào có nhiều sao, nhiều cách cục thì tách thành nhiều đoạn.
 - Mỗi nhận định đi từ căn cứ tới biểu hiện: sao nào, ở đâu, đắc tính gì → tính chất đó lộ ra thế nào trong đời sống (tính cách, cách làm việc, tiền bạc, quan hệ, sức khỏe… tùy cung). Nêu tình huống cụ thể, tránh câu chung chung như "cuộc sống có nhiều thuận lợi", "cần cố gắng".
+- Tam phương và xung chiếu: tam phương là hai cung trong trine_palaces, xung chiếu là cung opposite; khi liệt kê sao hội chiếu, ghi đúng cung của từng sao theo fact (trine, flank, period), không gộp sao cung xung chiếu vào "tam phương", không thêm sao fact không ghi ở cung đó.
 - Phối hợp sao: nói rõ sao này làm tăng, giảm hay đổi tính chất sao kia; cùng một chính tinh mà miếu hay hãm, gặp cát hay gặp sát thì khác nhau ra sao.
 - Cách cục khớp: nêu cách thành ở đâu, mức độ (thành trọn, bị giảm vì gì, được tăng vì gì) và hệ quả cụ thể.
 - Tứ Hóa: nêu đủ mọi Hóa có trong cung trọng tâm và các cung hội chiếu (facts transformation), Hóa nào nhập cung nào, trên sao nào, tác động lên chủ đề cung đó; không chỉ nói Hóa ở cung trọng tâm.
