@@ -26,7 +26,7 @@ export const PATTERN_LABEL: Record<string, string> = {
   minh_chau_xuat_hai: "Minh Châu Xuất Hải", thach_trung_an_ngoc: "Thạch Trung Ẩn Ngọc",
   phu_tuong_trieu_vien: "Phủ Tướng Triều Viên", tham_vu_dong_hanh: "Tham Vũ Đồng Hành", cu_co_mao_dau: "Cự Cơ Mão Dậu",
   ta_huu_giap_menh: "Tả Hữu Giáp Mệnh", xuong_khuc_giap_menh: "Xương Khúc Giáp Mệnh",
-  khoi_viet_giap_menh: "Khôi Việt Giáp Mệnh", kinh_da_giap_menh: "Kình Đà Giáp Mệnh",
+  khoi_viet_giap_menh: "Khôi Việt Giáp Mệnh", kinh_da_giap_menh: "Dương Đà Giáp Kỵ",
   khong_kiep_giap_menh: "Không Kiếp Giáp Mệnh", hoa_linh_giap_menh: "Hỏa Linh Giáp Mệnh",
   loc_ma_giao_tri: "Lộc Mã Giao Trì", song_loc: "Song Lộc", tam_hoa_lien_chau: "Tam Hóa Liên Châu",
   hoa_ky_thu_menh: "Hóa Kỵ thủ Mệnh", menh_vo_chinh_dieu: "Mệnh Vô Chính Diệu", than_menh_dong_cung: "Thân Mệnh Đồng Cung",
@@ -61,6 +61,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   tuoi_hop_cach: "tuổi hợp cách", sinh_ban_ngay: "sinh ban ngày", sinh_ban_dem: "sinh ban đêm",
   tuoi_tan_thin: "tuổi Tân, Mệnh Thìn", ma_dat_tuyet: "Mã ở đất Tuyệt", pha_quan_gap_tuan: "Phá Quân gặp Tuần",
   sinh_vuong_cat: "Trường Sinh/Đế Vượng, có cát tinh", tuyet_gap_sat: "ở Tuyệt, gặp sát tinh",
+  dac_tam_khong: "đắc Tam Không", tam_khong_thu_menh: "ba Không cùng ở Mệnh", giap_ham: "hai sao giáp đều hãm",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

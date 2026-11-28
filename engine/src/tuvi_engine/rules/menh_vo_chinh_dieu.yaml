@@ -10,9 +10,14 @@ definition: >-
   Kiếp ở tam phương (tr.156 câu 60 "Không lý phùng Không": Mệnh trống gặp Kiếp, Không, Tuần, Triệt thì bôn ba; "gặp"
   đọc là hội tam phương, kể cả tọa thủ). Sao "Không" đọc là Địa Không theo thông lệ Việt; danh sách sao của Toàn Thư ở
   tr.16 có Thiên Không mà không có Địa Không, rule không xét Thiên Không. Khi Địa Không, Địa Kiếp đắc địa tọa Mệnh
-  thì vừa tăng vừa giảm (lên nhanh mà không yên). Chưa mô hình hóa: Tam Không (tr.151, thông lệ Việt cho một Không thủ
-  Mệnh, hai Không chiếu là thượng cách, ngược chiều tr.156 và tr.161 "Tam Không đơn thủ, phú quý nan toàn"; chờ người
-  quyết, rule đang theo tr.156); ngũ hành Mệnh gặp Không (tr.158 câu 85, sách không nói cách tính); câu riêng cho nữ
+  thì vừa tăng vừa giảm (lên nhanh mà không yên). Tam Không (người dùng duyệt 2026-11-28, nói cả hai mặt): giữ các
+  lower theo tr.156; thêm raise dac_tam_khong theo thông lệ Việt mà sách dẫn ở tr.151 ("đắc Tam Không thượng cách là
+  một Không thủ Mệnh, hai Không củng chiếu"): trong ba Không Tuần, Triệt, Địa Không (thông lệ; sách không kể tên, rule
+  không tính Thiên Không) đúng một ở Mệnh, hai cái kia ở Tài Bạch, Quan Lộc hoặc Thiên Di; thêm lower
+  tam_khong_thu_menh khi cả ba cùng ở Mệnh (tr.151 "ba Không nhập cả vào Mệnh" thì xấu; tr.161 "Tam Không độc thủ,
+  phú quý nan toàn"; "xung phá" chưa mô hình hóa, rule không đòi). dac_tam_khong luôn đi cùng gap_khong_kiep (Địa
+  Không ở tam phương) và hay cùng gap_tuan_triet: đọc là biến động, bôn ba mà có thể làm nên việc lớn, không phải hai
+  kết luận loại trừ nhau. Quét: dac_tam_khong 589 lá (6,3% lá của rule), tam_khong_thu_menh 25 lá. Ngũ hành Mệnh gặp Không (tr.158 câu 85, sách không nói cách tính); câu riêng cho nữ
   mệnh (tr.118, tr.151, DSL không có giới tính). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
   trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm nhat_nguyet_tinh_minh 19%,
   than_menh_dong_cung 17%. Quét 57.258 lá: khớp 16,33%.
@@ -34,6 +39,46 @@ modifiers:
     - brightness_in: {star: thai_am, levels: [M, V, D], where: trine}
   effect: raise
   note_key: pattern.menh_vo_chinh_dieu.nhat_nguyet_chieu
+- if:
+    any:
+    - all:
+      - palace_has: dia_khong
+      - not: {void: any}
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: tuan}}
+        - in_palace: {palace: quan_loc, when: {void: tuan}}
+        - in_palace: {palace: thien_di, when: {void: tuan}}
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: triet}}
+        - in_palace: {palace: quan_loc, when: {void: triet}}
+        - in_palace: {palace: thien_di, when: {void: triet}}
+    - all:
+      - void: tuan
+      - not: {void: triet}
+      - not: {palace_has: dia_khong}
+      - trine_has_any: [dia_khong]
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: triet}}
+        - in_palace: {palace: quan_loc, when: {void: triet}}
+        - in_palace: {palace: thien_di, when: {void: triet}}
+    - all:
+      - void: triet
+      - not: {void: tuan}
+      - not: {palace_has: dia_khong}
+      - trine_has_any: [dia_khong]
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: tuan}}
+        - in_palace: {palace: quan_loc, when: {void: tuan}}
+        - in_palace: {palace: thien_di, when: {void: tuan}}
+  effect: raise
+  note_key: pattern.menh_vo_chinh_dieu.dac_tam_khong
+- if:
+    all:
+    - void: tuan
+    - void: triet
+    - palace_has: dia_khong
+  effect: lower
+  note_key: pattern.menh_vo_chinh_dieu.tam_khong_thu_menh
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -117,13 +162,54 @@ tests:
     tuat: ['thai_duong:H']
   tuan: [than, dau]
   triet: [ngo, mui]
-  effects: [lower, raise]
-  note: Địa Không đắc địa tọa Mệnh, vừa tăng (tr.151) vừa giảm (tr.156)
+  effects: [lower, raise, raise]
+  note: Địa Không đắc địa tọa Mệnh, vừa tăng (tr.151) vừa giảm (tr.156); Tuần ở Thân (Thiên Di), Triệt ở Ngọ (Quan Lộc) nên cũng đắc Tam Không
 - expect: true
   menh: suu
   stars:
     mui: ['dia_khong:H']
   tuan: [ty, suu]
   triet: [thin, ti]
+  effects: [lower, lower, raise]
+  note: Tuần thủ Mệnh, Triệt ở Tỵ (Quan Lộc) và Địa Không ở Mùi (Thiên Di) chiếu về, đắc Tam Không (thông lệ, tr.151) cùng hai lower tr.156
+- expect: true
+  menh: tuat
+  stars:
+    dan: ['thai_duong:V']
+    tuat: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower, raise]
+  note: Địa Không thủ Mệnh Tuất, Tuần ở Ngọ và Triệt ở Dần (hai cung tam hợp) chiếu về, đắc Tam Không
+- expect: true
+  menh: suu
+  stars:
+    mui: ['dia_khong:H']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  effects: [lower, lower, raise]
+  note: Triệt thủ Mệnh Sửu, Tuần ở Tỵ, Địa Không ở Mùi chiếu về, đắc Tam Không
+- expect: true
+  menh: mao
+  stars:
+    mao: ['dia_khong:H']
+    mui: ['dia_kiep:H']
+  tuan: [dan, mao]
+  triet: [dan, mao]
+  effects: [lower, lower, lower]
+  note: Tuần, Triệt, Địa Không cùng ở Mệnh Mão, ba Không thủ Mệnh (tr.151, tr.161)
+- expect: true
+  menh: mui
+  stars: {}
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Tuần thủ Mệnh, Triệt ở Mão (Tài Bạch) nhưng Địa Không ngoài tam phương, chưa đủ Tam Không
+- expect: true
+  menh: suu
+  stars:
+    mui: ['dia_khong:H']
+  tuan: [ty, suu]
+  triet: [ty, suu]
   effects: [lower, lower]
-  note: Tuần thủ Mệnh, Triệt ở Tỵ và Địa Không ở Mùi chiếu về (dạng Tam Không theo thông lệ); rule đang theo tr.156
+  note: Tuần và Triệt cùng ở Mệnh, chỉ Địa Không chiếu về; hai Không thủ, một Không chiếu, không phải đắc Tam Không

@@ -770,9 +770,9 @@
   forbidden_literal: []
 - id: kinh_da_giap_menh
   kind: pattern
-  label: Kình Đà Giáp Mệnh
-  aliases: []
-  gloss: 'Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao.'
+  label: Dương Đà Giáp Kỵ
+  aliases: [Dương Đà Hiệp Kỵ]
+  gloss: 'Mệnh có Hóa Kỵ, Kình Dương và Đà La giáp hai bên (cùng Lộc Tồn ở Mệnh).'
   forbidden_literal: []
 - id: kinh_duong_thu_menh
   kind: pattern

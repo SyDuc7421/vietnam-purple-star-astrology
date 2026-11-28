@@ -1,7 +1,7 @@
 id: minh_chau_xuat_hai
 name_key: pattern.minh_chau_xuat_hai
 definition: >-
-  Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu từ Tài Bạch, Quan Lộc. Sách có mục riêng: "Tam hợp minh châu sinh vượng địa": an Mệnh ở Mùi, Nhật tại Mão, Nguyệt tại Hợi chiếu gọi là cách minh châu (xuất) hải, tiền bạc danh phận đều hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.154 câu 34; bản dịch chép "minh châu hải", nghi thiếu chữ). Bổ trợ: tr.142 Thái Dương Mão, Thái Âm Hợi đều thuộc quý cách; tr.143 Nhật Nguyệt chiếu hơn chính tọa; tr.151 Mệnh trống được Nhật Nguyệt chiếu thì thông minh nhưng cơ nghiệp chưa chắc. Theo cách an sao, Thái Dương ở Mão kéo theo Tử Vi ở Ngọ, Thái Âm ở Hợi và Mùi luôn trống, nên vế Thái Âm và vế vô chính diệu là hệ quả, giữ cho dễ đọc; Thái Dương Mão luôn vượng, Thái Âm Hợi luôn miếu (đắc tính engine). "Sinh vượng địa" trong câu phú chưa rõ nghĩa, chưa mô hình hóa. Giảm: sát tinh theo ngưỡng chung; Tuần, Triệt đóng Mệnh và Địa Không, Địa Kiếp ở tam phương theo tr.156 (Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt thì bôn ba); Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142). Hai điều kiện Tuần Triệt Mệnh và Không Kiếp trùng hệt modifier của menh_vo_chinh_dieu, rule luôn khớp kèm (chồng hiệu ứng, cùng chiều). Thông lệ Việt (sách dẫn tr.151) cho Mệnh trống đắc Tam Không là thượng cách, ngược chiều với tr.156; rule đang theo tr.156, vẫn chờ người quyết sau đợt Mệnh Thân (dạng Tam Không Tuần, Triệt, Địa Không có ở 27/479 lá). menh_vo_chinh_dieu luôn khớp kèm với ghi chú tăng nhat_nguyet_chieu (Thái Dương Mão vượng, Thái Âm Hợi miếu). Chồng cách: luôn khớp kèm nhat_nguyet_tinh_minh và menh_vo_chinh_dieu; hay đi cùng xuong_khuc_giap_menh, ta_huu_giap_menh, kinh_duong_thu_menh.
+  Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu từ Tài Bạch, Quan Lộc. Sách có mục riêng: "Tam hợp minh châu sinh vượng địa": an Mệnh ở Mùi, Nhật tại Mão, Nguyệt tại Hợi chiếu gọi là cách minh châu (xuất) hải, tiền bạc danh phận đều hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.154 câu 34; bản dịch chép "minh châu hải", nghi thiếu chữ). Bổ trợ: tr.142 Thái Dương Mão, Thái Âm Hợi đều thuộc quý cách; tr.143 Nhật Nguyệt chiếu hơn chính tọa; tr.151 Mệnh trống được Nhật Nguyệt chiếu thì thông minh nhưng cơ nghiệp chưa chắc. Theo cách an sao, Thái Dương ở Mão kéo theo Tử Vi ở Ngọ, Thái Âm ở Hợi và Mùi luôn trống, nên vế Thái Âm và vế vô chính diệu là hệ quả, giữ cho dễ đọc; Thái Dương Mão luôn vượng, Thái Âm Hợi luôn miếu (đắc tính engine). "Sinh vượng địa" trong câu phú chưa rõ nghĩa, chưa mô hình hóa. Giảm: sát tinh theo ngưỡng chung; Tuần, Triệt đóng Mệnh và Địa Không, Địa Kiếp ở tam phương theo tr.156 (Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt thì bôn ba); Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142). Hai điều kiện Tuần Triệt Mệnh và Không Kiếp trùng hệt modifier của menh_vo_chinh_dieu, rule luôn khớp kèm (chồng hiệu ứng, cùng chiều). Tam Không: theo cùng cách đọc của menh_vo_chinh_dieu (người dùng duyệt 2026-11-28), thêm raise dac_tam_khong cùng điều kiện (một trong Tuần, Triệt, Địa Không ở Mệnh, hai cái kia ở Tài Bạch, Quan Lộc hoặc Thiên Di; thông lệ Việt, sách dẫn tr.151) để thẻ cách này không chỉ hiện chiều giảm; 27/479 lá. Ba Không cùng ở Mệnh chỉ có 1/479 lá và đã có hai lower Tuần Triệt, Không Kiếp, không thêm modifier riêng (đọc ở menh_vo_chinh_dieu.tam_khong_thu_menh). Khi Tuần hoặc Triệt của thế Tam Không rơi vào Mão hay Hợi thì đồng thời chắn Thái Dương hoặc Thái Âm (nhat_nguyet_tuan_triet). menh_vo_chinh_dieu luôn khớp kèm với ghi chú tăng nhat_nguyet_chieu (Thái Dương Mão vượng, Thái Âm Hợi miếu). Chồng cách: luôn khớp kèm nhat_nguyet_tinh_minh và menh_vo_chinh_dieu; hay đi cùng xuong_khuc_giap_menh, ta_huu_giap_menh, kinh_duong_thu_menh.
 scope: menh
 when:
   all:
@@ -34,6 +34,39 @@ modifiers:
     - void_on: thai_am
   effect: lower
   note_key: pattern.minh_chau_xuat_hai.nhat_nguyet_tuan_triet
+- if:
+    any:
+    - all:
+      - palace_has: dia_khong
+      - not: {void: any}
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: tuan}}
+        - in_palace: {palace: quan_loc, when: {void: tuan}}
+        - in_palace: {palace: thien_di, when: {void: tuan}}
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: triet}}
+        - in_palace: {palace: quan_loc, when: {void: triet}}
+        - in_palace: {palace: thien_di, when: {void: triet}}
+    - all:
+      - void: tuan
+      - not: {void: triet}
+      - not: {palace_has: dia_khong}
+      - trine_has_any: [dia_khong]
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: triet}}
+        - in_palace: {palace: quan_loc, when: {void: triet}}
+        - in_palace: {palace: thien_di, when: {void: triet}}
+    - all:
+      - void: triet
+      - not: {void: tuan}
+      - not: {palace_has: dia_khong}
+      - trine_has_any: [dia_khong]
+      - any:
+        - in_palace: {palace: tai_bach, when: {void: tuan}}
+        - in_palace: {palace: quan_loc, when: {void: tuan}}
+        - in_palace: {palace: thien_di, when: {void: tuan}}
+  effect: raise
+  note_key: pattern.minh_chau_xuat_hai.dac_tam_khong
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -101,6 +134,17 @@ tests:
     ty: [dia_khong]
   effects: []
   note: Địa Không ở Tý, ngoài tam phương
+- expect: true
+  menh: mui
+  stars:
+    suu: ['dia_khong:H']
+    mao: ['thai_duong:V']
+    ngo: ['kinh_duong:H']
+    hoi: ['thai_am:M']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [lower, lower, raise]
+  note: Tuần thủ Mệnh, Triệt và Địa Không ở Sửu (Thiên Di) chiếu về, đắc Tam Không (thông lệ, tr.151)
 - expect: false
   menh: mui
   stars:

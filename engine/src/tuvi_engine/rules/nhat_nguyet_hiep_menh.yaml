@@ -1,7 +1,7 @@
 id: nhat_nguyet_hiep_menh
 name_key: pattern.nhat_nguyet_hiep_menh
 definition: >-
-  Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao, thế giáp này chỉ có ở Mệnh Sửu hoặc Mùi, Mệnh luôn có Thiên Phủ hoặc Vũ Khúc, Tham Lang. "Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải; Lộc Tồn không bao giờ đóng Sửu, Mùi nên không xét). "Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải). Sát tinh theo tr.157, tr.163. Chưa xét hai sao giáp sáng hay hãm: sách không nói (đo được bằng primitive có sẵn, chờ người quyết). Chồng cách: Mệnh Vũ Khúc, Tham Lang luôn khớp thêm nhat_nguyet_hiep_tai, tham_vu_dong_hanh, sat_pha_tham.
+  Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao, thế giáp này chỉ có ở Mệnh Sửu hoặc Mùi, Mệnh luôn có Thiên Phủ hoặc Vũ Khúc, Tham Lang. "Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải; Lộc Tồn không bao giờ đóng Sửu, Mùi nên không xét). "Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải). Sát tinh theo tr.157, tr.163. Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ: giáp sáng mới nâng được Mệnh; sách tr.142, tr.155 không nói, người dùng duyệt 2026-11-28; đo bằng `in_palace` Phụ Mẫu/Huynh Đệ + `brightness_in`). Theo cách an sao hai sao giáp luôn cùng sáng hoặc cùng hãm: Mệnh Sửu có Nhật Dần, Nguyệt Tý (vượng) hoặc Nhật Tý, Nguyệt Dần (hãm); Mệnh Mùi có Nhật Ngọ miếu, Nguyệt Thân vượng hoặc Nhật Thân, Nguyệt Ngọ (hãm). Quét 57.258 lá: rule 2,80% (1.606 lá), giap_ham 798 lá (50%), gap_cat 689, gap_sat 637, gap_tuan_triet 596. Chồng cách: Mệnh Vũ Khúc, Tham Lang luôn khớp thêm nhat_nguyet_hiep_tai, tham_vu_dong_hanh, sat_pha_tham.
 scope: menh
 when:
   flank: [thai_duong, thai_am]
@@ -20,32 +20,59 @@ modifiers:
     void: any
   effect: lower
   note_key: pattern.nhat_nguyet_hiep_menh.gap_tuan_triet
+- if:
+    all:
+    - any:
+      - in_palace: {palace: phu_mau, when: {brightness_in: {star: thai_duong, levels: [H]}}}
+      - in_palace: {palace: huynh_de, when: {brightness_in: {star: thai_duong, levels: [H]}}}
+    - any:
+      - in_palace: {palace: phu_mau, when: {brightness_in: {star: thai_am, levels: [H]}}}
+      - in_palace: {palace: huynh_de, when: {brightness_in: {star: thai_am, levels: [H]}}}
+  effect: lower
+  note_key: pattern.nhat_nguyet_hiep_menh.giap_ham
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  menh: mui
+  stars:
+    ngo: ['thai_duong:M']
+    mui: ['thien_phu:M', 'kinh_duong:D']
+    than: ['thai_am:V', thien_viet]
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  effects: []
+  note: Mệnh Mùi Thiên Phủ, Thái Dương miếu ở Ngọ, Thái Âm vượng ở Thân giáp sáng; Thiên Việt ở cung giáp không tính
+- expect: true
   menh: suu
   stars:
+    ty: ['thai_duong:H', 'hoa_quyen:H@thai_duong']
     suu: ['thien_phu:M']
-    ty: ['thai_duong:H']
-    dan: ['thai_am:H']
-  effects: []
-  note: Mệnh Sửu Thiên Phủ, hai sao giáp đều hãm
+    dan: ['thai_am:H', thien_viet]
+  tuan: [than, dau]
+  triet: [thin, ti]
+  effects: [lower]
+  note: Mệnh Sửu Thiên Phủ, Thái Dương ở Tý, Thái Âm ở Dần đều hãm (giap_ham)
 - expect: true
   menh: mui
   stars:
+    mao: [thien_khoi]
+    ngo: ['thai_am:H']
     mui: ['vu_khuc:M', 'tham_lang:M']
     than: ['thai_duong:H']
-    ngo: ['thai_am:H']
-  effects: []
-  note: Mệnh Mùi Vũ Tham
+    hoi: ['hoa_quyen:B@tu_vi']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  effects: [lower]
+  note: Mệnh Mùi Vũ Tham, Thái Dương ở Thân, Thái Âm ở Ngọ đều hãm; Tuần ở cung giáp Thân, không ở Mệnh
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: ['thien_phu:M']
-    ty: ['thai_duong:H']
-    dan: ['thai_am:H']
-  tuan: [ty, suu]
+    ngo: ['thai_duong:M']
+    mui: ['thien_phu:M', 'kinh_duong:D']
+    than: ['thai_am:V', thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
   effects: [lower]
   note: Tuần đóng Mệnh
 - expect: true
@@ -67,36 +94,50 @@ tests:
   effects: []
   note: Tuần ở cung giáp, không ở Mệnh
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: ['thien_phu:M', van_xuong]
-    ty: ['thai_duong:H']
-    dan: ['thai_am:H']
+    mao: [thien_khoi]
+    ngo: ['thai_duong:M']
+    mui: ['thien_phu:M', 'van_khuc:D', 'van_xuong:D']
+    than: ['thai_am:V', 'dia_khong:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: [raise]
-  note: Văn Xương đồng cung Mệnh
+  note: Văn Xương, Văn Khúc đồng cung Mệnh; Thiên Khôi ở tam phương không tính
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: ['thien_phu:M']
-    ty: ['thai_duong:H']
-    dan: ['thai_am:H']
-    ti: [van_xuong]
+    mao: ['van_xuong:H', thien_khoi]
+    ngo: ['thai_duong:M', 'dia_kiep:H', 'hoa_tinh:M']
+    mui: ['thien_phu:M']
+    than: ['thai_am:V']
+    hoi: ['van_khuc:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
   effects: []
-  note: Văn Xương ở tam phương không tính
+  note: Văn Xương, Văn Khúc ở tam phương không tính; Địa Kiếp, Hỏa Tinh ở cung giáp ngoài tam phương
 - expect: true
-  menh: suu
+  menh: mui
   stars:
-    suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong, hoa_tinh]
-    dan: ['thai_duong:V']
-    ty: ['thai_am:V']
+    mao: ['dia_khong:H']
+    ngo: ['thai_duong:M']
+    mui: ['thien_phu:M', 'kinh_duong:D', 'dia_kiep:H']
+    than: ['thai_am:V', thien_viet]
+    hoi: ['hoa_tinh:H']
+  tuan: [dan, mao]
+  triet: [than, dau]
   effects: [lower]
-  note: Hai sát tinh thủ Mệnh
+  note: Kình Dương, Địa Kiếp thủ Mệnh (gap_sat)
 - expect: false
-  menh: suu
+  menh: ty
   stars:
-    suu: ['thien_phu:M']
-    ty: ['thai_duong:H']
-  note: Thiếu Thái Âm
+    ty: ['kinh_duong:H']
+    thin: ['dia_kiep:H']
+    ngo: ['dia_khong:H']
+    hoi: ['thai_duong:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  note: Thái Dương kề Mệnh Tý ở Hợi, bên Sửu không có Thái Âm; chỉ một sao giáp
 - expect: false
   menh: dan
   stars:

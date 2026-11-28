@@ -4,7 +4,9 @@ definition: >-
   Cự Môn và Thái Dương cùng thủ Mệnh (Dần, Thân). Sách chỉ khen Mệnh Dần; sách không nêu
   riêng trường hợp Mệnh Thân (tr.34, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch). Độ sáng Thái Dương
   hãm ở Thân lấy từ bảng đắc tính của engine, không phải từ sách. Thế Cự Nhật ở Thân chiếu
-  Mệnh Dần, sách cũng khen (tr.34), rule này không xét.
+  Mệnh Dần, sách cũng khen (tr.34), rule này không xét. Mệnh Thân không khớp kèm
+  nhat_nguyet_tang_huy (từ 2026-11-28 rule đó đòi Cự Môn không miếu vượng theo tr.26; Cự ở Thân miếu), phần Thái Dương
+  hãm đọc ở modifier nhat_ham của rule này.
 scope: menh
 when:
   palace_has_all: [cu_mon, thai_duong]

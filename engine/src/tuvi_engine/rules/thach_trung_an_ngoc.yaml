@@ -4,11 +4,11 @@ definition: >-
   Cự Môn thủ Mệnh tại Tý hoặc Ngọ. Câu phú "Cự Môn Tý Ngọ, Khoa Quyền Lộc, thạch trung ẩn ngọc" (Tử Vi Đẩu Số Toàn Thư,
   Vũ Tài Lục dịch, tr.34), bài ca Cự Môn tr.69 (Tý Ngọ vinh hiển, tam hợp xung chiếu có Khoa Quyền Lộc thì quan cao), tên
   cách nhắc lại ở tr.123. Theo cách an sao Cự Môn ở đây luôn vượng, xung chiếu luôn là Thiên Cơ, Tài Bạch luôn vô chính
-  diệu, Quan Lộc luôn có Thái Dương: Mệnh Tý thì Thái Dương ở Thìn vượng, Mệnh Ngọ thì Thái Dương ở Tuất hãm. Vì vậy
-  Mệnh Ngọ luôn khớp kèm nhat_nguyet_tang_huy (bần tiện cách tr.143; 393/393 lá Mệnh Ngọ, 48% lá của rule này). Hai rule
-  không mâu thuẫn mà nói hai mặt: tài thật ở Mệnh (Cự vượng), nhưng đường công danh (Quan Lộc) bị che, ngọc lộ chậm
-  hơn Mệnh Tý (diễn giải); sách tr.25 nói Thái Dương ghét Cự Môn hãm che sáng, ở đây Cự không hãm nên đọc cách này là
-  chính, tàng huy là điểm phải bù. Câu "Cự Môn Tý Ngọ hợp mệnh cục" (tr.69) chưa mô hình hóa. Tăng: từ hai trong Hóa
+  diệu, Quan Lộc luôn có Thái Dương: Mệnh Tý thì Thái Dương ở Thìn vượng, Mệnh Ngọ thì Thái Dương ở Tuất hãm. Mệnh Ngọ: tài
+  thật ở Mệnh (Cự vượng), nhưng đường công danh (Quan Lộc) bị che, ngọc lộ chậm hơn Mệnh Tý (diễn giải). Từ 2026-11-28
+  nhat_nguyet_tang_huy đòi Cự Môn không miếu vượng (tr.26 "gặp Cự Môn nơi hãm địa"; tr.25 Thái Dương ghét Cự Môn hãm che
+  sáng), nên Mệnh Ngọ không còn khớp kèm bần tiện cách đó (trước: 393/393 lá Mệnh Ngọ); Thái Dương tối ở Quan Lộc là
+  điểm phải bù, viết trong KB. Câu "Cự Môn Tý Ngọ hợp mệnh cục" (tr.69) chưa mô hình hóa. Tăng: từ hai trong Hóa
   Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương (đọc "Khoa Quyền Lộc" như cách đọc "quyền lộc" ở các rule khác, diễn
   giải; khớp 42% lá: tuổi Tân, Quý, Đinh luôn thỏa, tuổi Giáp, Ất, Mậu, Kỷ, Nhâm không bao giờ; bản cũ "có ít nhất
   một" khớp 80%, không còn phân biệt). Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam phương (tr.34, tr.69 Cự gặp Kình Dương, Hỏa
@@ -55,7 +55,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [raise]
-  note: tuổi Quý — Cự Môn hóa Quyền, Lộc Tồn ở Thiên Di; Mệnh Ngọ (Thái Dương hãm, lá còn khớp nhat_nguyet_tang_huy)
+  note: tuổi Quý — Cự Môn hóa Quyền, Lộc Tồn ở Thiên Di; Mệnh Ngọ (Thái Dương hãm ở Quan Lộc, Cự vượng nên không khớp nhat_nguyet_tang_huy)
 - expect: true
   menh: ngo
   stars:

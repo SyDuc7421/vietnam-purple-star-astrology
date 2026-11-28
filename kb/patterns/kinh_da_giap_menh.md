@@ -1,22 +1,24 @@
 ---
 key: pattern.kinh_da_giap_menh
-version: 5
+version: 6
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50 (Dương Đà hiệp Kỵ là bại cục: Mệnh có Hóa Kỵ lại giáp Kình giáp Đà; Kình Dương quả quyết, Đà La cương), tr.152 (câu 4: giáp Dương giáp Đà là hạ cách, lời giảng gắn điều kiện Mệnh có Hóa Kỵ), tr.162 (phú nôm: Kình Đà giáp Mệnh là xấu), tr.103 (Kình Đà giáp Mệnh hay Thân, thêm Hỏa Linh, Không Kiếp xung phá, Lộc Tồn không ở sinh vượng địa thì xấu), tr.46–47 (Lộc Tồn ở Mệnh dễ thành người giữ của, chặt chẽ; gặp cát tinh càng tốt; gặp Không Kiếp, Hỏa Tinh thì hãm); vị trí Kình, Đà, Lộc Tồn suy từ cách an sao; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50 (Dương Đà hiệp Kị là bại cục: Mệnh có Hóa Kỵ lại giáp Kình giáp Đà; Kình Dương quả quyết, Đà La cương), tr.152 (câu 4: giáp Dương giáp Đà là hạ cách, lời giảng gắn điều kiện Mệnh có Hóa Kỵ), tr.103 (Kình Đà giáp Mệnh, thêm Hỏa Linh, Không Kiếp xung phá thì xấu), tr.49 (Hóa Kỵ ở Mệnh đời nhiều điều không thuận), tr.46–47 (Lộc Tồn ở Mệnh là sao giữ của); vị trí Kình, Đà, Lộc Tồn suy từ cách an sao; phần còn lại theo thông lệ']
 book_notes:
 - 'tr.152: câu phú cho giáp Dương giáp Đà là số khất cái.'
 - 'tr.162: phú nôm cho Kình Đà giáp Mệnh là bần hàn, yểu.'
 - 'tr.103: Kình Đà giáp Mệnh hay Thân, thêm Hỏa Linh, Không Kiếp xung phá mà Lộc Tồn không đắc thì sách cho hình khắc vợ con.'
 ---
-**Tính chất:** Kình Dương ở Phụ Mẫu, Đà La ở Huynh Đệ, kẹp hai bên Mệnh. Theo cách an sao, Kình Đà luôn đứng hai bên Lộc Tồn, nên cách này có đúng khi Lộc Tồn ngồi Mệnh: mọi lá có cách này đều có Lộc Tồn thủ Mệnh và ngược lại. Hãy đọc hai cách cùng nhau: Lộc Tồn là cái lộc giữ được, Kình Đà là hai người gác cứng rắn. Lộc có thật nhưng bị bó, giữ được mà khó nở ra. Sách có câu phú coi thế giáp này là xấu (tr.152, tr.162), nhưng lời giảng ở tr.152 và tr.50 chỉ đoán nặng khi Mệnh có thêm Hóa Kỵ; khi không có Hóa Kỵ, nét chính là sự dè dặt, giữ gìn hơn là thiếu thốn.
+**Tính chất:** Mệnh có Hóa Kỵ, hai bên là Kình Dương (Phụ Mẫu) và Đà La (Huynh Đệ). Sách gọi là "Dương Đà hiệp Kỵ", một thế khó (tr.50, tr.152). Theo cách an sao, Kình Đà chỉ kẹp Mệnh khi Lộc Tồn ngồi Mệnh, nên ở đây Lộc Tồn và Hóa Kỵ luôn cùng một cung: có của, có khả năng giữ của, nhưng cái lộc ấy hay vướng (Hóa Kỵ) và bị hai sao cứng ép từ hai phía gần nhất. Khoảng 1 trên 10 lá có Lộc Tồn thủ Mệnh rơi vào thế này. Lộc Tồn thủ Mệnh mà không có Hóa Kỵ thì không phải cách này; thế giáp khi đó chỉ làm lộc chặt chẽ hơn, xem ở cách Lộc Tồn thủ Mệnh.
 
 **Biểu hiện:**
-- Con người: thận trọng, tiết kiệm, ngại rủi ro, quyết chắc rồi mới làm; dễ bị coi là khó tính, chặt chẽ.
-- Sự nghiệp: hợp việc giữ gìn, quản lý: tài chính, kế toán, thủ quỹ, kho vận, cho thuê tài sản, kinh doanh ổn định lâu năm. Thăng tiến đều mà chậm, ít bứt phá.
-- Tiền bạc: tích lũy chậm mà chắc, có của để dành. Dễ hao vì việc của cha mẹ, anh em (hai cung có sát tinh).
-- Gia đạo: áp lực đến từ hai phía gần nhất là cha mẹ và anh em: kỳ vọng, đòi hỏi, chuyện chia phần.
-- Thời vận: các vận có thêm cát tinh, Hóa Lộc thì cái giữ thành cái tích; vận có Hóa Kỵ, sát tinh thì dễ vướng chuyện tiền với người thân.
+- Con người: cẩn thận, hay lo, nghĩ kỹ rồi mới làm, nhưng dễ ôm việc vào mình và khó nói ra điều phiền lòng; người ngoài có thể thấy là khó gần hoặc cố chấp.
+- Sự nghiệp: hợp việc cần tỉ mỉ, giữ gìn, kiểm soát: kế toán, kiểm toán, pháp chế, quản lý kho, hồ sơ, kỹ thuật cần độ chính xác. Đường đi chậm, hay vướng thủ tục, giấy tờ, phải gỡ nhiều hơn người khác mới tới đích.
+- Tiền bạc: có tiền, biết giữ, nhưng hay mắc ở chuyện chia phần, nợ nần, giấy tờ; dễ hao vì việc của cha mẹ, anh em.
+- Gia đạo: áp lực lớn nhất đến từ cha mẹ và anh em (hai cung có Kình Đà): kỳ vọng, đòi hỏi, hiểu lầm chuyện tiền.
+- Thời vận: các vận có thêm Hóa Lộc, cát tinh thì gỡ được nút; vận gặp thêm Hóa Kỵ, sát tinh thì dễ vướng tranh chấp, nên giữ hơn là mở rộng.
 
-**Khi nào mạnh, yếu:** Rule giảm khi Mệnh có Hóa Kỵ (thế Dương Đà giáp Kỵ, sách gọi là bại cục, tr.50; khoảng một phần mười lá có cách này) hoặc tam phương có từ hai sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp (tr.103; khoảng bốn phần mười lá). Theo thông lệ, Lộc Tồn gặp thêm Hóa Lộc và cát tinh như Tử Vi, Thiên Phủ, Tả Phù, Hữu Bật thì thế giáp thành thế canh giữ tài sản; phần này xem ở cách Lộc Tồn thủ Mệnh, Song Lộc. Sách còn xét Lộc Tồn có ở sinh vượng địa không và cả thế giáp cung Thân; rule chưa xét.
+**Khi nào mạnh, yếu:** Rule giảm thêm khi tam phương có từ hai sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp (tr.103; khoảng một phần ba lá có cách này). Theo thông lệ, Hóa Kỵ miếu vượng, có Hóa Quyền hay nhiều cát tinh hội về thì cái vướng nhẹ đi; phần này xem ở cách Hóa Kỵ thủ Mệnh. Sách còn xét thế giáp ở cung Thân và Lộc Tồn có ở sinh vượng địa không; rule chưa xét.
 
-**Cần lưu ý:** Chi tiêu chặt là thế mạnh, nhưng nên dành phần cho việc học và các mối quan hệ, tránh khắt khe với người gần. Chuyện tiền bạc với cha mẹ, anh em nên rõ ràng từ đầu, có giấy tờ; cẩn trọng khi bảo lãnh hay cho vay trong nhà.
+**Đọc cùng các cách khác:** Lá có cách này luôn có cả Lộc Tồn thủ Mệnh và Hóa Kỵ thủ Mệnh (trong đó có ghi chú giảm "Kình Đà giáp Mệnh"). Đó là cùng một dữ kiện nhìn từ ba phía, không cộng dồn thành ba cái xấu: Lộc Tồn nói phần có của, Hóa Kỵ nói phần vướng, cách này nói cái vướng bị kẹp chặt nên khó xoay.
+
+**Cần lưu ý:** Nên làm chắc từng bước, ghi chép rõ ràng; chuyện tiền với cha mẹ, anh em nên có giấy tờ từ đầu; xem kỹ hợp đồng trước khi ký, cẩn trọng khi bảo lãnh hay cho vay. Tìm một người có kinh nghiệm để hỏi ý khi bế tắc sẽ đỡ hơn tự gỡ một mình.

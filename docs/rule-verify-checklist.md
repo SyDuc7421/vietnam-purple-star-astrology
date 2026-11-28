@@ -163,3 +163,12 @@ Thêm `year_stem_in`, `birth_hour_in`, `life_stage_in` vào DSL. 14 modifier m�
 - sat_pha_tham: lower `pha_quan_gap_tuan` (Phá Quân thủ Mệnh bị Tuần; bị Triệt thì không giảm, tr.57, 5,6%).
 - Không thêm: nguyet_sinh_thuong_hai tuổi Bính Đinh (trùng 100% `gap_quyen_loc`); kinh_da_giap_menh Lộc Tồn sinh vượng (tr.103 đọc hai cách, rule sắp thu hẹp); "tuổi Tí" tr.32 (cần chi năm); "hợp mệnh cục" thach_trung_an_ngoc.
 - Còn: kinh_da_giap_menh test 5 không thể có (sửa khi thu hẹp); chính tả "Tràng Sinh" → "Trường Sinh" (glossary) còn ở vài definition.
+
+## Áp các quyết định (2026-11-28)
+Theo khuyến nghị (người dùng duyệt "làm theo recommend"):
+- menh_vo_chinh_dieu: giữ lower tr.156; thêm raise `dac_tam_khong` (Tuần, Triệt, Địa Không: một ở Mệnh, hai ở Tài/Quan/Di; thông lệ Việt dẫn tr.151; 589 lá) và lower `tam_khong_thu_menh` (ba Không cùng ở Mệnh, tr.151, 161; 25 lá). minh_chau_xuat_hai thêm `dac_tam_khong` (27 lá). KB nói cả hai mặt.
+- kinh_da_giap_menh thu hẹp thành "Dương Đà Giáp Kỵ" (bắt buộc Hóa Kỵ ở Mệnh, tr.50, 152): 8,33% → 0,85%. Hết trùng 100% với loc_ton_thu_menh; thế Kình Đà kẹp Lộc Tồn chỉ viết trong KB Lộc Tồn ("lộc bị bó", diễn giải). Bỏ modifier `gap_ky`. Còn trùng: hoa_ky_thu_menh.kinh_da_giap cùng điều kiện, KB ghi "một dữ kiện".
+- nhat_nguyet_tang_huy đòi Cự Môn không miếu/vượng (tr.26): 2,87% → 1,68%, chỉ còn Mệnh Thìn, Tỵ; hết chồng trái chiều với thach_trung_an_ngoc (Mệnh Ngọ) và cu_nhat (Mệnh Thân).
+- nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai: thêm lower `giap_ham` (hai sao giáp đều hãm, thông lệ; 50%, 38%). Hai sao giáp luôn cùng sáng hoặc cùng hãm.
+- Chính tả Trường Sinh trong rule, KB.
+- Giữ nguyên: hinh_tu_hiep_an theo tr.142; Kình Ngọ giữ giảm (KB ghi hai cách đọc); không thêm Hóa Khoa gặp hung tinh (tr.48); nhat_nguyet_tinh_minh giữ phạm vi; Tuần/Triệt Điền Trạch giữ; không gộp bộ ba Nhật Nguyệt; không thêm rule Cự Cơ Sửu Mùi; ma_dat_tuyet của tai_loc_hiep_ma (57%) giữ.

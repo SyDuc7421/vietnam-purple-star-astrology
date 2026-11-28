@@ -1,15 +1,26 @@
 id: kinh_da_giap_menh
 name_key: pattern.kinh_da_giap_menh
 definition: >-
-  Kình Dương, Đà La giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao Kình Dương luôn ở cung sau Lộc Tồn, Đà La ở cung trước, nên cách này khớp đúng khi Lộc Tồn thủ Mệnh (Kình ở Phụ Mẫu, Đà ở Huynh Đệ; Mệnh chỉ ở Tý, Dần, Mão, Tỵ, Ngọ, Thân, Dậu, Hợi) và luôn khớp kèm loc_ton_thu_menh. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.50 "Dương Đà hiệp Kị vi bại cục" (Mệnh có Hóa Kỵ lại giáp Kình Đà); tr.152 câu 4 phú cho giáp Dương giáp Đà là hạ cách, lời giảng gắn thêm điều kiện Mệnh có Hóa Kỵ; tr.162 phú nôm cho Kình Đà giáp Mệnh là xấu không kèm điều kiện; tr.103 Kình Đà giáp Mệnh hay Thân, thêm Hỏa Linh, Không Kiếp xung phá, Lộc Tồn không ở sinh vượng địa thì xấu. Rule giữ cách giáp làm điều kiện chính (theo tr.162, tr.152 câu phú) và giảm khi có Hóa Kỵ đồng cung Mệnh (tr.50) hoặc từ hai sao Hỏa Linh, Không Kiếp ở tam phương (tr.103; ngưỡng hai sao và "xung phá" = tam phương tứ chính là diễn giải). Chưa mô hình hóa: giáp Thân (tr.103), điều kiện Lộc Tồn sinh vượng (tr.103, không rõ là độ sáng hay vòng Tràng Sinh). Chồng cách: luôn kèm loc_ton_thu_menh (cùng chiều giữ của, khác giọng); gap_hoa_linh_khong_kiep trùng ý với hai modifier sát tinh của loc_ton_thu_menh; hay kèm song_loc, tuan_triet_an_menh, hoa_ky_thu_menh (khi có Hóa Kỵ).
+  Dương Đà giáp Kỵ: Mệnh có Hóa Kỵ, Kình Dương và Đà La giáp hai bên (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.50
+  "Dương Đà hiệp Kị vi bại cục", lời giảng: Mệnh có Hóa Kỵ lại giáp Kình giáp Đà; tr.152 câu 4 phú cho giáp Dương giáp
+  Đà là hạ cách, lời giảng gắn điều kiện Mệnh có Hóa Kỵ). Người dùng duyệt 2026-11-28 thu hẹp từ "Kình Đà giáp Mệnh"
+  (chỉ đòi thế giáp) thành Dương Đà giáp Kỵ, giữ id. Lý do: theo cách an sao Kình Dương luôn ở cung sau Lộc Tồn, Đà La
+  cung trước, nên thế giáp đơn thuần trùng hệt Lộc Tồn thủ Mệnh (100%) và biến mọi lá Lộc Tồn thủ Mệnh thành có thêm một
+  hạ cách; lời giảng tr.50, tr.152 chỉ đoán nặng khi có Hóa Kỵ. Câu phú nôm tr.162 (Kình Đà giáp Mệnh là xấu, không kèm
+  điều kiện) và ý tr.152 "lộc bị bó" đọc ở KB loc_ton_thu_menh, không thành cách riêng. Hóa Kỵ ở Mệnh nên Lộc Tồn luôn
+  đồng cung Hóa Kỵ (Mệnh chỉ ở Tý, Dần, Mão, Tỵ, Ngọ, Thân, Dậu, Hợi). Giảm thêm khi từ hai sao Hỏa Tinh, Linh Tinh,
+  Địa Không, Địa Kiếp ở tam phương (tr.103 Kình Đà hiệp Mệnh lại bị Hỏa Linh, Không Kiếp xung phá; ngưỡng hai sao và
+  "xung phá" = tam phương tứ chính là diễn giải). Modifier gap_ky cũ bỏ vì nay là điều kiện chính. Chưa mô hình hóa:
+  giáp Thân (tr.103), Lộc Tồn sinh vượng địa (tr.103, không rõ độ sáng hay vòng Trường Sinh), câu tr.152 kể thêm Liêm
+  Trinh, Hỏa Linh giáp Kỵ. Chồng cách: luôn khớp kèm loc_ton_thu_menh và hoa_ky_thu_menh, trong đó hoa_ky_thu_menh luôn
+  có modifier kinh_da_giap (cùng điều kiện, cùng chiều giảm): đọc là một dữ kiện, không cộng dồn. Quét 57.258 lá: khớp 0,85% (487 lá; trước khi thu hẹp
+  8,33%, 4.772 lá); gap_hoa_linh_khong_kiep 168 lá (34%).
 scope: menh
 when:
-  flank: [kinh_duong, da_la]
+  all:
+  - flank: [kinh_duong, da_la]
+  - palace_has: hoa_ky
 modifiers:
-- if:
-    palace_has: hoa_ky
-  effect: lower
-  note_key: pattern.kinh_da_giap_menh.gap_ky
 - if:
     count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
   effect: lower
@@ -18,68 +29,61 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
-  menh: ngo
+  menh: ty
   stars:
-    ngo: ['loc_ton:M']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
+    ty: ['loc_ton:M', 'hoa_ky:M@tham_lang']
+    suu: ['kinh_duong:D']
+    hoi: ['da_la:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: []
-  note: tuổi Đinh/Kỷ, Lộc Tồn Ngọ, Kình Mùi, Đà Tỵ
+  note: tuổi Quý, Lộc Tồn và Hóa Kỵ (của Tham Lang) cùng ở Mệnh Tý, Kình Sửu, Đà Hợi giáp hai bên (tr.50)
 - expect: true
   menh: ty
   stars:
-    ty: ['pha_quan:M', 'loc_ton:M']
+    ty: ['loc_ton:M', 'hoa_tinh:H', 'hoa_ky:M@tham_lang']
     suu: ['kinh_duong:D']
+    than: ['dia_khong:D']
     hoi: ['da_la:H']
-  effects: []
-  note: tuổi Quý, Lộc Tồn Tý, Kình Sửu, Đà Hợi
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['loc_ton:M', 'hoa_ky:H']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
   effects: [lower]
-  note: Dương Đà giáp Kỵ (tr.50)
+  note: thêm Hỏa Tinh ở Mệnh và Địa Không ở Thân (tam hợp), hai sao Hỏa Linh, Không Kiếp (tr.103)
 - expect: true
-  menh: ngo
-  stars:
-    ngo: ['loc_ton:M']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
-    tuat: ['hoa_ky:D']
-  effects: []
-  note: Hóa Kỵ ở tam phương, không đồng cung Mệnh thì không tính
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['loc_ton:M']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
-    dan: ['hoa_tinh:M']
-    tuat: ['dia_khong:H']
-  effects: [lower]
-  note: Hỏa Tinh, Địa Không ở tam phương (tr.103)
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['loc_ton:M']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
-    dan: ['hoa_tinh:M']
-  effects: []
-  note: mới một sao Hỏa Linh, Không Kiếp
-- expect: false
-  menh: mui
-  stars:
-    ngo: ['loc_ton:M']
-    mui: ['kinh_duong:D']
-    ti: ['da_la:H']
-  note: Kình tọa Mệnh Mùi, Đà cách một cung; sai cung
-- expect: false
   menh: than
   stars:
+    ty: ['dia_khong:H']
+    mui: ['da_la:D']
+    than: ['loc_ton:B', 'hoa_ky:V@thien_dong']
+    dau: ['kinh_duong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: tuổi Canh, Mệnh Thân có Lộc Tồn và Hóa Kỵ (của Thiên Đồng); mới một sao Địa Không ở tam phương, chưa giảm
+- expect: false
+  menh: ngo
+  stars:
+    ti: ['da_la:H']
     ngo: ['loc_ton:M']
     mui: ['kinh_duong:D']
-    ti: ['da_la:H']
-  note: Mệnh Thân chỉ có Kình bên Mùi, bên Dậu trống; thiếu một vế
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  note: Lộc Tồn thủ Mệnh, Kình Đà giáp nhưng Mệnh không có Hóa Kỵ; thế giáp đơn thuần đọc ở loc_ton_thu_menh
+- expect: false
+  menh: hoi
+  stars:
+    ty: ['kinh_duong:H']
+    mao: ['hoa_ky:V@vu_khuc']
+    tuat: ['da_la:D']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: Kình Đà giáp Mệnh Hợi, Hóa Kỵ ở Mão (tam hợp), không ở Mệnh
+- expect: false
+  menh: ty
+  stars:
+    ty: ['kinh_duong:H', 'hoa_ky:M@vu_khuc']
+    hoi: ['loc_ton:D']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  note: Hóa Kỵ ở Mệnh Tý nhưng Kình Dương tọa Mệnh, Lộc Tồn ở Hợi; không có thế giáp

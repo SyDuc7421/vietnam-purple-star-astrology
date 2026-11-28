@@ -1,6 +1,6 @@
 ---
 key: pattern.thach_trung_an_ngoc
-version: 5
+version: 6
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.34 (Cự Môn vượng ở Tý Ngọ; Cự Môn Tý Ngọ gặp Khoa Quyền Lộc là ngọc ẩn trong đá, hưởng phúc lớn; tính chất ám, thị phi), tr.69 (bài ca Cự Môn: Tý Ngọ vinh hiển, tam hợp xung chiếu có Khoa Quyền Lộc thì quan cao; gặp Kình Dương, Hỏa Linh thì bất tường), tr.123 (tên cách), tr.143 (Nhật Nguyệt tàng huy), tr.25 (Thái Dương ghét Cự Môn hãm che sáng), tr.157 (Cự Môn gặp Hóa Kỵ không tốt); số liệu quét 57.258 lá; cách đọc Mệnh Tý, Mệnh Ngọ là diễn giải']
 book_notes:
@@ -15,7 +15,7 @@ book_notes:
 - Tiền bạc: Tài Bạch không có chính tinh nên tiền không đến đều theo một nguồn cố định; tiền đến chậm nhưng chắc, nhờ uy tín nghề nghiệp tích lũy hơn là may mắn.
 - Quan hệ: dễ trước nồng sau nhạt nếu nói thẳng quá mức; lời nói là điểm mạnh và cũng là chỗ dễ vấp.
 
-**Mệnh Tý và Mệnh Ngọ khác nhau thế nào:** Mệnh Tý có Thái Dương ở Thìn sáng (vượng) chiếu từ Quan Lộc: công việc được nhìn thấy, có người trên nâng, ngọc dễ lộ hơn. Mệnh Ngọ có Thái Dương ở Tuất tối (hãm) ở Quan Lộc, nên lá số Mệnh Ngọ luôn hiện thêm cách Nhật Nguyệt Tàng Huy, sách xếp bần tiện cách (tr.143). Hai cách không phủ định nhau: tài thật vẫn ở Mệnh (Cự Môn vượng), nhưng đường công danh hay bị che, làm nhiều mà ít được ghi nhận, ngọc lộ chậm hơn. Sách nói Thái Dương ghét Cự Môn hãm che sáng (tr.25); ở đây Cự Môn không hãm, nên đọc Thạch Trung Ẩn Ngọc là chính, còn Tàng Huy là chỗ phải bù bằng chuyên môn vững và kết quả cụ thể (diễn giải). Gặp ghi chú gặp Khoa Quyền Lộc thì phần bù này nhẹ đi nhiều.
+**Mệnh Tý và Mệnh Ngọ khác nhau thế nào:** Mệnh Tý có Thái Dương ở Thìn sáng (vượng) chiếu từ Quan Lộc: công việc được nhìn thấy, có người trên nâng, ngọc dễ lộ hơn. Mệnh Ngọ có Thái Dương ở Tuất tối (hãm) ở Quan Lộc: tài thật vẫn ở Mệnh (Cự Môn vượng), nhưng đường công danh hay bị che, làm nhiều mà ít được ghi nhận, ngọc lộ chậm hơn. Lá Mệnh Ngọ không hiện cách Nhật Nguyệt Tàng Huy (bần tiện cách, tr.143): sách nói Thái Dương gặp Cự Môn "nơi hãm địa" mới nghèo hèn (tr.26) và Thái Dương ghét Cự Môn hãm che sáng (tr.25), còn ở đây Cự Môn vượng. Phần Thái Dương tối ở Quan Lộc là chỗ phải bù bằng chuyên môn vững và kết quả cụ thể (diễn giải), không phải một cách xấu riêng. Gặp ghi chú gặp Khoa Quyền Lộc thì phần bù này nhẹ đi nhiều.
 
 **Thành cách, phá cách:** Cách tăng khi tam phương có từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn (khoảng 4 trên 10 lá; người tuổi Tân, Quý, Đinh luôn có). Cách giảm khi Mệnh có từ hai, hoặc tam phương có từ ba sao trong Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh: ngọc khó lộ, thị phi nhiều hơn danh (tr.69); và khi Hóa Kỵ ngay Mệnh, thường là Cự Môn hóa Kỵ ở người tuổi Đinh: thêm lo nghĩ, khẩu thiệt (tr.157). Người tuổi Đinh vì vậy vừa được tăng vừa bị giảm: có danh có lộc, nhưng phải giữ lời.
 
