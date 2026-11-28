@@ -37,7 +37,8 @@ export async function complete(cfg: LlmConfig, messages: Message[], schema: obje
       ...(cfg.temperature !== undefined && { temperature: cfg.temperature }),
       text: { format: { type: "json_schema", name, schema, strict: true } },
     }),
-    signal: AbortSignal.timeout(180_000), // bài luận dài, không giới hạn số đoạn
+    // Bài luận dài, không giới hạn số đoạn; 180 giây từng hết giờ ở lá dài khi API chậm (eval6, eval18)
+    signal: AbortSignal.timeout(Number(process.env.OPENAI_TIMEOUT_MS) || 300_000),
   });
   const body = (await res.json().catch(() => null)) as ResponsesBody | null;
   if (!res.ok || !body) throw new LlmError(`OpenAI ${res.status}: ${body?.error?.message ?? "không đọc được phản hồi"}`);
