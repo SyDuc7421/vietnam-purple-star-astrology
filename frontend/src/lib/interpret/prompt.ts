@@ -23,7 +23,7 @@ Nguyên tắc:
 - Mốc tuổi và năm chỉ được nằm trong khoảng hạn đã cho.
 - Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); muốn nói "theo dữ kiện" thì viết "trên lá số", "theo lá số"; đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
 - Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
-- Đắc tính chỉ ghi cho sao có brightness trong facts, đặt ngay sau tên sao đó ("Tang Môn hãm cùng Phục Binh", không viết "Phục Binh, Tang Môn hãm" khi Phục Binh không có đắc tính).
+- Đắc tính chỉ ghi cho sao có brightness trong facts, đặt ngay sau tên sao đó ("Tang Môn hãm cùng Phục Binh", không viết "Phục Binh, Tang Môn hãm" hay "Phục Binh và Tang Môn hãm" khi Phục Binh không có đắc tính). Tứ Hóa không có đắc tính (không viết "Hóa Quyền hãm"). Không viết câu kiểu "sao X không có đắc tính".
 - Sao lưu (fact flowing, id đuôi .flowing) không có đắc tính: viết "Đà La lưu", "Lưu Kình Dương", không viết "Đà La đắc lưu", "Kình Dương lưu hãm", kể cả khi sao gốc cùng tên ở cùng cung có đắc tính. Muốn nói cả hai thì tách: "Đà La gốc đắc, thêm Đà La lưu".
 - summary_one_line: một câu tóm tắt.
 

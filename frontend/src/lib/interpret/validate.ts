@@ -139,7 +139,8 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
-    for (const id of sharedBrightness(text, ctx, bright)) errors.push(`${at}: đắc tính đặt sau cụm sao nhưng ${label(ctx, id)} không có đắc tính, hãy đặt đắc tính ngay sau sao có nó`);
+    for (const [phrase, a, b, lv] of sharedBrightness(text, ctx, bright))
+      errors.push(`${at}: "${phrase}" đọc như ${a} cũng ${lv}; viết lại thành "${b} ${lv} cùng ${a}" (không thêm câu giải thích về đắc tính)`);
     for (const id of flowingBrightness(text, ctx)) errors.push(`${at}: gán đắc tính cho sao lưu ${label(ctx, id)}, sao lưu không có miếu, vượng, đắc, bình, hãm`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
@@ -183,14 +184,14 @@ function sharedBrightness(text: string, ctx: InterpretContext, bright: Set<strin
     .sort((a, b) => b.n.length - a.n.length);
   const alt = names.map((x) => escape(x.n)).join("|");
   const byName = new Map(names.map((x) => [x.n.toLowerCase(), x.id]));
-  const re = new RegExp(`${B}(${alt})\\s*(?:,|và)\\s*(?:${alt})\\s+(?:miếu|vượng|đắc|bình|hãm)${E}`, "giu");
-  const out = new Set<string>();
+  const re = new RegExp(`${B}(${alt})\\s*(?:,|và)\\s*(${alt})\\s+(miếu|vượng|đắc|bình|hãm)${E}`, "giu");
+  const out = new Map<string, [string, string, string, string]>();
   for (const m of text.matchAll(re)) {
     const id = byName.get(m[1].toLowerCase());
     // sao lưu do flowingBrightness lo; chỉ xét sao gốc không có đắc tính
-    if (id && !bright.has(id)) out.add(id);
+    if (id && !bright.has(id)) out.set(m[0], [m[0], m[1], m[2], m[3]]);
   }
-  return out;
+  return [...out.values()];
 }
 
 function flowingBrightness(text: string, ctx: InterpretContext) {
