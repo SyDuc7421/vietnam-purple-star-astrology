@@ -140,6 +140,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
+    for (const e of wrongHost(text, ctx)) errors.push(`${at}: ${e}`);
     for (const id of flowingBrightness(text, ctx)) errors.push(`${at}: gán đắc tính cho sao lưu ${label(ctx, id)}, sao lưu không có miếu, vượng, đắc, bình, hãm`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
@@ -197,6 +198,31 @@ function fixSharedBrightness(text: string, ctx: InterpretContext) {
     // sao lưu do flowingBrightness bắt lỗi; chỉ đảo khi có sao gốc đứng trước không có đắc tính
     return ids.some((id) => id && !bright.has(id)) ? `${last} ${lv} cùng ${head}` : m;
   });
+}
+
+// "Hóa Lộc năm nay nhập … trên Thiên Cơ" khi Hóa Lộc (gốc lẫn của năm) không nằm trên Thiên Cơ (eval16)
+const HOA: Record<string, string> = { Lộc: "hoa_loc", Quyền: "hoa_quyen", Khoa: "hoa_khoa", Kỵ: "hoa_ky", Kị: "hoa_ky" };
+function wrongHost(text: string, ctx: InterpretContext) {
+  const hosts = new Map<string, { natal: Set<string>; yearly: Set<string> }>();
+  for (const f of ctx.facts) {
+    if ((f.type !== "transformation" && f.type !== "yearly_transformation") || typeof f.host_star !== "string") continue;
+    const h = hosts.get(f.transformation as string) ?? { natal: new Set(), yearly: new Set() };
+    (f.type === "transformation" ? h.natal : h.yearly).add(f.host_star);
+    hosts.set(f.transformation as string, h);
+  }
+  const stars = ctx.lexicon.filter((t) => t.kind === "star");
+  const alt = stars.flatMap((t) => [t.label, ...t.aliases]).sort((a, b) => b.length - a.length).map(escape).join("|");
+  const re = new RegExp(`${B}(?:Lưu\\s+)?H(?:óa|oá)\\s+(Lộc|Quyền|Khoa|Kỵ|Kị)${E}([^.;:,]{0,40}?)${B}trên\\s+(${alt})${E}`, "gu");
+  const out: string[] = [];
+  for (const m of text.matchAll(re)) {
+    const tr = HOA[m[1]];
+    const h = hosts.get(tr);
+    const star = stars.find((t) => [t.label, ...t.aliases].includes(m[3]))?.id;
+    if (!h || !star || h.natal.has(star) || h.yearly.has(star)) continue;
+    const right = [...h.natal, ...h.yearly].map((id) => label(ctx, id)).join(" hoặc ");
+    out.push(`"${m[0]}": Hóa ${m[1]} không nằm trên ${m[3]}; trên lá số Hóa ${m[1]} ở trên ${right}`);
+  }
+  return out;
 }
 
 const LEVEL_WORD: Record<string, string> = { M: "miếu", V: "vượng", D: "đắc", B: "bình", H: "hãm" };

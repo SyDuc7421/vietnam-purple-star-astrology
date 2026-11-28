@@ -175,6 +175,12 @@ describe("validateOutput", () => {
     expect(fix("Hỏa Tinh và Tham Lang miếu.")).toBe("Hỏa Tinh và Tham Lang miếu.");
   });
 
+  it("Hóa nằm sai sao", () => {
+    // ctx: Hóa Lộc gốc trên Liêm Trinh
+    expect(validateOutput(withText("Hóa Lộc năm nay nhập Mệnh trên Tham Lang."), ctx).join()).toMatch(/Hóa Lộc không nằm trên Tham Lang; trên lá số Hóa Lộc ở trên Liêm Trinh/);
+    expect(validateOutput(withText("Hóa Lộc nhập Quan Lộc trên Liêm Trinh."), ctx).join()).not.toMatch(/không nằm trên/);
+  });
+
   it("đổi chữ đắc tính lệch với fact", () => {
     const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.tham_lang", type: "star_in_palace", star: "tham_lang", brightness: "M" }] };
     const fix = (t: string) => repairText(withText(t), c).paragraphs[0].text;
