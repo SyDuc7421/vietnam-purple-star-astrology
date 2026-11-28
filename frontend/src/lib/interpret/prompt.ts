@@ -1,7 +1,7 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p19";
+export const PROMPT_VERSION = "p20";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 

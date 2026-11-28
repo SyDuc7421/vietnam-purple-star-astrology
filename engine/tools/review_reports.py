@@ -20,7 +20,7 @@ RUBRIC = """Bạn là người thẩm định bài luận giải Tử Vi do mộ
 mốc năm trong bài lấy từ đây), facts (dữ kiện lá số do engine tính, là sự thật; id sao là mã, tên hiển thị tra ở glossary:
 vd quan_phu là "Quan Phù", quan_phu_bs là "Quan Phủ"), matches (cách cục đã khớp), kb (đoạn tri thức được cấp cho người viết),
 glossary (id → label), và bài luận (paragraphs, co_thu, summary).
-Quy ước đọc: sao không có trường brightness thì bài không được gán đắc tính cho nó; câu liệt kê nhiều sao mà đắc tính đứng ngay sau
+Quy ước đọc: brightness là mã M miếu, V vượng, D đắc, B bình, H hãm (bài viết bằng chữ, vd D viết "đắc" là đúng). Sao không có trường brightness thì bài không được gán đắc tính cho nó; câu liệt kê nhiều sao mà đắc tính đứng ngay sau
 một sao thì chỉ thuộc sao đó. Fact kiểu period có palace là cung gốc hạn rơi vào, trine_palaces/opposite là cung gốc hội chiếu; yearly_transformation là
 Tứ Hóa của năm xem; monthly là tháng âm lịch rơi vào cung nào; decade là bản đồ 12 chặng theo tuổi.
 Phạm vi theo section: monthly mỗi tháng chỉ cần sao tại cung tháng, sao lưu, Tứ Hóa (không đòi tam phương, giáp cung từng tháng);

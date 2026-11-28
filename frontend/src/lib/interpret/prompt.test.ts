@@ -76,10 +76,17 @@ const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "
 
 describe("p19", () => {
   it("p19: payload key tiếng Anh, prompt không nhắc field cũ", () => {
-    expect(PROMPT_VERSION).toBe("p19");
+    expect(PROMPT_VERSION).toBe("p20");
     const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
     expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "facts", "matches", "kb", "verses", "glossary"]);
     const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_])`).test(SYSTEM_PROMPT));
     expect(old).toEqual([]);
+  });
+
+  it("p20: cấm đắc tính cho sao lưu, Tứ Hóa; overview đủ bốn Hóa; topic luận tam phương cung hạn", () => {
+    expect(SYSTEM_PROMPT).toMatch(/Sao lưu \(fact flowing/);
+    expect(SYSTEM_PROMPT).toMatch(/Tứ Hóa không có đắc tính/);
+    expect(SYSTEM_PROMPT).toMatch(/nêu đủ bốn Hóa/);
+    expect(SYSTEM_PROMPT).toMatch(/tam phương và xung chiếu cung hạn/);
   });
 });
