@@ -1,7 +1,7 @@
 id: sinh_bat_phung_thoi
 name_key: pattern.sinh_bat_phung_thoi
 definition: >-
-  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). Trên lá thật Liêm Trinh ở Tỵ, Hợi luôn đồng cung Tham Lang và Liêm Tham chỉ đồng cung ở hai chi này, nên vế chi của modifier luôn thỏa. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
+  Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). Trên lá thật Liêm Tham chỉ đồng cung ở Tỵ, Hợi (Liêm Trinh ở Tỵ, Hợi luôn có Tham Lang), nên modifier chỉ cần xét Tham Lang đồng cung, không cần vế chi (quét lá thật: 218/218 lá). (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
 scope: menh
 when:
   all:
@@ -19,9 +19,7 @@ modifiers:
   effect: lower
   note_key: pattern.sinh_bat_phung_thoi.gap_sat
 - if:
-    all:
-    - palace_has: tham_lang
-    - branch_in: [ti, hoi]
+    palace_has: tham_lang
   effect: raise
   note_key: pattern.sinh_bat_phung_thoi.liem_tham_ty_hoi
 status: draft

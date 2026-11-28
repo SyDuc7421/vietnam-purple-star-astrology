@@ -1,12 +1,10 @@
 id: cu_co_mao_dau
 name_key: pattern.cu_co_mao_dau
 definition: >-
-  Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34, tr.144). Ở Dậu sách cho có tài quan nhưng không bền (tr.34), nên modifier dau hạ cách; tr.148 bài bần tiện có tiêu đề "Thân Dậu" nhưng câu viết "Thân cung Cơ Cự vi phá cách" (nghi chép sai), chỉ dùng làm nguồn phụ. Sửu, Mùi sách xếp hạ cách (tr.34) nên rule không khớp. Trên lá engine Cự Cơ chỉ đồng cung ở Mão, Dậu (quét lá thật), nên thế Sửu Mùi không xảy ra và điều kiện chi luôn thỏa khi hai sao đồng cung. Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương), không phải câu sách; chồng với dau khi cả hai đúng (không dedupe). Modifier cu_mon_hoa_ky dựa tr.157 (Cự Môn gặp Hóa Kỵ không cát), chỉ tính Hóa Kỵ của chính Cự Môn đồng cung. Chưa mô hình hóa: can năm sinh Ất, Tân, Kỷ, Bính ở Mão (tr.34, tr.144), cần Hóa Quyền (tr.24).
+  Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34, tr.144). Ở Dậu sách cho có tài quan nhưng không bền (tr.34), nên modifier dau hạ cách; tr.148 bài bần tiện có tiêu đề "Thân Dậu" nhưng câu viết "Thân cung Cơ Cự vi phá cách" (nghi chép sai), chỉ dùng làm nguồn phụ. Trên lá engine Cự Cơ chỉ đồng cung ở Mão, Dậu (quét lá thật: 816/816 lá), nên rule không cần vế chi; tên cách vẫn giữ Mão Dậu. Câu "Cự Cơ Sửu Mùi vi hạ cách" (tr.34) vì vậy không thể là đồng cung; có thể sách nói thế hội chiếu (Mệnh Sửu, Mùi có Cự Môn cùng Thiên Đồng hoặc Thiên Cơ thủ, sao kia ở tam hợp, cả hai đều hãm), chưa xác minh với bản gốc nên chưa mô hình hóa. Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương), không phải câu sách; chồng với dau khi cả hai đúng (không dedupe). Modifier cu_mon_hoa_ky dựa tr.157 (Cự Môn gặp Hóa Kỵ không cát), chỉ tính Hóa Kỵ của chính Cự Môn đồng cung. Chưa mô hình hóa: can năm sinh Ất, Tân, Kỷ, Bính ở Mão (tr.34, tr.144), cần Hóa Quyền (tr.24).
 scope: menh
 when:
-  all:
-  - palace_has_all: [cu_mon, thien_co]
-  - branch_in: [mao, dau]
+  palace_has_all: [cu_mon, thien_co]
 modifiers:
 - if:
     branch_in: [dau]
@@ -51,7 +49,7 @@ tests:
     ti: ['thien_co:B']
   tuan: [ngo, mui]
   triet: [thin, ti]
-  note: Cự Môn ở Sửu/Mùi, Cơ ở tam hợp; Cự Cơ chỉ đồng cung ở Mão Dậu nên thế Sửu Mùi hạ cách (tr.34) không có trên lá thật
+  note: Cự Môn ở Sửu/Mùi, Cơ ở tam hợp; Cự Cơ chỉ đồng cung ở Mão Dậu nên câu Sửu Mùi hạ cách (tr.34) không thể là đồng cung; thế hội chiếu này chưa mô hình hóa
 - expect: false
   menh: suu
   stars:

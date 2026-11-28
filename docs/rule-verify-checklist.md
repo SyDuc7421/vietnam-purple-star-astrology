@@ -146,3 +146,10 @@ Lỗi rule phát hiện (chưa sửa, xét ở đợt sau):
 - (vừa/nhỏ) cu_co_mao_dau: `branch_in [mao, dau]` luôn thỏa; "Cự Cơ Sửu Mùi hạ cách" (tr.34) không bao giờ xảy ra đồng cung, có thể sách nói thế chiếu (chưa xác minh).
 - (nhỏ) sinh_bat_phung_thoi.liem_tham_ty_hoi: vế chi luôn thỏa.
 - (nhỏ) nguyet_lang_thien_mon.gap_kinh_da thực tế chỉ do Đà La (29/536 lá).
+
+Đã sửa (đổi hành vi, cùng ngày):
+- sat_pha_tham: `when` đọc là Mệnh có một trong ba sao thủ (thông lệ; vế tam phương giữ, luôn thỏa), tỉ lệ khớp không đổi 24,91%. `gap_tuan_triet` 56,7% → 19,8% (Tuần/Triệt ở Mệnh, sao thủ là Thất Sát hoặc Tham Lang, diễn giải; tr.32 Tham gặp Không Vong lại đoan chính). `gap_loc` 57,5% → 18,0% (Lộc Tồn/Hóa Lộc đồng cung Mệnh; tr.38, 40). `gap_sat` còn 35%, chưa xét.
+- co_nguyet_dong_luong.khong_kiep_ky 75,9% → 29,4%: tam phương ≥ 2 trong Không, Kiếp, Hóa Kỵ (tr.24, đọc là cụm sao hội, diễn giải).
+- cu_co_mao_dau: bỏ vế `branch_in` luôn thỏa. sinh_bat_phung_thoi.liem_tham_ty_hoi: bỏ vế chi luôn thỏa.
+- nguyet_lang_thien_mon: `gap_kinh_da` đổi thành `da_la_dong_cung` (tr.31; Kình Dương không bao giờ ở Hợi; Kình ở tam phương 177/536 lá, không tính vì sách nói đồng cung).
+- **Cần người quyết:** thêm rule riêng "Cự Cơ Sửu Mùi hạ cách" (tr.34) theo cách đọc thế hội chiếu (Mệnh Sửu/Mùi có Cự Đồng hãm thủ, Cơ ở tam hợp, hoặc Cơ hãm thủ, Cự ở tam hợp; 2,68% lá), chưa xác minh với bản gốc.

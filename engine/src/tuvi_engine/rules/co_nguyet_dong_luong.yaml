@@ -1,7 +1,7 @@
 id: co_nguyet_dong_luong
 name_key: pattern.co_nguyet_dong_luong
 definition: >-
-  Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.24; tr.37 và tr.154 nói thêm về vị trí Dần, Thân, rule chưa xét vị trí). Trên lá thật, khi đủ bốn sao thì chúng luôn ở Mệnh, Tài, Quan, không sao nào ở xung chiếu (quét lá thật). Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng cho ba sao này (xét ở tam phương). Modifier gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương, gồm cả Hỏa Linh Kình Đà) là quy ước chung của project, không phải câu trong sách; khi Không Kiếp đủ ngưỡng thì hai modifier cùng hạ cách (chồng hiệu ứng, không dedupe). Chưa mô hình hóa: yêu cầu cát tinh trợ lực (tr.24), Thái Dương đắc địa kèm Khoa Quyền Lộc (tr.65) để nâng cách.
+  Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.24; tr.37 và tr.154 nói thêm về vị trí Dần, Thân, rule chưa xét vị trí). Trên lá thật, khi đủ bốn sao thì chúng luôn ở Mệnh, Tài, Quan, không sao nào ở xung chiếu (quét lá thật). Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng khong_kiep_ky: tam phương có từ hai trong ba sao này (diễn giải: đọc "Kiếp Không Hóa Kỵ" là cụm sao hội lại; chỉ một sao trong tam phương thì khớp 76% lá của cách, không còn phân biệt; ngưỡng hai khớp 29%, chỉ xét đồng cung Mệnh khớp 27% nhưng bỏ sót Không Kiếp cùng chiếu từ Tài, Quan). Modifier gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương, gồm cả Hỏa Linh Kình Đà) là quy ước chung của project, không phải câu trong sách; khi Không Kiếp đủ ngưỡng thì hai modifier cùng hạ cách (chồng hiệu ứng, không dedupe). Chưa mô hình hóa: yêu cầu cát tinh trợ lực (tr.24), Thái Dương đắc địa kèm Khoa Quyền Lộc (tr.65) để nâng cách.
 scope: menh
 when:
   trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]
@@ -13,7 +13,7 @@ modifiers:
   effect: lower
   note_key: pattern.co_nguyet_dong_luong.gap_sat
 - if:
-    trine_has_any: [dia_khong, dia_kiep, hoa_ky]
+    count_at_least: {stars: [dia_khong, dia_kiep, hoa_ky], min: 2, where: trine}
   effect: lower
   note_key: pattern.co_nguyet_dong_luong.khong_kiep_ky
 evidence: [trine]
@@ -76,21 +76,25 @@ tests:
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
-  menh: dan
+  menh: ngo
   stars:
-    dan: [thien_co, thai_am]
-    tuat: [thien_dong]
-    ngo: [thien_luong, dia_khong]
-  effects: [lower]
-  note: Địa Không hội tam phương, tr.24 hạ cách (khong_kiep_ky)
+    dan: ['dia_khong:D']
+    ngo: ['thien_dong:H', 'thai_am:H']
+    tuat: ['thien_co:B', 'thien_luong:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: chỉ Địa Không ở tam phương, chưa đủ hai trong Không Kiếp Kỵ
 - expect: true
-  menh: dan
+  menh: ty
   stars:
-    dan: ['thien_co', thai_am, 'hoa_ky@thien_co']
-    tuat: [thien_dong]
-    ngo: [thien_luong]
+    ty: ['thien_dong:V', 'thai_am:V', 'hoa_ky:M@thien_dong']
+    thin: ['thien_co:B', 'thien_luong:M']
+    than: ['dia_khong:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
   effects: [lower]
-  note: Hóa Kỵ hội Mệnh, tr.24 hạ cách
+  note: Hóa Kỵ ở Mệnh cùng Không hoặc Kiếp ở tam phương, đủ hai (khong_kiep_ky, tr.24)
 - expect: true
   menh: thin
   stars:
@@ -101,3 +105,23 @@ tests:
   triet: [ty, suu]
   effects: []
   note: Không Kiếp/Hóa Kỵ ở cung giáp, ngoài tam phương
+- expect: true
+  menh: than
+  stars:
+    ty: ['thien_dong:V', 'thai_am:V']
+    dan: ['dia_kiep:D']
+    thin: ['thien_co:B', 'thien_luong:M']
+    than: ['dia_khong:D']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  effects: [lower]
+  note: Địa Không, Địa Kiếp cùng ở tam phương (khong_kiep_ky, tr.24)
+- expect: true
+  menh: ty
+  stars:
+    ty: ['thien_dong:V', 'thai_am:V', 'hoa_ky:M@thien_dong']
+    thin: ['thien_co:B', 'thien_luong:M']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: chỉ Hóa Kỵ ở Mệnh, chưa đủ hai trong Không Kiếp Kỵ

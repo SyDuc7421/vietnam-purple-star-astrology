@@ -1,6 +1,6 @@
 ---
 key: pattern.co_nguyet_dong_luong
-version: 4
+version: 5
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.24 (bốn sao hội Mệnh, thiếu cát tinh chỉ làm chức nhỏ; gặp Địa Không, Địa Kiếp, Hóa Kỵ xuống hạ cách; bốn sao hội thì ngày đêm tính toán buôn bán, gặp hung tinh phải bôn ba), tr.37 (ở Dần, Thân suốt đời làm ăn suôn sẻ, sáng suốt), tr.154 (hội ở Dần, Thân thường làm lại viên, công chức), tr.65 (Cơ Nguyệt Lương hợp Thái Dương, thêm Khoa Quyền Lộc thì chức cao), tr.28 (phú nôm: cách Đồng Lương Cơ Nguyệt quan sang lộc trọng), tr.80 (Đồng Lương hội chiếu Dần Thân tay trắng nên giàu); phần còn lại theo thông lệ']
 ---
@@ -8,6 +8,6 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Biểu hiện:** Người ôn hòa, chu đáo, thích làm có quy trình, giỏi lên kế hoạch, sắp xếp sổ sách, giấy tờ. Hợp hành chính, nhân sự, kế toán, giáo dục, y tế, nghiên cứu, tư vấn, các vị trí tham mưu hơn là người đứng mũi chịu sào. Tiền đến chủ yếu từ lương và tích góp đều đặn; sách cũng có câu bốn sao hội thì ngày đêm tính toán buôn bán, nên nhiều người làm thêm việc kinh doanh nhỏ bên cạnh nghề chính. Quan hệ rộng mà nhẹ nhàng, được đồng nghiệp tin cậy. Sự nghiệp lên dần theo thâm niên, ít bước nhảy vọt; dễ chững lại khi phải tự quyết việc lớn hoặc phải cạnh tranh gắt.
 
-**Thành cách, phá cách:** Theo rule, gặp nhiều sát tinh (từ hai sao Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh ngay Mệnh, hoặc từ ba sao ở tam phương) thì cách giảm: lo nghĩ nhiều, công việc hay đổi, phải bôn ba. Sách nói thêm: không có cát tinh trợ lực thì chỉ ở chức nhỏ; gặp Địa Không, Địa Kiếp, Hóa Kỵ ở tam phương thì xuống hạ cách (rule có ghi chú riêng). Sách (tr.65) còn nói bộ này hợp với Thái Dương đắc địa, thêm Hóa Khoa, Hóa Quyền, Hóa Lộc thì có thể lên chức cao, phú nôm cho quan sang lộc trọng; phần này rule hiện chưa xét, không tính vào mức cách. Ngưỡng sát tinh (từ hai ở Mệnh hoặc từ ba ở tam phương) là quy ước của project, không phải câu trong sách.
+**Thành cách, phá cách:** Theo rule, gặp nhiều sát tinh (từ hai sao Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh ngay Mệnh, hoặc từ ba sao ở tam phương) thì cách giảm: lo nghĩ nhiều, công việc hay đổi, phải bôn ba. Sách nói thêm: không có cát tinh trợ lực thì chỉ ở chức nhỏ; gặp Địa Không, Địa Kiếp, Hóa Kỵ thì xuống hạ cách (rule có ghi chú riêng khi tam phương có từ hai trong ba sao này). Sách (tr.65) còn nói bộ này hợp với Thái Dương đắc địa, thêm Hóa Khoa, Hóa Quyền, Hóa Lộc thì có thể lên chức cao, phú nôm cho quan sang lộc trọng; phần này rule hiện chưa xét, không tính vào mức cách. Ngưỡng sát tinh (từ hai ở Mệnh hoặc từ ba ở tam phương) là quy ước của project, không phải câu trong sách.
 
 **Cần lưu ý:** Thế mạnh là bền bỉ và cẩn thận, nên chọn môi trường có lộ trình thăng tiến rõ và đầu tư vào chuyên môn để không bị giới hạn ở việc sự vụ. Khi có cơ hội phụ trách, có thể nhận từng phần nhỏ để quen việc tự quyết. Nên để ý thói suy tính quá lâu đến lỡ thời điểm.
