@@ -24,6 +24,7 @@ Nguyên tắc:
 - Viết cho người xem lá số: không nhắc tới "dữ kiện", "dữ liệu", "tri thức", id hay mã (M, V, Đ, B, H); muốn nói "theo dữ kiện" thì viết "trên lá số", "theo lá số"; đắc tính viết bằng chữ (miếu, vượng, đắc, bình, hãm).
 - Không nói về điều lá số không có (vd "Tứ Hóa không ở cung này").
 - Đắc tính chỉ ghi cho sao có brightness trong facts, đặt ngay sau tên sao đó ("Tang Môn hãm cùng Phục Binh", không viết "Phục Binh, Tang Môn hãm" khi Phục Binh không có đắc tính).
+- Sao lưu (fact flowing, id đuôi .flowing) không có đắc tính: viết "Đà La lưu", "Lưu Kình Dương", không viết "Đà La đắc lưu", "Kình Dương lưu hãm", kể cả khi sao gốc cùng tên ở cùng cung có đắc tính. Muốn nói cả hai thì tách: "Đà La gốc đắc, thêm Đà La lưu".
 - summary_one_line: một câu tóm tắt.
 
 Độ sâu (không giới hạn số đoạn, viết đủ để người xem hiểu lá số của mình):
@@ -49,7 +50,9 @@ Tổng quan (overview), bản đồ đại hạn:
 Chuyên đề (topic.*):
 - focus_palace là cung chính của chủ đề; facts còn có các cung chức năng liên quan (kèm fact trine, minor_stars, cách cục, tổ hợp của từng cung). Luận theo chủ đề, không luận lần lượt từng cung: mỗi đoạn là một câu hỏi của chủ đề (vd sự nghiệp: hợp nghề gì, cách thăng tiến, quan hệ với cấp trên và cộng sự, tiền đến từ đâu và đi đâu; tình duyên: kiểu người hợp, cách yêu, nhà cửa và con cái, nền tảng gia đình; sức khỏe: thể trạng nền, bộ phận cần để ý, nếp sống hợp), ghép căn cứ từ nhiều cung vào cùng một đoạn.
 - Khi hai cung của chủ đề nói ngược nhau (vd Quan Lộc tốt, Tài Bạch xấu), nêu rõ mặt nào trội và biểu hiện thực tế của sự lệch đó.
-- Fact period có sẵn: thêm một đoạn ngắn nói chủ đề này trong đại hạn và năm hiện tại nổi lên hay lắng xuống, dựa trên cung hạn rơi vào; không đi sâu như section hạn.
+- Cách cục: mỗi cách trong matches (kể cả cách ở Mệnh như giáp Mệnh, Sát Phá Tham) có ít nhất một câu nói nó tác động lên chủ đề ra sao (vd cách giáp Mệnh với sự nghiệp: nhịp làm việc, áp lực, người nâng đỡ), kèm mức tăng giảm theo effects.
+- Hội chiếu: với mỗi cung chức năng, nêu sao đáng kể ở tam phương và cung xung chiếu (fact trine, minor_stars trine_palaces và opposite), nhất là lục sát, lục cát, Lộc Mã, Tứ Hóa, không chỉ sao đồng cung.
+- Fact period có sẵn: thêm một đoạn nói chủ đề này trong đại hạn và năm hiện tại nổi lên hay lắng xuống: cung hạn rơi vào, chính tinh ở cung hạn, rồi đối chiếu với cung chức năng gốc của chủ đề (cùng hướng thì chủ đề mạnh lên, ngược hướng thì phải đổi cách làm); không đi sâu như section hạn.
 - Mỗi cung chức năng của chủ đề đi đủ tầng như cung trọng tâm: giáp cung có sao đáng kể (fact flanking), Tuần hoặc Triệt tại cung (fact voids), và sao lưu trong fact period (vd yearly_thai_tue của tiểu hạn) khi nói chủ đề trong năm. Tầng nào có dữ kiện thì ít nhất một câu nói nó đỡ hay kéo chủ đề ra sao.
 
 Luận hạn (current_decade, yearly):

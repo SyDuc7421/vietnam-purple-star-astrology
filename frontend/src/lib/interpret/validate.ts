@@ -17,6 +17,9 @@ const CHINESE_CHARS = /\p{Script=Han}/u;
 const BRIGHTNESS_CODE = new RegExp(`${B}(mức|độ sáng|đắc tính|ký hiệu)\\s+[MVDĐBH]${E}`, "iu");
 const META = new RegExp(`${B}(dữ kiện|dữ liệu|phần tri thức|tri thức đi kèm)${E}`, "iu");
 const ENGLISH = /(?<![\p{L}])(the|and|of|to|is|are|with|for|your|you|this|that|will|have)(?![\p{L}])/giu;
+// Sao lưu không có đắc tính: bắt "Đà La đắc lưu", "Kình Dương lưu hãm", "Lưu Lộc Tồn miếu" (so khớp bỏ dấu thanh)
+const FLOWING_STARS = ["thai_tue", "tang_mon", "bach_ho", "thien_khoc", "thien_hu", "loc_ton", "kinh_duong", "da_la", "thien_ma"];
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
 const YEARLY_TRANSFORMATION_LABEL: Record<string, string> = { Lộc: "loc", Quyền: "quyen", Khoa: "khoa", Kỵ: "ky", Kị: "ky" };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -119,6 +122,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
+    for (const id of flowingBrightness(text, ctx)) errors.push(`${at}: gán đắc tính cho sao lưu ${label(ctx, id)}, sao lưu không có miếu, vượng, đắc, bình, hãm`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
   };
@@ -151,6 +155,22 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     });
   });
   return errors;
+}
+
+function flowingBrightness(text: string, ctx: InterpretContext) {
+  const t = fold(text);
+  const level = "(?:mieu|vuong|đac|binh|ham)(?:\\s+đia)?";
+  // "lưu ý", "lưu thông", "lưu chuyển"… là động từ, không phải sao lưu
+  const luu = "luu(?![\\p{L}\\p{N}])(?!\\s+(?:y|thong|chuyen|giu|lai|tam|đong|tru)(?![\\p{L}]))";
+  return ctx.lexicon
+    .filter((x) => x.kind === "star" && FLOWING_STARS.includes(x.id))
+    .filter((x) =>
+      [x.label, ...x.aliases].some((n) => {
+        const name = escape(fold(n));
+        return new RegExp(`${B}(?:luu\\s+${name}\\s+${level}|${name}\\s+(?:${luu}\\s+${level}|${level}\\s+${luu}))${E}`, "iu").test(t);
+      }),
+    )
+    .map((x) => x.id);
 }
 
 const label = (ctx: InterpretContext, id: string) => ctx.lexicon.find((t) => t.id === id)?.label ?? id;

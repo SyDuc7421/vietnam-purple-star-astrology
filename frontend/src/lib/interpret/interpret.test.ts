@@ -38,6 +38,7 @@ const ctx: InterpretContext = {
     { id: "loc_ton", kind: "star", label: "Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "luu_loc_ton", kind: "star", label: "Lưu Lộc Tồn", aliases: [], forbidden_literal: [] },
     { id: "kinh_duong", kind: "star", label: "Kình Dương", aliases: [], forbidden_literal: [] },
+    { id: "da_la", kind: "star", label: "Đà La", aliases: [], forbidden_literal: [] },
     { id: "hoa_tinh", kind: "star", label: "Hỏa Tinh", aliases: ["Hoả Tinh"], forbidden_literal: [] },
     { id: "sat_pha_tham", kind: "pattern", label: "Sát Phá Tham", aliases: [], forbidden_literal: [] },
     { id: "phuc_duc", kind: "star", label: "Phúc Đức", aliases: [], forbidden_literal: [] },
@@ -151,6 +152,16 @@ describe("validateOutput", () => {
     expect(validateOutput(withText("Tham Lang độ sáng D."), ctx)[0]).toMatch(/mã đắc tính/);
     expect(validateOutput(withText("Dữ kiện không ghi nhận Tứ Hóa ở đây."), ctx)[0]).toMatch(/dữ liệu đầu vào/);
     expect(validateOutput(withText("Theo phần tri thức đi kèm, Mệnh vững."), ctx)[0]).toMatch(/dữ liệu đầu vào/);
+  });
+
+  it("gán đắc tính cho sao lưu", () => {
+    const withFlowing = { ...ctx, facts: [...ctx.facts, { id: "f.menh.da_la.flowing", type: "star_in_palace", star: "da_la", flowing: true }, { id: "f.menh.kinh_duong.flowing", type: "star_in_palace", star: "kinh_duong", flowing: true }] };
+    for (const t of ["Đà La đắc lưu làm chậm việc.", "Kinh Dương hãm lưu làm lời nói sắc.", "Kình Dương lưu hãm địa.", "Lưu Đà La bình ở Mệnh."]) {
+      expect(validateOutput(withText(t), withFlowing).join()).toMatch(/đắc tính cho sao lưu/);
+    }
+    for (const t of ["Đà La lưu cùng Hỏa Tinh đắc làm chậm việc.", "Kình Dương hãm, lưu ý lời nói.", "Kình Dương hãm lưu ý lời nói.", "Đà La lưu ở Mệnh."]) {
+      expect(validateOutput(withText(t), withFlowing).join()).not.toMatch(/sao lưu/);
+    }
   });
 
   it("cổ thư luận: câu phú phải có trong danh sách, không trùng, có câu khớp thì phải chọn", () => {
