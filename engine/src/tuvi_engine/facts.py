@@ -271,7 +271,10 @@ def build_facts(chart: dict) -> dict:
     # Lưu nguyệt (docs/decisions/010): tháng Giêng = lưu Đẩu Quân = Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0)
     start = shift(year_branch, chart["meta"]["input"]["hour"] - (center["lunar"]["m"] - 1))
     for k in range(1, 13):
-        facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, **ref(shift(start, k - 1))})
+        b = shift(start, k - 1)
+        # Tháng rơi đúng cung tiểu hạn hay cung đại hạn là tháng chủ điểm: ghi sẵn để model không tự so cung (eval17 so sai)
+        key = [name for name, pb in (("minor_limit", minor_limit["branch"]), ("decade", decade and decade["branch"])) if pb == b]
+        facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, "key_period": key, **ref(b)})
 
     facts.append({"id": "f.body_palace", "type": "body_palace", **ref(center["body_branch"])})
     return {"facts": facts}

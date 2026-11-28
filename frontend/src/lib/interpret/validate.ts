@@ -201,7 +201,7 @@ function fixSharedBrightness(text: string, ctx: InterpretContext) {
 }
 
 // "Hóa Lộc năm nay nhập … trên Thiên Cơ" khi Hóa Lộc (gốc lẫn của năm) không nằm trên Thiên Cơ (eval16)
-const HOA: Record<string, string> = { Lộc: "hoa_loc", Quyền: "hoa_quyen", Khoa: "hoa_khoa", Kỵ: "hoa_ky", Kị: "hoa_ky" };
+const TRANSFORMATION_ID: Record<string, string> = { Lộc: "hoa_loc", Quyền: "hoa_quyen", Khoa: "hoa_khoa", Kỵ: "hoa_ky", Kị: "hoa_ky" };
 function wrongHost(text: string, ctx: InterpretContext) {
   const hosts = new Map<string, { natal: Set<string>; yearly: Set<string> }>();
   for (const f of ctx.facts) {
@@ -212,10 +212,10 @@ function wrongHost(text: string, ctx: InterpretContext) {
   }
   const stars = ctx.lexicon.filter((t) => t.kind === "star");
   const alt = stars.flatMap((t) => [t.label, ...t.aliases]).sort((a, b) => b.length - a.length).map(escape).join("|");
-  const re = new RegExp(`${B}(?:Lưu\\s+)?H(?:óa|oá)\\s+(Lộc|Quyền|Khoa|Kỵ|Kị)${E}([^.;:,]{0,40}?)${B}trên\\s+(${alt})${E}`, "gu");
+  const re = new RegExp(`${B}(?:Lưu\\s+)?H(?:óa|oá)\\s+(Lộc|Quyền|Khoa|Kỵ|Kị)${E}((?:(?!H(?:óa|oá)\\s)[^.;:,]){0,40}?)${B}trên\\s+(${alt})${E}`, "gu");
   const out: string[] = [];
   for (const m of text.matchAll(re)) {
-    const tr = HOA[m[1]];
+    const tr = TRANSFORMATION_ID[m[1]];
     const h = hosts.get(tr);
     const star = stars.find((t) => [t.label, ...t.aliases].includes(m[3]))?.id;
     if (!h || !star || h.natal.has(star) || h.yearly.has(star)) continue;

@@ -57,7 +57,7 @@ FACT_TYPES = {"star_in_palace", "trine", "minor_stars", "flanking", "voids", "ma
 FACT_KEYS = {
     "main", "same_palace", "opposite", "trine_palaces", "flank", "six_auspicious", "six_malefic", "romance",
     "punishment", "minor_auspicious", "other", "transformation", "natal_transformations", "transformations", "voids",
-    "current", "phase", "coincides", "coincides_decade", "yearly_thai_tue", "month", "loc_ma", "host_star",
+    "current", "phase", "coincides", "coincides_decade", "yearly_thai_tue", "month", "key_period", "loc_ma", "host_star",
     "year_branch", "range", "age", "pairs", "left", "right", "borrowed_from",
     "id", "type", "palace", "branch", "star", "brightness", "group", "kind", "polarity", "stars", "flowing",
 }

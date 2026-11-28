@@ -179,6 +179,7 @@ describe("validateOutput", () => {
     // ctx: Hóa Lộc gốc trên Liêm Trinh
     expect(validateOutput(withText("Hóa Lộc năm nay nhập Mệnh trên Tham Lang."), ctx).join()).toMatch(/Hóa Lộc không nằm trên Tham Lang; trên lá số Hóa Lộc ở trên Liêm Trinh/);
     expect(validateOutput(withText("Hóa Lộc nhập Quan Lộc trên Liêm Trinh."), ctx).join()).not.toMatch(/không nằm trên/);
+    expect(validateOutput(withText("Hóa Lộc gốc và năm nay thêm Lưu Hóa Quyền trên Tham Lang."), ctx).join()).not.toMatch(/Hóa Lộc không nằm trên/);
   });
 
   it("đổi chữ đắc tính lệch với fact", () => {
