@@ -84,12 +84,6 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     if (Array.isArray(f.main)) for (const c of f.main as { star: string }[]) stars.add(c.star);
   }
   const patterns = new Set(ctx.matches.map((m) => m.rule_id));
-  // Sao có đắc tính trong context (sao gốc): dùng để bắt "<sao không đắc tính> và <sao> <đắc tính>"
-  const bright = new Set<string>();
-  for (const f of ctx.facts) {
-    if (typeof f.star === "string" && f.brightness && !f.flowing) bright.add(f.star);
-    if (Array.isArray(f.main)) for (const c of f.main as { star: string; brightness?: string }[]) if (c.brightness) bright.add(c.star);
-  }
 
   if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
   if (!out.paragraphs.length) errors.push("không có đoạn nào");
@@ -139,8 +133,6 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
-    for (const [phrase, a, b, lv] of sharedBrightness(text, ctx, bright))
-      errors.push(`${at}: "${phrase}" đọc như ${a} cũng ${lv}; viết lại thành "${b} ${lv} cùng ${a}" (không thêm câu giải thích về đắc tính)`);
     for (const id of flowingBrightness(text, ctx)) errors.push(`${at}: gán đắc tính cho sao lưu ${label(ctx, id)}, sao lưu không có miếu, vượng, đắc, bình, hãm`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
@@ -176,22 +168,36 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
   return errors;
 }
 
-// "Hữu Bật và Thiên Mã đắc", "Phục Binh, Tang Môn hãm": sao đứng trước không có đắc tính mà đọc như có
-function sharedBrightness(text: string, ctx: InterpretContext, bright: Set<string>) {
+// "Hữu Bật và Thiên Mã đắc", "Phục Binh, Tang Môn hãm": sao đứng trước không có đắc tính mà đọc như có.
+// Model sửa lại không ổn định (eval10, eval11), nên đảo trật tự tại chỗ: "Thiên Mã đắc và Hữu Bật".
+function fixSharedBrightness(text: string, ctx: InterpretContext) {
+  const bright = new Set<string>();
+  for (const f of ctx.facts) {
+    if (typeof f.star === "string" && f.brightness && !f.flowing) bright.add(f.star);
+    if (Array.isArray(f.main)) for (const c of f.main as { star: string; brightness?: string }[]) if (c.brightness) bright.add(c.star);
+  }
   const names = ctx.lexicon
     .filter((t) => t.kind === "star")
     .flatMap((t) => [t.label, ...t.aliases].map((n) => ({ id: t.id, n })))
     .sort((a, b) => b.n.length - a.n.length);
   const alt = names.map((x) => escape(x.n)).join("|");
   const byName = new Map(names.map((x) => [x.n.toLowerCase(), x.id]));
-  const re = new RegExp(`${B}(${alt})\\s*(?:,|và)\\s*(${alt})\\s+(miếu|vượng|đắc|bình|hãm)${E}`, "giu");
-  const out = new Map<string, [string, string, string, string]>();
-  for (const m of text.matchAll(re)) {
-    const id = byName.get(m[1].toLowerCase());
-    // sao lưu do flowingBrightness lo; chỉ xét sao gốc không có đắc tính
-    if (id && !bright.has(id)) out.set(m[0], [m[0], m[1], m[2], m[3]]);
-  }
-  return [...out.values()];
+  const re = new RegExp(`${B}(${alt})(\\s*,\\s*|\\s+và\\s+)(${alt})\\s+(miếu|vượng|đắc|bình|hãm)${E}`, "giu");
+  return text.replace(re, (m, a: string, sep: string, b: string, lv: string) => {
+    const id = byName.get(a.toLowerCase());
+    // sao lưu do flowingBrightness bắt lỗi; chỉ đảo khi sao đầu là sao gốc không có đắc tính
+    return id && !bright.has(id) ? `${b} ${lv}${sep.includes(",") ? ", " : " và "}${a}` : m;
+  });
+}
+
+/** Sửa tại chỗ lỗi trình bày mà model sửa lại không ổn định: đắc tính đặt sau cụm sao. */
+export function repairText(out: SectionOutput, ctx: InterpretContext): SectionOutput {
+  const fix = (t: string) => fixSharedBrightness(t, ctx);
+  return {
+    ...out,
+    paragraphs: out.paragraphs.map((p) => ({ ...p, heading: p.heading && fix(p.heading), text: fix(p.text) })),
+    co_thu: out.co_thu?.map((n) => ({ ...n, explanation: fix(n.explanation) })),
+  };
 }
 
 function flowingBrightness(text: string, ctx: InterpretContext) {

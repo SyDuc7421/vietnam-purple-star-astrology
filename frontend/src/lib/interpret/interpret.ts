@@ -4,7 +4,7 @@ import { fallbackOutput } from "./fallback";
 import { complete, llmConfig, type Message } from "./llm";
 import { buildUserPrompt, OUTPUT_SCHEMA, retryPrompt, SYSTEM_PROMPT } from "./prompt";
 import type { VerseEntry, InterpretContext, InterpretEvent, OutputSource, SectionOutput, UserContext } from "./types";
-import { normalizeTerms, repairKbKeys, validateOutput } from "./validate";
+import { normalizeTerms, repairKbKeys, repairText, validateOutput } from "./validate";
 
 const MAX_RETRIES = 2;
 
@@ -73,7 +73,7 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
     }
     const parsed = parse(raw);
     // Trường section chỉ là nhãn model chép lại; lấy theo context thay vì bắt lỗi khi model ghi khác
-    const out = parsed && repairKbKeys({ ...parsed, section: ctx.section }, ctx);
+    const out = parsed && repairText(repairKbKeys({ ...parsed, section: ctx.section }, ctx), ctx);
     const errors = out ? validateOutput(out, ctx) : ["output không phải JSON đúng schema"];
     if (out && !errors.length) {
       const normalized = {

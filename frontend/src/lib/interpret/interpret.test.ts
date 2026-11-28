@@ -3,7 +3,7 @@ import { fallbackOutput } from "./fallback";
 import { cacheKey, layeredStore } from "./cache";
 import { interpretSection, type Deps } from "./interpret";
 import type { InterpretContext, InterpretEvent, SectionOutput } from "./types";
-import { mentionedTerms, normalizeTerms, repairKbKeys, validateOutput } from "./validate";
+import { mentionedTerms, normalizeTerms, repairKbKeys, repairText, validateOutput } from "./validate";
 
 const ctx: InterpretContext = {
   section: "overview",
@@ -164,12 +164,13 @@ describe("validateOutput", () => {
     }
   });
 
-  it("đắc tính đặt sau cụm sao mà sao đầu không có đắc tính", () => {
-    const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.hoa_tinh", type: "star_in_palace", palace: "menh", star: "hoa_tinh", brightness: "đắc" }, { id: "f.menh.kinh_duong", type: "star_in_palace", palace: "menh", star: "kinh_duong" }] };
-    expect(validateOutput(withText("Kình Dương và Hỏa Tinh đắc làm việc gấp."), c).join()).toMatch(/"Hỏa Tinh đắc cùng Kình Dương"|"Hỏa Tinh hãm cùng Kình Dương"/);
-    expect(validateOutput(withText("Kình Dương, Hỏa Tinh hãm."), c).join()).toMatch(/"Hỏa Tinh đắc cùng Kình Dương"|"Hỏa Tinh hãm cùng Kình Dương"/);
-    expect(validateOutput(withText("Hỏa Tinh đắc và Kình Dương làm việc gấp."), c).join()).not.toMatch(/đọc như/);
-    expect(validateOutput(withText("Hỏa Tinh và Tham Lang miếu."), { ...c, facts: [...c.facts, { id: "x", type: "star_in_palace", star: "tham_lang", brightness: "miếu" }] }).join()).not.toMatch(/đọc như/);
+  it("đảo đắc tính đặt sau cụm sao mà sao đầu không có đắc tính", () => {
+    const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.hoa_tinh", type: "star_in_palace", palace: "menh", star: "hoa_tinh", brightness: "đắc" }, { id: "x", type: "star_in_palace", star: "tham_lang", brightness: "miếu" }] };
+    const fix = (t: string) => repairText(withText(t), c).paragraphs[0].text;
+    expect(fix("Kình Dương và Hỏa Tinh đắc làm việc gấp.")).toBe("Hỏa Tinh đắc và Kình Dương làm việc gấp.");
+    expect(fix("Kình Dương, Hỏa Tinh hãm.")).toBe("Hỏa Tinh hãm, Kình Dương.");
+    expect(fix("Hỏa Tinh đắc và Kình Dương.")).toBe("Hỏa Tinh đắc và Kình Dương.");
+    expect(fix("Hỏa Tinh và Tham Lang miếu.")).toBe("Hỏa Tinh và Tham Lang miếu.");
   });
 
   it("sửa kb_key thiếu tiền tố khi chỉ có một key khớp", () => {
