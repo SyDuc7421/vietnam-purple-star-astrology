@@ -4,6 +4,7 @@ import pytest
 
 from tuvi_engine.chart import build_chart
 from tuvi_engine.context import PALACES, build_context, chart_hash
+from tuvi_engine.kb import load_kb
 from tuvi_engine.normalize import ChartInput
 
 
@@ -243,3 +244,14 @@ def test_period_guide_names_monthly_key_months(chart):
     kb = next(e for e in ctx["kb"] if e["key"] == "period.guide")
     text = " ".join(str(v) for v in kb.values())
     assert "Lưu nguyệt" in text and "chủ điểm" in text
+
+
+def test_period_star_falls_back_to_general_star_kb(chart):
+    # Sao phụ chưa có period_star.*: lưu nguyệt nhận star.* của sao đó, kb_missing vẫn ghi key period_star thiếu
+    ctx = build_context(chart, "monthly")
+    keys = {e["key"] for e in ctx["kb"]}
+    missing = [k for k in ctx["kb_missing"] if k.startswith("period_star.")]
+    assert missing
+    general = [f"star.{k.removeprefix('period_star.')}" for k in missing]
+    entries, _ = load_kb()
+    assert [k for k in general if k in entries and k not in keys] == []
