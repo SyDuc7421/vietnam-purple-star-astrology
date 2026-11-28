@@ -1,7 +1,7 @@
 id: nhat_nguyet_tang_huy
 name_key: pattern.nhat_nguyet_tang_huy
 definition: >-
-  Cự Môn thủ Mệnh, Thái Dương hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143: Thái Âm, Thái Dương hãm gặp Cự Môn.) Theo cách an sao Thái Âm luôn đứng trước Cự Môn hai cung nên không bao giờ hội Cự Môn ở tam phương; vế Thái Âm của sách không xảy ra, rule bỏ. Nguồn thêm: tr.26 Thái Dương gặp Cự Môn nơi hãm thì nghèo hèn; tr.34 Cự ở Tỵ mà Thái Dương thủ Mệnh Hợi thì không hay; tr.66 bài ca Thái Dương thất hãm gặp Cự, thêm Hóa Kỵ thì trắc trở, Mệnh cường có Hóa Lộc thì không hại. Hóa Lộc rule xét ở tam phương (diễn giải); "Mệnh cường" chưa mô hình hóa. Ngoại lệ tuổi Tân ở Mệnh Thìn (tr.34) chưa mô hình hóa. Thái Dương hãm ở Thân lấy từ bảng đắc tính của engine, sách tr.25 không nêu Thân. Chồng cách: Mệnh Ngọ luôn khớp cùng thach_trung_an_ngoc, Mệnh Thân luôn khớp cùng cu_nhat. Câu tr.148 "Mệnh Mùi có Cự Môn, Thái Dương" không thể xảy ra theo cách an sao, nghi sách chép sai.
+  Cự Môn thủ Mệnh, Thái Dương hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143: Thái Âm, Thái Dương hãm gặp Cự Môn.) Theo cách an sao Thái Âm luôn đứng trước Cự Môn hai cung nên không bao giờ hội Cự Môn ở tam phương; vế Thái Âm của sách không xảy ra, rule bỏ. Nguồn thêm: tr.26 Thái Dương gặp Cự Môn nơi hãm thì nghèo hèn; tr.34 Cự ở Tỵ mà Thái Dương thủ Mệnh Hợi thì không hay; tr.66 bài ca Thái Dương thất hãm gặp Cự, thêm Hóa Kỵ thì trắc trở, Mệnh cường có Hóa Lộc thì không hại. Hóa Lộc rule xét ở tam phương (diễn giải); "Mệnh cường" chưa mô hình hóa. Modifier tuoi_tan_thin theo tr.34 (Cự Môn ở Thìn là hãm địa, người tuổi Tân lại thành cách kỳ lạ): bản dịch chép "gặp Hóa Kỵ", nhưng tuổi Tân Cự Môn hóa Lộc (Hóa Kỵ là của Văn Xương), và câu phú Hán thường dẫn là "Tân nhân hóa cát"; rule đọc là tuổi Tân, Mệnh Thìn, không đòi Hóa Kỵ (diễn giải, chưa đối chiếu bản gốc). Cự Môn ở Thìn thì Thái Dương luôn ở Tý hãm nên Mệnh Thìn luôn khớp cách; Cự ở Tuất thì Thái Dương ở Ngọ sáng, cách không khớp, nên câu "Thìn Tuất" của bản Hán chỉ còn Thìn. Lá tuổi Tân Mệnh Thìn luôn có thêm hoa_loc_hoi (Cự Môn hóa Lộc ngay Mệnh): hai lần tăng là cố ý, sách tách ý giải hại (tr.66) với ý đảo thành kỳ cách (tr.34). Thái Dương hãm ở Thân lấy từ bảng đắc tính của engine, sách tr.25 không nêu Thân. Chồng cách: Mệnh Ngọ luôn khớp cùng thach_trung_an_ngoc, Mệnh Thân luôn khớp cùng cu_nhat. Câu tr.148 "Mệnh Mùi có Cự Môn, Thái Dương" không thể xảy ra theo cách an sao, nghi sách chép sai.
 scope: menh
 when:
   all:
@@ -24,86 +24,151 @@ modifiers:
     trine_has_any: [hoa_loc]
   effect: raise
   note_key: pattern.nhat_nguyet_tang_huy.hoa_loc_hoi
+- if:
+    all:
+    - branch_in: [thin]
+    - year_stem_in: [tan]
+  effect: raise
+  note_key: pattern.nhat_nguyet_tang_huy.tuoi_tan_thin
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['cu_mon:V']
-    tuat: ['thai_duong:H']
-  effects: []
 - expect: false
   menh: ty
+  year_stem: at
   stars:
     ty: ['cu_mon:V']
     thin: ['thai_duong:V']
   note: Mệnh Tý Cự Môn, Thái Dương ở Thìn sáng
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['cu_mon:V', kinh_duong, da_la]
-    tuat: ['thai_duong:H']
-  effects: [lower]
-  note: Hai sát tinh thủ Mệnh
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['cu_mon:V', kinh_duong]
-    tuat: ['thai_duong:H']
-  effects: []
-  note: Một sát tinh chưa đủ giảm
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['cu_mon:V']
-    tuat: ['thai_duong:H', hoa_ky]
-  effects: [lower]
-  note: Thái Dương hãm đồng cung Hóa Kỵ
-- expect: true
-  menh: ngo
-  stars:
-    ngo: ['cu_mon:V']
-    tuat: ['thai_duong:H']
-    dan: [hoa_ky]
-  effects: []
-  note: Hóa Kỵ không đồng cung Thái Dương
-- expect: false
-  menh: dan
-  stars:
-    dan: ['cu_mon:M', 'thai_duong:V']
-  note: Cự Nhật ở Dần, Thái Dương sáng
-- expect: true
-  menh: than
-  stars:
-    than: ['cu_mon:M', 'thai_duong:H']
-  effects: []
-  note: Cự Nhật ở Thân, Thái Dương hãm (chồng cu_nhat)
-- expect: true
-  menh: ti
-  stars:
-    ti: ['cu_mon:H']
-    hoi: ['thai_duong:H']
-  effects: []
-  note: Cự ở Tỵ, Thái Dương ở Hợi xung chiếu
-- expect: true
-  menh: thin
-  stars:
-    thin: ['cu_mon:H', hoa_loc]
-    ty: ['thai_duong:H']
-  effects: [raise]
-  note: Cự Môn hóa Lộc tại Mệnh (tuổi Tân)
-- expect: true
-  menh: thin
-  stars:
-    thin: ['cu_mon:H']
-    ty: ['thai_duong:H']
-    mao: [hoa_loc]
-  effects: []
-  note: Hóa Lộc ngoài tam phương không tính
 - expect: false
   menh: tuat
+  year_stem: at
   stars:
     tuat: ['thai_duong:H']
     ngo: ['cu_mon:V']
   note: Thái Dương hãm thủ Mệnh, Cự Môn chỉ ở tam phương
+- expect: true
+  menh: ngo
+  stars:
+    ti: ['hoa_ky:H@tham_lang']
+    ngo: ['cu_mon:V']
+    tuat: ['thai_duong:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  year_stem: quy
+  effects: []
+  note: "Cự Môn Ngọ, Thái Dương hãm ở Tuất (Quan Lộc), không điều kiện tăng giảm"
+- expect: true
+  menh: ti
+  stars:
+    ti: ['cu_mon:H', 'da_la:H', 'hoa_tinh:D']
+    hoi: ['thai_duong:H']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  year_stem: ky
+  effects: [lower]
+  note: "hai sát tinh thủ Mệnh"
+- expect: true
+  menh: ti
+  stars:
+    ti: ['cu_mon:H', 'hoa_tinh:D']
+    hoi: ['thai_duong:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  year_stem: nham
+  effects: []
+  note: "một sát tinh ở Mệnh chưa đủ giảm"
+- expect: true
+  menh: than
+  stars:
+    than: ['thai_duong:H', 'cu_mon:M', 'hoa_ky:V@thai_duong']
+  tuan: [than, dau]
+  triet: [than, dau]
+  year_stem: giap
+  effects: [lower]
+  note: "Thái Dương hãm đồng cung Hóa Kỵ"
+- expect: true
+  menh: ti
+  stars:
+    ti: ['cu_mon:H', 'da_la:H', 'hoa_ky:H@cu_mon']
+    hoi: ['thai_duong:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  year_stem: dinh
+  effects: []
+  note: "Hóa Kỵ ở tam phương, không đồng cung Thái Dương"
+- expect: true
+  menh: than
+  stars:
+    mui: ['hoa_ky:D@tham_lang']
+    than: ['thai_duong:H', 'cu_mon:M']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  year_stem: quy
+  effects: []
+  note: "Cự Nhật ở Thân, Thái Dương hãm (chồng cu_nhat)"
+- expect: true
+  menh: ti
+  stars:
+    thin: ['linh_tinh:D']
+    ti: ['cu_mon:H']
+    hoi: ['thai_duong:H']
+  tuan: [than, dau]
+  triet: [dan, mao]
+  year_stem: nham
+  effects: []
+  note: "Cự ở Tỵ, Thái Dương ở Hợi xung chiếu"
+- expect: true
+  menh: ti
+  stars:
+    ti: ['cu_mon:H', 'hoa_loc:D@cu_mon']
+    hoi: ['thai_duong:H']
+  tuan: [dan, mao]
+  triet: [thin, ti]
+  year_stem: tan
+  effects: [raise]
+  note: "Hóa Lộc hội ở tam phương (hoa_loc_hoi)"
+- expect: true
+  menh: thin
+  stars:
+    ty: ['thai_duong:H']
+    mao: ['dia_khong:H']
+    thin: ['cu_mon:H', 'hoa_loc:V@cu_mon']
+    than: ['da_la:H']
+    tuat: ['kinh_duong:D']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  year_stem: tan
+  effects: [raise, raise]
+  note: "tuổi Tân, Mệnh Thìn: Cự Môn hóa Lộc ngay Mệnh, hoa_loc_hoi và tuoi_tan_thin"
+- expect: true
+  menh: thin
+  stars:
+    ty: ['thai_duong:H']
+    mao: ['hoa_ky:V@tham_lang']
+    thin: ['cu_mon:H']
+    tuat: ['linh_tinh:H']
+  tuan: [than, dau]
+  triet: [ty, suu]
+  year_stem: quy
+  effects: []
+  note: "Mệnh Thìn nhưng không phải tuổi Tân"
+- expect: true
+  menh: ngo
+  stars:
+    ty: ['linh_tinh:H']
+    ngo: ['cu_mon:V', 'hoa_loc:M@cu_mon']
+    tuat: ['thai_duong:H', 'kinh_duong:D']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  year_stem: tan
+  effects: [raise]
+  note: "tuổi Tân nhưng Mệnh Ngọ: tuoi_tan_thin chỉ xét Thìn"
+- expect: false
+  menh: dan
+  stars:
+    dan: ['thai_duong:V', 'cu_mon:V', 'da_la:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  note: "Cự Nhật ở Dần, Thái Dương sáng"

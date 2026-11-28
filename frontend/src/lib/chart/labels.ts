@@ -58,6 +58,9 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   xuong_ham: "Văn Xương hãm", xuong_vu_hoa_ky: "Văn Xương/Vũ Khúc hóa Kỵ",
   xuong_khuc_hoa_ky: "Văn Xương/Văn Khúc hóa Kỵ", xuong_khuc_hoa_khoa: "Văn Xương/Văn Khúc hóa Khoa",
   nhat_nguyet_chieu: "Nhật Nguyệt sáng chiếu", triet_giai_sat: "Triệt chặn sát tinh",
+  tuoi_hop_cach: "tuổi hợp cách", sinh_ban_ngay: "sinh ban ngày", sinh_ban_dem: "sinh ban đêm",
+  tuoi_tan_thin: "tuổi Tân, Mệnh Thìn", ma_dat_tuyet: "Mã ở đất Tuyệt", pha_quan_gap_tuan: "Phá Quân gặp Tuần",
+  sinh_vuong_cat: "Trường Sinh/Đế Vượng, có cát tinh", tuyet_gap_sat: "ở Tuyệt, gặp sát tinh",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

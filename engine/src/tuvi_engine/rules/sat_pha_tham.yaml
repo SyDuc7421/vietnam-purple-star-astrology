@@ -1,7 +1,7 @@
 id: sat_pha_tham
 name_key: pattern.sat_pha_tham
 definition: >-
-  Mệnh có một trong ba sao Thất Sát, Phá Quân, Tham Lang thủ. Ba sao luôn đứng thành một tam hợp theo cách an sao, nên khi một sao ở Mệnh thì hai sao kia luôn ở Tài Bạch, Quan Lộc (quét lá thật: Mệnh có một sao tương đương tam phương có đủ ba, 0 lá lệch). Sách không có câu định nghĩa riêng cho bộ này và không xếp vào phú, quý hay bần tiện cách; cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt, sách chỉ nhắc bộ ba ở tr.57 (Sát Phá Tham tối kỵ Tuần Triệt), tr.96 (tam phương sát phá lang). Vế trine_has_all luôn thỏa khi vế đầu đúng, giữ lại để căn cứ dẫn đủ ba sao ở Tài, Quan. Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (tr.38–40). Giảm khi Mệnh bị Tuần hoặc Triệt và sao thủ Mệnh là Thất Sát hoặc Tham Lang (tr.57); chỉ xét Tuần Triệt ở Mệnh (diễn giải: Không Vong án ngữ chính sao thủ Mệnh; tính cả Tài, Quan thì khớp 57% lá của cách, không còn phân biệt). Tăng khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh (tr.38: Thất Sát ở Thân Mệnh nhờ Tử Vi, Lộc Tồn mới giải; tr.40: Lộc Tồn giải tính điên của Phá Quân; Hóa Lộc tính theo thông lệ); Lộc ở Tài, Quan không tính để modifier còn phân biệt (tính cả tam phương thì khớp 58%). Chưa xét: ngoại lệ Phá Quân gặp Triệt ít bị hại hơn (tr.57), nên Tuần/Triệt trên Phá Quân không được tính; Tham Lang ngộ Không Vong lại đoan chính (tr.32), tức Tuần Triệt bớt tính phóng túng của Tham Lang dù hãm đà bứt phá; Sát Phá cần Kình Dương, Linh Tinh để có uy (tr.39). Thất Sát ở Dần, Thân, Tý, Ngọ đồng thời khớp that_sat_trieu_dau; hai rule cố ý chồng nhau. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.32, tr.38–40, tr.57, tr.96.)
+  Mệnh có một trong ba sao Thất Sát, Phá Quân, Tham Lang thủ. Ba sao luôn đứng thành một tam hợp theo cách an sao, nên khi một sao ở Mệnh thì hai sao kia luôn ở Tài Bạch, Quan Lộc (quét lá thật: Mệnh có một sao tương đương tam phương có đủ ba, 0 lá lệch). Sách không có câu định nghĩa riêng cho bộ này và không xếp vào phú, quý hay bần tiện cách; cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt, sách chỉ nhắc bộ ba ở tr.57 (Sát Phá Tham tối kỵ Tuần Triệt), tr.96 (tam phương sát phá lang). Vế trine_has_all luôn thỏa khi vế đầu đúng, giữ lại để căn cứ dẫn đủ ba sao ở Tài, Quan. Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (tr.38–40). Giảm khi Mệnh bị Tuần hoặc Triệt và sao thủ Mệnh là Thất Sát hoặc Tham Lang (tr.57); chỉ xét Tuần Triệt ở Mệnh (diễn giải: Không Vong án ngữ chính sao thủ Mệnh; tính cả Tài, Quan thì khớp 57% lá của cách, không còn phân biệt). Tăng khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh (tr.38: Thất Sát ở Thân Mệnh nhờ Tử Vi, Lộc Tồn mới giải; tr.40: Lộc Tồn giải tính điên của Phá Quân; Hóa Lộc tính theo thông lệ); Lộc ở Tài, Quan không tính để modifier còn phân biệt (tính cả tam phương thì khớp 58%). Phá Quân thủ Mệnh tách riêng theo ngoại lệ tr.57 (lời tiền nhân Việt sách chép lại, không phải câu Toàn Thư: Phá Quân gặp Triệt ít bị hại hơn Thất Sát, Tham Lang vì Phá thủy, Triệt kim sinh thủy): modifier pha_quan_gap_tuan chỉ giảm khi Mệnh bị Tuần; Phá Quân thủ Mệnh bị Triệt thì không giảm (diễn giải: effect chỉ có hai mức, "ít hại hơn" đọc là không hạ cách) (khớp 5,6% lá của cách; Phá Quân gặp Triệt 6,1%, không có modifier). Chưa xét: Tham Lang ngộ Không Vong lại đoan chính (tr.32), tức Tuần Triệt bớt tính phóng túng của Tham Lang dù hãm đà bứt phá; Sát Phá cần Kình Dương, Linh Tinh để có uy (tr.39). Thất Sát ở Dần, Thân, Tý, Ngọ đồng thời khớp that_sat_trieu_dau; hai rule cố ý chồng nhau. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.32, tr.38–40, tr.57, tr.96.)
 scope: menh
 when:
   all:
@@ -20,6 +20,12 @@ modifiers:
     - palace_has_any: [that_sat, tham_lang]
   effect: lower
   note_key: pattern.sat_pha_tham.gap_tuan_triet
+- if:
+    all:
+    - void: tuan
+    - palace_has: pha_quan
+  effect: lower
+  note_key: pattern.sat_pha_tham.pha_quan_gap_tuan
 - if:
     palace_has_any: [hoa_loc, loc_ton]
   effect: raise
@@ -43,8 +49,8 @@ tests:
     than: ['pha_quan:H', 'hoa_tinh:H', 'linh_tinh:H']
   tuan: [than, dau]
   triet: [dan, mao]
-  effects: [lower]
-  note: hai sát tinh đồng cung Mệnh
+  effects: [lower, lower]
+  note: "hai sát tinh đồng cung Mệnh; Mệnh Thân Phá Quân bị Tuần nên thêm pha_quan_gap_tuan"
 - expect: true
   menh: than
   stars:
@@ -54,18 +60,8 @@ tests:
     than: ['pha_quan:H', 'dia_kiep:D']
   tuan: [than, dau]
   triet: [dan, mao]
-  effects: [lower]
-  note: ba sát tinh ở tam phương
-- expect: true
-  menh: than
-  stars:
-    ty: ['tham_lang:V', 'kinh_duong:H']
-    thin: ['that_sat:H']
-    than: ['pha_quan:H']
-  tuan: [than, dau]
-  triet: [dan, mao]
-  effects: []
-  note: một sát tinh chưa đủ giảm cách
+  effects: [lower, lower]
+  note: "ba sát tinh ở tam phương; Mệnh Thân Phá Quân bị Tuần nên thêm pha_quan_gap_tuan"
 - expect: true
   menh: ti
   stars:
@@ -169,8 +165,8 @@ tests:
     than: ['pha_quan:H']
   tuan: [than, dau]
   triet: [dan, mao]
-  effects: []
-  note: 'Phá Quân thủ Mệnh bị Tuần: rule chưa tính Tuần Triệt trên Phá Quân (ngoại lệ tr.57 chưa mô hình hóa)'
+  effects: [lower]
+  note: 'Phá Quân thủ Mệnh bị Tuần (pha_quan_gap_tuan): gap_tuan_triet chỉ xét Thất Sát, Tham Lang'
 - expect: true
   menh: ty
   stars:
@@ -181,3 +177,23 @@ tests:
   triet: [ngo, mui]
   effects: []
   note: 'Lộc Tồn ở tam phương ngoài Mệnh: gap_loc chỉ xét đồng cung Mệnh'
+- expect: true
+  menh: hoi
+  stars:
+    mao: ['pha_quan:H']
+    mui: ['tham_lang:M', 'da_la:D']
+    hoi: ['that_sat:V', 'hoa_tinh:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: "một sát tinh chưa đủ giảm cách"
+- expect: true
+  menh: ti
+  stars:
+    suu: ['that_sat:D']
+    ti: ['pha_quan:H']
+    dau: ['tham_lang:H', 'loc_ton:B']
+  tuan: [dan, mao]
+  triet: [thin, ti]
+  effects: []
+  note: "Phá Quân thủ Mệnh bị Triệt: ít bị hại (tr.57), không giảm"

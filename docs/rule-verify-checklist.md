@@ -153,3 +153,13 @@ Lỗi rule phát hiện (chưa sửa, xét ở đợt sau):
 - cu_co_mao_dau: bỏ vế `branch_in` luôn thỏa. sinh_bat_phung_thoi.liem_tham_ty_hoi: bỏ vế chi luôn thỏa.
 - nguyet_lang_thien_mon: `gap_kinh_da` đổi thành `da_la_dong_cung` (tr.31; Kình Dương không bao giờ ở Hợi; Kình ở tam phương 177/536 lá, không tính vì sách nói đồng cung).
 - **Cần người quyết:** thêm rule riêng "Cự Cơ Sửu Mùi hạ cách" (tr.34) theo cách đọc thế hội chiếu (Mệnh Sửu/Mùi có Cự Đồng hãm thủ, Cơ ở tam hợp, hoặc Cơ hãm thủ, Cự ở tam hợp; 2,68% lá), chưa xác minh với bản gốc.
+
+## Áp primitive mới (2026-11-28, sau dcc09b2)
+Thêm `year_stem_in`, `birth_hour_in`, `life_stage_in` vào DSL. 14 modifier mới ở 11 rule, test sinh từ lá thật (158/158 xảy ra được). Giờ ngày/đêm theo thông lệ (ngày Mão–Thân, đêm Dậu–Dần), sách không định nghĩa.
+- Tuổi hợp cách (raise): cu_co_mao_dau (Ất Tân Kỷ Bính, tr.34, 144, 24,8%), nhat_xuat_phu_tang (Canh Tân Ất, tr.154, 33%), nguyet_lang_thien_mon (Bính Đinh Nhâm Quý, tr.154, 41%), nhat_sinh_co_ban (Giáp Quý, tr.40, 25%), nhat_nguyet_tang_huy (`tuoi_tan_thin`, Mệnh Thìn tuổi Tân, tr.34, 3,7%; bản dịch ghi Hóa Kỵ nhưng tuổi Tân Cự Môn hóa Lộc, đọc không đòi Kỵ, diễn giải).
+- Ngày/đêm (raise): nhat_xuat_phu_tang `sinh_ban_ngay` (tr.26, 50%), nguyet_lang_thien_mon `sinh_ban_dem` (tr.32, 52%), nguyet_sinh_thuong_hai `sinh_ban_dem` (tr.31, 52%).
+- Thiên Mã ở Tuyệt (lower `ma_dat_tuyet`, tr.162, 47; Mã không bao giờ ở Tử): tai_loc_hiep_ma 57%, loc_ma_giao_tri 18%, ma_lac_khong_vong 35%.
+- than_menh_dong_cung: raise `sinh_vuong_cat` (Trường Sinh/Đế Vượng + cát tinh, tr.151, 10%), lower `tuyet_gap_sat` (Tuyệt + ≥ 2 sát, tr.152, 2,4%).
+- sat_pha_tham: lower `pha_quan_gap_tuan` (Phá Quân thủ Mệnh bị Tuần; bị Triệt thì không giảm, tr.57, 5,6%).
+- Không thêm: nguyet_sinh_thuong_hai tuổi Bính Đinh (trùng 100% `gap_quyen_loc`); kinh_da_giap_menh Lộc Tồn sinh vượng (tr.103 đọc hai cách, rule sắp thu hẹp); "tuổi Tí" tr.32 (cần chi năm); "hợp mệnh cục" thach_trung_an_ngoc.
+- Còn: kinh_da_giap_menh test 5 không thể có (sửa khi thu hẹp); chính tả "Tràng Sinh" → "Trường Sinh" (glossary) còn ở vài definition.

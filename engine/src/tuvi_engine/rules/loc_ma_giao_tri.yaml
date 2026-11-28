@@ -1,14 +1,7 @@
 id: loc_ma_giao_tri
 name_key: pattern.loc_ma_giao_tri
 definition: >-
-  Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc
-  xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143).
-  Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ
-  (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa
-  què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã)
-  sách không xếp xấu, không xét. Chưa mô hình hóa: Mã ở đất Tuyệt, Tử (tr.47, tr.162; DSL chưa đọc vòng Tràng Sinh).
-  Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị
-  Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
+  Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143). Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã) sách không xếp xấu, không xét. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 18% lá của cách. Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
 scope: menh
 when:
   any:
@@ -43,6 +36,9 @@ modifiers:
 - if: {trine_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
   effect: raise
   note_key: pattern.loc_ma_giao_tri.gap_tu_phu_xuong_khuc
+- if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
+  effect: lower
+  note_key: pattern.loc_ma_giao_tri.ma_dat_tuyet
 evidence: [trine]
 status: draft
 review: {by: null, at: null, notes: null}
@@ -147,3 +143,28 @@ tests:
   tuan: [ty, suu]
   triet: [than, dau]
   note: Mã thủ Mệnh, Lộc Tồn ở cung giáp, không phải giao trì
+- expect: true
+  menh: ti
+  stars:
+    suu: ['linh_tinh:H']
+    ti: ['hoa_loc:D@cu_mon']
+    dau: ['loc_ton:B']
+    hoi: ['thien_ma:H']
+  tuan: [than, dau]
+  triet: [thin, ti]
+  life_stage: {suu: tu, thin: de_vuong, ti: lam_quan, ngo: quan_doi, dau: duong, hoi: tuyet}
+  effects: [lower]
+  note: "Mã ở Quan hoặc Tài đồng cung Lộc, cung Mã ở Tuyệt: modifier xét cung chứa Mã trong tam phương"
+- expect: true
+  menh: dan
+  stars:
+    suu: ['da_la:D']
+    dan: ['loc_ton:M', 'dia_kiep:D', 'thien_ma:D']
+    mao: ['kinh_duong:H']
+    than: ['dia_khong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  life_stage: {suu: duong, dan: truong_sinh, mao: moc_duc, ngo: de_vuong, than: benh,
+    tuat: mo}
+  effects: [raise]
+  note: "Mã đồng cung Lộc Tồn ở Mệnh Trường Sinh, không giảm"

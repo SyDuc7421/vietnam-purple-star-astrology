@@ -1,10 +1,10 @@
 ---
 key: pattern.tai_loc_hiep_ma
-version: 5
+version: 6
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.142 (phú cách; Mệnh ở Tràng Sinh, Đế Vượng càng hay), tr.26–27 (Vũ Khúc gặp Lộc Mã phát tài, giàu nơi xa), tr.47–48 (Thiên Mã cần Lộc Tồn, Tử Phủ, Xương Khúc; gặp Không Vong, Đà La; Mã ngộ Không Vong bôn tẩu), tr.143 (Mã Lạc Không Vong), tr.162 (phú nôm: Mã ở Tuyệt địa cùng đường, Đà La với Mã gãy chân); vị trí sao và vòng Tràng Sinh suy từ cách an sao (quét lá số); phần còn lại theo thông lệ'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.142 (phú cách; Mệnh ở Trường Sinh, Đế Vượng càng hay), tr.26–27 (Vũ Khúc gặp Lộc Mã phát tài, giàu nơi xa), tr.47–48 (Thiên Mã cần Lộc Tồn, Tử Phủ, Xương Khúc; gặp Không Vong, Đà La; Mã ngộ Không Vong bôn tẩu), tr.143 (Mã Lạc Không Vong), tr.162 (phú nôm: Mã ở Tuyệt địa cùng đường, Đà La với Mã gãy chân); vị trí sao và vòng Trường Sinh suy từ cách an sao (quét lá số); phần còn lại theo thông lệ'
 ---
 **Tính chất:** Thiên Mã thủ Mệnh, hai cung kề Mệnh một bên có Vũ Khúc, một bên có Hóa Lộc. Sách xếp phú cách (tr.142). Vũ Khúc là tài tinh, gặp Lộc, Mã thì phát tài, giàu ở nơi xa (tr.26–27); Thiên Mã chủ đi lại, biến chuyển. Ngựa được kẹp giữa tiền và lộc: đi đến đâu có của đến đó.
 
@@ -20,6 +20,6 @@ sources:
 - Gia đạo: gắn với cha mẹ, anh em qua chuyện làm ăn; dễ ở xa nhà.
 - Thời vận: thường khá lên rõ từ lúc rời quê hoặc đổi môi trường làm việc.
 
-**Khi nào mạnh, yếu:** Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (đi nhiều mà thu ít); khi Thiên Mã gặp Tuần, Triệt, là ngựa lạc đường, có Lộc chiếu cũng khó dùng (tr.143, tr.48), lá khi đó còn hiện cách Mã Lạc Không Vong; khi Mã đồng cung Đà La (tr.47), luôn có ở Mệnh Hợi. Tăng khi tam phương có Tử Vi, Thiên Phủ, Văn Xương hoặc Văn Khúc (tr.47). Sách nói Mệnh ở đất Tràng Sinh, Đế Vượng thì càng hay (tr.142); theo vòng Tràng Sinh của lá số, Mệnh của cách này luôn rơi vào Lâm Quan hoặc Tuyệt, nên điều "càng hay" đó không xảy ra. Hơn nửa số lá ở Tuyệt, mà phú nôm nói Mã ở đất Tuyệt thì cùng đường (tr.162); rule chưa xét điều này.
+**Khi nào mạnh, yếu:** Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (đi nhiều mà thu ít); khi Thiên Mã gặp Tuần, Triệt, là ngựa lạc đường, có Lộc chiếu cũng khó dùng (tr.143, tr.48), lá khi đó còn hiện cách Mã Lạc Không Vong; khi Mã đồng cung Đà La (tr.47), luôn có ở Mệnh Hợi. Tăng khi tam phương có Tử Vi, Thiên Phủ, Văn Xương hoặc Văn Khúc (tr.47). Sách nói Mệnh ở đất Trường Sinh, Đế Vượng thì càng hay (tr.142); theo vòng Trường Sinh của lá số, Mệnh của cách này luôn rơi vào Lâm Quan hoặc Tuyệt, nên điều "càng hay" đó không xảy ra. Hơn nửa số lá ở Tuyệt (nam Mệnh Hợi, nữ Mệnh Tỵ), mà phú nôm nói Mã ở đất Tuyệt thì cùng đường (tr.162): rule giảm (ghi chú Mã ở đất Tuyệt).
 
 **Cần lưu ý:** Nên đi có kế hoạch, giữ chắc nguồn thu chính trước khi mở thêm nơi, tính kỹ chi phí mỗi chuyến. Tiền góp chung với người thân nên ghi rõ phần của mỗi bên. Với Mệnh Hợi, nên chủ động đặt hạn chót cho từng việc vì dễ đắn đo lâu.

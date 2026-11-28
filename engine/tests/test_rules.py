@@ -121,7 +121,8 @@ def test_in_palace_checks_condition_at_other_palace():
 
 DSL_OPS = {"palace_has", "palace_has_all", "palace_has_any", "trine_has_all", "trine_has_any", "opposite_has_any", "flank",
            "branch_in", "no_main_star", "is_body", "void", "void_on", "brightness_in", "star_at", "one_per_palace",
-           "same_palace", "count_at_least", "transforms", "in_palace", "all", "any", "not"}
+           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "life_stage_in",
+           "all", "any", "not"}
 
 
 def _ops(cond, out: set[str]) -> set[str]:

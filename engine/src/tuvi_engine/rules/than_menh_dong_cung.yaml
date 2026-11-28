@@ -1,14 +1,22 @@
 id: than_menh_dong_cung
 name_key: pattern.than_menh_dong_cung
 definition: >-
-  Cung Thân an cùng cung Mệnh. Sách: Mệnh là thể, Thân là dụng; Thân Mệnh đồng cung thì tốt tăng tốt, xấu càng xấu
-  (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.64). Theo cách an sao chỉ xảy ra với người sinh giờ Tý hoặc Ngọ (quét:
-  100% lá khớp sinh giờ Tý, Ngọ), đều ở cả 12 chi. Không có modifier: sách chỉ nói cách này khuếch đại cung Mệnh, không
-  nêu điều kiện riêng; "tốt, xấu" xem ở chính tinh, phụ tinh cung Mệnh và các cách khác cùng khớp. Chưa mô hình hóa:
-  Thân Mệnh ở Tràng Sinh, Đế Vượng có cát tinh (tr.151 câu 2, DSL chưa đọc vòng Tràng Sinh). Chồng cách: khớp kèm
-  tuan_triet_an_menh 31%, sat_pha_tham 25%, menh_vo_chinh_dieu 16%. Quét 57.258 lá: khớp 16,67%.
+  Cung Thân an cùng cung Mệnh. Sách: Mệnh là thể, Thân là dụng; Thân Mệnh đồng cung thì tốt tăng tốt, xấu càng xấu (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.64). Theo cách an sao chỉ xảy ra với người sinh giờ Tý hoặc Ngọ (quét: 100% lá khớp sinh giờ Tý, Ngọ), đều ở cả 12 chi. Hai modifier theo đôi câu phú tr.151–152: câu 2 (Thân Mệnh đóng ở Trường Sinh, Đế Vượng lại có cát tinh, hạn cũng tốt thì suốt đời thuận) thành raise sinh_vuong_cat; câu 3 (Thân Mệnh cư Tuyệt địa, bản cung nhiều sao xấu Dương Đà, Linh Hỏa, Không Kiếp, vận hạn không tốt thì rất khó khăn) thành lower tuyet_gap_sat. Diễn giải: Thân cư Mệnh nên "Thân Mệnh" ở cùng một chỗ là đúng nghĩa câu sách; vòng Trường Sinh đọc ở cung Mệnh; cát tinh là Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa đồng cung Mệnh; "nhiều sao xấu" là từ hai sát tinh đồng cung (ngưỡng chung của project, không xét sáng hãm). Vế hạn (đại, tiểu hạn) chưa mô hình hóa. Hai câu này nói về Thân Mệnh nói chung, rule chỉ áp cho Thân cư Mệnh vì đây là chỗ thể và dụng trùng nhau, cái tốt cái xấu được phóng to (tr.64). Quét: sinh_vuong_cat khớp 10,0% lá của cách, tuyet_gap_sat 2,4%. Chồng cách: khớp kèm tuan_triet_an_menh 31%, sat_pha_tham 25%, menh_vo_chinh_dieu 16%. Quét 57.258 lá: khớp 16,67%.
 scope: menh
 when: {is_body: true}
+modifiers:
+- if:
+    all:
+    - life_stage_in: {stages: [truong_sinh, de_vuong]}
+    - palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]
+  effect: raise
+  note_key: pattern.than_menh_dong_cung.sinh_vuong_cat
+- if:
+    all:
+    - life_stage_in: {stages: [tuyet]}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+  effect: lower
+  note_key: pattern.than_menh_dong_cung.tuyet_gap_sat
 status: draft
 review: {by: null, at: null, notes: null}
 tests:
@@ -37,3 +45,61 @@ tests:
   stars: {}
   than: than
   note: Thân ở Tài Bạch
+- expect: true
+  menh: suu
+  stars:
+    ty: ['loc_ton:M']
+    suu: ['kinh_duong:D', 'hoa_khoa:D@thai_am']
+    ti: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  life_stage: {ty: suy, suu: de_vuong, dan: lam_quan, ti: truong_sinh, mui: thai,
+    dau: mo}
+  effects: [raise]
+  note: "Thân Mệnh ở Trường Sinh hoặc Đế Vượng, có cát tinh đồng cung (sinh_vuong_cat)"
+- expect: true
+  menh: suu
+  stars:
+    ty: ['loc_ton:M']
+    suu: ['kinh_duong:D']
+    ti: [thien_viet]
+  tuan: [dan, mao]
+  triet: [ty, suu]
+  life_stage: {ty: suy, suu: de_vuong, dan: lam_quan, ti: truong_sinh, mui: thai,
+    dau: mo}
+  effects: []
+  note: "Thân Mệnh ở Đế Vượng nhưng không có cát tinh đồng cung"
+- expect: true
+  menh: ngo
+  stars:
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H', huu_bat]
+    tuat: ['van_xuong:D', 'hoa_khoa:V@van_xuong']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  life_stage: {ty: tu, dan: tuyet, ti: truong_sinh, ngo: moc_duc, mui: quan_doi, tuat: suy}
+  effects: []
+  note: "có cát tinh nhưng Thân Mệnh ở Mộc Dục, không tăng"
+- expect: true
+  menh: hoi
+  stars:
+    ty: ['hoa_quyen:H@vu_khuc']
+    mui: ['da_la:D']
+    tuat: ['linh_tinh:H', 'van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  life_stage: {ty: mo, mao: suy, ti: lam_quan, mui: moc_duc, tuat: thai, hoi: tuyet}
+  effects: [lower]
+  note: "Thân Mệnh ở Tuyệt, hai sát tinh đồng cung (tuyet_gap_sat)"
+- expect: true
+  menh: dan
+  stars:
+    dan: ['hoa_tinh:M']
+    mao: [thien_khoi]
+    tuat: ['da_la:D', 'linh_tinh:H', huu_bat, 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  life_stage: {suu: mo, dan: tuyet, mao: thai, ngo: moc_duc, than: lam_quan, tuat: suy}
+  effects: []
+  note: "Thân Mệnh ở Tuyệt, một sát tinh, chưa giảm"
