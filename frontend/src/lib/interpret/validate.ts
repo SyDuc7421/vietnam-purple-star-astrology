@@ -53,6 +53,17 @@ export function normalizeTerms(text: string, lexicon: LexiconTerm[]) {
   return out;
 }
 
+/** kb_key thiếu tiền tố (vd "sat_pha_tham" thay vì "pattern.sat_pha_tham"): sửa khi chỉ có đúng một key khớp. */
+export function repairKbKeys(out: SectionOutput, ctx: InterpretContext): SectionOutput {
+  const keys = new Set(ctx.kb.map((e) => e.key));
+  const fix = (k: string) => {
+    if (keys.has(k)) return k;
+    const hits = [...keys].filter((x) => x.endsWith(`.${k}`) && x.split(".").length === k.split(".").length + 1);
+    return hits.length === 1 ? hits[0] : k;
+  };
+  return { ...out, paragraphs: out.paragraphs.map((p) => ({ ...p, claims: p.claims.map((c) => ({ ...c, kb_keys: c.kb_keys.map(fix) })) })) };
+}
+
 export function validateOutput(out: SectionOutput, ctx: InterpretContext): string[] {
   const errors: string[] = [];
   const factIds = new Set(ctx.facts.map((f) => f.id));
@@ -73,6 +84,12 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     if (Array.isArray(f.main)) for (const c of f.main as { star: string }[]) stars.add(c.star);
   }
   const patterns = new Set(ctx.matches.map((m) => m.rule_id));
+  // Sao có đắc tính trong context (sao gốc): dùng để bắt "<sao không đắc tính> và <sao> <đắc tính>"
+  const bright = new Set<string>();
+  for (const f of ctx.facts) {
+    if (typeof f.star === "string" && f.brightness && !f.flowing) bright.add(f.star);
+    if (Array.isArray(f.main)) for (const c of f.main as { star: string; brightness?: string }[]) if (c.brightness) bright.add(c.star);
+  }
 
   if (out.section !== ctx.section) errors.push(`section phải là "${ctx.section}"`);
   if (!out.paragraphs.length) errors.push("không có đoạn nào");
@@ -122,6 +139,7 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
         if (wordRe(lit, "iu").test(text)) errors.push(`${at}: dùng cụm dịch nghĩa đen "${lit}" (${t.label})`);
     if (CHINESE_CHARS.test(text)) errors.push(`${at}: có chữ Hán`);
     if (BRIGHTNESS_CODE.test(text)) errors.push(`${at}: lộ mã đắc tính, hãy viết bằng chữ (miếu, vượng, đắc, bình, hãm)`);
+    for (const id of sharedBrightness(text, ctx, bright)) errors.push(`${at}: đắc tính đặt sau cụm sao nhưng ${label(ctx, id)} không có đắc tính, hãy đặt đắc tính ngay sau sao có nó`);
     for (const id of flowingBrightness(text, ctx)) errors.push(`${at}: gán đắc tính cho sao lưu ${label(ctx, id)}, sao lưu không có miếu, vượng, đắc, bình, hãm`);
     if (META.test(text)) errors.push(`${at}: nhắc tới dữ liệu đầu vào ("dữ kiện", "tri thức"…), hãy viết thẳng nội dung cho người đọc`);
     if ((text.match(ENGLISH) ?? []).length >= 3) errors.push(`${at}: có câu tiếng Anh`);
@@ -155,6 +173,24 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
     });
   });
   return errors;
+}
+
+// "Hữu Bật và Thiên Mã đắc", "Phục Binh, Tang Môn hãm": sao đứng trước không có đắc tính mà đọc như có
+function sharedBrightness(text: string, ctx: InterpretContext, bright: Set<string>) {
+  const names = ctx.lexicon
+    .filter((t) => t.kind === "star")
+    .flatMap((t) => [t.label, ...t.aliases].map((n) => ({ id: t.id, n })))
+    .sort((a, b) => b.n.length - a.n.length);
+  const alt = names.map((x) => escape(x.n)).join("|");
+  const byName = new Map(names.map((x) => [x.n.toLowerCase(), x.id]));
+  const re = new RegExp(`${B}(${alt})\\s*(?:,|và)\\s*(?:${alt})\\s+(?:miếu|vượng|đắc|bình|hãm)${E}`, "giu");
+  const out = new Set<string>();
+  for (const m of text.matchAll(re)) {
+    const id = byName.get(m[1].toLowerCase());
+    // sao lưu do flowingBrightness lo; chỉ xét sao gốc không có đắc tính
+    if (id && !bright.has(id)) out.add(id);
+  }
+  return out;
 }
 
 function flowingBrightness(text: string, ctx: InterpretContext) {

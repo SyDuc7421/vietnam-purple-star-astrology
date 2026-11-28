@@ -3,7 +3,7 @@ import { fallbackOutput } from "./fallback";
 import { cacheKey, layeredStore } from "./cache";
 import { interpretSection, type Deps } from "./interpret";
 import type { InterpretContext, InterpretEvent, SectionOutput } from "./types";
-import { mentionedTerms, normalizeTerms, validateOutput } from "./validate";
+import { mentionedTerms, normalizeTerms, repairKbKeys, validateOutput } from "./validate";
 
 const ctx: InterpretContext = {
   section: "overview",
@@ -162,6 +162,20 @@ describe("validateOutput", () => {
     for (const t of ["Đà La lưu cùng Hỏa Tinh đắc làm chậm việc.", "Kình Dương hãm, lưu ý lời nói.", "Kình Dương hãm lưu ý lời nói.", "Đà La lưu ở Mệnh."]) {
       expect(validateOutput(withText(t), withFlowing).join()).not.toMatch(/sao lưu/);
     }
+  });
+
+  it("đắc tính đặt sau cụm sao mà sao đầu không có đắc tính", () => {
+    const c = { ...ctx, facts: [...ctx.facts, { id: "f.menh.hoa_tinh", type: "star_in_palace", palace: "menh", star: "hoa_tinh", brightness: "đắc" }, { id: "f.menh.kinh_duong", type: "star_in_palace", palace: "menh", star: "kinh_duong" }] };
+    expect(validateOutput(withText("Kình Dương và Hỏa Tinh đắc làm việc gấp."), c).join()).toMatch(/Kình Dương không có đắc tính/);
+    expect(validateOutput(withText("Kình Dương, Hỏa Tinh hãm."), c).join()).toMatch(/Kình Dương không có đắc tính/);
+    expect(validateOutput(withText("Hỏa Tinh đắc và Kình Dương làm việc gấp."), c).join()).not.toMatch(/không có đắc tính/);
+    expect(validateOutput(withText("Hỏa Tinh và Tham Lang miếu."), { ...c, facts: [...c.facts, { id: "x", type: "star_in_palace", star: "tham_lang", brightness: "miếu" }] }).join()).not.toMatch(/không có đắc tính/);
+  });
+
+  it("sửa kb_key thiếu tiền tố khi chỉ có một key khớp", () => {
+    const c = { ...ctx, kb: [...ctx.kb, { key: "pattern.sat_pha_tham", body: "x" }] };
+    const out = withText("Tham Lang.", [{ statement: "x", fact_ids: [], kb_keys: ["sat_pha_tham", "palace.menh", "bia"] }]);
+    expect(repairKbKeys(out, c).paragraphs[0].claims[0].kb_keys).toEqual(["pattern.sat_pha_tham", "palace.menh", "bia"]);
   });
 
   it("cổ thư luận: câu phú phải có trong danh sách, không trùng, có câu khớp thì phải chọn", () => {
