@@ -15,8 +15,9 @@ from tuvi_engine.stars import MAIN_STARS
 RULES, VERSION = load_rules()
 
 
-def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=()) -> dict:
-    """Lá số tổng hợp: stars = {chi: ["sao", "sao:M", …]}."""
+def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
+          year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None) -> dict:
+    """Lá số tổng hợp: stars = {chi: ["sao", "sao:M", …]}, life_stage = {chi: "truong_sinh", …}."""
     palaces = []
     for b in BRANCHES:
         items = []
@@ -26,8 +27,10 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=()) ->
             items.append({"id": sid, "kind": "main" if sid in MAIN_STARS else "minor", "brightness": bri or None})
             if host:
                 items[-1]["transforms"] = host
-        palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items})
-    return {"palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet)}}
+        palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items,
+                        "life_stage": (life_stage or {}).get(b)})
+    return {"palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet),
+                                           "stem_branch": {"year": f"{year_stem}_ty", "hour": f"giap_{hour}"}}}
 
 
 CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
@@ -35,7 +38,8 @@ CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
 
 @pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
 def test_rule_case(rule, i, case):
-    chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()))
+    chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()),
+                  case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"))
     # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
     matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
@@ -59,6 +63,26 @@ def test_evidence_is_real_fact_id():
         fact_ids = {f["id"] for f in build_facts(chart)["facts"]}
         for m in match_rules(chart)["matches"]:
             assert set(m["evidence_fact_ids"]) <= fact_ids, (path.stem, m)
+
+
+def test_primitive_year_stem_hour_life_stage():
+    chart = synth("ty", {"ngo": ["thien_ma"]}, year_stem="tan", hour="mao", life_stage={"ty": "de_vuong", "ngo": "tuyet"})
+    ctx = Context(chart, "ty")
+    assert evaluate({"year_stem_in": ["at", "tan"]}, ctx)[0]
+    assert not evaluate({"year_stem_in": ["giap"]}, ctx)[0]
+    assert evaluate({"birth_hour_in": ["mao", "thin"]}, ctx)[0]
+    assert not evaluate({"birth_hour_in": ["ty"]}, ctx)[0]
+    assert evaluate({"life_stage_in": {"stages": ["de_vuong"]}}, ctx)[0]
+    assert evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "thien_ma"}}, ctx)[0]
+    assert not evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "loc_ton"}}, ctx)[0]
+
+
+def test_new_primitives_on_real_chart():
+    chart = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="male"))  # Canh Ngọ, giờ Tỵ
+    ctx = Context(chart, chart["center"]["life_branch"])
+    assert evaluate({"year_stem_in": ["canh"]}, ctx)[0]
+    assert evaluate({"birth_hour_in": ["ti"]}, ctx)[0]
+    assert evaluate({"life_stage_in": {"stages": [ctx.palace["life_stage"]]}}, ctx)[0]
 
 
 def test_primitive_la_bao_loi():

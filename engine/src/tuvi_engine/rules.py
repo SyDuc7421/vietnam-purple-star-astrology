@@ -13,6 +13,9 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   count_at_least: {stars: [...], min: n, where: palace|trine}   # có ≥ n sao trong danh sách
   transforms: {transformation, star, where: palace|trine}          # Hóa này đúng là Hóa của sao gốc `star`
   in_palace: {palace, when: đk}                         # xét `when` tại cung khác (liên kết giữa các cung)
+  year_stem_in: [can]              # can năm sinh (giap, at, … quy)
+  birth_hour_in: [chi]             # chi giờ sinh
+  life_stage_in: {stages: [...], star?}   # vòng Tràng Sinh của cung đang xét; có `star` thì xét cung chứa sao đó (trong tam phương)
   all: [đk]   any: [đk]   not: đk
 Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/sai, fact id làm căn cứ).
 """
@@ -131,6 +134,13 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     if op == "in_palace":
         other = next(b for b, p in ctx.by_branch.items() if p["name"] == arg["palace"])
         return evaluate(arg["when"], Context(ctx.chart, other))
+    if op == "year_stem_in":
+        return ctx.center["stem_branch"]["year"].split("_")[0] in arg, set()
+    if op == "birth_hour_in":
+        return ctx.center["stem_branch"]["hour"].split("_")[1] in arg, set()
+    if op == "life_stage_in":
+        bs = ctx.find(arg["star"], ctx.trine) if "star" in arg else here
+        return any(ctx.by_branch[b].get("life_stage") in arg["stages"] for b in bs), set()
     if op in ("all", "any"):
         results = [evaluate(c, ctx) for c in arg]
         ok = all(r[0] for r in results) if op == "all" else any(r[0] for r in results)
