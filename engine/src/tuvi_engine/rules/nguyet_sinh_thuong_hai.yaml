@@ -38,24 +38,28 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 5, gender: male}
   menh: dau
   at: ty
   stars:
     ty: ['thai_duong:H']
   note: Điền Trạch Tý không có Thái Âm
 - expect: false
+  real_chart: {dob: '1940-03-04', hour: 11, gender: male}
   menh: mao
   at: ngo
   stars:
     ngo: ['thai_am:H', thien_dong]
   note: Thái Âm ở Điền Trạch Ngọ, sai chi
 - expect: false
+  real_chart: {dob: '1940-05-27', hour: 8, gender: male}
   menh: dau
   at: ty
   stars:
     ngo: ['thai_am:H', thien_dong]
   note: Thái Âm ở Ngọ chỉ xung chiếu Điền Trạch Tý
 - expect: true
+  real_chart: {dob: '1944-05-08', hour: 8, gender: male}
   menh: dau
   at: ty
   stars:
@@ -67,6 +71,7 @@ tests:
   effects: []
   note: "Thái Âm ở Tý tại Điền Trạch, sinh ban ngày, không điều kiện tăng giảm; Tả Hữu và Tuần Triệt đều ở ngoài tam phương Điền Trạch"
 - expect: true
+  real_chart: {dob: '1945-01-08', hour: 3, gender: male}
   menh: dau
   at: ty
   stars:
@@ -79,6 +84,7 @@ tests:
   effects: [raise]
   note: "Tả Phụ hoặc Hữu Bật hội"
 - expect: true
+  real_chart: {dob: '1955-05-30', hour: 8, gender: male}
   menh: dau
   at: ty
   stars:
@@ -90,6 +96,7 @@ tests:
   effects: [raise]
   note: "Hóa Quyền hoặc Hóa Lộc hội"
 - expect: true
+  real_chart: {dob: '1970-03-16', hour: 6, gender: male}
   menh: dau
   at: ty
   stars:
@@ -102,6 +109,7 @@ tests:
   effects: [raise]
   note: "Lộc Tồn hội"
 - expect: true
+  real_chart: {dob: '1944-08-07', hour: 10, gender: male}
   menh: dau
   at: ty
   stars:
@@ -113,6 +121,7 @@ tests:
   effects: [lower, raise]
   note: "hai sát tinh đồng cung Điền Trạch"
 - expect: true
+  real_chart: {dob: '1941-02-24', hour: 5, gender: male}
   menh: dau
   at: ty
   stars:
@@ -126,6 +135,7 @@ tests:
   effects: [lower, raise]
   note: "ba sát tinh trong tam phương"
 - expect: true
+  real_chart: {dob: '1972-06-05', hour: 8, gender: male}
   menh: dau
   at: ty
   stars:
@@ -138,6 +148,7 @@ tests:
   effects: [raise]
   note: "một sát tinh ở Điền Trạch chưa hạ cách"
 - expect: true
+  real_chart: {dob: '1974-03-18', hour: 6, gender: male}
   menh: dau
   at: ty
   stars:
@@ -149,6 +160,7 @@ tests:
   effects: [lower]
   note: "Tuần đóng Điền Trạch"
 - expect: true
+  real_chart: {dob: '1943-05-17', hour: 8, gender: male}
   menh: dau
   at: ty
   stars:
@@ -161,6 +173,7 @@ tests:
   effects: [lower, raise]
   note: "Triệt đóng Điền Trạch"
 - expect: true
+  real_chart: {dob: '1954-07-05', hour: 10, gender: male}
   menh: dau
   at: ty
   stars:
@@ -173,6 +186,7 @@ tests:
   effects: [raise]
   note: "sinh ban đêm (tr.31)"
 - expect: true
+  real_chart: {dob: '1946-07-08', hour: 10, gender: male}
   menh: dau
   at: ty
   stars:

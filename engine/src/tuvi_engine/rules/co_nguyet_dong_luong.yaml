@@ -21,6 +21,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-03-18', hour: 1, gender: male}
   menh: dan
   stars:
     dan: [thien_co, thai_am]
@@ -28,6 +29,7 @@ tests:
     ngo: [thien_luong]
   effects: []
 - expect: false
+  real_chart: {dob: '1941-05-12', hour: 4, gender: male}
   menh: suu
   stars:
     suu: ['thien_co:H']
@@ -37,6 +39,7 @@ tests:
   triet: [thin, ti]
   note: thiếu một trong bốn sao
 - expect: false
+  real_chart: {dob: '1941-02-10', hour: 1, gender: male}
   menh: suu
   stars:
     suu: ['thai_am:V']
@@ -45,6 +48,7 @@ tests:
   triet: [thin, ti]
   note: chỉ hai trong bốn sao ở tam phương
 - expect: true
+  real_chart: {dob: '1952-06-16', hour: 8, gender: male}
   menh: tuat
   stars:
     dan: ['thien_dong:M', 'thien_luong:V', 'linh_tinh:D']
@@ -55,6 +59,7 @@ tests:
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh (gap_sat, quy ước project)
 - expect: true
+  real_chart: {dob: '1952-02-11', hour: 6, gender: male}
   menh: than
   stars:
     ty: ['thien_luong:V', 'kinh_duong:H']
@@ -65,6 +70,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương (gap_sat)
 - expect: true
+  real_chart: {dob: '1941-03-17', hour: 1, gender: male}
   menh: dan
   stars:
     dan: ['thien_dong:M', 'thien_luong:V']
@@ -76,6 +82,7 @@ tests:
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
+  real_chart: {dob: '1944-03-20', hour: 9, gender: male}
   menh: ngo
   stars:
     dan: ['dia_khong:D']
@@ -86,6 +93,7 @@ tests:
   effects: []
   note: chỉ Địa Không ở tam phương, chưa đủ hai trong Không Kiếp Kỵ
 - expect: true
+  real_chart: {dob: '1940-03-18', hour: 3, gender: male}
   menh: ty
   stars:
     ty: ['thien_dong:V', 'thai_am:V', 'hoa_ky:M@thien_dong']
@@ -96,6 +104,7 @@ tests:
   effects: [lower]
   note: Hóa Kỵ ở Mệnh cùng Không hoặc Kiếp ở tam phương, đủ hai (khong_kiep_ky, tr.24)
 - expect: true
+  real_chart: {dob: '1943-12-20', hour: 8, gender: male}
   menh: thin
   stars:
     ty: ['thien_dong:V', 'thai_am:V']
@@ -106,6 +115,7 @@ tests:
   effects: []
   note: Không Kiếp/Hóa Kỵ ở cung giáp, ngoài tam phương
 - expect: true
+  real_chart: {dob: '1943-11-01', hour: 3, gender: male}
   menh: than
   stars:
     ty: ['thien_dong:V', 'thai_am:V']
@@ -117,6 +127,7 @@ tests:
   effects: [lower]
   note: Địa Không, Địa Kiếp cùng ở tam phương (khong_kiep_ky, tr.24)
 - expect: true
+  real_chart: {dob: '1940-03-18', hour: 3, gender: male}
   menh: ty
   stars:
     ty: ['thien_dong:V', 'thai_am:V', 'hoa_ky:M@thien_dong']

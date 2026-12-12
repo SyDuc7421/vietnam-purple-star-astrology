@@ -43,12 +43,14 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-08', hour: 8, gender: male}
   menh: thin
   at: mui
   stars:
     mui: ['thai_duong:D', 'thai_am:D']
   effects: []
 - expect: true
+  real_chart: {dob: '1940-02-26', hour: 4, gender: male}
   menh: tuat
   at: suu
   stars:
@@ -56,12 +58,14 @@ tests:
   effects: []
   note: Nhật Nguyệt đồng cung Sửu
 - expect: false
+  real_chart: {dob: '1940-01-08', hour: 8, gender: male}
   menh: thin
   at: mui
   stars:
     mui: ['thai_duong:D']
   note: Thiếu Thái Âm
 - expect: true
+  real_chart: {dob: '1940-04-15', hour: 3, gender: male}
   menh: suu
   at: thin
   stars:
@@ -69,6 +73,7 @@ tests:
     tuat: ['thai_am:M']
   effects: []
 - expect: true
+  real_chart: {dob: '1940-06-03', hour: 10, gender: male}
   menh: mui
   at: tuat
   stars:
@@ -77,6 +82,7 @@ tests:
   effects: [lower]
   note: Nhật hãm tại Điền Trạch Tuất
 - expect: true
+  real_chart: {dob: '1940-02-12', hour: 1, gender: male}
   menh: suu
   at: thin
   stars:
@@ -85,12 +91,14 @@ tests:
   effects: [lower]
   note: Nguyệt hãm tại Điền Trạch Thìn, Nhật hãm xung chiếu
 - expect: false
+  real_chart: {dob: '1940-04-15', hour: 3, gender: male}
   menh: suu
   at: thin
   stars:
     thin: ['thai_duong:V']
   note: Thiếu sao xung chiếu
 - expect: false
+  real_chart: {dob: '1940-08-05', hour: 8, gender: male}
   menh: ty
   at: mao
   stars:
@@ -98,6 +106,7 @@ tests:
     hoi: ['thai_am:M']
   note: Điền Trạch ở Mão, ngoài Thìn Tuất Sửu Mùi
 - expect: true
+  real_chart: {dob: '1946-01-28', hour: 9, gender: male}
   menh: thin
   at: mui
   stars:
@@ -106,6 +115,7 @@ tests:
   effects: [raise]
   note: Tả Phụ hội
 - expect: true
+  real_chart: {dob: '1947-10-20', hour: 6, gender: male}
   menh: thin
   at: mui
   stars:
@@ -114,22 +124,30 @@ tests:
   effects: []
   note: Tả Phụ ngoài tam phương
 - expect: true
-  menh: thin
-  at: mui
+  real_chart: {dob: '1985-02-04', hour: 4, gender: male}
+  menh: tuat
+  at: suu
   stars:
-    mui: ['thai_duong:D', 'thai_am:D']
-    mao: [hoa_quyen]
+    suu: ['thai_duong:D', 'thai_am:V']
+    ti: [hoa_quyen]
+  tuan: [tuat, hoi]
+  triet: [ngo, mui]
   effects: [raise]
-  note: Hóa Quyền hội
+  note: Hóa Quyền ở Tỵ hội Điền Trạch Sửu
 - expect: true
-  menh: thin
-  at: mui
+  real_chart: {dob: '1984-03-26', hour: 2, gender: male}
+  menh: suu
+  at: thin
   stars:
-    mui: ['thai_duong:D', 'thai_am:D']
-    ty: [hoa_quyen]
-  effects: []
-  note: Hóa Quyền ngoài tam phương
+    thin: ['thai_am:H']
+    tuat: ['thai_duong:H']
+    suu: [hoa_quyen]
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  effects: [lower]
+  note: Hóa Quyền ở Sửu, ngoài tam phương Điền Trạch Thìn; chỉ còn giảm do Thái Dương hãm
 - expect: true
+  real_chart: {dob: '1945-05-07', hour: 0, gender: male}
   menh: thin
   at: mui
   stars:
@@ -138,6 +156,7 @@ tests:
   effects: [raise]
   note: Lộc Tồn hội
 - expect: true
+  real_chart: {dob: '1943-05-24', hour: 1, gender: male}
   menh: thin
   at: mui
   stars:
@@ -146,6 +165,7 @@ tests:
   effects: []
   note: Lộc Tồn ngoài tam phương
 - expect: true
+  real_chart: {dob: '1949-09-19', hour: 4, gender: female}
   menh: thin
   at: mui
   stars:
@@ -153,16 +173,19 @@ tests:
   effects: [lower]
   note: Hai sát tinh đồng cung Điền Trạch
 - expect: true
+  real_chart: {dob: '1984-02-20', hour: 10, gender: male}
   menh: thin
   at: mui
   stars:
     mui: ['thai_duong:D', 'thai_am:D']
-    mao: [dia_khong]
-    hoi: [dia_kiep]
-    suu: [linh_tinh]
+    suu: ['da_la:D', 'dia_khong:H']
+    mao: ['kinh_duong:H']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
   effects: [lower]
-  note: Ba sát tinh trong tam phương
+  note: Ba sát tinh trong tam phương (Đà Không ở Sửu, Kình ở Mão)
 - expect: true
+  real_chart: {dob: '1940-11-25', hour: 7, gender: female}
   menh: thin
   at: mui
   stars:
@@ -170,6 +193,7 @@ tests:
   effects: []
   note: Một sát tinh chưa hạ cách
 - expect: true
+  real_chart: {dob: '1944-03-13', hour: 11, gender: male}
   menh: thin
   at: mui
   stars:
@@ -178,6 +202,7 @@ tests:
   effects: [lower]
   note: Tuần đóng Điền Trạch
 - expect: true
+  real_chart: {dob: '1940-03-04', hour: 10, gender: male}
   menh: thin
   at: mui
   stars:
@@ -186,6 +211,7 @@ tests:
   effects: [lower]
   note: Triệt đóng Điền Trạch
 - expect: true
+  real_chart: {dob: '1974-02-18', hour: 10, gender: male}
   menh: thin
   at: mui
   stars:

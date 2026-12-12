@@ -24,6 +24,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-03-08', hour: 3, gender: male}
   menh: ty
   stars:
     ty: ['loc_ton:M']
@@ -35,6 +36,7 @@ tests:
   effects: []
   note: tuổi Quý, Lộc Tồn Tý luôn bị Triệt, Địa Không ở Thân hội về
 - expect: true
+  real_chart: {dob: '1942-09-21', hour: 1, gender: male}
   menh: than
   stars:
     ty: ['kinh_duong:H', 'dia_kiep:H']
@@ -44,6 +46,7 @@ tests:
   effects: []
   note: tuổi Nhâm Ngọ, Hóa Lộc (Thiên Lương) ở Mệnh gặp Tuần, Địa Kiếp ở Tý hội về
 - expect: true
+  real_chart: {dob: '1940-11-25', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: ['dia_khong:H', 'hoa_loc:M@thai_duong']
@@ -53,6 +56,7 @@ tests:
   effects: [lower]
   note: tuổi Canh, Hóa Lộc gặp Triệt, Địa Không đồng cung Mệnh
 - expect: false
+  real_chart: {dob: '1940-03-04', hour: 8, gender: male}
   menh: ngo
   stars:
     ngo: ['hoa_loc:M@thai_duong']
@@ -61,6 +65,7 @@ tests:
   triet: [ngo, mui]
   note: Lộc ở Mệnh bị Triệt nhưng tam phương không có Không Kiếp
 - expect: false
+  real_chart: {dob: '1940-01-15', hour: 1, gender: male}
   menh: ty
   stars:
     ty: ['dia_kiep:H', 'hoa_loc:M@vu_khuc']
@@ -69,6 +74,7 @@ tests:
   triet: [than, dau]
   note: Lộc gặp Địa Kiếp nhưng Mệnh không bị Tuần Triệt
 - expect: false
+  real_chart: {dob: '1940-03-11', hour: 1, gender: male}
   menh: dan
   stars:
     than: ['loc_ton:B']

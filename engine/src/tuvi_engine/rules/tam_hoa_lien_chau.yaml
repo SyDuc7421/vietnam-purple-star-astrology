@@ -36,6 +36,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1946-06-24', hour: 7, gender: male}
   menh: hoi
   stars:
     mao: ['hoa_khoa:V@van_xuong']
@@ -46,6 +47,7 @@ tests:
   effects: []
   note: dạng cùng Mệnh — Quyền ở Mệnh, Khoa ở Quan Lộc, Lộc ở Tài Bạch (tuổi Bính)
 - expect: true
+  real_chart: {dob: '1958-06-23', hour: 11, gender: male}
   menh: mui
   stars:
     ngo: ['kinh_duong:H', hoa_khoa@huu_bat]
@@ -56,6 +58,7 @@ tests:
   effects: []
   note: dạng liên châu — Huynh Đệ, Mệnh, Phụ Mẫu (tuổi Mậu); Kình Dương ở Huynh Đệ ngoài tam phương, không tính sát
 - expect: true
+  real_chart: {dob: '1955-01-17', hour: 0, gender: male}
   menh: suu
   stars:
     suu: ['da_la:D', 'hoa_tinh:B', 'hoa_quyen:D@pha_quan']
@@ -66,6 +69,7 @@ tests:
   effects: [lower]
   note: Đà La, Hỏa Tinh cùng ở Mệnh — gặp sát tinh
 - expect: true
+  real_chart: {dob: '1957-05-13', hour: 3, gender: male}
   menh: dan
   stars:
     dan: ['hoa_quyen:V@thien_dong']
@@ -76,6 +80,7 @@ tests:
   effects: [lower]
   note: Hóa Quyền ở Mệnh Dần bị Triệt
 - expect: true
+  real_chart: {dob: '1948-10-18', hour: 9, gender: male}
   menh: suu
   stars:
     ty: ['hoa_quyen:H@thai_am']
@@ -86,6 +91,7 @@ tests:
   effects: [lower]
   note: dạng liên châu, Hóa Quyền ở Huynh Đệ (Tý) bị Triệt — cung ngoài tam phương vẫn tính
 - expect: true
+  real_chart: {dob: '1954-06-28', hour: 1, gender: male}
   menh: ti
   stars:
     suu: ['da_la:D', 'hoa_quyen:D@pha_quan']
@@ -96,6 +102,7 @@ tests:
   effects: []
   note: Tuần ở Mệnh (Hóa Lộc) nhưng Hóa Quyền ở Sửu không bị — không giảm
 - expect: false
+  real_chart: {dob: '1957-03-11', hour: 1, gender: male}
   menh: dan
   stars:
     dan: ['hoa_loc:V@thai_am', 'hoa_khoa:V@thien_co']
@@ -104,6 +111,7 @@ tests:
   triet: [dan, mao]
   note: hai Hóa chung cung Mệnh — không đủ mỗi cung một Hóa
 - expect: false
+  real_chart: {dob: '1944-02-28', hour: 9, gender: male}
   menh: ngo
   stars:
     ty: ['hoa_quyen:H@pha_quan']
@@ -113,6 +121,7 @@ tests:
   triet: [than, dau]
   note: biên — Hóa Quyền ở Thiên Di xung chiếu, không phải Tài Bạch hay Quan Lộc
 - expect: false
+  real_chart: {dob: '1942-03-09', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['hoa_quyen:B@tu_vi']

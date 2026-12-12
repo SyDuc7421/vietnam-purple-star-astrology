@@ -43,6 +43,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1978-02-13', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -53,6 +54,7 @@ tests:
   effects: []
   note: tuổi Mậu Ngọ, Lộc Tồn Tỵ, Kình Ngọ, Đà Thìn, không điều kiện nào
 - expect: true
+  real_chart: {dob: '1958-02-24', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -63,6 +65,7 @@ tests:
   effects: [lower]
   note: tuổi Mậu Tuất, Tuần ở Mệnh
 - expect: true
+  real_chart: {dob: '1956-02-13', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -73,6 +76,7 @@ tests:
   effects: [lower]
   note: tuổi Bính Thân, Lộc Tồn Tỵ luôn bị Triệt; Tuần Triệt cùng ở Mệnh chỉ tính một lần
 - expect: true
+  real_chart: {dob: '1948-04-12', hour: 11, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -84,6 +88,7 @@ tests:
   effects: [raise]
   note: Văn Xương ở Thiên Di xung chiếu
 - expect: true
+  real_chart: {dob: '1948-09-06', hour: 4, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -94,6 +99,7 @@ tests:
   effects: []
   note: Văn Xương ở Ngọ (cung giáp), ngoài tam phương Mệnh Tỵ
 - expect: true
+  real_chart: {dob: '1948-03-22', hour: 10, gender: male}
   menh: ti
   stars:
     suu: ['tu_vi:V']
@@ -105,6 +111,7 @@ tests:
   effects: [raise]
   note: tuổi Mậu, Hóa Lộc (Tham Lang) đồng cung Lộc Tồn; Tử Vi ở Sửu chỉ hội, không tính Tử Phủ Đồng
 - expect: true
+  real_chart: {dob: '1942-03-02', hour: 3, gender: male}
   menh: hoi
   stars:
     ty: ['thien_dong:V', 'kinh_duong:H']
@@ -116,6 +123,7 @@ tests:
   effects: [raise]
   note: tuổi Nhâm, Thiên Phủ đồng cung Lộc Tồn
 - expect: true
+  real_chart: {dob: '1968-02-19', hour: 9, gender: male}
   menh: ti
   stars:
     suu: ['thien_phu:M']
@@ -127,6 +135,7 @@ tests:
   effects: []
   note: Thiên Phủ ở Sửu chỉ hội về Mệnh, không đồng cung
 - expect: true
+  real_chart: {dob: '1988-02-22', hour: 9, gender: female}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -137,6 +146,7 @@ tests:
   effects: [lower]
   note: Hỏa Tinh đồng cung Lộc Tồn
 - expect: true
+  real_chart: {dob: '1944-07-24', hour: 5, gender: male}
   menh: dan
   stars:
     suu: ['da_la:D']
@@ -148,6 +158,7 @@ tests:
   effects: [lower]
   note: tuổi Giáp, Địa Không ở Ngọ hội về Mệnh Dần
 - expect: true
+  real_chart: {dob: '1958-01-20', hour: 7, gender: male}
   menh: ngo
   stars:
     ty: ['thien_co:M']
@@ -159,6 +170,7 @@ tests:
   effects: [lower, lower]
   note: tuổi Đinh, Thiên Cơ xung chiếu, Địa Kiếp và Hóa Kỵ (Cự Môn) đồng cung, thêm tổ hợp Cơ Không Kiếp Kỵ
 - expect: false
+  real_chart: {dob: '1948-02-16', hour: 3, gender: male}
   menh: hoi
   stars:
     ti: ['loc_ton:D']

@@ -36,6 +36,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1942-05-04', hour: 4, gender: male}
   menh: ty
   stars:
     ty: ['cu_mon:V', 'kinh_duong:H']
@@ -46,6 +47,7 @@ tests:
   effects: []
   note: Mệnh Tý, Thái Dương vượng ở Quan Lộc Thìn; Lộc Tồn ở cung giáp không tính
 - expect: true
+  real_chart: {dob: '1943-03-01', hour: 8, gender: male}
   menh: ngo
   stars:
     ty: ['loc_ton:M']
@@ -57,6 +59,7 @@ tests:
   effects: [raise]
   note: tuổi Quý — Cự Môn hóa Quyền, Lộc Tồn ở Thiên Di; Mệnh Ngọ (Thái Dương hãm ở Quan Lộc, Cự vượng nên không khớp nhat_nguyet_tang_huy)
 - expect: true
+  real_chart: {dob: '1940-06-03', hour: 11, gender: male}
   menh: ngo
   stars:
     ngo: ['cu_mon:V']
@@ -67,6 +70,7 @@ tests:
   effects: []
   note: chỉ một Hóa Lộc ở tam phương, chưa đủ hai để tăng
 - expect: true
+  real_chart: {dob: '1943-01-25', hour: 1, gender: male}
   menh: ty
   stars:
     ty: ['cu_mon:V', 'kinh_duong:H', 'dia_kiep:H']
@@ -76,6 +80,7 @@ tests:
   effects: [lower]
   note: Kình Dương, Địa Kiếp đồng cung Mệnh (gap_sat)
 - expect: true
+  real_chart: {dob: '1957-06-17', hour: 6, gender: male}
   menh: ty
   stars:
     ty: ['cu_mon:V', 'hoa_ky:M@cu_mon']
@@ -86,6 +91,7 @@ tests:
   effects: [lower, raise]
   note: tuổi Đinh — Cự Môn hóa Kỵ (gap_ky), Lộc Tồn và Hóa Khoa ở Thiên Di (gap_cat)
 - expect: true
+  real_chart: {dob: '1942-05-04', hour: 4, gender: male}
   menh: ty
   stars:
     ty: ['cu_mon:V', 'kinh_duong:H']
@@ -96,6 +102,7 @@ tests:
   effects: []
   note: biên — một Hóa Khoa ở tam phương, Lộc Tồn ở cung giáp không tính
 - expect: false
+  real_chart: {dob: '1950-01-23', hour: 9, gender: male}
   menh: thin
   stars:
     mao: ['hoa_quyen:V@tham_lang']
@@ -106,6 +113,7 @@ tests:
   triet: [than, dau]
   note: Cự Môn thủ Mệnh Thìn (sai chi)
 - expect: false
+  real_chart: {dob: '1954-02-08', hour: 8, gender: male}
   menh: ngo
   stars:
     ty: ['cu_mon:V']

@@ -24,11 +24,13 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-03-29', hour: 10, gender: male}
   menh: ti
   stars:
     ti: [tu_vi, ta_phu]
     dau: [huu_bat]
 - expect: false
+  real_chart: {dob: '1940-08-12', hour: 8, gender: male}
   menh: ty
   stars:
     ty: ['tu_vi:V']
@@ -37,6 +39,7 @@ tests:
   triet: [ngo, mui]
   note: chỉ một trong Tả Hữu ở tam phương
 - expect: true
+  real_chart: {dob: '1952-05-05', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['thien_tuong:D', 'dia_khong:H']
@@ -47,6 +50,7 @@ tests:
   effects: []
   note: Tả Hữu đồng cung Mệnh (chỉ có ở Sửu Mùi), lá luôn khớp kèm quan_than_khanh_hoi
 - expect: true
+  real_chart: {dob: '1945-06-18', hour: 6, gender: male}
   menh: ty
   stars:
     ty: ['tu_vi:V']
@@ -57,6 +61,7 @@ tests:
   effects: []
   note: một trong Tả Hữu ở xung chiếu vẫn tính vào tam phương tứ chính
 - expect: true
+  real_chart: {dob: '1943-09-20', hour: 10, gender: male}
   menh: hoi
   stars:
     mao: [huu_bat]
@@ -66,6 +71,7 @@ tests:
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: false
+  real_chart: {dob: '1942-04-27', hour: 9, gender: male}
   menh: mui
   stars:
     mui: ['tu_vi:V']
@@ -73,6 +79,7 @@ tests:
   triet: [dan, mao]
   note: Tả Hữu ở cung ngoài tam phương tứ chính
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
   menh: ty
   stars:
     ngo: [ta_phu]

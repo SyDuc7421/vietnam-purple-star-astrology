@@ -29,6 +29,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-03-15', hour: 3, gender: male}
   menh: ty
   stars:
     ty: ['loc_ton:M', 'hoa_ky:M@tham_lang']
@@ -39,6 +40,7 @@ tests:
   effects: []
   note: tuổi Quý, Lộc Tồn và Hóa Kỵ (của Tham Lang) cùng ở Mệnh Tý, Kình Sửu, Đà Hợi giáp hai bên (tr.50)
 - expect: true
+  real_chart: {dob: '1943-03-15', hour: 3, gender: female}
   menh: ty
   stars:
     ty: ['loc_ton:M', 'hoa_tinh:H', 'hoa_ky:M@tham_lang']
@@ -50,6 +52,7 @@ tests:
   effects: [lower]
   note: thêm Hỏa Tinh ở Mệnh và Địa Không ở Thân (tam hợp), hai sao Hỏa Linh, Không Kiếp (tr.103)
 - expect: true
+  real_chart: {dob: '1940-07-29', hour: 11, gender: male}
   menh: than
   stars:
     ty: ['dia_khong:H']
@@ -61,6 +64,7 @@ tests:
   effects: []
   note: tuổi Canh, Mệnh Thân có Lộc Tồn và Hóa Kỵ (của Thiên Đồng); mới một sao Địa Không ở tam phương, chưa giảm
 - expect: false
+  real_chart: {dob: '1947-01-27', hour: 8, gender: male}
   menh: ngo
   stars:
     ti: ['da_la:H']
@@ -70,6 +74,7 @@ tests:
   triet: [dan, mao]
   note: Lộc Tồn thủ Mệnh, Kình Đà giáp nhưng Mệnh không có Hóa Kỵ; thế giáp đơn thuần đọc ở loc_ton_thu_menh
 - expect: false
+  real_chart: {dob: '1942-03-30', hour: 4, gender: male}
   menh: hoi
   stars:
     ty: ['kinh_duong:H']
@@ -80,6 +85,7 @@ tests:
   triet: [dan, mao]
   note: Kình Đà giáp Mệnh Hợi, Hóa Kỵ ở Mão (tam hợp), không ở Mệnh
 - expect: false
+  real_chart: {dob: '1942-02-23', hour: 2, gender: male}
   menh: ty
   stars:
     ty: ['kinh_duong:H', 'hoa_ky:M@vu_khuc']

@@ -21,31 +21,37 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-01', hour: 0, gender: male}
   menh: ty
   stars: {}
   than: ty
   note: Thân cư Mệnh tại Tý
 - expect: true
+  real_chart: {dob: '1940-03-11', hour: 0, gender: male}
   menh: mao
   stars: {}
   than: mao
   note: Thân cư Mệnh tại Mão
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 2, gender: male}
   menh: ty
   stars: {}
   than: thin
   note: Thân ở Quan Lộc (tam phương), không phải đồng cung
 - expect: false
+  real_chart: {dob: '1940-03-11', hour: 3, gender: male}
   menh: ty
   stars: {}
   than: ngo
   note: Thân ở Thiên Di (xung chiếu), không phải đồng cung
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
   menh: ty
   stars: {}
   than: than
   note: Thân ở Tài Bạch
 - expect: true
+  real_chart: {dob: '1953-03-16', hour: 2, gender: male}
   menh: suu
   stars:
     ty: ['loc_ton:M']
@@ -58,6 +64,7 @@ tests:
   effects: [raise]
   note: "Thân Mệnh ở Trường Sinh hoặc Đế Vượng, có cát tinh đồng cung (sinh_vuong_cat)"
 - expect: true
+  real_chart: {dob: '1973-02-05', hour: 1, gender: male}
   menh: suu
   stars:
     ty: ['loc_ton:M']
@@ -70,6 +77,7 @@ tests:
   effects: []
   note: "Thân Mệnh ở Đế Vượng nhưng không có cát tinh đồng cung"
 - expect: true
+  real_chart: {dob: '1946-06-03', hour: 0, gender: male}
   menh: ngo
   stars:
     ti: ['loc_ton:D']
@@ -81,6 +89,7 @@ tests:
   effects: []
   note: "có cát tinh nhưng Thân Mệnh ở Mộc Dục, không tăng"
 - expect: true
+  real_chart: {dob: '1940-11-18', hour: 0, gender: female}
   menh: hoi
   stars:
     ty: ['hoa_quyen:H@vu_khuc']
@@ -93,6 +102,7 @@ tests:
   effects: [lower]
   note: "Thân Mệnh ở Tuyệt, hai sát tinh đồng cung (tuyet_gap_sat)"
 - expect: true
+  real_chart: {dob: '1952-01-28', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['hoa_tinh:M']

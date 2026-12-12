@@ -37,47 +37,57 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
   note: Nhật Ngọ, Nguyệt Thân chiếu Mệnh Tý
 - expect: true
+  real_chart: {dob: '1940-04-01', hour: 11, gender: male}
   menh: thin
   stars:
     thin: ['thai_duong:V']
     tuat: ['thai_am:M']
   note: Nhật tọa Mệnh Thìn, Nguyệt Tuất xung chiếu (đọc rộng, kể cả tọa Mệnh)
 - expect: false
-  menh: ty
+  real_chart: {dob: '1984-04-09', hour: 11, gender: male}
+  menh: ti
   stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:D']
-  note: Thái Âm chỉ đắc, chưa miếu vượng
+    suu: ['thai_duong:D', 'thai_am:V']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  note: Nhật Nguyệt đồng cung Sửu chiếu Mệnh Tỵ, Thái Âm vượng nhưng Thái Dương chỉ đắc (Nhật Nguyệt cùng ở tam phương thì Thái Dương sáng kéo Thái Âm sáng, nên dạng Thái Âm mờ không xảy ra)
 - expect: false
-  menh: ty
+  real_chart: {dob: '1984-02-27', hour: 3, gender: male}
+  menh: hoi
   stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:H']
-  note: Thái Âm hãm
+    mui: ['thai_duong:D', 'thai_am:D']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  note: Nhật Nguyệt đồng cung Mùi chiếu Mệnh Hợi, cả hai chỉ đắc
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 6, gender: male}
   menh: than
   stars:
     ty: ['thai_duong:H']
     dan: ['thai_am:H']
   note: Nhật Tý, Nguyệt Dần đều hãm
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
   note: Thiếu Thái Âm
 - expect: false
+  real_chart: {dob: '1940-04-15', hour: 4, gender: male}
   menh: ty
   stars:
     thin: ['thai_duong:V']
     tuat: ['thai_am:M']
   note: Nguyệt ở Tuất, ngoài tam phương Mệnh Tý
 - expect: true
+  real_chart: {dob: '1942-06-29', hour: 6, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -86,6 +96,7 @@ tests:
   effects: [raise]
   note: Văn Xương hội chiếu
 - expect: true
+  real_chart: {dob: '1944-09-04', hour: 8, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -94,6 +105,7 @@ tests:
   effects: []
   note: Văn Xương ngoài tam phương
 - expect: true
+  real_chart: {dob: '1947-04-07', hour: 3, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -102,14 +114,18 @@ tests:
   effects: [raise]
   note: Hóa Quyền hội chiếu
 - expect: true
-  menh: ty
+  real_chart: {dob: '1984-06-18', hour: 4, gender: male}
+  menh: dan
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
-    dan: [hoa_loc]
+    suu: [hoa_loc]
+  tuan: [tuat, hoi]
+  triet: [than, dau]
   effects: []
-  note: Hóa Lộc ngoài tam phương
+  note: Hóa Lộc ở Sửu, ngoài tam phương Mệnh Dần
 - expect: true
+  real_chart: {dob: '1952-02-11', hour: 2, gender: female}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -118,6 +134,7 @@ tests:
   effects: [lower]
   note: Hai sát tinh thủ Mệnh
 - expect: true
+  real_chart: {dob: '1941-10-06', hour: 9, gender: female}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -126,14 +143,18 @@ tests:
   effects: []
   note: Một sát tinh ở Mệnh chưa hạ cách
 - expect: true
-  menh: ty
+  real_chart: {dob: '1984-12-17', hour: 5, gender: female}
+  menh: mui
   stars:
-    ngo: ['thai_duong:M', hoa_tinh]
-    than: ['thai_am:V']
-    thin: [dia_khong, dia_kiep]
-  effects: [lower]
-  note: Ba sát tinh trong tam phương
+    mao: ['thai_duong:V', 'kinh_duong:H', 'linh_tinh:D']
+    hoi: ['thai_am:M']
+    suu: ['da_la:D']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  effects: [lower, lower]
+  note: Ba sát tinh trong tam phương (Kình Linh ở Mão, Đà ở Sửu), Mệnh không có sát; Kình Dương hội nên thêm gap_kinh_duong
 - expect: true
+  real_chart: {dob: '1945-04-02', hour: 3, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
@@ -142,10 +163,13 @@ tests:
   effects: [lower]
   note: Kình Dương hội chiếu
 - expect: true
-  menh: ty
+  real_chart: {dob: '1984-06-18', hour: 4, gender: male}
+  menh: dan
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
-    dan: [kinh_duong]
+    mao: ['kinh_duong:H']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
   effects: []
-  note: Kình Dương ngoài tam phương
+  note: Kình Dương ở Mão, ngoài tam phương Mệnh Dần

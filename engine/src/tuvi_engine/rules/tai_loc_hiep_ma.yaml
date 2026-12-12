@@ -30,6 +30,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-02-15', hour: 9, gender: male}
   menh: ti
   life_stage: {ti: lam_quan}
   stars:
@@ -43,6 +44,7 @@ tests:
   effects: [raise]
   note: tuổi Quý, Mệnh Tỵ, Vũ Khúc Thìn, Phá Quân hóa Lộc Ngọ, Xương Khúc hội; Đà La xung chiếu không đồng cung Mã
 - expect: true
+  real_chart: {dob: '1943-08-23', hour: 3, gender: male}
   menh: ti
   life_stage: {ti: lam_quan}
   stars:
@@ -56,6 +58,7 @@ tests:
   effects: [lower]
   note: Kình Linh ở Tài Bạch, Đà La ở Thiên Di, ba sát tinh hội; Hỏa Tinh ở cung giáp không tính
 - expect: false
+  real_chart: {dob: '1940-07-22', hour: 5, gender: male}
   menh: dan
   stars:
     dan: ['thien_ma:D']
@@ -65,6 +68,7 @@ tests:
   triet: [ngo, mui]
   note: Mã thủ Mệnh, Vũ Khúc giáp một bên, bên kia không có Hóa Lộc
 - expect: false
+  real_chart: {dob: '1998-02-16', hour: 1, gender: male}
   menh: suu
   stars:
     ty: ['hoa_loc:M@tham_lang']
@@ -73,6 +77,7 @@ tests:
   triet: [ty, suu]
   note: Vũ Khúc và Hóa Lộc giáp Mệnh nhưng Mệnh Sửu không có Mã
 - expect: false
+  real_chart: {dob: '1959-03-02', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['vu_khuc:M', 'hoa_loc:V@vu_khuc']
@@ -81,6 +86,7 @@ tests:
   triet: [than, dau]
   note: tuổi Kỷ, Vũ Khúc hóa Lộc nằm cùng một bên, không đủ thế giáp hai bên
 - expect: true
+  real_chart: {dob: '1954-01-11', hour: 2, gender: female}
   menh: hoi
   stars:
     ty: ['vu_khuc:V', 'thien_phu:M']
@@ -93,6 +99,7 @@ tests:
   effects: [lower]
   note: "nữ Mệnh Hợi ở Lâm Quan: Đà La đồng cung Mã (ngựa què), Mã không ở Tuyệt"
 - expect: true
+  real_chart: {dob: '1993-08-23', hour: 9, gender: female}
   menh: hoi
   stars:
     ty: ['vu_khuc:V', 'thien_phu:M', 'hoa_tinh:H']
@@ -104,6 +111,7 @@ tests:
   effects: [lower, lower]
   note: "Tuần ở Mệnh Hợi (Mã lạc Không Vong) và Đà La"
 - expect: true
+  real_chart: {dob: '1953-05-18', hour: 6, gender: female}
   menh: hoi
   stars:
     ty: ['vu_khuc:V', 'thien_phu:M']
@@ -116,6 +124,7 @@ tests:
   effects: [lower, lower]
   note: "Đà Hỏa ở Mệnh, Không Kiếp ở Quan, Tài (gap_sat)"
 - expect: true
+  real_chart: {dob: '1943-07-12', hour: 2, gender: female}
   menh: ti
   stars:
     suu: ['kinh_duong:D', 'dia_kiep:H']
@@ -130,6 +139,7 @@ tests:
   effects: [lower, lower]
   note: "nữ Mệnh Tỵ ở Tuyệt: Mã ở đất Tuyệt (ma_dat_tuyet), ba sát tinh hội (gap_sat)"
 - expect: true
+  real_chart: {dob: '1954-01-11', hour: 2, gender: male}
   menh: hoi
   stars:
     ty: ['vu_khuc:V', 'thien_phu:M', 'linh_tinh:H']

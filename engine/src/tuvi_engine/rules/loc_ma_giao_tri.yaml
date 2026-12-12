@@ -44,6 +44,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1958-04-07', hour: 7, gender: male}
   menh: than
   stars:
     thin: ['da_la:D', 'dia_khong:H']
@@ -53,6 +54,7 @@ tests:
   effects: [raise]
   note: tuổi Mậu, Mã và Hóa Lộc (Tham Lang) đồng cung Mệnh
 - expect: true
+  real_chart: {dob: '1984-12-24', hour: 3, gender: male}
   menh: tuat
   stars:
     dan: ['loc_ton:M', 'dia_kiep:D', 'thien_ma:D']
@@ -61,6 +63,7 @@ tests:
   effects: [raise]
   note: tuổi Giáp Tý, Lộc Mã đồng cung ở Dần (Quan Lộc của Mệnh Tuất); một Địa Kiếp chưa đủ ngưỡng sát
 - expect: true
+  real_chart: {dob: '1940-05-13', hour: 3, gender: male}
   menh: dan
   stars:
     dan: ['dia_kiep:D', 'thien_ma:D']
@@ -70,6 +73,7 @@ tests:
   effects: []
   note: tuổi Canh Thìn, Mã thủ Mệnh, Lộc Tồn xung chiếu từ Thiên Di (bị Tuần, nhưng chỉ xét Tuần Triệt trên Mã)
 - expect: true
+  real_chart: {dob: '1971-02-22', hour: 9, gender: male}
   menh: ti
   stars:
     ti: ['thien_ma:D', 'hoa_loc:D@cu_mon']
@@ -79,6 +83,7 @@ tests:
   effects: [lower, raise]
   note: tuổi Tân Hợi, Mã Hóa Lộc đồng cung Mệnh bị Triệt (Mã lạc Không Vong)
 - expect: true
+  real_chart: {dob: '1967-02-27', hour: 9, gender: male}
   menh: ti
   stars:
     thin: ['thien_phu:V']
@@ -89,6 +94,7 @@ tests:
   effects: [lower, raise]
   note: tuổi Đinh, Mã đồng cung Đà La; Thiên Phủ ở Thìn là cung giáp, không tính
 - expect: true
+  real_chart: {dob: '1947-08-25', hour: 9, gender: male}
   menh: hoi
   stars:
     mao: ['thien_hinh:M']
@@ -101,6 +107,7 @@ tests:
   effects: [lower]
   note: Hóa Lộc thủ Mệnh, Mã xung chiếu đồng cung Đà La; Thiên Hình ở Mão không cùng cung Mã
 - expect: true
+  real_chart: {dob: '1944-07-24', hour: 9, gender: male}
   menh: tuat
   stars:
     dan: ['loc_ton:M', 'dia_khong:D', 'thien_hinh:M', 'thien_ma:D']
@@ -109,6 +116,7 @@ tests:
   effects: [lower, raise]
   note: Mã đồng cung Thiên Hình
 - expect: true
+  real_chart: {dob: '1944-08-21', hour: 0, gender: male}
   menh: than
   stars:
     dan: ['loc_ton:M', 'hoa_tinh:M', 'thien_ma:D']
@@ -118,6 +126,7 @@ tests:
   effects: [raise, raise]
   note: Lộc Mã ở Thiên Di, Văn Khúc hội; Hỏa Tinh đồng cung Mã (chiến mã) không giảm
 - expect: true
+  real_chart: {dob: '1970-07-06', hour: 3, gender: male}
   menh: thin
   stars:
     ty: ['linh_tinh:H']
@@ -128,6 +137,7 @@ tests:
   effects: [lower, raise]
   note: ba sát tinh ở tam phương
 - expect: false
+  real_chart: {dob: '1941-04-28', hour: 2, gender: male}
   menh: mao
   stars:
     dau: ['loc_ton:B', 'dia_khong:H']
@@ -136,6 +146,7 @@ tests:
   triet: [thin, ti]
   note: Lộc ở Thiên Di, Mã ở Quan Lộc, cùng tam phương nhưng không đồng cung, không xung chiếu
 - expect: false
+  real_chart: {dob: '1979-01-29', hour: 9, gender: male}
   menh: ti
   stars:
     ti: ['da_la:H', 'thien_ma:D']
@@ -144,6 +155,7 @@ tests:
   triet: [than, dau]
   note: Mã thủ Mệnh, Lộc Tồn ở cung giáp, không phải giao trì
 - expect: true
+  real_chart: {dob: '1941-08-25', hour: 3, gender: male}
   menh: ti
   stars:
     suu: ['linh_tinh:H']
@@ -156,6 +168,7 @@ tests:
   effects: [lower]
   note: "Mã ở Quan hoặc Tài đồng cung Lộc, cung Mã ở Tuyệt: modifier xét cung chứa Mã trong tam phương"
 - expect: true
+  real_chart: {dob: '1944-04-24', hour: 3, gender: male}
   menh: dan
   stars:
     suu: ['da_la:D']

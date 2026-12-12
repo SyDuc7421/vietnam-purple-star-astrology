@@ -32,6 +32,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-03-18', hour: 2, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M']
@@ -39,6 +40,7 @@ tests:
     ty: ['thai_am:V']
   effects: []
 - expect: true
+  real_chart: {dob: '1955-02-14', hour: 7, gender: male}
   menh: mui
   stars:
     mao: ['loc_ton:M']
@@ -50,6 +52,7 @@ tests:
   effects: [lower]
   note: Mệnh Mùi, Thái Dương ở Thân, Thái Âm ở Ngọ đều hãm (giap_ham); Lộc Tồn ở Mão thiếu Thiên Mã
 - expect: false
+  real_chart: {dob: '1942-05-11', hour: 1, gender: female}
   menh: mao
   stars:
     mao: ['vu_khuc:D']
@@ -59,6 +62,7 @@ tests:
   triet: [dan, mao]
   note: Vũ Khúc thủ Mệnh Mão, Thái Dương kề ở Thìn, bên Dần không có Thái Âm; chỉ một sao giáp
 - expect: true
+  real_chart: {dob: '1944-04-24', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['da_la:D', 'dia_khong:H']
@@ -71,6 +75,7 @@ tests:
   effects: [lower, lower]
   note: Mệnh Mùi giáp hãm, thêm Đà La, Địa Không, Kình Dương ở tam phương (gap_sat)
 - expect: false
+  real_chart: {dob: '1940-01-08', hour: 11, gender: male}
   menh: suu
   stars:
     suu: ['thien_phu:M']
@@ -78,6 +83,7 @@ tests:
     dan: ['thai_am:H']
   note: Có thế giáp nhưng Mệnh là Thiên Phủ, không có Vũ Khúc
 - expect: true
+  real_chart: {dob: '1951-07-23', hour: 6, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M']
@@ -88,6 +94,7 @@ tests:
   effects: [raise]
   note: Lộc Tồn ở Dậu, Thiên Mã ở Tỵ cùng hội (tuổi Tân Hợi, Tân Mão, Tân Mùi)
 - expect: true
+  real_chart: {dob: '1941-02-03', hour: 1, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M']
@@ -97,6 +104,7 @@ tests:
   effects: []
   note: Chỉ có Lộc Tồn, thiếu Thiên Mã
 - expect: true
+  real_chart: {dob: '1943-10-04', hour: 9, gender: female}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong, linh_tinh]
@@ -105,6 +113,7 @@ tests:
   effects: [lower]
   note: Hai sát tinh thủ Mệnh
 - expect: true
+  real_chart: {dob: '1943-03-01', hour: 1, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M', kinh_duong]

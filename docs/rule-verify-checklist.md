@@ -118,7 +118,6 @@ Lỗi ban đầu:
 - van_que_van_hoa (1,32%, Mệnh Mùi giờ Mão, Mệnh Sửu giờ Dậu): (vừa) test Mệnh Thìn có Xương Khúc không thể có; (vừa) KB nêu tr.41–44 mà rule chưa xét. Thêm lower `xuong_khuc_hoa_ky` (21%), `gap_tuan_triet` (34%), raise `xuong_khuc_hoa_khoa` (20%), `gap_loc_ton` (25%); tuổi Tân luôn vừa tăng vừa giảm, KB giải thích.
 - thach_trung_an_ngoc (1,42%): (vừa) Mệnh Ngọ luôn kèm nhat_nguyet_tang_huy (Thái Dương Quan Lộc Tuất luôn hãm), KB thêm "Mệnh Tý và Mệnh Ngọ khác nhau thế nào"; (vừa) `gap_cat` một sao khớp 80%, thu hẹp thành ≥ 2 trong Hóa Lộc, Quyền, Khoa, Lộc Tồn (42%); (vừa) thêm lower `gap_ky` (tr.157, 12%).
 - quan_than_khanh_hoi (0,10%): (vừa) luôn kèm phu_bat_cung_chu và sat_pha_tham, ghi chú ở cả hai rule (dạng mạnh nhất của Phụ Bật Củng Chủ, tr.22), không gộp; (vừa) test "có Tả thiếu Hữu ở Mùi" không thể có; (vừa) thêm lower `gap_ky` (tr.159, 27%); (nhỏ) bộ sao khác cùng tên ở tr.159 chưa mô hình hóa.
-- phu_bat_cung_chu (ngoài đợt): thay test Mệnh Tỵ Tử Vi Tả Hữu; **còn 5/7 test không thể có, chưa sửa**.
 - **Cần người quyết:** không có việc mới.
 
 ### Đợt 11 — 3/3 revise, đã sửa
@@ -172,3 +171,9 @@ Theo khuyến nghị (người dùng duyệt "làm theo recommend"):
 - nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai: thêm lower `giap_ham` (hai sao giáp đều hãm, thông lệ; 50%, 38%). Hai sao giáp luôn cùng sáng hoặc cùng hãm.
 - Chính tả Trường Sinh trong rule, KB.
 - Giữ nguyên: hinh_tu_hiep_an theo tr.142; Kình Ngọ giữ giảm (KB ghi hai cách đọc); không thêm Hóa Khoa gặp hung tinh (tr.48); nhat_nguyet_tinh_minh giữ phạm vi; Tuần/Triệt Điền Trạch giữ; không gộp bộ ba Nhật Nguyệt; không thêm rule Cự Cơ Sửu Mùi; ma_dat_tuyet của tai_loc_hiep_ma (57%) giữ.
+
+## Kiểm lại toàn bộ (2026-12-12)
+Quét 63.596 lá (1940–2000, mỗi 7 ngày, đủ 12 giờ, hai giới). 45 rule đều khớp lá thật, 160 modifier không cái nào chết, KB đủ key.
+- 13/509 test không thể có trên lá thật (đợt 4 chưa kiểm lại; đợt 6, 7 sót): nhat_nguyet_tinh_minh #2, #3, #10, #13, #15; nhat_nguyet_chieu_bich #10, #11, #15; xuong_khuc_giap_menh #3, #4, #5; hinh_tu_hiep_an #7, #13. Đã thay bằng cấu hình lá thật, giữ ý test. tinh_minh #2, #3 đổi ý: Nhật Nguyệt cùng ở tam phương Mệnh thì Thái Dương sáng kéo Thái Âm sáng (không có cặp Nhật sáng, Nguyệt mờ), nên thay bằng "Thái Dương chỉ đắc" và "cả hai chỉ đắc".
+- Mỗi test YAML ghi `real_chart` (dob, hour, gender); `test_rule_cases_occur_on_real_charts` dựng lá đó và kiểm cấu hình test có trong lá. Test mới phải kèm `real_chart`.
+- **Cần người quyết:** modifier khớp > 60% số lá có cách, gần như không phân biệt: nhat_nguyet_tinh_minh.gap_quyen_loc 70%, loc_ma_giao_tri.dong_cung 67%, loc_ma_giao_tri.gap_tu_phu_xuong_khuc 66% (đã ghi đợt 8), tai_loc_hiep_ma.gap_da_la 67% (hình dạng lá cố định), quan_than_khanh_hoi.gap_sat 63% (ít lá, ~60), nhat_nguyet_chieu_bich.gap_quyen_loc 62%. Chưa sửa.

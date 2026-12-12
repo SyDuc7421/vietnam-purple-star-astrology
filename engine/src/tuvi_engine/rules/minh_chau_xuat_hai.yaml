@@ -71,6 +71,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-08', hour: 5, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -79,6 +80,7 @@ tests:
   effects: []
   note: bố cục đủ, Thiên Di có Đồng Cự
 - expect: true
+  real_chart: {dob: '1944-04-17', hour: 9, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -87,6 +89,7 @@ tests:
   effects: [lower]
   note: Tuần đóng Mệnh
 - expect: true
+  real_chart: {dob: '1943-08-02', hour: 1, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -95,6 +98,7 @@ tests:
   effects: []
   note: Triệt ở Thiên Di, không đóng Mệnh hay cung Nhật Nguyệt
 - expect: true
+  real_chart: {dob: '1942-05-25', hour: 10, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -103,6 +107,7 @@ tests:
   effects: [lower]
   note: Triệt đóng Mão, chắn Thái Dương
 - expect: true
+  real_chart: {dob: '1984-06-11', hour: 11, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -111,6 +116,7 @@ tests:
   effects: [lower]
   note: Tuần đóng Hợi, chắn Thái Âm
 - expect: true
+  real_chart: {dob: '1940-03-25', hour: 8, gender: male}
   menh: mui
   stars:
     mui: [dia_kiep]
@@ -119,6 +125,7 @@ tests:
   effects: [lower]
   note: Địa Kiếp thủ Mệnh
 - expect: true
+  real_chart: {dob: '1969-11-10', hour: 4, gender: male}
   menh: mui
   stars:
     mui: [kinh_duong, dia_khong]
@@ -127,6 +134,7 @@ tests:
   effects: [lower, lower]
   note: hai sát tinh ngay Mệnh, trong đó có Địa Không
 - expect: true
+  real_chart: {dob: '1941-06-23', hour: 11, gender: male}
   menh: mui
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']
@@ -135,6 +143,7 @@ tests:
   effects: []
   note: Địa Không ở Tý, ngoài tam phương
 - expect: true
+  real_chart: {dob: '1948-05-10', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['dia_khong:H']
@@ -146,17 +155,20 @@ tests:
   effects: [lower, lower, raise]
   note: Tuần thủ Mệnh, Triệt và Địa Không ở Sửu (Thiên Di) chiếu về, đắc Tam Không (thông lệ, tr.151)
 - expect: false
+  real_chart: {dob: '1940-02-19', hour: 7, gender: male}
   menh: mui
   stars:
     dan: [thai_duong]
     ty: [thien_dong, thai_am]
   note: Mệnh Mùi trống nhưng Thái Dương ở Dần, Thái Âm ở Tý
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 9, gender: male}
   menh: mui
   stars:
     suu: ['thai_duong:D', 'thai_am:V']
   note: Nhật Nguyệt đồng cung Sửu xung chiếu, không phải hợp chiếu Mão Hợi
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thai_duong:V', 'thien_luong:V']

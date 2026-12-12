@@ -23,10 +23,12 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-03-18', hour: 2, gender: male}
   menh: suu
   stars:
     suu: [tham_lang, vu_khuc]
 - expect: false
+  real_chart: {dob: '1940-01-22', hour: 3, gender: male}
   menh: tuat
   stars:
     dan: ['dia_kiep:D']
@@ -36,12 +38,14 @@ tests:
   triet: [than, dau]
   note: Vũ Khúc xung chiếu, không đồng cung (Tham Vũ chỉ đồng cung ở Sửu Mùi)
 - expect: true
+  real_chart: {dob: '1999-04-12', hour: 8, gender: male}
   menh: mui
   stars:
     mui: [tham_lang, vu_khuc, kinh_duong, dia_kiep]
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
+  real_chart: {dob: '1944-04-24', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['da_la:D', 'dia_khong:H']
@@ -52,6 +56,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương, không có ở Mệnh
 - expect: true
+  real_chart: {dob: '1943-07-26', hour: 6, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M', 'kinh_duong:D']
@@ -61,6 +66,7 @@ tests:
   effects: [lower]
   note: một sát tinh ở Mệnh cộng hai ở tam phương là đủ ba trong tam phương (tam phương gồm cả cung Mệnh)
 - expect: true
+  real_chart: {dob: '1951-01-29', hour: 6, gender: male}
   menh: mui
   stars:
     mui: ['vu_khuc:M', 'tham_lang:M', 'da_la:D', 'hoa_tinh:H']
@@ -69,17 +75,20 @@ tests:
   effects: [raise]
   note: Hỏa/Linh ở tứ mộ không bị tính là sát tinh gây giảm
 - expect: true
+  real_chart: {dob: '1940-04-29', hour: 9, gender: female}
   menh: mui
   stars:
     mui: [tham_lang, vu_khuc, linh_tinh]
   effects: [raise]
 - expect: true
+  real_chart: {dob: '1953-03-30', hour: 2, gender: male}
   menh: suu
   stars:
     suu: [tham_lang, vu_khuc, hoa_tinh, kinh_duong]
   effects: []
   note: có Kình Dương thì không tăng; một sát tinh chưa đủ giảm
 - expect: true
+  real_chart: {dob: '1941-07-14', hour: 6, gender: male}
   menh: suu
   stars:
     suu: [tham_lang, vu_khuc]

@@ -46,6 +46,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1944-06-05', hour: 7, gender: male}
   menh: tuat
   stars:
     ngo: ['cu_mon:V']
@@ -56,6 +57,7 @@ tests:
   effects: []
   note: Hóa Kỵ (Thái Dương, tuổi Giáp) ở Tuất bậc đắc của bảng engine — không tính đắc địa; Cự Môn ở tam phương không tính
 - expect: true
+  real_chart: {dob: '1940-07-22', hour: 5, gender: male}
   menh: dan
   stars:
     dan: ['hoa_ky:V@thien_dong']
@@ -66,6 +68,7 @@ tests:
   effects: [raise]
   note: Hóa Kỵ vượng ở Dần; Hóa Quyền ở Phụ Mẫu, Thanh Long ở Tài Bạch (không đồng cung) đều không tính
 - expect: true
+  real_chart: {dob: '1984-07-23', hour: 9, gender: male}
   menh: tuat
   stars:
     ngo: ['cu_mon:V']
@@ -76,6 +79,7 @@ tests:
   effects: [raise]
   note: Mệnh gặp Tuần
 - expect: true
+  real_chart: {dob: '1940-08-05', hour: 7, gender: female}
   menh: suu
   stars:
     suu: ['cu_mon:H', 'hoa_ky:D@thien_dong']
@@ -88,6 +92,7 @@ tests:
   effects: [lower, lower]
   note: đủ Kình Đà Hỏa Linh ở tam phương, Cự Môn đồng cung
 - expect: true
+  real_chart: {dob: '1943-11-29', hour: 5, gender: male}
   menh: mui
   stars:
     suu: ['kinh_duong:D']
@@ -100,6 +105,7 @@ tests:
   effects: []
   note: biên — mới ba trong bốn sát tinh; Hóa Quyền ở Phụ Mẫu ngoài tam phương
 - expect: true
+  real_chart: {dob: '1962-03-26', hour: 8, gender: male}
   menh: mui
   stars:
     mui: ['hoa_ky:D@vu_khuc']
@@ -110,6 +116,7 @@ tests:
   effects: [raise]
   note: Hóa Quyền ở Tài Bạch hội về
 - expect: true
+  real_chart: {dob: '1964-04-27', hour: 10, gender: male}
   menh: ngo
   stars:
     ti: ['hoa_quyen:B@pha_quan']
@@ -121,6 +128,7 @@ tests:
   effects: []
   note: biên — Hóa Quyền ở Huynh Đệ (cung giáp), ngoài tam phương không tính
 - expect: true
+  real_chart: {dob: '1974-05-20', hour: 3, gender: male}
   menh: dan
   stars:
     suu: ['da_la:D']
@@ -131,6 +139,7 @@ tests:
   effects: [lower, lower, raise]
   note: Dương Đà hiệp Kỵ (Lộc Tồn đồng cung Mệnh), Cự Môn đồng cung, Kỵ vượng
 - expect: true
+  real_chart: {dob: '1964-11-23', hour: 7, gender: female}
   menh: thin
   stars:
     ty: ['cu_mon:V', thanh_long]
@@ -142,6 +151,7 @@ tests:
   effects: []
   note: biên — Kình Dương một bên, bên kia không có Đà La, chưa giáp
 - expect: true
+  real_chart: {dob: '1954-08-23', hour: 10, gender: male}
   menh: tuat
   stars:
     dan: ['van_khuc:H']
@@ -153,6 +163,7 @@ tests:
   effects: [raise]
   note: ba cát tinh Tả Phù, Hữu Bật, Văn Khúc ở tam phương
 - expect: true
+  real_chart: {dob: '1945-01-08', hour: 2, gender: male}
   menh: tuat
   stars:
     dan: [ta_phu]
@@ -163,6 +174,7 @@ tests:
   effects: []
   note: biên — mới hai cát tinh ở tam phương
 - expect: true
+  real_chart: {dob: '1966-03-07', hour: 2, gender: male}
   menh: suu
   stars:
     suu: [long_duc, 'hoa_ky:D@liem_trinh']
@@ -173,6 +185,7 @@ tests:
   effects: [raise]
   note: Long Đức đồng cung Hóa Kỵ; Tử Vi, Thiên Phủ mới hai cát tinh
 - expect: true
+  real_chart: {dob: '1957-03-25', hour: 1, gender: male}
   menh: dan
   stars:
     dan: ['cu_mon:V', 'hoa_tinh:M', 'hoa_ky:V@cu_mon']
@@ -181,6 +194,7 @@ tests:
   effects: [lower, raise, raise]
   note: Cự Môn hóa Kỵ thủ Mệnh (tuổi Đinh), có Triệt, Kỵ vượng
 - expect: true
+  real_chart: {dob: '1948-07-05', hour: 9, gender: female}
   menh: dau
   stars:
     ti: ['hoa_tinh:D']
@@ -191,6 +205,7 @@ tests:
   effects: [lower, raise]
   note: Cự Môn đồng cung Hóa Kỵ của Thiên Cơ (tuổi Mậu) cũng tính
 - expect: true
+  real_chart: {dob: '1944-05-15', hour: 0, gender: male}
   menh: ti
   stars:
     suu: ['da_la:D']
@@ -203,6 +218,7 @@ tests:
   effects: []
   note: biên — Cự Môn ở Thiên Di xung chiếu, không đồng cung
 - expect: false
+  real_chart: {dob: '1954-04-12', hour: 10, gender: male}
   menh: ngo
   stars:
     ty: ['hoa_ky:M@thai_duong']

@@ -21,6 +21,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1951-02-12', hour: 9, gender: male}
   menh: ti
   stars:
     ti: ['thien_ma:D']
@@ -29,6 +30,7 @@ tests:
   effects: []
   note: Mã ở Mệnh Tỵ bị Triệt
 - expect: true
+  real_chart: {dob: '1985-01-21', hour: 3, gender: male}
   menh: hoi
   stars:
     hoi: ['thien_ma:H']
@@ -37,6 +39,7 @@ tests:
   effects: []
   note: Mã ở Mệnh Hợi bị Tuần
 - expect: true
+  real_chart: {dob: '1951-04-02', hour: 10, gender: male}
   menh: ti
   stars:
     ti: ['thien_ma:D', 'hoa_loc:D@cu_mon']
@@ -46,6 +49,7 @@ tests:
   effects: []
   note: Hóa Lộc đồng cung Mã — không tăng (tr.143), lá còn khớp loc_ma_giao_tri
 - expect: true
+  real_chart: {dob: '1954-02-08', hour: 6, gender: male}
   menh: than
   stars:
     dan: ['loc_ton:M']
@@ -55,6 +59,7 @@ tests:
   effects: []
   note: Lộc Tồn xung chiếu từ Thiên Di — không tăng (tr.143)
 - expect: true
+  real_chart: {dob: '1959-02-09', hour: 9, gender: male}
   menh: ti
   stars:
     ti: ['da_la:H', 'thien_ma:D']
@@ -63,6 +68,7 @@ tests:
   effects: [lower]
   note: Mã đồng cung Đà La
 - expect: true
+  real_chart: {dob: '1952-01-28', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['thien_ma:D']
@@ -72,6 +78,7 @@ tests:
   effects: []
   note: biên — Đà La ở tam phương, không đồng cung Mã
 - expect: true
+  real_chart: {dob: '1951-10-01', hour: 5, gender: male}
   menh: ti
   stars:
     ti: [thien_hinh, 'thien_ma:D']
@@ -80,6 +87,7 @@ tests:
   effects: [lower]
   note: Mã đồng cung Thiên Hình
 - expect: true
+  real_chart: {dob: '1951-02-12', hour: 9, gender: male}
   menh: ti
   stars:
     ti: ['thien_ma:D']
@@ -89,6 +97,7 @@ tests:
   effects: []
   note: biên — Thiên Hình ở tam phương, không đồng cung Mã
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['thien_ma:D']
@@ -96,6 +105,7 @@ tests:
   triet: [ngo, mui]
   note: Mã ở Mệnh nhưng Mệnh không có Tuần, Triệt
 - expect: false
+  real_chart: {dob: '1941-01-27', hour: 9, gender: male}
   menh: ti
   stars:
     hoi: ['thien_ma:H']
@@ -103,6 +113,7 @@ tests:
   triet: [thin, ti]
   note: biên — Mệnh bị Triệt nhưng Mã ở Thiên Di xung chiếu
 - expect: true
+  real_chart: {dob: '1951-02-12', hour: 9, gender: female}
   menh: ti
   stars:
     ti: ['thien_ma:D']
@@ -112,6 +123,7 @@ tests:
   effects: [lower]
   note: "Mã ở Mệnh bị Triệt, ở đất Tuyệt (ma_dat_tuyet)"
 - expect: true
+  real_chart: {dob: '1968-01-29', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['thien_ma:D']

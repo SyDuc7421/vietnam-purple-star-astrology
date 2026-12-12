@@ -26,15 +26,18 @@ status: draft
 review: {by: null, at: null, notes: 'Không Vong trong rule chỉ gồm Tuần/Triệt, chưa tính Thiên Không (sách tr.139); người dùng đã chốt giữ nguyên logic.'}
 tests:
 - expect: true
+  real_chart: {dob: '1964-03-09', hour: 0, gender: male}
   menh: dan
   stars:
     dan: [liem_trinh]
   tuan: [dan, mao]
 - expect: false
+  real_chart: {dob: '1940-01-15', hour: 11, gender: male}
   menh: dan
   stars:
     dan: [liem_trinh]
 - expect: true
+  real_chart: {dob: '1964-03-09', hour: 0, gender: male}
   menh: dan
   stars:
     dan: [liem_trinh, hoa_tinh]
@@ -42,6 +45,7 @@ tests:
   effects: [lower]
   note: Hỏa Tinh cùng Liêm Trinh ở Mệnh
 - expect: true
+  real_chart: {dob: '1944-09-04', hour: 2, gender: female}
   menh: ngo
   stars:
     ty: ['hoa_tinh:H', 'linh_tinh:H']
@@ -51,6 +55,7 @@ tests:
   effects: []
   note: Hỏa Tinh ở cung ngoài Mệnh (tam phương) không tính
 - expect: true
+  real_chart: {dob: '1958-11-17', hour: 7, gender: female}
   menh: thin
   stars:
     thin: ['liem_trinh:B', 'da_la:D', 'dia_khong:H']
@@ -60,6 +65,7 @@ tests:
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
+  real_chart: {dob: '1944-11-20', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: ['liem_trinh:V', 'dia_khong:H']
@@ -68,6 +74,7 @@ tests:
   effects: []
   note: một sát tinh chưa đủ giảm
 - expect: true
+  real_chart: {dob: '1986-03-10', hour: 10, gender: male}
   menh: ti
   stars:
     ti: ['liem_trinh:H', 'tham_lang:H']
@@ -76,6 +83,7 @@ tests:
   effects: [raise]
   note: Liêm Tham ở Tỵ gặp Triệt
 - expect: true
+  real_chart: {dob: '1986-04-28', hour: 5, gender: male}
   menh: hoi
   stars:
     hoi: ['liem_trinh:H', 'tham_lang:H']
@@ -84,6 +92,7 @@ tests:
   effects: [raise]
   note: Liêm Tham ở Hợi gặp Tuần/Triệt; Liêm Trinh ở Tỵ Hợi luôn đồng cung Tham Lang nên không có test Liêm Tỵ thiếu Tham
 - expect: false
+  real_chart: {dob: '1945-05-07', hour: 9, gender: male}
   menh: mui
   stars:
     suu: ['liem_trinh:D']
@@ -91,6 +100,7 @@ tests:
   triet: [ngo, mui]
   note: Mệnh không có Liêm Trinh, Liêm Trinh ở tam phương không tính
 - expect: false
+  real_chart: {dob: '1954-05-17', hour: 5, gender: male}
   menh: ty
   stars:
     ty: ['liem_trinh:V']
@@ -98,6 +108,7 @@ tests:
   triet: [than, dau]
   note: Tuần, Triệt ở cung khác trong tam phương, không ở Mệnh
 - expect: true
+  real_chart: {dob: '1946-03-25', hour: 11, gender: male}
   menh: thin
   stars:
     ty: ['dia_khong:H']
@@ -108,6 +119,7 @@ tests:
   effects: [lower]
   note: ba sát tinh trong tam phương (một ở Mệnh, hai ở cung khác), tam phương gồm cả Mệnh
 - expect: true
+  real_chart: {dob: '1941-02-17', hour: 10, gender: female}
   menh: thin
   stars:
     ty: ['linh_tinh:H']

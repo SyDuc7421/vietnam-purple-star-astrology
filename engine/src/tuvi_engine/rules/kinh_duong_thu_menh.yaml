@@ -50,6 +50,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-02-08', hour: 1, gender: male}
   menh: suu
   stars:
     suu: ['kinh_duong:D']
@@ -59,6 +60,7 @@ tests:
   effects: [raise]
   note: đắc địa ở Sửu (tuổi Quý); một mình Thiên Việt ở tam phương chưa đủ quý nhân
 - expect: true
+  real_chart: {dob: '1940-02-12', hour: 5, gender: male}
   menh: dau
   stars:
     dau: ['kinh_duong:H']
@@ -67,6 +69,7 @@ tests:
   effects: [lower]
   note: hãm địa ở Dậu (tuổi Canh)
 - expect: true
+  real_chart: {dob: '1946-02-25', hour: 8, gender: male}
   menh: ngo
   stars:
     ngo: ['kinh_duong:H']
@@ -76,6 +79,7 @@ tests:
   effects: [lower]
   note: hãm ở Ngọ; Tử Vi ở Phụ Mẫu ngoài tam phương
 - expect: true
+  real_chart: {dob: '1943-05-10', hour: 4, gender: female}
   menh: suu
   stars:
     suu: ['kinh_duong:D', 'hoa_tinh:B']
@@ -86,6 +90,7 @@ tests:
   effects: [lower, raise, raise]
   note: Kình Hỏa đồng cung ở tứ mộ — luôn kèm Không/Kiếp ở tam phương trên lá thật
 - expect: true
+  real_chart: {dob: '1940-02-12', hour: 5, gender: female}
   menh: dau
   stars:
     dau: ['kinh_duong:H', 'hoa_tinh:B']
@@ -94,6 +99,7 @@ tests:
   effects: [lower, lower]
   note: Hỏa Tinh đồng cung nhưng ở Dậu, không phải tứ mộ — thành xung phá
 - expect: true
+  real_chart: {dob: '1950-09-18', hour: 0, gender: male}
   menh: dau
   stars:
     suu: ['hoa_tinh:B']
@@ -103,6 +109,7 @@ tests:
   effects: [lower, lower]
   note: Hỏa Tinh ở Quan Lộc (tam phương), Kình Dương hãm
 - expect: true
+  real_chart: {dob: '1940-01-15', hour: 6, gender: male}
   menh: mui
   stars:
     mao: ['hoa_tinh:D']
@@ -113,6 +120,7 @@ tests:
   effects: [raise]
   note: biên — Hỏa Tinh ở tam phương nhưng Kình Dương ở tứ mộ, không tính xung phá
 - expect: true
+  real_chart: {dob: '1947-02-03', hour: 7, gender: male}
   menh: mui
   stars:
     mui: ['tu_vi:V', 'kinh_duong:D']
@@ -122,6 +130,7 @@ tests:
   effects: [raise, raise]
   note: Tử Vi đồng cung, Kình Dương ở tứ mộ
 - expect: true
+  real_chart: {dob: '1940-02-19', hour: 5, gender: male}
   menh: dau
   stars:
     dau: ['thien_phu:B', 'kinh_duong:H']
@@ -130,6 +139,7 @@ tests:
   effects: [lower]
   note: Thiên Phủ đồng cung nhưng Kình Dương không ở tứ mộ
 - expect: true
+  real_chart: {dob: '1940-12-30', hour: 4, gender: male}
   menh: dau
   stars:
     mao: ['dia_kiep:H']
@@ -139,6 +149,7 @@ tests:
   effects: [lower, lower]
   note: Địa Kiếp ở Thiên Di xung chiếu
 - expect: true
+  real_chart: {dob: '1942-02-16', hour: 2, gender: male}
   menh: ty
   stars:
     ty: ['kinh_duong:H']
@@ -148,6 +159,7 @@ tests:
   effects: [lower]
   note: biên — Địa Kiếp ở Phụ Mẫu, ngoài tam phương
 - expect: true
+  real_chart: {dob: '1940-03-04', hour: 5, gender: male}
   menh: dau
   stars:
     dau: ['kinh_duong:H', 'hoa_ky:V@thien_dong']
@@ -156,6 +168,7 @@ tests:
   effects: [lower, lower]
   note: Hóa Kỵ đồng cung (tuổi Canh)
 - expect: true
+  real_chart: {dob: '1949-05-30', hour: 11, gender: male}
   menh: mui
   stars:
     mao: ['hoa_ky:V@van_khuc']
@@ -166,6 +179,7 @@ tests:
   effects: [lower, raise]
   note: Hóa Kỵ ở Tài Bạch, Kình Dương đắc địa
 - expect: true
+  real_chart: {dob: '1945-02-19', hour: 10, gender: male}
   menh: thin
   stars:
     ty: [thien_khoi]
@@ -177,6 +191,7 @@ tests:
   effects: [raise, raise]
   note: đủ Khôi Việt ở tam phương (tuổi Ất); Hóa Kỵ ở Huynh Đệ ngoài tam phương
 - expect: false
+  real_chart: {dob: '1941-01-27', hour: 3, gender: male}
   menh: hoi
   stars:
     tuat: ['kinh_duong:D']
@@ -184,6 +199,7 @@ tests:
   triet: [thin, ti]
   note: Kình Dương ở Huynh Đệ (cung giáp), không thủ Mệnh
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 11, gender: male}
   menh: mao
   stars:
     dan: [thien_viet]

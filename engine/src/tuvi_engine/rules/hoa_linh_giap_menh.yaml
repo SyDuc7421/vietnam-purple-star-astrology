@@ -20,6 +20,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1942-04-20', hour: 2, gender: male}
   menh: dan
   stars:
     mao: ['hoa_tinh:D']
@@ -27,6 +28,7 @@ tests:
   effects: []
   note: Mệnh Dần vô chính diệu, Hỏa Mão, Linh Sửu
 - expect: true
+  real_chart: {dob: '1952-03-10', hour: 3, gender: female}
   menh: ty
   stars:
     ty: ['tham_lang:V']
@@ -34,6 +36,7 @@ tests:
     suu: ['linh_tinh:H']
   effects: []
 - expect: true
+  real_chart: {dob: '1940-12-30', hour: 1, gender: female}
   menh: ty
   stars:
     ty: ['tham_lang:V']
@@ -42,17 +45,20 @@ tests:
   effects: []
   note: đổi bên vẫn là giáp
 - expect: false
+  real_chart: {dob: '1940-03-11', hour: 2, gender: female}
   menh: suu
   stars:
     ty: ['hoa_tinh:H', 'linh_tinh:H']
   note: Hỏa Linh đồng cung Tý kề Mệnh, không phải giáp
 - expect: false
+  real_chart: {dob: '1940-04-08', hour: 3, gender: female}
   menh: suu
   stars:
     hoi: ['hoa_tinh:H']
     suu: ['linh_tinh:H']
   note: Linh tọa Mệnh Sửu, Hỏa cách một cung; sai cung
 - expect: true
+  real_chart: {dob: '1948-11-01', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: ['kinh_duong:H', 'dia_khong:H']
@@ -61,6 +67,7 @@ tests:
   effects: [lower]
   note: Kình Dương, Địa Không ngay Mệnh
 - expect: true
+  real_chart: {dob: '1948-03-22', hour: 3, gender: female}
   menh: ty
   stars:
     ty: ['vu_khuc:V', 'thien_phu:M']
@@ -72,6 +79,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: true
+  real_chart: {dob: '1940-11-04', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: ['dia_khong:H']
@@ -80,6 +88,7 @@ tests:
   effects: []
   note: một sát tinh ngay Mệnh chưa đủ giảm
 - expect: true
+  real_chart: {dob: '1940-09-23', hour: 3, gender: male}
   menh: ngo
   stars:
     ngo: ['hoa_ky:H']
@@ -88,6 +97,7 @@ tests:
   effects: [lower]
   note: Mệnh có Hóa Kỵ lại giáp Hỏa Linh (tr.152)
 - expect: true
+  real_chart: {dob: '1948-03-15', hour: 9, gender: female}
   menh: ngo
   stars:
     ty: ['hoa_ky:M']

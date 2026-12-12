@@ -11,25 +11,30 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-29', hour: 7, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc, dia_kiep]
 - expect: false
+  real_chart: {dob: '1940-01-15', hour: 7, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, dia_kiep]
   note: một Lộc chưa đủ "lưỡng trùng"
 - expect: false
+  real_chart: {dob: '1947-06-09', hour: 11, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc]
     tuat: [dia_kiep]
   note: Địa Kiếp ở tam phương, không đồng cung
 - expect: true
+  real_chart: {dob: '1979-12-10', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc, dia_khong]
 - expect: true
+  real_chart: {dob: '1946-11-11', hour: 6, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -40,22 +45,26 @@ tests:
   effects: []
   note: Lộc Tồn, Hóa Lộc, Địa Không, Địa Kiếp cùng ở Mệnh (Không Kiếp chỉ đồng cung ở Tỵ Hợi)
 - expect: false
+  real_chart: {dob: '1940-11-25', hour: 5, gender: male}
   menh: ngo
   stars:
     ngo: [hoa_loc, dia_khong]
   note: thiếu Lộc Tồn
 - expect: false
+  real_chart: {dob: '1940-01-29', hour: 7, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc]
   note: không có Không, Kiếp
 - expect: false
+  real_chart: {dob: '1947-06-09', hour: 11, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc]
     ty: [dia_khong]
   note: Địa Không ở xung chiếu, không đồng cung
 - expect: false
+  real_chart: {dob: '1948-08-16', hour: 3, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']

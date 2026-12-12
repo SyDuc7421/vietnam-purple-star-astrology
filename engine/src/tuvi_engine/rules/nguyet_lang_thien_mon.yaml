@@ -34,12 +34,14 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: false
+  real_chart: {dob: '1955-08-22', hour: 3, gender: male}
   menh: ti
   year_stem: at
   hour: mao
   stars:
     ti: ['thai_am:H']
 - expect: false
+  real_chart: {dob: '1956-01-30', hour: 3, gender: male}
   menh: tuat
   year_stem: at
   hour: mao
@@ -47,6 +49,7 @@ tests:
     tuat: ['thai_am:M']
   note: đúng sao, sai chi (Tuất)
 - expect: false
+  real_chart: {dob: '1945-08-27', hour: 3, gender: male}
   menh: ti
   year_stem: at
   hour: mao
@@ -55,6 +58,7 @@ tests:
     hoi: ['thai_am:M']
   note: Thái Âm ở Hợi nhưng Mệnh không ở Hợi
 - expect: true
+  real_chart: {dob: '1948-04-19', hour: 5, gender: female}
   menh: hoi
   stars:
     ty: ['hoa_loc:M@tham_lang']
@@ -67,6 +71,7 @@ tests:
   effects: []
   note: "Thái Âm Hợi thủ Mệnh, không điều kiện tăng giảm"
 - expect: true
+  real_chart: {dob: '1955-01-24', hour: 3, gender: male}
   menh: hoi
   stars:
     mao: ['hoa_quyen:V@thien_luong']
@@ -79,6 +84,7 @@ tests:
   effects: [raise]
   note: "hai trong ba Khoa Quyền Lộc hội"
 - expect: true
+  real_chart: {dob: '1948-04-19', hour: 5, gender: female}
   menh: hoi
   stars:
     ty: ['hoa_loc:M@tham_lang']
@@ -91,6 +97,7 @@ tests:
   effects: []
   note: "chỉ một trong ba Khoa Quyền Lộc ở tam phương, chưa đủ ngưỡng"
 - expect: true
+  real_chart: {dob: '1964-04-13', hour: 5, gender: female}
   menh: hoi
   stars:
     mao: ['kinh_duong:H', 'linh_tinh:D']
@@ -103,6 +110,7 @@ tests:
   effects: []
   note: "Kình Dương ở tam phương, không đồng cung; da_la_dong_cung chỉ xét Đà La đồng cung"
 - expect: true
+  real_chart: {dob: '1951-11-05', hour: 0, gender: male}
   menh: hoi
   stars:
     mao: ['hoa_quyen:V@thai_duong']
@@ -115,6 +123,7 @@ tests:
   effects: [lower, raise]
   note: "hai sát tinh đồng cung, không có Kình Đà (gap_sat)"
 - expect: true
+  real_chart: {dob: '1944-04-24', hour: 6, gender: male}
   menh: hoi
   stars:
     mao: ['kinh_duong:H']
@@ -128,6 +137,7 @@ tests:
   effects: [lower]
   note: "ba sát tinh ở tam phương (gap_sat)"
 - expect: true
+  real_chart: {dob: '1964-04-13', hour: 5, gender: female}
   menh: hoi
   stars:
     mao: ['kinh_duong:H', 'linh_tinh:D']
@@ -140,6 +150,7 @@ tests:
   effects: []
   note: "chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng"
 - expect: true
+  real_chart: {dob: '1943-02-15', hour: 3, gender: male}
   menh: hoi
   stars:
     hoi: ['thai_am:M', 'da_la:H', 'hoa_khoa:B@thai_am']
@@ -150,6 +161,7 @@ tests:
   effects: [lower, raise]
   note: "Đà La đồng cung (da_la_dong_cung)"
 - expect: true
+  real_chart: {dob: '1943-07-12', hour: 8, gender: male}
   menh: hoi
   stars:
     mao: ['dia_khong:H']
@@ -162,6 +174,7 @@ tests:
   effects: [lower, lower, raise]
   note: "Đà La cùng sát tinh khác đồng cung, gap_sat và da_la_dong_cung chồng (không dedupe)"
 - expect: true
+  real_chart: {dob: '1942-07-06', hour: 7, gender: male}
   menh: hoi
   stars:
     ty: ['kinh_duong:H']
@@ -175,6 +188,7 @@ tests:
   effects: [raise]
   note: "tuổi hợp cách (tr.154), sinh ban ngày"
 - expect: true
+  real_chart: {dob: '1944-09-18', hour: 10, gender: male}
   menh: hoi
   stars:
     mao: ['kinh_duong:H']
@@ -187,6 +201,7 @@ tests:
   effects: [raise]
   note: "sinh ban đêm (tr.32), tuổi không hợp cách"
 - expect: true
+  real_chart: {dob: '1957-01-07', hour: 2, gender: male}
   menh: hoi
   stars:
     ti: ['hoa_quyen:B@thien_co']

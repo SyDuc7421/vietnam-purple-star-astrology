@@ -50,6 +50,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1966-12-26', hour: 9, gender: male}
   menh: mao
   year_stem: binh
   hour: dau
@@ -57,6 +58,7 @@ tests:
     mao: ['thai_duong:V']
   note: Thái Dương ở Mão thủ Mệnh (trên lá thật cách luôn kèm ít nhất một cát tinh hội nên không kiểm effects)
 - expect: true
+  real_chart: {dob: '1947-01-06', hour: 2, gender: male}
   menh: hoi
   year_stem: binh
   hour: dan
@@ -65,6 +67,7 @@ tests:
     mao: ['thai_duong:V']
   note: Thái Dương ở Mão tại Quan Lộc
 - expect: false
+  real_chart: {dob: '1956-09-24', hour: 2, gender: male}
   menh: mui
   year_stem: binh
   hour: dan
@@ -72,6 +75,7 @@ tests:
     mao: ['thai_duong:V']
   note: Mão là Tài Bạch của Mệnh Mùi, không phải Quan Lộc
 - expect: false
+  real_chart: {dob: '1976-11-29', hour: 2, gender: male}
   menh: dau
   year_stem: binh
   hour: dan
@@ -79,6 +83,7 @@ tests:
     dau: ['thai_duong:H']
   note: Thái Dương ở Dậu, sai chi
 - expect: false
+  real_chart: {dob: '1976-11-22', hour: 2, gender: male}
   menh: dau
   year_stem: binh
   hour: dan
@@ -86,6 +91,7 @@ tests:
     mao: ['thai_duong:V']
   note: Thái Dương ở Mão chỉ xung chiếu Mệnh Dậu
 - expect: true
+  real_chart: {dob: '1974-08-19', hour: 9, gender: male}
   menh: hoi
   stars:
     mao: ['thai_duong:V', 'kinh_duong:H', 'hoa_ky:V@thai_duong']
@@ -98,6 +104,7 @@ tests:
   effects: [lower, raise]
   note: "nhánh Hợi, Hóa Kỵ đồng cung Thái Dương ở Quan Lộc"
 - expect: true
+  real_chart: {dob: '1964-04-13', hour: 1, gender: male}
   menh: mao
   stars:
     dan: ['loc_ton:M']
@@ -111,6 +118,7 @@ tests:
   effects: [lower, lower, raise, raise]
   note: "hai sát tinh thủ Mệnh"
 - expect: true
+  real_chart: {dob: '1940-12-23', hour: 9, gender: male}
   menh: mao
   stars:
     dan: ['dia_khong:D', ta_phu, thien_viet]
@@ -125,6 +133,7 @@ tests:
   effects: [lower, raise]
   note: "ba sát tinh tam phương"
 - expect: true
+  real_chart: {dob: '1948-04-19', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thai_duong:V', 'hoa_tinh:D']
@@ -138,6 +147,7 @@ tests:
   effects: [raise, raise]
   note: "một sát tinh ở Mệnh chưa hạ cách"
 - expect: true
+  real_chart: {dob: '1969-01-27', hour: 10, gender: male}
   menh: mao
   stars:
     dan: ['van_khuc:H']
@@ -153,6 +163,7 @@ tests:
   effects: [raise, raise]
   note: "Văn Khúc ở cung giáp, ngoài tam phương"
 - expect: true
+  real_chart: {dob: '1943-12-06', hour: 9, gender: male}
   menh: mao
   stars:
     dan: ['dia_khong:D', ta_phu]
@@ -165,6 +176,7 @@ tests:
   effects: [raise]
   note: "Khôi Việt hội; giờ Dậu là giờ đêm, tuổi Quý không hợp cách, nên chỉ một lần tăng"
 - expect: true
+  real_chart: {dob: '1993-05-31', hour: 2, gender: male}
   menh: mao
   stars:
     mao: ['thai_duong:V', thien_khoi]
@@ -178,6 +190,7 @@ tests:
   effects: [raise, raise]
   note: "Tả Hữu hội"
 - expect: true
+  real_chart: {dob: '1972-01-03', hour: 9, gender: male}
   menh: mao
   stars:
     dan: ['dia_khong:D', ta_phu, thien_viet]
@@ -191,6 +204,7 @@ tests:
   effects: [raise, raise]
   note: "Lộc Tồn hội"
 - expect: true
+  real_chart: {dob: '1964-04-13', hour: 1, gender: female}
   menh: mao
   stars:
     dan: ['loc_ton:M']
@@ -205,6 +219,7 @@ tests:
   effects: [lower, raise, raise]
   note: "Lộc Tồn ở cung giáp"
 - expect: true
+  real_chart: {dob: '1959-02-09', hour: 11, gender: male}
   menh: mao
   stars:
     mao: ['thai_duong:V', 'van_khuc:H', 'hoa_ky:V@van_khuc']
@@ -219,6 +234,7 @@ tests:
   effects: [lower, raise]
   note: "Hóa Kỵ đồng cung Thái Dương ở Mệnh"
 - expect: true
+  real_chart: {dob: '1990-12-17', hour: 9, gender: male}
   menh: mao
   stars:
     dan: ['dia_khong:D', ta_phu, thien_viet]
@@ -232,6 +248,7 @@ tests:
   effects: [raise]
   note: "tuổi hợp cách"
 - expect: true
+  real_chart: {dob: '1950-04-17', hour: 5, gender: male}
   menh: hoi
   stars:
     mao: ['thai_duong:V']
@@ -244,6 +261,7 @@ tests:
   effects: [raise, raise, raise]
   note: "tuổi hợp và sinh ngày, nhánh Hợi"
 - expect: true
+  real_chart: {dob: '1969-06-16', hour: 3, gender: male}
   menh: mao
   stars:
     dan: ['dia_kiep:D']

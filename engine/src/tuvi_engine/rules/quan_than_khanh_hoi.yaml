@@ -29,6 +29,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1945-05-21', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['thien_tuong:D', 'dia_khong:H']
@@ -40,6 +41,7 @@ tests:
   effects: []
   note: Mệnh Mùi, Địa Không ở Thiên Di (luôn có), chưa tới ngưỡng sát
 - expect: true
+  real_chart: {dob: '1940-11-04', hour: 10, gender: male}
   menh: suu
   stars:
     suu: ['tu_vi:V', 'pha_quan:V', 'dia_khong:H', ta_phu, huu_bat]
@@ -50,6 +52,7 @@ tests:
   effects: [lower]
   note: Mệnh Sửu, Địa Không thủ Mệnh, Kình Đà Kiếp ở tam phương (gap_sat)
 - expect: true
+  real_chart: {dob: '1952-05-05', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['thien_tuong:D', 'dia_khong:H']
@@ -60,6 +63,7 @@ tests:
   effects: [lower]
   note: Vũ Khúc hóa Kỵ ở Tài Bạch (tuổi Nhâm, gap_ky)
 - expect: false
+  real_chart: {dob: '1944-05-22', hour: 4, gender: male}
   menh: suu
   stars:
     suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D']
@@ -69,6 +73,7 @@ tests:
   triet: [than, dau]
   note: biên — Tả Hữu ở Thiên Di xung chiếu, không đồng cung Mệnh (lá vẫn khớp phu_bat_cung_chu)
 - expect: false
+  real_chart: {dob: '1952-05-19', hour: 10, gender: male}
   menh: mui
   stars:
     suu: ['dia_khong:H']

@@ -39,6 +39,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-04-15', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
@@ -47,12 +48,14 @@ tests:
   effects: []
   note: giờ Sửu, Thiên Tướng Mão, Liêm Phá chiếu, Thiên Hình Hợi
 - expect: false
+  real_chart: {dob: '1940-01-08', hour: 9, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
     dau: ['liem_trinh:H', 'pha_quan:H']
   note: thiếu Thiên Hình
 - expect: false
+  real_chart: {dob: '1940-09-09', hour: 6, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
@@ -60,12 +63,14 @@ tests:
     thin: [thien_hinh]
   note: Thiên Hình ở cung giáp, không ở tam phương
 - expect: false
+  real_chart: {dob: '1940-08-12', hour: 11, gender: male}
   menh: dau
   stars:
     dau: ['liem_trinh:H', 'pha_quan:H']
     mao: ['thien_tuong:H', 'thien_hinh:M']
   note: Thiên Tướng chỉ xung chiếu, không thủ Mệnh
 - expect: true
+  real_chart: {dob: '1940-01-08', hour: 9, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
@@ -76,6 +81,7 @@ tests:
   effects: [lower]
   note: Kình Dương hội Liêm Trinh (tr.158); Đà ở Tỵ ngoài tam phương
 - expect: true
+  real_chart: {dob: '1942-08-17', hour: 5, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H', 'thien_hinh:M']
@@ -83,6 +89,7 @@ tests:
   effects: [raise]
   note: Thiên Hình miếu gặp Văn Khúc (tr.55)
 - expect: true
+  real_chart: {dob: '1942-08-17', hour: 5, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H', 'thien_hinh:M']
@@ -90,14 +97,18 @@ tests:
   effects: []
   note: Thiên Hình miếu nhưng chưa gặp Xương Khúc
 - expect: true
+  real_chart: {dob: '1984-04-10', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
-    dau: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H']
+    dau: ['liem_trinh:H', 'pha_quan:H', 'van_xuong:H']
     hoi: [thien_hinh]
+  tuan: [tuat, hoi]
+  triet: [than, dau]
   effects: []
   note: Thiên Hình ở Hợi không miếu thì Xương Khúc không tính
 - expect: true
+  real_chart: {dob: '1940-05-27', hour: 1, gender: male}
   menh: thin
   stars:
     thin: ['tu_vi:V', 'thien_tuong:V']
@@ -106,6 +117,7 @@ tests:
   effects: [raise]
   note: Tử Tướng Thìn, Liêm Trinh Thân vượng (tr.29)
 - expect: true
+  real_chart: {dob: '1942-02-02', hour: 11, gender: male}
   menh: dan
   stars:
     dan: ['vu_khuc:V', 'thien_tuong:M']
@@ -114,6 +126,7 @@ tests:
   effects: []
   note: Liêm Trinh Tuất bình không tăng
 - expect: true
+  real_chart: {dob: '1942-04-20', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
@@ -123,6 +136,7 @@ tests:
   effects: [lower]
   note: Thiên Tướng gặp Triệt (tr.36)
 - expect: true
+  real_chart: {dob: '1966-04-04', hour: 1, gender: male}
   menh: mao
   stars:
     mao: ['thien_tuong:H']
@@ -132,6 +146,7 @@ tests:
   effects: []
   note: Tuần không phải Triệt
 - expect: true
+  real_chart: {dob: '1946-02-04', hour: 5, gender: male}
   menh: dau
   stars:
     dau: ['thien_tuong:H', 'thien_hinh:M']
@@ -139,13 +154,17 @@ tests:
   effects: [lower]
   note: tuổi Bính, Liêm Trinh hóa Kỵ chiếu Thiên Hình (tr.29)
 - expect: true
+  real_chart: {dob: '1989-08-01', hour: 11, gender: male}
   menh: dau
   stars:
-    dau: ['thien_tuong:H', 'thien_hinh:M']
-    mao: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H', 'hoa_ky:V@van_khuc']
-  effects: [raise]
-  note: tuổi Kỷ, Hóa Kỵ của Văn Khúc đồng cung Liêm Trinh không tính; chỉ còn Hình miếu gặp Văn Khúc
+    dau: ['thien_tuong:H']
+    mao: ['liem_trinh:H', 'pha_quan:H', 'van_khuc:H', 'thien_hinh:M', 'hoa_ky@van_khuc']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
+  effects: [lower, raise]
+  note: tuổi Kỷ, Hóa Kỵ của Văn Khúc đồng cung Liêm Trinh không tính; còn Hình miếu gặp Văn Khúc (tăng), Triệt ở Mệnh (giảm)
 - expect: true
+  real_chart: {dob: '1942-05-18', hour: 1, gender: male}
   menh: thin
   stars:
     thin: ['tu_vi:V', 'thien_tuong:V']

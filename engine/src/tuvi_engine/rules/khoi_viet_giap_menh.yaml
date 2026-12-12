@@ -24,6 +24,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H']
@@ -32,6 +33,7 @@ tests:
   effects: []
   note: Mệnh Thìn tuổi Nhâm Quý, Khôi Mão Việt Tỵ
 - expect: true
+  real_chart: {dob: '1946-03-04', hour: 5, gender: male}
   menh: tuat
   stars:
     tuat: ['pha_quan:V']
@@ -40,6 +42,7 @@ tests:
   effects: []
   note: Mệnh Tuất tuổi Bính Đinh, Khôi Hợi Việt Dậu
 - expect: true
+  real_chart: {dob: '1956-02-20', hour: 4, gender: male}
   menh: tuat
   stars:
     tuat: ['pha_quan:V']
@@ -49,6 +52,7 @@ tests:
   effects: [raise]
   note: Hóa Khoa hội về từ tam phương
 - expect: true
+  real_chart: {dob: '1947-05-05', hour: 6, gender: male}
   menh: tuat
   stars:
     tuat: ['pha_quan:V']
@@ -57,6 +61,7 @@ tests:
   effects: []
   note: Hóa Quyền ở cung giáp, ngoài tam phương, không tính
 - expect: true
+  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H', ta_phu]
@@ -66,6 +71,7 @@ tests:
   effects: [raise]
   note: Tả Phù tọa Mệnh, Hữu Bật ở Thiên Di
 - expect: true
+  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H', ta_phu]
@@ -74,6 +80,7 @@ tests:
   effects: []
   note: chỉ có Tả Phù, thiếu Hữu Bật
 - expect: true
+  real_chart: {dob: '1963-09-30', hour: 5, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H', hoa_tinh, dia_kiep]
@@ -82,6 +89,7 @@ tests:
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
+  real_chart: {dob: '1966-07-18', hour: 9, gender: male}
   menh: tuat
   stars:
     tuat: ['pha_quan:V']
@@ -93,6 +101,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương, Đà La xung chiếu (tuổi Bính)
 - expect: true
+  real_chart: {dob: '1943-11-22', hour: 7, gender: female}
   menh: thin
   stars:
     thin: ['that_sat:H', hoa_tinh]
@@ -101,18 +110,21 @@ tests:
   effects: []
   note: một sát tinh chưa đủ giảm
 - expect: false
+  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H']
     mao: [thien_khoi]
   note: thiếu Thiên Việt
 - expect: false
+  real_chart: {dob: '1940-01-01', hour: 0, gender: male}
   menh: ty
   stars:
     ty: [thien_khoi]
     than: [thien_viet]
   note: Khôi tọa Mệnh, Việt hợp chiếu (tuổi Ất Kỷ), không phải giáp
 - expect: false
+  real_chart: {dob: '1942-02-16', hour: 11, gender: male}
   menh: mao
   stars:
     mao: [thien_khoi]

@@ -24,6 +24,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1943-11-01', hour: 10, gender: male}
   menh: suu
   stars:
     suu: ['thien_co:H', dia_khong]
@@ -33,6 +34,7 @@ tests:
   effects: []
   note: Mệnh Sửu giờ Tuất, Địa Không thủ Mệnh, Địa Kiếp ở tam phương
 - expect: true
+  real_chart: {dob: '1942-10-05', hour: 2, gender: male}
   menh: mui
   stars:
     mui: ['thien_luong:V']
@@ -43,6 +45,7 @@ tests:
   effects: []
   note: Mệnh Mùi giờ Dần, đổi bên vẫn là giáp
 - expect: true
+  real_chart: {dob: '1943-09-20', hour: 8, gender: male}
   menh: suu
   stars:
     suu: ['thai_duong:D', 'thai_am:V']
@@ -53,44 +56,51 @@ tests:
   effects: [raise]
   note: Nhật Nguyệt thủ Mệnh Sửu giờ Thân, Xương Khúc giáp (hiệp trì)
 - expect: true
+  real_chart: {dob: '1984-10-29', hour: 4, gender: male}
   menh: mui
   stars:
-    mui: ['thien_luong:V', dia_khong]
-    ngo: [van_xuong]
-    than: [van_khuc, hoa_tinh, da_la]
-    mao: [dia_kiep]
+    ngo: ['van_xuong:H', 'hoa_tinh:M', 'linh_tinh:D']
+    than: ['van_khuc:H']
+  tuan: [tuat, hoi]
+  triet: [than, dau]
   effects: [lower]
-  note: Văn Khúc bị Hỏa Tinh, Đà La vây tại cung giáp
+  note: Văn Xương bị Hỏa Linh vây tại cung giáp Ngọ
 - expect: true
-  menh: mui
+  real_chart: {dob: '1985-11-18', hour: 10, gender: female}
+  menh: suu
   stars:
-    mui: ['thien_luong:V', dia_khong]
-    ngo: [van_xuong, kinh_duong]
-    than: [van_khuc, hoa_tinh]
-    mao: [dia_kiep]
+    ty: ['van_xuong:H', 'linh_tinh:H']
+    dan: ['van_khuc:H', 'da_la:H']
+  tuan: [tuat, hoi]
+  triet: [ngo, mui]
   effects: []
   note: mỗi cung giáp một sát, chưa đủ vây
 - expect: true
+  real_chart: {dob: '1987-09-28', hour: 2, gender: male}
   menh: mui
   stars:
-    mui: ['thien_luong:V', dia_khong, kinh_duong, linh_tinh]
-    ngo: [van_xuong]
-    than: [van_khuc]
-    mao: [dia_kiep]
+    mui: ['kinh_duong:D', 'hoa_tinh:H']
+    ngo: ['van_khuc:H']
+    than: ['van_xuong:H']
+  tuan: [tuat, hoi]
+  triet: [dan, mao]
   effects: []
   note: sát tinh ở Mệnh, không ở cung giáp, không tính vây văn tinh
 - expect: false
+  real_chart: {dob: '1941-09-29', hour: 8, gender: male}
   menh: suu
   stars:
     suu: ['thien_co:H']
     dan: [van_xuong]
   note: thiếu Văn Khúc
 - expect: false
+  real_chart: {dob: '1941-11-10', hour: 9, gender: male}
   menh: suu
   stars:
     suu: ['thien_phu:M', van_xuong, van_khuc]
   note: Xương Khúc đồng cung Mệnh, không phải giáp
 - expect: false
+  real_chart: {dob: '1940-06-17', hour: 5, gender: male}
   menh: suu
   stars:
     suu: ['thien_phu:M']
@@ -98,6 +108,7 @@ tests:
     dau: [van_khuc]
   note: Xương Khúc hợp chiếu từ tam phương, không phải giáp
 - expect: false
+  real_chart: {dob: '1940-01-01', hour: 4, gender: male}
   menh: than
   stars:
     than: [thien_co, thai_am, van_khuc]

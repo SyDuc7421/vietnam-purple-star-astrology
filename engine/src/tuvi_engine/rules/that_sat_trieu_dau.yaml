@@ -18,14 +18,17 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-22', hour: 11, gender: male}
   menh: dan
   stars:
     dan: ['that_sat:M']
 - expect: false
+  real_chart: {dob: '1940-01-15', hour: 9, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H']
 - expect: true
+  real_chart: {dob: '1943-02-01', hour: 1, gender: male}
   menh: ty
   stars:
     ty: ['that_sat:M', 'kinh_duong:H', 'dia_kiep:H']
@@ -34,6 +37,7 @@ tests:
   effects: [lower]
   note: hai sát tinh ngay Mệnh
 - expect: true
+  real_chart: {dob: '1942-06-01', hour: 3, gender: male}
   menh: dan
   stars:
     dan: ['that_sat:M', 'dia_kiep:D']
@@ -44,6 +48,7 @@ tests:
   effects: [lower]
   note: Mệnh một sát tinh, tam phương thêm hai là đủ ba trong tam phương
 - expect: true
+  real_chart: {dob: '1940-01-22', hour: 11, gender: male}
   menh: dan
   stars:
     dan: ['that_sat:M']
@@ -53,6 +58,7 @@ tests:
   effects: []
   note: tổng hai sát tinh trong tam phương, chưa đủ ba
 - expect: true
+  real_chart: {dob: '1943-04-19', hour: 2, gender: male}
   menh: dan
   stars:
     suu: ['kinh_duong:D', 'dia_kiep:H']
@@ -62,11 +68,13 @@ tests:
   effects: []
   note: sát tinh ở hai cung giáp, ngoài tam phương, không tính
 - expect: false
+  real_chart: {dob: '1940-01-15', hour: 9, gender: male}
   menh: thin
   stars:
     thin: [that_sat]
   note: Thất Sát ở Thìn, không thuộc Dần Thân Tý Ngọ
 - expect: false
+  real_chart: {dob: '1940-02-26', hour: 0, gender: male}
   menh: dan
   stars:
     ngo: [that_sat]

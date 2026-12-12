@@ -29,16 +29,19 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-08', hour: 10, gender: male}
   menh: dan
   stars:
     dan: [cu_mon, thai_duong:V]
   effects: []
 - expect: true
+  real_chart: {dob: '1940-05-27', hour: 9, gender: male}
   menh: than
   stars:
     than: [cu_mon, thai_duong:H]
   effects: [lower]
 - expect: false
+  real_chart: {dob: '1966-02-21', hour: 10, gender: male}
   menh: ti
   stars:
     ti: ['cu_mon:H']
@@ -47,12 +50,14 @@ tests:
   triet: [thin, ti]
   note: Thái Dương xung chiếu (Cự Tỵ, Nhật Hợi), không đồng cung; Cự Môn ở Dần Thân luôn có Thái Dương cùng cung nên không có test thiếu vế tại Dần
 - expect: true
+  real_chart: {dob: '1940-01-08', hour: 10, gender: male}
   menh: dan
   stars:
     dan: [cu_mon, thai_duong:V, hoa_ky]
   effects: [lower]
   note: Hóa Kỵ cùng cung Mệnh
 - expect: true
+  real_chart: {dob: '1941-03-31', hour: 2, gender: male}
   menh: dan
   stars:
     dan: [cu_mon, thai_duong:V]
@@ -60,6 +65,7 @@ tests:
   effects: []
   note: Hóa Kỵ ở cung đối không tính
 - expect: true
+  real_chart: {dob: '1945-04-02', hour: 1, gender: male}
   menh: dan
   stars:
     dan: ['thai_duong:V', 'cu_mon:V', 'da_la:H', 'hoa_tinh:M']
@@ -69,6 +75,7 @@ tests:
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
+  real_chart: {dob: '1945-07-16', hour: 5, gender: female}
   menh: dan
   stars:
     dan: ['thai_duong:V', 'cu_mon:V', 'da_la:H']
@@ -79,6 +86,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: true
+  real_chart: {dob: '1949-03-28', hour: 1, gender: male}
   menh: dan
   stars:
     dan: ['thai_duong:V', 'cu_mon:V', 'hoa_tinh:M']
@@ -88,6 +96,7 @@ tests:
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: false
+  real_chart: {dob: '1946-03-04', hour: 2, gender: male}
   menh: suu
   stars:
     suu: ['cu_mon:H']

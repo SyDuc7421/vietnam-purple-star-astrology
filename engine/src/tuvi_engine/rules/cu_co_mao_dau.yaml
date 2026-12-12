@@ -30,17 +30,20 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-02-26', hour: 11, gender: male}
   menh: mao
   stars:
     mao: [cu_mon, thien_co]
   effects: []
 - expect: true
+  real_chart: {dob: '1940-02-26', hour: 5, gender: male}
   menh: dau
   stars:
     dau: [cu_mon, thien_co]
   effects: [lower]
   note: Dậu hạ cách (dau)
 - expect: false
+  real_chart: {dob: '1945-07-16', hour: 7, gender: male}
   menh: ty
   year_stem: at
   stars:
@@ -50,6 +53,7 @@ tests:
   triet: [ngo, mui]
   note: Cơ ở cung xung chiếu, không đồng cung
 - expect: false
+  real_chart: {dob: '1951-04-30', hour: 3, gender: male}
   menh: suu
   year_stem: tan
   stars:
@@ -59,6 +63,7 @@ tests:
   triet: [thin, ti]
   note: Cự Môn ở Sửu/Mùi, Cơ ở tam hợp; Cự Cơ chỉ đồng cung ở Mão Dậu nên câu Sửu Mùi hạ cách (tr.34) không thể là đồng cung; thế hội chiếu này chưa mô hình hóa
 - expect: false
+  real_chart: {dob: '1996-04-22', hour: 3, gender: male}
   menh: suu
   year_stem: binh
   stars:
@@ -68,12 +73,14 @@ tests:
   triet: [thin, ti]
   note: Cơ ở Mệnh, Cự ở tam hợp, không đồng cung
 - expect: true
+  real_chart: {dob: '1944-03-27', hour: 1, gender: male}
   menh: mao
   stars:
     mao: [cu_mon, thien_co, kinh_duong, hoa_tinh]
   effects: [lower]
   note: hai sát tinh đồng cung (gap_sat)
 - expect: true
+  real_chart: {dob: '1942-04-06', hour: 0, gender: male}
   menh: mao
   year_stem: nham
   stars:
@@ -84,6 +91,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương (gap_sat), gồm xung chiếu
 - expect: true
+  real_chart: {dob: '1942-09-21', hour: 6, gender: male}
   menh: mao
   year_stem: nham
   stars:
@@ -95,6 +103,7 @@ tests:
   effects: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
+  real_chart: {dob: '1940-07-22', hour: 10, gender: male}
   menh: dau
   year_stem: canh
   stars:
@@ -106,6 +115,7 @@ tests:
   effects: [lower, lower]
   note: Dậu cộng sát tinh, hai modifier chồng nhau (không dedupe)
 - expect: true
+  real_chart: {dob: '1947-05-05', hour: 1, gender: male}
   menh: mao
   year_stem: dinh
   stars:
@@ -113,6 +123,7 @@ tests:
   effects: [lower]
   note: Hóa Kỵ của Cự Môn (cu_mon_hoa_ky)
 - expect: true
+  real_chart: {dob: '1948-02-16', hour: 11, gender: male}
   menh: mao
   year_stem: mau
   stars:
@@ -120,6 +131,7 @@ tests:
   effects: []
   note: Hóa Kỵ của Thiên Cơ không phải của Cự Môn
 - expect: true
+  real_chart: {dob: '1941-05-26', hour: 3, gender: male}
   menh: mao
   year_stem: tan
   stars:
@@ -131,6 +143,7 @@ tests:
   effects: [raise]
   note: Hóa Kỵ (của Văn Xương, tuổi Tân) ở tam phương, cu_mon_hoa_ky chỉ xét đồng cung; tuổi Tân Mệnh Mão nên có tuoi_hop_cach
 - expect: true
+  real_chart: {dob: '1945-04-09', hour: 0, gender: male}
   menh: mao
   year_stem: at
   stars:
@@ -138,6 +151,7 @@ tests:
   effects: [raise]
   note: tuổi Ất, Mệnh Mão (tuoi_hop_cach, tr.34), Thiên Cơ hóa Lộc
 - expect: true
+  real_chart: {dob: '1949-07-18', hour: 4, gender: male}
   menh: mao
   year_stem: ky
   stars:
@@ -145,6 +159,7 @@ tests:
   effects: [raise]
   note: tuổi Kỷ không có Hóa ở Mệnh, sách vẫn kể là hợp cách
 - expect: true
+  real_chart: {dob: '1941-08-18', hour: 10, gender: male}
   menh: dau
   year_stem: tan
   stars:
@@ -152,6 +167,7 @@ tests:
   effects: [lower]
   note: tuổi Tân nhưng Mệnh Dậu, câu sách chỉ nói Mão; chỉ còn dau
 - expect: true
+  real_chart: {dob: '1940-02-26', hour: 11, gender: male}
   menh: mao
   year_stem: canh
   stars:

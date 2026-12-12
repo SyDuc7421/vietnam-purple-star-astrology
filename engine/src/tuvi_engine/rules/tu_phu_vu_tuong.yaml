@@ -21,12 +21,14 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-01-01', hour: 0, gender: male}
   menh: ty
   stars:
     ty: [tu_vi]
     thin: [thien_phu]
     than: [vu_khuc, thien_tuong]
 - expect: false
+  real_chart: {dob: '1945-03-19', hour: 8, gender: male}
   menh: mui
   stars:
     suu: ['thien_phu:M']
@@ -36,6 +38,7 @@ tests:
   triet: [ngo, mui]
   note: thiếu Thiên Tướng
 - expect: true
+  real_chart: {dob: '1944-04-17', hour: 10, gender: male}
   menh: ngo
   stars:
     dan: ['vu_khuc:V', 'thien_tuong:M']
@@ -46,6 +49,7 @@ tests:
   effects: []
   note: dương Mệnh Ngọ
 - expect: true
+  real_chart: {dob: '1944-02-14', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['tu_vi:M', 'thien_phu:M']
@@ -56,6 +60,7 @@ tests:
   effects: []
   note: dương Mệnh Dần, Tử Phủ đồng cung (cùng khớp tu_phu_dong_cung)
 - expect: true
+  real_chart: {dob: '1943-01-18', hour: 1, gender: male}
   menh: ty
   stars:
     ty: ['thien_tuong:V', 'kinh_duong:H', 'dia_kiep:H']
@@ -66,6 +71,7 @@ tests:
   effects: [lower]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
+  real_chart: {dob: '1941-02-10', hour: 10, gender: female}
   menh: thin
   stars:
     ty: ['thien_tuong:V', 'linh_tinh:H']
@@ -77,6 +83,7 @@ tests:
   effects: [lower]
   note: ba sát tinh ở tam phương
 - expect: false
+  real_chart: {dob: '1942-05-11', hour: 11, gender: male}
   menh: ti
   stars:
     suu: ['thien_phu:M']
@@ -86,6 +93,7 @@ tests:
   triet: [dan, mao]
   note: thiếu Tử Vi trong tam phương
 - expect: false
+  real_chart: {dob: '1942-04-27', hour: 11, gender: male}
   menh: ti
   stars:
     ti: ['thien_phu:D']

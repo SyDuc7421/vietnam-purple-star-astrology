@@ -28,6 +28,7 @@ status: draft
 review: {by: null, at: null, notes: null}
 tests:
 - expect: true
+  real_chart: {dob: '1940-03-04', hour: 3, gender: male}
   menh: hoi
   stars:
     mui: ['vu_khuc:M', 'da_la:D', 'linh_tinh:H', 'van_xuong:D']
@@ -36,6 +37,7 @@ tests:
   effects: []
   note: đủ bốn sao ở cung tam hợp Mùi, Văn Xương đắc, không Hóa Kỵ
 - expect: true
+  real_chart: {dob: '1940-02-19', hour: 7, gender: male}
   menh: mui
   stars:
     suu: ['vu_khuc:M']
@@ -46,6 +48,7 @@ tests:
   effects: [lower]
   note: Văn Xương hãm ở Mão (xuong_ham)
 - expect: true
+  real_chart: {dob: '1941-06-09', hour: 6, gender: male}
   menh: ty
   stars:
     ty: ['vu_khuc:V']
@@ -56,6 +59,7 @@ tests:
   effects: [lower]
   note: Văn Xương hóa Kỵ (tuổi Tân)
 - expect: true
+  real_chart: {dob: '1952-02-18', hour: 0, gender: male}
   menh: dan
   stars:
     dan: ['vu_khuc:V', 'hoa_ky:V@vu_khuc']
@@ -65,6 +69,7 @@ tests:
   effects: [lower]
   note: Vũ Khúc hóa Kỵ ngay Mệnh (tuổi Nhâm)
 - expect: false
+  real_chart: {dob: '1943-03-01', hour: 6, gender: male}
   menh: than
   stars:
     thin: ['linh_tinh:D', 'van_xuong:D']
@@ -73,6 +78,7 @@ tests:
   triet: [ty, suu]
   note: thiếu Đà La ở tam phương
 - expect: false
+  real_chart: {dob: '1940-02-12', hour: 8, gender: male}
   menh: ngo
   stars:
     dan: ['linh_tinh:D', 'van_xuong:H']
