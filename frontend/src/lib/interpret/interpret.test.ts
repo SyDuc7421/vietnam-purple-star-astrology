@@ -299,6 +299,26 @@ describe("fallbackOutput", () => {
     expect(out.paragraphs[0].claims[0].kb_keys).toEqual(["tham_lang.menh.mieu_vuong"]);
     expect(out.co_thu).toEqual([{ verse_id: "tham_hoa_linh_tu_mo", explanation: ctx.verses[0].gloss }]);
   });
+
+  it("nhãn nhóm đắc tính của KB đổi thành đắc tính thật của sao trong lá số", () => {
+    const out = fallbackOutput({
+      ...ctx,
+      facts: [
+        { id: "f.menh.vu_khuc", type: "star_in_palace", palace: "menh", star: "vu_khuc", brightness: "M" },
+        { id: "f.menh.thien_luong", type: "star_in_palace", palace: "menh", star: "thien_luong", brightness: "D" },
+      ],
+      kb: [
+        { key: "vu_khuc.menh.mieu_vuong", body: "**Tính chất:** Vũ Khúc ở cung Mệnh (miếu, vượng). Cương nghị." },
+        { key: "thien_luong.menh.dac_binh", body: "**Tính chất:** Thiên Lương ở cung Mệnh (đắc, bình). Hiền." },
+        { key: "tham_lang.menh.mieu_vuong", body: "**Tính chất:** Tham Lang ở cung Mệnh (miếu, vượng). Đa tài." },
+      ],
+    });
+    expect(out.paragraphs.map((p) => p.text)).toEqual([
+      "Tính chất: Vũ Khúc ở cung Mệnh (miếu). Cương nghị.",
+      "Tính chất: Thiên Lương ở cung Mệnh (đắc). Hiền.",
+      "Tính chất: Tham Lang ở cung Mệnh (miếu, vượng). Đa tài.",
+    ]);
+  });
 });
 
 describe("cacheKey", () => {
