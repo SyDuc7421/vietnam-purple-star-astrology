@@ -4,7 +4,8 @@ Mọi asset trong thư mục này do dự án tự vẽ, lấy cảm hứng từ
 
 | File | Nguồn cảm hứng | Cách làm |
 |---|---|---|
-| `animals/*.svg` | 12 con giáp (Mão là mèo ngồi), silhouette quay phải | sinh bằng `scripts/ornaments.mjs` từ hình cơ bản (ellipse, path, nét bút), mắt và vằn hổ khoét bằng mask |
+| `animals/{mouse,buffalo,tiger,cat,dragon,snake,horse,goat}.svg` | con giáp (Mão là mèo ngồi), silhouette cắt giấy | ảnh sinh bằng Z-Image Turbo (Apache-2.0), vector hóa bằng vtracer; ảnh gốc, prompt, script ở `scripts/zodiac/` |
+| `animals/{monkey,chicken,dog,pig}.svg` | con giáp, silhouette quay phải | tạm sinh bằng `scripts/ornaments.mjs` từ hình cơ bản, chờ thay bản Z-Image |
 | `board-mask.svg`, `card-mask.svg` | khung lá số / ô cung giấy dó | tự vẽ |
 | `profile-bg.svg` | hoa văn góc, khung mây, chữ 大越 (Đại Việt) làm watermark trang trí | tự vẽ |
 | `button-bg.svg` | thẻ bài kim nhũ | tự vẽ |
