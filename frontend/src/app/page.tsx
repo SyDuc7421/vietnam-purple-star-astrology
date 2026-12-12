@@ -9,7 +9,7 @@ export default function HomePage() {
       <section className="relative isolate flex min-h-[clamp(520px,88vh,820px)] w-full items-center justify-center overflow-hidden px-4">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 -z-10 aspect-[1440/370] min-h-40 bg-[url(/assets/hero-bg.png)] bg-cover bg-bottom bg-no-repeat dark:opacity-15"
+          className="absolute inset-x-0 bottom-0 -z-10 aspect-[1440/370] min-h-40 bg-[url(/assets/hero-bg.svg)] bg-cover bg-bottom bg-no-repeat dark:opacity-15"
         />
         <DrumWatermark className="absolute top-[40%] left-1/2 -z-10 w-[min(600px,88vw,64vh)] -translate-x-1/2 -translate-y-1/2 animate-drum-intro" />
         <Cloud variant={1} className="top-[12%] left-[3%] w-28 md:w-50" style={{ animationDuration: "26s" }} />
@@ -28,7 +28,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative isolate w-full px-4 pt-6 pb-16 md:px-6 md:pb-24">
-        <div className="absolute inset-0 -z-10 bg-[url(/assets/feature-bg.png)] bg-cover bg-bottom bg-no-repeat opacity-60 dark:opacity-10" />
+        <div className="absolute inset-0 -z-10 bg-[url(/assets/feature-bg.svg)] bg-cover bg-bottom bg-no-repeat opacity-60 dark:opacity-10" />
         <div className="absolute inset-x-0 top-0 -z-10 h-1/3 bg-linear-to-b from-paper to-transparent" />
 
         <div className="mx-auto max-w-5xl">
