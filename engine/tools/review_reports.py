@@ -135,9 +135,13 @@ def main() -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
+    fallback = []
     for f in sorted(Path(args.reports).glob("*.json")):
         report = json.loads(f.read_text())
         if not report.get("paragraphs"):
+            continue
+        if report.get("source") == "fallback":
+            fallback.append(f.name)
             continue
         try:
             ctx = context_for(args.engine, report)
@@ -159,6 +163,8 @@ def main() -> int:
         n = len(rows)
         print(f"\n{sum(r['verdict'] == 'pass' for r in rows)}/{n} pass; điểm trung bình theo tiêu chí: "
               + ", ".join(f"{k} {sum(r['scores'][k] for r in rows) / n:.1f}" for k in rows[0]["scores"]))
+    if fallback:
+        print(f"bỏ qua {len(fallback)} bài fallback (không do AI viết): " + ", ".join(fallback))
     return 0
 
 
