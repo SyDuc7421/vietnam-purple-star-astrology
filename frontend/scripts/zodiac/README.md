@@ -13,10 +13,18 @@
 | buffalo | an Asian water buffalo with large backward-curving crescent horns, full body |
 | tiger | a tiger walking, full body, tail raised, white stripes cut out of the black body |
 | cat | a cat sitting upright, tail curled around its paws, pointed ears |
-| dragon | an Asian dragon, long serpentine S-shaped body, four clawed legs, horns, flowing whiskers and dorsal fin, head facing right |
+| dragon | (prompt riêng, bên dưới) |
 | snake | a snake coiled in a graceful S curve, head raised, forked tongue |
 | horse | a horse galloping, full body, flowing mane and tail |
 | goat | a goat with curved horns and small beard, full body |
+| monkey | a monkey sitting, holding a peach, long curling tail |
+| chicken | a rooster standing, comb, long arching tail feathers |
+| dog | a dog standing alert, full body, ears up, tail curled up |
+| pig | a plump pig standing, full body, curly tail, round belly (motif tranh Đông Hồ thay cho paper-cut) |
+
+Rồng (dáng rồng thời Trần: thân thắt nút, vây răng cưa), seed 11:
+
+> Black silhouette of one very long thick snake-like Vietnamese dragon whose body ties itself into two large open round loops forming a figure-eight knot, a continuous row of sharp saw-tooth spikes along the whole outer edge of the body, tail tapering to a thin pointed wavy tip at the top right, large head at the lower left facing left with a tall flame-shaped crest and long flowing mane streaming upward, curled elephant-trunk snout, open jaws, two clawed legs, small white scale cut-outs, flat paper-cut style, solid black, pure white background, centered, generous margin
 
 Chuyển sang SVG (ngưỡng đen trắng, vtracer, đặt vừa khung 213×296):
 
