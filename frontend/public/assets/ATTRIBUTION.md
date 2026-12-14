@@ -1,10 +1,11 @@
 # ATTRIBUTION — asset trang trí
 
-Mọi asset trong thư mục này do dự án tự vẽ, lấy cảm hứng từ hiện vật/di sản chung. Không chứa file, logo hay text của tuvidaiviet.com hoặc site khác (SPEC §3.1, DESIGN §10).
+Mọi asset trong thư mục này do dự án tự vẽ (trừ mục ghi khác trong bảng), lấy cảm hứng từ hiện vật/di sản chung. Không chứa file, logo hay text của tuvidaiviet.com hoặc site khác (SPEC §3.1, DESIGN §10).
 
 | File | Nguồn cảm hứng | Cách làm |
 |---|---|---|
-| `animals/*.svg` | 12 con giáp (Mão là mèo ngồi, Thìn theo dáng thân thắt nút của rồng thời Trần), silhouette cắt giấy | ảnh sinh bằng Z-Image Turbo (Apache-2.0), vector hóa bằng vtracer; ảnh gốc, prompt, script ở `scripts/zodiac/` |
+| `animals/*.svg` | 12 con giáp (trừ `dragon.svg`; Mão là mèo ngồi), silhouette cắt giấy | ảnh sinh bằng Z-Image Turbo (Apache-2.0), vector hóa bằng vtracer; ảnh gốc, prompt, script ở `scripts/zodiac/` |
+| `animals/dragon.svg` | rồng thời Trần | chuyển đen trắng từ tranh line-art do chủ dự án cung cấp, xác nhận có quyền dùng (tác giả, giấy phép: cần bổ sung); vector hóa bằng vtracer |
 | `board-mask.svg`, `card-mask.svg` | khung lá số / ô cung giấy dó | tự vẽ |
 | `profile-bg.svg` | hoa văn góc, khung mây, chữ 大越 (Đại Việt) làm watermark trang trí | tự vẽ |
 | `button-bg.svg` | thẻ bài kim nhũ | tự vẽ |
