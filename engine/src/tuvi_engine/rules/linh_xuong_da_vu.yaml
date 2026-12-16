@@ -24,8 +24,8 @@ modifiers:
   effect: lower
   note_key: pattern.linh_xuong_da_vu.xuong_vu_hoa_ky
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Câu tr.155 dùng cho Mệnh theo thông lệ (ghi rõ), khớp 2,31%; xuong_ham 47%, xuong_vu_hoa_ky 22%. 6 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 3, gender: male}

@@ -20,8 +20,8 @@ modifiers:
         when: {count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: palace}}
   effect: lower
   note_key: pattern.xuong_khuc_giap_menh.van_tinh_gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng, khớp 2,79%; không dùng ngưỡng sát chung vì Không Kiếp cố định ở tam phương; hai modifier 9% có nguồn tr.43, tr.155. 10 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-11-01', hour: 10, gender: male}

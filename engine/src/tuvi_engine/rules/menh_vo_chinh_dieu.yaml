@@ -79,8 +79,8 @@ modifiers:
     - palace_has: dia_khong
   effect: lower
   note_key: pattern.menh_vo_chinh_dieu.tam_khong_thu_menh
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 16,38%; Tam Không theo quyết định 2026-11-28 (nói cả hai mặt); 6 modifier tối đa 45%. 16 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1941-01-27', hour: 11, gender: male}

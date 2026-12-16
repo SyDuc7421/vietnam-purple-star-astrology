@@ -22,8 +22,8 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: raise
   note_key: pattern.tuan_triet_an_menh.triet_giai_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 30,65%, độ phân biệt thấp do bản chất (Tuần Triệt hai cung mỗi lá), KB đọc cùng các cách khác; triet_giai_sat 17% có nguồn tr.57. 7 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1944-01-31', hour: 8, gender: male}

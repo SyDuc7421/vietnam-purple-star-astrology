@@ -20,8 +20,8 @@ modifiers:
 - if: {palace_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.loc_phung_luong_sat.khong_kiep_thu_menh
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.143, khớp 2,46%; luôn kèm tuan_triet_an_menh, trái chiều các cách Lộc tốt có giải thích. 6 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-03-08', hour: 3, gender: male}

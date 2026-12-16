@@ -17,8 +17,8 @@ modifiers:
 - if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
   effect: lower
   note_key: pattern.ma_lac_khong_vong.ma_dat_tuyet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.143, khớp 2,66%; ba lower có nguồn tr.47, 162, tối đa 37%; chồng loc_ma_giao_tri 34% có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1951-02-12', hour: 9, gender: male}

@@ -1,6 +1,6 @@
 ---
 key: pattern.quan_than_khanh_hoi
-version: 4
+version: 5
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,7 +17,7 @@ book_notes:
 - Tiền bạc: Vũ Khúc, Thất Sát ở Tài Bạch cho tiền kiếm bằng sức và sự quyết đoán, có lúc tay trắng dựng nên; ở tr.159 sách mô tả cách cùng tên là người rất giàu, có tài lo việc lớn.
 - Quan hệ: được nể nhưng tính mạnh, dễ va với người ngang hàng; đời thường có bước ngoặt rồi mới vững.
 
-**Thành cách, phá cách:** Vì sinh giờ Tuất, Địa Không luôn ở cung Sửu: ngay Mệnh nếu Mệnh Sửu, ở Thiên Di nếu Mệnh Mùi; Địa Kiếp luôn ở Dậu. Nghĩa là cách này luôn mang một phần "Không" của sách (tr.159), nên ý tưởng lớn dễ đi trước khả năng giữ, có giai đoạn mất trắng rồi làm lại. Rule giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (khoảng 6 trên 10 lá): uy vẫn còn nhưng người dưới dễ lấn, bộ máy không yên. Rule cũng giảm khi Hóa Kỵ ở tam phương (khoảng 1 trên 4 lá, như Vũ Khúc hóa Kỵ ở Tài Bạch tuổi Nhâm): tiền chung, quyền chung dễ thành chuyện tranh chấp. Sách nói Tử Vi, Phá Quân không có Tả Hữu và cát tinh thì xấu hẳn (tr.22), nên ở đây Tả Hữu chính là chỗ giữ cách; Phá Quân đứng cạnh Tử Vi vẫn làm bớt uy của Tử Vi (tr.40). Ở tr.159 sách mô tả cách cùng tên bằng bộ sao khác (Tử Vi có Xương Khúc, Phủ, Tướng, Lương, Đồng trợ); theo cách an sao, Văn Xương, Văn Khúc không bao giờ ở tam phương của lá có cách này, rule theo định nghĩa tr.142.
+**Thành cách, phá cách:** Vì sinh giờ Tuất, Địa Không luôn ở cung Sửu: ngay Mệnh nếu Mệnh Sửu, ở Thiên Di nếu Mệnh Mùi; Địa Kiếp luôn ở Dậu. Nghĩa là cách này luôn mang một phần "Không" của sách (tr.159), nên ý tưởng lớn dễ đi trước khả năng giữ, có giai đoạn mất trắng rồi làm lại. Vì Không, Kiếp lá nào cũng có, rule chỉ giảm thêm khi tam phương có từ hai trong Tứ Sát Kình Dương, Đà La, Hỏa Tinh, Linh Tinh (khoảng 4 trên 10 lá): uy vẫn còn nhưng người dưới dễ lấn, bộ máy không yên. Rule cũng giảm khi Hóa Kỵ ở tam phương (khoảng 1 trên 4 lá, như Vũ Khúc hóa Kỵ ở Tài Bạch tuổi Nhâm): tiền chung, quyền chung dễ thành chuyện tranh chấp. Sách nói Tử Vi, Phá Quân không có Tả Hữu và cát tinh thì xấu hẳn (tr.22), nên ở đây Tả Hữu chính là chỗ giữ cách; Phá Quân đứng cạnh Tử Vi vẫn làm bớt uy của Tử Vi (tr.40). Ở tr.159 sách mô tả cách cùng tên bằng bộ sao khác (Tử Vi có Xương Khúc, Phủ, Tướng, Lương, Đồng trợ); theo cách an sao, Văn Xương, Văn Khúc không bao giờ ở tam phương của lá có cách này, rule theo định nghĩa tr.142.
 
 **Đọc cùng các cách khác:** Lá có cách này luôn hiện cả Phụ Bật Củng Chủ (Quân Thần Khánh Hội là dạng mạnh nhất của cách đó, Tả Hữu ngồi ngay Mệnh) và Sát Phá Tham (vì Mệnh có Phá Quân, Tài Bạch có Thất Sát, Quan Lộc có Tham Lang). Ba cách nói cùng một người: có uy, có người theo, và sống bằng thay đổi, khai phá. Mệnh Sửu còn luôn có Văn Xương, Văn Khúc giáp Mệnh (cách Xương Khúc Giáp Mệnh): thêm chữ nghĩa, giấy tờ hỗ trợ.
 

@@ -1,7 +1,7 @@
 id: tai_loc_hiep_ma
 name_key: pattern.tai_loc_hiep_ma
 definition: >-
-  Thiên Mã thủ Mệnh, Vũ Khúc và Hóa Lộc giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.26–27 Vũ Khúc gặp Lộc Mã phát tài nơi xa; tr.47 Mã cần Lộc Tồn, Tử Phủ, Xương Khúc, gặp Đà La là ngựa què; tr.143, tr.48 Mã gặp Tuần Triệt.) Quan hệ cố định (quét 57.258 lá, khớp 76 lá, 0,13%): chỉ có ở tuổi Quý, Hóa Lộc là của Phá Quân, Mệnh ở Tỵ hoặc Hợi; Mệnh Hợi luôn có Đà La đồng cung Mã, Mệnh Tỵ luôn có Kình Dương ở Tài Bạch và Đà La ở Thiên Di; Triệt (Tý Sửu) không bao giờ ở Mệnh. Sách nói Mệnh ở đất Trường Sinh, Đế Vượng càng hay: theo vòng Trường Sinh engine dựng, Mệnh của cách này luôn ở Lâm Quan hoặc Tuyệt, nên vế này không xảy ra (Đế Vượng không bao giờ ở Dần Thân Tỵ Hợi); đọc là "tứ sinh địa" thì luôn đúng. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Ở cách này (tuổi Quý, can âm) Mã ở Tuyệt đúng khi nam Mệnh Hợi hoặc nữ Mệnh Tỵ, ở Lâm Quan khi nam Mệnh Tỵ hoặc nữ Mệnh Hợi (quét lá thật); modifier khớp 57% lá (43/76), tức hơn nửa số lá có cách bị giảm vì Mã ở Tuyệt; vẫn giữ vì là câu sách nói thẳng về Mã và chia lá thành hai nhóm rõ. Chồng cách: ma_lac_khong_vong 30% (trái chiều), tuan_triet_an_menh 30%.
+  Thiên Mã thủ Mệnh, Vũ Khúc và Hóa Lộc giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.26–27 Vũ Khúc gặp Lộc Mã phát tài nơi xa; tr.47 Mã cần Lộc Tồn, Tử Phủ, Xương Khúc, gặp Đà La là ngựa què; tr.143, tr.48 Mã gặp Tuần Triệt.) Quan hệ cố định (quét 57.258 lá, khớp 76 lá, 0,13%): chỉ có ở tuổi Quý, Hóa Lộc là của Phá Quân, Mệnh ở Tỵ hoặc Hợi; Mệnh Hợi luôn có Đà La đồng cung Mã, Mệnh Tỵ luôn có Kình Dương ở Tài Bạch và Đà La ở Thiên Di; Triệt (Tý Sửu) không bao giờ ở Mệnh. Sách nói Mệnh ở đất Trường Sinh, Đế Vượng càng hay: theo vòng Trường Sinh engine dựng, Mệnh của cách này luôn ở Lâm Quan hoặc Tuyệt, nên vế này không xảy ra (Đế Vượng không bao giờ ở Dần Thân Tỵ Hợi); đọc là "tứ sinh địa" thì luôn đúng. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Ở cách này (tuổi Quý, can âm) Mã ở Tuyệt đúng khi nam Mệnh Hợi hoặc nữ Mệnh Tỵ, ở Lâm Quan khi nam Mệnh Tỵ hoặc nữ Mệnh Hợi (quét lá thật); modifier khớp 50% lá (51/102, quét 75.144 lá 1940–1999), tức khoảng nửa số lá có cách bị giảm vì Mã ở Tuyệt; vẫn giữ vì là câu sách nói thẳng về Mã và chia lá thành hai nhóm rõ. Ghi chú gap_da_la khớp 67% lá (68/102): đúng bằng nhóm Mệnh Hợi (Đà La luôn đồng cung Mã ở Hợi, Mệnh Tỵ không bao giờ có); giữ vì là câu sách nói thẳng về Mã (tr.47, tr.162) và chia lá theo chi Mệnh rõ ràng, KB nói rõ hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47; ngưỡng hai là diễn giải, cùng điều kiện với loc_ma_giao_tri; 24% lá). Chồng cách: ma_lac_khong_vong 31% (trái chiều), tuan_triet_an_menh 30%.
 scope: menh
 when:
   all:
@@ -20,14 +20,14 @@ modifiers:
 - if: {same_palace: {star: thien_ma, with_any: [da_la]}}
   effect: lower
   note_key: pattern.tai_loc_hiep_ma.gap_da_la
-- if: {trine_has_any: [tu_vi, thien_phu, van_xuong, van_khuc]}
+- if: {count_at_least: {stars: [tu_vi, thien_phu, van_xuong, van_khuc], min: 2, where: trine}}
   effect: raise
   note_key: pattern.tai_loc_hiep_ma.gap_tu_phu_xuong_khuc
 - if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
   effect: lower
   note_key: pattern.tai_loc_hiep_ma.ma_dat_tuyet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi thành từ hai sao (24%, cùng điều kiện loc_ma_giao_tri); gap_da_la 67% giữ, ghi lý do (đúng bằng nhóm Mệnh Hợi, câu sách tr.47, 162); cập nhật số liệu ma_dat_tuyet 50%. Thêm 1 test biên; 11 test lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-02-15', hour: 9, gender: male}
@@ -150,3 +150,16 @@ tests:
   life_stage: {ty: mo, mao: suy, ti: lam_quan, mui: moc_duc, tuat: thai, hoi: tuyet}
   effects: [lower, lower]
   note: "nam Mệnh Hợi ở Tuyệt: Đà La đồng cung Mã và Mã ở đất Tuyệt"
+- expect: true
+  real_chart: {dob: '1953-12-07', hour: 1, gender: female}
+  menh: hoi
+  stars:
+    ty: ['hoa_loc:M@pha_quan']
+    tuat: ['vu_khuc:M']
+    hoi: ['da_la:H', 'thien_ma:H']
+    ti: ['van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  life_stage: {hoi: lam_quan}
+  effects: [lower]
+  note: "biên — nữ Mệnh Hợi ở Lâm Quan, Văn Khúc ở Thiên Di là sao duy nhất trong Tử Phủ Xương Khúc ở tam phương, chưa đủ hai, không tăng; chỉ còn Đà La đồng cung Mã"

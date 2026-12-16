@@ -10,8 +10,8 @@ modifiers:
     palace_has_any: [loc_ton, hoa_loc]
   effect: lower
   note_key: pattern.khong_kiep_giap_menh.gap_loc
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (chỉ Mệnh Tỵ Hợi), khớp 2,67%; gap_loc 22% có nguồn tr.46, tr.143. 9 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-01', hour: 7, gender: male}
