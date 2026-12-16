@@ -158,6 +158,6 @@ def test_kb_dirs_and_key_prefixes_english():
 
     dirs = {p.name for p in kb_dir().iterdir() if p.is_dir()}
     assert dirs == {"patterns", "periods", "careers", "palace", "verses", "star_general", "star_palace", "body", "combos",
-                    "transformations"}
+                    "transformations", "base"}
     prefixes = {k.split(".")[0] for k in load_kb()[0]}
     assert not prefixes & {"cung", "sao", "han", "han_sao", "dai_han", "tieu_han", "nghe", "than_the", "to_hop", "cach"}

@@ -87,6 +87,8 @@ export function validateOutput(out: SectionOutput, ctx: InterpretContext): strin
       const g = f[side] as { stars?: string[] } | undefined;
       g?.stars?.forEach((s) => stars.add(s));
     }
+    // destiny_base: Mệnh chủ, Thân chủ là sao được nhắc tên
+    for (const k of ["life_ruler", "body_ruler"] as const) if (typeof f[k] === "string") stars.add(f[k] as string);
     // minor_stars.main và decade.main: [{star, brightness}]
     if (Array.isArray(f.main)) for (const c of f.main as { star: string }[]) stars.add(c.star);
   }

@@ -3,6 +3,7 @@
 Nội dung ở <repo>/kb/ (Markdown + front-matter), đổi bằng biến môi trường TUVI_KB_DIR.
 Key: <sao>.<cung>.<nhóm đắc tính> · star.<sao> · palace.<cung> · pattern.<id>[.<ghi chú>] · combo.<id>
     · decade.<cung> · minor_limit.<cung> · period.guide · period_star.<sao> · career.<sao> · body.<sao>
+    · base.menh_cuc.<quan hệ> · base.life_ruler.<sao> · base.body_ruler.<sao>
 (star.* / palace.* có tiền tố vì "phuc_duc" vừa là sao vừa là cung.)
 kb_version = hash nội dung toàn bộ entry + glossary + câu phú (verses/*.yaml).
 """

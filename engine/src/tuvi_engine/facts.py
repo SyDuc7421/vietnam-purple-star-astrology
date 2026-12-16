@@ -277,4 +277,34 @@ def build_facts(chart: dict) -> dict:
         facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, "key_period": key, **ref(b)})
 
     facts.append({"id": "f.body_palace", "type": "body_palace", **ref(center["body_branch"])})
+    facts.append(destiny_base(center))
     return {"facts": facts}
+
+
+# Ngũ hành: A sinh GENERATES[A], A khắc CONTROLS[A]
+GENERATES = {"kim": "thuy", "thuy": "moc", "moc": "hoa", "hoa": "tho", "tho": "kim"}
+CONTROLS = {"kim": "moc", "moc": "tho", "tho": "thuy", "thuy": "hoa", "hoa": "kim"}
+
+
+def destiny_base(center: dict) -> dict:
+    """Tầng nền bản mệnh (tổng quan): nạp âm năm sinh (hành Mệnh), Cục, sinh khắc Mệnh–Cục, Mệnh chủ, Thân chủ (docs/decisions/001)."""
+    menh = center["nayin"].rsplit("_", 1)[1]
+    cuc = center["cuc"]["id"].split("_")[0]
+    relation = (
+        "binh_hoa" if menh == cuc
+        else "cuc_sinh_menh" if GENERATES[cuc] == menh
+        else "menh_sinh_cuc" if GENERATES[menh] == cuc
+        else "cuc_khac_menh" if CONTROLS[cuc] == menh
+        else "menh_khac_cuc"
+    )
+    return {
+        "id": "f.destiny_base",
+        "type": "destiny_base",
+        "nayin": center["nayin"],
+        "nayin_element": menh,
+        "cuc": center["cuc"]["id"],
+        "cuc_element": cuc,
+        "relation": relation,
+        "life_ruler": center["life_ruler"],
+        "body_ruler": center["body_ruler"],
+    }

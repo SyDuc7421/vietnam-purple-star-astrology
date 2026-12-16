@@ -239,6 +239,18 @@ def test_overview_has_decade_map(chart):
     assert len([f for f in build_context(chart, "ask")["facts"] if f["type"] == "decade"]) == 12
 
 
+def test_overview_has_destiny_base(chart):
+    ctx = build_context(chart, "overview")
+    assert [f["id"] for f in ctx["facts"] if f["type"] == "destiny_base"] == ["f.destiny_base"]
+    keys = {"base.menh_cuc.menh_khac_cuc", "base.life_ruler.loc_ton", "base.body_ruler.van_xuong"}
+    assert keys <= {e["key"] for e in ctx["kb"]} | set(ctx["kb_missing"])
+    assert {"loc_ton", "van_xuong"} <= {g["id"] for g in ctx["glossary"]}
+    # hỏi đáp có fact nhưng không nạp KB tầng nền; section khác không có
+    assert any(f["type"] == "destiny_base" for f in build_context(chart, "ask")["facts"])
+    assert not any(k.startswith("base.") for k in [e["key"] for e in build_context(chart, "ask")["kb"]])
+    assert not any(f["type"] == "destiny_base" for f in build_context(chart, "palace.menh")["facts"])
+
+
 def test_period_guide_names_monthly_key_months(chart):
     ctx = build_context(chart, "monthly")
     kb = next(e for e in ctx["kb"] if e["key"] == "period.guide")

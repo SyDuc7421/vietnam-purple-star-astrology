@@ -10,6 +10,7 @@ tổ hợp, câu phú lấy cho mọi cung của chuyên đề; kèm fact hạn 
 KB không cắt theo ngân sách (để luận sâu), xếp theo thứ tự: chính tinh cung trọng tâm > tổ hợp sao tại cung > cách cục > Tứ Hóa >
 chính tinh các cung tam phương > tổ hợp các cung tam phương > cung, sao chính > phụ tinh.
 Phụ tinh xếp theo điểm vị trí (đồng cung 0, xung chiếu 1, tam hợp 2) + điểm nhóm; nhóm "other" chỉ lấy khi đồng cung.
+Tầng nền (fact destiny_base: nạp âm, Cục, sinh khắc Mệnh–Cục, Mệnh chủ, Thân chủ) ở overview và ask; KB base.* chỉ overview.
 Câu phú (verses) chỉ có ở overview và palace.<cung>: phú luận cung gốc, không luận hạn.
 Hạn luận theo thứ tự lá số gốc → đại hạn → tiểu hạn: yearly mang cả fact đại hạn, chính tinh cung đại hạn, KB decade.<cung>
 và Lưu Tứ Hóa năm xem (fact yearly_transformation + KB hoa_<x>.<cung>).
@@ -103,7 +104,7 @@ def build_context(chart: dict, section: str) -> dict:
             return flowing or topic or (section == "current_decade" and f["id"] == "f.period.current_decade")
         if f["type"] in ("yearly_transformation", "monthly"):
             return flowing and (f["type"] == "yearly_transformation" or monthly or ask)
-        if f["type"] == "decade":  # bản đồ 12 chặng: tổng quan và hỏi đáp
+        if f["type"] in ("decade", "destiny_base"):  # bản đồ 12 chặng, tầng nền bản mệnh: tổng quan và hỏi đáp
             return section == "overview" or ask
         return f["type"] in ("transformation", "body_palace")
 
@@ -143,6 +144,10 @@ def build_context(chart: dict, section: str) -> dict:
     if section not in ("current_decade", "yearly", "monthly"):
         for b in branches[1:]:
             keys += match_combos(chart, by_branch[b]["name"])
+    # Tầng nền (sinh khắc Mệnh–Cục, Mệnh chủ, Thân chủ): chỉ tổng quan, nhẹ hơn chính tinh nên xếp sau chính tinh tam phương
+    base = next((f for f in facts if f["type"] == "destiny_base"), None)
+    if base and section == "overview":
+        keys += [f"base.menh_cuc.{base['relation']}", f"base.life_ruler.{base['life_ruler']}", f"base.body_ruler.{base['body_ruler']}"]
     if section == "current_decade":
         keys += [f"decade.{focus_palace}", "period.guide"]
     if section == "yearly" or ask:
@@ -197,6 +202,7 @@ def build_context(chart: dict, section: str) -> dict:
     # Glossary: đủ cho validator (lexicon), kèm gloss cho các thuật ngữ có trong context (prompt)
     glossary = load_glossary()
     mentioned = {f.get("star") for f in facts} | {m["rule_id"] for m in matches} | names
+    mentioned |= {f[k] for f in facts if f["type"] == "destiny_base" for k in ("life_ruler", "body_ruler")}
     for f in facts:
         # malefic_convergence.stars là [{star, palace, branch}], các fact khác là [id]
         mentioned.update(s["star"] if isinstance(s, dict) else s for s in f.get("stars", []))

@@ -72,6 +72,14 @@ describe("validateOutput", () => {
     expect(validateOutput(good, ctx)).toEqual([]);
   });
 
+  it("Mệnh chủ, Thân chủ trong fact destiny_base được nhắc tên", () => {
+    const base = { id: "f.destiny_base", type: "destiny_base", palace: undefined, life_ruler: "loc_ton", body_ruler: "kinh_duong" };
+    const withBase = { ...ctx, facts: [...ctx.facts, base] } as InterpretContext;
+    const out = withText("Mệnh chủ Lộc Tồn, Thân chủ Kình Dương cho thấy bạn giữ của.");
+    expect(validateOutput(out, ctx)).toHaveLength(2);
+    expect(validateOutput(out, withBase)).toEqual([]);
+  });
+
   it("heading cũng được kiểm như đoạn văn", () => {
     const out = { ...good, paragraphs: [{ ...good.paragraphs[0], heading: "Kình Dương tại Mệnh" }] };
     expect(validateOutput(out, ctx)).toEqual(["đoạn 1: nhắc sao Kình Dương không có trong dữ kiện"]);
