@@ -1,0 +1,151 @@
+id: thai_am_phu_the
+name_key: pattern.thai_am_phu_the
+definition: >-
+  Thái Âm đóng ở Phu Thê, đọc theo giới. Sách viết theo người chồng: Thái Âm miếu ở Phu Thê thì đôi bên xứng đôi, cùng
+  Thiên Cơ, Thiên Đồng thì vợ đẹp, đảm (tr.82, tr.31 theo kb/star_palace/thai_am/phu_the.*). Theo thực hành Trung Quốc
+  hiện đại (web, nguồn thứ cấp, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3): miếu vượng thì nam mệnh vợ
+  đẹp, đảm; nữ mệnh thì Thái Âm ở Phu Thê chủ yếu nói về cảnh ngộ, cách sống trong hôn nhân của chính mình; hãm thì cả
+  hai giới đều kém thuận, cần cát tinh giải. Modifier nam_mieu_vuong (nam mệnh, Thái Âm miếu vượng) nâng; ham_thieu_cat
+  (Thái Âm hãm, tam phương Phu Thê có dưới hai trong Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) hạ,
+  cả hai giới. "Cát tinh giải" đọc là từ hai cát tinh trong sáu sao ấy ở tam phương (diễn giải, cùng nhóm cát tinh của
+  rule thai_duong_phu_the). Đọc cùng: combo Thái Âm với Thiên Cơ, Thiên Đồng, Thái Dương, Văn Khúc, Tang Hổ ở Phu Thê.
+scope: phu_the
+when: {palace_has: thai_am}
+modifiers:
+- if:
+    all:
+    - gender: male
+    - brightness_in: {star: thai_am, levels: [M, V]}
+  effect: raise
+  note_key: pattern.thai_am_phu_the.nam_mieu_vuong
+- if:
+    all:
+    - brightness_in: {star: thai_am, levels: [H]}
+    - not: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 2, where: trine}}
+  effect: lower
+  note_key: pattern.thai_am_phu_the.ham_thieu_cat
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1940-03-16', hour: 3, gender: male}
+  gender: male
+  menh: ty
+  at: tuat
+  stars:
+    tuat: ['thai_am:M', 'hoa_khoa:V@thai_am']
+    dan: ['dia_kiep:D', thien_viet, 'hoa_ky:V@thien_dong']
+    ngo: [thien_khoi]
+    thin: ['thai_duong:V', 'hoa_loc:V@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'nam mệnh, Thái Âm miếu'
+- expect: true
+  real_chart: {dob: '1940-03-16', hour: 3, gender: female}
+  gender: female
+  menh: ty
+  at: tuat
+  stars:
+    tuat: ['thai_am:M', 'hoa_khoa:V@thai_am']
+    dan: ['dia_kiep:D', thien_viet, 'hoa_ky:V@thien_dong']
+    ngo: [thien_khoi]
+    thin: ['thai_duong:V', 'hoa_loc:V@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'nữ mệnh, Thái Âm miếu: không có ghi chú nam mệnh (sai giới)'
+- expect: true
+  real_chart: {dob: '1940-03-02', hour: 0, gender: male}
+  gender: male
+  menh: dan
+  at: ty
+  stars:
+    ty: ['thai_am:V', 'hoa_khoa:B@thai_am', 'hoa_ky:M@thien_dong']
+    thin: [ta_phu, 'van_khuc:D']
+    than: ['loc_ton:B']
+    ngo: [thien_khoi]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'nam mệnh, Thái Âm vượng cùng Thiên Đồng ở Tý'
+- expect: true
+  real_chart: {dob: '1940-05-25', hour: 8, gender: male}
+  gender: male
+  menh: dau
+  at: mui
+  stars:
+    mui: ['thai_duong:D', 'thai_am:D', 'da_la:D', 'dia_kiep:H', ta_phu, huu_bat, 'hoa_loc:B@thai_duong', 'hoa_khoa:V@thai_am']
+    mao: ['dia_khong:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'biên: Thái Âm đắc (Mùi) không phải miếu vượng'
+- expect: true
+  real_chart: {dob: '1940-07-06', hour: 1, gender: female}
+  gender: female
+  menh: ngo
+  at: thin
+  stars:
+    thin: ['thai_am:H', 'hoa_khoa:V@thai_am']
+    than: ['loc_ton:B', 'hoa_ky:V@thien_dong']
+    ty: ['dia_kiep:H']
+    tuat: ['thai_duong:H', 'dia_khong:H', 'hoa_loc:V@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'nữ mệnh, Thái Âm hãm, tam phương dưới hai cát tinh'
+- expect: true
+  real_chart: {dob: '1940-07-06', hour: 1, gender: male}
+  gender: male
+  menh: ngo
+  at: thin
+  stars:
+    thin: ['thai_am:H', 'hoa_khoa:V@thai_am']
+    than: ['loc_ton:B', 'hoa_ky:V@thien_dong']
+    ty: ['dia_kiep:H']
+    tuat: ['thai_duong:H', 'dia_khong:H', 'hoa_loc:V@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'nam mệnh, Thái Âm hãm, ít cát tinh: hạ cả hai giới'
+- expect: true
+  real_chart: {dob: '1940-02-24', hour: 10, gender: male}
+  gender: male
+  menh: thin
+  at: dan
+  stars:
+    dan: ['thai_am:H', 'van_khuc:H', thien_viet, 'hoa_khoa:V@thai_am']
+    ngo: [thien_khoi]
+    tuat: [huu_bat, 'hoa_ky:D@thien_dong']
+    than: ['loc_ton:B']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'Thái Âm hãm nhưng có từ hai cát tinh ở tam phương giải'
+- expect: false
+  real_chart: {dob: '1940-02-17', hour: 4, gender: male}
+  gender: male
+  menh: tuat
+  at: than
+  stars:
+    than: ['loc_ton:B', 'van_khuc:H']
+    ty: ['thai_duong:H', 'hoa_loc:M@thai_duong']
+    thin: [ta_phu]
+    dan: ['thai_am:H', thien_viet, 'hoa_khoa:V@thai_am']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: 'biên: Thái Âm ở cung xung chiếu (Quan Lộc)'
+- expect: false
+  real_chart: {dob: '1940-02-10', hour: 2, gender: male}
+  gender: male
+  menh: ty
+  at: tuat
+  stars:
+    tuat: [huu_bat]
+    dan: [thien_viet]
+    ngo: ['thai_am:H', 'van_khuc:H', thien_khoi, 'hoa_khoa@thai_am', 'hoa_ky:H@thien_dong']
+    thin: ['hoa_tinh:D', ta_phu]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: 'Thái Âm ở cung tam hợp, không đóng Phu Thê'

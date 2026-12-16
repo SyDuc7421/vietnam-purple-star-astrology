@@ -36,6 +36,7 @@ export const PATTERN_LABEL: Record<string, string> = {
   than_cu_quan_loc: "Thân cư Quan Lộc", than_cu_tai_bach: "Thân cư Tài Bạch", than_cu_phu_the: "Thân cư Phu Thê",
   kinh_duong_quan_loc: "Kình Dương ở Quan Lộc", kinh_duong_tai_bach: "Kình Dương ở Tài Bạch",
   loc_ton_tai_bach: "Lộc Tồn ở Tài Bạch", loc_ton_phu_the: "Lộc Tồn ở Phu Thê",
+  ta_huu_phu_the: "Tả Hữu ở Phu Thê", thai_am_phu_the: "Thái Âm ở Phu Thê", thai_duong_phu_the: "Thái Dương ở Phu Thê",
 };
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
@@ -65,6 +66,9 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   tuoi_tan_thin: "tuổi Tân, Mệnh Thìn", ma_dat_tuyet: "Mã ở đất Tuyệt", pha_quan_gap_tuan: "Phá Quân gặp Tuần",
   sinh_vuong_cat: "Trường Sinh/Đế Vượng, có cát tinh", tuyet_gap_sat: "ở Tuyệt, gặp sát tinh",
   dac_tam_khong: "đắc Tam Không", tam_khong_thu_menh: "ba Không cùng ở Mệnh", giap_ham: "hai sao giáp đều hãm",
+  nhat_nguyet_quyen_loc: "Nhật/Nguyệt hóa Quyền/Lộc", nhat_nguyet_hoa_ky: "Nhật/Nguyệt hóa Kỵ", don_thu_gap_sat_ky: "một sao, gặp sát/Kỵ",
+  nam_mieu_vuong: "nam mệnh, sao miếu vượng", ham_thieu_cat: "hãm, ít cát tinh", nu_mieu_vuong_gap_cat: "nữ mệnh, sao sáng gặp cát tinh",
+  nam_mieu_vuong_gap_cat: "nam mệnh, sao sáng gặp cát tinh", ham_gap_sat: "hãm, gặp sát tinh", thai_duong_hoa_ky: "Thái Dương hóa Kỵ",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

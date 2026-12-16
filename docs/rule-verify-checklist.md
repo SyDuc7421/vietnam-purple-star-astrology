@@ -189,3 +189,11 @@ Quét ~75.000 lá (1940–2000, mỗi 7 ngày, đủ giờ, hai giới). 43/45 p
 
 ### Rule mới ngoài Mệnh (2026-12-16, `draft`)
 than_cu_quan_loc, than_cu_tai_bach, than_cu_phu_the (16,67% mỗi rule, theo giờ sinh), kinh_duong_quan_loc, kinh_duong_tai_bach, loc_ton_tai_bach, loc_ton_phu_the (8,33%). Trang dẫn lấy từ chỗ đã có trong repo; `gap_tuan_triet` của Thân cư theo thông lệ, chưa có trang. Cần người quyết: Tả Hữu ở Phu Thê (sách tr.83 "giai lão" ↔ thông lệ "dễ có người thứ ba") nên chưa viết; primitive giới tính cho lời sách về Phu Thê.
+
+### Đợt 13 — xử lý mục cần người quyết bằng nguồn web, thêm giới tính (2026-12-16)
+Nguồn: docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md (web thực hành Trung Quốc, chỉ đọc phần trích kết quả tìm kiếm). DSL thêm `gender` (9828fc8).
+- nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich: `gap_quyen_loc` (69%, 61%) thay bằng `nhat_nguyet_quyen_loc` (Quyền/Lộc của chính Thái Dương, Thái Âm; tuổi Canh, Tân, Đinh, Mậu; ~40%) và `nhat_nguyet_hoa_ky` (lower, tuổi Giáp, Ất; ~20%). Pass → `agent_reviewed`. Cả 45 rule cũ nay đều `agent_reviewed`.
+- Rule mới `ta_huu_phu_the` (15,3%): KB nói cả hai mặt (tr.83 "giai lão" ↔ phú sao "hai lần hôn nhân, cưới muộn tránh được"); `don_thu_gap_sat_ky` lower (13,1%): một sao, có sát hoặc Hóa Kỵ đồng cung.
+- Rule mới theo giới: `thai_am_phu_the` (8,32%; `nam_mieu_vuong` raise chỉ nam mệnh, `ham_thieu_cat` lower), `thai_duong_phu_the` (8,34%; `nu_mieu_vuong_gap_cat`, `nam_mieu_vuong_gap_cat` raise, `ham_gap_sat`, `thai_duong_hoa_ky` lower). Test `test_phu_the_modifier_by_gender` kiểm đúng ghi chú theo giới.
+- than_cu_phu_the: không thêm modifier theo giới (nguồn nữ mệnh chỉ một blog), chỉ ghi vào KB.
+- Ba rule mới để `draft`: cần đọc nguyên trang nguồn web trước khi nâng.

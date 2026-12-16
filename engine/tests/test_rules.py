@@ -88,6 +88,19 @@ def test_primitive_gender():
     assert evaluate({"gender": "female"}, Context(real, real["center"]["life_branch"]))[0]
 
 
+def test_phu_the_modifier_by_gender():
+    # Test YAML chỉ so hướng raise/lower; ở đây kiểm đúng ghi chú theo giới (cùng cấu hình sao, đổi giới)
+    rules = {r["id"]: r for r in RULES}
+    stars = {"ngo": ["thai_duong:M", "thien_khoi"], "tuat": ["huu_bat", "van_khuc:D"], "dan": ["thien_viet"]}
+    for gender, tail in (("female", "nu_mieu_vuong_gap_cat"), ("male", "nam_mieu_vuong_gap_cat")):
+        m = match_rule(rules["thai_duong_phu_the"], synth("than", stars, gender=gender))[0]
+        assert [e["note_key"].split(".")[-1] for e in m["effects"]] == [tail]
+    moon = {"tuat": ["thai_am:M"]}
+    for gender, tails in (("male", ["nam_mieu_vuong"]), ("female", [])):
+        m = match_rule(rules["thai_am_phu_the"], synth("ty", moon, gender=gender))[0]
+        assert [e["note_key"].split(".")[-1] for e in m["effects"]] == tails
+
+
 def test_new_primitives_on_real_chart():
     chart = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="male"))  # Canh Ngọ, giờ Tỵ
     ctx = Context(chart, chart["center"]["life_branch"])
@@ -132,7 +145,7 @@ def test_in_palace_checks_condition_at_other_palace():
 
 DSL_OPS = {"palace_has", "palace_has_all", "palace_has_any", "trine_has_all", "trine_has_any", "opposite_has_any", "flank",
            "branch_in", "no_main_star", "is_body", "void", "void_on", "brightness_in", "star_at", "one_per_palace",
-           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "life_stage_in",
+           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "gender", "life_stage_in",
            "all", "any", "not"}
 
 

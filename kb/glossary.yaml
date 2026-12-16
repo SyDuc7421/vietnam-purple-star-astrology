@@ -1038,3 +1038,21 @@
   aliases: []
   gloss: Lộc Tồn đóng ở cung Phu Thê.
   forbidden_literal: []
+- id: ta_huu_phu_the
+  kind: pattern
+  label: Tả Hữu ở Phu Thê
+  aliases: []
+  gloss: Tả Phù hoặc Hữu Bật đóng ở cung Phu Thê.
+  forbidden_literal: []
+- id: thai_am_phu_the
+  kind: pattern
+  label: Thái Âm ở Phu Thê
+  aliases: []
+  gloss: Thái Âm đóng ở cung Phu Thê, đọc theo nam mệnh, nữ mệnh.
+  forbidden_literal: []
+- id: thai_duong_phu_the
+  kind: pattern
+  label: Thái Dương ở Phu Thê
+  aliases: []
+  gloss: Thái Dương đóng ở cung Phu Thê, đọc theo nam mệnh, nữ mệnh.
+  forbidden_literal: []

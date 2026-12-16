@@ -4,8 +4,9 @@ definition: >-
   Cung Thân an ở Phu Thê (Thân cư Phu Thê). Theo cách an sao chỉ xảy ra khi sinh giờ Tỵ hoặc Hợi (quét: 100%). Sách:
   Mệnh là thể, Thân là dụng (tr.64); Thân ở Phu Thê thì nam có vợ giỏi nhưng hay nể vợ, nữ có chồng cứng cỏi và rất
   phục chồng (tr.63–64 theo kb/palace/phu_the.md; chưa đối chiếu lại trang nào trong hai trang). Thông lệ Tử Vi Việt: nửa sau đời
-  chịu ảnh hưởng lớn của hôn nhân và người phối ngẫu. DSL chưa có giới tính nên KB viết chung cho cả hai (chưa mô hình
-  hóa). Modifier: gap_sat theo ý chung phần luận Phu Thê (tr.82: Tử Vi, Thiên Cơ, Thiên Đồng, Thiên Lương, Thiên Tướng
+  chịu ảnh hưởng lớn của hôn nhân và người phối ngẫu. Lời sách theo giới không thành modifier vì không nói cách mạnh hay yếu đi (effect chỉ raise|lower); KB ghi theo giới,
+  thêm ý nữ mệnh lo cả nhà chồng lẫn nhà mình theo một blog (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3,
+  nguồn đơn lẻ). Modifier: gap_sat theo ý chung phần luận Phu Thê (tr.82: Tử Vi, Thiên Cơ, Thiên Đồng, Thiên Lương, Thiên Tướng
   ở Phu Thê gặp Kình Đà, Hỏa Linh, Không Kiếp thì lục đục, dễ xa nhau), ngưỡng chung của project; gap_tuan_triet theo
   thông lệ (Tuần, Triệt ở Phu Thê chủ duyên muộn, lần đầu trắc trở), chưa xác minh trang.
 scope: phu_the
