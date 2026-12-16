@@ -161,3 +161,12 @@ def test_kb_dirs_and_key_prefixes_english():
                     "transformations", "base"}
     prefixes = {k.split(".")[0] for k in load_kb()[0]}
     assert not prefixes & {"cung", "sao", "han", "han_sao", "dai_han", "tieu_han", "nghe", "than_the", "to_hop", "cach"}
+
+
+def test_destiny_base_kb_complete():
+    from tuvi_engine.chart import BODY_RULER, LIFE_RULER
+
+    relations = ("cuc_sinh_menh", "menh_sinh_cuc", "cuc_khac_menh", "menh_khac_cuc", "binh_hoa")
+    want = {f"base.menh_cuc.{r}" for r in relations}
+    want |= {f"base.life_ruler.{s}" for s in LIFE_RULER} | {f"base.body_ruler.{s}" for s in BODY_RULER}
+    assert sorted(want - KB.keys()) == []
