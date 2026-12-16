@@ -1,0 +1,163 @@
+id: than_cu_quan_loc
+name_key: pattern.than_cu_quan_loc
+definition: >-
+  Cung Thân an ở Quan Lộc (Thân cư Quan Lộc). Theo cách an sao chỉ xảy ra khi sinh giờ Dần hoặc Thân (quét: 100%
+  lá khớp sinh hai giờ này). Sách: Mệnh là thể, Thân là dụng (tr.64, như rule than_menh_dong_cung); Thân ở Quan Lộc
+  chủ quý, thiên về danh vị (tr.64, theo kb/patterns/than_menh_dong_cung.md; kb/palace/quan_loc.md ghi tr.63–64). Thông lệ Tử Vi Việt:
+  cung Thân nói nửa sau đời, từ khoảng ba mươi tuổi, nên người Thân cư Quan Lộc lấy công việc, chức phận làm trục của
+  đời mình; cách cục tốt xấu theo chất lượng cung Quan Lộc. Modifier: gap_sat theo ý chung của phần luận Quan Lộc
+  (tr.78–80: Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Lương, Phá Quân ở Quan Lộc gặp Kình Đà, Hỏa Linh, Không Kiếp thì
+  tầm thường hoặc dễ mất chức), ngưỡng chung của project (từ hai sát tinh đồng cung hoặc từ ba ở tam phương); gap_cat
+  theo các câu tr.78–79 (Tử Vi, Thiên Tướng, Thiên Đồng, Thiên Lương ở Quan Lộc hội Xương Khúc, Tả Hữu, Khôi Việt thì
+  hiển đạt), diễn giải: từ hai sao trong sáu sao này đồng cung Quan Lộc (một sao hay tam phương thì gần như lá nào
+  cũng có: 73% và 68%); gap_tuan_triet theo thông lệ (Tuần, Triệt ở cung Thân làm thành quả nửa sau đời đến chậm),
+  chưa xác minh trang. Chưa mô hình hóa: giới tính (Quan Lộc là cường cung của nam mệnh theo kb/palace). Không trùng
+  combo: combo xét chính tinh tại Quan Lộc, rule này xét vị trí cung Thân.
+scope: quan_loc
+when: {is_body: true}
+modifiers:
+- if: {void: any}
+  effect: lower
+  note_key: pattern.than_cu_quan_loc.gap_tuan_triet
+- if:
+    any:
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
+  note_key: pattern.than_cu_quan_loc.gap_sat
+- if:
+    count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 2, where: palace}
+  effect: raise
+  note_key: pattern.than_cu_quan_loc.gap_cat
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
+  menh: ty
+  at: thin
+  than: thin
+  stars:
+    thin: ['thai_am:H', 'hoa_tinh:D', ta_phu]
+    than: ['linh_tinh:H', 'van_xuong:H']
+    tuat: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: Thân cư cung, không modifier
+- expect: true
+  real_chart: {dob: '1944-10-26', hour: 8, gender: male}
+  menh: dan
+  at: ngo
+  than: ngo
+  stars:
+    tuat: ['hoa_tinh:M']
+    dan: ['loc_ton:M', 'linh_tinh:D', huu_bat, 'van_xuong:H']
+    ty: [ta_phu, 'van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: Tuần hoặc Triệt đóng cung
+- expect: true
+  real_chart: {dob: '1944-07-30', hour: 8, gender: male}
+  menh: hoi
+  at: mao
+  than: mao
+  stars:
+    mao: ['thai_am:H', 'kinh_duong:H', 'dia_khong:H']
+    mui: ['dia_kiep:H', thien_viet]
+    dau: [ta_phu]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: hai sát tinh đồng cung
+- expect: true
+  real_chart: {dob: '1944-02-27', hour: 2, gender: male}
+  menh: suu
+  at: ti
+  than: ti
+  stars:
+    ti: ['thien_tuong:D', ta_phu]
+    dau: ['dia_khong:H', huu_bat]
+    suu: ['da_la:D', 'dia_kiep:H', thien_khoi]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: ba sát tinh ở tam phương, đồng cung chưa tới hai
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
+  menh: ty
+  at: thin
+  than: thin
+  stars:
+    thin: ['thai_am:H', 'hoa_tinh:D', ta_phu]
+    than: ['linh_tinh:H', 'van_xuong:H']
+    tuat: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: hai sát tinh ở tam phương, chưa đủ ngưỡng
+- expect: true
+  real_chart: {dob: '1945-04-20', hour: 8, gender: male}
+  menh: than
+  at: ty
+  than: ty
+  stars:
+    ty: ['thien_dong:V', 'thai_am:V', 'van_khuc:H', thien_khoi]
+    thin: ['kinh_duong:D', 'hoa_loc:V']
+    than: [huu_bat, thien_viet]
+    ngo: ['linh_tinh:D', ta_phu]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: hai cát tinh đồng cung
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
+  menh: ty
+  at: thin
+  than: thin
+  stars:
+    thin: ['thai_am:H', 'hoa_tinh:D', ta_phu]
+    than: ['linh_tinh:H', 'van_xuong:H']
+    tuat: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: một cát tinh đồng cung, chưa đủ
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 0, gender: male}
+  menh: dan
+  at: ngo
+  stars:
+    ngo: ['thai_duong:M']
+    tuat: ['linh_tinh:H', huu_bat, 'van_xuong:D']
+    dan: ['loc_ton:M', 'hoa_tinh:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Thân cư Mệnh (giờ Tý, Ngọ), không phải cung này
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 5, gender: male}
+  menh: dau
+  at: suu
+  than: mui
+  stars:
+    suu: ['da_la:D', thien_khoi]
+    ti: ['linh_tinh:D', 'van_xuong:D']
+    dau: ['van_khuc:H']
+    mui: ['hoa_tinh:H', thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Thân ở cung xung chiếu (phu_the), không tính'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 4, gender: male}
+  menh: tuat
+  at: dan
+  than: ngo
+  stars:
+    dan: ['loc_ton:M']
+    ngo: ['hoa_tinh:M', 'linh_tinh:D', 'van_xuong:H']
+    tuat: [huu_bat]
+    than: ['van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Thân ở cung tam hợp (tai_bach), không tính'

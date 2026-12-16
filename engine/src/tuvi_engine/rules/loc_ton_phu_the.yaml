@@ -1,0 +1,52 @@
+id: loc_ton_phu_the
+name_key: pattern.loc_ton_phu_the
+definition: >-
+  Lộc Tồn đóng ở Phu Thê. Sách: Lộc Tồn ở Phu Thê hợp người ít tuổi hơn và kết hôn muộn; bị Kình Đà, Linh Hỏa hay
+  Tuần Triệt thì cô độc (tr.83, theo combo chung_loc_ton_co.phu_the). Vế xấu (Hỏa Linh đồng cung hoặc Tuần, Triệt) đã có
+  ở combo chung_loc_ton_co.phu_the (khớp 43% lá của cách này) nên rule không lặp thành modifier; KB nhắc đọc cùng.
+  Theo cách an sao Kình Dương, Đà La luôn giáp Lộc Tồn nên "bị Kình Đà" không đọc là giáp (mọi lá đều có), diễn giải.
+  Thông lệ Tử Vi Việt: Lộc Tồn là sao giữ của và tính cô, nên người phối ngẫu chắc chắn, tiết kiệm, ít lời; quan hệ
+  bền nhưng ít sôi nổi. Lộc Tồn không đóng Thìn Tuất Sửu Mùi.
+scope: phu_the
+when: {palace_has: loc_ton}
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 10, gender: male}
+  menh: thin
+  at: dan
+  than: ty
+  stars:
+    dan: ['tham_lang:D', 'loc_ton:M', 'van_khuc:H']
+    tuat: [huu_bat]
+    than: ['hoa_loc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: Lộc Tồn đóng cung, không Tuần Triệt
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 4, gender: male}
+  menh: tuat
+  at: than
+  than: ngo
+  stars:
+    than: ['thien_co:V', 'thai_am:V', 'van_khuc:H']
+    thin: [ta_phu]
+    dan: ['loc_ton:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Lộc Tồn ở cung xung chiếu (quan_loc)'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
+  menh: ty
+  at: tuat
+  than: thin
+  stars:
+    tuat: ['thai_duong:H', huu_bat]
+    dan: ['loc_ton:M']
+    ngo: ['van_khuc:H']
+    thin: ['hoa_tinh:D', ta_phu]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Lộc Tồn ở cung tam hợp, không đồng cung

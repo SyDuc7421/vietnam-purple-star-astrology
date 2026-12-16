@@ -1,0 +1,107 @@
+id: kinh_duong_tai_bach
+name_key: pattern.kinh_duong_tai_bach
+definition: >-
+  Kình Dương đóng ở Tài Bạch. Sách (phần luận Tài Bạch, tr.81, theo các entry kinh_duong_thu_menh trong kb/patterns):
+  Kình Dương miếu thường có khoản hoạnh tài; hãm thì tiền vất vả mới có, gặp thêm Địa Không, Địa Kiếp, Đà La thì túng
+  thiếu. Kình Dương chỉ đóng Thìn Tuất Sửu Mùi (đắc) hoặc Tý Ngọ Mão Dậu (hãm). Đà La luôn cách Kình Dương hai cung nên
+  không bao giờ đồng cung hay ở tam phương; vế Đà La không xảy ra trên lá thật. "Gặp" Không Kiếp đọc là tam phương
+  (diễn giải); gap_khong_kiep chỉ xét khi Kình Dương hãm, đúng câu sách. Chồng cách: combo chung_khong_kiep.tai_bach
+  khi Không hoặc Kiếp đồng cung; các combo chính tinh gặp sát tinh ở Tài Bạch.
+scope: tai_bach
+when: {palace_has: kinh_duong}
+modifiers:
+- if:
+    brightness_in: {star: kinh_duong, levels: [M, V, D]}
+  effect: raise
+  note_key: pattern.kinh_duong_tai_bach.dac_dia
+- if:
+    brightness_in: {star: kinh_duong, levels: [H]}
+  effect: lower
+  note_key: pattern.kinh_duong_tai_bach.ham_dia
+- if:
+    all:
+    - brightness_in: {star: kinh_duong, levels: [H]}
+    - trine_has_any: [dia_khong, dia_kiep]
+  effect: lower
+  note_key: pattern.kinh_duong_tai_bach.gap_khong_kiep
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1945-02-13', hour: 6, gender: male}
+  menh: than
+  at: thin
+  stars:
+    thin: ['thai_am:H', 'kinh_duong:D', 'linh_tinh:D', ta_phu, 'van_xuong:D']
+    than: [thien_viet]
+    ty: [thien_khoi, 'hoa_loc:M']
+    tuat: [huu_bat, 'van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: Kình Dương đắc địa ở tứ mộ
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 7, gender: male}
+  menh: mui
+  at: mao
+  than: dau
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V', 'kinh_duong:H', 'linh_tinh:D', 'van_xuong:H']
+    mui: [thien_viet]
+    hoi: ['van_khuc:D']
+    dau: ['hoa_tinh:B']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: Kình Dương hãm
+- expect: true
+  real_chart: {dob: '1944-02-27', hour: 8, gender: male}
+  menh: mui
+  at: mao
+  than: hoi
+  stars:
+    mao: ['thien_phu:V', 'kinh_duong:H', 'dia_khong:H']
+    mui: ['dia_kiep:H', thien_viet]
+    dau: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower, lower]
+  note: Kình Dương hãm, Không/Kiếp ở tam phương
+- expect: true
+  real_chart: {dob: '1945-03-18', hour: 7, gender: male}
+  menh: than
+  at: thin
+  than: tuat
+  stars:
+    thin: ['cu_mon:H', 'kinh_duong:D', 'dia_khong:H']
+    than: ['hoa_tinh:H', thien_viet]
+    ty: [thien_khoi]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'đắc địa gặp Không/Kiếp: câu sách chỉ nói khi hãm'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 1, gender: male}
+  menh: suu
+  at: dau
+  than: mao
+  stars:
+    dau: ['vu_khuc:D', 'that_sat:H', 'linh_tinh:H', 'van_xuong:H']
+    suu: ['da_la:D', thien_khoi]
+    ti: ['van_khuc:D', 'hoa_loc:D']
+    mao: ['kinh_duong:H', 'hoa_tinh:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Kình Dương ở cung xung chiếu (phuc_duc), không đồng cung'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 3, gender: male}
+  menh: hoi
+  at: mui
+  than: ti
+  stars:
+    mui: ['thien_phu:M', 'linh_tinh:H', 'van_khuc:D', 'van_xuong:D', thien_viet]
+    mao: ['kinh_duong:H']
+    suu: ['da_la:D', thien_khoi, 'hoa_loc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Kình Dương ở cung tam hợp, không đồng cung

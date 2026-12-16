@@ -996,3 +996,45 @@
   aliases: []
   gloss: Lộc Tồn và Hóa Lộc cùng ở Mệnh gặp Địa Không hoặc Địa Kiếp đồng cung.
   forbidden_literal: []
+- id: than_cu_quan_loc
+  kind: pattern
+  label: Thân cư Quan Lộc
+  aliases: []
+  gloss: Cung Thân an ở Quan Lộc (sinh giờ Dần, Thân).
+  forbidden_literal: []
+- id: than_cu_tai_bach
+  kind: pattern
+  label: Thân cư Tài Bạch
+  aliases: []
+  gloss: Cung Thân an ở Tài Bạch (sinh giờ Thìn, Tuất).
+  forbidden_literal: []
+- id: than_cu_phu_the
+  kind: pattern
+  label: Thân cư Phu Thê
+  aliases: []
+  gloss: Cung Thân an ở Phu Thê (sinh giờ Tỵ, Hợi).
+  forbidden_literal: []
+- id: kinh_duong_quan_loc
+  kind: pattern
+  label: Kình Dương ở Quan Lộc
+  aliases: []
+  gloss: Kình Dương đóng ở cung Quan Lộc.
+  forbidden_literal: []
+- id: kinh_duong_tai_bach
+  kind: pattern
+  label: Kình Dương ở Tài Bạch
+  aliases: []
+  gloss: Kình Dương đóng ở cung Tài Bạch.
+  forbidden_literal: []
+- id: loc_ton_tai_bach
+  kind: pattern
+  label: Lộc Tồn ở Tài Bạch
+  aliases: []
+  gloss: Lộc Tồn đóng ở cung Tài Bạch.
+  forbidden_literal: []
+- id: loc_ton_phu_the
+  kind: pattern
+  label: Lộc Tồn ở Phu Thê
+  aliases: []
+  gloss: Lộc Tồn đóng ở cung Phu Thê.
+  forbidden_literal: []

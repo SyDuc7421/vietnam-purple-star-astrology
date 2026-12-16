@@ -33,6 +33,9 @@ export const PATTERN_LABEL: Record<string, string> = {
   linh_xuong_da_vu: "Linh Xương Đà Vũ", van_que_van_hoa: "Văn Quế Văn Hoa", loc_ton_thu_menh: "Lộc Tồn thủ Mệnh",
   kinh_duong_thu_menh: "Kình Dương thủ Mệnh", tuan_triet_an_menh: "Tuần Triệt án Mệnh",
   nhat_nguyet_hiep_tai: "Nhật Nguyệt Hiệp Tài", tai_loc_hiep_ma: "Tài Lộc Hiệp Mã", nhat_nguyet_chieu_bich: "Nhật Nguyệt Chiếu Bích", nhat_nguyet_hiep_menh: "Nhật Nguyệt Hiệp Mệnh", nguyet_sinh_thuong_hai: "Nguyệt Sinh Thương Hải", phu_bat_cung_chu: "Phụ Bật Củng Chủ", quan_than_khanh_hoi: "Quân Thần Khánh Hội", that_sat_trieu_dau: "Thất Sát Triều Đẩu", hinh_tu_hiep_an: "Hình Tù Hiệp Ấn", sinh_bat_phung_thoi: "Sinh Bất Phùng Thời", nhat_nguyet_tang_huy: "Nhật Nguyệt Tàng Huy", loc_phung_luong_sat: "Lộc Phùng Lưỡng Sát", ma_lac_khong_vong: "Mã Lạc Không Vong", nhat_sinh_co_ban: "Nhất Sinh Cô Bần", luong_trung_hoa_cai: "Lưỡng Trùng Hoa Cái",
+  than_cu_quan_loc: "Thân cư Quan Lộc", than_cu_tai_bach: "Thân cư Tài Bạch", than_cu_phu_the: "Thân cư Phu Thê",
+  kinh_duong_quan_loc: "Kình Dương ở Quan Lộc", kinh_duong_tai_bach: "Kình Dương ở Tài Bạch",
+  loc_ton_tai_bach: "Lộc Tồn ở Tài Bạch", loc_ton_phu_the: "Lộc Tồn ở Phu Thê",
 };
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
