@@ -193,8 +193,8 @@ SVG có màu fix cứng (con giáp, trống đồng) được dùng làm **CSS `
 | `board-mask.svg` | 1024×1356 (≈ 3:4) | khung ngoài bàn lá số |
 | `card-mask.svg` | 237×320 | nền một ô cung |
 | `profile-bg.svg` | 486×652 (= 2×2 ô) | nền Thiên bàn (hoa góc + watermark 大越, chỉ trang trí) |
-| `hero-bg.png` | 1440×370 | nền hero `/` |
-| `feature-bg.png` | 2878×1569 | nền section |
+| `hero-bg.svg` | 1440×370 | nền hero `/` |
+| `feature-bg.svg` | 1440×800 | nền section |
 | `button-bg.svg` | 213×56 | nút CTA chính (`Button variant="gilded" size="cta"`) |
 | `stars/*.avif` | 240×240 | minh họa 14 chính tinh (panel cung, KB) |
 
