@@ -30,8 +30,8 @@ modifiers:
       - in_palace: {palace: huynh_de, when: {brightness_in: {star: thai_am, levels: [H]}}}
   effect: lower
   note_key: pattern.nhat_nguyet_hiep_menh.giap_ham
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Nhật Nguyệt giáp Mệnh (chỉ Sửu, Mùi); khớp 2,76%; giap_ham 48%, gap_cat 42%, gap_sat 41%, gap_tuan_triet 37%. 12 test có lá thật. Số liệu trong definition theo quét 57.258 lá cũ, tỉ lệ không đổi. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1989-06-19', hour: 11, gender: male}

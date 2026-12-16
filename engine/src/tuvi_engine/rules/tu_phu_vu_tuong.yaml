@@ -4,8 +4,12 @@ definition: >-
   Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội đủ ở tam phương tứ chính Mệnh. Đây là cách tổng hợp,
   sách không gọi tên: nguồn gián tiếp từ các câu nói Tử Vi được Phủ Tướng trợ thì quyền quý (tr.20),
   Thiên Phủ gặp Vũ Khúc thì giàu (tr.31), Tử Vi Phủ Tướng gặp cát tinh củng chiếu (tr.150) và quý cách
-  quân thần khánh hội (tr.142). Ở Mệnh Dần, Thân rule này cùng khớp với tu_phu_dong_cung và
-  phu_tuong_trieu_vien (ba rule chồng nhau, chủ ý giữ nguyên, không gộp).
+  quân thần khánh hội (tr.142). Theo cách an sao cách có ở Mệnh Tý, Ngọ, Dần, Thân, Thìn, Tuất và
+  Liêm Trinh luôn ở Mệnh, Tài hoặc Quan. Quét 75.168 lá (1940–2000): 12,48%, gap_sat 35%. Chồng
+  cách: lá có tu_phu_dong_cung hoặc phu_tuong_trieu_vien luôn khớp cả rule này (hai rule đó loại trừ
+  nhau, đều chỉ ở Mệnh Dần, Thân; mỗi rule chiếm khoảng 11% lá của rule này); chủ ý giữ nguyên, không gộp. Khi Liêm Trinh thủ Mệnh bị Tuần, Triệt thì lá cũng
+  khớp sinh_bat_phung_thoi (bần tiện cách; 50% lá của rule đó), KB sinh_bat_phung_thoi giải thích
+  cách đọc chung.
 scope: menh
 when:
   trine_has_all: [tu_vi, thien_phu, vu_khuc, thien_tuong]
@@ -17,8 +21,8 @@ modifiers:
   effect: lower
   note_key: pattern.tu_phu_vu_tuong.gap_sat
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cách tổng hợp, sách không gọi tên (đã chốt giữ). when trine_has_all đúng ý hội đủ bốn sao; khớp 12,48% (75.168 lá), Liêm Trinh luôn ở tam phương. Sửa câu chồng cách trong definition. 8 test có lá thật. Trang sách chưa đối chiếu lần này (definition ghi tr.31, KB ghi tr.30 cho câu Phủ gặp Vũ)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-01', hour: 0, gender: male}

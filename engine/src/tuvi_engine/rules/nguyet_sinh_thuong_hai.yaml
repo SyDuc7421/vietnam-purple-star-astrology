@@ -34,8 +34,8 @@ modifiers:
     birth_hour_in: [dau, tuat, hoi, ty, suu, dan]
   effect: raise
   note_key: pattern.nguyet_sinh_thuong_hai.sinh_ban_dem
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Âm ở Tý tại Điền Trạch (luôn Mệnh Dậu Liêm Phá); khớp 0,81%. Luôn kèm nhat_sinh_co_ban (bần tiện cách ở Mệnh): thêm mục đọc cùng trong KB. Tuần/Triệt Điền Trạch theo phú nôm (đã chốt giữ). 14 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: false
   real_chart: {dob: '1940-02-12', hour: 5, gender: male}

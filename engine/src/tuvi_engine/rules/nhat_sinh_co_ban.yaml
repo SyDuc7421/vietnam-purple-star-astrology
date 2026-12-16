@@ -38,8 +38,8 @@ modifiers:
     year_stem_in: [giap, quy]
   effect: raise
   note_key: pattern.nhat_sinh_co_ban.tuoi_hop_cach
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Phá Quân hãm thủ Mệnh; khớp 4,03%, luôn kèm sat_pha_tham; nguyet_sinh_thuong_hai đi cùng ở Mệnh Dậu (đã ghi). Bảy modifier 15–36%. Nói giảm câu tai nạn trong KB gap_hinh_ky (giữ ý sách ở book_notes). 19 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: false
   real_chart: {dob: '1945-03-05', hour: 2, gender: male}

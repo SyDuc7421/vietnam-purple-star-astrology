@@ -3,9 +3,12 @@ name_key: pattern.phu_tuong_trieu_vien
 definition: >-
   Mệnh an Dần hoặc Thân, Thiên Phủ và Thiên Tướng ở Tài Bạch, Quan Lộc chầu về Mệnh (Tử Vi Đẩu Số
   Toàn Thư, Vũ Tài Lục dịch, tr.31; tr.118 phú nữ mệnh cũng nhắc "Phủ Tướng triều viên"). Modifier
-  gap_sat và gap_ky, gap_tuan_triet là thông lệ, chưa có trang sách nêu riêng cho cách này. Ở Mệnh
-  Dần, Thân rule này cùng khớp với tu_phu_dong_cung và tu_phu_vu_tuong (ba rule chồng nhau, chủ ý
-  giữ nguyên, không gộp); khi Phủ, Tướng đứng đúng Tài, Quan thì Tử Vi, Vũ Khúc đứng cùng họ.
+  gap_sat và gap_ky, gap_tuan_triet là thông lệ, chưa có trang sách nêu riêng cho cách này. Theo
+  cách an sao bố cục luôn là: Liêm Trinh thủ Mệnh, Tử Vi cùng Thiên Tướng ở Tài Bạch, Vũ Khúc cùng
+  Thiên Phủ ở Quan Lộc, Tham Lang ở Thiên Di (quét lá thật, không có dạng khác). Chồng cách: luôn
+  khớp kèm tu_phu_vu_tuong; không bao giờ khớp cùng tu_phu_dong_cung (Phủ không đóng Mệnh); Mệnh bị
+  Tuần, Triệt (gap_tuan_triet) thì luôn khớp sinh_bat_phung_thoi. Quét 75.168 lá (1940–2000):
+  1,43%, gap_ky 39%, gap_tuan_triet 36%, gap_sat 33%.
 scope: menh
 when:
   all:
@@ -31,8 +34,8 @@ modifiers:
   effect: lower
   note_key: pattern.phu_tuong_trieu_vien.gap_tuan_triet
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. when đúng (Phủ Tướng ở Tài, Quan, không ở Mệnh, Di). Sửa KB và test note đảo vị trí sao: trên lá thật Tử Tướng ở Tài Bạch, Vũ Phủ ở Quan Lộc, Mệnh luôn Liêm Trinh; KB gap_ky sửa Vũ Khúc hóa Kỵ ở Quan Lộc. Sửa chồng cách (không bao giờ cùng tu_phu_dong_cung; Tuần Triệt Mệnh luôn kèm sinh_bat_phung_thoi). 12 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-15', hour: 11, gender: male}
@@ -129,7 +132,7 @@ tests:
     ty: [thien_phu]
     thin: [thien_tuong]
   effects: []
-  note: dương Mệnh Thân (Phủ ở Tài Bạch, Tướng ở Quan Lộc)
+  note: dương Mệnh Thân (Tướng ở Tài Bạch Thìn, Phủ ở Quan Lộc Tý)
 - expect: false
   real_chart: {dob: '1954-03-22', hour: 7, gender: male}
   menh: than

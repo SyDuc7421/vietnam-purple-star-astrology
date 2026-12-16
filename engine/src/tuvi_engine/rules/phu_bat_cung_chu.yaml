@@ -20,8 +20,8 @@ modifiers:
   effect: lower
   note_key: pattern.phu_bat_cung_chu.gap_sat
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Tử Vi thủ Mệnh, Tả Hữu ở tam phương tứ chính (tr.142 gồm cả chiếu, xung, đồng cung); khớp 1,77%, gap_sat 41%; chồng quan_than_khanh_hoi đã ghi chú. 7 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-03-29', hour: 10, gender: male}
