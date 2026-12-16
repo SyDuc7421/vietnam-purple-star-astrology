@@ -64,7 +64,7 @@ modifiers:
   note_key: pattern.<id>.<ghi_chú>
 status: draft             # chỉ nâng lên agent_reviewed sau khi verify xong
 review: {by: null, at: null, notes: null}
-tests: [...]              # lá số tổng hợp: expect, menh, stars, than, tuan, triet, year_stem, hour, life_stage ({chi: giai đoạn}), effects, at, note
+tests: [...]              # lá số tổng hợp: expect, menh, stars, than, tuan, triet, year_stem, hour, gender (male|female, mặc định theo real_chart), life_stage ({chi: giai đoạn}), effects, at, note
 ```
 
 Mẫu chuẩn: `engine/src/tuvi_engine/rules/cu_nhat.yaml`. Mỗi rule/modifier mới cần đủ:

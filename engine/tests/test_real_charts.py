@@ -18,7 +18,8 @@ def test_rules_and_verses_match_real_charts():
     d = date(1984, 2, 2)
     while d < date(1994, 2, 10) and (rules or verses):
         for h in range(12):
-            chart = build_chart(ChartInput(dob=d, hour=h, gender="male"))
+            # xen kẽ giới tính theo giờ (an sao không đổi theo giới), để rule có điều kiện gender cũng được quét
+            chart = build_chart(ChartInput(dob=d, hour=h, gender="male" if (d.toordinal() + h) % 2 else "female"))
             branch = {p["name"]: p["branch"] for p in chart["palaces"]}
             rules = [r for r in rules if not match_rule(r, chart)]
             verses = [v for v in verses if not verse_matches(v, chart, branch[v["scope"]])]
@@ -38,6 +39,8 @@ def _occurs(case: dict, chart: dict) -> bool:
     if "year_stem" in case and c["stem_branch"]["year"].split("_")[0] != case["year_stem"]:
         return False
     if "hour" in case and c["stem_branch"]["hour"].split("_")[1] != case["hour"]:
+        return False
+    if "gender" in case and chart["meta"]["input"]["gender"] != case["gender"]:
         return False
     by = {p["branch"]: p for p in chart["palaces"]}
     if any(by[b].get("life_stage") != s for b, s in (case.get("life_stage") or {}).items()):

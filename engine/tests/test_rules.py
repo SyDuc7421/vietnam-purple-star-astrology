@@ -16,7 +16,7 @@ RULES, VERSION = load_rules()
 
 
 def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
-          year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None) -> dict:
+          year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None, gender: str = "male") -> dict:
     """Lá số tổng hợp: stars = {chi: ["sao", "sao:M", …]}, life_stage = {chi: "truong_sinh", …}."""
     palaces = []
     for b in BRANCHES:
@@ -29,7 +29,7 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
                 items[-1]["transforms"] = host
         palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items,
                         "life_stage": (life_stage or {}).get(b)})
-    return {"palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet),
+    return {"meta": {"input": {"gender": gender}}, "palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet),
                                            "stem_branch": {"year": f"{year_stem}_ty", "hour": f"giap_{hour}"}}}
 
 
@@ -39,7 +39,8 @@ CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
 @pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
 def test_rule_case(rule, i, case):
     chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()),
-                  case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"))
+                  case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"),
+                  case.get("gender", case.get("real_chart", {}).get("gender", "male")))
     # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
     matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
@@ -75,6 +76,16 @@ def test_primitive_year_stem_hour_life_stage():
     assert evaluate({"life_stage_in": {"stages": ["de_vuong"]}}, ctx)[0]
     assert evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "thien_ma"}}, ctx)[0]
     assert not evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "loc_ton"}}, ctx)[0]
+
+
+def test_primitive_gender():
+    ctx = Context(synth("ty", {}, gender="female"), "ty")
+    assert evaluate({"gender": "female"}, ctx)[0]
+    assert not evaluate({"gender": "male"}, ctx)[0]
+    with pytest.raises(ValueError, match="male|female"):
+        evaluate({"gender": "nu"}, ctx)
+    real = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="female"))
+    assert evaluate({"gender": "female"}, Context(real, real["center"]["life_branch"]))[0]
 
 
 def test_new_primitives_on_real_chart():
