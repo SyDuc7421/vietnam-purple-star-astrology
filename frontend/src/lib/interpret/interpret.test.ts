@@ -229,6 +229,7 @@ function deps(over: Partial<Deps> = {}): Deps {
     generate: vi.fn(async () => JSON.stringify(good)),
     cache: { get: async (k) => store.get(k) ?? null, set: async (k, _s, p) => void store.set(k, p) },
     allowCall: () => true,
+    budgetMs: 300_000,
     ...over,
   };
 }
@@ -284,6 +285,20 @@ describe("interpretSection", () => {
     expect(done(await run(deps({ model: null }))).source).toBe("fallback");
     const limited = await run(deps({ allowCall: () => false }));
     expect(limited.at(-1)).toMatchObject({ event: "error", data: { code: "RATE_LIMITED" } });
+  });
+
+  it("mọi lần gọi chung một ngân sách thời gian; hết ngân sách thì không thử lại", async () => {
+    let now = 0;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
+    const generate = vi.fn(async () => {
+      now += 200_000; // mỗi lần gọi mất 200 giây
+      return JSON.stringify(withText("Dễ chết."));
+    });
+    const events = await run(deps({ generate }));
+    clock.mockRestore();
+    expect(generate).toHaveBeenCalledTimes(2);
+    expect(generate.mock.calls.map((c) => (c as unknown[])[1])).toEqual([300_000, 100_000]);
+    expect(done(events).source).toBe("fallback");
   });
 
   it("LLM lỗi mạng → fallback", async () => {
