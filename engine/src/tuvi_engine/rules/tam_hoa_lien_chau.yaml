@@ -9,7 +9,7 @@ definition: >-
   Không Kiếp xung phá) và khi Hóa Quyền rơi vào cung có Tuần/Triệt (tr.139), xét cả Hóa Quyền ở Huynh Đệ, Phụ Mẫu của
   dạng liên châu. Không xét Hóa Kỵ: sách cho Hóa Lộc không sợ Dương Đà Hỏa Kỵ xung chiếu (tr.48). Chưa thêm "Hóa Khoa
   gặp hung tinh": tr.49 cho Khoa rơi vào hung thần (Kình Đà Không Kiếp) thì khổ về thi cử, nhưng tr.48 cho Khoa thủ
-  Mệnh gặp Quyền Lộc dù gặp ác sát vẫn xuất chúng — sách tự trái nhau (chờ người quyết). Quét 57.258 lá: khớp 1,47%,
+  Mệnh gặp Quyền Lộc dù gặp ác sát vẫn xuất chúng — sách tự trái nhau (người dùng duyệt 2026-11-28: không thêm, theo tr.48; KB ghi cả hai câu). Quét 57.258 lá: khớp 1,47%,
   chủ yếu tuổi Ất, Giáp, Đinh, Canh; hay đi cùng sat_pha_tham (39%), co_nguyet_dong_luong (38%),
   tuan_triet_an_menh (31%).
 scope: menh
@@ -32,8 +32,8 @@ modifiers:
   effect: lower
   note_key: pattern.tam_hoa_lien_chau.quyen_tuan_triet
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Hai dạng theo thông lệ (decision 007), khớp 1,49%; gap_sat 39%, quyen_tuan_triet 34%. Sửa definition: Khoa gặp hung tinh đã có quyết định 2026-11-28 (không thêm). 9 test lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1946-06-24', hour: 7, gender: male}

@@ -46,8 +46,8 @@ modifiers:
     year_stem_in: [canh, tan, at]
   effect: raise
   note_key: pattern.nhat_xuat_phu_tang.tuoi_hop_cach
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Dương Mão thủ Mệnh hoặc ở Quan Lộc Mệnh Hợi; khớp 1,73%, luôn kèm nhat_nguyet_tinh_minh (đã chốt không gộp). Tám modifier đều có nguồn, mỗi cái 10–55%; 98% lá có ít nhất một modifier (nhiều raise), KB đọc theo ghi chú. 18 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1966-12-26', hour: 9, gender: male}

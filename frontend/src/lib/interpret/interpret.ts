@@ -10,7 +10,10 @@ const MAX_RETRIES = 2;
 
 export type Deps = {
   model: string | null; // null = không có key → fallback
-  generate: (messages: Message[]) => Promise<string>;
+  // timeoutMs: thời gian còn lại của ngân sách section
+  generate: (messages: Message[], timeoutMs: number) => Promise<string>;
+  // Tổng thời gian cho mọi lần gọi model của một section, kể cả thử lại (trước đây mỗi lần gọi 300 giây, ba lần là 15 phút)
+  budgetMs: number;
   cache: ReturnType<typeof cacheStore>;
   allowCall: () => boolean;
 };
@@ -19,7 +22,9 @@ export function defaultDeps(allowCall: () => boolean): Deps {
   const cfg = llmConfig();
   return {
     model: cfg?.model ?? null,
-    generate: (messages) => complete(cfg!, messages, OUTPUT_SCHEMA, "luan_giai"),
+    generate: (messages, timeoutMs) => complete(cfg!, messages, OUTPUT_SCHEMA, "luan_giai", timeoutMs),
+    // Bài luận dài, không giới hạn số đoạn; 180 giây từng hết giờ ở lá dài khi API chậm (eval6, eval18)
+    budgetMs: Number(process.env.OPENAI_TIMEOUT_MS) || 300_000,
     cache: cacheStore(),
     allowCall,
   };
@@ -63,12 +68,16 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
     { role: "system", content: SYSTEM_PROMPT },
     { role: "user", content: buildUserPrompt(ctx, user) },
   ];
+  const t0 = Date.now();
+  const log = (what: string, attempts: number) =>
+    console.info(`[interpret] ${key.slice(0, 12)} ${ctx.section}: ${what}, ${attempts} lần gọi, ${((Date.now() - t0) / 1000).toFixed(1)} giây`);
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     let raw: string;
     try {
-      raw = await deps.generate(messages);
+      raw = await deps.generate(messages, t0 + deps.budgetMs - Date.now());
     } catch (e) {
       console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: LLM lỗi`, (e as Error).message);
+      log("fallback", attempt + 1);
       return yield* emit(ctx, fallbackOutput(ctx), "fallback");
     }
     const parsed = parse(raw);
@@ -84,10 +93,13 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
       await deps.cache.set(key, ctx.section, normalized, { ...ctx.versions, model: deps.model }).catch((e) => {
         console.warn(`[interpret] ${key.slice(0, 12)}: không ghi được cache`, (e as Error).message);
       });
+      log("ai", attempt + 1);
       return yield* emit(ctx, normalized, "ai");
     }
-    if (attempt === MAX_RETRIES) {
+    // Hết lượt hoặc hết ngân sách thời gian: không thử lại
+    if (attempt === MAX_RETRIES || Date.now() >= t0 + deps.budgetMs) {
       console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: validator trượt sau ${attempt + 1} lần`, errors);
+      log("fallback", attempt + 1);
       break;
     }
     yield { event: "validating", data: { attempt: attempt + 1, errors } };

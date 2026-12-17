@@ -1,14 +1,14 @@
 id: luong_trung_hoa_cai
 name_key: pattern.luong_trung_hoa_cai
 definition: >-
-  Lộc Tồn và Hóa Lộc cùng ở Mệnh ("lưỡng trùng": hai lớp lộc) gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143; tr.46 nói Lộc Tồn hãm khi gặp Không Vong, Hỏa Tinh, Không Kiếp; tr.47 song lộc nói chung là tốt.) Sách chỉ ghi "gặp" Không Kiếp; rule diễn giải là đồng cung với Lộc Tồn và Hóa Lộc (diễn giải của project, chưa xét tam phương). Hóa Lộc xét ở bất kỳ sao nào, không phân biệt sao gốc. Chưa mô hình hóa mức nặng nhẹ.
+  Lộc Tồn và Hóa Lộc cùng ở Mệnh ("lưỡng trùng": hai lớp lộc) gặp Địa Không hoặc Địa Kiếp đồng cung. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143; tr.46 nói Lộc Tồn hãm khi gặp Không Vong, Hỏa Tinh, Không Kiếp; tr.47 song lộc nói chung là tốt.) Sách chỉ ghi "gặp" Không Kiếp; rule diễn giải là đồng cung với Lộc Tồn và Hóa Lộc (diễn giải của project, chưa xét tam phương). Hóa Lộc xét ở bất kỳ sao nào, không phân biệt sao gốc. Chưa mô hình hóa mức nặng nhẹ. Quét 75.168 lá (1940–2000): 60 lá (0,08%). Chồng cách: luôn khớp kèm song_loc và loc_ton_thu_menh (cát), cả hai luôn có lower gap_khong_kiep ở các lá này; 40% kèm loc_phung_luong_sat; KB có mục đọc cùng.
 scope: menh
 when:
   all:
   - palace_has_all: [loc_ton, hoa_loc]
   - palace_has_any: [dia_khong, dia_kiep]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Lộc Tồn + Hóa Lộc + Không/Kiếp đồng cung Mệnh (gặp = đồng cung, diễn giải); khớp 60 lá (0,08%). Thêm chồng cách với song_loc, loc_ton_thu_menh (luôn kèm, đều giảm gap_khong_kiep) vào definition và mục đọc cùng trong KB. 9 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-29', hour: 7, gender: male}

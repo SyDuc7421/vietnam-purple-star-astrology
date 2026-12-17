@@ -53,12 +53,13 @@ def test_input_region_late_rat_hour():
 
 
 FACT_TYPES = {"star_in_palace", "trine", "minor_stars", "flanking", "voids", "malefic_convergence", "transformation",
-              "no_main_star", "period", "decade", "yearly_transformation", "monthly", "body_palace"}
+              "no_main_star", "period", "decade", "yearly_transformation", "monthly", "body_palace", "destiny_base"}
 FACT_KEYS = {
     "main", "same_palace", "opposite", "trine_palaces", "flank", "six_auspicious", "six_malefic", "romance",
     "punishment", "minor_auspicious", "other", "transformation", "natal_transformations", "transformations", "voids",
     "current", "phase", "coincides", "coincides_decade", "yearly_thai_tue", "month", "key_period", "loc_ma", "host_star",
     "year_branch", "range", "age", "pairs", "left", "right", "borrowed_from",
+    "nayin", "nayin_element", "cuc", "cuc_element", "relation", "life_ruler", "body_ruler",
     "id", "type", "palace", "branch", "star", "brightness", "group", "kind", "polarity", "stars", "flowing",
 }
 OLD_ID_PARTS = {"han", "dai_han", "tieu_han", "luu_nguyet", "luu_tu_hoa", "phu_tinh", "tam_phuong", "than_cu", "tu_hoa",

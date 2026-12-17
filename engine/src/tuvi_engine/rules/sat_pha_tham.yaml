@@ -31,8 +31,8 @@ modifiers:
   effect: raise
   note_key: pattern.sat_pha_tham.gap_loc
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Mệnh có một trong ba sao (thông lệ); khớp 25,07%, KB nói rõ đây là khuynh hướng chung; gap_sat 36%, gap_tuan_triet 20%, gap_loc 18%, pha_quan_gap_tuan 5%. 17 test có lá thật. Chưa xét: Sát Phá cần Kình Linh (tr.39). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-15', hour: 5, gender: male}

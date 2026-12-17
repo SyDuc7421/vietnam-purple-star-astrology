@@ -1,0 +1,171 @@
+id: thai_duong_phu_the
+name_key: pattern.thai_duong_phu_the
+definition: >-
+  Thái Dương đóng ở Phu Thê, đọc theo giới. Sách: Thái Dương ở Phu Thê lập gia đình muộn tốt hơn; cùng Cự Môn không
+  sát thì gắn bó, cùng Thiên Lương có Tả Hữu thì người phối ngẫu giỏi (tr.82–83 theo kb/star_palace/thai_duong/phu_the.*).
+  Theo thực hành Trung Quốc hiện đại (web, nguồn thứ cấp, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3):
+  miếu vượng gặp cát thì nữ mệnh chồng hiển đạt, nam mệnh vợ giỏi, nhờ vợ mà quý; hãm gặp sát thì bất lợi cho người
+  phối ngẫu; Thái Dương hóa Kỵ thì cả hai giới đều kỵ, dễ xa cách. Modifier: nu_mieu_vuong_gap_cat và
+  nam_mieu_vuong_gap_cat (theo giới; Thái Dương miếu vượng, tam phương có từ hai trong Tả Phù, Hữu Bật, Văn Xương, Văn
+  Khúc, Thiên Khôi, Thiên Việt và không bị sát nặng; "gặp cát" đọc như vậy là diễn giải); ham_gap_sat (hãm, từ hai sát
+  tinh đồng cung hoặc từ ba ở tam phương, ngưỡng chung của project); thai_duong_hoa_ky (Thái Dương hóa Kỵ tại Phu Thê,
+  chỉ tuổi Giáp). Đọc cùng: combo chung_hoa_ky.phu_the (luôn khớp khi có thai_duong_hoa_ky), combo Thái Dương với Thái
+  Âm, Cự Môn, Thiên Lương ở Phu Thê.
+scope: phu_the
+when: {palace_has: thai_duong}
+modifiers:
+- if:
+    all:
+    - gender: female
+    - brightness_in: {star: thai_duong, levels: [M, V]}
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 2, where: trine}
+    - not:
+        any:
+        - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+        - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: raise
+  note_key: pattern.thai_duong_phu_the.nu_mieu_vuong_gap_cat
+- if:
+    all:
+    - gender: male
+    - brightness_in: {star: thai_duong, levels: [M, V]}
+    - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 2, where: trine}
+    - not:
+        any:
+        - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+        - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: raise
+  note_key: pattern.thai_duong_phu_the.nam_mieu_vuong_gap_cat
+- if:
+    all:
+    - brightness_in: {star: thai_duong, levels: [H]}
+    - any:
+      - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
+      - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+  effect: lower
+  note_key: pattern.thai_duong_phu_the.ham_gap_sat
+- if:
+    transforms: {transformation: hoa_ky, star: thai_duong}
+  effect: lower
+  note_key: pattern.thai_duong_phu_the.thai_duong_hoa_ky
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1940-02-24', hour: 6, gender: female}
+  gender: female
+  menh: than
+  at: ngo
+  stars:
+    ngo: ['thai_duong:M', thien_khoi, 'hoa_loc:M@thai_duong']
+    tuat: [huu_bat, 'van_khuc:D']
+    dan: [thien_viet]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'nữ mệnh, Thái Dương miếu gặp cát tinh'
+- expect: true
+  real_chart: {dob: '1940-02-17', hour: 8, gender: male}
+  gender: male
+  menh: ngo
+  at: thin
+  stars:
+    thin: ['thai_duong:V', ta_phu, 'hoa_loc:V@thai_duong']
+    than: ['loc_ton:B']
+    ty: ['van_khuc:H']
+    tuat: ['thai_am:M', 'hoa_tinh:M', huu_bat, 'hoa_khoa:V@thai_am']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'nam mệnh, Thái Dương sáng gặp cát tinh'
+- expect: true
+  real_chart: {dob: '1940-04-06', hour: 10, gender: female}
+  gender: female
+  menh: ti
+  at: mao
+  stars:
+    mao: ['thai_duong:V', 'hoa_loc:M@thai_duong']
+    mui: ['da_la:D']
+    hoi: ['thai_am:M', 'hoa_khoa:B@thai_am']
+    dau: ['kinh_duong:H', 'dia_kiep:H', huu_bat]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'nữ mệnh, Thái Dương sáng nhưng chỉ một cát tinh'
+- expect: true
+  real_chart: {dob: '1940-04-20', hour: 9, gender: male}
+  gender: male
+  menh: mui
+  at: ti
+  stars:
+    ti: ['thai_duong:M', 'hoa_loc:D@thai_duong']
+    dau: ['thai_am:M', 'kinh_duong:H', 'hoa_khoa:H@thai_am']
+    suu: ['linh_tinh:H', 'van_khuc:D', 'van_xuong:D']
+    hoi: ['hoa_tinh:H']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'Thái Dương sáng, đủ cát tinh nhưng sát nặng: không nâng'
+- expect: true
+  real_chart: {dob: '1940-04-13', hour: 3, gender: male}
+  gender: male
+  menh: suu
+  at: hoi
+  stars:
+    hoi: ['thai_duong:H', 'hoa_loc:H@thai_duong']
+    mao: ['thai_am:H', 'hoa_khoa:V@thai_am']
+    mui: ['da_la:D', 'linh_tinh:H', 'van_khuc:D', 'van_xuong:D']
+    ti: ['hoa_tinh:D']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'Thái Dương hãm, sát tinh nặng'
+- expect: true
+  real_chart: {dob: '1940-02-17', hour: 0, gender: male}
+  gender: male
+  menh: dan
+  at: ty
+  stars:
+    ty: ['thai_duong:H', 'hoa_loc:M@thai_duong']
+    thin: [ta_phu, 'van_khuc:D']
+    than: ['loc_ton:B']
+    ngo: [thien_khoi]
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  effects: []
+  note: 'Thái Dương hãm, sát nhẹ: chưa hạ'
+- expect: true
+  real_chart: {dob: '1944-02-05', hour: 0, gender: male}
+  gender: male
+  menh: dan
+  at: ty
+  stars:
+    ty: ['thai_duong:H', 'hoa_ky:M@thai_duong']
+    thin: [ta_phu, 'van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: 'tuổi Giáp: Thái Dương hóa Kỵ tại Phu Thê'
+- expect: false
+  real_chart: {dob: '1944-01-29', hour: 7, gender: male}
+  gender: male
+  menh: mui
+  at: ti
+  stars:
+    dau: ['hoa_tinh:B']
+    suu: ['da_la:D', thien_khoi]
+    hoi: ['thai_duong:H', 'van_khuc:D', 'hoa_ky:M@thai_duong']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Thái Dương hóa Kỵ ở cung tam phương, không đóng Phu Thê'
+- expect: false
+  real_chart: {dob: '1940-02-10', hour: 7, gender: male}
+  gender: male
+  menh: mui
+  at: ti
+  stars:
+    dau: ['kinh_duong:H', 'hoa_tinh:B', 'hoa_ky:V@thien_dong']
+    hoi: ['thai_duong:H', 'van_khuc:D', 'hoa_loc:H@thai_duong']
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  note: 'biên: Thái Dương ở cung xung chiếu (Quan Lộc)'

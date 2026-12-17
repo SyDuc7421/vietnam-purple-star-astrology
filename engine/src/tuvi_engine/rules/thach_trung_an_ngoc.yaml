@@ -32,8 +32,8 @@ modifiers:
 - if: {palace_has: hoa_ky}
   effect: lower
   note_key: pattern.thach_trung_an_ngoc.gap_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.34 (Cự Môn Tý Ngọ), khớp 1,41%; gap_cat 42%, gap_sat 34%, gap_ky 13%. 8 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1942-05-04', hour: 4, gender: male}

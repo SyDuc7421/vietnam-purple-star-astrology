@@ -177,3 +177,23 @@ Quét 63.596 lá (1940–2000, mỗi 7 ngày, đủ 12 giờ, hai giới). 45 ru
 - 13/509 test không thể có trên lá thật (đợt 4 chưa kiểm lại; đợt 6, 7 sót): nhat_nguyet_tinh_minh #2, #3, #10, #13, #15; nhat_nguyet_chieu_bich #10, #11, #15; xuong_khuc_giap_menh #3, #4, #5; hinh_tu_hiep_an #7, #13. Đã thay bằng cấu hình lá thật, giữ ý test. tinh_minh #2, #3 đổi ý: Nhật Nguyệt cùng ở tam phương Mệnh thì Thái Dương sáng kéo Thái Âm sáng (không có cặp Nhật sáng, Nguyệt mờ), nên thay bằng "Thái Dương chỉ đắc" và "cả hai chỉ đắc".
 - Mỗi test YAML ghi `real_chart` (dob, hour, gender); `test_rule_cases_occur_on_real_charts` dựng lá đó và kiểm cấu hình test có trong lá. Test mới phải kèm `real_chart`.
 - **Cần người quyết:** modifier khớp > 60% số lá có cách, gần như không phân biệt: nhat_nguyet_tinh_minh.gap_quyen_loc 70%, loc_ma_giao_tri.dong_cung 67%, loc_ma_giao_tri.gap_tu_phu_xuong_khuc 66% (đã ghi đợt 8), tai_loc_hiep_ma.gap_da_la 67% (hình dạng lá cố định), quan_than_khanh_hoi.gap_sat 63% (ít lá, ~60), nhat_nguyet_chieu_bich.gap_quyen_loc 62%. Chưa sửa.
+
+### Đợt 12 — verify lại 45 rule trên trạng thái hiện tại, 2026-12-16 (sách không có trong container, trang chưa đối chiếu)
+Quét ~75.000 lá (1940–2000, mỗi 7 ngày, đủ giờ, hai giới). 43/45 pass → `agent_reviewed` (`review.notes` ghi "Trang sách chưa đối chiếu lần này"); `expert_reviewed` vẫn chờ người duyệt.
+- **Đính chính đợt 1:** câu "KB đúng: Vũ+Phủ ở Tài Bạch, Tử Vi+Tướng ở Quan Lộc" là SAI. Quét 207/207 lá phu_tuong_trieu_vien: Liêm Trinh thủ Mệnh, **Tử Vi + Thiên Tướng ở Tài Bạch, Vũ Khúc + Thiên Phủ ở Quan Lộc**, Tham Lang ở Thiên Di. KB chính và `gap_ky` (Vũ Khúc hóa Kỵ ở Quan Lộc) đã sửa.
+- Sửa định nghĩa chồng cách: tu_phu_dong_cung và phu_tuong_trieu_vien loại trừ nhau (0 lá cùng khớp). Thêm mục "Đọc cùng" cho các cặp trái chiều: sinh_bat_phung_thoi × tu_phu_vu_tuong, nguyet_sinh_thuong_hai × nhat_sinh_co_ban, luong_trung_hoa_cai × song_loc/loc_ton_thu_menh.
+- Thu hẹp modifier > 60%: quan_than_khanh_hoi.gap_sat chỉ Tứ Sát (Không Kiếp cố định theo giờ Tuất; 62% → 45%); loc_ma_giao_tri, tai_loc_hiep_ma `gap_tu_phu_xuong_khuc` cần ≥ 2 sao (65% → 40%, 24%). Giữ có lý do: loc_ma_giao_tri.dong_cung 69%, tai_loc_hiep_ma.gap_da_la 67% (đúng chữ sách).
+- KB nhat_sinh_co_ban.gap_hinh_ky bỏ "tai nạn", "mua bảo hiểm" (ý sách sang `book_notes`).
+- **Còn `draft`, cần người quyết:** nhat_nguyet_tinh_minh.gap_quyen_loc 69%, nhat_nguyet_chieu_bich.gap_quyen_loc 61%. Phương án đo: Quyền/Lộc của chính Nhật Nguyệt (39%, 40%, agent khuyến nghị, dùng `transforms`); ≥ 2 trong Khoa Quyền Lộc (44%, 34%); có cả Quyền lẫn Lộc (17%, 13%).
+- Quan hệ vị trí mới (quét): Thân cư cố định theo giờ sinh (Tý Ngọ Mệnh · Sửu Mùi Phúc Đức · Dần Thân Quan Lộc · Mão Dậu Thiên Di · Thìn Tuất Tài Bạch · Tỵ Hợi Phu Thê); Tài Lộc Hiệp Mã: Đà La đồng cung Mã ⇔ Mệnh Hợi; Kình Dương thủ Mệnh có đủ Khôi Việt ở tam phương chỉ khi Kình ở Thìn, Tuất; Tử Phủ Vũ Tướng đủ bốn sao thì Liêm Trinh luôn ở Mệnh, Tài hoặc Quan.
+
+### Rule mới ngoài Mệnh (2026-12-16, `draft`)
+than_cu_quan_loc, than_cu_tai_bach, than_cu_phu_the (16,67% mỗi rule, theo giờ sinh), kinh_duong_quan_loc, kinh_duong_tai_bach, loc_ton_tai_bach, loc_ton_phu_the (8,33%). Trang dẫn lấy từ chỗ đã có trong repo; `gap_tuan_triet` của Thân cư theo thông lệ, chưa có trang. Cần người quyết: Tả Hữu ở Phu Thê (sách tr.83 "giai lão" ↔ thông lệ "dễ có người thứ ba") nên chưa viết; primitive giới tính cho lời sách về Phu Thê.
+
+### Đợt 13 — xử lý mục cần người quyết bằng nguồn web, thêm giới tính (2026-12-16)
+Nguồn: docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md (web thực hành Trung Quốc, chỉ đọc phần trích kết quả tìm kiếm). DSL thêm `gender` (9828fc8).
+- nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich: `gap_quyen_loc` (69%, 61%) thay bằng `nhat_nguyet_quyen_loc` (Quyền/Lộc của chính Thái Dương, Thái Âm; tuổi Canh, Tân, Đinh, Mậu; ~40%) và `nhat_nguyet_hoa_ky` (lower, tuổi Giáp, Ất; ~20%). Pass → `agent_reviewed`. Cả 45 rule cũ nay đều `agent_reviewed`.
+- Rule mới `ta_huu_phu_the` (15,3%): KB nói cả hai mặt (tr.83 "giai lão" ↔ phú sao "hai lần hôn nhân, cưới muộn tránh được"); `don_thu_gap_sat_ky` lower (13,1%): một sao, có sát hoặc Hóa Kỵ đồng cung.
+- Rule mới theo giới: `thai_am_phu_the` (8,32%; `nam_mieu_vuong` raise chỉ nam mệnh, `ham_thieu_cat` lower), `thai_duong_phu_the` (8,34%; `nu_mieu_vuong_gap_cat`, `nam_mieu_vuong_gap_cat` raise, `ham_gap_sat`, `thai_duong_hoa_ky` lower). Test `test_phu_the_modifier_by_gender` kiểm đúng ghi chú theo giới.
+- than_cu_phu_the: không thêm modifier theo giới (nguồn nữ mệnh chỉ một blog), chỉ ghi vào KB.
+- Ba rule mới để `draft`: cần đọc nguyên trang nguồn web trước khi nâng.

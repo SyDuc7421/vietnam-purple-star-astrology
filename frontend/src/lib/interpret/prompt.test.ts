@@ -76,7 +76,7 @@ const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "
 
 describe("p19", () => {
   it("p19: payload key tiếng Anh, prompt không nhắc field cũ", () => {
-    expect(PROMPT_VERSION).toBe("p24");
+    expect(PROMPT_VERSION).toBe("p26");
     const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
     expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "palace_branch", "facts", "matches", "kb", "verses", "glossary"]);
     const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_])`).test(SYSTEM_PROMPT));
@@ -94,5 +94,16 @@ describe("p19", () => {
       facts: [{ id: "f.menh.that_sat", palace: "menh", branch: "than" }, { id: "f.quan_loc.x", palace: "quan_loc", branch: "ty" }] } as unknown as InterpretContext;
     expect(JSON.parse(buildUserPrompt(ctx, {})).palace_branch).toEqual({ menh: "Thân", quan_loc: "Tý" });
     expect(SYSTEM_PROMPT).toMatch(/chỉ dùng khi cách đó có trong matches/);
+  });
+});
+
+describe("p26", () => {
+  it("tầng nền bản mệnh: fact destiny_base đổi sang chữ, prompt có đoạn Nền bản mệnh", () => {
+    expect(SYSTEM_PROMPT).toMatch(/Nền bản mệnh/);
+    const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 33, view_year: 2026 }, limits: {}, matches: [], kb: [], verses: [], glossary: [],
+      facts: [{ id: "f.destiny_base", type: "destiny_base", nayin: "son_dau_hoa", nayin_element: "hoa", cuc: "kim_tu_cuc", cuc_element: "kim", relation: "menh_khac_cuc", life_ruler: "loc_ton", body_ruler: "van_xuong" }] } as unknown as InterpretContext;
+    expect(JSON.parse(buildUserPrompt(ctx, {})).facts[0]).toEqual({
+      id: "f.destiny_base", type: "destiny_base", nayin: "Sơn Đầu Hỏa", nayin_element: "Hỏa", cuc: "Kim Tứ Cục", cuc_element: "Kim", relation: "Mệnh khắc Cục", life_ruler: "Lộc Tồn", body_ruler: "Văn Xương",
+    });
   });
 });

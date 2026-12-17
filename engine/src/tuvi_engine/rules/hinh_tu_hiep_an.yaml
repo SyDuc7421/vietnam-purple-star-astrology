@@ -35,8 +35,8 @@ modifiers:
     transforms: {transformation: hoa_ky, star: liem_trinh, where: trine}
   effect: lower
   note_key: pattern.hinh_tu_hiep_an.liem_hoa_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Theo tr.142 (quyết định 2026-11-28), khớp 1,88%; 6 modifier có nguồn, không cái nào > 60% (liem_mieu 52%, Liêm Trinh ở đây chỉ V, B, H theo bảng engine). Kèm tu_phu_vu_tuong 76%, đã ghi. 15 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-04-15', hour: 1, gender: male}

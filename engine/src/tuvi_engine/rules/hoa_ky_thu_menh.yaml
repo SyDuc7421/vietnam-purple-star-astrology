@@ -42,8 +42,8 @@ modifiers:
 - if: {palace_has: cu_mon}
   effect: lower
   note_key: pattern.hoa_ky_thu_menh.gap_cu_mon
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,64%; 8 modifier có nguồn tr.49, 50, 157, dac_dia 53% (miếu vượng theo sách). 16 test lá thật (1 âm, nhiều biên). Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1944-06-05', hour: 7, gender: male}

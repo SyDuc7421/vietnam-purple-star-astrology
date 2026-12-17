@@ -7,9 +7,13 @@ definition: >-
   Dậu, Văn Xương Văn Khúc không bao giờ ở tam phương. Vế Vũ Khúc, Thiên Tướng luôn thỏa khi vế đầu thỏa; giữ để bám câu
   sách. Chồng cách: luôn khớp kèm phu_bat_cung_chu (đây là dạng đồng cung, mạnh nhất của Phụ Bật Củng Chủ, tr.22) và
   sat_pha_tham (100%); Mệnh Sửu luôn khớp kèm xuong_khuc_giap_menh. Câu phú tr.159 dùng cùng tên với nghĩa khác (Tử Vi
-  thủ Mệnh có Xương Khúc, Phủ, Tướng, Lương, Đồng trợ), chưa mô hình hóa. Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam
-  phương, Hóa Kỵ ở tam phương (tr.159: gặp Tứ Sát, Không Kiếp, Hóa Kỵ thì đảo thành người dưới lấn chủ). Quét 57.258 lá:
-  khớp 0,10% (59 lá).
+  thủ Mệnh có Xương Khúc, Phủ, Tướng, Lương, Đồng trợ), chưa mô hình hóa. Giảm (tr.159: gặp Tứ Sát, Không Kiếp, Hóa
+  Kỵ thì đảo thành người dưới lấn chủ): tam phương có từ hai trong Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh); Hóa
+  Kỵ ở tam phương. Không Kiếp không đưa vào ngưỡng vì vị trí cố định (giờ Tuất: Không ở Sửu, Kiếp ở Dậu), là nét chung
+  của mọi lá có cách, viết trong KB (cùng cách xử lý với xuong_khuc_giap_menh). Ngưỡng chung cũ (≥ 2 ở Mệnh hoặc ≥ 3 ở
+  tam phương, tính cả Không Kiếp) khớp 62% lá, Mệnh Sửu 85% vì Không thủ Mệnh và Kiếp ở Tài Bạch đã đủ hai; ngưỡng Tứ
+  Sát ≥ 2 khớp 45% (Mệnh Sửu 16/34, Mệnh Mùi 17/40; ngưỡng hai là diễn giải). Quét 75.144 lá (1940–1999, mỗi 7 ngày,
+  đủ 12 giờ, hai giới): khớp 0,10% (74 lá).
 scope: menh
 when:
   all:
@@ -17,16 +21,14 @@ when:
   - trine_has_all: [vu_khuc, thien_tuong]
 modifiers:
 - if:
-    any:
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
+    count_at_least: {stars: [kinh_duong, da_la, hoa_tinh, linh_tinh], min: 2, where: trine}
   effect: lower
   note_key: pattern.quan_than_khanh_hoi.gap_sat
 - if: {trine_has_any: [hoa_ky]}
   effect: lower
   note_key: pattern.quan_than_khanh_hoi.gap_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_sat đổi từ ngưỡng sát chung (62%, Mệnh Sửu 85% vì Không Kiếp cố định do giờ Tuất) thành từ hai Tứ Sát ở tam phương (45%, Sửu 47%, Mùi 43%), cùng cách xử lý xuong_khuc_giap_menh. Thêm 1 test biên; 6 test lá thật; KB cập nhật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1945-05-21', hour: 10, gender: male}
@@ -39,7 +41,19 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
-  note: Mệnh Mùi, Địa Không ở Thiên Di (luôn có), chưa tới ngưỡng sát
+  note: Mệnh Mùi, Địa Không ở Thiên Di (luôn có), Linh Tinh ở cung giáp ngoài tam phương, chưa tới ngưỡng
+- expect: true
+  real_chart: {dob: '1945-11-19', hour: 10, gender: male}
+  menh: suu
+  stars:
+    suu: ['tu_vi:V', 'pha_quan:V', 'dia_khong:H', ta_phu, huu_bat]
+    ti: ['hoa_tinh:D']
+    dau: ['vu_khuc:D', 'dia_kiep:H']
+    mui: ['thien_tuong:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: []
+  note: biên — Mệnh Sửu, Không thủ Mệnh và Kiếp ở Tài Bạch (cố định) cùng một Hỏa Tinh; mới một Tứ Sát, không giảm
 - expect: true
   real_chart: {dob: '1940-11-04', hour: 10, gender: male}
   menh: suu
@@ -50,7 +64,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
-  note: Mệnh Sửu, Địa Không thủ Mệnh, Kình Đà Kiếp ở tam phương (gap_sat)
+  note: Mệnh Sửu, Kình Dương ở Tài Bạch, Đà La ở Thiên Di, đủ hai Tứ Sát (gap_sat)
 - expect: true
   real_chart: {dob: '1952-05-05', hour: 10, gender: male}
   menh: mui

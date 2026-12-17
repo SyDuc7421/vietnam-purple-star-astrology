@@ -35,8 +35,8 @@ modifiers:
   effect: lower
   note_key: pattern.song_loc.gap_khong_kiep
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Đọc tam phương theo thông lệ (ghi rõ), khớp 11,04%; ba lower có nguồn tr.46, 143, 157, tối đa 33%. 8 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1942-02-16', hour: 7, gender: male}

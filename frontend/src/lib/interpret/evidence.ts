@@ -27,6 +27,7 @@ export function factEvidence(id: string): Evidence {
   if (a === "period" && b === "decade") return { id, label: `Đại hạn ${palace(c)}`, palace: c };
   if (a === "period") return { id, label: b === "minor_limit" ? "Tiểu hạn" : "Đại hạn", palace: null };
   if (a === "body_palace") return { id, label: "Thân cư", palace: null };
+  if (a === "destiny_base") return { id, label: "Nền bản mệnh", palace: null };
   if (b in ASPECT) return { id, label: `${ASPECT[b]} ${palace(a)}`, palace: a };
   return { id, label: `${c ? "Lưu " : ""}${star(b)} · ${palace(a)}`, palace: a };
 }
@@ -43,6 +44,7 @@ export function kbEvidence(key: string): Evidence {
   if (a === "period_star") return { id: key, label: `${star(b)} vào hạn`, palace: null };
   if (a === "career") return { id: key, label: `Nghề hợp ${star(b)}`, palace: null };
   if (a === "body") return { id: key, label: `${star(b)} ở Tật Ách`, palace: "tat_ach" };
+  if (a === "base") return { id: key, label: b === "menh_cuc" ? "Sinh khắc Mệnh, Cục" : `${b === "life_ruler" ? "Mệnh chủ" : "Thân chủ"} ${star(c)}`, palace: null };
   if (a === "combo") return { id: key, label: `${comboTitle(key)} · ${palace(c)}`, palace: c };
   if (parts.length === 3) return { id: key, label: `${star(a)} ${GROUP_LABEL[c] ?? c} tại ${palace(b)}`, palace: b };
   return { id: key, label: `${star(a)} tại ${palace(b)}`, palace: b };

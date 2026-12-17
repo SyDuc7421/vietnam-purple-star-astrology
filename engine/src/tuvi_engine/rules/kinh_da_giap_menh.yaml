@@ -25,8 +25,8 @@ modifiers:
     count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
   effect: lower
   note_key: pattern.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Dương Đà giáp Kỵ theo quyết định 2026-11-28, khớp 0,88%; luôn kèm loc_ton_thu_menh, hoa_ky_thu_menh (KB đọc là một dữ kiện). 6 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-03-15', hour: 3, gender: male}

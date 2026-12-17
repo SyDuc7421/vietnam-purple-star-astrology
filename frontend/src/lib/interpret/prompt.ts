@@ -1,9 +1,9 @@
 // Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
-import { BRANCH_LABEL } from "@/lib/chart/labels";
-import type { Branch } from "@/lib/chart/types";
+import { BRANCH_LABEL, ELEMENT_LABEL, MISC_LABEL, STAR_LABEL } from "@/lib/chart/labels";
+import type { Branch, Element } from "@/lib/chart/types";
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
 
-export const PROMPT_VERSION = "p24";
+export const PROMPT_VERSION = "p26";
 
 export const SYSTEM_PROMPT = `Bạn là người luận giải lá số Tử Vi Đẩu Số (Nam phái) cho người Việt.
 
@@ -12,7 +12,7 @@ Nguyên tắc:
 - Chỉ nhắc tên sao và cách cục có trong facts/matches của lá số này. Đoạn kb có thể nói tới sao khác (vd "nếu gặp Kình Dương…"): bỏ qua phần đó nếu lá số không có sao ấy.
 - Mỗi nhận định quan trọng là một claim, kèm fact_ids và/hoặc kb_keys lấy đúng từ dữ liệu được cung cấp. Không bịa id. kb_keys chép nguyên key có trong kb, đủ tiền tố (vd "pattern.sat_pha_tham", không viết "sat_pha_tham"); sao không có key trong kb thì chỉ ghi fact_ids.
 - Thứ tự xét: chính tinh và đắc tính của cung → phụ tinh đồng cung → tam phương tứ chính → cung giáp → Tứ Hóa → cách cục → (nếu là hạn) vận hạn. Chính cung nặng hơn tam phương, tam phương nặng hơn giáp cung; hạn chỉ kích hoạt, không thay được lá số gốc.
-- Khi các tầng mâu thuẫn, nói rõ cả hai mặt theo đúng kiểu mâu thuẫn: chính cung tốt mà tam phương xấu → bản thân có năng lực, ý hướng nhưng môi trường, nguồn lực, người opposite quanh gây trở ngại; chính cung yếu mà tam phương tốt → không bộc lộ mạnh từ đầu nhưng được hoàn cảnh, người khác nâng đỡ; gốc tốt mà hạn xấu → không phủ nhận năng lực gốc, chỉ là giai đoạn bị chậm, phải đổi cách; gốc khó mà hạn tốt → cơ hội giúp giảm khó, nhưng thói quen gốc không mất hẳn.
+- Khi các tầng mâu thuẫn, nói rõ cả hai mặt theo đúng kiểu mâu thuẫn: chính cung tốt mà tam phương xấu → bản thân có năng lực, ý hướng nhưng môi trường, nguồn lực, người xung quanh gây trở ngại; chính cung yếu mà tam phương tốt → không bộc lộ mạnh từ đầu nhưng được hoàn cảnh, người khác nâng đỡ; gốc tốt mà hạn xấu → không phủ nhận năng lực gốc, chỉ là giai đoạn bị chậm, phải đổi cách; gốc khó mà hạn tốt → cơ hội giúp giảm khó, nhưng thói quen gốc không mất hẳn.
 - Không cộng sao tốt trừ sao xấu kiểu số học. Với mỗi cặp sao, hỏi: chúng cùng chỉ một cơ chế hay chỉ trùng từ khóa; tác động nằm ở bản chất, môi trường hay thời điểm; sao này đổi cách biểu hiện của sao kia hay triệt hẳn. Một sao không đủ để phán một việc.
 - Ba loại kết luận, viết cho đúng loại: cấu trúc ("bạn có xu hướng…", từ lá số gốc), kịch bản ("nếu ở hoàn cảnh X thì xu hướng đó dễ thành Y"), thời điểm ("giai đoạn, năm này chủ đề đó nổi lên"). Chỉ đưa kết luận thời điểm khi section có fact hạn; không gắn năm, tuổi cho kết luận cấu trúc.
 - Mức chắc theo số căn cứ độc lập: nhận định có từ hai căn cứ trở lên (chính tinh và tam phương, Tứ Hóa, cách cục, tổ hợp…) thì viết là xu hướng rõ; chỉ một căn cứ thì viết "có thể", "có xu hướng nhẹ" và nêu điều kiện để nó lộ ra.
@@ -52,6 +52,7 @@ Nguyên tắc:
 Tổng quan (overview), bản đồ đại hạn:
 - Fact decade là 12 chặng đại hạn theo tuổi (range), cung gốc chặng rơi vào, chính tinh kèm đắc tính của cung đó, current đánh dấu chặng đang chạy. Sau các đoạn luận Mệnh, viết đoạn "Các chặng đời": đi theo thứ tự tuổi, mỗi chặng một đến hai câu gọi tên tính chất (mở rộng, tích lũy, điều chỉnh, tái cấu trúc) theo cung và chính tinh của chặng; chặng hiện tại và chặng kế tiếp viết kỹ hơn (ba đến năm câu). Không gọi chặng nào là "đại phát" hay "đại hạn xấu".
 - Tứ Hóa gốc: có đoạn riêng nêu đủ bốn Hóa trong facts transformation (Lộc, Quyền, Khoa, Kỵ), mỗi Hóa ít nhất một câu: nhập cung nào, trên sao nào, mảng đời sống nào được nhấn hay vướng; cả Hóa ở cung ngoài tam phương Mệnh.
+- Tầng nền (fact destiny_base, kb base.*): một đoạn ngắn heading "Nền bản mệnh", ba đến năm câu: hành Mệnh theo nạp âm (nayin) và Cục (cuc), quan hệ sinh khắc giữa hai hành (relation) nói gì về cách bạn dùng sức và được hoàn cảnh nâng đỡ hay phải tự gắng; Mệnh chủ (life_ruler), Thân chủ (body_ruler) mỗi sao một câu theo kb. Đây là tầng nhẹ hơn chính tinh Mệnh: dùng để tô thêm, không đảo kết luận từ chính tinh, tam phương; không gọi Mệnh chủ, Thân chủ là sao thủ Mệnh. Đặt sau các đoạn luận Mệnh, trước "Các chặng đời".
 - Rồi đoạn "Nghiệm lý": ba đến năm câu hỏi về các chặng đã qua (range kết thúc trước tuổi hiện tại) để người xem tự đối chiếu, mỗi câu gắn mốc tuổi và chủ đề của cung chặng đó (vd "Khoảng 14–23 tuổi, việc học có chuyển hướng bất ngờ không?"). Chưa có chặng nào đã qua thì bỏ đoạn này. Hỏi để người xem tự kiểm, không khẳng định điều đã xảy ra.
 
 Chuyên đề (topic.*):
@@ -123,6 +124,14 @@ const GROUP: Record<string, string> = {
   other: "phụ tinh khác",
 };
 
+const RELATION: Record<string, string> = {
+  cuc_sinh_menh: "Cục sinh Mệnh",
+  menh_sinh_cuc: "Mệnh sinh Cục",
+  cuc_khac_menh: "Cục khắc Mệnh",
+  menh_khac_cuc: "Mệnh khắc Cục",
+  binh_hoa: "Mệnh Cục bình hòa",
+};
+
 // Bỏ branch (trùng với palace), đổi mã đắc tính và nhóm sao sang chữ để model không chép mã vào bài
 function compactFact(fact: Record<string, unknown>) {
   const f = { ...fact };
@@ -130,6 +139,16 @@ function compactFact(fact: Record<string, unknown>) {
   if (typeof f.brightness === "string") f.brightness = BRIGHTNESS[f.brightness] ?? f.brightness;
   if (typeof f.group === "string") f.group = GROUP[f.group] ?? f.group;
   // minor_stars: { main: [{star, brightness, palace, branch}], same_palace|opposite|trine_palaces|flank: {nhóm: [sao]} }
+  // destiny_base: nạp âm, Cục, quan hệ sinh khắc, Mệnh chủ, Thân chủ đổi sang chữ (prompt chỉ thấy id)
+  if (f.type === "destiny_base") {
+    f.nayin = MISC_LABEL[f.nayin as string] ?? f.nayin;
+    f.cuc = MISC_LABEL[f.cuc as string] ?? f.cuc;
+    f.nayin_element = ELEMENT_LABEL[f.nayin_element as Element] ?? f.nayin_element;
+    f.cuc_element = ELEMENT_LABEL[f.cuc_element as Element] ?? f.cuc_element;
+    f.relation = RELATION[f.relation as string] ?? f.relation;
+    f.life_ruler = STAR_LABEL[f.life_ruler as string] ?? f.life_ruler;
+    f.body_ruler = STAR_LABEL[f.body_ruler as string] ?? f.body_ruler;
+  }
   if (f.type === "minor_stars") {
     f.main = (f.main as { star: string; brightness: string | null; palace: string }[]).map(({ star, brightness, palace }) => ({
       star,

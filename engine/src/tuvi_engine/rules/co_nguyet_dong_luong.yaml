@@ -17,8 +17,8 @@ modifiers:
   effect: lower
   note_key: pattern.co_nguyet_dong_luong.khong_kiep_ky
 evidence: [trine]
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Đủ bốn sao ở tam phương (luôn ở Mệnh, Tài, Quan); khớp 12,47% (thông lệ, cách phổ biến); gap_sat 34%, khong_kiep_ky 28%. 11 test có lá thật. Sửa câu lặp trong KB gap_sat. Chưa xét: Thái Dương đắc địa + Khoa Quyền Lộc (tr.65). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-03-18', hour: 1, gender: male}

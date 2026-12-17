@@ -1,0 +1,23 @@
+---
+key: pattern.thai_am_phu_the
+version: 1
+status: draft
+sources:
+- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.31, tr.82 (Thái Âm miếu ở Phu Thê thì xứng đôi; cùng Thiên Cơ, Thiên Đồng thì vợ đẹp, đảm; sách viết theo người chồng), theo kb/star_palace/thai_am/phu_the.*'
+- 'web thực hành Trung Quốc, nguồn thứ cấp (đọc qua phần trích kết quả tìm kiếm, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3): https://zhuanlan.zhihu.com/p/655908602, https://blog.sina.com.cn/s/blog_58dc33a90100znq9.html, https://www.shenpowang.com/ziwei/rumen/d47694.html, https://m.yi958.com/ziwei/posts/5608, https://ly.yishihui.net/bz/3618.htm, https://www.sohu.com/a/748809631_120142965'
+- 'số liệu quét 75.144 lá (60 năm can chi, hai giới): 8,3% lá có cách này'
+---
+**Tính chất:** Thái Âm ở Phu Thê đem sự dịu dàng, tinh tế, hướng về nhà vào chuyện hôn nhân. Sách viết theo người chồng nên lời cổ chủ yếu nói về người vợ. Giới thực hành Trung Quốc hiện nay đọc theo giới: với nam mệnh, cung này nói nhiều về người vợ (Thái Âm sáng thì vợ đẹp, đảm); với nữ mệnh, nó nói nhiều về chính mình trong hôn nhân: cách mình chăm lo, vun vén, giữ gìn và những điều mình để trong lòng.
+
+**Biểu hiện:**
+- Tình duyên: hợp người hiền, chu đáo, biết lắng nghe; tình cảm thường lớn dần qua thời gian hơn là bùng lên nhanh.
+- Gia đạo: nhà cửa, chi tiêu chung, bữa cơm gia đình được coi trọng; một trong hai người giữ tiền và lo việc trong nhà khá kỹ.
+- Nam mệnh: vợ thường khéo léo, tế nhị, có gu. Nữ mệnh: mình là người giữ nhịp cho gia đình, nhạy với tâm trạng của chồng con.
+- Thái Âm sáng (miếu ở Dậu, Tuất, Hợi; vượng ở Tý, Sửu, Thân) thì các nét trên rõ và êm; hãm (Dần, Mão, Thìn, Tỵ, Ngọ) thì dễ thành lo nghĩ, buồn âm thầm.
+
+**Khi nào mạnh, yếu:** Nam mệnh có Thái Âm miếu vượng ở Phu Thê thì nâng (ghi chú nam mệnh, sao miếu vượng). Thái Âm hãm mà tam phương Phu Thê có dưới hai cát tinh (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) thì giảm cho cả hai giới (ghi chú hãm, ít cát tinh).
+
+**Đọc cùng các cách khác:** Các tổ hợp Thái Âm cùng Thiên Cơ, Thiên Đồng, Thái Dương, Văn Khúc, Tang Môn, Bạch Hổ ở Phu Thê nói cụ thể hơn về người bạn đời. Ở Sửu, Mùi, Thái Âm đồng cung Thái Dương nên cách Thái Dương ở Phu Thê cũng hiện (khoảng 1 trên 6 lá có cách này).
+
+**Cần lưu ý:** Cả hai dễ để bụng những lời vô tâm; nên tập nói ra nhu cầu của mình thay vì chờ người kia đoán. Ghi nhận công việc chăm lo nhà cửa của nhau.

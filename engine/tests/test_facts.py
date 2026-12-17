@@ -1,7 +1,9 @@
 from datetime import date
 
+import pytest
+
 from tuvi_engine.chart import build_chart
-from tuvi_engine.facts import build_facts
+from tuvi_engine.facts import build_facts, destiny_base
 from tuvi_engine.normalize import ChartInput
 
 # Golden 1994-04-23 giờ Thân nam, năm xem 2026: Mệnh Thân (Thất Sát), Thân cư Quan Lộc (Tý)
@@ -154,3 +156,20 @@ def test_decade_map():
     assert len(current) == 1 and current[0]["palace"] == FACTS["f.period.current_decade"]["palace"]
     menh = next(f for f in chang if f["palace"] == "menh")
     assert menh["main"] == [{"star": "that_sat", "brightness": "M"}]
+
+
+def test_destiny_base():
+    # Sơn Đầu Hỏa, Kim Tứ Cục: Hỏa khắc Kim. Mệnh chủ, Thân chủ theo chi năm Tuất (docs/decisions/001)
+    assert FACTS["f.destiny_base"] == {
+        "id": "f.destiny_base", "type": "destiny_base", "nayin": "son_dau_hoa", "nayin_element": "hoa",
+        "cuc": "kim_tu_cuc", "cuc_element": "kim", "relation": "menh_khac_cuc", "life_ruler": "loc_ton", "body_ruler": "van_xuong",
+    }
+
+
+@pytest.mark.parametrize("menh,cuc,relation", [
+    ("hoa", "hoa", "binh_hoa"), ("hoa", "moc", "cuc_sinh_menh"), ("hoa", "tho", "menh_sinh_cuc"),
+    ("hoa", "thuy", "cuc_khac_menh"), ("hoa", "kim", "menh_khac_cuc"),
+])
+def test_destiny_base_relation(menh, cuc, relation):
+    center = {"nayin": f"x_{menh}", "cuc": {"id": f"{cuc}_y_cuc"}, "life_ruler": "loc_ton", "body_ruler": "van_xuong"}
+    assert destiny_base(center)["relation"] == relation

@@ -16,7 +16,7 @@ RULES, VERSION = load_rules()
 
 
 def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
-          year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None) -> dict:
+          year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None, gender: str = "male") -> dict:
     """Lá số tổng hợp: stars = {chi: ["sao", "sao:M", …]}, life_stage = {chi: "truong_sinh", …}."""
     palaces = []
     for b in BRANCHES:
@@ -29,7 +29,7 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
                 items[-1]["transforms"] = host
         palaces.append({"branch": b, "name": PALACE_NAMES[(BRANCHES.index(b) - BRANCHES.index(menh)) % 12], "stars": items,
                         "life_stage": (life_stage or {}).get(b)})
-    return {"palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet),
+    return {"meta": {"input": {"gender": gender}}, "palaces": palaces, "center": {"body_branch": than or menh, "tuan": list(tuan), "triet": list(triet),
                                            "stem_branch": {"year": f"{year_stem}_ty", "hour": f"giap_{hour}"}}}
 
 
@@ -39,7 +39,8 @@ CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
 @pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
 def test_rule_case(rule, i, case):
     chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()),
-                  case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"))
+                  case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"),
+                  case.get("gender", case.get("real_chart", {}).get("gender", "male")))
     # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
     matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
@@ -75,6 +76,29 @@ def test_primitive_year_stem_hour_life_stage():
     assert evaluate({"life_stage_in": {"stages": ["de_vuong"]}}, ctx)[0]
     assert evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "thien_ma"}}, ctx)[0]
     assert not evaluate({"life_stage_in": {"stages": ["tuyet"], "star": "loc_ton"}}, ctx)[0]
+
+
+def test_primitive_gender():
+    ctx = Context(synth("ty", {}, gender="female"), "ty")
+    assert evaluate({"gender": "female"}, ctx)[0]
+    assert not evaluate({"gender": "male"}, ctx)[0]
+    with pytest.raises(ValueError, match="male|female"):
+        evaluate({"gender": "nu"}, ctx)
+    real = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="female"))
+    assert evaluate({"gender": "female"}, Context(real, real["center"]["life_branch"]))[0]
+
+
+def test_phu_the_modifier_by_gender():
+    # Test YAML chỉ so hướng raise/lower; ở đây kiểm đúng ghi chú theo giới (cùng cấu hình sao, đổi giới)
+    rules = {r["id"]: r for r in RULES}
+    stars = {"ngo": ["thai_duong:M", "thien_khoi"], "tuat": ["huu_bat", "van_khuc:D"], "dan": ["thien_viet"]}
+    for gender, tail in (("female", "nu_mieu_vuong_gap_cat"), ("male", "nam_mieu_vuong_gap_cat")):
+        m = match_rule(rules["thai_duong_phu_the"], synth("than", stars, gender=gender))[0]
+        assert [e["note_key"].split(".")[-1] for e in m["effects"]] == [tail]
+    moon = {"tuat": ["thai_am:M"]}
+    for gender, tails in (("male", ["nam_mieu_vuong"]), ("female", [])):
+        m = match_rule(rules["thai_am_phu_the"], synth("ty", moon, gender=gender))[0]
+        assert [e["note_key"].split(".")[-1] for e in m["effects"]] == tails
 
 
 def test_new_primitives_on_real_chart():
@@ -121,7 +145,7 @@ def test_in_palace_checks_condition_at_other_palace():
 
 DSL_OPS = {"palace_has", "palace_has_all", "palace_has_any", "trine_has_all", "trine_has_any", "opposite_has_any", "flank",
            "branch_in", "no_main_star", "is_body", "void", "void_on", "brightness_in", "star_at", "one_per_palace",
-           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "life_stage_in",
+           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "gender", "life_stage_in",
            "all", "any", "not"}
 
 

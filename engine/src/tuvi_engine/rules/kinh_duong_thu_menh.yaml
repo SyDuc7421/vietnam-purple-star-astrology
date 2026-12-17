@@ -11,7 +11,7 @@ definition: >-
   phương, chỉ còn Hỏa Tinh); thêm Hóa Kỵ, Kiếp Không xung phá thì rất xấu (tr.50). "Xung phá" đọc là tam phương.
   Chưa xét: Kình Dương gặp Lực Sĩ (tr.50, "Lý Quảng nan phong"; Lực Sĩ đồng cung ở đúng nửa số lá, theo chiều vòng Bác
   Sĩ); tuổi tứ mộ (tr.73, năm sinh); phú nôm Việt "Mệnh viên Ngọ tọa Kình Dương, Mã đầu đới kiếm" cho Kình Dương ở Ngọ là
-  cách uy võ, trái câu Ngọ nặng nhất (tr.50, chờ người quyết). Quét 57.258 lá: khớp 8,33%; Hỏa Tinh đồng cung ở tứ mộ
+  cách uy võ, trái câu Ngọ nặng nhất (tr.50; người dùng duyệt 2026-11-28: giữ giảm ở Ngọ theo sách, KB ghi cả hai cách đọc). Trên lá thật gap_khoi_viet chỉ xảy ra khi Kình Dương ở Thìn, Tuất (đắc địa). Quét 57.258 lá: khớp 8,33%; Hỏa Tinh đồng cung ở tứ mộ
   luôn kèm Không/Kiếp ở tam phương (204/204 lá).
 scope: menh
 when: {palace_has: kinh_duong}
@@ -46,8 +46,8 @@ modifiers:
 - if: {trine_has_all: [thien_khoi, thien_viet]}
   effect: raise
   note_key: pattern.kinh_duong_thu_menh.gap_khoi_viet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; dac_dia/ham_dia chia đôi theo nhóm chi (cố ý); 8 modifier có nguồn tr.50, 73–74. Sửa definition: Kình Ngọ đã quyết 2026-11-28, gap_khoi_viet chỉ có ở Thìn Tuất. 16 test lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1943-02-08', hour: 1, gender: male}

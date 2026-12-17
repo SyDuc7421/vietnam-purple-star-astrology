@@ -19,6 +19,8 @@ describe("kbEvidence", () => {
   it("KB thông lệ nghề nghiệp và vùng cơ thể có nhãn đọc được", () => {
     expect(kbEvidence("career.vu_khuc")).toEqual({ id: "career.vu_khuc", label: "Nghề hợp Vũ Khúc", palace: null });
     expect(kbEvidence("period_star.tu_vi").label).toBe("Tử Vi vào hạn");
+    expect(kbEvidence("base.life_ruler.loc_ton").label).toBe("Mệnh chủ Lộc Tồn");
+    expect(kbEvidence("base.menh_cuc.cuc_sinh_menh").label).toBe("Sinh khắc Mệnh, Cục");
     expect(kbEvidence("body.kinh_duong")).toEqual({ id: "body.kinh_duong", label: "Kình Dương ở Tật Ách", palace: "tat_ach" });
   });
 

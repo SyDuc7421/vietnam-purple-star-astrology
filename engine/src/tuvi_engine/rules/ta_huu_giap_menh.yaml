@@ -13,8 +13,8 @@ modifiers:
 - if: {no_main_star: true}
   effect: lower
   note_key: pattern.ta_huu_giap_menh.vo_chinh_dieu
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (flank, chỉ Mệnh Sửu Mùi), khớp 2,76% lá; raise phò chính tinh 18%, lower Mệnh trống 25% có nguồn tr.45. 9 test đủ dương/âm/biên, lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-08', hour: 11, gender: male}

@@ -25,8 +25,8 @@ modifiers:
     palace_has: hoa_ky
   effect: lower
   note_key: pattern.cu_nhat.gap_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Nhật đồng cung (chỉ Dần, Thân); khớp 1,38%, nhat_ham 37% (= Mệnh Thân), gap_sat 30%, gap_ky 25%; không chồng trái chiều. 9 test có lá thật. Sửa nhỏ KB gap_sat (Kình Đà không đồng cung). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-08', hour: 10, gender: male}

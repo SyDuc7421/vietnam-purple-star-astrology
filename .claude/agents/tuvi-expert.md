@@ -64,7 +64,7 @@ modifiers:
   note_key: pattern.<id>.<ghi_chú>
 status: draft             # chỉ nâng lên agent_reviewed sau khi verify xong
 review: {by: null, at: null, notes: null}
-tests: [...]              # lá số tổng hợp: expect, menh, stars, than, tuan, triet, year_stem, hour, life_stage ({chi: giai đoạn}), effects, at, note
+tests: [...]              # lá số tổng hợp: expect, menh, stars, than, tuan, triet, year_stem, hour, gender (male|female, mặc định theo real_chart), life_stage ({chi: giai đoạn}), effects, at, note
 ```
 
 Mẫu chuẩn: `engine/src/tuvi_engine/rules/cu_nhat.yaml`. Mỗi rule/modifier mới cần đủ:
@@ -143,8 +143,11 @@ Dùng để loại cấu hình test không thể có:
 - Tuần, Triệt luôn phủ đúng một cặp Tý Sửu, Dần Mão, Thìn Tỵ, Ngọ Mùi, Thân Dậu, Tuất Hợi; Triệt không bao giờ ở Tuất Hợi. Lộc Tồn bị Triệt chỉ ở tuổi Bính, Quý.
 - Vòng Tràng Sinh: Đế Vượng không bao giờ ở Dần, Thân, Tỵ, Hợi (cung có Thiên Mã không bao giờ Đế Vượng).
 - Thái Dương luôn đứng sau Thiên Cơ hai cung.
+- Thân cư cố định theo giờ sinh: Tý Ngọ ở Mệnh · Sửu Mùi Phúc Đức · Dần Thân Quan Lộc · Mão Dậu Thiên Di · Thìn Tuất Tài Bạch · Tỵ Hợi Phu Thê.
+- Tả Phù ở Phu Thê khi và chỉ khi sinh giờ Thân (nên luôn đi cùng Thân cư Quan Lộc); Hữu Bật ở Phu Thê chỉ khi sinh giờ chẵn (Tý, Dần, Thìn, Ngọ, Thân, Tuất). Tả Hữu ở Phu Thê không bao giờ cùng lá với Thân cư Phu Thê.
+- Phủ Tướng Triều Viên luôn là Mệnh Liêm Trinh (Dần, Thân), Tử Tướng ở Tài Bạch, Vũ Phủ ở Quan Lộc.
 - Kình Dương chỉ ở Tý Ngọ Mão Dậu (luôn hãm) hoặc Thìn Tuất Sửu Mùi (luôn đắc), không bao giờ ở Dần Thân Tỵ Hợi. Kình đồng cung Hỏa ở Mệnh tứ mộ thì Không hoặc Kiếp luôn ở tam phương.
-- Tả Phù + Hữu Bật và Văn Xương + Văn Khúc đều luôn bằng 2 (mod 12): đối xứng qua trục Sửu–Mùi, chỉ đồng cung ở Sửu/Mùi; Tả (Xương) ở cung khác thì Hữu (Khúc) ở tam phương của nó. Xương Khúc đồng cung thì Không Kiếp ở Dần, Thân.
+- Tả Phù + Hữu Bật và Văn Xương + Văn Khúc đều luôn bằng 2 (mod 12): đối xứng qua trục Sửu–Mùi, chỉ đồng cung ở Sửu/Mùi; Tả (Xương) ở Mão, Thìn, Tỵ, Dậu, Tuất, Hợi thì Hữu (Khúc) ở tam phương của nó; ở Tý, Dần, Ngọ, Thân thì không (vd Tả Tý thì Hữu Dần). Xương Khúc đồng cung thì Không Kiếp ở Dần, Thân.
 - Vũ Khúc không bao giờ hãm.
 - Cự Môn ở Dần, Thân luôn đồng cung Thái Dương (Nhật ≡ 4 − Cự mod 12). Cự Cơ chỉ đồng cung ở Mão, Dậu; Cự hoặc Cơ ở Mão/Dậu thì luôn đi cùng nhau.
 - Tử Vi ở Dần, Thân luôn đồng cung Thiên Phủ; Tử Phủ chỉ xung chiếu ở trục Tỵ–Hợi. Liêm Tham chỉ đồng cung ở Tỵ, Hợi (Liêm ở Tỵ/Hợi luôn có Tham). Tham Vũ chỉ đồng cung ở Sửu, Mùi.

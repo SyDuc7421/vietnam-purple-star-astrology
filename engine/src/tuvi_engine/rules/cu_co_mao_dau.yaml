@@ -26,8 +26,8 @@ modifiers:
     - year_stem_in: [at, tan, ky, binh]
   effect: raise
   note_key: pattern.cu_co_mao_dau.tuoi_hop_cach
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Cơ đồng cung (chỉ Mão, Dậu, Cự miếu); khớp 1,45%; dau 36%, gap_sat 31%, tuoi_hop_cach 25%, cu_mon_hoa_ky 11%. 16 test có lá thật. Cự Cơ Sửu Mùi hạ cách đã chốt không thêm. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-02-26', hour: 11, gender: male}

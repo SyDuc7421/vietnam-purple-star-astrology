@@ -67,8 +67,8 @@ modifiers:
         - in_palace: {palace: thien_di, when: {void: tuan}}
   effect: raise
   note_key: pattern.minh_chau_xuat_hai.dac_tam_khong
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.154 (Mệnh Mùi trống, Nhật Mão, Nguyệt Hợi), khớp 0,87%; 84% lá có điều kiện giảm, KB viết theo thực tế; luôn kèm menh_vo_chinh_dieu, nhat_nguyet_tinh_minh, đã ghi. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-08', hour: 5, gender: male}

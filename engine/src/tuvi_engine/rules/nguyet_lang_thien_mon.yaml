@@ -30,8 +30,8 @@ modifiers:
     birth_hour_in: [dau, tuat, hoi, ty, suu, dan]
   effect: raise
   note_key: pattern.nguyet_lang_thien_mon.sinh_ban_dem
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Âm thủ Mệnh Hợi; khớp 0,87%, luôn kèm nhat_nguyet_tinh_minh, nhat_xuat_phu_tang (đã chốt không gộp). Modifier gap_khoa_quyen_loc 51%, sinh_ban_dem 50%, tuoi_hop_cach 40%, gap_sat 37%, da_la_dong_cung 7%. 15 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: false
   real_chart: {dob: '1955-08-22', hour: 3, gender: male}
@@ -40,6 +40,7 @@ tests:
   hour: mao
   stars:
     ti: ['thai_am:H']
+  note: Thái Âm hãm thủ Mệnh Tỵ, sai chi
 - expect: false
   real_chart: {dob: '1956-01-30', hour: 3, gender: male}
   menh: tuat

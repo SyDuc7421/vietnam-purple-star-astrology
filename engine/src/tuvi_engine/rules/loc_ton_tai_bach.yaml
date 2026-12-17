@@ -1,0 +1,97 @@
+id: loc_ton_tai_bach
+name_key: pattern.loc_ton_tai_bach
+definition: >-
+  Lộc Tồn đóng ở Tài Bạch. Sách: Lộc Tồn ở Tài Bạch thì tiền đến tự nhiên; gặp Kình Đà, Không Kiếp thì đầu khó sau
+  mới có tiền (tr.81, theo combo chung_loc_ton_khong_kiep.tai_bach). Theo cách an sao Kình Dương, Đà La luôn giáp Lộc
+  Tồn nên Tài Bạch luôn bị Kình Đà kẹp; rule không tách vế này. Vế Không Kiếp đồng cung đã có ở combo
+  chung_loc_ton_khong_kiep.tai_bach nên rule không lặp lại. Modifier: gap_hoa_loc theo câu song Lộc (tr.47 song lộc
+  trùng phùng; tr.162 song Lộc thì buôn bán dễ giàu; như rule song_loc), xét Hóa Lộc đồng cung Tài Bạch (diễn giải:
+  câu sách nói về Mệnh, áp cho Tài Bạch); gap_tuan_triet theo tr.157 (Tuần Triệt gặp Lộc Tồn cơ nghiệp đổ vỡ) và tr.46
+  (Lộc Tồn gặp Không Vong), như loc_ton_thu_menh. Lộc Tồn không đóng Thìn Tuất Sửu Mùi. Chồng cách: song_loc (Mệnh)
+  khớp khi Hóa Lộc ở tam phương Mệnh; các combo Thái Dương, Thiên Phủ, Liêm Trinh với Lộc Tồn ở Tài Bạch.
+scope: tai_bach
+when: {palace_has: loc_ton}
+modifiers:
+- if: {palace_has: hoa_loc}
+  effect: raise
+  note_key: pattern.loc_ton_tai_bach.gap_hoa_loc
+- if: {void: any}
+  effect: lower
+  note_key: pattern.loc_ton_tai_bach.gap_tuan_triet
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 8, gender: female}
+  menh: ngo
+  at: dan
+  than: tuat
+  stars:
+    dan: ['vu_khuc:V', 'thien_tuong:M', 'loc_ton:M', 'van_xuong:H']
+    ngo: ['hoa_tinh:M', 'linh_tinh:D']
+    tuat: [huu_bat, 'hoa_loc:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: Lộc Tồn đóng cung, không Tuần Triệt
+- expect: true
+  real_chart: {dob: '1944-11-06', hour: 4, gender: male}
+  menh: ngo
+  at: dan
+  than: dan
+  stars:
+    dan: ['liem_trinh:V', 'loc_ton:M', huu_bat, 'hoa_loc:V']
+    ngo: ['hoa_tinh:M', 'linh_tinh:D', 'van_xuong:H']
+    than: ['van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: song Lộc đồng cung
+- expect: true
+  real_chart: {dob: '1946-02-11', hour: 5, gender: male}
+  menh: dau
+  at: ti
+  than: mui
+  stars:
+    ti: ['tu_vi:M', 'that_sat:V', 'loc_ton:D', 'van_xuong:D']
+    dau: ['van_khuc:H', thien_viet]
+    hoi: [thien_khoi]
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [lower]
+  note: Tuần hoặc Triệt đóng cung
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 8, gender: male}
+  menh: ngo
+  at: dan
+  than: tuat
+  stars:
+    dan: ['vu_khuc:V', 'thien_tuong:M', 'loc_ton:M', 'linh_tinh:D', 'van_xuong:H']
+    tuat: ['hoa_tinh:M', huu_bat, 'hoa_loc:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: Hóa Lộc ở tam phương, không đồng cung
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
+  menh: ty
+  at: than
+  than: thin
+  stars:
+    than: ['thien_dong:M', 'thien_luong:V', 'linh_tinh:H', 'van_xuong:H']
+    thin: ['hoa_tinh:D', ta_phu]
+    dan: ['loc_ton:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Lộc Tồn ở cung xung chiếu (phuc_duc)'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 0, gender: male}
+  menh: dan
+  at: tuat
+  stars:
+    tuat: ['cu_mon:H', 'linh_tinh:H', huu_bat, 'van_xuong:D']
+    dan: ['loc_ton:M', 'hoa_tinh:M']
+    thin: [ta_phu, 'van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Lộc Tồn ở cung tam hợp, không đồng cung

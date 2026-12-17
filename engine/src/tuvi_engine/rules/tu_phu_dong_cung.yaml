@@ -4,8 +4,10 @@ definition: >-
   Tử Vi và Thiên Phủ cùng thủ Mệnh (chỉ ở Dần, Thân). Sách khen là phúc hậu, cần không gặp sát tinh
   (tr.22, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch), và chỉ hiềm Tuần, Triệt cản trở (tr.160, modifier
   gap_tuan_triet). Câu phú tr.22 còn ghi "Tử Phủ đồng cung lâm Tỵ Hợi" là lỗi của sách: theo cách an
-  sao Tử Vi và Thiên Phủ chỉ chung cung ở Dần, Thân; rule không xét Tỵ, Hợi. Ở Mệnh Dần, Thân rule
-  này cùng khớp với tu_phu_vu_tuong và phu_tuong_trieu_vien (xem định nghĩa hai rule đó).
+  sao Tử Vi và Thiên Phủ chỉ chung cung ở Dần, Thân; rule không xét Tỵ, Hợi. Chồng cách: luôn khớp
+  kèm tu_phu_vu_tuong (Vũ Khúc, Thiên Tướng luôn ở Tài, Quan); không bao giờ khớp cùng
+  phu_tuong_trieu_vien (rule đó đòi Thiên Phủ không đóng Mệnh). Quét 75.168 lá (1940–2000):
+  1,44%, gap_tuan_triet 32%, gap_sat 29%.
 scope: menh
 when:
   palace_has_all: [tu_vi, thien_phu]
@@ -19,8 +21,8 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.tu_phu_dong_cung.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng (đồng cung, chỉ Dần Thân); modifier có nguồn tr.22, tr.160; 10 test đủ dương/âm/biên, đều có lá thật. Sửa chồng cách trong definition (không bao giờ cùng phu_tuong_trieu_vien). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-29', hour: 11, gender: male}

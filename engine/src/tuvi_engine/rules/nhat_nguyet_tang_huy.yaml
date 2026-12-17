@@ -31,8 +31,8 @@ modifiers:
     - year_stem_in: [tan]
   effect: raise
   note_key: pattern.nhat_nguyet_tang_huy.tuoi_tan_thin
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Môn không miếu vượng thủ Mệnh, Thái Dương hãm tam phương (chỉ Mệnh Thìn, Tỵ); khớp 1,70%, không còn chồng trái chiều. hoa_loc_hoi 41%, gap_sat 39%, nhat_ham_ky 8%, tuoi_tan_thin 6%. 13 test có lá thật. tr.34 tuổi Tân đọc không đòi Hóa Kỵ là diễn giải, chưa đối chiếu bản gốc. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: false
   real_chart: {dob: '1945-07-16', hour: 7, gender: male}

@@ -14,8 +14,8 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.that_sat_trieu_dau.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thất Sát (luôn miếu) thủ Mệnh Dần Thân Tý Ngọ; khớp 2,91%, luôn kèm sat_pha_tham (đã ghi chú); gap_sat 34%. 8 test có lá thật. Chưa xét raise Khôi Việt/Xương Khúc (tr.153, sách không rõ đủ cặp hay một sao). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-22', hour: 11, gender: male}

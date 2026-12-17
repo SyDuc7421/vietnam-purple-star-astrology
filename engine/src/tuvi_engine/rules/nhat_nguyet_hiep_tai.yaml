@@ -28,8 +28,8 @@ modifiers:
       - in_palace: {palace: huynh_de, when: {brightness_in: {star: thai_am, levels: [H]}}}
   effect: lower
   note_key: pattern.nhat_nguyet_hiep_tai.giap_ham
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Vũ Khúc thủ Mệnh, Nhật Nguyệt giáp (chỉ Sửu, Mùi); khớp 1,38%, luôn kèm hiep_menh (giap_ham cùng dữ kiện, KB ghi không cộng dồn); gap_sat 40%, giap_ham 37% (= Mệnh Mùi), gap_loc_ma 5%. 9 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
   real_chart: {dob: '1940-03-18', hour: 2, gender: male}
