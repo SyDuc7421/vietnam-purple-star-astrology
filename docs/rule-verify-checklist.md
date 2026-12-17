@@ -208,3 +208,13 @@ Nguồn: Tử Vi Đẩu Số Toàn Thư đọc trực tiếp, trang ghi trong `d
 - Không thêm: Mã Đầu Đới Kiếm (Kình Ngọ giữ như đã chốt); Tài Ấn Hiệp Lộc (vị trí không xảy ra trong tam phương); Kim Dư Phù Giá (sách cho là không đúng).
 - Nâng `agent_reviewed` sau khi đối chiếu trang sách: than_cu_quan_loc, than_cu_tai_bach, than_cu_phu_the (trang đúng là tr.64), kinh_duong_quan_loc, kinh_duong_tai_bach, loc_ton_tai_bach, loc_ton_phu_the.
 - Còn `draft` từ trước: ta_huu_phu_the, thai_am_phu_the, thai_duong_phu_the (cần đọc nguyên trang nguồn web).
+
+### Đợt 15 — review độc lập 26 rule đợt 14 và 3 rule nguồn web (2026-12-17)
+Bốn lượt `tuvi-expert` đọc lại sách và quét lá riêng: 1 pass (than_cu_thien_di), 25 revise. Không rule nào sai `when` chính trừ quan_tu_tai_da (khớp cả khi Mệnh có chính tinh khác đang sáng). Đã sửa hết mục cao và vừa, sau sửa cả 81 rule `agent_reviewed`.
+- Ngược sách hoặc ngược rule cùng lá: bỏ thuy_trung_que_ngac `gap_ky` (Hóa Kỵ miếu ở Tý, tr.49); tham_hoa_tuong_phung `ham_dia` thành `ti_hoi` (tr.142, 146 khen Mão Dậu); quan_tu_tai_da `gap_ky` bỏ Kỵ miếu vượng; loc_ma_thien_di `gap_hoa_linh` chỉ còn Hỏa, Linh không sáng; loc_ton_dien_trach `gap_sat` bỏ Hỏa, Linh đi cùng Vũ, Tham (tr.89 cực tốt); phiem_thuy_dao_hoa `gap_cat` bỏ Xương Khúc (tr.32).
+- Vế chết: liem_sat_dong_cung `gap_loc` bỏ Lộc Tồn (không bao giờ ở Sửu Mùi); than_cu_phuc_duc `gap_cat` bỏ Tả Hữu.
+- Modifier thêm: nhat_le, toa_quy, am_duong `gap_sat`; thuy_trung `sinh_ban_dem`; tu_vi_cu_ngo `gap_hinh_ky`; toa_quy `gap_ta_huu`; quan_tu `sat_dac_dia`; tai_du `liem_trinh_ham`; dao_hoa `gap_kinh_duong`; chung_thuy `gap_tham_liem`; khoa_minh `loc_gap_tuan_triet`; loc_ma `gap_khong_kiep`; that_sat `gap_tuan_triet`; tai_cu `dong_pha_quan`; nhat_nguyet_phu_mau `gap_cu_mon`; tu_vi_tu_tuc `don_thu`; thai_am_phu_the `thai_am_hoa_ky`.
+- Thu hẹp: ta_huu_no_boc `du_doi` 64% → 46%; khoa_minh `gap_sat` chỉ Kình Đà Không Kiếp.
+- Cách trái chiều trên cùng lá (Tham Hỏa và Quân Tử Tại Dã; Tài Dữ Tù Cừu và Tử Phủ Vũ Tướng; Tuần Triệt ở Tham Lang): giữ cả hai, KB giải thích cách đọc.
+- Nguồn web: đọc nguyên 8/15 trang; xem docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §4.
+- **Chọn theo khuyến nghị, người dùng có thể đổi:** Tham Hỏa ở Mão, Dậu không giảm; Quân Tử Tại Dã giữ lá có sát đắc địa và thêm raise; khoa_minh `gap_sat` giữ dù tr.48 nói ngược; tu_vi_tu_tuc `don_thu` chỉ ở Tý, Ngọ; Không Kiếp ở Phúc Đức Dần, Thân vẫn giảm theo tr.85.

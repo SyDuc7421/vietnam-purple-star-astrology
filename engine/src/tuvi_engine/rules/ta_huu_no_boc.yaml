@@ -1,32 +1,26 @@
 id: ta_huu_no_boc
 name_key: pattern.ta_huu_no_boc
 definition: >-
-  Tả Phù hoặc Hữu Bật đóng Nô Bộc: một tiếng gọi nhiều người đáp, nhiều người giúp việc (tr.88). du_doi: cả hai sao
-  cùng ở tam phương Nô Bộc. gap_sat theo tr.88 (kèm Tứ Sát, Không Kiếp rất kỵ, bị phản), đồng cung. Vế phú nôm Nô Bộc
-  có Hoa Cái, Đào Hoa, Hồng Loan cùng Phụ Bật (chuyện tình duyên phức tạp) không đưa vào vì chỉ có phú nôm nêu. Khớp
-  15.3% lá quét.
+  Tả Phù hoặc Hữu Bật đóng Nô Bộc: một tiếng gọi nhiều người đáp, nhiều người giúp việc (tr.88). Sách nói độc thủ; ở
+  đây tính cả khi có chính tinh (diễn giải). du_doi theo thông lệ: hai sao cùng ở Nô Bộc hoặc hai cung tam hợp, không
+  tính thế xung chiếu. gap_sat theo tr.88 (kèm Tứ Sát, Không Kiếp rất kỵ, bị phản), đồng cung. Vế phú nôm Nô Bộc có
+  Hoa Cái, Đào Hoa, Hồng Loan cùng Phụ Bật (chuyện tình duyên phức tạp) không đưa vào vì là chuyện tình duyên, ngoài
+  phạm vi cách này. Khớp 15.3% lá quét.
 scope: no_boc
 when: {palace_has_any: [ta_phu, huu_bat]}
 modifiers:
-- if: {trine_has_all: [ta_phu, huu_bat]}
+- if: {all: [{trine_has_all: [ta_phu, huu_bat]}, {not: {opposite_has_any: [ta_phu, huu_bat]}}]}
   effect: raise
   note_key: pattern.ta_huu_no_boc.du_doi
 - if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
   effect: lower
   note_key: pattern.ta_huu_no_boc.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
-- expect: true
-  real_chart: {dob: '1944-03-30', hour: 1, gender: female}
-  menh: mao
-  at: than
-  than: ti
-  stars:
-    ty: ['dia_kiep:H']
-    than: [huu_bat]
-  effects: []
-  note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
   menh: hoi
@@ -36,6 +30,18 @@ tests:
     thin: [ta_phu]
     than: ['dia_khong:D']
     tuat: [huu_bat]
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 3, gender: female}
+  menh: ty
+  at: ti
+  than: ngo
+  stars:
+    suu: ['da_la:D', 'linh_tinh:H']
+    ti: [ta_phu]
+    dau: [huu_bat]
+    hoi: ['hoa_tinh:H']
   effects: [raise]
   note: 'có ghi chú: du_doi'
 - expect: true
@@ -48,6 +54,30 @@ tests:
     than: ['dia_khong:D', ta_phu]
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 11, gender: female}
+  menh: thin
+  at: dau
+  than: dan
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H', 'hoa_tinh:D']
+    ti: [ta_phu]
+    dau: ['linh_tinh:H', huu_bat]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: du_doi, gap_sat'
+- expect: true
+  real_chart: {dob: '1944-04-25', hour: 3, gender: female}
+  menh: dan
+  at: mui
+  than: than
+  stars:
+    suu: ['da_la:D', 'linh_tinh:H']
+    mao: ['kinh_duong:H']
+    mui: [ta_phu, huu_bat]
+    hoi: ['hoa_tinh:H']
+  effects: [raise]
+  note: Tả Hữu đồng cung
 - expect: false
   real_chart: {dob: '1944-03-04', hour: 5, gender: female}
   menh: tuat

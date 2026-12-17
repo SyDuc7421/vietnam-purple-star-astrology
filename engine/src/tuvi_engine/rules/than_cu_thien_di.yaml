@@ -3,14 +3,15 @@ name_key: pattern.than_cu_thien_di
 definition: >-
   Cung Thân an ở Thiên Di, theo cách an sao chỉ khi sinh giờ Mão hoặc Dậu. Sách: Thân ở Thiên Di thì dựa vào quan hệ
   bên ngoài nhiều hơn trong nhà (tr.64). gap_sat theo phần luận Thiên Di (tr.77–78: hầu hết sao gặp Kình Đà, Hỏa Linh,
-  Không Kiếp thì ra ngoài bất an), ngưỡng chung của project. gap_khoi_viet và gap_tuan_triet theo thông lệ. Tả Phù,
-  Hữu Bật không bao giờ ở Thiên Di khi sinh hai giờ này (quét) nên không có ghi chú. Khớp 16.7% lá quét.
+  Không Kiếp thì ra ngoài bất an), ngưỡng chung của project. gap_cat: Văn Xương, Văn Khúc, Lộc Tồn ở Thiên Di thì ra
+  ngoài gặp người quý, y lộc như ý (tr.77–78); Khôi Việt theo thông lệ. gap_tuan_triet theo thông lệ. Tả Phù, Hữu Bật
+  không bao giờ ở Thiên Di khi sinh hai giờ này (quét) nên không có ghi chú. Khớp 16.7% lá quét.
 scope: thien_di
 when: {is_body: true}
 modifiers:
-- if: {palace_has_any: [thien_khoi, thien_viet]}
+- if: {palace_has_any: [thien_khoi, thien_viet, van_xuong, van_khuc, loc_ton]}
   effect: raise
-  note_key: pattern.than_cu_thien_di.gap_khoi_viet
+  note_key: pattern.than_cu_thien_di.gap_cat
 - if: {void: any}
   effect: lower
   note_key: pattern.than_cu_thien_di.gap_tuan_triet
@@ -20,8 +21,11 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.than_cu_thien_di.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: pass ngay lượt đầu, đã bổ sung cát tinh tr.77–78'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
@@ -36,23 +40,24 @@ tests:
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
-  real_chart: {dob: '1946-02-04', hour: 9, gender: female}
-  menh: ti
-  at: hoi
-  than: hoi
+  real_chart: {dob: '1944-04-25', hour: 9, gender: female}
+  menh: than
+  at: dan
+  than: dan
   stars:
-    hoi: [thien_khoi]
+    dan: ['loc_ton:M', 'dia_khong:D']
+    than: ['dia_kiep:D']
   tuan: [ngo, mui]
-  triet: [thin, ti]
+  triet: [than, dau]
   effects: [raise]
-  note: 'có ghi chú: gap_khoi_viet'
+  note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 3, gender: female}
   menh: ty
   at: ngo
   than: ngo
   stars:
-    dan: ['dia_kiep:D']
+    dan: ['loc_ton:M', 'dia_kiep:D']
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
@@ -69,13 +74,27 @@ tests:
   triet: [than, dau]
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-03-30', hour: 9, gender: female}
+  menh: mui
+  at: suu
+  than: suu
+  stars:
+    suu: ['da_la:D', 'van_khuc:D', 'van_xuong:D', thien_khoi]
+    ti: ['hoa_tinh:D']
+    mui: ['linh_tinh:H', thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_cat, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: female}
   menh: dan
   at: than
   than: dan
   stars:
-    dan: ['hoa_tinh:M']
+    dan: ['loc_ton:M', 'hoa_tinh:M']
+    thin: ['van_khuc:D']
   tuan: [ngo, mui]
   triet: [than, dau]
   note: 'biên: Thân ở Mệnh, cung đối của Thiên Di'
@@ -87,6 +106,7 @@ tests:
   stars:
     mao: ['kinh_duong:H']
     mui: ['hoa_tinh:H', thien_viet]
+    dau: ['van_khuc:H']
   tuan: [ngo, mui]
   triet: [than, dau]
   note: Thân cư Phu Thê

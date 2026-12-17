@@ -2,9 +2,12 @@ id: chung_thuy_trieu_dong
 name_key: pattern.chung_thuy_trieu_dong
 definition: >-
   Đại Hao, Tiểu Hao ở Mão, Dậu (hai sao luôn đối nhau, mỗi sao một cung), Mệnh đóng một trong hai cung (tr.158 câu 89;
-  tr.58). Hay nhất khi có Cự Môn, Thiên Cơ (tr.58). Song Hao thường là sao hao tán (tr.32, 80, 81), riêng Mão Dậu thì
-  ngược lại. gap_khong_kiep theo tr.80 (Song Hao, Không Kiếp phá nghiệp), câu gốc nói về Liêm Trinh ở Tài Bạch, áp cho
-  Mệnh là diễn giải. Khớp 5.0% lá quét.
+  tr.58; hai trang không nói Mệnh, giới hạn ở Mệnh là diễn giải). Chỉ có ở tuổi Đinh, Kỷ, Quý (quét). Hay nhất khi có
+  Cự Môn, Thiên Cơ (tr.58). Song Hao thường là sao hao tán (tr.32, 80, 81), riêng Mão Dậu thì ngược lại.
+  gap_khong_kiep theo tr.80 (Song Hao, Không Kiếp phá nghiệp), câu gốc nói về Liêm Trinh ở Tài Bạch, áp cho Mệnh là
+  diễn giải. gap_tham_liem theo tr.32, tr.163 câu 21, 27 (Song Hao đi với Tham Lang, Liêm Trinh thì hao vì ham vui,
+  phá nghiệp), trùng combo tham_lang_song_hao.menh, liem_trinh_song_hao.menh. tr.36 (Thiên Lương gặp Đại, Tiểu Hao mưu
+  việc khó thành) không thành modifier. Khớp 5.0% lá quét.
 scope: menh
 when: {all: [{palace_has_any: [dai_hao, tieu_hao]}, {branch_in: [mao, dau]}]}
 modifiers:
@@ -14,8 +17,14 @@ modifiers:
 - if: {palace_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.chung_thuy_trieu_dong.gap_khong_kiep
-status: draft
-review: {by: null, at: null, notes: null}
+- if: {palace_has_any: [tham_lang, liem_trinh]}
+  effect: lower
+  note_key: pattern.chung_thuy_trieu_dong.gap_tham_liem
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1947-02-03', hour: 5, gender: female}
@@ -48,18 +57,40 @@ tests:
     hoi: ['thien_co:B']
   effects: [lower]
   note: 'có ghi chú: gap_khong_kiep'
+- expect: true
+  real_chart: {dob: '1947-05-18', hour: 7, gender: female}
+  menh: dau
+  than: hoi
+  stars:
+    suu: ['liem_trinh:D']
+    mao: ['dai_hao:D']
+    dau: ['tham_lang:H', 'tieu_hao:D']
+  effects: [lower]
+  note: 'có ghi chú: gap_tham_liem'
+- expect: true
+  real_chart: {dob: '1953-08-09', hour: 4, gender: female}
+  menh: mao
+  than: hoi
+  stars:
+    mao: ['thien_co:M', 'cu_mon:M', 'tieu_hao:D', 'dia_kiep:H']
+    mui: ['dia_khong:H']
+    dau: ['dai_hao:D']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_co_cu, gap_khong_kiep'
 - expect: false
   real_chart: {dob: '1945-02-18', hour: 2, gender: female}
   menh: ty
   than: thin
   stars:
     ty: ['dai_hao:H']
-    ngo: ['tieu_hao:H']
+    thin: ['tham_lang:V']
+    ngo: ['liem_trinh:V', 'tieu_hao:H']
   note: Song Hao ở Tý Ngọ, sai chi
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 5, gender: male}
   menh: dau
   than: mui
   stars:
+    mao: ['liem_trinh:H']
     ti: ['tieu_hao:H']
   note: Mệnh ở Mão, Dậu nhưng không có Đại, Tiểu Hao

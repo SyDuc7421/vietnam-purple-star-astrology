@@ -4,7 +4,7 @@ version: 1
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26, tr.142, tr.158; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26, tr.142, tr.157–158, tr.163; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 ---
 **Tính chất:** Thái Dương ở Ngọ là mặt trời lúc giữa trưa, vị trí sáng nhất của sao này. Sách cho người có cách này dễ nắm quyền hoặc có sản nghiệp lớn (tr.158). Nói theo đời thường: bạn khó đứng khuất, đi đâu cũng dễ thành người được nhìn vào.
 
@@ -15,7 +15,7 @@ sources:
 - Gia đạo: quen gánh vác cho cả nhà, dễ ôm hết việc rồi mệt.
 - Sức khỏe: hay quá sức; nên để ý mắt, đầu và giấc ngủ.
 
-**Khi nào mạnh, yếu:** Mạnh hơn với tuổi Canh, Tân, Đinh, Kỷ, hoặc khi tam phương có nhiều cát tinh phụ giúp. Yếu đi khi Mệnh bị Tuần, Triệt, hoặc Thái Dương hóa Kỵ (tuổi Giáp).
+**Khi nào mạnh, yếu:** Mạnh hơn với tuổi Canh, Tân, Đinh, Kỷ, hoặc khi tam phương có nhiều cát tinh phụ giúp. Yếu đi khi Mệnh bị Tuần, Triệt, nhiều sát tinh vây, hoặc Thái Dương hóa Kỵ (tuổi Giáp).
 
 **Đọc cùng các cách khác:** Nếu có thêm Kình Dương ở Mệnh, đọc phần Ngọ của cách Kình Dương thủ Mệnh. Khi Tuần hoặc Triệt đóng Mệnh, ghi chú ở đây và cách Tuần Triệt án Mệnh là cùng một dữ kiện.
 

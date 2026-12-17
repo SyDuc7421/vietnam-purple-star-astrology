@@ -2,31 +2,38 @@ id: tham_hoa_tuong_phung
 name_key: pattern.tham_hoa_tuong_phung
 definition: >-
   Tham Lang thủ Mệnh đồng cung Hỏa Tinh hoặc Linh Tinh (Hỏa Tham, Linh Tham). Sách: quý cách khi Tham Lang miếu
-  (tr.142), ở tứ mộ thì giàu và có chức vị (tr.33, 153, 154, 164); tr.149 lại cho ở tứ mộ chỉ trung bình. Ở Hợi thì
-  phiêu bạt (tr.148). Câu tr.142 ghi 'miếu địa tại Mão' trái bảng đắc tính của chính sách, nên không đòi chi. Chỉ xét
-  đồng cung; hội chiếu chưa tính. gap_sat_ky là diễn giải từ vế 'không gia ác sát' (tr.163, câu Vũ Tham ở Tài Bạch).
-  Chồng cách: luôn kèm sat_pha_tham; combo tham_lang_hoa_linh.menh là cùng một dữ kiện. Khớp 1.5% lá quét.
+  (tr.142), ở tứ mộ thì giàu và có chức vị (tr.33, 153, 154, 164); tr.149 lại cho ở tứ mộ chỉ trung bình. tr.32: Tham
+  Lang đi với Hỏa Linh thì phú quý, ở Mệnh hay Tài Bạch rất hay. Ở Hợi thì phiêu bạt (tr.148); ti_hoi thêm Tỵ theo
+  tr.149 (Tham ở Tỵ Hợi là hãm), diễn giải. tr.142, 146 khen cả Tham Lang ở Mão, Dậu gặp Hỏa, nên Mão, Dậu không tính
+  giảm dù bảng đắc tính ghi hãm. Linh Tinh hãm gặp Tham Lang thì danh phận vất vả (tr.53), chưa mô hình hóa. Chỉ xét
+  đồng cung; hội chiếu chưa tính. gap_sat_ky theo tr.68 (Tham Lang cùng Kình Dương, thêm Đà, Sát thì khốn cùng),
+  tr.165 câu 57 (tứ mộ có Hỏa Linh Tham Vũ thì uy quyền, chớ gặp Kình Dương); Không Kiếp, Hóa Kỵ là diễn giải. Chồng
+  cách: luôn kèm sat_pha_tham; combo tham_lang_hoa_linh.menh là cùng một dữ kiện. Khớp 1.5% lá quét.
 scope: menh
 when: {all: [{palace_has: tham_lang}, {palace_has_any: [hoa_tinh, linh_tinh]}]}
 modifiers:
 - if: {brightness_in: {star: tham_lang, levels: [M, V], where: palace}}
   effect: raise
   note_key: pattern.tham_hoa_tuong_phung.mieu_vuong
-- if: {brightness_in: {star: tham_lang, levels: [H], where: palace}}
+- if: {branch_in: [ti, hoi]}
   effect: lower
-  note_key: pattern.tham_hoa_tuong_phung.ham_dia
+  note_key: pattern.tham_hoa_tuong_phung.ti_hoi
 - if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_ky]}
   effect: lower
   note_key: pattern.tham_hoa_tuong_phung.gap_sat_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
-  real_chart: {dob: '1947-07-09', hour: 4, gender: male}
-  menh: dan
-  than: tuat
+  real_chart: {dob: '1945-03-29', hour: 6, gender: male}
+  menh: dau
+  than: dau
   stars:
-    dan: ['tham_lang:D', 'linh_tinh:D']
+    ti: ['dia_kiep:D', 'dia_khong:D']
+    dau: ['tham_lang:H', 'hoa_tinh:B']
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
@@ -46,7 +53,7 @@ tests:
     suu: ['da_la:D']
     ti: ['tham_lang:H', 'hoa_tinh:D']
   effects: [lower]
-  note: 'có ghi chú: ham_dia'
+  note: 'có ghi chú: ti_hoi'
 - expect: true
   real_chart: {dob: '1945-03-16', hour: 1, gender: male}
   menh: dan
@@ -56,6 +63,25 @@ tests:
     tuat: ['dia_khong:H']
   effects: [lower]
   note: 'có ghi chú: gap_sat_ky'
+- expect: true
+  real_chart: {dob: '1946-08-31', hour: 3, gender: female}
+  menh: ngo
+  than: ty
+  stars:
+    dan: ['dia_kiep:D']
+    ngo: ['tham_lang:V', 'kinh_duong:H', 'linh_tinh:D']
+    tuat: ['hoa_tinh:M']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: mieu_vuong, gap_sat_ky'
+- expect: true
+  real_chart: {dob: '1947-09-12', hour: 11, gender: male}
+  menh: dau
+  than: mui
+  stars:
+    ti: ['da_la:H']
+    dau: ['tham_lang:H', 'linh_tinh:H']
+  effects: []
+  note: 'Tham Lang ở Mão/Dậu: không tính giảm vì hãm'
 - expect: false
   real_chart: {dob: '1944-03-30', hour: 10, gender: male}
   menh: ngo

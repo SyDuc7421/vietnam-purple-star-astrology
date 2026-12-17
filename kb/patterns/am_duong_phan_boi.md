@@ -4,11 +4,11 @@ version: 1
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26, tr.49, tr.108, tr.152–153, tr.164; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26, tr.31, tr.49, tr.68, tr.108, tr.149, tr.152–153, tr.163–164; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 book_notes:
 - 'tr.108: Thái Dương phản bối nữ mệnh đoản thọ, khắc chồng con, nên làm lẽ'
 ---
-**Tính chất:** Thái Dương và Thái Âm đều ở chỗ tối rồi cùng soi về Mệnh: mặt trời mọc lúc đêm, mặt trăng hiện ban ngày. Sách cho là ánh sáng sai chỗ, công sức khó được nhìn thấy. Nghĩa đời thường là làm thật mà được ghi nhận chậm, không phải là không có năng lực.
+**Tính chất:** Thái Dương và Thái Âm đều ở chỗ tối rồi cùng soi về Mệnh: mặt trời đã xế hoặc đã lặn, mặt trăng hiện ban ngày. Sách cho là ánh sáng sai chỗ, công sức khó được nhìn thấy. Nghĩa đời thường là làm thật mà được ghi nhận chậm, không phải là không có năng lực.
 
 **Biểu hiện:**
 - Con người: hay tự hỏi mình đi đúng đường chưa, lúc hăng hái lúc chùng xuống. Nhạy cảm, hiểu nỗi vất vả của người khác.
@@ -17,7 +17,7 @@ book_notes:
 - Gia đạo: thường sớm tự lập; quan hệ với cha hoặc mẹ có khoảng cách hoặc thiếu thời gian bên nhau.
 - Sức khỏe: để ý mắt và giấc ngủ, vì nhịp sinh hoạt dễ lệch.
 
-**Khi nào mạnh, yếu:** Sáng lên khi chính Thái Dương hoặc Thái Âm hóa Quyền, hóa Lộc. Tối thêm khi một trong hai hóa Kỵ.
+**Khi nào mạnh, yếu:** Sáng lên khi chính Thái Dương hoặc Thái Âm hóa Quyền, hóa Lộc. Tối thêm khi một trong hai hóa Kỵ, hoặc nhiều sát tinh vây.
 
 **Đọc cùng các cách khác:** Nếu cùng lá có cách tốt ở Mệnh, hiểu là tư chất tốt nhưng được công nhận muộn. Xem thêm sao thủ Mệnh để biết sở trường, vì cách này chỉ nói về sự ghi nhận.
 

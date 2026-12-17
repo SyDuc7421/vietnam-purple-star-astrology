@@ -3,22 +3,27 @@ name_key: pattern.thuy_trung_que_ngac
 definition: >-
   Thái Âm thủ Mệnh ở Tý (tr.158, câu 91). Ở Tý Thái Âm luôn đồng cung Thiên Đồng nên cách này cũng là Đồng Âm ở Tý.
   Tuổi Bính, Đinh tốt, sinh đêm hợp hơn (tr.31); tuổi Bính, Đinh đã nằm trong gap_khoa_quyen_loc (Bính: Thiên Đồng hóa
-  Lộc; Đinh: Thái Âm hóa Lộc, Thiên Đồng hóa Quyền) nên không tách. gap_sat theo tr.31 (Thái Âm sợ Kình Đà); Đà La
-  không bao giờ ở Tý. Chồng cách: luôn kèm co_nguyet_dong_luong. Khớp 0.9% lá quét.
+  Lộc; Đinh: Thái Âm hóa Lộc, Thiên Đồng hóa Quyền) nên không tách. sinh_ban_dem theo tr.31, giờ đêm Dậu đến Dần theo
+  thông lệ. gap_sat theo tr.31 (Thái Âm sợ Kình Đà); Đà La không bao giờ ở Tý, phần Hỏa Linh, Không Kiếp là diễn giải.
+  Hóa Kỵ ở Tý là đất miếu, nhập miếu lại thành hay (tr.49) nên không tính giảm, để hoa_ky_thu_menh đọc. Chồng cách:
+  luôn kèm co_nguyet_dong_luong. Khớp 0.9% lá quét.
 scope: menh
 when: {all: [{palace_has: thai_am}, {branch_in: [ty]}]}
 modifiers:
 - if: {palace_has_any: [hoa_khoa, hoa_quyen, hoa_loc]}
   effect: raise
   note_key: pattern.thuy_trung_que_ngac.gap_khoa_quyen_loc
+- if: {birth_hour_in: [dau, tuat, hoi, ty, suu, dan]}
+  effect: raise
+  note_key: pattern.thuy_trung_que_ngac.sinh_ban_dem
 - if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
   effect: lower
   note_key: pattern.thuy_trung_que_ngac.gap_sat
-- if: {palace_has: hoa_ky}
-  effect: lower
-  note_key: pattern.thuy_trung_que_ngac.gap_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-06-29', hour: 6, gender: female}
@@ -28,44 +33,59 @@ tests:
     ty: ['thai_am:V']
     thin: ['linh_tinh:D']
     than: ['hoa_tinh:H']
+  hour: ngo
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
-  real_chart: {dob: '1946-12-13', hour: 0, gender: male}
+  real_chart: {dob: '1947-05-31', hour: 5, gender: male}
+  menh: ty
+  than: tuat
+  stars:
+    ty: ['thai_am:V', 'hoa_loc:M@thai_am', 'hoa_quyen:H@thien_dong']
+    thin: ['dia_kiep:H', 'hoa_tinh:D', 'hoa_khoa:V@thien_co']
+    ngo: ['dia_khong:H']
+  hour: ti
+  effects: [raise]
+  note: 'có ghi chú: gap_khoa_quyen_loc'
+- expect: true
+  real_chart: {dob: '1945-12-14', hour: 0, gender: male}
   menh: ty
   than: ty
   stars:
-    ty: ['thai_am:V', 'hoa_loc:M@thien_dong']
-    thin: ['da_la:D', 'hoa_quyen:B@thien_co']
-    ngo: ['kinh_duong:H']
+    ty: ['thai_am:V']
+    thin: ['kinh_duong:D', 'hoa_loc:V@thien_co', 'hoa_quyen:B@thien_luong']
+  hour: ty
   effects: [raise]
-  note: 'có ghi chú: gap_khoa_quyen_loc'
+  note: 'có ghi chú: sinh_ban_dem'
+- expect: true
+  real_chart: {dob: '1945-04-11', hour: 3, gender: male}
+  menh: ty
+  than: ngo
+  stars:
+    ty: ['thai_am:V', 'hoa_tinh:H']
+    thin: ['kinh_duong:D', 'hoa_loc:V@thien_co', 'hoa_quyen:B@thien_luong']
+    than: ['dia_khong:D']
+  hour: mao
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1944-10-24', hour: 10, gender: male}
   menh: ty
   than: than
   stars:
     ty: ['thai_am:V', 'hoa_tinh:H', 'linh_tinh:H']
-  effects: [lower]
-  note: 'có ghi chú: gap_sat'
-- expect: true
-  real_chart: {dob: '1945-08-06', hour: 7, gender: female}
-  menh: ty
-  than: dan
-  stars:
-    ty: ['thai_am:V', 'hoa_ky:M@thai_am']
-    thin: ['kinh_duong:D', 'dia_khong:H', 'hoa_loc:V@thien_co', 'hoa_quyen:B@thien_luong']
-    ngo: ['dia_kiep:H']
-  effects: [lower]
-  note: 'có ghi chú: gap_ky'
+  hour: tuat
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: sinh_ban_dem, gap_sat'
 - expect: false
   real_chart: {dob: '1944-05-08', hour: 6, gender: female}
   menh: hoi
   than: hoi
   stars:
-    mao: ['kinh_duong:H', 'hoa_ky:V@thai_duong']
+    mao: ['kinh_duong:H']
     ti: ['dia_kiep:D', 'dia_khong:D']
     hoi: ['thai_am:M']
+  hour: ngo
   note: Thái Âm thủ Mệnh ở Hợi, là Nguyệt Lãng Thiên Môn
 - expect: false
   real_chart: {dob: '1944-04-12', hour: 10, gender: female}
@@ -73,5 +93,5 @@ tests:
   than: dan
   stars:
     ty: ['thai_am:V']
-    dan: ['hoa_ky:V@thai_duong']
+  hour: tuat
   note: 'biên: Thái Âm ở Tý nhưng là Thiên Di'

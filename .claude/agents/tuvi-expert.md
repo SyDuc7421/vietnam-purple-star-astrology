@@ -137,9 +137,10 @@ Dùng để loại cấu hình test không thể có:
 - Xương Khúc giáp Mệnh chỉ ở Mệnh Sửu (giờ Thân, Tuất) hoặc Mùi (giờ Dần, Thìn), hai sao giáp luôn hãm, Địa Không hoặc Địa Kiếp luôn ở tam phương Mệnh.
 - Khôi Việt giáp Mệnh chỉ ở Mệnh Tuất (Bính, Đinh) hoặc Thìn (Nhâm, Quý); Kình Đà không bao giờ ngồi Mệnh đó.
 - Địa Không, Địa Kiếp đối xứng qua trục Tỵ–Hợi: chỉ đồng cung ở Tỵ/Hợi (giờ Tý, Ngọ), chỉ giáp Mệnh Tỵ/Hợi (giờ Sửu, Tỵ, Mùi, Hợi).
-- Thân cư cố định theo giờ sinh: Tý Ngọ Mệnh, Sửu Mùi Phúc Đức, Dần Thân Quan Lộc, Mão Dậu Thiên Di, Thìn Tuất Tài Bạch, Tỵ Hợi Phu Thê. Thân cư Thiên Di thì Tả Hữu không bao giờ ở Thiên Di.
+- Thân cư cố định theo giờ sinh: Tý Ngọ Mệnh, Sửu Mùi Phúc Đức, Dần Thân Quan Lộc, Mão Dậu Thiên Di, Thìn Tuất Tài Bạch, Tỵ Hợi Phu Thê. Thân cư Thiên Di thì Tả Hữu không bao giờ ở Thiên Di; Thân cư Phúc Đức thì Tả Hữu không bao giờ ở Phúc Đức. Tả Phù ở Nô Bộc chỉ khi sinh giờ Mão.
 - Vũ Khúc luôn tam hợp Tử Vi và Liêm Trinh. Cơ Lương chỉ đồng cung ở Thìn/Tuất, Tử Tham ở Mão/Dậu, Liêm Sát ở Sửu/Mùi.
-- Đại Hao, Tiểu Hao luôn đối nhau. Lộc Tồn ở Điền Trạch thì Kình Dương luôn ở Quan Lộc.
+- Cơ Lương thủ Mệnh thì Phu Thê luôn là Cự Nhật. Thất Sát miếu, vượng ở Quan Lộc thì Mệnh luôn có Tham Lang. Cự Cơ luôn cùng nhau ở Mão/Dậu.
+- Đại Hao, Tiểu Hao luôn đối nhau, ở Mão/Dậu chỉ với tuổi Đinh, Kỷ, Quý. Lộc Tồn ở Điền Trạch thì Kình Dương luôn ở Quan Lộc.
 - Hỏa Tinh, Linh Tinh chỉ đồng cung và chỉ giáp Mệnh ở Tý, Ngọ, Dần, Thân; khi giáp, Hỏa Tinh không bao giờ miếu.
 - Thiên Hình ở tam phương Mệnh chỉ khi sinh giờ Sửu, Tỵ, Dậu, Hợi; thủ Mệnh chỉ giờ Tỵ.
 - Kình Đà giáp Mệnh tương đương Lộc Tồn thủ Mệnh (Kình ở Phụ Mẫu, Đà ở Huynh Đệ).

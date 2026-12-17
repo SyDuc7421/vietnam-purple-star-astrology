@@ -9,13 +9,13 @@ sources:
 **Tính chất:** Lộc Tồn là của để dành, Điền Trạch là nhà đất. Sao này đóng đúng kho nên tài sản có xu hướng nằm ở nhà cửa, đất đai. Sách cho là nhà có của (tr.159) và được hưởng nền cũ của gia đình (tr.89).
 
 **Biểu hiện:**
-- Nhà đất: coi trọng chuyện có nhà riêng; mua chậm nhưng chắc, ít khi bán. Nhà ngăn nắp, thích kín đáo.
+- Nhà đất: coi trọng chuyện có nhà riêng; mua chậm nhưng chắc, ít khi bán. Có Vũ Khúc và Phá Quân cùng cung thì nhà đất hay đổi, Lộc Tồn chỉ giúp giữ lại một phần.
 - Thừa hưởng: có thể được gia đình cho, để lại hoặc hỗ trợ một phần.
 - Tiền bạc: tiền mặt nhìn ít vì đã thành tài sản.
-- Gia đạo: giữ nếp, ít khách khứa; chuyện chia phần trong nhà nên rõ ràng.
+- Gia đạo: giữ nếp, kín đáo chuyện của nhà (theo thông lệ); chuyện chia phần trong nhà nên rõ ràng.
 - Sự nghiệp: làm việc tại nhà, kinh doanh mặt bằng, nông nghiệp, xây dựng, nội thất đều có duyên (theo thông lệ).
 
-**Khi nào mạnh, yếu:** Giảm khi Điền Trạch có Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc bị Tuần, Triệt.
+**Khi nào mạnh, yếu:** Giảm khi Điền Trạch có Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hoặc bị Tuần, Triệt. Riêng Hỏa Tinh, Linh Tinh đi cùng Vũ Khúc hoặc Tham Lang thì sách lại cho là rất tốt về nhà đất, chỉ nhắc cẩn thận hỏa hoạn (tr.89).
 
 **Đọc cùng các cách khác:** Theo cách an sao luôn đi cùng Kình Dương ở Quan Lộc: ngoài công việc phải tranh đấu, về nhà lại có chỗ chắc. Hai cách bổ sung nhau, không trái nhau.
 

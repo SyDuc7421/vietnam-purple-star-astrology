@@ -2,9 +2,11 @@ id: tai_am_thien_di
 name_key: pattern.tai_am_thien_di
 definition: >-
   Vũ Khúc (tài) hoặc Thiên Lương (ấm) đắc địa trở lên ở Thiên Di, hội Khoa Quyền Lộc (tr.159 câu 104; tr.27, 151: Vũ
-  Khúc ở Thiên Di buôn bán lớn). Vũ Khúc và Thiên Lương không bao giờ đồng cung nên đọc là một trong hai. 'Hội Khoa
-  Quyền Lộc' đọc là từ hai sao ở tam phương Thiên Di (diễn giải). gap_sat theo tr.159 (nhiều sát tinh thì bình
-  thường). Không phải cách Tài Ấm Hiệp Ấn tr.141 (Thiên Tướng thủ Mệnh). Khớp 3.9% lá quét.
+  Khúc ở Thiên Di buôn bán lớn; tr.38: Thiên Lương có cát tinh ở Thiên Di cũng buôn bán lớn). Vũ Khúc và Thiên Lương
+  không bao giờ đồng cung nên đọc là một trong hai. 'Hội Khoa Quyền Lộc' đọc là từ hai sao ở tam phương Thiên Di (diễn
+  giải). gap_loc theo tr.26 (Vũ Khúc rất cần Lộc Tồn), tr.78 (Lộc Tồn ở Thiên Di y lộc như ý); tính cả Hóa Lộc tại
+  cung là diễn giải. gap_sat theo tr.159 (nhiều sát tinh thì bình thường). Không phải cách Tài Ấm Hiệp Ấn tr.141
+  (Thiên Tướng thủ Mệnh). Khớp 3.9% lá quét.
 scope: thien_di
 when:
   all:
@@ -22,8 +24,11 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.tai_am_thien_di.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 4, gender: male}
@@ -59,6 +64,39 @@ tests:
     hoi: ['hoa_loc:H@liem_trinh']
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1945-11-05', hour: 7, gender: male}
+  menh: thin
+  at: tuat
+  than: ngo
+  stars:
+    dan: ['da_la:H']
+    thin: ['kinh_duong:D', 'dia_khong:H']
+    ngo: ['dia_kiep:H']
+    tuat: ['thien_luong:M', 'hoa_loc:V@thien_co', 'hoa_quyen:V@thien_luong']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
+- expect: true
+  real_chart: {dob: '1945-02-24', hour: 0, gender: female}
+  menh: dan
+  at: than
+  than: dan
+  stars:
+    ty: ['hoa_loc:M@thien_co']
+    dan: ['da_la:H']
+    thin: ['kinh_duong:D']
+    than: ['thien_luong:V', 'hoa_quyen:H@thien_luong']
+  effects: []
+  note: Thiên Lương sáng ở Thiên Di
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 3, gender: male}
+  menh: hoi
+  at: ti
+  than: ti
+  stars:
+    suu: ['da_la:D', 'hoa_loc:D@liem_trinh']
+    ti: ['vu_khuc:B', 'hoa_tinh:D', 'hoa_quyen:B@pha_quan', 'hoa_khoa:D@vu_khuc']
+  note: 'biên: Vũ Khúc bình hòa dù đủ Khoa Quyền Lộc'
 - expect: false
   real_chart: {dob: '1946-04-10', hour: 5, gender: male}
   menh: hoi

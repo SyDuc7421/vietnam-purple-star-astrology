@@ -15,7 +15,7 @@ sources:
 - Tiền bạc: cơ hội đến qua quan hệ và uy tín nhiều hơn là qua mạo hiểm.
 - Thời vận: khó khăn thường có người gỡ giúp, nên ít khi bế tắc lâu.
 
-**Khi nào mạnh, yếu:** Mạnh khi tam phương có Hóa Khoa hoặc Hóa Quyền. Yếu khi Thiên Di có Đà La hoặc Hóa Kỵ.
+**Khi nào mạnh, yếu:** Mạnh khi tam phương có Hóa Khoa, Hóa Quyền, hoặc đủ Tả Phù và Hữu Bật. Yếu khi Thiên Di có Đà La hoặc Hóa Kỵ, hoặc nhiều sát tinh vây quanh.
 
 **Đọc cùng các cách khác:** Khác với Khôi Việt Giáp Mệnh, nơi quý nhân đứng hai bên. Ở đây một sao là chính mình nên bạn cũng thường là quý nhân của người khác.
 

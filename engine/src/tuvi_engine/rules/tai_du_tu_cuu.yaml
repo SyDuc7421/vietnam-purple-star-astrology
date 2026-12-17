@@ -3,9 +3,10 @@ name_key: pattern.tai_du_tu_cuu
 definition: >-
   Vũ Khúc (tài tinh) và Liêm Trinh (tù tinh) chia nhau đóng Mệnh và Thân (tr.143, nhóm bần tiện cách; bản dịch ghi
   'cũng ở thân hay mệnh', đọc là một sao ở Mệnh, một sao ở Thân). Hai sao luôn tam hợp, không bao giờ đồng cung, nên
-  cách chỉ có khi Thân cư Tài Bạch hoặc Quan Lộc. gap_loc theo tr.26 (Vũ Khúc cần Lộc Tồn); gap_sat theo tr.27, 29 (Vũ
-  Khúc, Liêm Trinh gặp sát). tr.27 cũng cho Vũ, Liêm, Tham, Sát là người kinh doanh, nên KB nói cả hai mặt. Khớp 2.9%
-  lá quét.
+  cách chỉ có khi Thân cư Tài Bạch hoặc Quan Lộc. tr.29: Liêm Trinh gặp tài tinh ở hãm địa thì hao tổ nghiệp; tr.127:
+  Hỏa của Liêm Trinh khắc Kim của Vũ Khúc. gap_loc theo tr.26, 29 (Vũ Khúc, Liêm Trinh đều mừng gặp Lộc Tồn), tính cả
+  Hóa Lộc là diễn giải; gap_sat theo tr.27, 29 (Vũ Khúc, Liêm Trinh gặp sát), ngưỡng là diễn giải; liem_trinh_ham theo
+  tr.29. tr.27 cũng cho Vũ, Liêm, Tham, Sát là người kinh doanh, nên KB nói cả hai mặt. Khớp 2.9% lá quét.
 scope: menh
 when:
   any:
@@ -29,8 +30,14 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.tai_du_tu_cuu.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+- if: {brightness_in: {star: liem_trinh, levels: [H], where: trine}}
+  effect: lower
+  note_key: pattern.tai_du_tu_cuu.liem_trinh_ham
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-03-30', hour: 4, gender: male}
@@ -53,15 +60,36 @@ tests:
   effects: [raise]
   note: 'có ghi chú: gap_loc'
 - expect: true
-  real_chart: {dob: '1944-06-16', hour: 10, gender: male}
-  menh: mui
-  than: mao
+  real_chart: {dob: '1947-09-25', hour: 10, gender: male}
+  menh: hoi
+  than: mui
   stars:
-    suu: ['da_la:D', 'dia_khong:H']
-    mao: ['liem_trinh:H', 'kinh_duong:H', 'hoa_loc:M@liem_trinh']
-    mui: ['vu_khuc:M']
+    ti: ['da_la:H']
+    mui: ['liem_trinh:D', 'kinh_duong:D']
+    hoi: ['vu_khuc:B', 'hoa_tinh:H']
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1945-05-20', hour: 8, gender: male}
+  menh: dau
+  than: suu
+  stars:
+    suu: ['vu_khuc:M']
+    mao: ['loc_ton:M', 'dia_khong:H']
+    dau: ['liem_trinh:H']
+  effects: [lower]
+  note: 'có ghi chú: liem_trinh_ham'
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 8, gender: male}
+  menh: mui
+  than: hoi
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H', 'dia_khong:H']
+    mui: ['liem_trinh:D', 'dia_kiep:H', 'hoa_loc:B@liem_trinh']
+    hoi: ['vu_khuc:B']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-05-08', hour: 0, gender: female}
   menh: ti

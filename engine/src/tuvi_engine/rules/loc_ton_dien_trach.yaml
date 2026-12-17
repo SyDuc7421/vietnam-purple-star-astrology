@@ -1,21 +1,28 @@
 id: loc_ton_dien_trach
 name_key: pattern.loc_ton_dien_trach
 definition: >-
-  Lộc Tồn đóng Điền Trạch: của cải đầy nhà (tr.159 câu 103; tr.46), thừa hưởng nghiệp cũ (tr.89). gap_sat theo tr.89
-  (hội Tứ Sát thì hư hoại), chỉ xét Hỏa, Linh, Không, Kiếp đồng cung vì Kình Đà luôn giáp Lộc Tồn. gap_tuan_triet theo
-  phú nôm tr.89 (Tuần Triệt ở Điền Trạch, cơ nghiệp cha mẹ không truyền đến) và tr.157 câu 81. Theo cách an sao luôn
-  kèm kinh_duong_quan_loc. Khớp 8.3% lá quét.
+  Lộc Tồn đóng Điền Trạch: của cải đầy nhà (tr.159 câu 103; tr.46), thừa hưởng nghiệp cũ (tr.89). gap_sat theo tr.46
+  (Lộc Tồn hãm khi gặp Hỏa Tinh, Không Kiếp), tr.89 (hội Tứ Sát thì hư hoại), 'hội' đọc là đồng cung (diễn giải),
+  không có Kình Đà vì luôn giáp Lộc Tồn; Hỏa, Linh đi cùng Vũ Khúc hoặc Tham Lang thì không tính vì tr.89 cho là cực
+  tốt. gap_tuan_triet theo tr.46 (hãm khi gặp Không Vong), phú nôm tr.89 (Tuần Triệt ở Điền Trạch, cơ nghiệp cha mẹ
+  không truyền đến) và tr.157 câu 81. Theo cách an sao luôn kèm kinh_duong_quan_loc. Khớp 8.3% lá quét.
 scope: dien_trach
 when: {palace_has: loc_ton}
 modifiers:
-- if: {palace_has_any: [hoa_tinh, linh_tinh, dia_khong, dia_kiep]}
+- if:
+    any:
+    - {palace_has_any: [dia_khong, dia_kiep]}
+    - {all: [{palace_has_any: [hoa_tinh, linh_tinh]}, {not: {palace_has_any: [vu_khuc, tham_lang]}}]}
   effect: lower
   note_key: pattern.loc_ton_dien_trach.gap_sat
 - if: {void: any}
   effect: lower
   note_key: pattern.loc_ton_dien_trach.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 4, gender: male}
@@ -60,7 +67,8 @@ tests:
   at: than
   than: hoi
   stars:
-    dan: ['loc_ton:M', 'dia_khong:D']
+    ty: ['vu_khuc:V']
+    dan: ['tham_lang:D', 'loc_ton:M', 'dia_khong:D']
     than: ['dia_kiep:D']
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -71,7 +79,7 @@ tests:
   at: tuat
   than: dau
   stars:
-    dan: ['loc_ton:M']
+    dan: ['vu_khuc:V', 'loc_ton:M']
     thin: ['dia_khong:H']
     ngo: ['dia_kiep:H']
   tuan: [ngo, mui]

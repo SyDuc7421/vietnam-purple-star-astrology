@@ -2,9 +2,12 @@ id: nhat_le_trung_thien
 name_key: pattern.nhat_le_trung_thien
 definition: >-
   Thái Dương đơn thủ Mệnh ở Ngọ (Nhật Lệ Trung Thiên tr.158; Kim Sán Quang Huy tr.142). Ở Ngọ Thái Dương luôn đứng một
-  mình. Tuổi Canh, Tân, Đinh, Kỷ hợp cách (tr.26). thai_duong_hoa_ky chỉ xảy ra ở tuổi Giáp. gap_tuan_triet theo thông
-  lệ (mây che mặt trời), sách chỉ nói chung là bị che lấp (tr.25). Kình Dương đồng cung (tr.163 khen là tướng uy hùng)
-  không đưa vào modifier vì kinh_duong_thu_menh đã xét. Khớp 0.6% lá quét.
+  mình. Tuổi Canh, Tân, Đinh, Kỷ hợp cách (tr.26). thai_duong_hoa_ky chỉ xảy ra ở tuổi Giáp. tr.144 cho tuổi Giáp Đinh
+  Kỷ Quý hợp Mệnh Ngọ nói chung cho nhiều sao, nên theo tr.26 nói riêng Thái Dương. Hóa Quyền, Hóa Lộc tại Mệnh (tr.25
+  khen) luôn rơi vào tuổi hợp cách nên không tách. gap_tuan_triet theo thông lệ, sách không nói riêng. gap_sat theo
+  tr.25 (ác tinh như mây che), tr.26 (Tứ Sát vây thì đau mắt), ngưỡng chung. Kình Dương đồng cung sách có hai ý
+  (tr.163 khen uy hùng; tr.157 câu 81 cho Kình Dương không hợp Nhật Nguyệt, hay đau ốm), không đưa vào modifier riêng
+  vì kinh_duong_thu_menh đã xét. Khớp 0.6% lá quét.
 scope: menh
 when: {all: [{palace_has: thai_duong}, {branch_in: [ngo]}]}
 modifiers:
@@ -20,15 +23,25 @@ modifiers:
 - if: {transforms: {transformation: hoa_ky, star: thai_duong, where: palace}}
   effect: lower
   note_key: pattern.nhat_le_trung_thien.thai_duong_hoa_ky
-status: draft
-review: {by: null, at: null, notes: null}
+- if:
+    any:
+    - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}}
+    - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
+  effect: lower
+  note_key: pattern.nhat_le_trung_thien.gap_sat
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1956-09-26', hour: 3, gender: male}
   menh: ngo
   than: ty
   stars:
-    ngo: ['thai_duong:M']
+    dan: ['dia_kiep:D']
+    ngo: ['thai_duong:M', 'kinh_duong:H']
   tuan: [thin, ti]
   triet: [thin, ti]
   year_stem: binh
@@ -40,7 +53,7 @@ tests:
   than: ngo
   stars:
     ngo: ['thai_duong:M', huu_bat]
-    tuat: ['van_xuong:D', 'hoa_ky:D@cu_mon']
+    tuat: ['linh_tinh:H', 'van_xuong:D', 'hoa_ky:D@cu_mon']
   tuan: [thin, ti]
   triet: [dan, mao]
   year_stem: dinh
@@ -53,7 +66,7 @@ tests:
   stars:
     ty: [huu_bat]
     dan: [ta_phu]
-    ngo: ['thai_duong:M']
+    ngo: ['thai_duong:M', 'kinh_duong:H']
     tuat: ['van_khuc:D']
   tuan: [thin, ti]
   triet: [ty, suu]
@@ -61,36 +74,64 @@ tests:
   effects: [raise]
   note: 'có ghi chú: gap_cat'
 - expect: true
-  real_chart: {dob: '1945-03-29', hour: 9, gender: female}
+  real_chart: {dob: '1946-08-18', hour: 2, gender: female}
   menh: ngo
-  than: ty
+  than: tuat
   stars:
-    ty: [thien_khoi]
-    ngo: ['thai_duong:M']
+    ngo: ['thai_duong:M', 'kinh_duong:H', 'van_khuc:H']
+    tuat: [ta_phu]
   tuan: [ngo, mui]
-  triet: [ngo, mui]
-  year_stem: at
+  triet: [thin, ti]
+  year_stem: binh
   effects: [lower]
   note: 'có ghi chú: gap_tuan_triet'
 - expect: true
-  real_chart: {dob: '1974-06-18', hour: 11, gender: male}
+  real_chart: {dob: '1984-07-14', hour: 1, gender: female}
   menh: ngo
-  than: thin
+  than: than
   stars:
+    ty: ['dia_kiep:H']
     ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
-  tuan: [ty, suu]
+    tuat: ['dia_khong:H']
+  tuan: [tuat, hoi]
   triet: [than, dau]
   year_stem: giap
   effects: [lower]
   note: 'có ghi chú: thai_duong_hoa_ky'
+- expect: true
+  real_chart: {dob: '1958-04-08', hour: 9, gender: female}
+  menh: ngo
+  than: ty
+  stars:
+    ty: ['linh_tinh:H']
+    dan: ['dia_khong:D']
+    ngo: ['thai_duong:M', 'kinh_duong:H']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  year_stem: mau
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1945-05-07', hour: 10, gender: female}
+  menh: ngo
+  than: dan
+  stars:
+    ty: ['linh_tinh:H', 'van_xuong:H', thien_khoi]
+    dan: ['da_la:H', 'van_khuc:H']
+    ngo: ['thai_duong:M', ta_phu]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_cat, gap_tuan_triet'
 - expect: false
   real_chart: {dob: '1944-03-17', hour: 10, gender: female}
   menh: ti
   than: suu
   stars:
-    suu: [thien_khoi]
+    suu: ['da_la:D', 'dia_khong:H', thien_khoi]
     ti: ['thai_duong:M', ta_phu, 'hoa_ky:H@thai_duong']
-    dau: [huu_bat]
+    dau: ['dia_kiep:H', huu_bat]
   tuan: [ngo, mui]
   triet: [than, dau]
   year_stem: giap
@@ -100,7 +141,8 @@ tests:
   menh: ty
   than: tuat
   stars:
-    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+    thin: ['dia_kiep:H']
+    ngo: ['thai_duong:M', 'dia_khong:H', 'hoa_ky:H@thai_duong']
   tuan: [ngo, mui]
   triet: [than, dau]
   year_stem: giap

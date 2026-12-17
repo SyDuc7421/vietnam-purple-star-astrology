@@ -1,14 +1,16 @@
 id: liem_sat_dong_cung
 name_key: pattern.liem_sat_dong_cung
 definition: >-
-  Liêm Trinh, Thất Sát đồng cung thủ Mệnh, chỉ có ở Sửu, Mùi. Sách hai chiều: ở đất sáng thì là người tích được của
-  (tr.29; tr.152 câu 5: Hỏa chế Kim thành quyền); gặp Hóa Kỵ, sát tinh, hao tinh thì thành hạ cách (tr.39, 152, 159).
-  gap_loc theo thông lệ. Nhánh gặp Hóa Kỵ trùng combo liem_trinh_that_sat_hoa_ky.menh. Luôn kèm sat_pha_tham. Khớp
-  1.4% lá quét.
+  Liêm Trinh, Thất Sát đồng cung thủ Mệnh, chỉ có ở Sửu, Mùi. Sách hai chiều: khen là người tích được của khi ở miếu
+  vượng (tr.29; tr.152 câu 5, nhưng lời giảng lấy thế Liêm ở Mùi, Sát ở Ngọ); chê khi đồng độ, có chỗ không kèm điều
+  kiện (tr.39, nêu đích danh Sửu Mùi), có chỗ chỉ khi thêm Hóa Kỵ, sát tinh, hao tinh (tr.152, 159). Ở Sửu Mùi hai sao
+  đều đắc nên lấy vế khen làm gốc: diễn giải. Đại, Tiểu Hao không bao giờ ở Mệnh này (quét). gap_loc: tr.29 nói Lộc
+  Tồn, nhưng Lộc Tồn không bao giờ ở Sửu Mùi, nên chỉ xét Hóa Lộc (thông lệ, tuổi Giáp). Nhánh gặp Hóa Kỵ trùng combo
+  liem_trinh_that_sat_hoa_ky.menh. Luôn kèm sat_pha_tham. Khớp 1.4% lá quét.
 scope: menh
 when: {palace_has_all: [liem_trinh, that_sat]}
 modifiers:
-- if: {palace_has_any: [loc_ton, hoa_loc]}
+- if: {palace_has: hoa_loc}
   effect: raise
   note_key: pattern.liem_sat_dong_cung.gap_loc
 - if: {palace_has: hoa_ky}
@@ -17,15 +19,17 @@ modifiers:
 - if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
   effect: lower
   note_key: pattern.liem_sat_dong_cung.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1945-02-18', hour: 7, gender: male}
   menh: mui
   than: dau
   stars:
-    mao: ['loc_ton:M']
     mui: ['liem_trinh:D', 'that_sat:D']
   effects: []
   note: đủ điều kiện, không ghi chú
@@ -45,7 +49,6 @@ tests:
   than: mao
   stars:
     suu: ['liem_trinh:D', 'that_sat:D', 'hoa_ky:D@liem_trinh']
-    ti: ['loc_ton:D']
   effects: [lower]
   note: 'có ghi chú: gap_ky'
 - expect: true
@@ -57,6 +60,16 @@ tests:
     dau: ['dia_kiep:H']
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-02-07', hour: 7, gender: female}
+  menh: mui
+  than: dau
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H']
+    mui: ['liem_trinh:D', 'that_sat:D', 'hoa_tinh:H', 'hoa_loc:B@liem_trinh']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-02-07', hour: 9, gender: female}
   menh: ti

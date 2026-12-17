@@ -13,9 +13,9 @@ sources:
 - Sự nghiệp: làm tốt khi thấy việc có ý nghĩa hoặc thoải mái; bị ép thì dễ buông. Hợp nghề sáng tạo, chăm sóc, giáo dục, dịch vụ trải nghiệm.
 - Tiền bạc: chi cho ăn ở, đi chơi, sở thích trước khi nghĩ tới để dành.
 - Gia đạo: chịu ảnh hưởng rõ từ nếp nhà, ông bà, họ hàng; nửa sau đời hay quay về với gia đình, gốc gác.
-- Thời vận: nhiều việc đến tự nhiên khi mình thong thả; gắng quá lại hỏng.
+- Thời vận: thường làm được việc hơn khi giữ nhịp đều và đủ nghỉ; dồn ép quá lâu thì dễ chán và bỏ giữa chừng.
 
-**Khi nào mạnh, yếu:** Ấm hơn khi Phúc Đức có Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt hoặc Lộc Tồn. Khó yên khi Phúc Đức bị Tuần, Triệt hoặc nhiều sát tinh.
+**Khi nào mạnh, yếu:** Ấm hơn khi Phúc Đức có Thiên Khôi, Thiên Việt hoặc Lộc Tồn. Khó yên khi Phúc Đức bị Tuần, Triệt hoặc nhiều sát tinh.
 
 **Đọc cùng các cách khác:** Cách này phóng to cung Phúc Đức. Nếu có Không Kiếp ở Phúc Đức thì đọc kỹ cách đó vì ảnh hưởng thấy rõ hơn người khác.
 

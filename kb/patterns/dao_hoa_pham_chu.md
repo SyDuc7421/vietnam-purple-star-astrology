@@ -4,10 +4,11 @@ version: 1
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.150, tr.159; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.65, tr.150, tr.159; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 book_notes:
 - 'tr.159: nam nữ tà dâm, tính gian trá'
 - 'tr.150: mười người thì chín là tăng nhân'
+- 'tr.65: Tử Tham Mão Dậu là bề tôi bất trung; bị sát vây thì du thủ du thực'
 ---
 **Tính chất:** Tử Vi là sao chủ, tự trọng và muốn giữ phong thái; Tham Lang là sao của ham thích và giao tế. Hai sao ngồi chung ở Mệnh tạo nên người có sức hút mạnh và cũng nhiều ham muốn. Lời cổ khá nặng về chuyện tình ái; đọc theo ngày nay thì đây là người sống nhiều cảm xúc, duyên dáng và cần tự đặt giới hạn.
 
@@ -18,8 +19,8 @@ book_notes:
 - Tình duyên: nhiều người để ý, dễ lẫn giữa thân thiện và tình cảm. Bền khi hai bên nói rõ ranh giới với người thứ ba.
 - Sức khỏe: để ý giờ giấc, rượu bia và ăn uống khi giao tiếp nhiều.
 
-**Khi nào mạnh, yếu:** Vững hơn khi có Tả Phù hoặc Hữu Bật ở tam phương. Rẽ sang hướng khác khi Mệnh có Địa Không hoặc Địa Kiếp.
+**Khi nào mạnh, yếu:** Vững hơn khi có Tả Phù hoặc Hữu Bật ở tam phương. Kém vững khi Mệnh có Kình Dương. Rẽ sang hướng khác khi Mệnh có Địa Không hoặc Địa Kiếp.
 
-**Đọc cùng các cách khác:** Luôn đi cùng cách Sát Phá Tham. Nếu hiện thêm Phụ Bật Củng Chủ thì đó chính là phần Tả Hữu phò Tử Vi ở ghi chú bên dưới.
+**Đọc cùng các cách khác:** Luôn đi cùng cách Sát Phá Tham. Nếu hiện thêm Phụ Bật Củng Chủ thì đó chính là phần Tả Hữu phò Tử Vi ở ghi chú bên dưới. Nếu hiện Chúng Thủy Triều Đông, tiền vào nhanh và cũng dễ theo cuộc vui mà ra.
 
 **Cần lưu ý:** Nên chọn một hai điều thật sự đáng theo rồi dồn sức, vì sức hút trải ra nhiều chỗ thì mỏng. Với người bạn đời, sự rõ ràng đáng giá hơn lời ngọt.

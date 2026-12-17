@@ -4,7 +4,7 @@ definition: >-
   Thiên Phủ đóng Tật Ách: ít bệnh, gặp nạn dễ được cứu (tr.90; tr.155 câu 52). gap_sat theo tr.90 (gặp Kình Đà, Hỏa
   Linh, Không Kiếp thì phong thấp), đồng cung. gap_tuan_triet theo phú nôm tr.91 (Tuần Triệt ở Tật Ách thì qua khỏi),
   trừ khi có Liêm Trinh đồng cung vì tr.90 nói Liêm Phủ gặp Không Vong lại xấu. Sách dặn xem Mệnh trước rồi mới xét
-  Tật Ách (tr.90). Khớp 8.6% lá quét.
+  Tật Ách (tr.90). Gần với combo thien_phu_sat_tinh.tat_ach. Khớp 8.6% lá quét.
 scope: tat_ach
 when: {palace_has: thien_phu}
 modifiers:
@@ -14,8 +14,11 @@ modifiers:
 - if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
   effect: lower
   note_key: pattern.thien_phu_tat_ach.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 9, gender: male}
@@ -53,6 +56,32 @@ tests:
   triet: [than, dau]
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-03-30', hour: 5, gender: female}
+  menh: hoi
+  at: ngo
+  than: dau
+  stars:
+    dan: ['liem_trinh:V']
+    ngo: ['thien_phu:M', 'dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_tuan_triet, gap_sat'
+- expect: true
+  real_chart: {dob: '1951-06-23', hour: 9, gender: male}
+  menh: dau
+  at: thin
+  than: mao
+  stars:
+    ty: ['hoa_tinh:H']
+    thin: ['liem_trinh:B', 'thien_phu:V']
+    than: ['da_la:H', 'dia_kiep:D']
+    tuat: ['kinh_duong:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: 'ngoại lệ: Thiên Phủ cùng Liêm Trinh gặp Triệt, không tăng'
 - expect: false
   real_chart: {dob: '1944-02-07', hour: 6, gender: male}
   menh: than

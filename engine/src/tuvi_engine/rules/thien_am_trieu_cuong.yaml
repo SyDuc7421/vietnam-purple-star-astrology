@@ -3,9 +3,11 @@ name_key: pattern.thien_am_trieu_cuong
 definition: >-
   Thiên Cơ (thiện tinh), Thiên Lương (ấm tinh) đồng cung thủ Mệnh, chỉ có ở Thìn, Tuất (tr.158 câu 88; tr.24; tr.144).
   Sách tự trái nhau: tr.70, 113, 146 cho Cơ Lương Thìn Tuất không phải chỗ tốt, nhất là nữ mệnh. Theo số đông câu khen
-  và thông lệ: giữ là cách tốt, KB nêu cả hai. gap_xuong_khuc theo tr.160 câu 112. gap_sat theo tr.23 (gặp Tứ Sát thì
-  kém). Vế gặp Thiên Hình, Hóa Kỵ đã có ở combo thien_co_luong_hinh_ky.menh. Luôn kèm co_nguyet_dong_luong. Khớp 1.5%
-  lá quét.
+  và thông lệ: giữ là cách tốt, KB nêu cả hai. Sách khen khi có thêm cát tinh (tr.24, 158); rule không đòi,
+  gap_xuong_khuc chỉ phủ một phần. tr.144 chỉ khen Mệnh Thìn, Tuất dựa vào tr.24. gap_xuong_khuc theo tr.160 câu 112.
+  gap_sat theo tr.24 (nhiều ác sát đồng cung với Thiên Cơ thì kém). Cơ Lương gặp Không Vong thì hợp đường tu (tr.24,
+  nói thế Cơ thủ Lương chiếu) chưa mô hình hóa. Vế gặp Thiên Hình, Hóa Kỵ đã có ở combo thien_co_luong_hinh_ky.menh.
+  Luôn kèm co_nguyet_dong_luong. Khớp 1.5% lá quét.
 scope: menh
 when: {palace_has_all: [thien_co, thien_luong]}
 modifiers:
@@ -18,8 +20,11 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.thien_am_trieu_cuong.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-04-25', hour: 7, gender: female}
@@ -50,6 +55,16 @@ tests:
     tuat: ['dia_kiep:H']
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1945-05-07', hour: 6, gender: female}
+  menh: tuat
+  than: tuat
+  stars:
+    dan: ['da_la:H']
+    thin: ['kinh_duong:D', 'linh_tinh:D', 'van_xuong:D']
+    tuat: ['thien_co:B', 'thien_luong:M', 'van_khuc:D']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_xuong_khuc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-02-20', hour: 1, gender: male}
   menh: suu

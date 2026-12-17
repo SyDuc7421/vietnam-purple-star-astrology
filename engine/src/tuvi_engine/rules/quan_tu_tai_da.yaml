@@ -3,20 +3,18 @@ name_key: pattern.quan_tu_tai_da
 definition: >-
   Mệnh có Tứ Sát (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh) mà chính tinh lại hãm (tr.143, nhóm bần tiện cách). 'Có Tứ
   Sát' đọc là có ít nhất một sao đồng cung, diễn giải: đủ bốn sao cùng Mệnh không xảy ra. Mệnh vô chính diệu không
-  tính. gap_cat theo nguyên tắc sao tốt nhiều thì gỡ (tr.158 câu 86, 87). gap_khong_kiep, gap_ky theo tr.149, 150.
-  Khớp 7.6% lá quét.
+  tính; Mệnh có thêm một chính tinh đang sáng cũng không tính (diễn giải). sat_dac_dia theo tr.160 câu 110 (hung tinh
+  đắc địa phát như sấm), tr.142. gap_cat theo nguyên tắc sao tốt nhiều thì gỡ (tr.158 câu 86, 87). gap_khong_kiep,
+  gap_ky theo tr.149, 150 (Hóa Kỵ hãm địa; Hóa Kỵ miếu, vượng thì không tính, tr.49). Khớp 7.1% lá quét.
 scope: menh
 when:
   all:
   - {palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh]}
   - any:
-    - {brightness_in: {star: tu_vi, levels: [H], where: palace}}
     - {brightness_in: {star: thien_co, levels: [H], where: palace}}
     - {brightness_in: {star: thai_duong, levels: [H], where: palace}}
-    - {brightness_in: {star: vu_khuc, levels: [H], where: palace}}
     - {brightness_in: {star: thien_dong, levels: [H], where: palace}}
     - {brightness_in: {star: liem_trinh, levels: [H], where: palace}}
-    - {brightness_in: {star: thien_phu, levels: [H], where: palace}}
     - {brightness_in: {star: thai_am, levels: [H], where: palace}}
     - {brightness_in: {star: tham_lang, levels: [H], where: palace}}
     - {brightness_in: {star: cu_mon, levels: [H], where: palace}}
@@ -24,19 +22,48 @@ when:
     - {brightness_in: {star: thien_luong, levels: [H], where: palace}}
     - {brightness_in: {star: that_sat, levels: [H], where: palace}}
     - {brightness_in: {star: pha_quan, levels: [H], where: palace}}
+  - {not: {any: [{brightness_in: {star: tu_vi, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_co, levels: [M, V, D], where: palace}}, {brightness_in: {star: thai_duong, levels: [M, V, D], where: palace}}, {brightness_in: {star: vu_khuc, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_dong, levels: [M, V, D], where: palace}}, {brightness_in: {star: liem_trinh, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_phu, levels: [M, V, D], where: palace}}, {brightness_in: {star: thai_am, levels: [M, V, D], where: palace}}, {brightness_in: {star: tham_lang, levels: [M, V, D], where: palace}}, {brightness_in: {star: cu_mon, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_tuong, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_luong, levels: [M, V, D], where: palace}}, {brightness_in: {star: that_sat, levels: [M, V, D], where: palace}}, {brightness_in: {star: pha_quan, levels: [M, V, D], where: palace}}]}}
 modifiers:
 - if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
   effect: raise
   note_key: pattern.quan_tu_tai_da.gap_cat
+- if:
+    {not: {any: [{brightness_in: {star: kinh_duong, levels: [B, H], where: palace}}, {brightness_in: {star: da_la, levels: [B, H], where: palace}}, {brightness_in: {star: hoa_tinh, levels: [B, H], where: palace}}, {brightness_in: {star: linh_tinh, levels: [B, H], where: palace}}]}}
+  effect: raise
+  note_key: pattern.quan_tu_tai_da.sat_dac_dia
 - if: {palace_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.quan_tu_tai_da.gap_khong_kiep
-- if: {palace_has: hoa_ky}
+- if: {brightness_in: {star: hoa_ky, levels: [D, B, H], where: palace}}
   effect: lower
   note_key: pattern.quan_tu_tai_da.gap_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 0, gender: male}
+  menh: mao
+  than: mao
+  stars:
+    mao: ['thien_tuong:H', 'kinh_duong:H']
+    mui: [thien_viet]
+    dau: ['liem_trinh:H', 'pha_quan:H', huu_bat]
+    hoi: ['thien_phu:D', 'dia_kiep:D', 'dia_khong:D']
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-02-20', hour: 11, gender: male}
+  menh: mao
+  than: suu
+  stars:
+    mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H', 'van_khuc:H']
+    mui: ['liem_trinh:D', 'that_sat:D', thien_viet]
+    hoi: ['vu_khuc:B', 'pha_quan:H', 'linh_tinh:H', 'van_xuong:D']
+  effects: [raise]
+  note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 0, gender: female}
   menh: dan
@@ -45,19 +72,8 @@ tests:
     dan: ['thien_co:H', 'thai_am:H', 'hoa_tinh:M']
     ngo: ['thien_luong:M']
     tuat: ['thien_dong:H', 'linh_tinh:H', huu_bat, 'van_xuong:D']
-  effects: []
-  note: đủ điều kiện, không ghi chú
-- expect: true
-  real_chart: {dob: '1944-01-25', hour: 4, gender: female}
-  menh: tuat
-  than: ngo
-  stars:
-    dan: ['linh_tinh:D']
-    thin: ['thien_dong:H', ta_phu]
-    ngo: ['thai_duong:M', 'van_xuong:H', 'hoa_ky:H@thai_duong']
-    tuat: ['cu_mon:H', 'hoa_tinh:M', huu_bat]
   effects: [raise]
-  note: 'có ghi chú: gap_cat'
+  note: 'có ghi chú: sat_dac_dia'
 - expect: true
   real_chart: {dob: '1944-07-25', hour: 4, gender: female}
   menh: mao
@@ -70,14 +86,27 @@ tests:
   effects: [lower]
   note: 'có ghi chú: gap_khong_kiep'
 - expect: true
-  real_chart: {dob: '1944-01-25', hour: 6, gender: female}
-  menh: than
-  than: than
+  real_chart: {dob: '1949-05-28', hour: 1, gender: male}
+  menh: ti
+  than: mui
   stars:
-    thin: ['linh_tinh:D', ta_phu, 'van_xuong:D']
-    than: ['thai_duong:H', 'cu_mon:M', 'hoa_tinh:H', 'hoa_ky:V@thai_duong']
+    suu: ['thai_duong:D', 'thai_am:V']
+    ti: ['thien_luong:H', 'da_la:H', 'van_khuc:D', 'hoa_ky:H@van_khuc']
+    dau: ['van_xuong:H']
+    hoi: ['thien_dong:M', 'linh_tinh:H']
   effects: [lower]
   note: 'có ghi chú: gap_ky'
+- expect: true
+  real_chart: {dob: '1945-03-16', hour: 11, gender: male}
+  menh: thin
+  than: dan
+  stars:
+    ty: ['thien_co:M', 'dia_khong:H', thien_khoi]
+    thin: ['thai_am:H', 'kinh_duong:D', 'hoa_tinh:D', 'hoa_ky:D@thai_am']
+    than: ['thien_dong:M', 'thien_luong:V', thien_viet]
+    tuat: ['thai_duong:H', 'dia_kiep:H']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: sat_dac_dia, gap_ky'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 1, gender: male}
   menh: suu

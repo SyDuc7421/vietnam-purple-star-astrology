@@ -3,19 +3,27 @@ name_key: pattern.khoa_minh_loc_am
 definition: >-
   Hóa Khoa thủ Mệnh, Lộc Tồn hoặc Hóa Lộc ở cung lục hợp của Mệnh (tr.153 câu 26; ví dụ của sách: tuổi Giáp, Mệnh Hợi
   có Hóa Khoa, Lộc Tồn ở Dần, Dần Hợi lục hợp). Sách nêu Lộc Tồn; nhận cả Hóa Lộc là diễn giải theo thông lệ 'minh lộc
-  ám lộc'. gap_sat theo tr.49, 153 câu 18 (Hóa Khoa rơi vào hung tinh). gap_tuan_triet theo thông lệ. Khớp 1.3% lá
-  quét.
+  ám lộc'. gap_sat theo tr.49, 153 câu 18 (Hóa Khoa bị Kình Đà, Không Kiếp thì khổ thi cử; sách không nêu Hỏa Linh).
+  Sách có chỗ ngược: tr.48 cho Hóa Khoa gặp Quyền Lộc thì gặp ác sát vẫn xuất chúng, vì thế tam_hoa_lien_chau không có
+  modifier này; ở đây giữ vì cách không đòi Quyền Lộc hội. loc_gap_tuan_triet theo tr.157 câu 81 (Lộc Tồn gặp Tuần
+  Triệt). gap_tuan_triet theo thông lệ. Khớp 1.3% lá quét.
 scope: menh
 when: {all: [{palace_has: hoa_khoa}, {six_harmony: {palace_has_any: [loc_ton, hoa_loc]}}]}
 modifiers:
-- if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
+- if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.khoa_minh_loc_am.gap_sat
 - if: {void: any}
   effect: lower
   note_key: pattern.khoa_minh_loc_am.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+- if: {six_harmony: {all: [{palace_has: loc_ton}, {void: any}]}}
+  effect: lower
+  note_key: pattern.khoa_minh_loc_am.loc_gap_tuan_triet
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 3, gender: male}
@@ -24,8 +32,7 @@ tests:
   stars:
     dan: ['loc_ton:M', 'dia_kiep:D']
     mao: ['kinh_duong:H']
-    ti: ['hoa_tinh:D']
-    mui: ['linh_tinh:H', 'hoa_loc:B@liem_trinh']
+    mui: ['hoa_loc:B@liem_trinh']
     hoi: ['hoa_khoa:B@vu_khuc']
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -36,7 +43,7 @@ tests:
   menh: hoi
   than: hoi
   stars:
-    dan: ['loc_ton:M', 'hoa_tinh:M']
+    dan: ['loc_ton:M']
     mao: ['kinh_duong:H']
     mui: ['hoa_loc:B@liem_trinh']
     hoi: ['dia_kiep:D', 'dia_khong:D', 'hoa_khoa:B@vu_khuc']
@@ -45,26 +52,38 @@ tests:
   effects: [lower]
   note: 'có ghi chú: gap_sat'
 - expect: true
-  real_chart: {dob: '1945-12-14', hour: 5, gender: female}
+  real_chart: {dob: '1945-10-23', hour: 3, gender: female}
   menh: mui
-  than: ti
+  than: suu
   stars:
     mao: ['loc_ton:M']
-    ngo: ['dia_khong:H', 'hoa_loc:M@thien_co']
+    ngo: ['hoa_loc:M@thien_co']
     mui: ['hoa_khoa:V@tu_vi']
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
   note: 'có ghi chú: gap_tuan_triet'
+- expect: true
+  real_chart: {dob: '1946-09-26', hour: 2, gender: male}
+  menh: than
+  than: ty
+  stars:
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    than: ['hoa_khoa:D@van_xuong']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [lower]
+  note: 'có ghi chú: loc_gap_tuan_triet'
 - expect: false
   real_chart: {dob: '1945-03-29', hour: 6, gender: male}
   menh: dau
   than: dau
   stars:
     mao: ['loc_ton:M']
-    thin: ['kinh_duong:D', 'linh_tinh:D']
+    thin: ['kinh_duong:D']
     ti: ['dia_kiep:D', 'dia_khong:D']
-    dau: ['hoa_tinh:B', 'hoa_khoa:H@tu_vi']
+    dau: ['hoa_khoa:H@tu_vi']
   tuan: [ngo, mui]
   triet: [ngo, mui]
   note: 'biên: Lộc ở xung chiếu, không phải cung lục hợp'
@@ -75,8 +94,7 @@ tests:
   stars:
     dan: ['loc_ton:M', 'dia_kiep:D']
     mao: ['kinh_duong:H']
-    ti: ['hoa_tinh:D', 'hoa_khoa:D@vu_khuc']
-    mui: ['linh_tinh:H']
+    ti: ['hoa_khoa:D@vu_khuc']
   tuan: [ngo, mui]
   triet: [than, dau]
   note: có Lộc ở cung lục hợp nhưng Mệnh không có Hóa Khoa

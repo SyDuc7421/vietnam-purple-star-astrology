@@ -3,12 +3,15 @@ name_key: pattern.phiem_thuy_dao_hoa
 definition: >-
   Tham Lang thủ Mệnh ở Hợi, Tý (tr.158 câu 94; tr.33). Sách tr.33 đòi gặp Kình, Đà mới thành cách, tr.158 chỉ cần vị
   trí; rule theo tr.158, Kình Đà Kỵ là modifier giảm. Ở Hợi luôn đồng cung Liêm Trinh, hãm. gap_cat: nhiều cát tinh
-  thì phong nhã (tr.33). gap_tuan_triet: Tham Lang gặp Không Vong lại đoan chính (tr.32; tr.164 câu 35). Kình Dương
-  chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm sat_pha_tham. Khớp 1.6% lá quét.
+  thì phong nhã (tr.33), đọc là từ ba trong Tả Hữu, Khôi Việt; không tính Xương Khúc vì Tham Lang tụ Xương Khúc thì
+  nhiều hư ít thực (tr.32, tr.156). gap_tuan_triet: Tham Lang gặp Không Vong lại đoan chính (tr.32; tr.164 câu 35 nói
+  Tý, Ngọ; tr.130 nhắc thuyết Liêm Tham Tỵ Hợi gặp Tuần Triệt với giọng dè dặt); ngược chiều
+  sat_pha_tham.gap_tuan_triet (tr.57), giữ cả hai, KB giải thích. Kình Dương chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm
+  sat_pha_tham. Khớp 1.6% lá quét.
 scope: menh
 when: {all: [{palace_has: tham_lang}, {branch_in: [hoi, ty]}]}
 modifiers:
-- if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
+- if: {count_at_least: {stars: [ta_phu, huu_bat, thien_khoi, thien_viet], min: 3, where: trine}}
   effect: raise
   note_key: pattern.phiem_thuy_dao_hoa.gap_cat
 - if: {void: any}
@@ -17,8 +20,11 @@ modifiers:
 - if: {palace_has_any: [kinh_duong, da_la, hoa_ky]}
   effect: lower
   note_key: pattern.phiem_thuy_dao_hoa.gap_kinh_da_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 3, gender: female}
@@ -31,15 +37,16 @@ tests:
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
-  real_chart: {dob: '1944-07-12', hour: 7, gender: female}
+  real_chart: {dob: '1947-10-08', hour: 10, gender: female}
   menh: hoi
-  than: suu
+  than: mui
   stars:
-    mao: ['kinh_duong:H', 'van_xuong:H']
-    mui: [thien_viet]
-    hoi: ['tham_lang:H', 'van_khuc:D']
+    mao: [huu_bat]
+    ti: ['da_la:H']
+    mui: ['kinh_duong:D']
+    hoi: ['tham_lang:H', ta_phu, thien_khoi]
   tuan: [ngo, mui]
-  triet: [than, dau]
+  triet: [dan, mao]
   effects: [raise]
   note: 'có ghi chú: gap_cat'
 - expect: true
@@ -48,7 +55,7 @@ tests:
   than: ty
   stars:
     ty: ['tham_lang:V', huu_bat]
-    thin: ['da_la:D', 'van_khuc:D']
+    thin: ['da_la:D']
     ngo: ['kinh_duong:H']
   tuan: [ngo, mui]
   triet: [ty, suu]
@@ -59,19 +66,39 @@ tests:
   menh: hoi
   than: suu
   stars:
-    ti: ['van_khuc:D']
     hoi: ['tham_lang:H', thien_khoi, 'hoa_ky:M@liem_trinh']
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
   note: 'có ghi chú: gap_kinh_da_ky'
+- expect: true
+  real_chart: {dob: '1946-09-13', hour: 10, gender: female}
+  menh: hoi
+  than: mui
+  stars:
+    mao: [huu_bat]
+    hoi: ['tham_lang:H', ta_phu, thien_khoi, 'hoa_ky:M@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_cat, gap_kinh_da_ky'
+- expect: true
+  real_chart: {dob: '1953-08-22', hour: 9, gender: female}
+  menh: hoi
+  than: ti
+  stars:
+    mao: [thien_khoi]
+    ti: [thien_viet]
+    hoi: ['tham_lang:H', 'da_la:H', 'hoa_ky:M@tham_lang']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [lower]
+  note: Tham Lang ở Hợi cùng Đà La
 - expect: false
   real_chart: {dob: '1944-03-30', hour: 10, gender: male}
   menh: ngo
   than: dan
   stars:
-    ty: ['van_xuong:H']
-    dan: ['van_khuc:H']
     ngo: ['tham_lang:V', ta_phu]
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -81,8 +108,7 @@ tests:
   menh: ngo
   than: tuat
   stars:
-    ty: ['tham_lang:V', 'van_khuc:H']
-    dan: ['van_xuong:H']
+    ty: ['tham_lang:V']
     tuat: [huu_bat]
   tuan: [ngo, mui]
   triet: [than, dau]

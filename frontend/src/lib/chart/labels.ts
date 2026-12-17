@@ -79,10 +79,12 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   dac_tam_khong: "đắc Tam Không", tam_khong_thu_menh: "ba Không cùng ở Mệnh", giap_ham: "hai sao giáp đều hãm",
   nhat_nguyet_quyen_loc: "Nhật/Nguyệt hóa Quyền/Lộc", nhat_nguyet_hoa_ky: "Nhật/Nguyệt hóa Kỵ", don_thu_gap_sat_ky: "một sao, gặp sát/Kỵ",
   nam_mieu_vuong: "nam mệnh, sao miếu vượng", ham_thieu_cat: "hãm, ít cát tinh", nu_mieu_vuong_gap_cat: "nữ mệnh, sao sáng gặp cát tinh",
-  nam_mieu_vuong_gap_cat: "nam mệnh, sao sáng gặp cát tinh", ham_gap_sat: "hãm, gặp sát tinh", thai_duong_hoa_ky: "Thái Dương hóa Kỵ",
+  nam_mieu_vuong_gap_cat: "nam mệnh, sao sáng gặp cát tinh", ham_gap_sat: "hãm, gặp sát tinh", thai_duong_hoa_ky: "Thái Dương hóa Kỵ", thai_am_hoa_ky: "Thái Âm hóa Kỵ",
   mieu_vuong: "Tham Lang miếu vượng", gap_sat_ky: "gặp sát tinh/Hóa Kỵ", da_ky_thien_di: "Đà La/Hóa Kỵ ở Thiên Di", gap_kinh_da_ky: "gặp Kình Đà/Hóa Kỵ",
   gap_co_cu: "gặp Thiên Cơ/Cự Môn", gap_vu_khuc: "gặp Vũ Khúc", gap_tu_sat_dong: "Tứ Sát đồng cung", dan_than: "ở Dần, Thân",
   nhat_nguyet_sang: "sao miếu vượng", nhat_nguyet_ham: "sao hãm", du_doi: "đủ Tả Hữu",
+  ti_hoi: "ở Tỵ, Hợi", liem_trinh_ham: "Liêm Trinh hãm", gap_tham_liem: "gặp Tham Lang/Liêm Trinh", loc_gap_tuan_triet: "Lộc gặp Tuần/Triệt",
+  don_thu: "Tử Vi đơn thủ", dong_pha_quan: "Phá Quân đồng cung",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

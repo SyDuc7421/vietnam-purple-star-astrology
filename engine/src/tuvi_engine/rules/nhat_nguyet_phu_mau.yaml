@@ -2,9 +2,10 @@ id: nhat_nguyet_phu_mau
 name_key: pattern.nhat_nguyet_phu_mau
 definition: >-
   Thái Dương hoặc Thái Âm đóng Phụ Mẫu. Sách dặn xem Phụ Mẫu phải chú ý hai sao này: Thái Dương là cha, Thái Âm là mẹ,
-  hãm thì bất lợi cho người tương ứng (tr.86). nhat_nguyet_sang lấy miếu, vượng; nhat_nguyet_ham lấy hãm. gap_sat theo
-  tr.86, đồng cung. gap_tuan_triet theo phú nôm tr.87, trùng combo chung_nhat_nguyet_tuan_triet.phu_mau. Vế giờ sinh
-  ngày/đêm khi cả hai cùng hãm chưa mô hình hóa. Khớp 15.0% lá quét.
+  hãm thì bất lợi cho người tương ứng (tr.86). nhat_nguyet_sang lấy miếu, vượng (sách nói cho Thái Âm, áp cho Thái
+  Dương là suy từ vế hãm); nhat_nguyet_ham lấy hãm. gap_sat theo tr.86, đồng cung. gap_tuan_triet theo phú nôm tr.87,
+  trùng combo chung_nhat_nguyet_tuan_triet.phu_mau. gap_cu_mon theo tr.86 (Thái Dương cùng Cự Môn thì bất hòa, xa cách
+  sớm). Vế giờ sinh ngày/đêm khi cả hai cùng hãm không đưa vào vì là lời về cha mẹ mất. Khớp 15.0% lá quét.
 scope: phu_mau
 when: {palace_has_any: [thai_duong, thai_am]}
 modifiers:
@@ -26,8 +27,14 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.nhat_nguyet_phu_mau.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+- if: {palace_has: cu_mon}
+  effect: lower
+  note_key: pattern.nhat_nguyet_phu_mau.gap_cu_mon
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1956-05-06', hour: 10, gender: male}
@@ -61,6 +68,7 @@ tests:
   than: ti
   stars:
     ty: ['thai_duong:H']
+    thin: ['cu_mon:H']
     than: ['dia_khong:D']
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -90,6 +98,30 @@ tests:
   triet: [ngo, mui]
   effects: [lower]
   note: 'có ghi chú: gap_tuan_triet'
+- expect: true
+  real_chart: {dob: '1944-06-29', hour: 5, gender: male}
+  menh: suu
+  at: dan
+  than: hoi
+  stars:
+    dan: ['thai_duong:V', 'cu_mon:V']
+    ngo: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'có ghi chú: nhat_nguyet_sang, gap_cu_mon'
+- expect: true
+  real_chart: {dob: '1944-03-30', hour: 4, gender: male}
+  menh: ty
+  at: suu
+  than: than
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V', 'da_la:D']
+    mui: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: nhat_nguyet_sang, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
   menh: hoi

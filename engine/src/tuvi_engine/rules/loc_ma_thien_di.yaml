@@ -1,25 +1,36 @@
 id: loc_ma_thien_di
 name_key: pattern.loc_ma_thien_di
 definition: >-
-  Thiên Mã đồng cung Lộc Tồn hoặc Hóa Lộc ở Thiên Di (tr.153 câu 15; tr.78 Lộc Tồn ở Thiên Di). gap_vu_khuc theo
-  tr.26–27 (Vũ Khúc gặp Lộc Mã phát tài nơi xa), trùng combo vu_khuc_loc_ma.thien_di. gap_hoa_linh theo tr.155 câu 53
-  (Hỏa Tinh gặp Thiên Mã thì không nên đi xa; thêm Linh Tinh là diễn giải; tr.162 lại khen Mã gặp Linh Hỏa ở cung miếu
-  về võ nghiệp). gap_tuan_triet theo tr.143, 157. Chồng cách: luôn kèm loc_ma_giao_tri (xét cả tam phương Mệnh), KB
-  ghi một dữ kiện. Khớp 1.4% lá quét.
+  Thiên Mã đồng cung Lộc Tồn hoặc Hóa Lộc ở Thiên Di (tr.153 câu 15; tr.78 Lộc Tồn ở Thiên Di). Sách chỉ nói Lộc Tồn,
+  tính cả Hóa Lộc là diễn giải. gap_vu_khuc theo tr.26–27 (Vũ Khúc gặp Lộc Mã phát tài nơi xa), trùng combo
+  vu_khuc_loc_ma.thien_di. gap_hoa_linh chỉ tính Hỏa Tinh, Linh Tinh bình hoặc hãm: tr.155 câu 53 khuyên Mã gặp Hỏa
+  Tinh không nên đi xa, còn tr.162 khen Mã gặp Linh Hỏa ở cung miếu về võ nghiệp, tr.47 gọi là ngựa trận (thêm Linh
+  Tinh và chia theo đắc tính là diễn giải). gap_khong_kiep theo tr.78 (Lộc Tồn ở Thiên Di gặp Không Kiếp thường thua
+  thiệt), tr.102. Đà La cùng cung đã có loc_ma_giao_tri.gap_da_la nên không tách. gap_tuan_triet theo tr.143, 157.
+  Chồng cách: luôn kèm loc_ma_giao_tri (xét cả tam phương Mệnh), KB ghi một dữ kiện. Khớp 1.4% lá quét.
 scope: thien_di
 when: {all: [{palace_has: thien_ma}, {palace_has_any: [loc_ton, hoa_loc]}]}
 modifiers:
 - if: {palace_has: vu_khuc}
   effect: raise
   note_key: pattern.loc_ma_thien_di.gap_vu_khuc
-- if: {palace_has_any: [hoa_tinh, linh_tinh]}
+- if:
+    any:
+    - {brightness_in: {star: hoa_tinh, levels: [B, H], where: palace}}
+    - {brightness_in: {star: linh_tinh, levels: [B, H], where: palace}}
   effect: lower
   note_key: pattern.loc_ma_thien_di.gap_hoa_linh
+- if: {palace_has_any: [dia_khong, dia_kiep]}
+  effect: lower
+  note_key: pattern.loc_ma_thien_di.gap_khong_kiep
 - if: {void: any}
   effect: lower
   note_key: pattern.loc_ma_thien_di.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 6, gender: female}
@@ -40,24 +51,36 @@ tests:
   than: tuat
   stars:
     dan: ['vu_khuc:V', 'loc_ton:M', 'thien_ma:D']
+    ngo: ['dia_kiep:H']
     tuat: ['hoa_loc:V@liem_trinh']
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
   note: 'có ghi chú: gap_vu_khuc'
 - expect: true
-  real_chart: {dob: '1944-03-30', hour: 8, gender: male}
-  menh: than
-  at: dan
+  real_chart: {dob: '1950-07-31', hour: 5, gender: female}
+  menh: dan
+  at: than
   than: ty
   stars:
-    dan: ['loc_ton:M', 'linh_tinh:D', 'thien_ma:D']
-    ngo: ['hoa_loc:M@liem_trinh']
-    tuat: ['vu_khuc:M', 'hoa_tinh:M']
+    thin: ['dia_kiep:H']
+    than: ['loc_ton:B', 'hoa_tinh:H', 'linh_tinh:H', 'thien_ma:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'có ghi chú: gap_hoa_linh'
+- expect: true
+  real_chart: {dob: '1944-04-25', hour: 9, gender: female}
+  menh: than
+  at: dan
+  than: dan
+  stars:
+    dan: ['loc_ton:M', 'dia_khong:D', 'thien_ma:D']
+    than: ['dia_kiep:D']
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
-  note: 'có ghi chú: gap_hoa_linh'
+  note: 'có ghi chú: gap_khong_kiep'
 - expect: true
   real_chart: {dob: '1951-10-03', hour: 11, gender: male}
   menh: hoi
@@ -70,6 +93,19 @@ tests:
   triet: [thin, ti]
   effects: [lower]
   note: 'có ghi chú: gap_tuan_triet'
+- expect: true
+  real_chart: {dob: '1944-05-21', hour: 9, gender: female}
+  menh: than
+  at: dan
+  than: dan
+  stars:
+    dan: ['vu_khuc:V', 'loc_ton:M', 'dia_khong:D', 'thien_ma:D']
+    than: ['dia_kiep:D']
+    tuat: ['hoa_loc:V@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_vu_khuc, gap_khong_kiep'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: female}
   menh: dan
@@ -91,4 +127,4 @@ tests:
     hoi: ['thien_ma:H']
   tuan: [ngo, mui]
   triet: [ngo, mui]
-  note: có Thiên Mã, thiếu Lộc
+  note: có Thiên Mã, Lộc không đồng cung

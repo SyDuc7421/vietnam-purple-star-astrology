@@ -4,7 +4,7 @@ version: 1
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.23–24, tr.70, tr.113, tr.144, tr.158, tr.160; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.24, tr.70, tr.113, tr.144, tr.158, tr.160; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 book_notes:
 - 'tr.70: nữ mệnh cô độc khắc tử hình phu'
 - 'tr.113: nữ mệnh hình phu khắc tử'
@@ -15,10 +15,10 @@ book_notes:
 - Con người: điềm tĩnh, phân tích giỏi, thích giảng giải; có phần già trước tuổi.
 - Sự nghiệp: hợp vai trò cố vấn, hoạch định, giáo dục, y tế, luật, nghiên cứu, nhân sự, công tác xã hội. Giỏi đứng sau bày cách hơn là lao lên trước.
 - Tiền bạc: đủ dùng và bền; tiền đến từ chuyên môn. Ít hợp cuộc chơi mạo hiểm.
-- Tình duyên: hay chọn người cần được chăm, hoặc người chênh tuổi. Dễ thành người khuyên bảo hơn là người yêu.
+- Tình duyên: cung Phu Thê luôn có Thái Dương, Cự Môn nên người bạn đời thường thẳng tính, có chính kiến; nên nghe nhiều hơn khuyên.
 - Gia đạo: thường là chỗ dựa cho cha mẹ, anh em.
 
-**Khi nào mạnh, yếu:** Sáng hơn khi tam phương có Văn Xương hoặc Văn Khúc. Nặng lo nghĩ hơn khi gặp nhiều sát tinh.
+**Khi nào mạnh, yếu:** Sáng hơn khi tam phương có Văn Xương hoặc Văn Khúc. Nặng lo nghĩ hơn khi gặp nhiều sát tinh. Sách khen cách này khi có cát tinh trợ; thiếu thì vẫn giỏi tính nhưng ít người đỡ.
 
 **Đọc cùng các cách khác:** Luôn đi cùng Cơ Nguyệt Đồng Lương. Nếu hiện tổ hợp Cơ Lương gặp Thiên Hình, Hóa Kỵ thì đọc thêm ở đó.
 

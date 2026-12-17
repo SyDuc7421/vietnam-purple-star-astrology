@@ -15,8 +15,8 @@ sources:
 - Tiền bạc: lợi khi hợp tác; cũng tốn kém cho giao tế.
 - Cách cư xử: rộng rãi, biết nhớ ơn nên người ta muốn theo.
 
-**Khi nào mạnh, yếu:** Mạnh khi đủ cả Tả Phù và Hữu Bật hội về Nô Bộc. Cần chọn lọc khi có sát tinh cùng cung.
+**Khi nào mạnh, yếu:** Mạnh khi đủ cả Tả Phù và Hữu Bật ở Nô Bộc hoặc hai cung tam hợp. Cần chọn lọc khi có sát tinh cùng cung.
 
-**Đọc cùng các cách khác:** Sao chủ ở Nô Bộc cho biết kiểu người quanh mình; cách này nói về số lượng và sự sẵn lòng giúp.
+**Đọc cùng các cách khác:** Sao chủ ở Nô Bộc cho biết kiểu người quanh mình. Nếu là Cự Môn, Thất Sát hoặc Phá Quân hãm thì người giúp vẫn đông nhưng dễ có oán trách, lấn lướt: nên chọn ít người để giao việc quan trọng. Tả Phù ở đây chỉ có ở người sinh giờ Mão, nên luôn đi cùng Thân cư Thiên Di: quan hệ bên ngoài là trục của đời, và bạn bè là người mở đường.
 
 **Cần lưu ý:** Nên phân rõ bạn và người làm, có thỏa thuận viết ra khi hùn hạp. Nhờ nhiều thì cũng nên đáp lại đều.

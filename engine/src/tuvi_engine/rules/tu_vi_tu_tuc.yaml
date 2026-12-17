@@ -2,8 +2,10 @@ id: tu_vi_tu_tuc
 name_key: pattern.tu_vi_tu_tuc
 definition: >-
   Tử Vi đóng Tử Tức. Sách: Tử Vi hội Vũ Khúc ở Tử Tức thì nhiều con quý (tr.157 câu 79); Vũ Khúc luôn ở tam phương của
-  Tử Vi theo cách an sao nên vế này luôn thỏa. gap_ta_huu: Tử Vi cần Tả Hữu (tr.21). gap_khong_kiep theo phú nôm
-  tr.92. gap_sat theo tr.21 và ngưỡng chung. Số con cụ thể không luận (tr.91 cho là không đúng được). Khớp 8.3% lá
+  Tử Vi theo cách an sao nên vế này luôn thỏa. gap_ta_huu, don_thu theo tr.20 (Tử Vi ở Tử Tức có Tả Hữu thì sinh con
+  quý, đứng một mình thì cô độc); 'đứng một mình' đọc là không có chính tinh khác (chỉ ở Tý, Ngọ) và tam phương không
+  có Tả, Hữu: cách đọc hẹp, diễn giải. gap_khong_kiep theo phú nôm tr.92. gap_sat theo ý chung tr.21 về Tử Vi gặp sát,
+  áp cho Tử Tức là diễn giải; ngưỡng chung. Số con cụ thể không luận (tr.91 cho là không đúng được). Khớp 8.3% lá
   quét.
 scope: tu_tuc
 when: {palace_has: tu_vi}
@@ -20,16 +22,23 @@ modifiers:
 - if: {palace_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.tu_vi_tu_tuc.gap_khong_kiep
-status: draft
-review: {by: null, at: null, notes: null}
+- if: {all: [{star_at: {star: tu_vi, branch_in: [ty, ngo]}}, {not: {trine_has_any: [ta_phu, huu_bat]}}]}
+  effect: lower
+  note_key: pattern.tu_vi_tu_tuc.don_thu
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
-  real_chart: {dob: '1944-03-04', hour: 6, gender: male}
-  menh: dau
-  at: ngo
-  than: dau
+  real_chart: {dob: '1944-04-25', hour: 0, gender: male}
+  menh: ti
+  at: dan
+  than: ti
   stars:
-    ngo: ['tu_vi:M']
+    dan: ['tu_vi:M', 'hoa_tinh:M']
+    tuat: ['linh_tinh:H']
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
@@ -65,6 +74,26 @@ tests:
     mui: ['dia_khong:H']
   effects: [lower]
   note: 'có ghi chú: gap_khong_kiep'
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 6, gender: male}
+  menh: dau
+  at: ngo
+  than: dau
+  stars:
+    ngo: ['tu_vi:M']
+  effects: [lower]
+  note: 'có ghi chú: don_thu'
+- expect: true
+  real_chart: {dob: '1944-02-07', hour: 3, gender: female}
+  menh: hoi
+  at: than
+  than: ti
+  stars:
+    dan: ['dia_kiep:D']
+    thin: [ta_phu]
+    than: ['tu_vi:M', 'dia_khong:D']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_ta_huu, gap_khong_kiep'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 6, gender: female}
   menh: than

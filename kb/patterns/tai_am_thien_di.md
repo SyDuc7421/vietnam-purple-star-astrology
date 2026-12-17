@@ -4,7 +4,7 @@ version: 1
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.27, tr.151, tr.159; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.26–27, tr.38, tr.77–78, tr.151, tr.159; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 ---
 **Tính chất:** Vũ Khúc là sao tiền bạc, Thiên Lương là sao che chở. Một trong hai sao sáng ở Thiên Di và có Khoa, Quyền, Lộc hội về thì ra ngoài làm ăn gặp thời. Sách gọi là người buôn bán lớn (tr.159).
 
@@ -19,4 +19,4 @@ sources:
 
 **Đọc cùng các cách khác:** Nếu cùng lá có Lộc Mã ở Thiên Di, hai cách cùng chỉ một hướng là lợi từ bên ngoài. Cung Tài Bạch cho biết tiền làm ra có giữ được không.
 
-**Cần lưu ý:** Nên xây thương hiệu cá nhân và hợp đồng chuẩn ngay từ đầu. Lớn dần theo vốn thật thay vì theo đơn hàng hứa hẹn.
+**Cần lưu ý:** Nên xây thương hiệu cá nhân và hợp đồng chuẩn ngay từ đầu. Lớn dần theo vốn thật thay vì theo đơn hàng hứa hẹn. Nếu sao ở Thiên Di là Vũ Khúc, sách dặn đừng vội khi việc đang gấp (tr.77); nên để qua một ngày rồi mới chốt khoản lớn.

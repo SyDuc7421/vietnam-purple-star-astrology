@@ -3,12 +3,13 @@ name_key: pattern.than_cu_phuc_duc
 definition: >-
   Cung Thân an ở Phúc Đức, theo cách an sao chỉ khi sinh giờ Sửu hoặc Mùi. Sách: giàu nghèo đều ưa hưởng thụ, chờ may
   mắn (tr.64); Phúc Đức nói mức độ hưởng thụ trong đời (tr.63), là cường cung của nữ mệnh (tr.64). gap_cat theo tr.84
-  (Tả Phù, Hữu Bật, Lộc Tồn, Khôi Việt ở Phúc Đức hưởng phúc), đồng cung. gap_sat theo tr.83–84, ngưỡng chung.
-  gap_tuan_triet theo thông lệ. Khớp 16.7% lá quét.
+  (Lộc Tồn, Khôi Việt ở Phúc Đức hưởng phúc), đồng cung; Tả Phù, Hữu Bật không bao giờ ở Phúc Đức khi sinh hai giờ này
+  (quét) nên không liệt kê; Văn Xương, Văn Khúc sách đòi thêm cát tinh mới tốt (tr.43, 84) nên không tính. gap_sat
+  theo tr.83–84, ngưỡng chung. gap_tuan_triet theo thông lệ. Khớp 16.7% lá quét.
 scope: phuc_duc
 when: {is_body: true}
 modifiers:
-- if: {palace_has_any: [ta_phu, huu_bat, thien_khoi, thien_viet, loc_ton]}
+- if: {palace_has_any: [thien_khoi, thien_viet, loc_ton]}
   effect: raise
   note_key: pattern.than_cu_phuc_duc.gap_cat
 - if: {void: any}
@@ -20,8 +21,11 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.than_cu_phuc_duc.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 1, gender: female}
@@ -75,13 +79,25 @@ tests:
   triet: [than, dau]
   effects: [lower]
   note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-07-12', hour: 7, gender: female}
+  menh: hoi
+  at: suu
+  than: suu
+  stars:
+    suu: ['da_la:D', thien_khoi]
+    ti: ['linh_tinh:D']
+    mui: ['hoa_tinh:H', thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_cat, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 4, gender: female}
   menh: tuat
   at: ty
   than: ngo
-  stars:
-    thin: [ta_phu]
+  stars: {}
   tuan: [ngo, mui]
   triet: [than, dau]
   note: 'biên: Thân ở Tài Bạch, cung đối của Phúc Đức'
@@ -92,7 +108,6 @@ tests:
   than: thin
   stars:
     dan: ['loc_ton:M']
-    tuat: [huu_bat]
   tuan: [ngo, mui]
   triet: [than, dau]
   note: Thân cư Quan Lộc

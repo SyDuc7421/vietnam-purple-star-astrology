@@ -1,12 +1,14 @@
 id: am_duong_phan_boi
 name_key: pattern.am_duong_phan_boi
 definition: >-
-  Thái Dương và Thái Âm đều hãm, cùng ở Mệnh hoặc tam phương tứ chính Mệnh (sách: Nhật Nguyệt phản bối thì không nên
-  chiếu, tr.152 câu 9; Thái Dương phản bối, tr.108; Nguyệt Mão, Nhật Tuất, tr.49, 153). Tên cách theo thông lệ.
-  nhat_nguyet_quyen_loc, nhat_nguyet_hoa_ky cùng định nghĩa với nhat_nguyet_tinh_minh. Không thêm vế 'Tuần Triệt làm
-  sáng lại' của thông lệ vì tr.164 câu 34 nói Nguyệt hãm gặp Triệt vẫn không thành quý. Đối nghĩa với
-  nhat_nguyet_tinh_minh, hai cách không bao giờ cùng lá. Không bao giờ cùng lá với nhat_nguyet_tang_huy (Cự Môn thủ
-  Mệnh thì Thái Âm không hội về). Khớp 7.8% lá quét.
+  Thái Dương và Thái Âm đều hãm, cùng ở Mệnh hoặc tam phương tứ chính Mệnh (tr.149 liệt kê vị trí hãm của hai sao;
+  Nhật Nguyệt phản bối thì không nên chiếu, tr.152 câu 9, tính cả khi một sao tọa Mệnh là diễn giải; Thái Dương phản
+  bối, tr.108; phụ: Nguyệt Mão, Nhật Tuất đi với Hóa Khoa, tr.49, 153). Tên cách theo thông lệ. nhat_nguyet_quyen_loc,
+  nhat_nguyet_hoa_ky cùng định nghĩa với nhat_nguyet_tinh_minh; tr.25 chỉ nói Quyền Lộc khi miếu vượng, áp cho hãm địa
+  là diễn giải, đọc là đỡ tối chứ không thành quý (tr.68). gap_sat theo tr.31, 68, 108, 163 câu 20 (Nhật Nguyệt hãm
+  gặp sát thì vất vả), ngưỡng chung. Không thêm vế 'Tuần Triệt làm sáng lại' của thông lệ vì tr.164 câu 34 nói Nguyệt
+  hãm gặp Triệt vẫn không thành quý. Đối nghĩa với nhat_nguyet_tinh_minh, hai cách không bao giờ cùng lá. Không bao
+  giờ cùng lá với nhat_nguyet_tang_huy (Cự Môn thủ Mệnh thì Thái Âm không hội về). Khớp 7.8% lá quét.
 scope: menh
 when:
   all:
@@ -27,8 +29,17 @@ modifiers:
     - {transforms: {transformation: hoa_ky, star: thai_am, where: trine}}
   effect: lower
   note_key: pattern.am_duong_phan_boi.nhat_nguyet_hoa_ky
-status: draft
-review: {by: null, at: null, notes: null}
+- if:
+    any:
+    - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}}
+    - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
+  effect: lower
+  note_key: pattern.am_duong_phan_boi.gap_sat
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1946-02-04', hour: 3, gender: female}
@@ -40,13 +51,14 @@ tests:
   effects: []
   note: đủ điều kiện, không ghi chú
 - expect: true
-  real_chart: {dob: '1947-02-03', hour: 3, gender: female}
-  menh: hoi
-  than: ti
+  real_chart: {dob: '1947-02-03', hour: 11, gender: female}
+  menh: mao
+  than: suu
   stars:
     mao: ['thai_am:H', 'hoa_loc:M@thai_am']
-    ti: ['hoa_ky:H@cu_mon']
-    hoi: ['thai_duong:H']
+    mui: ['kinh_duong:D']
+    dau: ['hoa_quyen:H@thien_dong']
+    hoi: ['thai_duong:H', 'linh_tinh:H']
   effects: [raise]
   note: 'có ghi chú: nhat_nguyet_quyen_loc'
 - expect: true
@@ -55,21 +67,47 @@ tests:
   than: tuat
   stars:
     ty: ['thai_duong:H', 'hoa_ky:M@thai_duong']
-    dan: ['thai_am:H']
+    dan: ['thai_am:H', 'linh_tinh:D']
+    tuat: ['hoa_tinh:M']
   effects: [lower]
   note: 'có ghi chú: nhat_nguyet_hoa_ky'
+- expect: true
+  real_chart: {dob: '1946-03-15', hour: 7, gender: male}
+  menh: than
+  than: tuat
+  stars:
+    ty: ['thai_duong:H']
+    dan: ['thai_am:H', 'hoa_quyen:V@thien_co']
+    thin: ['da_la:D', 'dia_khong:H']
+    than: ['hoa_tinh:H', 'linh_tinh:H']
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1947-02-03', hour: 3, gender: female}
+  menh: hoi
+  than: ti
+  stars:
+    mao: ['thai_am:H', 'hoa_loc:M@thai_am']
+    ti: ['da_la:H', 'hoa_ky:H@cu_mon']
+    mui: ['kinh_duong:D', 'linh_tinh:H']
+    hoi: ['thai_duong:H']
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: nhat_nguyet_quyen_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: female}
   menh: dan
   than: dan
   stars:
+    dan: ['hoa_tinh:M']
     ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
     than: ['thai_am:V']
+    tuat: ['linh_tinh:H']
   note: Nhật Nguyệt cùng sáng hội về Mệnh, là Nhật Nguyệt Tịnh Minh
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 6, gender: female}
   menh: than
   than: than
   stars:
-    than: ['thai_duong:H', 'hoa_ky:V@thai_duong']
+    thin: ['linh_tinh:D']
+    than: ['thai_duong:H', 'hoa_tinh:H', 'hoa_ky:V@thai_duong']
   note: 'biên: chỉ Thái Dương hãm hội về, Thái Âm không chiếu'

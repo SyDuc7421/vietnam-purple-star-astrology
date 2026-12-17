@@ -1,9 +1,13 @@
 id: khong_kiep_phuc_duc
 name_key: pattern.khong_kiep_phuc_duc
 definition: >-
-  Địa Không hoặc Địa Kiếp đóng Phúc Đức: không lợi (tr.152 câu 11, bản dịch ghi Thiên Không, Địa Kiếp; tr.155 câu 52).
-  dan_than theo phú nôm tr.85 (Dần Thân gặp Không Kiếp). gap_tu_sat_dong theo tr.83–84. gap_cat theo tr.84, 158 (sao
-  tốt gỡ). Combo thien_phu_dia_kiep.phuc_duc chi tiết hơn khi có Thiên Phủ. Khớp 15.4% lá quét.
+  Địa Không hoặc Địa Kiếp đóng Phúc Đức: không lợi (tr.54 ghi hai sao Kiếp Không ở Phúc, Tài; tr.152 câu 11, bản dịch
+  ghi Thiên Không, Địa Kiếp; tr.155 câu 52); tr.8: giàu mà vẫn u sầu vì hung tinh ở Phúc Đức. dan_than theo phú nôm
+  tr.85 (Dần Thân gặp Không Kiếp thì thiếu thốn); engine xếp hai sao này đắc địa ở Dần, Thân, thông lệ có nơi coi là
+  đỡ hơn, rule theo câu phú nói đúng cung này. gap_tu_sat_dong theo tr.83–84. gap_cat theo nguyên tắc chung tr.158 câu
+  86–87; áp vào Phúc Đức và ngưỡng ba là diễn giải. Tr.84 cho Tả, Hữu, Xương gặp Không Kiếp vẫn vất vả nên chỉ coi là
+  đỡ, không phải hết. Chuyện mộ phần tr.85 đòi thêm Tuần, Triệt, chỉ ghi ở KB. Combo thien_phu_dia_kiep.phuc_duc chi
+  tiết hơn khi có Thiên Phủ. Khớp 15.4% lá quét.
 scope: phuc_duc
 when: {palace_has_any: [dia_khong, dia_kiep]}
 modifiers:
@@ -16,8 +20,11 @@ modifiers:
 - if: {branch_in: [dan, than]}
   effect: lower
   note_key: pattern.khong_kiep_phuc_duc.dan_than
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
 tests:
 - expect: true
   real_chart: {dob: '1944-04-25', hour: 10, gender: male}
@@ -62,6 +69,16 @@ tests:
     than: ['dia_khong:D']
   effects: [lower]
   note: 'có ghi chú: dan_than'
+- expect: true
+  real_chart: {dob: '1944-04-25', hour: 4, gender: male}
+  menh: suu
+  at: mao
+  than: dau
+  stars:
+    mao: ['kinh_duong:H', 'dia_kiep:H']
+    mui: ['dia_khong:H', ta_phu, huu_bat, thien_viet]
+  effects: [raise, lower]
+  note: 'vừa tăng vừa giảm: gap_cat, gap_tu_sat_dong'
 - expect: false
   real_chart: {dob: '1944-03-04', hour: 0, gender: male}
   menh: mao

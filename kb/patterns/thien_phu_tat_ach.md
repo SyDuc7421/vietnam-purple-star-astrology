@@ -14,10 +14,10 @@ book_notes:
 - Thể trạng: nền sức tốt, hồi phục khá nhanh; dễ tròn người khi ít vận động.
 - Vùng nên để ý: dạ dày, tiêu hóa, cân nặng (theo thông lệ).
 - Tính cách khi ốm: bình tĩnh, chịu nghe hướng dẫn, nhưng hay coi nhẹ triệu chứng vì quen thấy mình khỏe.
-- Khi gặp khó khăn: thường có người giúp, có khoản dự phòng hoặc có lối thoát vào phút cần.
+- Khi gặp khó khăn: khi ốm đau hay gặp sự cố thường có người giúp kịp.
 
-**Khi nào mạnh, yếu:** Vẫn giữ được nét đỡ nạn khi có Tuần, Triệt (không cùng Liêm Trinh). Giảm khi Tật Ách có sát tinh.
+**Khi nào mạnh, yếu:** Nét đỡ nạn rõ hơn khi Tật Ách có Tuần, Triệt. Riêng Thiên Phủ đi cùng Liêm Trinh mà gặp Tuần, Triệt thì không tính là nhẹ đi; nên cẩn thận hơn khi làm việc nặng và khám đều. Giảm khi Tật Ách có sát tinh; vừa có sát tinh vừa có Tuần, Triệt thì thường là đau nhức vặt kéo dài nhưng ít khi thành chuyện lớn.
 
 **Đọc cùng các cách khác:** Sách dặn xem cung Mệnh trước rồi mới kết hợp Tật Ách. Nếu Mệnh nhiều sát tinh thì cách này là phần bù, không phải giấy bảo đảm.
 
-**Cần lưu ý:** Nên khám định kỳ dù thấy khỏe, ăn uống điều độ và vận động đều. Dùng sức tốt để giữ sức, đừng để dành làm thêm.
+**Cần lưu ý:** Nên khám định kỳ dù thấy khỏe, ăn uống điều độ và vận động đều. Đừng vì thấy khỏe mà làm quá sức.
