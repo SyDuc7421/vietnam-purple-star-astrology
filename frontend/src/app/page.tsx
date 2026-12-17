@@ -2,6 +2,9 @@ import { ChartForm } from "@/components/chart-form";
 import { Cloud } from "@/components/ornaments/cloud";
 import { DrumWatermark } from "@/components/ornaments/drum-watermark";
 
+// Tạm ẩn mây ở hero; đổi thành true để hiện lại
+const SHOW_CLOUDS: boolean = false;
+
 export default function HomePage() {
   return (
     <>
@@ -12,10 +15,14 @@ export default function HomePage() {
           className="absolute inset-x-0 bottom-0 -z-10 aspect-[1440/370] min-h-40 bg-[url(/assets/hero-bg.svg)] bg-cover bg-bottom bg-no-repeat dark:opacity-15"
         />
         <DrumWatermark className="absolute top-[40%] left-1/2 -z-10 w-[min(600px,88vw,64vh)] -translate-x-1/2 -translate-y-1/2 animate-drum-intro" />
-        <Cloud variant={1} className="top-[12%] left-[3%] w-28 md:w-50" style={{ animationDuration: "26s" }} />
-        <Cloud variant={2} className="top-[30%] right-[3%] w-40 md:w-64" style={{ animationDuration: "20s", animationDelay: "-8s" }} />
-        <Cloud variant={3} className="top-[7%] right-[20%] hidden w-44 opacity-45 blur-[1px] md:block" style={{ animationDuration: "30s", animationDelay: "-15s" }} />
-        <Cloud variant={4} className="top-[42%] left-[16%] hidden w-32 opacity-35 blur-[1px] md:block" style={{ animationDuration: "18s", animationDelay: "-4s" }} />
+        {SHOW_CLOUDS && (
+          <>
+            <Cloud variant={1} className="top-[12%] left-[3%] w-28 md:w-50" style={{ animationDuration: "26s" }} />
+            <Cloud variant={2} className="top-[30%] right-[3%] w-40 md:w-64" style={{ animationDuration: "20s", animationDelay: "-8s" }} />
+            <Cloud variant={3} className="top-[7%] right-[20%] hidden w-44 opacity-45 blur-[1px] md:block" style={{ animationDuration: "30s", animationDelay: "-15s" }} />
+            <Cloud variant={4} className="top-[42%] left-[16%] hidden w-32 opacity-35 blur-[1px] md:block" style={{ animationDuration: "18s", animationDelay: "-4s" }} />
+          </>
+        )}
         {/* hoà mép dưới hero vào nền trang */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-linear-to-b from-transparent to-paper" />
 
