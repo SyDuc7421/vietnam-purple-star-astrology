@@ -152,26 +152,29 @@
   --tracking-normal: 0em;
 }
 
-.dark {
-  --paper: #16110f; --paper-raised: #221a16; --ink: #f3e9d2; --ink-soft: #b9a990;
-  --cinnabar: #c8322b; --cinnabar-text: #e8695c; --gilt: #c9a24a; --gilt-text: #d4ad55;
-  --wood: #4a3a2a; --jade: #86c493;
-  --el-kim: #d6d3cc; --el-moc: #86c493; --el-thuy: #93b8e6; --el-hoa: #f2786d; --el-tho: #e3b65e;
+/* Bản in luôn dùng màu sáng */
+@media not print {
+  .dark {
+    --paper: #16110f; --paper-raised: #221a16; --ink: #f3e9d2; --ink-soft: #b9a990;
+    --cinnabar: #c8322b; --cinnabar-text: #e8695c; --gilt: #c9a24a; --gilt-text: #d4ad55;
+    --wood: #4a3a2a; --jade: #86c493;
+    --el-kim: #d6d3cc; --el-moc: #86c493; --el-thuy: #93b8e6; --el-hoa: #f2786d; --el-tho: #e3b65e;
 
-  --secondary: #3a2a1a;  --secondary-foreground: #e9c97a;
-  --muted: #1f1915;      --muted-foreground: var(--ink-soft);
-  --accent: #4a2a12;     --accent-foreground: #f6d58a;
-  --destructive: #b91c1c;
+    --secondary: #3a2a1a;  --secondary-foreground: #e9c97a;
+    --muted: #1f1915;      --muted-foreground: var(--ink-soft);
+    --accent: #4a2a12;     --accent-foreground: #f6d58a;
+    --destructive: #b91c1c;
 
-  --shadow-color: hsl(0 0% 3%);
-  --shadow-2xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
-  --shadow-xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
-  --shadow-sm: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
-  --shadow: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
-  --shadow-md: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 2px 4px -3px hsl(0 0% 3% / 0.12);
-  --shadow-lg: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 4px 6px -3px hsl(0 0% 3% / 0.12);
-  --shadow-xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 8px 10px -3px hsl(0 0% 3% / 0.12);
-  --shadow-2xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.30);
+    --shadow-color: hsl(0 0% 3%);
+    --shadow-2xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
+    --shadow-xs: 1px 1px 16px -2px hsl(0 0% 3% / 0.06);
+    --shadow-sm: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
+    --shadow: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 1px 2px -3px hsl(0 0% 3% / 0.12);
+    --shadow-md: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 2px 4px -3px hsl(0 0% 3% / 0.12);
+    --shadow-lg: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 4px 6px -3px hsl(0 0% 3% / 0.12);
+    --shadow-xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.12), 1px 8px 10px -3px hsl(0 0% 3% / 0.12);
+    --shadow-2xl: 1px 1px 16px -2px hsl(0 0% 3% / 0.30);
+  }
 }
 
 @layer base {
@@ -216,5 +219,40 @@
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
+  }
+}
+/* Bản in / PDF (DESIGN.md §9): print-report.tsx dùng lại PalacePanel, mở hết các tab */
+@page {
+  margin: 12mm;
+}
+@media print {
+  html {
+    color-scheme: light !important;
+  }
+  body {
+    background: none;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  .print-report {
+    [role="tablist"],
+    details {
+      display: none;
+    }
+    [role="tabpanel"] {
+      display: block !important;
+      margin-top: 1rem;
+    }
+    h2,
+    h3,
+    h4,
+    li > div:first-child {
+      break-after: avoid;
+    }
+    p {
+      orphans: 3;
+      widows: 3;
+    }
   }
 }

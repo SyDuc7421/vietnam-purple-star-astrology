@@ -13,8 +13,8 @@ export const metadata: Metadata = { title: "Lá số" };
 
 export default function ChartPage({ searchParams }: PageProps<"/chart">) {
   return (
-    <section className="mx-auto max-w-[1072px] space-y-6 px-4 py-8 md:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className="mx-auto max-w-[1072px] space-y-6 px-4 py-8 md:px-6 print:max-w-none print:p-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <h1 className="font-serif text-h1 font-bold">Lá số</h1>
         {/* useSearchParams cần Suspense khi prerender */}
         <Suspense>
@@ -50,7 +50,9 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/chart">, "searchPa
   const kb = await fetchKb(kbKeysFor(result.data, matches, combos));
   return (
     <>
-      <QuickSummary chart={result.data} matches={matches} />
+      <div className="print:hidden">
+        <QuickSummary chart={result.data} matches={matches} />
+      </div>
       <ChartView
         chart={result.data}
         name={query.name}

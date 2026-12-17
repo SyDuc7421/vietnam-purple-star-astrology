@@ -5,6 +5,7 @@ import { ChartBoard } from "@/components/chart/chart-board";
 import { ChartInterpretation } from "@/components/chart/interpretation";
 import { PalaceList } from "@/components/chart/palace-list";
 import { PalacePanel } from "@/components/chart/palace-panel";
+import { PrintableChart } from "@/components/chart/print-report";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { KbMap } from "@/lib/chart/kb";
 import type { Branch, Chart, RuleMatch, ComboMatch } from "@/lib/chart/types";
@@ -35,29 +36,31 @@ export function ChartView({
   const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
 
   return (
-    <div id="chart-board" className="scroll-mt-4 space-y-6">
-      {/* < sm: tab Bàn lá số / Danh sách cung */}
-      <Tabs defaultValue="board" className="sm:hidden">
-        <TabsList className="w-full">
-          <TabsTrigger value="board">Bàn lá số</TabsTrigger>
-          <TabsTrigger value="list">Danh sách cung</TabsTrigger>
-        </TabsList>
-        <TabsContent value="board">
-          {board}
-          <p className="mt-2 text-caption text-ink-soft">Chạm vào một cung, phần giải thích hiện bên dưới. Có thể phóng to bằng hai ngón tay.</p>
-        </TabsContent>
-        <TabsContent value="list">
-          <PalaceList chart={chart} matches={matches} combos={combos} kb={kb} selected={selected} onSelect={setSelected} input={input} />
-        </TabsContent>
-      </Tabs>
+    <PrintableChart chart={chart} name={name} matches={matches} combos={combos} kb={kb} input={input}>
+      <div id="chart-board" className="scroll-mt-4 space-y-6">
+        {/* < sm: tab Bàn lá số / Danh sách cung */}
+        <Tabs defaultValue="board" className="sm:hidden">
+          <TabsList className="w-full">
+            <TabsTrigger value="board">Bàn lá số</TabsTrigger>
+            <TabsTrigger value="list">Danh sách cung</TabsTrigger>
+          </TabsList>
+          <TabsContent value="board">
+            {board}
+            <p className="mt-2 text-caption text-ink-soft">Chạm vào một cung, phần giải thích hiện bên dưới. Có thể phóng to bằng hai ngón tay.</p>
+          </TabsContent>
+          <TabsContent value="list">
+            <PalaceList chart={chart} matches={matches} combos={combos} kb={kb} selected={selected} onSelect={setSelected} input={input} />
+          </TabsContent>
+        </Tabs>
 
-      <div className="hidden sm:block">{board}</div>
+        <div className="hidden sm:block">{board}</div>
 
-      <section aria-label="Giải thích cung" className="rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
-        <PalacePanel chart={chart} matches={matches} combos={combos} kb={kb} branch={selected} onSelect={setSelected} input={input} />
-      </section>
+        <section aria-label="Giải thích cung" className="rounded-[var(--radius)] border border-wood bg-card p-5 md:p-8">
+          <PalacePanel chart={chart} matches={matches} combos={combos} kb={kb} branch={selected} onSelect={setSelected} input={input} />
+        </section>
 
-      <ChartInterpretation input={input} viewYear={chart.center.view_year} onSelectPalace={selectPalace} />
-    </div>
+        <ChartInterpretation input={input} viewYear={chart.center.view_year} onSelectPalace={selectPalace} />
+      </div>
+    </PrintableChart>
   );
 }

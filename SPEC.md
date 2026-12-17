@@ -19,7 +19,7 @@
 - Gói báo cáo, thanh toán (PayOS), promo, affiliate/UTM.
 - Tài khoản người dùng, đăng nhập.
 - Bát Tự / Tứ Trụ, đối chiếu Tử Vi ↔ Bát Tự (Phase 3).
-- Xuất PDF, gửi email (Phase 2).
+- Gửi email (Phase 2). Xuất PDF đã làm qua bản in của trình duyệt (DESIGN.md §9).
 - Chat hỏi thêm theo lá số (Phase 2).
 - Blog / Học Tử Vi / Từ điển (ngoài phạm vi engine).
 
@@ -489,7 +489,7 @@ Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 | **M3 — Facts & Rules** | FactSheet + rule engine + 30 cách cục (draft) | Test rules pass; panel hiển thị cách cục |
 | **M4 — KB** | KB `star_palace` + `star_general` + `palace` + `patterns` (draft) | Mọi key được rule/facts tham chiếu đều có entry |
 | **M5 — AI** | `/api/interpret` SSE, 4 section, validator, cache | Validator pass ≥ ngưỡng chốt sau đợt chấm đầu |
-| Phase 2 | Chat theo lá số, PDF, email | — |
+| Phase 2 | Chat theo lá số, PDF (đã làm), email | — |
 | Phase 3 | Bát Tự + đối chiếu, port engine sang TS (tùy chọn) | — |
 
 ---

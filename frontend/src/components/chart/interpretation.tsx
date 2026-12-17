@@ -1,7 +1,8 @@
 "use client";
 
 import { MessageCircleQuestionIcon, RotateCcwIcon, ScrollTextIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { PublishReadingContext } from "@/components/chart/readings-context";
 import { Badge } from "@/components/ui/badge";
 import { DrumLoader } from "@/components/ornaments/drum-watermark";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_QUESTION_LENGTH, TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
 
-const SOURCE_NOTE = {
+export const SOURCE_NOTE = {
   ai: "Luận giải do AI viết dựa trên dữ kiện lá số, đã qua kiểm tra tự động.",
   cache: "Luận giải do AI viết dựa trên dữ kiện lá số, đã qua kiểm tra tự động.",
   fallback: "Tóm lược từ tri thức có sẵn, chưa có luận giải AI cho phần này.",
@@ -39,6 +40,12 @@ export function InterpretationBlock({
   useEffect(() => {
     if (autoStart) void start();
   }, [autoStart, start]);
+
+  // Phần đã xong được đưa vào bản in / PDF
+  const publish = useContext(PublishReadingContext);
+  useEffect(() => {
+    if (state.status === "done") publish({ section, question, state });
+  }, [publish, section, question, state]);
 
   if (state.status === "idle") {
     return startLabel ? (

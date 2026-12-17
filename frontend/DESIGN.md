@@ -267,6 +267,7 @@ Quy tắc:
   4. **Giải thích cung** đang chọn, ngay dưới bàn lá số; chọn cung khác thì nội dung đổi theo. Không dùng panel bên cạnh hay overlay.
   - **< 640px**: thêm tab "Bàn lá số / Danh sách cung". Tab bàn lá số có thể pinch-zoom; tab danh sách là `Accordion` 12 cung.
 - Không có scroll ngang ở mọi breakpoint ≥ 320px.
+- **Bản in / PDF** (nút "Xuất PDF" trên bàn lá số, hoặc Ctrl/Cmd+P): dùng hộp thoại in của trình duyệt, không có thư viện hay server dựng PDF. `print-report.tsx` dựng bản in lúc `beforeprint`: trang 1 bàn lá số (không vẽ đường tam phương), tóm tắt, luận giải AI đã mở trên trang, rồi 12 cung, mỗi cung bắt đầu trang mới. Luôn dùng màu sáng, lề 12mm, vừa A4 và Letter. Không tự gọi AI cho phần chưa mở.
 
 ---
 

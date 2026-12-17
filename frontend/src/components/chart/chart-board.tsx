@@ -103,7 +103,7 @@ export function ChartBoard({
 
   return (
     <div className="space-y-3">
-      <label className="flex items-center gap-2 text-ui text-ink-soft">
+      <label className="flex items-center gap-2 text-ui text-ink-soft print:hidden">
         <input
           type="checkbox"
           checked={showLines}
@@ -120,7 +120,7 @@ export function ChartBoard({
           <span aria-hidden="true" className="absolute inset-[0.125em] bg-paper mask-[url(/assets/board-mask.svg)] mask-size-[100%_100%] mask-no-repeat" />
 
           {showLines && (
-            <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full text-gilt">
+            <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full text-gilt print:hidden">
               {[...trine, opposite].map((b) => {
                 const p = center(b);
                 return (
