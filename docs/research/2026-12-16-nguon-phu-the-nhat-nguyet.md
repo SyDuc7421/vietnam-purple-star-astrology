@@ -44,3 +44,19 @@ Nguồn: [zhihu 1954239672323637853](https://zhuanlan.zhihu.com/p/19542396723236
   - Không tìm thấy lời riêng cho nam mệnh.
 
 Nguồn: [zhihu 655908602](https://zhuanlan.zhihu.com/p/655908602), [sina blog 于大有](https://blog.sina.com.cn/s/blog_58dc33a90100znq9.html), [shenpowang](https://www.shenpowang.com/ziwei/rumen/d47694.html), [yi958 5608](https://m.yi958.com/ziwei/posts/5608), [yishihui 3618](https://ly.yishihui.net/bz/3618.htm), [sohu](https://www.sohu.com/a/748809631_120142965), [shenjige](https://www.shenjige.cn/details/XR_Cjw_p0.html), [httpcn](https://m.life.httpcn.com/zw/zwgw/58174637.shtml).
+
+## 4. Đọc nguyên trang (2026-12-17)
+
+Đọc được 8/15 URL dẫn cho Phu Thê. Lỗi: zhihu (403, ba bài), yishihui (403, hai bài), kuai369 (404), httpcn (lỗi chứng chỉ). Trang lỗi không còn được dẫn làm nguồn trong KB của ba rule.
+
+- **Tả Hữu** ([xuanmen](https://www.xuanmen.com.cn/archives/861.html), yi958 7128 chép y hệt nên tính một nguồn; [daoisms](https://www.daoisms.com.cn/2011/20/16/91804/)):
+  - "左辅在夫妻宫，主人定二婚。晚婚可免。" Không trang nào dẫn chương sách; câu "入夫妻位" ở §1 không thấy nguyên văn.
+  - Đủ cặp ở Sửu Mùi hoặc đối nhau ở Thìn Tuất cũng tái hôn: cả hai nguồn nói, không phải nguồn đơn lẻ như §1 ghi.
+  - Đơn thủ: một nguồn nói đã dễ có người thứ ba, nhưng phần chung cho lục thân nói phải có đào hoa hoặc Tứ Sát mới chắc. daoisms nói bất kể có sát hay không, rồi chỗ khác lại cho Tả Hữu ở Phu Thê là hòa thuận.
+  - "若身宫为夫妻宫，又不见煞，则主得妻力。"
+- **Thái Âm** ([sina](https://blog.sina.com.cn/s/blog_58dc33a90100znq9.html), [shenpowang](https://www.shenpowang.com/ziwei/rumen/d47694.html), [yi958 5608](https://m.yi958.com/ziwei/posts/5608)):
+  - Nữ mệnh sao vượng: "夫妻感情稳定" (yi958); "女命是看自己本身" (sina).
+  - Hóa Kỵ: "不论男女，皆主缺乏感情沟通" (sina); nữ chồng đa nghi, nam không đồng lòng với vợ (shenpowang). Thêm modifier `thai_am_hoa_ky`.
+  - "见吉化则吉" (shenpowang), ưa Lộc Quyền Khoa (sina): `ham_thieu_cat` bỏ lá Thái Âm tự hóa Lộc, Quyền, Khoa.
+- **Thái Dương** (chỉ yi958 5608 có mục riêng): miếu vượng **gặp cát** mới tốt; hãm **kèm sát** mới xấu; hóa Kỵ **kèm sát** mới nặng; không nên cưới sớm; nữ mệnh quý nhưng chồng độc đoán. §3 ghi hóa Kỵ là "nam nữ đều kỵ" mà thiếu vế sát.
+- **Thân cư Phu Thê** ([sohu](https://www.sohu.com/a/748809631_120142965), [shenjige](https://www.shenjige.cn/details/XR_Cjw_p0.html)): nặng tình cảm, chịu ảnh hưởng của bạn đời; nữ mệnh lo cả hai nhà; không có lời riêng cho nam mệnh.

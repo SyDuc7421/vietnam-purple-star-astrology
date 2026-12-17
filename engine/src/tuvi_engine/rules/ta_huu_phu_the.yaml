@@ -1,17 +1,18 @@
 id: ta_huu_phu_the
 name_key: pattern.ta_huu_phu_the
 definition: >-
-  Tả Phù hoặc Hữu Bật đóng ở Phu Thê. Sách tự mâu thuẫn: phần luận cung Phu Thê cho Tả Hữu ở đây là giai lão (tr.83,
-  theo kb/combos/liem_trinh/ta_huu.phu_the.md), còn phần phú sao Tả Phù, Hữu Bật (nhiều web Trung trích, chưa có trang
-  bản Vũ Tài Lục) lại cho là dễ hai lần hôn nhân, cưới muộn thì tránh được. Theo thực hành Trung Quốc hiện đại (web,
-  nguồn thứ cấp, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §1): Tả Hữu là trợ tinh, không gặp sát thì là trợ
-  lực từ bạn đời; đáng ngại là chỉ một sao (đơn thủ) mà gặp sát tinh hoặc Hóa Kỵ, khi đó dễ có người thứ ba chen vào
-  hoặc quan hệ lặp lại. Rule giữ cả hai mặt: điều kiện gốc trung tính, modifier don_thu_gap_sat_ky hạ khi một sao đơn
-  lẻ (sao kia không ở tam phương Phu Thê) và Phu Thê có sát tinh hoặc Hóa Kỵ đồng cung. Diễn giải: "gặp" đọc là đồng
-  cung, vì tam phương gần như lá nào cũng có sát tinh. Trường hợp Tả Hữu chia ở Mệnh và Phu Thê (chỉ có ở Phu Thê Tý,
-  Ngọ) nằm trong đơn thủ nên không tách modifier riêng. Lời một web cho Tả Hữu đồng cung Sửu Mùi cũng chủ tái hôn là
-  nguồn đơn lẻ, giọng tuyệt đối, không dùng. Không phân biệt nam nữ (nguồn không nêu). Đọc cùng: combo Liêm Trinh,
-  Tham Lang, Thiên Lương với Tả Hữu ở Phu Thê (đủ hai sao) đã nói tính người phối ngẫu.
+  Tả Phù hoặc Hữu Bật đóng ở Phu Thê. Nguồn trái nhau: sách, phần luận cung Phu Thê cho Tả Hữu ở đây là giai lão (tr.83,
+  theo kb/combos/liem_trinh/ta_huu.phu_the.md), còn web thực hành Trung Quốc
+  (đọc nguyên trang 2026-12-17, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §4) cho một sao ở đây là dễ hai lần
+  hôn nhân, cưới muộn thì tránh được; không trang nào dẫn được chương sách. Cùng các trang ấy có câu trái lại: Tả Hữu ở
+  Phu Thê thì vợ chồng hòa thuận; Thân cư Phu Thê không gặp sát thì được bạn đời giúp sức. Về đơn thủ, một trang nói một
+  sao (nhất là Hữu Bật) đã dễ có người thứ ba, nhưng ở phần chung cho các cung lục thân lại nói phải có sao đào hoa hoặc
+  Tứ Sát hội mới chắc. Rule giữ cả hai mặt: điều kiện gốc trung tính, modifier don_thu_gap_sat_ky hạ khi một sao đơn lẻ
+  (sao kia không ở tam phương Phu Thê) và Phu Thê có sát tinh hoặc Hóa Kỵ đồng cung. Diễn giải: "gặp" đọc là đồng cung,
+  vì tam phương gần như lá nào cũng có sát tinh. Hai nguồn độc lập cho đủ cặp (đồng cung Sửu Mùi, xung chiếu Thìn Tuất)
+  cũng dễ tái hôn; trái với giai lão (tr.83) nên không thành modifier, KB ghi là ý trái chiều. Sao đào hoa đi cùng chưa xét.
+  Tả Hữu chia ở Mệnh và Phu Thê (chỉ có ở Phu Thê Tý, Ngọ) nằm trong đơn thủ nên không tách modifier riêng. Không phân
+  biệt nam nữ (nguồn nói chung cho cả hai). Đọc cùng: combo Liêm Trinh, Tham Lang, Thiên Lương với Tả Hữu ở Phu Thê.
 scope: phu_the
 when: {palace_has_any: [ta_phu, huu_bat]}
 modifiers:
@@ -21,8 +22,11 @@ modifiers:
     - palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh, hoa_ky]
   effect: lower
   note_key: pattern.ta_huu_phu_the.don_thu_gap_sat_ky
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 15: đọc nguyên trang nguồn web, sửa definition và KB theo nội dung thật'
 tests:
 - expect: true
   real_chart: {dob: '1943-06-05', hour: 10, gender: male}
