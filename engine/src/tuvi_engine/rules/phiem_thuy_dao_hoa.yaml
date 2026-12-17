@@ -1,0 +1,89 @@
+id: phiem_thuy_dao_hoa
+name_key: pattern.phiem_thuy_dao_hoa
+definition: >-
+  Tham Lang thủ Mệnh ở Hợi, Tý (tr.158 câu 94; tr.33). Sách tr.33 đòi gặp Kình, Đà mới thành cách, tr.158 chỉ cần vị
+  trí; rule theo tr.158, Kình Đà Kỵ là modifier giảm. Ở Hợi luôn đồng cung Liêm Trinh, hãm. gap_cat: nhiều cát tinh
+  thì phong nhã (tr.33). gap_tuan_triet: Tham Lang gặp Không Vong lại đoan chính (tr.32; tr.164 câu 35). Kình Dương
+  chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm sat_pha_tham. Khớp 1.6% lá quét.
+scope: menh
+when: {all: [{palace_has: tham_lang}, {branch_in: [hoi, ty]}]}
+modifiers:
+- if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
+  effect: raise
+  note_key: pattern.phiem_thuy_dao_hoa.gap_cat
+- if: {void: any}
+  effect: raise
+  note_key: pattern.phiem_thuy_dao_hoa.gap_tuan_triet
+- if: {palace_has_any: [kinh_duong, da_la, hoa_ky]}
+  effect: lower
+  note_key: pattern.phiem_thuy_dao_hoa.gap_kinh_da_ky
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 3, gender: female}
+  menh: ty
+  than: ngo
+  stars:
+    ty: ['tham_lang:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-07-12', hour: 7, gender: female}
+  menh: hoi
+  than: suu
+  stars:
+    mao: ['kinh_duong:H', 'van_xuong:H']
+    mui: [thien_viet]
+    hoi: ['tham_lang:H', 'van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'có ghi chú: gap_cat'
+- expect: true
+  real_chart: {dob: '1948-12-10', hour: 0, gender: male}
+  menh: ty
+  than: ty
+  stars:
+    ty: ['tham_lang:V', huu_bat]
+    thin: ['da_la:D', 'van_khuc:D']
+    ngo: ['kinh_duong:H']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [raise]
+  note: 'có ghi chú: gap_tuan_triet'
+- expect: true
+  real_chart: {dob: '1946-12-13', hour: 1, gender: female}
+  menh: hoi
+  than: suu
+  stars:
+    ti: ['van_khuc:D']
+    hoi: ['tham_lang:H', thien_khoi, 'hoa_ky:M@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [lower]
+  note: 'có ghi chú: gap_kinh_da_ky'
+- expect: false
+  real_chart: {dob: '1944-03-30', hour: 10, gender: male}
+  menh: ngo
+  than: dan
+  stars:
+    ty: ['van_xuong:H']
+    dan: ['van_khuc:H']
+    ngo: ['tham_lang:V', ta_phu]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: Tham Lang thủ Mệnh ở Ngọ, sai chi
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 8, gender: female}
+  menh: ngo
+  than: tuat
+  stars:
+    ty: ['tham_lang:V', 'van_khuc:H']
+    dan: ['van_xuong:H']
+    tuat: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Tham Lang ở Tý nhưng là Thiên Di'

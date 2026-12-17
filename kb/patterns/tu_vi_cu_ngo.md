@@ -1,0 +1,22 @@
+---
+key: pattern.tu_vi_cu_ngo
+version: 1
+status: draft
+sources:
+- tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.21, tr.23, tr.153; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+---
+**Tính chất:** Ngọ là chỗ Tử Vi sáng nhất. Người có cách này mang sẵn dáng của người chủ sự: có chủ kiến, tự trọng cao, thích làm việc có tầm. Cả ba cung Mệnh, Tài, Quan đều có chính tinh vững nên khung đời khá chắc.
+
+**Biểu hiện:**
+- Con người: điềm, có uy, không thích bị sai khiến; muốn việc gì cũng ra chất lượng. Nhìn ngoài có phần khó gần.
+- Sự nghiệp: hợp vai trò quản lý, điều hành, hoạch định, hoặc tự đứng ra làm chủ. Trong tổ chức lớn thì lên đều nếu được trao quyền thật.
+- Tiền bạc: có khả năng quản tiền và giữ tài sản; chi có kế hoạch, ưu tiên thứ bền và có giá trị.
+- Tình duyên: cần người tôn trọng mình và cũng có chỗ đứng riêng. Dễ vướng khi ai cũng muốn quyết.
+- Thời vận: lên dần và giữ được lâu, ít hợp kiểu ăn may.
+
+**Khi nào mạnh, yếu:** Mạnh với tuổi Giáp, Đinh, Kỷ, khi có Tả Phù, Hữu Bật ở tam phương, hoặc có từ hai sao trong Khoa, Quyền, Lộc hội về. Yếu khi nhiều sát tinh vây quanh.
+
+**Đọc cùng các cách khác:** Luôn đi cùng cách Tử Phủ Vũ Tướng, nói về cùng bộ sao; cách này nhấn vào vị trí của Tử Vi. Có Tả Hữu thì thường hiện thêm Phụ Bật Củng Chủ, không cộng dồn.
+
+**Cần lưu ý:** Người giỏi quyết thường ít nghe được lời trái ý. Nên có một hai người dám nói thẳng ở bên, và giao việc thật sự thay vì giao rồi làm lại.

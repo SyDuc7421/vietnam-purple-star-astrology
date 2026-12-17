@@ -1,0 +1,65 @@
+id: chung_thuy_trieu_dong
+name_key: pattern.chung_thuy_trieu_dong
+definition: >-
+  Đại Hao, Tiểu Hao ở Mão, Dậu (hai sao luôn đối nhau, mỗi sao một cung), Mệnh đóng một trong hai cung (tr.158 câu 89;
+  tr.58). Hay nhất khi có Cự Môn, Thiên Cơ (tr.58). Song Hao thường là sao hao tán (tr.32, 80, 81), riêng Mão Dậu thì
+  ngược lại. gap_khong_kiep theo tr.80 (Song Hao, Không Kiếp phá nghiệp), câu gốc nói về Liêm Trinh ở Tài Bạch, áp cho
+  Mệnh là diễn giải. Khớp 5.0% lá quét.
+scope: menh
+when: {all: [{palace_has_any: [dai_hao, tieu_hao]}, {branch_in: [mao, dau]}]}
+modifiers:
+- if: {palace_has_any: [thien_co, cu_mon]}
+  effect: raise
+  note_key: pattern.chung_thuy_trieu_dong.gap_co_cu
+- if: {palace_has_any: [dia_khong, dia_kiep]}
+  effect: lower
+  note_key: pattern.chung_thuy_trieu_dong.gap_khong_kiep
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1947-02-03', hour: 5, gender: female}
+  menh: dau
+  than: mui
+  stars:
+    suu: ['cu_mon:H']
+    mao: ['dai_hao:D']
+    ti: ['thien_co:B']
+    dau: ['tieu_hao:D']
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1947-04-22', hour: 1, gender: female}
+  menh: mao
+  than: ti
+  stars:
+    mao: ['thien_co:M', 'cu_mon:M', 'dai_hao:D']
+    dau: ['tieu_hao:D']
+  effects: [raise]
+  note: 'có ghi chú: gap_co_cu'
+- expect: true
+  real_chart: {dob: '1947-07-22', hour: 4, gender: female}
+  menh: mao
+  than: hoi
+  stars:
+    mao: ['dai_hao:D', 'dia_kiep:H']
+    mui: ['cu_mon:H', 'dia_khong:H']
+    dau: ['tieu_hao:D']
+    hoi: ['thien_co:B']
+  effects: [lower]
+  note: 'có ghi chú: gap_khong_kiep'
+- expect: false
+  real_chart: {dob: '1945-02-18', hour: 2, gender: female}
+  menh: ty
+  than: thin
+  stars:
+    ty: ['dai_hao:H']
+    ngo: ['tieu_hao:H']
+  note: Song Hao ở Tý Ngọ, sai chi
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 5, gender: male}
+  menh: dau
+  than: mui
+  stars:
+    ti: ['tieu_hao:H']
+  note: Mệnh ở Mão, Dậu nhưng không có Đại, Tiểu Hao

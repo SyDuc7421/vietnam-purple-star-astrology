@@ -1,0 +1,94 @@
+id: loc_ma_thien_di
+name_key: pattern.loc_ma_thien_di
+definition: >-
+  Thiên Mã đồng cung Lộc Tồn hoặc Hóa Lộc ở Thiên Di (tr.153 câu 15; tr.78 Lộc Tồn ở Thiên Di). gap_vu_khuc theo
+  tr.26–27 (Vũ Khúc gặp Lộc Mã phát tài nơi xa), trùng combo vu_khuc_loc_ma.thien_di. gap_hoa_linh theo tr.155 câu 53
+  (Hỏa Tinh gặp Thiên Mã thì không nên đi xa; thêm Linh Tinh là diễn giải; tr.162 lại khen Mã gặp Linh Hỏa ở cung miếu
+  về võ nghiệp). gap_tuan_triet theo tr.143, 157. Chồng cách: luôn kèm loc_ma_giao_tri (xét cả tam phương Mệnh), KB
+  ghi một dữ kiện. Khớp 1.4% lá quét.
+scope: thien_di
+when: {all: [{palace_has: thien_ma}, {palace_has_any: [loc_ton, hoa_loc]}]}
+modifiers:
+- if: {palace_has: vu_khuc}
+  effect: raise
+  note_key: pattern.loc_ma_thien_di.gap_vu_khuc
+- if: {palace_has_any: [hoa_tinh, linh_tinh]}
+  effect: lower
+  note_key: pattern.loc_ma_thien_di.gap_hoa_linh
+- if: {void: any}
+  effect: lower
+  note_key: pattern.loc_ma_thien_di.gap_tuan_triet
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 6, gender: female}
+  menh: than
+  at: dan
+  than: than
+  stars:
+    dan: ['loc_ton:M', 'thien_ma:D']
+    than: ['hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-03-04', hour: 7, gender: female}
+  menh: than
+  at: dan
+  than: tuat
+  stars:
+    dan: ['vu_khuc:V', 'loc_ton:M', 'thien_ma:D']
+    tuat: ['hoa_loc:V@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'có ghi chú: gap_vu_khuc'
+- expect: true
+  real_chart: {dob: '1944-03-30', hour: 8, gender: male}
+  menh: than
+  at: dan
+  than: ty
+  stars:
+    dan: ['loc_ton:M', 'linh_tinh:D', 'thien_ma:D']
+    ngo: ['hoa_loc:M@liem_trinh']
+    tuat: ['vu_khuc:M', 'hoa_tinh:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: 'có ghi chú: gap_hoa_linh'
+- expect: true
+  real_chart: {dob: '1951-10-03', hour: 11, gender: male}
+  menh: hoi
+  at: ti
+  than: dau
+  stars:
+    ti: ['thien_ma:D', 'hoa_loc:D@cu_mon']
+    dau: ['loc_ton:B', 'linh_tinh:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: [lower]
+  note: 'có ghi chú: gap_tuan_triet'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 0, gender: female}
+  menh: dan
+  at: than
+  than: dan
+  stars:
+    dan: ['loc_ton:M', 'hoa_tinh:M', 'thien_ma:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Lộc Mã ở Mệnh, không ở Thiên Di'
+- expect: false
+  real_chart: {dob: '1945-02-18', hour: 9, gender: male}
+  menh: ti
+  at: hoi
+  than: hoi
+  stars:
+    mao: ['loc_ton:M']
+    mui: ['linh_tinh:H']
+    hoi: ['thien_ma:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  note: có Thiên Mã, thiếu Lộc

@@ -143,9 +143,18 @@ def test_in_palace_checks_condition_at_other_palace():
     assert not evaluate({"palace_has": "tu_vi"}, ctx)[0], "điều kiện thường vẫn xét tại cung hiện tại"
 
 
+def test_six_harmony_checks_condition_at_paired_palace():
+    # Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi
+    for a, b in (("ty", "suu"), ("dan", "hoi"), ("mao", "tuat"), ("thin", "dau"), ("ti", "than"), ("ngo", "mui")):
+        for x, y in ((a, b), (b, a)):
+            ctx = Context(synth(x, {y: ["loc_ton"]}), x)
+            assert evaluate({"six_harmony": {"palace_has": "loc_ton"}}, ctx)[0], (x, y)
+            assert not evaluate({"six_harmony": {"palace_has": "hoa_loc"}}, ctx)[0]
+
+
 DSL_OPS = {"palace_has", "palace_has_all", "palace_has_any", "trine_has_all", "trine_has_any", "opposite_has_any", "flank",
            "branch_in", "no_main_star", "is_body", "void", "void_on", "brightness_in", "star_at", "one_per_palace",
-           "same_palace", "count_at_least", "transforms", "in_palace", "year_stem_in", "birth_hour_in", "gender", "life_stage_in",
+           "same_palace", "count_at_least", "transforms", "in_palace", "six_harmony", "year_stem_in", "birth_hour_in", "gender", "life_stage_in",
            "all", "any", "not"}
 
 
@@ -155,7 +164,7 @@ def _ops(cond, out: set[str]) -> set[str]:
     if op in ("all", "any"):
         for c in arg:
             _ops(c, out)
-    elif op == "not":
+    elif op in ("not", "six_harmony"):
         _ops(arg, out)
     elif op == "in_palace":
         _ops(arg["when"], out)

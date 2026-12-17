@@ -1,0 +1,62 @@
+id: dao_hoa_pham_chu
+name_key: pattern.dao_hoa_pham_chu
+definition: >-
+  Tử Vi, Tham Lang đồng cung ở Mệnh, chỉ có ở Mão, Dậu (tr.159 câu 95). Sách gồm cả thế chiếu; rule chỉ lấy đồng cung.
+  Có Tả Phù, Hữu Bật thì bớt (tr.159). Gặp Không Kiếp: 'Cực cư Mão Dậu ngộ Kiếp Không' thiên về đời sống tu hành
+  (tr.150), đọc theo nghĩa hiện nay là rút khỏi danh lợi. Luôn kèm sat_pha_tham. Chưa xét Hóa Kỵ, Đào Hoa, Hồng Loan
+  (sách không nêu). Khớp 1.4% lá quét.
+scope: menh
+when: {palace_has_all: [tu_vi, tham_lang]}
+modifiers:
+- if: {trine_has_any: [ta_phu, huu_bat]}
+  effect: raise
+  note_key: pattern.dao_hoa_pham_chu.gap_ta_huu
+- if: {palace_has_any: [dia_khong, dia_kiep]}
+  effect: lower
+  note_key: pattern.dao_hoa_pham_chu.gap_khong_kiep
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-02-20', hour: 11, gender: male}
+  menh: mao
+  than: suu
+  stars:
+    mao: ['tu_vi:B', 'tham_lang:H']
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-09-28', hour: 6, gender: male}
+  menh: mao
+  than: mao
+  stars:
+    mao: ['tu_vi:B', 'tham_lang:H', huu_bat]
+    hoi: [ta_phu]
+  effects: [raise]
+  note: 'có ghi chú: gap_ta_huu'
+- expect: true
+  real_chart: {dob: '1944-12-02', hour: 8, gender: female}
+  menh: mao
+  than: mui
+  stars:
+    mao: ['tu_vi:B', 'tham_lang:H', 'dia_khong:H']
+    mui: ['dia_kiep:H']
+  effects: [lower]
+  note: 'có ghi chú: gap_khong_kiep'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 8, gender: female}
+  menh: ngo
+  than: tuat
+  stars:
+    ty: ['tham_lang:V']
+    ngo: ['tu_vi:M']
+    tuat: [huu_bat]
+  note: 'biên: Tham Lang ở xung chiếu, không đồng cung'
+- expect: false
+  real_chart: {dob: '1944-02-07', hour: 4, gender: male}
+  menh: tuat
+  than: ngo
+  stars:
+    thin: [ta_phu]
+    tuat: ['tham_lang:V', huu_bat]
+  note: Tham Lang thủ Mệnh không có Tử Vi

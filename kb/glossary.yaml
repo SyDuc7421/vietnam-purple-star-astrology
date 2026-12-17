@@ -1056,3 +1056,159 @@
   aliases: []
   gloss: Thái Dương đóng ở cung Phu Thê, đọc theo nam mệnh, nữ mệnh.
   forbidden_literal: []
+- id: tham_hoa_tuong_phung
+  kind: pattern
+  label: Tham Hỏa Tương Phùng
+  aliases: []
+  gloss: Tham Lang gặp Hỏa Tinh hoặc Linh Tinh đồng cung ở Mệnh.
+  forbidden_literal: []
+- id: nhat_le_trung_thien
+  kind: pattern
+  label: Nhật Lệ Trung Thiên
+  aliases: []
+  gloss: Thái Dương thủ Mệnh ở Ngọ, như mặt trời giữa trưa.
+  forbidden_literal: []
+- id: thuy_trung_que_ngac
+  kind: pattern
+  label: Thủy Trừng Quế Ngạc
+  aliases: []
+  gloss: Thái Âm thủ Mệnh ở Tý, như trăng soi nước trong.
+  forbidden_literal: []
+- id: tu_vi_cu_ngo
+  kind: pattern
+  label: Tử Vi Cư Ngọ
+  aliases: []
+  gloss: Tử Vi thủ Mệnh ở Ngọ, vị trí sáng nhất của đế tinh.
+  forbidden_literal: []
+- id: toa_quy_huong_quy
+  kind: pattern
+  label: Tọa Quý Hướng Quý
+  aliases: []
+  gloss: Thiên Khôi, Thiên Việt một sao ở Mệnh, một sao ở Thiên Di.
+  forbidden_literal: []
+- id: quan_tu_tai_da
+  kind: pattern
+  label: Quân Tử Tại Dã
+  aliases: []
+  gloss: Tứ Sát ở Mệnh trong khi chính tinh của Mệnh hãm địa.
+  forbidden_literal: []
+- id: tai_du_tu_cuu
+  kind: pattern
+  label: Tài Dữ Tù Cừu
+  aliases: []
+  gloss: Vũ Khúc, Liêm Trinh chia nhau giữ Mệnh và Thân.
+  forbidden_literal: []
+- id: dao_hoa_pham_chu
+  kind: pattern
+  label: Đào Hoa Phạm Chủ
+  aliases: []
+  gloss: Tử Vi, Tham Lang đồng cung ở Mệnh.
+  forbidden_literal: []
+- id: phiem_thuy_dao_hoa
+  kind: pattern
+  label: Phiếm Thủy Đào Hoa
+  aliases: []
+  gloss: Tham Lang thủ Mệnh ở Hợi hoặc Tý, như hoa đào trôi trên nước.
+  forbidden_literal: []
+- id: thien_am_trieu_cuong
+  kind: pattern
+  label: Thiện Ấm Triều Cương
+  aliases: []
+  gloss: Thiên Cơ, Thiên Lương thủ Mệnh ở Thìn hoặc Tuất.
+  forbidden_literal: []
+- id: chung_thuy_trieu_dong
+  kind: pattern
+  label: Chúng Thủy Triều Đông
+  aliases: []
+  gloss: Đại Hao, Tiểu Hao ở Mão, Dậu, Mệnh có một sao.
+  forbidden_literal: []
+- id: am_duong_phan_boi
+  kind: pattern
+  label: Âm Dương Phản Bối
+  aliases: []
+  gloss: Thái Dương, Thái Âm cùng hãm địa và cùng hội về Mệnh.
+  forbidden_literal: []
+- id: khoa_minh_loc_am
+  kind: pattern
+  label: Khoa Minh Lộc Ám
+  aliases: []
+  gloss: Hóa Khoa ở Mệnh, Lộc Tồn hoặc Hóa Lộc ở cung lục hợp.
+  forbidden_literal: []
+- id: liem_sat_dong_cung
+  kind: pattern
+  label: Liêm Sát Đồng Cung
+  aliases: []
+  gloss: Liêm Trinh, Thất Sát cùng thủ Mệnh ở Sửu hoặc Mùi.
+  forbidden_literal: []
+- id: than_cu_thien_di
+  kind: pattern
+  label: Thân cư Thiên Di
+  aliases: []
+  gloss: Cung Thân an tại Thiên Di.
+  forbidden_literal: []
+- id: than_cu_phuc_duc
+  kind: pattern
+  label: Thân cư Phúc Đức
+  aliases: []
+  gloss: Cung Thân an tại Phúc Đức.
+  forbidden_literal: []
+- id: loc_ma_thien_di
+  kind: pattern
+  label: Lộc Mã ở Thiên Di
+  aliases: []
+  gloss: Thiên Mã cùng Lộc Tồn hoặc Hóa Lộc ở Thiên Di.
+  forbidden_literal: []
+- id: tai_am_thien_di
+  kind: pattern
+  label: Tài Ấm Tọa Thiên Di
+  aliases: []
+  gloss: Vũ Khúc hoặc Thiên Lương sáng ở Thiên Di, hội Khoa Quyền Lộc.
+  forbidden_literal: []
+- id: thien_phu_tat_ach
+  kind: pattern
+  label: Thiên Phủ ở Tật Ách
+  aliases: []
+  gloss: Thiên Phủ đóng cung Tật Ách.
+  forbidden_literal: []
+- id: khong_kiep_phuc_duc
+  kind: pattern
+  label: Không Kiếp ở Phúc Đức
+  aliases: []
+  gloss: Địa Không hoặc Địa Kiếp đóng cung Phúc Đức.
+  forbidden_literal: []
+- id: that_sat_quan_loc
+  kind: pattern
+  label: Thất Sát Cư Quan
+  aliases: []
+  gloss: Thất Sát miếu, vượng ở cung Quan Lộc.
+  forbidden_literal: []
+- id: tai_cu_tai_vi
+  kind: pattern
+  label: Tài Cư Tài Vị
+  aliases: []
+  gloss: Tử Vi, Thiên Phủ hoặc Vũ Khúc ở Tài Bạch, gặp Khoa, Quyền.
+  forbidden_literal: []
+- id: nhat_nguyet_phu_mau
+  kind: pattern
+  label: Nhật Nguyệt ở Phụ Mẫu
+  aliases: []
+  gloss: Thái Dương hoặc Thái Âm đóng cung Phụ Mẫu.
+  forbidden_literal: []
+- id: tu_vi_tu_tuc
+  kind: pattern
+  label: Tử Vi ở Tử Tức
+  aliases: []
+  gloss: Tử Vi đóng cung Tử Tức.
+  forbidden_literal: []
+- id: ta_huu_no_boc
+  kind: pattern
+  label: Tả Hữu ở Nô Bộc
+  aliases: []
+  gloss: Tả Phù hoặc Hữu Bật đóng cung Nô Bộc.
+  forbidden_literal: []
+- id: loc_ton_dien_trach
+  kind: pattern
+  label: Lộc Tồn ở Điền Trạch
+  aliases: []
+  gloss: Lộc Tồn đóng cung Điền Trạch.
+  forbidden_literal: []

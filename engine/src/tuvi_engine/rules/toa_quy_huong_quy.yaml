@@ -1,0 +1,68 @@
+id: toa_quy_huong_quy
+name_key: pattern.toa_quy_huong_quy
+definition: >-
+  Thiên Khôi thủ Mệnh, Thiên Việt ở xung chiếu hoặc ngược lại (tr.142). Sách gộp cả trường hợp 'Khôi Việt chiếu mệnh';
+  rule chỉ lấy thế đối nhau vì chiếu tam hợp 'kém đi' (tr.46) và quá rộng. Theo cách an sao của engine chỉ xảy ra khi
+  Mệnh ở Sửu, Mùi, tuổi Giáp, Mậu. gap_khoa_quyen theo tr.156 câu 69; da_ky_thien_di theo tr.160 câu 114. Khớp 3.3% lá
+  quét.
+scope: menh
+when:
+  any:
+  - {all: [{palace_has: thien_khoi}, {opposite_has_any: [thien_viet]}]}
+  - {all: [{palace_has: thien_viet}, {opposite_has_any: [thien_khoi]}]}
+modifiers:
+- if: {trine_has_any: [hoa_khoa, hoa_quyen]}
+  effect: raise
+  note_key: pattern.toa_quy_huong_quy.gap_khoa_quyen
+- if: {opposite_has_any: [da_la, hoa_ky]}
+  effect: lower
+  note_key: pattern.toa_quy_huong_quy.da_ky_thien_di
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-02-07', hour: 1, gender: female}
+  menh: suu
+  than: mao
+  stars:
+    suu: ['da_la:D', thien_khoi]
+    ti: ['hoa_ky:H@thai_duong']
+    mui: [thien_viet]
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 1, gender: male}
+  menh: suu
+  than: mao
+  stars:
+    suu: ['da_la:D', thien_khoi, 'hoa_quyen:D@pha_quan']
+    mui: [thien_viet]
+    dau: ['hoa_khoa:H@vu_khuc']
+  effects: [raise]
+  note: 'có ghi chú: gap_khoa_quyen'
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 7, gender: male}
+  menh: mui
+  than: dau
+  stars:
+    suu: ['da_la:D', thien_khoi]
+    mao: ['hoa_ky:V@thai_duong']
+    mui: [thien_viet]
+  effects: [lower]
+  note: 'có ghi chú: da_ky_thien_di'
+- expect: false
+  real_chart: {dob: '1945-02-18', hour: 2, gender: female}
+  menh: ty
+  than: thin
+  stars:
+    ty: [thien_khoi]
+    than: [thien_viet]
+  note: 'biên: Khôi Việt cùng ở tam phương nhưng không đối nhau qua Mệnh'
+- expect: false
+  real_chart: {dob: '1946-02-04', hour: 3, gender: female}
+  menh: hoi
+  than: ti
+  stars:
+    mui: ['hoa_khoa:V@van_xuong']
+    hoi: [thien_khoi]
+  note: Thiên Khôi ở Mệnh, Thiên Việt không chiếu

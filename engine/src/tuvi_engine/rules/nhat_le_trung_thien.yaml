@@ -1,0 +1,107 @@
+id: nhat_le_trung_thien
+name_key: pattern.nhat_le_trung_thien
+definition: >-
+  Thái Dương đơn thủ Mệnh ở Ngọ (Nhật Lệ Trung Thiên tr.158; Kim Sán Quang Huy tr.142). Ở Ngọ Thái Dương luôn đứng một
+  mình. Tuổi Canh, Tân, Đinh, Kỷ hợp cách (tr.26). thai_duong_hoa_ky chỉ xảy ra ở tuổi Giáp. gap_tuan_triet theo thông
+  lệ (mây che mặt trời), sách chỉ nói chung là bị che lấp (tr.25). Kình Dương đồng cung (tr.163 khen là tướng uy hùng)
+  không đưa vào modifier vì kinh_duong_thu_menh đã xét. Khớp 0.6% lá quét.
+scope: menh
+when: {all: [{palace_has: thai_duong}, {branch_in: [ngo]}]}
+modifiers:
+- if: {year_stem_in: [canh, tan, dinh, ky]}
+  effect: raise
+  note_key: pattern.nhat_le_trung_thien.tuoi_hop_cach
+- if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
+  effect: raise
+  note_key: pattern.nhat_le_trung_thien.gap_cat
+- if: {void: any}
+  effect: lower
+  note_key: pattern.nhat_le_trung_thien.gap_tuan_triet
+- if: {transforms: {transformation: hoa_ky, star: thai_duong, where: palace}}
+  effect: lower
+  note_key: pattern.nhat_le_trung_thien.thai_duong_hoa_ky
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1956-09-26', hour: 3, gender: male}
+  menh: ngo
+  than: ty
+  stars:
+    ngo: ['thai_duong:M']
+  tuan: [thin, ti]
+  triet: [thin, ti]
+  year_stem: binh
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1957-06-13', hour: 0, gender: female}
+  menh: ngo
+  than: ngo
+  stars:
+    ngo: ['thai_duong:M', huu_bat]
+    tuat: ['van_xuong:D', 'hoa_ky:D@cu_mon']
+  tuan: [thin, ti]
+  triet: [dan, mao]
+  year_stem: dinh
+  effects: [raise]
+  note: 'có ghi chú: tuoi_hop_cach'
+- expect: true
+  real_chart: {dob: '1958-12-11', hour: 6, gender: female}
+  menh: ngo
+  than: ngo
+  stars:
+    ty: [huu_bat]
+    dan: [ta_phu]
+    ngo: ['thai_duong:M']
+    tuat: ['van_khuc:D']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  year_stem: mau
+  effects: [raise]
+  note: 'có ghi chú: gap_cat'
+- expect: true
+  real_chart: {dob: '1945-03-29', hour: 9, gender: female}
+  menh: ngo
+  than: ty
+  stars:
+    ty: [thien_khoi]
+    ngo: ['thai_duong:M']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  effects: [lower]
+  note: 'có ghi chú: gap_tuan_triet'
+- expect: true
+  real_chart: {dob: '1974-06-18', hour: 11, gender: male}
+  menh: ngo
+  than: thin
+  stars:
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+  tuan: [ty, suu]
+  triet: [than, dau]
+  year_stem: giap
+  effects: [lower]
+  note: 'có ghi chú: thai_duong_hoa_ky'
+- expect: false
+  real_chart: {dob: '1944-03-17', hour: 10, gender: female}
+  menh: ti
+  than: suu
+  stars:
+    suu: [thien_khoi]
+    ti: ['thai_duong:M', ta_phu, 'hoa_ky:H@thai_duong']
+    dau: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  note: Thái Dương thủ Mệnh ở Tỵ, sai chi
+- expect: false
+  real_chart: {dob: '1944-05-08', hour: 5, gender: male}
+  menh: ty
+  than: tuat
+  stars:
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  note: 'biên: Thái Dương ở Ngọ nhưng là Thiên Di'

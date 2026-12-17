@@ -1,0 +1,69 @@
+id: ta_huu_no_boc
+name_key: pattern.ta_huu_no_boc
+definition: >-
+  Tả Phù hoặc Hữu Bật đóng Nô Bộc: một tiếng gọi nhiều người đáp, nhiều người giúp việc (tr.88). du_doi: cả hai sao
+  cùng ở tam phương Nô Bộc. gap_sat theo tr.88 (kèm Tứ Sát, Không Kiếp rất kỵ, bị phản), đồng cung. Vế phú nôm Nô Bộc
+  có Hoa Cái, Đào Hoa, Hồng Loan cùng Phụ Bật (chuyện tình duyên phức tạp) không đưa vào vì chỉ có phú nôm nêu. Khớp
+  15.3% lá quét.
+scope: no_boc
+when: {palace_has_any: [ta_phu, huu_bat]}
+modifiers:
+- if: {trine_has_all: [ta_phu, huu_bat]}
+  effect: raise
+  note_key: pattern.ta_huu_no_boc.du_doi
+- if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
+  effect: lower
+  note_key: pattern.ta_huu_no_boc.gap_sat
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-03-30', hour: 1, gender: female}
+  menh: mao
+  at: than
+  than: ti
+  stars:
+    ty: ['dia_kiep:H']
+    than: [huu_bat]
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-01-25', hour: 3, gender: male}
+  menh: hoi
+  at: thin
+  than: ti
+  stars:
+    thin: [ta_phu]
+    than: ['dia_khong:D']
+    tuat: [huu_bat]
+  effects: [raise]
+  note: 'có ghi chú: du_doi'
+- expect: true
+  real_chart: {dob: '1944-06-29', hour: 3, gender: male}
+  menh: mao
+  at: than
+  than: dau
+  stars:
+    dan: ['dia_kiep:D']
+    than: ['dia_khong:D', ta_phu]
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
+- expect: false
+  real_chart: {dob: '1944-03-04', hour: 5, gender: female}
+  menh: tuat
+  at: mao
+  than: than
+  stars:
+    mao: ['kinh_duong:H', 'linh_tinh:D']
+    dau: ['hoa_tinh:B', huu_bat]
+  note: 'biên: Tả/Hữu ở xung chiếu (Huynh Đệ)'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 0, gender: female}
+  menh: dan
+  at: mui
+  than: dan
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  note: Tả Hữu không hội về Nô Bộc

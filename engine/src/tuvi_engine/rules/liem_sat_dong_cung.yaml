@@ -1,0 +1,77 @@
+id: liem_sat_dong_cung
+name_key: pattern.liem_sat_dong_cung
+definition: >-
+  Liêm Trinh, Thất Sát đồng cung thủ Mệnh, chỉ có ở Sửu, Mùi. Sách hai chiều: ở đất sáng thì là người tích được của
+  (tr.29; tr.152 câu 5: Hỏa chế Kim thành quyền); gặp Hóa Kỵ, sát tinh, hao tinh thì thành hạ cách (tr.39, 152, 159).
+  gap_loc theo thông lệ. Nhánh gặp Hóa Kỵ trùng combo liem_trinh_that_sat_hoa_ky.menh. Luôn kèm sat_pha_tham. Khớp
+  1.4% lá quét.
+scope: menh
+when: {palace_has_all: [liem_trinh, that_sat]}
+modifiers:
+- if: {palace_has_any: [loc_ton, hoa_loc]}
+  effect: raise
+  note_key: pattern.liem_sat_dong_cung.gap_loc
+- if: {palace_has: hoa_ky}
+  effect: lower
+  note_key: pattern.liem_sat_dong_cung.gap_ky
+- if: {palace_has_any: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh]}
+  effect: lower
+  note_key: pattern.liem_sat_dong_cung.gap_sat
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1945-02-18', hour: 7, gender: male}
+  menh: mui
+  than: dau
+  stars:
+    mao: ['loc_ton:M']
+    mui: ['liem_trinh:D', 'that_sat:D']
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1944-07-12', hour: 11, gender: female}
+  menh: mui
+  than: ti
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H', 'hoa_tinh:D']
+    mui: ['liem_trinh:D', 'that_sat:D', 'hoa_loc:B@liem_trinh']
+  effects: [raise]
+  note: 'có ghi chú: gap_loc'
+- expect: true
+  real_chart: {dob: '1946-02-17', hour: 1, gender: male}
+  menh: suu
+  than: mao
+  stars:
+    suu: ['liem_trinh:D', 'that_sat:D', 'hoa_ky:D@liem_trinh']
+    ti: ['loc_ton:D']
+  effects: [lower]
+  note: 'có ghi chú: gap_ky'
+- expect: true
+  real_chart: {dob: '1945-11-05', hour: 10, gender: female}
+  menh: suu
+  than: dau
+  stars:
+    suu: ['liem_trinh:D', 'that_sat:D', 'dia_khong:H', 'hoa_tinh:B']
+    dau: ['dia_kiep:H']
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
+- expect: false
+  real_chart: {dob: '1944-02-07', hour: 9, gender: female}
+  menh: ti
+  than: hoi
+  stars:
+    suu: ['da_la:D']
+    ti: ['that_sat:V', 'hoa_tinh:D']
+    dau: ['liem_trinh:H', 'hoa_loc:M@liem_trinh']
+  note: 'biên: Liêm Trinh ở tam phương, không đồng cung'
+- expect: false
+  real_chart: {dob: '1944-02-07', hour: 2, gender: male}
+  menh: ty
+  than: thin
+  stars:
+    ty: ['liem_trinh:V', 'hoa_loc:M@liem_trinh']
+    thin: ['hoa_tinh:D']
+    than: ['linh_tinh:H']
+  note: Liêm Trinh thủ Mệnh không có Thất Sát

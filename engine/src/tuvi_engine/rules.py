@@ -13,6 +13,7 @@ Mỗi điều kiện là một dict một khóa. Primitive:
   count_at_least: {stars: [...], min: n, where: palace|trine}   # có ≥ n sao trong danh sách
   transforms: {transformation, star, where: palace|trine}          # Hóa này đúng là Hóa của sao gốc `star`
   in_palace: {palace, when: đk}                         # xét `when` tại cung khác (liên kết giữa các cung)
+  six_harmony: đk                  # xét đk tại cung lục hợp (Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi)
   year_stem_in: [can]              # can năm sinh (giap, at, … quy)
   birth_hour_in: [chi]             # chi giờ sinh
   gender: male|female              # giới tính người xem (nam mệnh, nữ mệnh)
@@ -135,6 +136,8 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     if op == "in_palace":
         other = next(b for b, p in ctx.by_branch.items() if p["name"] == arg["palace"])
         return evaluate(arg["when"], Context(ctx.chart, other))
+    if op == "six_harmony":
+        return evaluate(arg, Context(ctx.chart, BRANCHES[(1 - BRANCHES.index(ctx.branch)) % 12]))
     if op == "year_stem_in":
         return ctx.center["stem_branch"]["year"].split("_")[0] in arg, set()
     if op == "gender":

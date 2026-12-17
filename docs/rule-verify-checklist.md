@@ -197,3 +197,14 @@ Nguồn: docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md (web thực hành
 - Rule mới theo giới: `thai_am_phu_the` (8,32%; `nam_mieu_vuong` raise chỉ nam mệnh, `ham_thieu_cat` lower), `thai_duong_phu_the` (8,34%; `nu_mieu_vuong_gap_cat`, `nam_mieu_vuong_gap_cat` raise, `ham_gap_sat`, `thai_duong_hoa_ky` lower). Test `test_phu_the_modifier_by_gender` kiểm đúng ghi chú theo giới.
 - than_cu_phu_the: không thêm modifier theo giới (nguồn nữ mệnh chỉ một blog), chỉ ghi vào KB.
 - Ba rule mới để `draft`: cần đọc nguyên trang nguồn web trước khi nâng.
+
+### Đợt 14 — 26 rule mới, nâng 7 rule draft (2026-12-17)
+Nguồn: Tử Vi Đẩu Số Toàn Thư đọc trực tiếp, trang ghi trong `definition` từng rule. Tỉ lệ khớp quét 37.572 lá. Cả 26 rule để `draft` (người viết tự kiểm, chưa có lượt review độc lập).
+- Ở Mệnh: tham_hoa_tuong_phung (1,4%), nhat_le_trung_thien (0,6%), thuy_trung_que_ngac (0,8%), tu_vi_cu_ngo (0,9%), toa_quy_huong_quy (3,3%), quan_tu_tai_da (7,7%), tai_du_tu_cuu (2,7%), dao_hoa_pham_chu (1,4%), phiem_thuy_dao_hoa (1,6%), thien_am_trieu_cuong (1,4%), chung_thuy_trieu_dong (5,0%), am_duong_phan_boi (7,8%), khoa_minh_loc_am (1,3%), liem_sat_dong_cung (1,4%).
+- Cung khác: than_cu_thien_di, than_cu_phuc_duc (16,7%), loc_ma_thien_di (1,4%), tai_am_thien_di (4,0%), thien_phu_tat_ach (8,3%), khong_kiep_phuc_duc (15,4%), that_sat_quan_loc (4,2%), tai_cu_tai_vi (11,0%), nhat_nguyet_phu_mau (15,1%), tu_vi_tu_tuc (8,3%), ta_huu_no_boc (15,3%), loc_ton_dien_trach (8,3%).
+- DSL thêm `six_harmony: đk` (xét điều kiện tại cung lục hợp), cho khoa_minh_loc_am.
+- Luôn kèm rule khác (KB ghi "cùng một dữ kiện"): bốn cách có Tham Lang/Thất Sát ở Mệnh và that_sat_quan_loc với sat_pha_tham; tu_vi_cu_ngo với tu_phu_vu_tuong; thuy_trung_que_ngac, thien_am_trieu_cuong với co_nguyet_dong_luong; loc_ma_thien_di với loc_ma_giao_tri; loc_ton_dien_trach với kinh_duong_quan_loc.
+- Sách tự trái nhau, KB nêu cả hai mặt: thien_am_trieu_cuong (khen tr.24, 144, 158; chê tr.70, 113), tham_hoa_tuong_phung ở tứ mộ (tr.33, 153–154, 164; tr.149 chỉ trung bình). am_duong_phan_boi không thêm vế "Tuần Triệt làm sáng lại" của thông lệ vì tr.164 nói ngược.
+- Không thêm: Mã Đầu Đới Kiếm (Kình Ngọ giữ như đã chốt); Tài Ấn Hiệp Lộc (vị trí không xảy ra trong tam phương); Kim Dư Phù Giá (sách cho là không đúng).
+- Nâng `agent_reviewed` sau khi đối chiếu trang sách: than_cu_quan_loc, than_cu_tai_bach, than_cu_phu_the (trang đúng là tr.64), kinh_duong_quan_loc, kinh_duong_tai_bach, loc_ton_tai_bach, loc_ton_phu_the.
+- Còn `draft` từ trước: ta_huu_phu_the, thai_am_phu_the, thai_duong_phu_the (cần đọc nguyên trang nguồn web).

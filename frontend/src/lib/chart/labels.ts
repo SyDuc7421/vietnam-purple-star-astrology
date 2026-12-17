@@ -37,6 +37,17 @@ export const PATTERN_LABEL: Record<string, string> = {
   kinh_duong_quan_loc: "Kình Dương ở Quan Lộc", kinh_duong_tai_bach: "Kình Dương ở Tài Bạch",
   loc_ton_tai_bach: "Lộc Tồn ở Tài Bạch", loc_ton_phu_the: "Lộc Tồn ở Phu Thê",
   ta_huu_phu_the: "Tả Hữu ở Phu Thê", thai_am_phu_the: "Thái Âm ở Phu Thê", thai_duong_phu_the: "Thái Dương ở Phu Thê",
+  tham_hoa_tuong_phung: "Tham Hỏa Tương Phùng", nhat_le_trung_thien: "Nhật Lệ Trung Thiên",
+  thuy_trung_que_ngac: "Thủy Trừng Quế Ngạc", tu_vi_cu_ngo: "Tử Vi Cư Ngọ", toa_quy_huong_quy: "Tọa Quý Hướng Quý",
+  quan_tu_tai_da: "Quân Tử Tại Dã", tai_du_tu_cuu: "Tài Dữ Tù Cừu", dao_hoa_pham_chu: "Đào Hoa Phạm Chủ",
+  phiem_thuy_dao_hoa: "Phiếm Thủy Đào Hoa", thien_am_trieu_cuong: "Thiện Ấm Triều Cương",
+  chung_thuy_trieu_dong: "Chúng Thủy Triều Đông", am_duong_phan_boi: "Âm Dương Phản Bối",
+  khoa_minh_loc_am: "Khoa Minh Lộc Ám", liem_sat_dong_cung: "Liêm Sát Đồng Cung",
+  than_cu_thien_di: "Thân cư Thiên Di", than_cu_phuc_duc: "Thân cư Phúc Đức", loc_ma_thien_di: "Lộc Mã ở Thiên Di",
+  tai_am_thien_di: "Tài Ấm Tọa Thiên Di", thien_phu_tat_ach: "Thiên Phủ ở Tật Ách",
+  khong_kiep_phuc_duc: "Không Kiếp ở Phúc Đức", that_sat_quan_loc: "Thất Sát Cư Quan", tai_cu_tai_vi: "Tài Cư Tài Vị",
+  nhat_nguyet_phu_mau: "Nhật Nguyệt ở Phụ Mẫu", tu_vi_tu_tuc: "Tử Vi ở Tử Tức", ta_huu_no_boc: "Tả Hữu ở Nô Bộc",
+  loc_ton_dien_trach: "Lộc Tồn ở Điền Trạch",
 };
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
@@ -69,6 +80,9 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   nhat_nguyet_quyen_loc: "Nhật/Nguyệt hóa Quyền/Lộc", nhat_nguyet_hoa_ky: "Nhật/Nguyệt hóa Kỵ", don_thu_gap_sat_ky: "một sao, gặp sát/Kỵ",
   nam_mieu_vuong: "nam mệnh, sao miếu vượng", ham_thieu_cat: "hãm, ít cát tinh", nu_mieu_vuong_gap_cat: "nữ mệnh, sao sáng gặp cát tinh",
   nam_mieu_vuong_gap_cat: "nam mệnh, sao sáng gặp cát tinh", ham_gap_sat: "hãm, gặp sát tinh", thai_duong_hoa_ky: "Thái Dương hóa Kỵ",
+  mieu_vuong: "Tham Lang miếu vượng", gap_sat_ky: "gặp sát tinh/Hóa Kỵ", da_ky_thien_di: "Đà La/Hóa Kỵ ở Thiên Di", gap_kinh_da_ky: "gặp Kình Đà/Hóa Kỵ",
+  gap_co_cu: "gặp Thiên Cơ/Cự Môn", gap_vu_khuc: "gặp Vũ Khúc", gap_tu_sat_dong: "Tứ Sát đồng cung", dan_than: "ở Dần, Thân",
+  nhat_nguyet_sang: "sao miếu vượng", nhat_nguyet_ham: "sao hãm", du_doi: "đủ Tả Hữu",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

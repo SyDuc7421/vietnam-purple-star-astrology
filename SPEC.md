@@ -329,7 +329,7 @@ evidence: [trine]                     # fact types dùng làm căn cứ
 status: draft                         # draft | agent_reviewed | expert_reviewed
 review: { by: null, at: null, notes: null }
 ```
-- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `trine_has_all/any`, `opposite_has_any`, `flank`, `brightness_in`, `branch_in`, `no_main_star`, `not`, `all/any`. Bản cài đặt thêm `is_body`, `void`, `void_on`, `star_at`, `one_per_palace`, `same_palace`, `count_at_least`, `transforms`, `in_palace` (engine/src/tuvi_engine/rules.py).
+- Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `trine_has_all/any`, `opposite_has_any`, `flank`, `brightness_in`, `branch_in`, `no_main_star`, `not`, `all/any`. Bản cài đặt thêm `is_body`, `void`, `void_on`, `star_at`, `one_per_palace`, `same_palace`, `count_at_least`, `transforms`, `in_palace`, `six_harmony` (engine/src/tuvi_engine/rules.py).
 - Test dương/âm khai báo ngay trong file rule (`tests:` — lá số tổng hợp theo `menh`, `stars`, `than`, `tuan`, `triet`).
 - Output: `RuleMatch { rule_id, palace, effect[], evidence_fact_ids[] }`.
 

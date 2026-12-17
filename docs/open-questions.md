@@ -16,7 +16,7 @@ Cập nhật 2026-10-22. Đã chốt E1–E3, P14, P18, R1, K1, K2, AI1, AI2, P3
 
 | # | Câu hỏi | Bối cảnh | Phương án | Ảnh hưởng |
 |---|---|---|---|---|
-| R3 ⚪ | Xét cách cục cho cung nào? | 30 rule hiện chỉ xét cung Mệnh. Engine hỗ trợ `scope: any`/từng cung. | **(a) Mệnh trước, mở rộng khi viết KB** · (b) thêm Thân, Quan, Tài ngay | panel các cung khác hiện "không có cách cục" |
+| R3 ⚪ | Xét cách cục cho cung nào? | Ban đầu chỉ xét cung Mệnh; từ 2026-12-16 có rule ở cung khác (đợt 14: 81 rule, 24 rule ngoài Mệnh). Engine hỗ trợ `scope: any`/từng cung. | **(a) Mệnh trước, mở rộng khi viết KB** · (b) thêm Thân, Quan, Tài ngay | panel các cung khác hiện "không có cách cục" |
 
 ## C. Luận giải AI (M5)
 

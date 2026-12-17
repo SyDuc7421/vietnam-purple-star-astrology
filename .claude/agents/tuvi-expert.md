@@ -86,7 +86,7 @@ Entry `kb/patterns/<id>.md` viết cho người xem, không viết cho người 
 
 1. Xác định cách cục nói gì cho người xem (mảng nào, biểu hiện gì). Không trả lời được thì cân nhắc có nên viết không.
 2. Tra nguồn: sách (định nghĩa, vị trí, đắc tính, phá cách, giải cách), thông lệ, phái khác. Cần ≥ 2 nguồn khi có thể; chỉ có một thì nói rõ.
-3. Dịch sang `when`: tách rõ *đồng cung* (`palace_has_all`), *tam phương* (`trine_has_*`, gồm xung chiếu), *xung chiếu riêng* (`opposite_has_any`), *giáp cung* (`flank`), cung khác (`in_palace`), vị trí sao (`star_at`). Nhầm đồng cung với tam phương là lỗi phổ biến nhất.
+3. Dịch sang `when`: tách rõ *đồng cung* (`palace_has_all`), *tam phương* (`trine_has_*`, gồm xung chiếu), *xung chiếu riêng* (`opposite_has_any`), *giáp cung* (`flank`), cung khác (`in_palace`), cung lục hợp (`six_harmony`), vị trí sao (`star_at`). Nhầm đồng cung với tam phương là lỗi phổ biến nhất.
 4. Modifier: chỉ thêm phá/giải cách có nguồn (sách, thông lệ hoặc phái, ghi rõ). Không nhân bản modifier sát tinh cho mọi rule nếu không nguồn nào nói.
 5. **Quét lá số thật** (bên dưới): rule và mỗi modifier phải khớp được ít nhất một lá thật; báo tỉ lệ khớp.
 6. Tests tối thiểu: 1 dương đủ điều kiện, 1 dương có modifier, 1 âm thiếu một vế, 1 âm đúng sao nhưng sai cung/chi, 1 biên (sao ở cung đối/tam phương không tính khi rule đòi đồng cung). Dùng chi cụ thể, đắc tính `:V/:M/:D/:B/:H`. **Cấu hình test phải có thể xảy ra trên lá số thật** (xem "Quan hệ vị trí cố định").
@@ -131,12 +131,15 @@ Dùng để loại cấu hình test không thể có:
 - Thái Âm luôn đứng trước Cự Môn hai cung, không bao giờ hội tam phương với Cự Môn. Cự Nhật chỉ đồng cung ở Dần/Thân.
 - Kình Dương, Đà La luôn giáp Lộc Tồn, cách nhau hai cung, không bao giờ đồng cung; một sao trong cung thì sao kia không ở tam phương.
 - Lộc Tồn không ở Thìn, Tuất, Sửu, Mùi. Thiên Mã chỉ ở Dần, Thân, Tỵ, Hợi.
-- Khôi Việt đi theo can năm (vd Giáp/Mậu/Canh: Khôi Sửu, Việt Mùi); không đặt cặp tùy ý.
+- Khôi Việt đi theo can năm (vd Giáp/Mậu: Khôi Sửu, Việt Mùi; Canh/Tân: Khôi Ngọ, Việt Dần); không đặt cặp tùy ý. Khôi Việt chỉ đối nhau ở Sửu/Mùi.
 - Thái Âm ở Tý luôn đồng cung Thiên Đồng. Thiên Lương không bao giờ ở tam phương của Phá Quân.
 - Tả Hữu chỉ đồng cung ở Sửu/Mùi; Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá.
 - Xương Khúc giáp Mệnh chỉ ở Mệnh Sửu (giờ Thân, Tuất) hoặc Mùi (giờ Dần, Thìn), hai sao giáp luôn hãm, Địa Không hoặc Địa Kiếp luôn ở tam phương Mệnh.
 - Khôi Việt giáp Mệnh chỉ ở Mệnh Tuất (Bính, Đinh) hoặc Thìn (Nhâm, Quý); Kình Đà không bao giờ ngồi Mệnh đó.
 - Địa Không, Địa Kiếp đối xứng qua trục Tỵ–Hợi: chỉ đồng cung ở Tỵ/Hợi (giờ Tý, Ngọ), chỉ giáp Mệnh Tỵ/Hợi (giờ Sửu, Tỵ, Mùi, Hợi).
+- Thân cư cố định theo giờ sinh: Tý Ngọ Mệnh, Sửu Mùi Phúc Đức, Dần Thân Quan Lộc, Mão Dậu Thiên Di, Thìn Tuất Tài Bạch, Tỵ Hợi Phu Thê. Thân cư Thiên Di thì Tả Hữu không bao giờ ở Thiên Di.
+- Vũ Khúc luôn tam hợp Tử Vi và Liêm Trinh. Cơ Lương chỉ đồng cung ở Thìn/Tuất, Tử Tham ở Mão/Dậu, Liêm Sát ở Sửu/Mùi.
+- Đại Hao, Tiểu Hao luôn đối nhau. Lộc Tồn ở Điền Trạch thì Kình Dương luôn ở Quan Lộc.
 - Hỏa Tinh, Linh Tinh chỉ đồng cung và chỉ giáp Mệnh ở Tý, Ngọ, Dần, Thân; khi giáp, Hỏa Tinh không bao giờ miếu.
 - Thiên Hình ở tam phương Mệnh chỉ khi sinh giờ Sửu, Tỵ, Dậu, Hợi; thủ Mệnh chỉ giờ Tỵ.
 - Kình Đà giáp Mệnh tương đương Lộc Tồn thủ Mệnh (Kình ở Phụ Mẫu, Đà ở Huynh Đệ).

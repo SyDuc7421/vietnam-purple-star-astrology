@@ -1,0 +1,75 @@
+id: am_duong_phan_boi
+name_key: pattern.am_duong_phan_boi
+definition: >-
+  Thái Dương và Thái Âm đều hãm, cùng ở Mệnh hoặc tam phương tứ chính Mệnh (sách: Nhật Nguyệt phản bối thì không nên
+  chiếu, tr.152 câu 9; Thái Dương phản bối, tr.108; Nguyệt Mão, Nhật Tuất, tr.49, 153). Tên cách theo thông lệ.
+  nhat_nguyet_quyen_loc, nhat_nguyet_hoa_ky cùng định nghĩa với nhat_nguyet_tinh_minh. Không thêm vế 'Tuần Triệt làm
+  sáng lại' của thông lệ vì tr.164 câu 34 nói Nguyệt hãm gặp Triệt vẫn không thành quý. Đối nghĩa với
+  nhat_nguyet_tinh_minh, hai cách không bao giờ cùng lá. Không bao giờ cùng lá với nhat_nguyet_tang_huy (Cự Môn thủ
+  Mệnh thì Thái Âm không hội về). Khớp 7.8% lá quét.
+scope: menh
+when:
+  all:
+  - {brightness_in: {star: thai_duong, levels: [H], where: trine}}
+  - {brightness_in: {star: thai_am, levels: [H], where: trine}}
+modifiers:
+- if:
+    any:
+    - {transforms: {transformation: hoa_quyen, star: thai_duong, where: trine}}
+    - {transforms: {transformation: hoa_loc, star: thai_duong, where: trine}}
+    - {transforms: {transformation: hoa_quyen, star: thai_am, where: trine}}
+    - {transforms: {transformation: hoa_loc, star: thai_am, where: trine}}
+  effect: raise
+  note_key: pattern.am_duong_phan_boi.nhat_nguyet_quyen_loc
+- if:
+    any:
+    - {transforms: {transformation: hoa_ky, star: thai_duong, where: trine}}
+    - {transforms: {transformation: hoa_ky, star: thai_am, where: trine}}
+  effect: lower
+  note_key: pattern.am_duong_phan_boi.nhat_nguyet_hoa_ky
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1946-02-04', hour: 3, gender: female}
+  menh: hoi
+  than: ti
+  stars:
+    mao: ['thai_am:H']
+    hoi: ['thai_duong:H']
+  effects: []
+  note: đủ điều kiện, không ghi chú
+- expect: true
+  real_chart: {dob: '1947-02-03', hour: 3, gender: female}
+  menh: hoi
+  than: ti
+  stars:
+    mao: ['thai_am:H', 'hoa_loc:M@thai_am']
+    ti: ['hoa_ky:H@cu_mon']
+    hoi: ['thai_duong:H']
+  effects: [raise]
+  note: 'có ghi chú: nhat_nguyet_quyen_loc'
+- expect: true
+  real_chart: {dob: '1944-02-07', hour: 8, gender: male}
+  menh: ngo
+  than: tuat
+  stars:
+    ty: ['thai_duong:H', 'hoa_ky:M@thai_duong']
+    dan: ['thai_am:H']
+  effects: [lower]
+  note: 'có ghi chú: nhat_nguyet_hoa_ky'
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 0, gender: female}
+  menh: dan
+  than: dan
+  stars:
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+    than: ['thai_am:V']
+  note: Nhật Nguyệt cùng sáng hội về Mệnh, là Nhật Nguyệt Tịnh Minh
+- expect: false
+  real_chart: {dob: '1944-01-25', hour: 6, gender: female}
+  menh: than
+  than: than
+  stars:
+    than: ['thai_duong:H', 'hoa_ky:V@thai_duong']
+  note: 'biên: chỉ Thái Dương hãm hội về, Thái Âm không chiếu'
