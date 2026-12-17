@@ -3,7 +3,7 @@ name_key: pattern.than_cu_phu_the
 definition: >-
   Cung Thân an ở Phu Thê (Thân cư Phu Thê). Theo cách an sao chỉ xảy ra khi sinh giờ Tỵ hoặc Hợi (quét: 100%). Sách:
   Mệnh là thể, Thân là dụng (tr.64); Thân ở Phu Thê thì nam có vợ giỏi nhưng hay nể vợ, nữ có chồng cứng cỏi và rất
-  phục chồng (tr.63–64 theo kb/palace/phu_the.md; chưa đối chiếu lại trang nào trong hai trang). Thông lệ Tử Vi Việt: nửa sau đời
+  phục chồng (tr.64). Thông lệ Tử Vi Việt: nửa sau đời
   chịu ảnh hưởng lớn của hôn nhân và người phối ngẫu. Lời sách theo giới không thành modifier vì không nói cách mạnh hay yếu đi (effect chỉ raise|lower); KB ghi theo giới,
   thêm ý nữ mệnh lo cả nhà chồng lẫn nhà mình theo một blog (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3,
   nguồn đơn lẻ). Modifier: gap_sat theo ý chung phần luận Phu Thê (tr.82: Tử Vi, Thiên Cơ, Thiên Đồng, Thiên Lương, Thiên Tướng
@@ -21,8 +21,11 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.than_cu_phu_the.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.64 (nam nể vợ, nữ phục chồng), tr.82; gap_tuan_triet theo thông lệ'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 11, gender: female}

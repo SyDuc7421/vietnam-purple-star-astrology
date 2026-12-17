@@ -9,8 +9,11 @@ definition: >-
   bền nhưng ít sôi nổi. Lộc Tồn không đóng Thìn Tuất Sửu Mùi.
 scope: phu_the
 when: {palace_has: loc_ton}
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.83 (Lộc Tồn ở Phu Thê)'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 10, gender: male}

@@ -2,9 +2,9 @@
 key: pattern.than_cu_phu_the
 version: 2
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.64 (Mệnh là thể, Thân là dụng), tr.63–64 (Thân ở Phu Thê, theo kb/palace/phu_the.md; chưa đối chiếu lại trang), tr.82 (sao ở Phu Thê gặp sát tinh); phần còn lại theo thông lệ Tử Vi Việt', 'số liệu quét 47.808 lá (60 năm can chi)', 'web thực hành Trung Quốc, nguồn thứ cấp (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3; ý về nữ mệnh chỉ từ một blog)']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.64 (Mệnh là thể, Thân là dụng; Thân ở Phu Thê), tr.82 (sao ở Phu Thê gặp sát tinh); phần còn lại theo thông lệ Tử Vi Việt', 'số liệu quét 47.808 lá (60 năm can chi)', 'web thực hành Trung Quốc, nguồn thứ cấp (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3; ý về nữ mệnh chỉ từ một blog)']
 ---
-**Tính chất:** Cung Thân an ở Phu Thê (Thân cư Phu Thê), chỉ có ở người sinh giờ Tỵ hoặc giờ Hợi, khoảng 1 trên 6 lá số. Sách cho nam có vợ giỏi nhưng hay nể vợ, nữ có chồng cứng cỏi và rất phục chồng (tr.63–64). Đọc chung cho cả hai: người bạn đời có cá tính và năng lực, có tiếng nói lớn trong nhà; mình dễ nghe theo. Theo thông lệ, từ khoảng ba mươi tuổi hôn nhân và người phối ngẫu ảnh hưởng nhiều tới hướng đi của đời mình.
+**Tính chất:** Cung Thân an ở Phu Thê (Thân cư Phu Thê), chỉ có ở người sinh giờ Tỵ hoặc giờ Hợi, khoảng 1 trên 6 lá số. Sách cho nam có vợ giỏi nhưng hay nể vợ, nữ có chồng cứng cỏi và rất phục chồng (tr.64). Đọc chung cho cả hai: người bạn đời có cá tính và năng lực, có tiếng nói lớn trong nhà; mình dễ nghe theo. Theo thông lệ, từ khoảng ba mươi tuổi hôn nhân và người phối ngẫu ảnh hưởng nhiều tới hướng đi của đời mình.
 
 **Biểu hiện:**
 - Con người: coi trọng gia đình và người bạn đời; quyết định lớn thường bàn với nhau, chịu ảnh hưởng của nhau.

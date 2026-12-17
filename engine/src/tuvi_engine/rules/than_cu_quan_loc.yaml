@@ -3,7 +3,7 @@ name_key: pattern.than_cu_quan_loc
 definition: >-
   Cung Thân an ở Quan Lộc (Thân cư Quan Lộc). Theo cách an sao chỉ xảy ra khi sinh giờ Dần hoặc Thân (quét: 100%
   lá khớp sinh hai giờ này). Sách: Mệnh là thể, Thân là dụng (tr.64, như rule than_menh_dong_cung); Thân ở Quan Lộc
-  chủ quý, thiên về danh vị (tr.64, theo kb/patterns/than_menh_dong_cung.md; kb/palace/quan_loc.md ghi tr.63–64). Thông lệ Tử Vi Việt:
+  chủ quý, thiên về danh vị (tr.64). Thông lệ Tử Vi Việt:
   cung Thân nói nửa sau đời, từ khoảng ba mươi tuổi, nên người Thân cư Quan Lộc lấy công việc, chức phận làm trục của
   đời mình; cách cục tốt xấu theo chất lượng cung Quan Lộc. Modifier: gap_sat theo ý chung của phần luận Quan Lộc
   (tr.78–80: Tử Vi, Thiên Phủ, Thiên Tướng, Thiên Lương, Phá Quân ở Quan Lộc gặp Kình Đà, Hỏa Linh, Không Kiếp thì
@@ -29,8 +29,11 @@ modifiers:
     count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 2, where: palace}
   effect: raise
   note_key: pattern.than_cu_quan_loc.gap_cat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.64 (Thân ở Quan Lộc chủ quý), tr.78–80; gap_tuan_triet theo thông lệ'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}

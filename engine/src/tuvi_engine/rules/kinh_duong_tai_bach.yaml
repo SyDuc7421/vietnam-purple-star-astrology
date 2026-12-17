@@ -24,8 +24,11 @@ modifiers:
     - trine_has_any: [dia_khong, dia_kiep]
   effect: lower
   note_key: pattern.kinh_duong_tai_bach.gap_khong_kiep
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.81 (Kình Dương ở Tài Bạch)'
 tests:
 - expect: true
   real_chart: {dob: '1945-02-13', hour: 6, gender: male}

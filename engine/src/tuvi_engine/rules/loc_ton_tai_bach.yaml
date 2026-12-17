@@ -18,8 +18,11 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.loc_ton_tai_bach.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.81 (Lộc Tồn ở Tài Bạch), tr.47, tr.157, tr.159'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 8, gender: female}

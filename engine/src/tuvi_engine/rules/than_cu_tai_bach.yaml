@@ -2,8 +2,7 @@ id: than_cu_tai_bach
 name_key: pattern.than_cu_tai_bach
 definition: >-
   Cung Thân an ở Tài Bạch (Thân cư Tài Bạch). Theo cách an sao chỉ xảy ra khi sinh giờ Thìn hoặc Tuất (quét: 100%).
-  Sách: Mệnh là thể, Thân là dụng (tr.64); Thân ở Tài Bạch chủ phú, thiên về tiền của (tr.64, theo
-  kb/patterns/than_menh_dong_cung.md; kb/palace/tai_bach.md ghi tr.63–64). Thông lệ Tử Vi Việt: nửa sau đời xoay quanh chuyện làm ra và
+  Sách: Mệnh là thể, Thân là dụng (tr.64); Thân ở Tài Bạch chủ phú, thiên về tiền của (tr.64). Thông lệ Tử Vi Việt: nửa sau đời xoay quanh chuyện làm ra và
   giữ tiền; người thực tế, đo việc bằng kết quả cụ thể. Modifier: gap_sat theo ý chung phần luận Tài Bạch (tr.80–81:
   Tử Vi, Thiên Cơ, Thiên Phủ, Thiên Tướng, Thiên Lương ở Tài Bạch gặp Kình Đà, Hỏa Linh, Không Kiếp thì tiền không
   vượng, hao vốn, thành bại thất thường), ngưỡng chung của project; gap_loc theo tr.81 (Lộc Tồn ở Tài Bạch tiền đến tự
@@ -25,8 +24,11 @@ modifiers:
 - if: {palace_has_any: [loc_ton, hoa_loc]}
   effect: raise
   note_key: pattern.than_cu_tai_bach.gap_loc
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review:
+  by: agent:tuvi-expert
+  at: '2026-12-17'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.64 (Thân ở Tài Bạch chủ phú), tr.80–81; gap_tuan_triet theo thông lệ'
 tests:
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 10, gender: female}
