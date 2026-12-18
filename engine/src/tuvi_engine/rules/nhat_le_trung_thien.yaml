@@ -16,7 +16,17 @@ sources:
 - {work: quanshu_vi, loc: tr.25}
 - {work: quanshu_vi, loc: tr.163}
 - {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_zh, quote_zh: '太陽居午，謂之日麗中天', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '太阳单守，命在午宫是也', loc: '定富局'}
+- {work: quanshu_zh, quote_zh: '在午為日麗中天，主大富貴', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阳居午庚辛丁己人富贵双全', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '子宫陷午宫旺，丁己生人财官格', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '命里逢阳福寿浓，更兼权禄两相逢，魁昌左右来相凑', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '太阳化忌是非日有目还伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '又嫌火鈴、刑忌', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '處黑星則勞心費力', loc: '問太陽所主若何？'}
 - {work: convention, note: 'gap_tuan_triet theo thông lệ, sách không nói riêng'}
+- {work: convention, note: 'ngưỡng gap_cat (3 cát tinh) và gap_sat là quy ước chung của project'}
 scope: menh
 when: {all: [{palace_has: thai_duong}, {branch_in: [ngo]}]}
 modifiers:

@@ -9,8 +9,16 @@ sources:
 - {work: quanshu_vi, loc: tr.66}
 - {work: quanshu_vi, loc: tr.25}
 - {work: quanshu_vi, loc: tr.148}
-- {work: inference, note: Hóa Lộc rule xét ở tam phương (diễn giải)}
-- {work: inference, note: 'rule đọc là tuổi Tân, Mệnh Thìn, không đòi Hóa Kỵ (diễn giải, chưa đối chiếu bản gốc)'}
+- {work: quanshu_zh, quote_zh: '日月反背又逢巨暗是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '在戌亥子為失輝，更逢巨暗一生勞碌貧忙', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '會太陽則吉凶相半', loc: '問巨門所主若何？'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '失陷太阳居反背，化忌逢之多蹇昧', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '巨门辰戌为陷地，辛人化吉禄峥嵘', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '巨门辰宫化忌辛人命遇反为奇', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '未宫巨宿太阳嫌', loc: '十二宫诸星失陷破格诀'}
+- {work: inference, note: 'hoa_loc_hoi theo bản dịch tr.66 (Mệnh cường có Hóa Lộc thì không hại), xét Hóa Lộc ở tam phương; Hán 卷二 cùng câu chép 命强化禄也无益 (cũng vô ích)'}
+- {work: inference, note: 'tuoi_tan_thin không đòi Hóa Kỵ: theo 骨髓赋 (辛人化吉); 卷三 ghi 化忌 nhưng tuổi Tân Cự Môn hóa Lộc, không hóa Kỵ'}
 scope: menh
 when:
   all:

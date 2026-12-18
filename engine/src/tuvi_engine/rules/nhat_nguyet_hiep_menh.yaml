@@ -7,9 +7,13 @@ sources:
 - {work: quanshu_vi, loc: tr.155}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.163}
-- {work: convention, note: 'Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ: giáp sáng mới nâng được Mệnh'}
-- {work: inference, note: '"Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải'}
-- {work: inference, note: '"Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải)'}
+- {work: quanshu_zh, quote_zh: '日月夹命不坐空亡遇逢本宫有吉星是也', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '日月夹命夹财加吉曜不权则富', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '加羊陀冲守，宜僧', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日月最嫌反背', loc: '太微賦'}
+- {work: convention, note: 'giap_ham: hai sao giáp đều hãm thì giảm (giáp sáng mới nâng được Mệnh); áp ý 日月最嫌反背 cho sao giáp là thông lệ'}
+- {work: inference, note: '"本宫有吉星" (Mệnh có sao tốt) rule đọc là cát tinh đồng cung Mệnh, dùng để nâng cách chứ không bắt buộc'}
+- {work: inference, note: '"不坐空亡" đọc là Tuần, Triệt đóng Mệnh, rule dùng để giảm chứ không loại'}
 scope: menh
 when:
   flank: [thai_duong, thai_am]

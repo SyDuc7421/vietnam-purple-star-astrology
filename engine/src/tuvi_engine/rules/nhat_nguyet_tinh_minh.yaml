@@ -10,7 +10,21 @@ sources:
 - {work: quanshu_vi, loc: tr.163}
 - {work: quanshu_vi, loc: tr.156}
 - {work: quanshu_vi, loc: tr.25}
-- {work: inference, note: 'nhat_nguyet_hoa_ky hạ khi Thái Dương hóa Kỵ (tuổi Giáp, cùng nguồn web: không tốt) hoặc Thái Âm hóa Kỵ (tuổi Ất, suy cùng lý, diễn giải)'}
+- {work: quanshu_zh, quote_zh: '日月并明佐九重于尧殿', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '紫府日月居旺地断定公侯器', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '日月守不如照合', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '日月守命不如照合并明', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日卯月亥安命未宫多折桂', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日辰月戌并争耀权禄非浅', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若居廟旺，化祿化權，允為貴論', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阴入庙化权星，清秀聪明贵无伦', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '太陽會文昌於官祿金殿傳臚', loc: '重補斗數彀率'}
+- {work: quanshu_zh, quote_zh: '與羊陀聚則有疾病', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阳化忌是非日有目还伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'đọc rộng: hai sao miếu vượng trong tam phương tứ chính Mệnh, kể cả tọa Mệnh'}
+- {work: inference, note: 'Xương Khúc: sách nói Thái Dương hội Văn Xương ở Quan Lộc, rule xét Xương hoặc Khúc trong tam phương'}
+- {work: inference, note: 'nhat_nguyet_hoa_ky: Thái Âm hóa Kỵ (tuổi Ất) suy cùng lý với Thái Dương hóa Kỵ'}
+- {work: convention, note: 'ngưỡng gap_sat là quy ước chung của project'}
 scope: menh
 when:
   all:

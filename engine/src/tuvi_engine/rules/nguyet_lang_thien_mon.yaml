@@ -8,7 +8,19 @@ sources:
 - {work: quanshu_vi, loc: tr.154}
 - {work: quanshu_vi, loc: tr.163}
 - {work: quanshu_vi, loc: tr.31}
-- {work: convention, note: 'Modifier sinh_ban_dem theo tr.32 (Nguyệt lãng thiên môn hợp người sinh ban đêm): sách không định nghĩa giờ đêm, rule theo thông lệ (đêm: giờ Dậu đến giờ Dần'}
+- {work: quanshu_zh, quote_zh: '月在亥守命是也，又名月朗天门', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '月朗天门进爵封侯', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '月朗天门于亥地登云职掌大权', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '子生人夜时生合局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '怕羊陀以同度', loc: '問太陰星所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阴羊陀必主人离财散', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '酉戌亥宫入庙，丙丁生人财官格', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '最喜六壬戊生人，在亥卯未宫立命合局', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '太阴入庙化权星，清秀聪明贵无伦', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '身命若見惡殺交沖', loc: '問太陰星所主若何？'}
+- {work: convention, note: 'gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc là quy ước chung của project'}
+- {work: convention, note: 'sinh_ban_dem: sách không định nghĩa giờ đêm, theo thông lệ đêm là giờ Dậu đến giờ Dần'}
+- {work: inference, note: 'tuoi_hop_cach lấy Bính, Đinh, Nhâm, Quý theo tr.154; Hán 卷二 cho Bính, Đinh, Nhâm (thêm Ất, Canh, Mậu), không nêu Quý'}
 scope: menh
 when:
   all:

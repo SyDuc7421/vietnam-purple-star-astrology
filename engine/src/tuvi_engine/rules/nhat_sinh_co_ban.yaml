@@ -9,8 +9,20 @@ sources:
 - {work: quanshu_vi, loc: tr.154}
 - {work: quanshu_vi, loc: tr.70}
 - {work: quanshu_vi, loc: tr.149}
-- {work: inference, note: 'sách không nói đồng cung, rule xét tam phương là diễn giải'}
-- {work: inference, note: 'tuổi Giáp Phá Quân hóa Quyền, tuổi Quý Phá Quân hóa Lộc ngay Mệnh): câu sách nói chung về Phá Quân, áp cho Phá Quân hãm là diễn giải (Hóa của chính Phá Quân làm dịu cách)'}
+- {work: quanshu_zh, quote_zh: '谓破守命星陷地是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '破军卯酉不为清', loc: '十二宫诸星失陷贫贱论'}
+- {work: quanshu_zh, quote_zh: '天祿可解其狂', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '惟天梁可制其惡', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '破军一曜最难当，化禄科权喜异常', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '與文星守命一生貧士', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '破军火铃奔波劳碌', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '與刑忌同度，則終身殘疾', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '陷地加殺沖破，巧藝殘疾，不守祖業', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '若还陷地仍加杀，破祖离宗出远乡', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '惟六癸六甲生人合格主富貴', loc: '問破軍所主若何？'}
+- {work: inference, note: 'Lộc Tồn: sách không nói đồng cung, rule xét tam phương'}
+- {work: inference, note: 'ngưỡng hai trong ba Khoa Quyền Lộc ở tam phương là quy ước của rule'}
+- {work: inference, note: 'tuoi_hop_cach: câu tuổi Giáp, Quý nói chung về Phá Quân, áp cho Phá Quân hãm (Hóa của chính Phá Quân làm dịu cách)'}
 scope: menh
 when:
   all:

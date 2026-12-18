@@ -7,8 +7,16 @@ sources:
 - {work: quanshu_vi, loc: tr.155}
 - {work: quanshu_vi, loc: tr.26}
 - {work: quanshu_vi, loc: tr.27}
-- {work: convention, note: 'Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ, sách không nói'}
-- {work: inference, note: 'sách nói "gặp", rule đọc thành tam phương là diễn giải'}
+- {work: quanshu_zh, quote_zh: '武守命日月来夹是也', loc: '定富局'}
+- {work: quanshu_zh, quote_zh: '日月夾財，不權則富', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '財印夾命日月夾財，其富何疑', loc: '重補斗數彀率'}
+- {work: quanshu_zh, quote_zh: '日月夹命夹财加吉曜不权则富', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '加羊陀冲守，宜僧', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '遇羊陀則孤克', loc: '問武曲星所主為何？'}
+- {work: quanshu_zh, quote_zh: '會祿馬則發財遠郡', loc: '問武曲星所主為何？'}
+- {work: quanshu_zh, quote_zh: '日月最嫌反背', loc: '太微賦'}
+- {work: convention, note: 'giap_ham: hai sao giáp đều hãm thì giảm; áp ý 日月最嫌反背 cho sao giáp là thông lệ'}
+- {work: inference, note: 'Lộc Mã: sách nói "gặp" (會), rule đọc thành tam phương'}
 scope: menh
 when:
   all:

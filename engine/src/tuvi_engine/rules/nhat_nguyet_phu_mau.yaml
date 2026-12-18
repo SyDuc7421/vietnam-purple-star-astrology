@@ -9,6 +9,15 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.86}
 - {work: quanshu_vi, loc: tr.87}
+- {work: quanshu_zh, quote_zh: '凡看父母以太阳星为父，太阴星为母', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '太阳在陷宫主先克父，太阴星在陷宫主先克母', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '有輝則吉，無輝克父', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阳入庙无克', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '太阴入庙无克', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫克父母早', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃克母', loc: '十二父母'}
+- {work: quanshu_zh, quote_zh: '巨门陷地伤克弃祖过房，太阳同少和', loc: '十二父母'}
+- {work: convention, note: 'gap_tuan_triet theo phú nôm của người Việt chép ở tr.87, không phải lời Toàn Thư'}
 scope: phu_mau
 when: {palace_has_any: [thai_duong, thai_am]}
 modifiers:
