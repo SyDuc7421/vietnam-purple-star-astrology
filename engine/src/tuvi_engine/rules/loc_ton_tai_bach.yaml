@@ -15,7 +15,13 @@ sources:
 - {work: quanshu_vi, loc: tr.162}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.46}
-- {work: inference, note: 'như rule song_loc), xét Hóa Lộc đồng cung Tài Bạch (diễn giải: câu sách nói về Mệnh, áp cho Tài Bạch)'}
+- {work: quanshu_zh, quote_zh: '禄存富足仓箱堆金积玉，加吉美不待劳而财自加，羊陀火铃空劫耗忌先无后有', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '祿存守於田財，堆金積玉', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '禄存守于财宅积玉堆金  在命方可喜，化禄，同科权，更妙', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '禄会禄存，富贵全会', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '財源卻怕逢空亡', loc: 形性賦}
+- {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福', loc: '问禄存星所主若何？'}
+- {work: inference, note: 'gap_hoa_loc xét Hóa Lộc đồng cung Tài Bạch (lời chú 化禄更妙 nói chung cho tài trạch, "đồng cung" là diễn giải)'}
 scope: tai_bach
 when: {palace_has: loc_ton}
 modifiers:

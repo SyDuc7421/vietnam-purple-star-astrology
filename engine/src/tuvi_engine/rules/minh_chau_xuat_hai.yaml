@@ -8,8 +8,15 @@ sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.151}
 - {work: quanshu_vi, loc: tr.156}
-- {work: convention, note: 'Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142)'}
-- {work: convention, note: 'thông lệ Việt, sách dẫn tr.151) để thẻ cách này không chỉ hiện chiều giảm'}
+- {work: quanshu_zh, quote_zh: '日卯月亥安命未宫多折桂', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '三合明珠生旺地稳步蟾宫', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '明珠出海 见前批注', loc: 定贵局}
+- {work: quanshu_zh, quote_zh: '日出扶桑 日在卯守命是也', loc: 定贵局}
+- {work: quanshu_zh, quote_zh: '月落亥宫 月在亥守命是也', loc: 定贵局}
+- {work: quanshu_zh, quote_zh: '命里逢空不飘流即主疾苦', loc: 斗数骨髓赋}
+- {work: convention, note: 'nhat_nguyet_tuan_triet: Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142)'}
+- {work: convention, note: 'dac_tam_khong theo thông lệ Việt mà người dịch dẫn ở tr.151, không có câu Hán tương ứng'}
+- {work: inference, note: 'gap_sat dùng ngưỡng sát tinh chung (≥ 2 đồng cung hoặc ≥ 3 tam phương), sách không nói riêng cho cách này'}
 scope: menh
 when:
   all:

@@ -28,10 +28,15 @@ sources:
 - {work: quanshu_vi, loc: tr.161}
 - {work: quanshu_vi, loc: tr.158}
 - {work: quanshu_vi, loc: tr.118}
+- {work: quanshu_zh, quote_zh: '命无正曜，夭折孤贫', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '命无正曜二姓延生', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若命宫无正曜者，财官二宫有吉星拱照，富贵全美', loc: 谈星要论}
+- {work: quanshu_zh, quote_zh: '三方有恶星冲照，或二姓可延生，离祖可保成家', loc: 谈星要论}
+- {work: quanshu_zh, quote_zh: '命里逢空不飘流即主疾苦', loc: 斗数骨髓赋}
 - {work: convention, note: 'Mượn chính tinh cung xung chiếu (Thiên Di) mà luận là thông lệ, tr.16 chỉ định nghĩa'}
-- {work: convention, note: Sao "Không" đọc là Địa Không theo thông lệ Việt}
-- {work: convention, note: 'thêm raise dac_tam_khong theo thông lệ Việt mà sách dẫn ở tr.151 ("đắc Tam Không thượng cách là một Không thủ Mệnh, hai Không củng chiếu"): trong ba Không Tuần, Triệt, Địa Không (thông lệ'}
-- {work: inference, note: 'câu này đứng sau câu về nữ mệnh, rule đọc chung cho cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng)'}
+- {work: convention, note: 'sat_dac_dia, nhat_nguyet_chieu, dac_tam_khong, tam_khong_thu_menh dựa lời bàn của người dịch ở tr.151 (người dịch nói Toàn Thư không có lời giải riêng cho Mệnh trống; Tam Không ghi là theo các sách Tử Vi Việt), không có câu Hán tương ứng trong 卷一–三'}
+- {work: convention, note: 'Sao "Không" đọc là Địa Không cùng Tuần, Triệt theo thông lệ Việt; Hán văn câu 命里逢空 không nói rõ sao nào'}
+- {work: inference, note: 'nhat_nguyet_chieu đọc chung cho cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng; "gặp" Không Kiếp đọc là hội tam phương, kể cả tọa thủ'}
 scope: menh
 when: {no_main_star: true}
 modifiers:
@@ -94,7 +99,7 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 16,38%; Tam Không theo quyết định 2026-11-28 (nói cả hai mặt); 6 modifier tối đa 45%. 16 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1941-01-27', hour: 11, gender: male}
+  real_chart: {dob: '1941-02-11', hour: 11, gender: male}
   menh: mao
   stars: {}
   tuan: [than, dau]
@@ -110,7 +115,7 @@ tests:
   triet: [thin, ti]
   note: Mệnh có Thiên Cơ, không phải vô chính diệu
 - expect: true
-  real_chart: {dob: '1957-02-04', hour: 7, gender: male}
+  real_chart: {dob: '1957-02-08', hour: 7, gender: male}
   menh: mui
   stars:
     mui: ['kinh_duong:D']
@@ -186,7 +191,7 @@ tests:
   effects: [lower, raise, raise]
   note: Địa Không đắc địa tọa Mệnh, vừa tăng (tr.151) vừa giảm (tr.156); Tuần ở Thân (Thiên Di), Triệt ở Ngọ (Quan Lộc) nên cũng đắc Tam Không
 - expect: true
-  real_chart: {dob: '1976-05-03', hour: 4, gender: male}
+  real_chart: {dob: '1976-05-05', hour: 4, gender: male}
   menh: suu
   stars:
     mui: ['dia_khong:H']
@@ -232,7 +237,7 @@ tests:
   effects: [lower]
   note: Tuần thủ Mệnh, Triệt ở Mão (Tài Bạch) nhưng Địa Không ngoài tam phương, chưa đủ Tam Không
 - expect: true
-  real_chart: {dob: '1978-05-08', hour: 4, gender: male}
+  real_chart: {dob: '1978-05-07', hour: 4, gender: male}
   menh: suu
   stars:
     mui: ['dia_khong:H']

@@ -11,7 +11,12 @@ sources:
 - {work: quanshu_vi, loc: tr.46}
 - {work: quanshu_vi, loc: tr.89}
 - {work: quanshu_vi, loc: tr.157}
-- {work: inference, note: 'gap_sat theo tr.46 (Lộc Tồn hãm khi gặp Hỏa Tinh, Không Kiếp), tr.89 (hội Tứ Sát thì hư hoại), ''hội'' đọc là đồng cung (diễn giải), không có Kình Đà vì luôn giáp Lộc Tồn'}
+- {work: quanshu_zh, quote_zh: '祿存守於田財，堆金積玉', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '禄存守于财宅积玉堆金', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '禄存田园多旺自置，会吉星承祖业荣昌，加羊陀火铃空劫田宅少', loc: 十田宅}
+- {work: quanshu_zh, quote_zh: '贪狼同晚置，见火铃星同极美', loc: 十田宅}
+- {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福', loc: '问禄存星所主若何？'}
+- {work: inference, note: 'gap_sat: "加" đọc là đồng cung; bỏ Kình Đà vì luôn giáp, không bao giờ đồng cung Lộc Tồn; Hỏa Linh đi với Vũ Khúc hoặc Tham Lang không tính (十田宅 khen Vũ Tham gặp Hỏa Linh)'}
 scope: dien_trach
 when: {palace_has: loc_ton}
 modifiers:

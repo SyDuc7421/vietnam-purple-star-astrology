@@ -10,7 +10,16 @@ sources:
 - {work: quanshu_vi, loc: tr.162}
 - {work: quanshu_vi, loc: tr.119}
 - {work: quanshu_vi, loc: tr.139}
-- {work: inference, note: gộp với "tử mã" tr.47 là diễn giải)}
+- {work: quanshu_zh, quote_zh: '马落空亡 马既落亡虽禄冲会无用主奔波', loc: 定贫贱局}
+- {work: quanshu_zh, quote_zh: '馬遇空亡，終身奔走', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '马遇空亡终身奔走', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '逢空亡谓之死马、亡马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '刑杀同宫谓之负尸马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '居绝死谓之死马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '遇陀罗谓之折足马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '天马火，最喜会禄存，极忌截路空亡', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: 谈星要论}
+- {work: inference, note: '"居绝死" đọc theo vòng Tràng Sinh chỉ còn Tuyệt vì Thiên Mã không bao giờ ở Tử; "空亡" chỉ lấy Tuần, Triệt, chưa xét Thiên Không và chưa phân nặng nhẹ Triệt hơn Tuần như 谈星要论'}
 scope: menh
 when:
   all:

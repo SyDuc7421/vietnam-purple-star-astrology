@@ -15,9 +15,11 @@ sources:
 - {work: quanshu_vi, loc: tr.46}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.81}
-- {work: convention, note: 'để giữ khác biệt nặng nhẹ, rule giảm thêm khi Không Kiếp đóng ngay Mệnh (theo thông lệ: đồng cung nặng hơn chiếu)'}
-- {work: convention, note: 'Chưa mô hình hóa: cát tinh hay chính tinh miếu vượng đỡ (chỉ là thông lệ, không nguồn sách)'}
-- {work: inference, note: 'tr.81 Lộc Tồn gặp Không Kiếp đầu khó sau có tiền.) Diễn giải: "gặp" Không Kiếp đọc là tam phương tứ chính (luong_trung_hoa_cai đọc "gặp" là đồng cung)'}
+- {work: quanshu_zh, quote_zh: '禄逢两杀 禄坐空亡又逢空劫杀星是也', loc: 定贫贱局}
+- {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福', loc: '问禄存星所主若何？'}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: 谈星要论}
+- {work: convention, note: 'khong_kiep_thu_menh: Không Kiếp đồng cung nặng hơn chiếu là thông lệ'}
+- {work: inference, note: '"禄" gồm cả Hóa Lộc; "空亡" chỉ lấy Tuần, Triệt (谈星要论 kể cả Thiên Không, chưa mô hình hóa); "逢空劫" đọc là tam phương tứ chính'}
 scope: menh
 when:
   all:

@@ -6,7 +6,9 @@ sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.46}
 - {work: quanshu_vi, loc: tr.47}
-- {work: inference, note: 'rule diễn giải là đồng cung với Lộc Tồn và Hóa Lộc (diễn giải của project, chưa xét tam phương)'}
+- {work: quanshu_zh, quote_zh: '两重华盖 谓禄存化禄坐命遇空劫是也', loc: 定贫贱局}
+- {work: quanshu_zh, quote_zh: '更凑火铃空劫', loc: '问禄存星所主若何？'}
+- {work: inference, note: '"遇空劫" đọc là Địa Không hoặc Địa Kiếp đồng cung Mệnh, chưa xét tam phương'}
 scope: menh
 when:
   all:
@@ -56,7 +58,7 @@ tests:
     ngo: [hoa_loc, dia_khong]
   note: thiếu Lộc Tồn
 - expect: false
-  real_chart: {dob: '1940-01-29', hour: 7, gender: male}
+  real_chart: {dob: '1947-02-10', hour: 8, gender: male}
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc]

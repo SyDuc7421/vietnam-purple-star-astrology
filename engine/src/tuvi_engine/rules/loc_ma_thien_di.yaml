@@ -18,8 +18,18 @@ sources:
 - {work: quanshu_vi, loc: tr.102}
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_zh, quote_zh: '居迁移则佳', loc: '问禄存星所主若何？'}
+- {work: quanshu_zh, quote_zh: '禄存对向守迁移，三合逢之利禄宜', loc: '问禄存星所主若何？'}
+- {work: quanshu_zh, quote_zh: '如与禄存同宫，谓之禄马交驰', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '禄马最喜交驰', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '與祿馬交馳，發財於遠郡', loc: '問武曲星所主為何？'}
+- {work: quanshu_zh, quote_zh: '武曲禄马交驰发财远郡', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '火星同宫谓之战马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '忌见杀羊火截路空亡，多主劳苦', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '禄存出外衣禄遂心，会羊陀火铃空劫与人多不足意', loc: 七迁移}
+- {work: quanshu_zh, quote_zh: '馬遇空亡，終身奔走', loc: 太微賦}
 - {work: inference, note: 'Sách chỉ nói Lộc Tồn, tính cả Hóa Lộc là diễn giải'}
-- {work: inference, note: 'gap_hoa_linh chỉ tính Hỏa Tinh, Linh Tinh bình hoặc hãm: tr.155 câu 53 khuyên Mã gặp Hỏa Tinh không nên đi xa, còn tr.162 khen Mã gặp Linh Hỏa ở cung miếu về võ nghiệp, tr.47 gọi là ngựa trận (thêm Linh Tinh và chia theo đắc tính là diễn giải)'}
+- {work: inference, note: 'gap_hoa_linh chỉ tính Hỏa Tinh, Linh Tinh bình hoặc hãm là diễn giải: Hán văn (七迁移, 禄马交驰) xếp Hỏa Linh vào điều kỵ không nói đắc tính, còn phú nôm tr.162 khen Mã gặp Linh Hỏa ở cung miếu'}
 scope: thien_di
 when: {all: [{palace_has: thien_ma}, {palace_has_any: [loc_ton, hoa_loc]}]}
 modifiers:

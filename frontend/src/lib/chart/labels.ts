@@ -57,7 +57,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   ham: "Thái Dương hãm", gap_triet: "gặp Triệt", gap_quyen: "gặp Hóa Quyền", gap_quyen_loc: "gặp Quyền/Lộc",
   gap_khoa_quyen: "gặp Khoa Quyền", gap_khoa_quyen_loc: "gặp Khoa Quyền Lộc", gap_loc_ton: "gặp Lộc Tồn",
   gap_loc_ma: "gặp Lộc Tồn và Mã", gap_ta_huu: "gặp Tả Hữu", gap_khoi_viet: "gặp Khôi Việt",
-  gap_xuong_khuc: "gặp Xương Khúc", gap_tu_phu: "gặp Tử Vi, Thiên Phủ", gap_tu_phu_xuong_khuc: "gặp Tử Phủ, Xương Khúc", gap_tu_phu_dong: "đồng cung Tử, Phủ, Đồng", khong_kiep_thu_menh: "Không/Kiếp ở Mệnh",
+  gap_xuong_khuc: "gặp Xương Khúc", gap_tu_phu: "gặp Tử Vi, Thiên Phủ", gap_tu_phu_xuong_khuc: "gặp Tử Phủ, Xương Khúc", gap_tu_phu_liem_dong: "đồng cung Tử, Phủ, Liêm, Đồng", khong_kiep_thu_menh: "Không/Kiếp ở Mệnh",
   gap_hoa_tinh: "gặp Hỏa Tinh", gap_hoa_linh: "gặp Hỏa/Linh", gap_hoa_linh_khong_kiep: "gặp Hỏa Linh, Không Kiếp",
   gap_khong_kiep: "gặp Địa Không/Địa Kiếp", gap_kinh_duong: "gặp Kình Dương", da_la_dong_cung: "Đà La đồng cung",
   gap_tu_sat: "gặp đủ tứ sát", gap_co_khong_kiep_ky: "gặp Cơ, Không Kiếp, Kỵ", gap_hoa_loc: "Hóa Lộc đồng cung",
