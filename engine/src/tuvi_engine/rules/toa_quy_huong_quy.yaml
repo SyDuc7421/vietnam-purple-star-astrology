@@ -7,6 +7,13 @@ definition: >-
   tr.160 câu 114; tuổi Giáp Mệnh Mùi luôn có (Đà La ở Sửu). gap_sat theo tr.45–46 (Khôi Việt gặp sát vẫn phú quý nhưng
   vướng chuyện tình cảm, hay có tật), ngưỡng chung. Khôi ở Mệnh, Việt ở Thân (tr.45–46) chưa mô hình hóa. Khớp 3.3% lá
   quét.
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.156}
+- {work: quanshu_vi, loc: tr.45}
+- {work: quanshu_vi, loc: tr.160}
+- {work: quanshu_vi, loc: tr.45–46}
 scope: menh
 when:
   any:

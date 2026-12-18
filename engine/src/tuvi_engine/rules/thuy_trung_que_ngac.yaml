@@ -7,6 +7,12 @@ definition: >-
   thông lệ. gap_sat theo tr.31 (Thái Âm sợ Kình Đà); Đà La không bao giờ ở Tý, phần Hỏa Linh, Không Kiếp là diễn giải.
   Hóa Kỵ ở Tý là đất miếu, nhập miếu lại thành hay (tr.49) nên không tính giảm, để hoa_ky_thu_menh đọc. Chồng cách:
   luôn kèm co_nguyet_dong_luong. Khớp 0.9% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.31}
+- {work: quanshu_vi, loc: tr.49}
+- {work: convention, note: 'sinh_ban_dem theo tr.31, giờ đêm Dậu đến Dần theo thông lệ'}
+- {work: inference, note: 'Đà La không bao giờ ở Tý, phần Hỏa Linh, Không Kiếp là diễn giải'}
 scope: menh
 when: {all: [{palace_has: thai_am}, {branch_in: [ty]}]}
 modifiers:

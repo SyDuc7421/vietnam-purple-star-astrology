@@ -7,6 +7,9 @@ definition: >-
   không bao giờ đồng cung hay ở tam phương; vế Đà La không xảy ra trên lá thật. "Gặp" Không Kiếp đọc là tam phương
   (diễn giải); gap_khong_kiep chỉ xét khi Kình Dương hãm, đúng câu sách. Chồng cách: combo chung_khong_kiep.tai_bach
   khi Không hoặc Kiếp đồng cung; các combo chính tinh gặp sát tinh ở Tài Bạch.
+sources:
+- {work: quanshu_vi, loc: tr.81}
+- {work: inference, note: '"Gặp" Không Kiếp đọc là tam phương (diễn giải)'}
 scope: tai_bach
 when: {palace_has: kinh_duong}
 modifiers:

@@ -15,6 +15,12 @@ definition: >-
   Trinh, Hỏa Linh giáp Kỵ. Chồng cách: luôn khớp kèm loc_ton_thu_menh và hoa_ky_thu_menh, trong đó hoa_ky_thu_menh luôn
   có modifier kinh_da_giap (cùng điều kiện, cùng chiều giảm): đọc là một dữ kiện, không cộng dồn. Quét 57.258 lá: khớp 0,85% (487 lá; trước khi thu hẹp
   8,33%, 4.772 lá); gap_hoa_linh_khong_kiep 168 lá (34%).
+sources:
+- {work: quanshu_vi, loc: tr.50}
+- {work: quanshu_vi, loc: tr.152}
+- {work: quanshu_vi, loc: tr.162}
+- {work: quanshu_vi, loc: tr.103}
+- {work: inference, note: ngưỡng hai sao và "xung phá" = tam phương tứ chính là diễn giải)}
 scope: menh
 when:
   all:

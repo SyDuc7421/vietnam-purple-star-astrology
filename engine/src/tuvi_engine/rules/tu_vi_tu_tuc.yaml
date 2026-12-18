@@ -7,6 +7,14 @@ definition: >-
   có Tả, Hữu: cách đọc hẹp, diễn giải. gap_khong_kiep theo phú nôm tr.92. gap_sat theo ý chung tr.21 về Tử Vi gặp sát,
   áp cho Tử Tức là diễn giải; ngưỡng chung. Số con cụ thể không luận (tr.91 cho là không đúng được). Khớp 8.3% lá
   quét.
+sources:
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.20}
+- {work: quanshu_vi, loc: tr.92}
+- {work: quanshu_vi, loc: tr.21}
+- {work: quanshu_vi, loc: tr.91}
+- {work: inference, note: '''đứng một mình'' đọc là không có chính tinh khác (chỉ ở Tý, Ngọ) và tam phương không có Tả, Hữu: cách đọc hẹp, diễn giải'}
+- {work: inference, note: 'gap_sat theo ý chung tr.21 về Tử Vi gặp sát, áp cho Tử Tức là diễn giải'}
 scope: tu_tuc
 when: {palace_has: tu_vi}
 modifiers:

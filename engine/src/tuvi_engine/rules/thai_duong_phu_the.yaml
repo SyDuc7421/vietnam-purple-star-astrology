@@ -12,6 +12,10 @@ definition: >-
   tinh đồng cung hoặc từ ba ở tam phương, ngưỡng chung của project); thai_duong_hoa_ky (Thái Dương hóa Kỵ tại Phu Thê,
   chỉ tuổi Giáp). Đọc cùng: combo chung_hoa_ky.phu_the (luôn khớp khi có thai_duong_hoa_ky), combo Thái Dương với Thái
   Âm, Cự Môn, Thiên Lương ở Phu Thê.
+sources:
+- {work: quanshu_vi, loc: tr.82–83}
+- {work: inference, note: 'Nguồn đòi có sát mới nặng, nên KB của thai_duong_hoa_ky (không đòi sát, diễn giải) chỉ nói ở mức xa cách'}
+- {work: inference, note: '"gặp cát" đọc như vậy là diễn giải)'}
 scope: phu_the
 when: {palace_has: thai_duong}
 modifiers:

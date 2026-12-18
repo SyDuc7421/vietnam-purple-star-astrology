@@ -7,6 +7,16 @@ definition: >-
   giải). gap_loc theo tr.26 (Vũ Khúc rất cần Lộc Tồn), tr.78 (Lộc Tồn ở Thiên Di y lộc như ý); tính cả Hóa Lộc tại
   cung là diễn giải. gap_sat theo tr.159 (nhiều sát tinh thì bình thường). Không phải cách Tài Ấm Hiệp Ấn tr.141
   (Thiên Tướng thủ Mệnh). Khớp 3.9% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.159}
+- {work: quanshu_vi, loc: tr.27}
+- {work: quanshu_vi, loc: tr.151}
+- {work: quanshu_vi, loc: tr.38}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.78}
+- {work: quanshu_vi, loc: tr.141}
+- {work: inference, note: '''Hội Khoa Quyền Lộc'' đọc là từ hai sao ở tam phương Thiên Di (diễn giải)'}
+- {work: inference, note: tính cả Hóa Lộc tại cung là diễn giải}
 scope: thien_di
 when:
   all:

@@ -2,6 +2,15 @@ id: ma_lac_khong_vong
 name_key: pattern.ma_lac_khong_vong
 definition: >-
   Thiên Mã ở Mệnh bị Tuần hoặc Triệt. Bần tiện cách "Mã lạc Không Vong": Thiên Mã gặp Triệt Tuần thì dù có Lộc Tồn, Hóa Lộc xung chiếu cũng vô ích (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143); Mã gặp Không Vong là ngựa lạc đường (tr.47), suốt đời bôn tẩu (tr.48, tr.157); phú nôm "Tuần Triệt hội Mã mệnh viên" (tr.162), "Mã ngộ Không là tính phiêu bồng" (tr.119). Mã đồng cung Đà La là ngựa què, đồng cung Hình là ngựa mang xác (tr.47, tr.162), rule giảm thêm, giống loc_ma_giao_tri. Không có modifier Lộc: theo tr.143, Lộc không cứu được cách này; khi Lộc đồng cung hoặc xung chiếu Mã thì lá còn khớp loc_ma_giao_tri (34% lá của rule này) kèm ghi chú `ma_khong_vong` bên đó — hai rule cùng nói một ý (có cơ hội đi xa kiếm tiền nhưng hay lỡ nhịp), không trái nhau. Luôn khớp kèm tuan_triet_an_menh (100%, cùng điều kiện Tuần/Triệt ở Mệnh). Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 35% lá của cách. Chưa mô hình hóa: "Không Vong" gồm cả Thiên Không theo lời chú tr.139 (rule chỉ lấy Tuần/Triệt như tr.143). Quét 57.258 lá: khớp 2,62%.
+sources:
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.48}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.162}
+- {work: quanshu_vi, loc: tr.119}
+- {work: quanshu_vi, loc: tr.139}
+- {work: inference, note: gộp với "tử mã" tr.47 là diễn giải)}
 scope: menh
 when:
   all:

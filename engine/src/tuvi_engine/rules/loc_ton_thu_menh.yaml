@@ -15,6 +15,15 @@ definition: >-
   gap_tuan_triet. Chồng cách: song_loc 35%, tuan_triet_an_menh 34%, loc_ma_giao_tri 22%; trái chiều loc_phung_luong_sat
   15% (Lộc ở Mệnh bị Tuần Triệt lại gặp Không Kiếp), khi đó đọc cách xấu là lớp chặn lộc của chính cách này. 97% lá có
   ít nhất một ghi chú tăng/giảm.
+sources:
+- {work: quanshu_vi, loc: tr.46–47}
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.73}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.152}
+- {work: quanshu_vi, loc: tr.162}
+- {work: inference, note: 'Diễn giải: "hợp tác" của Tử Phủ Đồng đọc là đồng cung (như "phò" ở tr.46)'}
 scope: menh
 when: {palace_has: loc_ton}
 modifiers:

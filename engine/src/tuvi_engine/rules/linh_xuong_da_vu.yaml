@@ -10,6 +10,14 @@ definition: >-
   nhẹ" chưa xác minh nguồn và khớp tới 91% lá nên không thêm. Vũ Khúc không bao giờ hãm theo bảng đắc tính engine. Chưa mô
   hình hóa: phần hạn (đại hạn, tiểu hạn đi qua bộ sao), là ý chính của câu sách. Chồng cách: khớp kèm sat_pha_tham 48%,
   tu_phu_vu_tuong 41%. Quét 57.258 lá: khớp 2,23%.
+sources:
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.142–143}
+- {work: quanshu_vi, loc: tr.43}
+- {work: quanshu_vi, loc: tr.72}
+- {work: convention, note: 'Dùng cho Mệnh theo thông lệ Việt (đã quyết, docs/kb-todo.md §1)'}
+- {work: convention, note: Vũ Khúc hóa Kỵ theo thông lệ)}
+- {work: inference, note: '"hội" đọc là tam phương tứ chính (diễn giải)'}
 scope: menh
 when:
   trine_has_all: [linh_tinh, van_xuong, da_la, vu_khuc]

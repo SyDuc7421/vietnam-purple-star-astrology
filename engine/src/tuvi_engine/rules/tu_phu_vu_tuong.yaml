@@ -10,6 +10,11 @@ definition: >-
   nhau, đều chỉ ở Mệnh Dần, Thân; mỗi rule chiếm khoảng 11% lá của rule này); chủ ý giữ nguyên, không gộp. Khi Liêm Trinh thủ Mệnh bị Tuần, Triệt thì lá cũng
   khớp sinh_bat_phung_thoi (bần tiện cách; 50% lá của rule đó), KB sinh_bat_phung_thoi giải thích
   cách đọc chung.
+sources:
+- {work: quanshu_vi, loc: tr.20}
+- {work: quanshu_vi, loc: tr.31}
+- {work: quanshu_vi, loc: tr.150}
+- {work: quanshu_vi, loc: tr.142}
 scope: menh
 when:
   trine_has_all: [tu_vi, thien_phu, vu_khuc, thien_tuong]

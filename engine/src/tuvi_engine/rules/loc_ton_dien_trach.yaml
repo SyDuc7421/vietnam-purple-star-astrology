@@ -6,6 +6,12 @@ definition: >-
   không có Kình Đà vì luôn giáp Lộc Tồn; Hỏa, Linh đi cùng Vũ Khúc hoặc Tham Lang thì không tính vì tr.89 cho là cực
   tốt. gap_tuan_triet theo tr.46 (hãm khi gặp Không Vong), phú nôm tr.89 (Tuần Triệt ở Điền Trạch, cơ nghiệp cha mẹ
   không truyền đến) và tr.157 câu 81. Theo cách an sao luôn kèm kinh_duong_quan_loc. Khớp 8.3% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.159}
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.89}
+- {work: quanshu_vi, loc: tr.157}
+- {work: inference, note: 'gap_sat theo tr.46 (Lộc Tồn hãm khi gặp Hỏa Tinh, Không Kiếp), tr.89 (hội Tứ Sát thì hư hoại), ''hội'' đọc là đồng cung (diễn giải), không có Kình Đà vì luôn giáp Lộc Tồn'}
 scope: dien_trach
 when: {palace_has: loc_ton}
 modifiers:

@@ -2,6 +2,12 @@ id: sinh_bat_phung_thoi
 name_key: pattern.sinh_bat_phung_thoi
 definition: >-
   Mệnh có Liêm Trinh lại bị Tuần hoặc Triệt (Không Vong); "gặp Liêm Trinh" hiểu là Liêm Trinh thủ Mệnh, vì tính cả tam phương thì quá rộng (khoảng 10% lá số). Lưu ý "Không Vong" ở đây chỉ gồm Tuần và Triệt (tr.57); sách ở tr.139 còn xếp Thiên Không vào Không Vong, rule chưa tính. Giảm khi Hỏa Tinh cùng Mệnh hoặc nhiều sát tinh (tr.29); tăng khi Liêm Trinh, Tham Lang đồng cung ở Tỵ, Hợi (tr.29, tr.130). Trên lá thật Liêm Tham chỉ đồng cung ở Tỵ, Hợi (Liêm Trinh ở Tỵ, Hợi luôn có Tham Lang), nên modifier chỉ cần xét Tham Lang đồng cung, không cần vế chi (quét lá thật: 218/218 lá). Chồng cách (quét 75.168 lá, 1940–2000; rule khớp 2,48%): luôn khớp kèm tuan_triet_an_menh (cùng dữ kiện); 50% lá khớp kèm tu_phu_vu_tuong và 21% khớp kèm phu_tuong_trieu_vien (quý cách, rule đó luôn giảm gap_tuan_triet ở các lá này); KB có mục đọc cùng. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.29, tr.57, tr.130, tr.139, tr.142.)
+sources:
+- {work: quanshu_vi, loc: tr.57}
+- {work: quanshu_vi, loc: tr.139}
+- {work: quanshu_vi, loc: tr.29}
+- {work: quanshu_vi, loc: tr.130}
+- {work: quanshu_vi, loc: tr.142}
 scope: menh
 when:
   all:

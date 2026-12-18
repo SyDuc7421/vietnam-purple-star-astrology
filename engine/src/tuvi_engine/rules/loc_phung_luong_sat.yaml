@@ -10,6 +10,14 @@ definition: >-
   luôn bị Triệt, nên hai nhóm này chiếm 27% lá khớp. Chưa mô hình hóa: cát tinh hay chính tinh miếu vượng đỡ (chỉ là
   thông lệ, không nguồn sách). Chồng cách: luôn kèm tuan_triet_an_menh (100%); trái chiều loc_ton_thu_menh 49%, song_loc
   35%, loc_ma_giao_tri 17%: khi đó đọc cách này là lớp chặn lộc của các cách tốt kia.
+sources:
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.81}
+- {work: convention, note: 'để giữ khác biệt nặng nhẹ, rule giảm thêm khi Không Kiếp đóng ngay Mệnh (theo thông lệ: đồng cung nặng hơn chiếu)'}
+- {work: convention, note: 'Chưa mô hình hóa: cát tinh hay chính tinh miếu vượng đỡ (chỉ là thông lệ, không nguồn sách)'}
+- {work: inference, note: 'tr.81 Lộc Tồn gặp Không Kiếp đầu khó sau có tiền.) Diễn giải: "gặp" Không Kiếp đọc là tam phương tứ chính (luong_trung_hoa_cai đọc "gặp" là đồng cung)'}
 scope: menh
 when:
   all:

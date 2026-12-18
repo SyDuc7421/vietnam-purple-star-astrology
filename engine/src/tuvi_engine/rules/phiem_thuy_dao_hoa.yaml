@@ -8,6 +8,14 @@ definition: >-
   Tý, Ngọ; tr.130 nhắc thuyết Liêm Tham Tỵ Hợi gặp Tuần Triệt với giọng dè dặt); ngược chiều
   sat_pha_tham.gap_tuan_triet (tr.57), giữ cả hai, KB giải thích. Kình Dương chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm
   sat_pha_tham. Khớp 1.6% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.33}
+- {work: quanshu_vi, loc: tr.32}
+- {work: quanshu_vi, loc: tr.156}
+- {work: quanshu_vi, loc: tr.164}
+- {work: quanshu_vi, loc: tr.130}
+- {work: quanshu_vi, loc: tr.57}
 scope: menh
 when: {all: [{palace_has: tham_lang}, {branch_in: [hoi, ty]}]}
 modifiers:

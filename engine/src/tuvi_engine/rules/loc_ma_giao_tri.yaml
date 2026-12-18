@@ -2,6 +2,15 @@ id: loc_ma_giao_tri
 name_key: pattern.loc_ma_giao_tri
 definition: >-
   Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143). Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã) sách không xếp xấu, không xét. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 19% lá của cách. Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ; giữ để thẻ phân biệt hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47 Mã cần Tử Phủ Xương Khúc thủ chiếu; ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt; ngưỡng hai khớp 40%). Quét 75.144 lá (1940–1999, mỗi 7 ngày, đủ 12 giờ, hai giới): khớp 8,53%. Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
+sources:
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.162}
+- {work: convention, note: tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải)}
+- {work: convention, note: 'Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ'}
+- {work: inference, note: tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải)}
+- {work: inference, note: gộp với "tử mã" tr.47 là diễn giải)}
+- {work: inference, note: 'ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt'}
 scope: menh
 when:
   any:

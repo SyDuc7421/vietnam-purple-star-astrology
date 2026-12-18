@@ -14,6 +14,11 @@ definition: >-
   tam phương, tính cả Không Kiếp) khớp 62% lá, Mệnh Sửu 85% vì Không thủ Mệnh và Kiếp ở Tài Bạch đã đủ hai; ngưỡng Tứ
   Sát ≥ 2 khớp 45% (Mệnh Sửu 16/34, Mệnh Mùi 17/40; ngưỡng hai là diễn giải). Quét 75.144 lá (1940–1999, mỗi 7 ngày,
   đủ 12 giờ, hai giới): khớp 0,10% (74 lá).
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.22}
+- {work: quanshu_vi, loc: tr.159}
+- {work: inference, note: ngưỡng hai là diễn giải)}
 scope: menh
 when:
   all:

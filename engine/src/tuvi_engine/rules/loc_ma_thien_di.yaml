@@ -8,6 +8,18 @@ definition: >-
   Tinh và chia theo đắc tính là diễn giải). gap_khong_kiep theo tr.78 (Lộc Tồn ở Thiên Di gặp Không Kiếp thường thua
   thiệt), tr.102. Đà La cùng cung đã có loc_ma_giao_tri.gap_da_la nên không tách. gap_tuan_triet theo tr.143, 157.
   Chồng cách: luôn kèm loc_ma_giao_tri (xét cả tam phương Mệnh), KB ghi một dữ kiện. Khớp 1.4% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.153}
+- {work: quanshu_vi, loc: tr.78}
+- {work: quanshu_vi, loc: tr.26–27}
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.162}
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.102}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.157}
+- {work: inference, note: 'Sách chỉ nói Lộc Tồn, tính cả Hóa Lộc là diễn giải'}
+- {work: inference, note: 'gap_hoa_linh chỉ tính Hỏa Tinh, Linh Tinh bình hoặc hãm: tr.155 câu 53 khuyên Mã gặp Hỏa Tinh không nên đi xa, còn tr.162 khen Mã gặp Linh Hỏa ở cung miếu về võ nghiệp, tr.47 gọi là ngựa trận (thêm Linh Tinh và chia theo đắc tính là diễn giải)'}
 scope: thien_di
 when: {all: [{palace_has: thien_ma}, {palace_has_any: [loc_ton, hoa_loc]}]}
 modifiers:

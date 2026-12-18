@@ -2,6 +2,15 @@ id: nhat_sinh_co_ban
 name_key: pattern.nhat_sinh_co_ban
 definition: >-
   Phá Quân hãm thủ Mệnh. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143; tr.40 Phá Quân hãm ở Tỵ, Hợi, Dần, Thân, Mão, Dậu.) Lộc Tồn giải tính điên của Phá Quân (tr.40); sách không nói đồng cung, rule xét tam phương là diễn giải. Khoa Quyền Lộc hội thì tốt khác thường (tr.71); sách nói Phá Quân đơn thủ, ngưỡng hai trong ba Hóa ở tam phương là quy ước của rule. Văn tinh, Hỏa Linh, Thiên Hình, Hóa Kỵ đồng cung thì giảm (tr.40; tr.154 Phá Liêm gặp Hỏa). Sát tinh theo tr.40, tr.71. Modifier tuoi_hop_cach theo tr.40 (người tuổi Giáp, Quý hợp cách thì phú quý; tuổi Giáp Phá Quân hóa Quyền, tuổi Quý Phá Quân hóa Lộc ngay Mệnh): câu sách nói chung về Phá Quân, áp cho Phá Quân hãm là diễn giải (Hóa của chính Phá Quân làm dịu cách); khớp 25% lá, 55% số đó cũng có gap_khoa_quyen_loc (hai lần tăng khi đủ hai Hóa). Chưa xét: Mão, Dậu xấu riêng (tr.70, tr.149). Thiên Lương chế được Phá Quân (tr.40) nhưng không bao giờ ở tam phương của Phá Quân nên không xét. Chồng cách: Mệnh Dậu Liêm Trinh, Phá Quân luôn có Thái Âm ở Tý tại Điền Trạch, nên luôn khớp cùng nguyet_sinh_thuong_hai.
+sources:
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.40}
+- {work: quanshu_vi, loc: tr.71}
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.70}
+- {work: quanshu_vi, loc: tr.149}
+- {work: inference, note: 'sách không nói đồng cung, rule xét tam phương là diễn giải'}
+- {work: inference, note: 'tuổi Giáp Phá Quân hóa Quyền, tuổi Quý Phá Quân hóa Lộc ngay Mệnh): câu sách nói chung về Phá Quân, áp cho Phá Quân hãm là diễn giải (Hóa của chính Phá Quân làm dịu cách)'}
 scope: menh
 when:
   all:

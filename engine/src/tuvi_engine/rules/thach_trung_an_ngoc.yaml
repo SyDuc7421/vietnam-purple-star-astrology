@@ -14,6 +14,15 @@ definition: >-
   một" khớp 80%, không còn phân biệt). Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam phương (tr.34, tr.69 Cự gặp Kình Dương, Hỏa
   Linh, Dương Đà); Hóa Kỵ đồng cung Mệnh (tr.157 câu "Cự Môn Kị tinh giai bất cát"; 12% lá, gần hết là Cự Môn hóa Kỵ tuổi Đinh,
   lá còn khớp hoa_ky_thu_menh). Quét 57.258 lá: khớp 1,42%.
+sources:
+- {work: quanshu_vi, loc: tr.34}
+- {work: quanshu_vi, loc: tr.69}
+- {work: quanshu_vi, loc: tr.123}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.25}
+- {work: quanshu_vi, loc: tr.157}
+- {work: inference, note: 'Mệnh Ngọ: tài thật ở Mệnh (Cự vượng), nhưng đường công danh (Quan Lộc) bị che, ngọc lộ chậm hơn Mệnh Tý (diễn giải)'}
+- {work: inference, note: 'Tăng: từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương (đọc "Khoa Quyền Lộc" như cách đọc "quyền lộc" ở các rule khác, diễn giải'}
 scope: menh
 when:
   all:

@@ -13,6 +13,12 @@ definition: >-
   sinh_bat_phung_thoi (Tuần Triệt Mệnh là điều kiện chính của ba cách đó); 62% lá khớp có ít nhất một cách khác đọc
   Tuần Triệt ở Mệnh; khớp kèm sat_pha_tham 25%, menh_vo_chinh_dieu 17%, than_menh_dong_cung 17%. Quét 57.258 lá: khớp
   30,66%.
+sources:
+- {work: quanshu_vi, loc: tr.57}
+- {work: quanshu_vi, loc: tr.161}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.160}
 scope: menh
 when: {void: any}
 modifiers:

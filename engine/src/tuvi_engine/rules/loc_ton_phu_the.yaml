@@ -7,6 +7,10 @@ definition: >-
   Theo cách an sao Kình Dương, Đà La luôn giáp Lộc Tồn nên "bị Kình Đà" không đọc là giáp (mọi lá đều có), diễn giải.
   Thông lệ Tử Vi Việt: Lộc Tồn là sao giữ của và tính cô, nên người phối ngẫu chắc chắn, tiết kiệm, ít lời; quan hệ
   bền nhưng ít sôi nổi. Lộc Tồn không đóng Thìn Tuất Sửu Mùi.
+sources:
+- {work: quanshu_vi, loc: tr.83}
+- {work: convention, note: 'Thông lệ Tử Vi Việt: Lộc Tồn là sao giữ của và tính cô, nên người phối ngẫu chắc chắn, tiết kiệm, ít lời'}
+- {work: inference, note: 'Theo cách an sao Kình Dương, Đà La luôn giáp Lộc Tồn nên "bị Kình Đà" không đọc là giáp (mọi lá đều có), diễn giải'}
 scope: phu_the
 when: {palace_has: loc_ton}
 status: agent_reviewed

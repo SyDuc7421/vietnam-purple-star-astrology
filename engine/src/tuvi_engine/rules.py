@@ -23,6 +23,7 @@ Chỉ xét sao gốc (bỏ sao lưu niên). Mỗi điều kiện trả (đúng/s
 """
 
 import hashlib
+import re
 from functools import cache
 from importlib.resources import files
 
@@ -159,6 +160,25 @@ def evaluate(cond: dict, ctx: Context) -> Result:
 
 
 REQUIRED = {"id", "name_key", "scope", "when", "status", "tests"}
+# Nguồn của rule (docs/decisions/013-nguon-rule.md): trường bắt buộc theo loại `work`
+SOURCE_WORKS = {"quanshu_vi", "quanshu_zh", "convention", "inference"}
+_SOURCE_FIELDS = {"quanshu_vi": ("loc",), "quanshu_zh": ("quote_zh", "loc"), "convention": ("note",), "inference": ("note",)}
+
+
+def validate_sources(sources: list[dict]) -> None:
+    """Kiểm cấu trúc `sources`. Trích dẫn Hán có thật trong corpus hay không do test kiểm (classics.find),
+    để engine chạy được cả khi không kèm docs/classics."""
+    if not sources:
+        raise ValueError("sources rỗng")
+    for s in sources:
+        work = s.get("work")
+        if work not in SOURCE_WORKS:
+            raise ValueError(f"sources: work không hợp lệ: {work}")
+        for field in _SOURCE_FIELDS[work]:
+            if not str(s.get(field, "")).strip():
+                raise ValueError(f"sources: {work} thiếu {field}")
+        if work == "quanshu_vi" and not re.fullmatch(r"tr\.\d+(–\d+)?", s["loc"]):
+            raise ValueError(f"sources: loc phải dạng tr.N hoặc tr.N–M: {s['loc']}")
 
 
 def _validate(rule: dict, source: str) -> dict:
@@ -173,6 +193,11 @@ def _validate(rule: dict, source: str) -> dict:
     for m in rule.get("modifiers", []):
         if m["effect"] not in ("raise", "lower"):
             raise ValueError(f"{source}: effect phải là raise|lower")
+    if "sources" in rule:
+        try:
+            validate_sources(rule["sources"])
+        except ValueError as e:
+            raise ValueError(f"{source}: {e}") from None
     return rule
 
 

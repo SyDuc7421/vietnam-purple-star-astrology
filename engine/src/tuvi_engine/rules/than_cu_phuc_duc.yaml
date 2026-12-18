@@ -6,6 +6,13 @@ definition: >-
   (Lộc Tồn, Khôi Việt ở Phúc Đức hưởng phúc), đồng cung; Tả Phù, Hữu Bật không bao giờ ở Phúc Đức khi sinh hai giờ này
   (quét) nên không liệt kê; Văn Xương, Văn Khúc sách đòi thêm cát tinh mới tốt (tr.43, 84) nên không tính. gap_sat
   theo tr.83–84, ngưỡng chung. gap_tuan_triet theo thông lệ. Khớp 16.7% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.64}
+- {work: quanshu_vi, loc: tr.63}
+- {work: quanshu_vi, loc: tr.84}
+- {work: quanshu_vi, loc: tr.43}
+- {work: quanshu_vi, loc: tr.83–84}
+- {work: convention, note: gap_tuan_triet theo thông lệ}
 scope: phuc_duc
 when: {is_body: true}
 modifiers:

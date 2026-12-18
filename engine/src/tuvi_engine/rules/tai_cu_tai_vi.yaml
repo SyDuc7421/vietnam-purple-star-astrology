@@ -6,6 +6,17 @@ definition: >-
   Không Vong kiếm ba tiêu bốn), tr.30 (Thiên Phủ gặp Không Vong bị cô lập), áp cho Tử Vi là diễn giải; dong_pha_quan
   theo tr.80–81; trùng combo vu_khuc_tuan_triet.tai_bach, thien_phu_khong_vong.tai_bach. gap_sat theo tr.80–81, ngưỡng
   chung. Khớp 11.1% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.80–81}
+- {work: quanshu_vi, loc: tr.20}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.31}
+- {work: quanshu_vi, loc: tr.81}
+- {work: quanshu_vi, loc: tr.80}
+- {work: quanshu_vi, loc: tr.139}
+- {work: quanshu_vi, loc: tr.30}
+- {work: inference, note: 'gap_tuan_triet theo tr.80, 139 (Vũ Khúc gặp Không Vong kiếm ba tiêu bốn), tr.30 (Thiên Phủ gặp Không Vong bị cô lập), áp cho Tử Vi là diễn giải'}
 scope: tai_bach
 when: {all: [{palace_has_any: [tu_vi, thien_phu, vu_khuc]}, {trine_has_any: [hoa_khoa, hoa_quyen]}]}
 modifiers:

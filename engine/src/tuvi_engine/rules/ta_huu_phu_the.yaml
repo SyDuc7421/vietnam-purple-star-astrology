@@ -13,6 +13,9 @@ definition: >-
   cũng dễ tái hôn; trái với giai lão (tr.83) nên không thành modifier, KB ghi là ý trái chiều. Sao đào hoa đi cùng chưa xét.
   Tả Hữu chia ở Mệnh và Phu Thê (chỉ có ở Phu Thê Tý, Ngọ) nằm trong đơn thủ nên không tách modifier riêng. Không phân
   biệt nam nữ (nguồn nói chung cho cả hai). Đọc cùng: combo Liêm Trinh, Tham Lang, Thiên Lương với Tả Hữu ở Phu Thê.
+sources:
+- {work: quanshu_vi, loc: tr.83}
+- {work: inference, note: 'Diễn giải: "gặp" đọc là đồng cung, vì tam phương gần như lá nào cũng có sát tinh'}
 scope: phu_the
 when: {palace_has_any: [ta_phu, huu_bat]}
 modifiers:

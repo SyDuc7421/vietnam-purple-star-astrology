@@ -9,6 +9,13 @@ definition: >-
   câu sách nói về Mệnh, áp cho Tài Bạch); gap_tuan_triet theo tr.157 (Tuần Triệt gặp Lộc Tồn cơ nghiệp đổ vỡ) và tr.46
   (Lộc Tồn gặp Không Vong), như loc_ton_thu_menh. Lộc Tồn không đóng Thìn Tuất Sửu Mùi. Chồng cách: song_loc (Mệnh)
   khớp khi Hóa Lộc ở tam phương Mệnh; các combo Thái Dương, Thiên Phủ, Liêm Trinh với Lộc Tồn ở Tài Bạch.
+sources:
+- {work: quanshu_vi, loc: tr.81}
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.162}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.46}
+- {work: inference, note: 'như rule song_loc), xét Hóa Lộc đồng cung Tài Bạch (diễn giải: câu sách nói về Mệnh, áp cho Tài Bạch)'}
 scope: tai_bach
 when: {palace_has: loc_ton}
 modifiers:

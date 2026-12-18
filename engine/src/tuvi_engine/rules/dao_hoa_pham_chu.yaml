@@ -6,6 +6,13 @@ definition: >-
   (tr.150), đọc theo nghĩa hiện nay là rút khỏi danh lợi. gap_kinh_duong theo tr.65 (Tử Tham Mão Dậu bị sát vây thì
   phiêu bạt, hay dối); Đà La không bao giờ ở Mão, Dậu, Hỏa Linh để tham_hoa_tuong_phung xử lý vì sách có chỗ khen
   (tr.74, 80, 146). Luôn kèm sat_pha_tham. Chưa xét Hóa Kỵ, Đào Hoa, Hồng Loan (sách không nêu). Khớp 1.4% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.159}
+- {work: quanshu_vi, loc: tr.150}
+- {work: quanshu_vi, loc: tr.65}
+- {work: quanshu_vi, loc: tr.74}
+- {work: quanshu_vi, loc: tr.80}
+- {work: quanshu_vi, loc: tr.146}
 scope: menh
 when: {palace_has_all: [tu_vi, tham_lang]}
 modifiers:

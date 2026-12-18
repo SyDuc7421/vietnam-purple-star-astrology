@@ -8,6 +8,15 @@ definition: >-
   tr.25 (ác tinh như mây che), tr.26 (Tứ Sát vây thì đau mắt), ngưỡng chung. Kình Dương đồng cung sách có hai ý
   (tr.163 khen uy hùng; tr.157 câu 81 cho Kình Dương không hợp Nhật Nguyệt, hay đau ốm), không đưa vào modifier riêng
   vì kinh_duong_thu_menh đã xét. Khớp 0.6% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.144}
+- {work: quanshu_vi, loc: tr.25}
+- {work: quanshu_vi, loc: tr.163}
+- {work: quanshu_vi, loc: tr.157}
+- {work: convention, note: 'gap_tuan_triet theo thông lệ, sách không nói riêng'}
 scope: menh
 when: {all: [{palace_has: thai_duong}, {branch_in: [ngo]}]}
 modifiers:

@@ -2,6 +2,13 @@ id: khoi_viet_giap_menh
 name_key: pattern.khoi_viet_giap_menh
 definition: >-
   Thiên Khôi, Thiên Việt giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách: "Khôi Việt hiệp mệnh vi kỳ cách" (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.46); tr.157 Khôi Việt giáp nhau nên đỗ sớm. Theo cách an sao (Khôi Việt theo can năm), cách chỉ có ở Mệnh Tuất (tuổi Bính, Đinh: Khôi Hợi, Việt Dậu) hoặc Mệnh Thìn (tuổi Nhâm, Quý: Khôi Mão, Việt Tỵ). Tăng: Hóa Khoa hoặc Hóa Quyền ở tam phương (tr.156 Khoa Quyền gặp Khôi Việt dễ thành công); Tả Phù và Hữu Bật cùng hội tam phương (tr.45 Khôi Việt hội Tả Hữu thì phú quý, "Tả Hữu Khôi Việt vi phúc thọ"); ở Mệnh Thìn, Tuất, Tả Hữu cùng hội chỉ có dạng một sao ở Mệnh, một sao ở Thiên Di. Giảm: Mệnh có từ hai, hoặc tam phương có từ ba sát tinh (tr.46 Khôi Việt gặp Dương Đà, Hỏa Linh, Không Kiếp thì hay có tật; đọc thành ngưỡng chung là diễn giải). Kình Dương, Đà La không bao giờ đóng Mệnh của cách này; tuổi Bính, Nhâm luôn có một trong hai sao ở tam phương, tuổi Đinh, Quý thì Lộc Tồn ở tam phương, nên điều kiện giảm khớp khá nhiều (khoảng 44% lá khớp). Theo thông lệ, cách giáp kém Khôi Việt tọa Mệnh (tr.46 chỉ so tọa Mệnh với tam hợp chiếu, không nói về giáp). Chồng cách: không bao giờ cùng lá với ta_huu_giap_menh, xuong_khuc_giap_menh (khác chi Mệnh); hay đi cùng sat_pha_tham, co_nguyet_dong_luong, tu_phu_vu_tuong, song_loc (theo chính tinh Mệnh Thìn, Tuất), không có cặp trái chiều thường gặp.
+sources:
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.156}
+- {work: quanshu_vi, loc: tr.45}
+- {work: convention, note: 'Theo thông lệ, cách giáp kém Khôi Việt tọa Mệnh (tr.46 chỉ so tọa Mệnh với tam hợp chiếu, không nói về giáp)'}
+- {work: inference, note: đọc thành ngưỡng chung là diễn giải)}
 scope: menh
 when:
   flank: [thien_khoi, thien_viet]

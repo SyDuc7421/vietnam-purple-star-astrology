@@ -7,6 +7,14 @@ definition: >-
   Sách có chỗ ngược: tr.48 cho Hóa Khoa gặp Quyền Lộc thì gặp ác sát vẫn xuất chúng, vì thế tam_hoa_lien_chau không có
   modifier này; ở đây giữ vì cách không đòi Quyền Lộc hội. loc_gap_tuan_triet theo tr.157 câu 81 (Lộc Tồn gặp Tuần
   Triệt). gap_tuan_triet theo thông lệ. Khớp 1.3% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.153}
+- {work: quanshu_vi, loc: tr.49}
+- {work: quanshu_vi, loc: tr.48}
+- {work: quanshu_vi, loc: tr.157}
+- {work: convention, note: nhận cả Hóa Lộc là diễn giải theo thông lệ 'minh lộc ám lộc'}
+- {work: convention, note: gap_tuan_triet theo thông lệ}
+- {work: inference, note: nhận cả Hóa Lộc là diễn giải theo thông lệ 'minh lộc ám lộc'}
 scope: menh
 when: {all: [{palace_has: hoa_khoa}, {six_harmony: {palace_has_any: [loc_ton, hoa_loc]}}]}
 modifiers:

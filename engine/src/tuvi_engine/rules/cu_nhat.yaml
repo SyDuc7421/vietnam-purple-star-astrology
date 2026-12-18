@@ -7,6 +7,9 @@ definition: >-
   Mệnh Dần, sách cũng khen (tr.34), rule này không xét. Mệnh Thân không khớp kèm
   nhat_nguyet_tang_huy (từ 2026-11-28 rule đó đòi Cự Môn không miếu vượng theo tr.26; Cự ở Thân miếu), phần Thái Dương
   hãm đọc ở modifier nhat_ham của rule này.
+sources:
+- {work: quanshu_vi, loc: tr.34}
+- {work: quanshu_vi, loc: tr.26}
 scope: menh
 when:
   palace_has_all: [cu_mon, thai_duong]

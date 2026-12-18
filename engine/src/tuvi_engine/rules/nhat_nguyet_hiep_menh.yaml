@@ -2,6 +2,14 @@ id: nhat_nguyet_hiep_menh
 name_key: pattern.nhat_nguyet_hiep_menh
 definition: >-
   Thái Dương và Thái Âm giáp Mệnh; bản Mệnh phải có sao tốt và phòng Tuần, Triệt (Không Vong). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao, thế giáp này chỉ có ở Mệnh Sửu hoặc Mùi, Mệnh luôn có Thiên Phủ hoặc Vũ Khúc, Tham Lang. "Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải; Lộc Tồn không bao giờ đóng Sửu, Mùi nên không xét). "Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải). Sát tinh theo tr.157, tr.163. Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ: giáp sáng mới nâng được Mệnh; sách tr.142, tr.155 không nói, người dùng duyệt 2026-11-28; đo bằng `in_palace` Phụ Mẫu/Huynh Đệ + `brightness_in`). Theo cách an sao hai sao giáp luôn cùng sáng hoặc cùng hãm: Mệnh Sửu có Nhật Dần, Nguyệt Tý (vượng) hoặc Nhật Tý, Nguyệt Dần (hãm); Mệnh Mùi có Nhật Ngọ miếu, Nguyệt Thân vượng hoặc Nhật Thân, Nguyệt Ngọ (hãm). Quét 57.258 lá: rule 2,80% (1.606 lá), giap_ham 798 lá (50%), gap_cat 689, gap_sat 637, gap_tuan_triet 596. Chồng cách: Mệnh Vũ Khúc, Tham Lang luôn khớp thêm nhat_nguyet_hiep_tai, tham_vu_dong_hanh, sat_pha_tham.
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.163}
+- {work: convention, note: 'Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ: giáp sáng mới nâng được Mệnh'}
+- {work: inference, note: '"Sao tốt" rule đọc là cát tinh đồng cung Mệnh và dùng để nâng cách, không bắt buộc (diễn giải'}
+- {work: inference, note: '"Không Vong" đọc là Tuần, Triệt đóng Mệnh (diễn giải)'}
 scope: menh
 when:
   flank: [thai_duong, thai_am]

@@ -12,6 +12,13 @@ definition: >-
   Mệnh gặp Quyền Lộc dù gặp ác sát vẫn xuất chúng — sách tự trái nhau (người dùng duyệt 2026-11-28: không thêm, theo tr.48; KB ghi cả hai câu). Quét 57.258 lá: khớp 1,47%,
   chủ yếu tuổi Ất, Giáp, Đinh, Canh; hay đi cùng sat_pha_tham (39%), co_nguyet_dong_luong (38%),
   tuan_triet_an_menh (31%).
+sources:
+- {work: quanshu_vi, loc: tr.49}
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.18}
+- {work: quanshu_vi, loc: tr.48}
+- {work: quanshu_vi, loc: tr.139}
+- {work: convention, note: 'hai dạng theo thông lệ (sonchu.vn, lyso.vn, docs/decisions/007)'}
 scope: menh
 when:
   any:

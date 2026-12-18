@@ -7,6 +7,13 @@ definition: >-
   đều đắc nên lấy vế khen làm gốc: diễn giải. Đại, Tiểu Hao không bao giờ ở Mệnh này (quét). gap_loc: tr.29 nói Lộc
   Tồn, nhưng Lộc Tồn không bao giờ ở Sửu Mùi, nên chỉ xét Hóa Lộc (thông lệ, tuổi Giáp). Nhánh gặp Hóa Kỵ trùng combo
   liem_trinh_that_sat_hoa_ky.menh. Luôn kèm sat_pha_tham. Khớp 1.4% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.29}
+- {work: quanshu_vi, loc: tr.152}
+- {work: quanshu_vi, loc: tr.39}
+- {work: quanshu_vi, loc: tr.159}
+- {work: convention, note: 'gap_loc: tr.29 nói Lộc Tồn, nhưng Lộc Tồn không bao giờ ở Sửu Mùi, nên chỉ xét Hóa Lộc (thông lệ, tuổi Giáp)'}
+- {work: inference, note: 'Ở Sửu Mùi hai sao đều đắc nên lấy vế khen làm gốc: diễn giải'}
 scope: menh
 when: {palace_has_all: [liem_trinh, that_sat]}
 modifiers:

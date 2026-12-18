@@ -2,6 +2,13 @@ id: nhat_nguyet_hiep_tai
 name_key: pattern.nhat_nguyet_hiep_tai
 definition: >-
   Vũ Khúc thủ Mệnh, Thái Dương và Thái Âm giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.155 phú: Mệnh giáp Nhật Nguyệt không giàu thì sang.) Theo cách an sao chỉ có ở Mệnh Sửu, Mùi, Vũ Khúc luôn đồng cung Tham Lang. Sát tinh theo tr.26 (Vũ Khúc gặp Kình Đà thì cô khắc). Lộc Tồn, Thiên Mã hội theo tr.26, tr.27 (Vũ Khúc gặp Lộc Mã thì phát tài); sách nói "gặp", rule đọc thành tam phương là diễn giải. Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ, sách không nói; người dùng duyệt 2026-11-28). Theo cách an sao, với Vũ Khúc thủ Mệnh thì Mệnh Sửu luôn giáp sáng (Nhật Dần, Nguyệt Tý vượng), Mệnh Mùi luôn giáp hãm (Nhật Thân, Nguyệt Ngọ), nên giap_ham tương đương Mệnh Mùi. Quét 57.258 lá: rule 1,37% (786 lá), giap_ham 298 lá (38%), gap_sat 299, gap_loc_ma 31. giap_ham trùng nhat_nguyet_hiep_menh.giap_ham trên mọi lá Mệnh Mùi (rule đó luôn khớp kèm): một dữ kiện, giữ ở cả hai thẻ để mỗi thẻ tự đủ, KB ghi không cộng dồn. Chồng cách: luôn khớp cùng nhat_nguyet_hiep_menh (Tuần, Triệt và cát tinh xét ở rule đó), tham_vu_dong_hanh, sat_pha_tham.
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.27}
+- {work: convention, note: 'Giảm giap_ham khi Thái Dương và Thái Âm giáp Mệnh đều hãm (theo thông lệ, sách không nói'}
+- {work: inference, note: 'sách nói "gặp", rule đọc thành tam phương là diễn giải'}
 scope: menh
 when:
   all:

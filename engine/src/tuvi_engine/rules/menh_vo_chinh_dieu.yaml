@@ -21,6 +21,17 @@ definition: >-
   mệnh (tr.118, tr.151, DSL không có giới tính). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
   trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm nhat_nguyet_tinh_minh 19%,
   than_menh_dong_cung 17%. Quét 57.258 lá: khớp 16,33%.
+sources:
+- {work: quanshu_vi, loc: tr.16}
+- {work: quanshu_vi, loc: tr.151}
+- {work: quanshu_vi, loc: tr.156}
+- {work: quanshu_vi, loc: tr.161}
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.118}
+- {work: convention, note: 'Mượn chính tinh cung xung chiếu (Thiên Di) mà luận là thông lệ, tr.16 chỉ định nghĩa'}
+- {work: convention, note: Sao "Không" đọc là Địa Không theo thông lệ Việt}
+- {work: convention, note: 'thêm raise dac_tam_khong theo thông lệ Việt mà sách dẫn ở tr.151 ("đắc Tam Không thượng cách là một Không thủ Mệnh, hai Không củng chiếu"): trong ba Không Tuần, Triệt, Địa Không (thông lệ'}
+- {work: inference, note: 'câu này đứng sau câu về nữ mệnh, rule đọc chung cho cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng)'}
 scope: menh
 when: {no_main_star: true}
 modifiers:

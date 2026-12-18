@@ -13,6 +13,17 @@ definition: >-
   Lộc Tồn là kỳ cách; Lộc Tồn không bao giờ ở Sửu Mùi nên chỉ xét chiếu). Tuổi Tân có cùng lúc Văn Khúc hóa Khoa và Văn
   Xương hóa Kỵ trong Mệnh. Chưa xét: Quyền Lộc (tr.41, khớp 54% lá, quá rộng), Thái Dương Thái Âm hội (tr.41, tr.156).
   Chồng cách: khớp kèm ta_huu_giap_menh 50%, hoa_ky_thu_menh 28%. Quét 57.258 lá: khớp 1,32%.
+sources:
+- {work: quanshu_vi, loc: tr.43}
+- {work: quanshu_vi, loc: tr.41–43}
+- {work: quanshu_vi, loc: tr.72}
+- {work: quanshu_vi, loc: tr.160}
+- {work: quanshu_vi, loc: tr.42}
+- {work: quanshu_vi, loc: tr.44}
+- {work: quanshu_vi, loc: tr.41}
+- {work: quanshu_vi, loc: tr.156}
+- {work: convention, note: Tên cách theo thông lệ Việt}
+- {work: inference, note: '"Không Vong" đọc là Tuần Triệt, diễn giải như các rule khác)'}
 scope: menh
 when:
   all:

@@ -2,6 +2,10 @@ id: xuong_khuc_giap_menh
 name_key: pattern.xuong_khuc_giap_menh
 definition: >-
   Văn Xương, Văn Khúc giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách: "Xương Khúc hiệp mệnh tối vi kỳ", Mệnh giáp Xương Khúc là số kỳ lạ (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.43); tr.155 "Xương Khúc hiệp trì": Thái Dương, Thái Âm thủ Mệnh Sửu Mùi có Xương Khúc hoặc Tả Hữu giáp thì sang quý (rule dùng làm điều kiện tăng; "nam mệnh" chưa mô hình hóa). Sách nói Xương Khúc tối kỵ bị Kình Dương, Đà La, Hỏa Tinh vây hãm (tr.43); rule đọc là một cung giáp có từ hai sao trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, tức Xương hoặc Khúc bị sát vây ngay tại chỗ (diễn giải, ngưỡng hai theo quy ước chung). Theo cách an sao: cách chỉ có ở Mệnh Sửu (sinh giờ Thân, Tuất) hoặc Mệnh Mùi (giờ Dần, Thìn); hai sao giáp luôn ở Tý, Dần, Ngọ, Thân và đều hãm theo bảng đắc tính engine (sách tr.43 ghi Văn Khúc miếu ở Tý nhưng decision 009 giữ bảng cũ vì sách tự mâu thuẫn); Địa Không hoặc Địa Kiếp luôn có trong tam phương Mệnh (giờ Thìn, Tuất thì Địa Không thủ Mệnh), nên rule không dùng ngưỡng sát tinh chung cho Mệnh. Không bao giờ cùng lá số với ta_huu_giap_menh. Tuần, Triệt (tr.43 "Không Vong") chưa xét: Tuần Triệt rơi vào một cung giáp ở khoảng 60% lá khớp, không phân biệt được. Chồng cách: hay đi cùng nhat_nguyet_hiep_menh, minh_chau_xuat_hai, menh_vo_chinh_dieu.
+sources:
+- {work: quanshu_vi, loc: tr.43}
+- {work: quanshu_vi, loc: tr.155}
+- {work: inference, note: 'rule đọc là một cung giáp có từ hai sao trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, tức Xương hoặc Khúc bị sát vây ngay tại chỗ (diễn giải, ngưỡng hai theo quy ước chung)'}
 scope: menh
 when:
   flank: [van_xuong, van_khuc]

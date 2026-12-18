@@ -9,6 +9,10 @@ definition: >-
   khớp kèm tu_phu_vu_tuong; không bao giờ khớp cùng tu_phu_dong_cung (Phủ không đóng Mệnh); Mệnh bị
   Tuần, Triệt (gap_tuan_triet) thì luôn khớp sinh_bat_phung_thoi. Quét 75.168 lá (1940–2000):
   1,43%, gap_ky 39%, gap_tuan_triet 36%, gap_sat 33%.
+sources:
+- {work: quanshu_vi, loc: tr.31}
+- {work: quanshu_vi, loc: tr.118}
+- {work: convention, note: 'Modifier gap_sat và gap_ky, gap_tuan_triet là thông lệ, chưa có trang sách nêu riêng cho cách này'}
 scope: menh
 when:
   all:

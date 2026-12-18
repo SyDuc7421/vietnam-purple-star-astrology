@@ -13,6 +13,13 @@ definition: >-
   cũng có: 73% và 68%); gap_tuan_triet theo thông lệ (Tuần, Triệt ở cung Thân làm thành quả nửa sau đời đến chậm),
   chưa xác minh trang. Chưa mô hình hóa: giới tính (Quan Lộc là cường cung của nam mệnh theo kb/palace). Không trùng
   combo: combo xét chính tinh tại Quan Lộc, rule này xét vị trí cung Thân.
+sources:
+- {work: quanshu_vi, loc: tr.64}
+- {work: quanshu_vi, loc: tr.78–80}
+- {work: quanshu_vi, loc: tr.78–79}
+- {work: convention, note: 'Thông lệ Tử Vi Việt: cung Thân nói nửa sau đời, từ khoảng ba mươi tuổi, nên người Thân cư Quan Lộc lấy công việc, chức phận làm trục của đời mình'}
+- {work: convention, note: 'gap_tuan_triet theo thông lệ (Tuần, Triệt ở cung Thân làm thành quả nửa sau đời đến chậm), chưa xác minh trang'}
+- {work: inference, note: 'gap_cat theo các câu tr.78–79 (Tử Vi, Thiên Tướng, Thiên Đồng, Thiên Lương ở Quan Lộc hội Xương Khúc, Tả Hữu, Khôi Việt thì hiển đạt), diễn giải: từ hai sao trong sáu sao này đồng cung Quan Lộc (một sao hay tam phương thì gần như lá nào cũng có: 73% và 68%)'}
 scope: quan_loc
 when: {is_body: true}
 modifiers:

@@ -14,6 +14,16 @@ definition: >-
   đồng cung như luong_trung_hoa_cai, diễn giải). Hóa Lộc bị Tuần/Triệt không giảm (sách không nói riêng). Chồng cách:
   kèm tuan_triet_an_menh 32%, loc_ton_thu_menh 26%, kinh_da_giap_menh (Dương Đà giáp Kỵ) 1,4%, loc_ma_giao_tri 19%; trái chiều với
   loc_phung_luong_sat (8%) và luong_trung_hoa_cai, khi đó đọc cách xấu là lớp chặn lộc của chính cách này.
+sources:
+- {work: quanshu_vi, loc: tr.47}
+- {work: quanshu_vi, loc: tr.162}
+- {work: quanshu_vi, loc: tr.46}
+- {work: quanshu_vi, loc: tr.48}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.157}
+- {work: convention, note: 'Rule đọc rộng hơn sách: sách nói hai Lộc cùng ở Mệnh/Thân, rule tính hai Lộc ở đâu trong tam phương (theo thông lệ: Lộc hội chiếu cũng là song lộc, chỉ nhẹ hơn)'}
+- {work: inference, note: 'Giảm khi Mệnh có ≥ 2 hoặc tam phương có ≥ 3 sát tinh (ngưỡng chung, diễn giải "xung phá")'}
+- {work: inference, note: '"gặp" đọc là đồng cung như luong_trung_hoa_cai, diễn giải)'}
 scope: menh
 when:
   trine_has_all: [loc_ton, hoa_loc]

@@ -9,6 +9,20 @@ definition: >-
   gặp sát thì vất vả), ngưỡng chung. Không thêm vế 'Tuần Triệt làm sáng lại' của thông lệ vì tr.164 câu 34 nói Nguyệt
   hãm gặp Triệt vẫn không thành quý. Đối nghĩa với nhat_nguyet_tinh_minh, hai cách không bao giờ cùng lá. Không bao
   giờ cùng lá với nhat_nguyet_tang_huy (Cự Môn thủ Mệnh thì Thái Âm không hội về). Khớp 7.8% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.149}
+- {work: quanshu_vi, loc: tr.152}
+- {work: quanshu_vi, loc: tr.108}
+- {work: quanshu_vi, loc: tr.49}
+- {work: quanshu_vi, loc: tr.153}
+- {work: quanshu_vi, loc: tr.25}
+- {work: quanshu_vi, loc: tr.68}
+- {work: quanshu_vi, loc: tr.31}
+- {work: quanshu_vi, loc: tr.163}
+- {work: quanshu_vi, loc: tr.164}
+- {work: convention, note: Tên cách theo thông lệ}
+- {work: inference, note: 'Nhật Nguyệt phản bối thì không nên chiếu, tr.152 câu 9, tính cả khi một sao tọa Mệnh là diễn giải'}
+- {work: inference, note: 'tr.25 chỉ nói Quyền Lộc khi miếu vượng, áp cho hãm địa là diễn giải, đọc là đỡ tối chứ không thành quý (tr.68)'}
 scope: menh
 when:
   all:

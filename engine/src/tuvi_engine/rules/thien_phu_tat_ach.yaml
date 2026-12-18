@@ -5,6 +5,10 @@ definition: >-
   Linh, Không Kiếp thì phong thấp), đồng cung. gap_tuan_triet theo phú nôm tr.91 (Tuần Triệt ở Tật Ách thì qua khỏi),
   trừ khi có Liêm Trinh đồng cung vì tr.90 nói Liêm Phủ gặp Không Vong lại xấu. Sách dặn xem Mệnh trước rồi mới xét
   Tật Ách (tr.90). Gần với combo thien_phu_sat_tinh.tat_ach. Khớp 8.6% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.90}
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.91}
 scope: tat_ach
 when: {palace_has: thien_phu}
 modifiers:

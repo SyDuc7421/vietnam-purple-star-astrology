@@ -2,6 +2,15 @@ id: nhat_nguyet_tinh_minh
 name_key: pattern.nhat_nguyet_tinh_minh
 definition: >-
   Thái Dương và Thái Âm đều ở miếu, vượng địa và chiếu sáng Mệnh (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142). Đọc rộng: hai sao nằm trong tam phương tứ chính của Mệnh, kể cả tọa Mệnh; tr.143 nói Nhật Nguyệt chiếu Mệnh tốt hơn chính tọa, tr.154 nêu riêng Mệnh Mùi có Nhật Mão Nguyệt Hợi chiếu và Mệnh Thìn có Nhật thủ, Nguyệt Tuất chiếu. Chồng cách: Mệnh Mão luôn khớp cả nhat_xuat_phu_tang; Mệnh Hợi luôn khớp cả nhat_xuat_phu_tang và nguyet_lang_thien_mon. Kình Dương theo tr.157 (Nhật Nguyệt gặp Kình Dương thì đau ốm), sát tinh theo tr.163, Xương Khúc theo tr.156. Quyền Lộc (tr.25: Thái Dương miếu vượng hội Hóa Lộc, Hóa Quyền là quý cách) chỉ tính Hóa Quyền, Hóa Lộc của chính Thái Dương hoặc Thái Âm (tuổi Canh, Tân, Đinh, Mậu), theo thực hành Trung Quốc hiện đại (web, nguồn thứ cấp, docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §2: tuổi Tân Thái Dương hóa Quyền là thượng, rồi tuổi Canh hóa Lộc); đọc Quyền Lộc bất kỳ trong tam phương thì khớp 69% lá, mất tính phân biệt. nhat_nguyet_hoa_ky hạ khi Thái Dương hóa Kỵ (tuổi Giáp, cùng nguồn web: không tốt) hoặc Thái Âm hóa Kỵ (tuổi Ất, suy cùng lý, diễn giải); theo bảng Tứ Hóa hai modifier này không bao giờ cùng hiện. Khi Kình Dương đi cùng sát tinh khác, gap_kinh_duong và gap_sat cùng hạ cách.
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.157}
+- {work: quanshu_vi, loc: tr.163}
+- {work: quanshu_vi, loc: tr.156}
+- {work: quanshu_vi, loc: tr.25}
+- {work: inference, note: 'nhat_nguyet_hoa_ky hạ khi Thái Dương hóa Kỵ (tuổi Giáp, cùng nguồn web: không tốt) hoặc Thái Âm hóa Kỵ (tuổi Ất, suy cùng lý, diễn giải)'}
 scope: menh
 when:
   all:

@@ -2,6 +2,13 @@ id: nhat_xuat_phu_tang
 name_key: pattern.nhat_xuat_phu_tang
 definition: >-
   Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.) tr.154 có cách gần như cùng nghĩa: Thái Dương ở Mão, tam phương có Xương Khúc, Khôi Việt thì quý hiển. Modifier sinh_ban_ngay theo tr.26 (Thái Dương ở Mão là Nhật chiếu lôi môn, người sinh ban ngày phú quý nổi danh): sách không định nghĩa giờ ngày, rule theo thông lệ (ngày: giờ Mão đến giờ Thân; đêm: Dậu đến Dần). Modifier tuoi_hop_cach theo tr.154 (rất hợp tuổi Canh, Tân, Ất; Canh Thái Dương hóa Lộc, Tân Thái Dương hóa Quyền). Hai modifier này tách nửa số lá (50% và 33%) vì là điều kiện năm, giờ sinh, không phải sao. Modifier khác: sát tinh theo tr.25, tr.79; Xương Khúc, Khôi Việt theo tr.25, tr.154; Tả Hữu, Lộc Tồn theo tr.25; Hóa Kỵ đồng cung Thái Dương theo tr.26. Chồng cách: luôn khớp cả nhat_nguyet_tinh_minh (Nhật Mão đi cùng Nguyệt Hợi); Mệnh Hợi còn khớp nguyet_lang_thien_mon.
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.25}
+- {work: quanshu_vi, loc: tr.79}
+- {work: convention, note: 'Modifier sinh_ban_ngay theo tr.26 (Thái Dương ở Mão là Nhật chiếu lôi môn, người sinh ban ngày phú quý nổi danh): sách không định nghĩa giờ ngày, rule theo thông lệ (ngày: giờ Mão đến giờ Thân'}
 scope: menh
 when:
   any:

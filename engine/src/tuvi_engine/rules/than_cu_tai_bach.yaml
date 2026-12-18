@@ -9,6 +9,13 @@ definition: >-
   nhiên) và Hóa Lộc là sao lộc (thông lệ), xét đồng cung; gap_tuan_triet theo thông lệ (của làm ra khó giữ trọn, tích
   lũy muộn), chưa xác minh trang. Chồng cách: gap_loc trùng loc_ton_tai_bach khi Lộc Tồn ở Tài Bạch (một dữ kiện, KB
   ghi không cộng dồn).
+sources:
+- {work: quanshu_vi, loc: tr.64}
+- {work: quanshu_vi, loc: tr.80–81}
+- {work: quanshu_vi, loc: tr.81}
+- {work: convention, note: 'Thông lệ Tử Vi Việt: nửa sau đời xoay quanh chuyện làm ra và giữ tiền'}
+- {work: convention, note: 'gap_loc theo tr.81 (Lộc Tồn ở Tài Bạch tiền đến tự nhiên) và Hóa Lộc là sao lộc (thông lệ), xét đồng cung'}
+- {work: convention, note: 'gap_tuan_triet theo thông lệ (của làm ra khó giữ trọn, tích lũy muộn), chưa xác minh trang'}
 scope: tai_bach
 when: {is_body: true}
 modifiers:

@@ -2,6 +2,12 @@ id: co_nguyet_dong_luong
 name_key: pattern.co_nguyet_dong_luong
 definition: >-
   Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương hội ở tam phương tứ chính Mệnh (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.24; tr.37 và tr.154 nói thêm về vị trí Dần, Thân, rule chưa xét vị trí). Trên lá thật, khi đủ bốn sao thì chúng luôn ở Mệnh, Tài, Quan, không sao nào ở xung chiếu (quét lá thật). Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng khong_kiep_ky: tam phương có từ hai trong ba sao này (diễn giải: đọc "Kiếp Không Hóa Kỵ" là cụm sao hội lại; chỉ một sao trong tam phương thì khớp 76% lá của cách, không còn phân biệt; ngưỡng hai khớp 29%, chỉ xét đồng cung Mệnh khớp 27% nhưng bỏ sót Không Kiếp cùng chiếu từ Tài, Quan). Modifier gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương, gồm cả Hỏa Linh Kình Đà) là quy ước chung của project, không phải câu trong sách; khi Không Kiếp đủ ngưỡng thì hai modifier cùng hạ cách (chồng hiệu ứng, không dedupe). Chưa mô hình hóa: yêu cầu cát tinh trợ lực (tr.24), Thái Dương đắc địa kèm Khoa Quyền Lộc (tr.65) để nâng cách.
+sources:
+- {work: quanshu_vi, loc: tr.24}
+- {work: quanshu_vi, loc: tr.37}
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.65}
+- {work: inference, note: 'Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng khong_kiep_ky: tam phương có từ hai trong ba sao này (diễn giải: đọc "Kiếp Không Hóa Kỵ" là cụm sao hội lại'}
 scope: menh
 when:
   trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]

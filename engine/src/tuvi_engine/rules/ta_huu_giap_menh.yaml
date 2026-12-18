@@ -2,6 +2,14 @@ id: ta_huu_giap_menh
 name_key: pattern.ta_huu_giap_menh
 definition: >-
   Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách xếp quý cách (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.45 "Tả Hữu hiệp mệnh vi quí cách"; tr.17 Tả Hữu cần giáp; tr.116 phú nôm giáp Tả giáp Hữu có quý nhân). Theo cách an sao, cách chỉ có ở Mệnh Sửu hoặc Mùi; Tả Hữu đồng cung (chỉ ở Sửu, Mùi) hay hội tam phương không tính là giáp. Sách nói Tả Hữu phải có vua để phò, không vua thì vô dụng, đứng chầu Tử Vi thì tước lộc lớn, đứng bên Nhật Nguyệt cũng tốt (tr.45); tr.155 Nhật Nguyệt thủ Mệnh Sửu Mùi có Xương Khúc, Tả Hữu giáp thì sang quý. Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải). Sát tinh làm giảm chỉ có theo thông lệ (tr.80 nói Tả Hữu ở Quan Lộc gặp sát, không nói cách giáp) nên chưa đưa vào. "Nam mệnh" ở tr.155 chưa mô hình hóa. Theo cách an sao, Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá số; khi Tả Hữu giáp thì Xương Khúc luôn đồng cung Mệnh, đồng cung Thiên Di, chia hai cung Tài Bạch và Quan Lộc, hoặc chia Phu Thê và Phúc Đức. Khi Xương Khúc đồng cung Mệnh thì khớp thêm van_que_van_hoa (tr.45 Tả Hữu Văn Xương là bậc tam đài, cùng chiều). Chồng cách: hay đi cùng nhat_nguyet_hiep_menh (hai thế giáp cùng lúc), minh_chau_xuat_hai và menh_vo_chinh_dieu (Mệnh Mùi trống).
+sources:
+- {work: quanshu_vi, loc: tr.45}
+- {work: quanshu_vi, loc: tr.17}
+- {work: quanshu_vi, loc: tr.116}
+- {work: quanshu_vi, loc: tr.155}
+- {work: quanshu_vi, loc: tr.80}
+- {work: convention, note: 'Sát tinh làm giảm chỉ có theo thông lệ (tr.80 nói Tả Hữu ở Quan Lộc gặp sát, không nói cách giáp) nên chưa đưa vào'}
+- {work: inference, note: 'Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải)'}
 scope: menh
 when:
   flank: [ta_phu, huu_bat]

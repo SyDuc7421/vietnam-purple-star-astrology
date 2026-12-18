@@ -187,3 +187,41 @@ def test_rule_dsl_english():
         _ops(combo["when"], ops)
     assert ops <= DSL_OPS, ops - DSL_OPS
     assert effects == {"raise", "lower"}
+
+
+# --- sources có cấu trúc (docs/decisions/013-nguon-rule.md) ---
+from tuvi_engine.classics import find  # noqa: E402
+from tuvi_engine.rules import SOURCE_WORKS, validate_sources  # noqa: E402
+
+
+@pytest.mark.parametrize("rule", RULES, ids=[r["id"] for r in RULES])
+def test_rule_has_sources(rule):
+    assert rule.get("sources")
+    assert {s["work"] for s in rule["sources"]} <= SOURCE_WORKS
+
+
+@pytest.mark.parametrize("rule", RULES, ids=[r["id"] for r in RULES])
+def test_chinese_quotes_exist_in_corpus(rule):
+    for s in rule["sources"]:
+        if s["work"] == "quanshu_zh":
+            assert find(s["quote_zh"]), s["quote_zh"]
+            assert s["loc"] in {sec for _, sec in find(s["quote_zh"])}, s
+
+
+def test_rule_with_only_convention_is_allowed():
+    validate_sources([{"work": "convention", "note": "tên cách theo thông lệ Tử Vi Việt"}])
+
+
+@pytest.mark.parametrize("bad", [
+    [],
+    [{"work": "sach_khac"}],
+    [{"work": "quanshu_vi"}],
+    [{"work": "quanshu_vi", "loc": "149"}],
+    [{"work": "quanshu_zh", "loc": "太微賦"}],
+    [{"work": "quanshu_zh", "quote_zh": " ", "loc": "太微賦"}],
+    [{"work": "convention"}],
+    [{"work": "inference", "note": "  "}],
+])
+def test_invalid_sources_rejected(bad):
+    with pytest.raises(ValueError):
+        validate_sources(bad)

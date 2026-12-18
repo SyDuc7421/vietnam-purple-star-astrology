@@ -8,6 +8,9 @@ definition: >-
   kèm tu_phu_vu_tuong (Vũ Khúc, Thiên Tướng luôn ở Tài, Quan); không bao giờ khớp cùng
   phu_tuong_trieu_vien (rule đó đòi Thiên Phủ không đóng Mệnh). Quét 75.168 lá (1940–2000):
   1,44%, gap_tuan_triet 32%, gap_sat 29%.
+sources:
+- {work: quanshu_vi, loc: tr.22}
+- {work: quanshu_vi, loc: tr.160}
 scope: menh
 when:
   palace_has_all: [tu_vi, thien_phu]

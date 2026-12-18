@@ -6,6 +6,9 @@ definition: >-
   Dương là suy từ vế hãm); nhat_nguyet_ham lấy hãm. gap_sat theo tr.86, đồng cung. gap_tuan_triet theo phú nôm tr.87,
   trùng combo chung_nhat_nguyet_tuan_triet.phu_mau. gap_cu_mon theo tr.86 (Thái Dương cùng Cự Môn thì bất hòa, xa cách
   sớm). Vế giờ sinh ngày/đêm khi cả hai cùng hãm không đưa vào vì là lời về cha mẹ mất. Khớp 15.0% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.86}
+- {work: quanshu_vi, loc: tr.87}
 scope: phu_mau
 when: {palace_has_any: [thai_duong, thai_am]}
 modifiers:

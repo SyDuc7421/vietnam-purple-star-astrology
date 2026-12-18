@@ -6,6 +6,15 @@ definition: >-
   tr.150, cả hai nói về Mệnh, áp cho Quan Lộc là diễn giải. gap_sat theo tr.38, ngưỡng chung; tr.39 lại cho Thất Sát
   cần cái dữ của Kình Dương, Linh Tinh nên một sát tinh không tính. gap_tuan_triet theo tr.139 (quyền tinh, Sát rơi
   Không Vong thì hết uy lực), tr.57. Luôn kèm sat_pha_tham. Khớp 4.3% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.38}
+- {work: quanshu_vi, loc: tr.79}
+- {work: quanshu_vi, loc: tr.39}
+- {work: quanshu_vi, loc: tr.150}
+- {work: quanshu_vi, loc: tr.139}
+- {work: quanshu_vi, loc: tr.57}
+- {work: inference, note: 'gap_quyen_loc theo tr.39 (có Quyền Lộc thì danh cao), tr.150, cả hai nói về Mệnh, áp cho Quan Lộc là diễn giải'}
 scope: quan_loc
 when: {brightness_in: {star: that_sat, levels: [M, V], where: palace}}
 modifiers:

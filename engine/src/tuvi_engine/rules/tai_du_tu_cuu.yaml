@@ -7,6 +7,14 @@ definition: >-
   Hỏa của Liêm Trinh khắc Kim của Vũ Khúc. gap_loc theo tr.26, 29 (Vũ Khúc, Liêm Trinh đều mừng gặp Lộc Tồn), tính cả
   Hóa Lộc là diễn giải; gap_sat theo tr.27, 29 (Vũ Khúc, Liêm Trinh gặp sát), ngưỡng là diễn giải; liem_trinh_ham theo
   tr.29. tr.27 cũng cho Vũ, Liêm, Tham, Sát là người kinh doanh, nên KB nói cả hai mặt. Khớp 2.9% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.29}
+- {work: quanshu_vi, loc: tr.127}
+- {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_vi, loc: tr.27}
+- {work: inference, note: 'gap_loc theo tr.26, 29 (Vũ Khúc, Liêm Trinh đều mừng gặp Lộc Tồn), tính cả Hóa Lộc là diễn giải'}
+- {work: inference, note: 'gap_sat theo tr.27, 29 (Vũ Khúc, Liêm Trinh gặp sát), ngưỡng là diễn giải'}
 scope: menh
 when:
   any:

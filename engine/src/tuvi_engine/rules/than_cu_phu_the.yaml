@@ -9,6 +9,11 @@ definition: >-
   nguồn đơn lẻ). Modifier: gap_sat theo ý chung phần luận Phu Thê (tr.82: Tử Vi, Thiên Cơ, Thiên Đồng, Thiên Lương, Thiên Tướng
   ở Phu Thê gặp Kình Đà, Hỏa Linh, Không Kiếp thì lục đục, dễ xa nhau), ngưỡng chung của project; gap_tuan_triet theo
   thông lệ (Tuần, Triệt ở Phu Thê chủ duyên muộn, lần đầu trắc trở), chưa xác minh trang.
+sources:
+- {work: quanshu_vi, loc: tr.64}
+- {work: quanshu_vi, loc: tr.82}
+- {work: convention, note: 'Thông lệ Tử Vi Việt: nửa sau đời chịu ảnh hưởng lớn của hôn nhân và người phối ngẫu'}
+- {work: convention, note: 'gap_tuan_triet theo thông lệ (Tuần, Triệt ở Phu Thê chủ duyên muộn, lần đầu trắc trở), chưa xác minh trang'}
 scope: phu_the
 when: {is_body: true}
 modifiers:

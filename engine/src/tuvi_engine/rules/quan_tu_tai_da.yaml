@@ -6,6 +6,16 @@ definition: >-
   tính; Mệnh có thêm một chính tinh đang sáng cũng không tính (diễn giải). sat_dac_dia theo tr.160 câu 110 (hung tinh
   đắc địa phát như sấm), tr.142. gap_cat theo nguyên tắc sao tốt nhiều thì gỡ (tr.158 câu 86, 87). gap_khong_kiep,
   gap_ky theo tr.149, 150 (Hóa Kỵ hãm địa; Hóa Kỵ miếu, vượng thì không tính, tr.49). Khớp 7.1% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.160}
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.149}
+- {work: quanshu_vi, loc: tr.150}
+- {work: quanshu_vi, loc: tr.49}
+- {work: inference, note: '''Có Tứ Sát'' đọc là có ít nhất một sao đồng cung, diễn giải: đủ bốn sao cùng Mệnh không xảy ra'}
+- {work: inference, note: Mệnh có thêm một chính tinh đang sáng cũng không tính (diễn giải)}
 scope: menh
 when:
   all:

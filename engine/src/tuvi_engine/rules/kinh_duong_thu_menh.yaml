@@ -13,6 +13,14 @@ definition: >-
   Sĩ); tuổi tứ mộ (tr.73, năm sinh); phú nôm Việt "Mệnh viên Ngọ tọa Kình Dương, Mã đầu đới kiếm" cho Kình Dương ở Ngọ là
   cách uy võ, trái câu Ngọ nặng nhất (tr.50; người dùng duyệt 2026-11-28: giữ giảm ở Ngọ theo sách, KB ghi cả hai cách đọc). Trên lá thật gap_khoi_viet chỉ xảy ra khi Kình Dương ở Thìn, Tuất (đắc địa). Quét 57.258 lá: khớp 8,33%; Hỏa Tinh đồng cung ở tứ mộ
   luôn kèm Không/Kiếp ở tam phương (204/204 lá).
+sources:
+- {work: quanshu_vi, loc: tr.50}
+- {work: quanshu_vi, loc: tr.73–74}
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.73}
+- {work: quanshu_vi, loc: tr.74}
+- {work: inference, note: 'diễn giải: quý nhân là đủ Thiên Khôi, Thiên Việt ở tam phương)'}
+- {work: inference, note: 'diễn giải: nhàn cung là Tý Ngọ Mão Dậu'}
 scope: menh
 when: {palace_has: kinh_duong}
 modifiers:

@@ -6,6 +6,11 @@ definition: >-
   Không Kiếp thì ra ngoài bất an), ngưỡng chung của project. gap_cat: Văn Xương, Văn Khúc, Lộc Tồn ở Thiên Di thì ra
   ngoài gặp người quý, y lộc như ý (tr.77–78); Khôi Việt theo thông lệ. gap_tuan_triet theo thông lệ. Tả Phù, Hữu Bật
   không bao giờ ở Thiên Di khi sinh hai giờ này (quét) nên không có ghi chú. Khớp 16.7% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.64}
+- {work: quanshu_vi, loc: tr.77–78}
+- {work: convention, note: Khôi Việt theo thông lệ}
+- {work: convention, note: gap_tuan_triet theo thông lệ}
 scope: thien_di
 when: {is_body: true}
 modifiers:

@@ -2,6 +2,12 @@ id: that_sat_trieu_dau
 name_key: pattern.that_sat_trieu_dau
 definition: >-
   Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ (quý cách, tr.142; bài ca tr.39). Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (tr.38–39). Chưa xét: sách dặn cần Khôi Việt, Xương Khúc tọa chiếu mới trọn cách (tr.153), và Thất Sát cần chút Kình Dương, Linh Tinh để có uy (tr.39). Rule này chồng với sat_pha_tham ở Dần/Thân/Tý/Ngọ (Thất Sát thủ Mệnh luôn có Phá Quân, Tham Lang ở tam hợp); cố ý giữ cả hai. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.38, tr.39, tr.142, tr.153.)
+sources:
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.39}
+- {work: quanshu_vi, loc: tr.38–39}
+- {work: quanshu_vi, loc: tr.153}
+- {work: quanshu_vi, loc: tr.38}
 scope: menh
 when:
   all:

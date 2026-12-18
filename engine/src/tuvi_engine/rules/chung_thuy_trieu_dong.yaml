@@ -8,6 +8,16 @@ definition: >-
   diễn giải. gap_tham_liem theo tr.32, tr.163 câu 21, 27 (Song Hao đi với Tham Lang, Liêm Trinh thì hao vì ham vui,
   phá nghiệp), trùng combo tham_lang_song_hao.menh, liem_trinh_song_hao.menh. tr.36 (Thiên Lương gặp Đại, Tiểu Hao mưu
   việc khó thành) không thành modifier. Khớp 5.0% lá quét.
+sources:
+- {work: quanshu_vi, loc: tr.158}
+- {work: quanshu_vi, loc: tr.58}
+- {work: quanshu_vi, loc: tr.32}
+- {work: quanshu_vi, loc: tr.80}
+- {work: quanshu_vi, loc: tr.81}
+- {work: quanshu_vi, loc: tr.163}
+- {work: quanshu_vi, loc: tr.36}
+- {work: inference, note: 'hai trang không nói Mệnh, giới hạn ở Mệnh là diễn giải)'}
+- {work: inference, note: 'gap_khong_kiep theo tr.80 (Song Hao, Không Kiếp phá nghiệp), câu gốc nói về Liêm Trinh ở Tài Bạch, áp cho Mệnh là diễn giải'}
 scope: menh
 when: {all: [{palace_has_any: [dai_hao, tieu_hao]}, {branch_in: [mao, dau]}]}
 modifiers:

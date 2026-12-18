@@ -2,6 +2,14 @@ id: minh_chau_xuat_hai
 name_key: pattern.minh_chau_xuat_hai
 definition: >-
   Mệnh Vô Chính Diệu tại Mùi, Thái Dương ở Mão và Thái Âm ở Hợi hợp chiếu từ Tài Bạch, Quan Lộc. Sách có mục riêng: "Tam hợp minh châu sinh vượng địa": an Mệnh ở Mùi, Nhật tại Mão, Nguyệt tại Hợi chiếu gọi là cách minh châu (xuất) hải, tiền bạc danh phận đều hay (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.154 câu 34; bản dịch chép "minh châu hải", nghi thiếu chữ). Bổ trợ: tr.142 Thái Dương Mão, Thái Âm Hợi đều thuộc quý cách; tr.143 Nhật Nguyệt chiếu hơn chính tọa; tr.151 Mệnh trống được Nhật Nguyệt chiếu thì thông minh nhưng cơ nghiệp chưa chắc. Theo cách an sao, Thái Dương ở Mão kéo theo Tử Vi ở Ngọ, Thái Âm ở Hợi và Mùi luôn trống, nên vế Thái Âm và vế vô chính diệu là hệ quả, giữ cho dễ đọc; Thái Dương Mão luôn vượng, Thái Âm Hợi luôn miếu (đắc tính engine). "Sinh vượng địa" trong câu phú chưa rõ nghĩa, chưa mô hình hóa. Giảm: sát tinh theo ngưỡng chung; Tuần, Triệt đóng Mệnh và Địa Không, Địa Kiếp ở tam phương theo tr.156 (Mệnh vô chính diệu gặp Không, Kiếp, Tuần, Triệt thì bôn ba); Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142). Hai điều kiện Tuần Triệt Mệnh và Không Kiếp trùng hệt modifier của menh_vo_chinh_dieu, rule luôn khớp kèm (chồng hiệu ứng, cùng chiều). Tam Không: theo cùng cách đọc của menh_vo_chinh_dieu (người dùng duyệt 2026-11-28), thêm raise dac_tam_khong cùng điều kiện (một trong Tuần, Triệt, Địa Không ở Mệnh, hai cái kia ở Tài Bạch, Quan Lộc hoặc Thiên Di; thông lệ Việt, sách dẫn tr.151) để thẻ cách này không chỉ hiện chiều giảm; 27/479 lá. Ba Không cùng ở Mệnh chỉ có 1/479 lá và đã có hai lower Tuần Triệt, Không Kiếp, không thêm modifier riêng (đọc ở menh_vo_chinh_dieu.tam_khong_thu_menh). Khi Tuần hoặc Triệt của thế Tam Không rơi vào Mão hay Hợi thì đồng thời chắn Thái Dương hoặc Thái Âm (nhat_nguyet_tuan_triet). menh_vo_chinh_dieu luôn khớp kèm với ghi chú tăng nhat_nguyet_chieu (Thái Dương Mão vượng, Thái Âm Hợi miếu). Chồng cách: luôn khớp kèm nhat_nguyet_tinh_minh và menh_vo_chinh_dieu; hay đi cùng xuong_khuc_giap_menh, ta_huu_giap_menh, kinh_duong_thu_menh.
+sources:
+- {work: quanshu_vi, loc: tr.154}
+- {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_vi, loc: tr.143}
+- {work: quanshu_vi, loc: tr.151}
+- {work: quanshu_vi, loc: tr.156}
+- {work: convention, note: 'Tuần hoặc Triệt đóng cung có Thái Dương hay Thái Âm thì ánh sáng chiếu về bị chắn (theo thông lệ, cùng cách đọc "phòng Không Vong" của nhat_nguyet_hiep_menh tr.142)'}
+- {work: convention, note: 'thông lệ Việt, sách dẫn tr.151) để thẻ cách này không chỉ hiện chiều giảm'}
 scope: menh
 when:
   all:

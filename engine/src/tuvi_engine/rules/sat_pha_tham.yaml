@@ -2,6 +2,18 @@ id: sat_pha_tham
 name_key: pattern.sat_pha_tham
 definition: >-
   Mệnh có một trong ba sao Thất Sát, Phá Quân, Tham Lang thủ. Ba sao luôn đứng thành một tam hợp theo cách an sao, nên khi một sao ở Mệnh thì hai sao kia luôn ở Tài Bạch, Quan Lộc (quét lá thật: Mệnh có một sao tương đương tam phương có đủ ba, 0 lá lệch). Sách không có câu định nghĩa riêng cho bộ này và không xếp vào phú, quý hay bần tiện cách; cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt, sách chỉ nhắc bộ ba ở tr.57 (Sát Phá Tham tối kỵ Tuần Triệt), tr.96 (tam phương sát phá lang). Vế trine_has_all luôn thỏa khi vế đầu đúng, giữ lại để căn cứ dẫn đủ ba sao ở Tài, Quan. Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (tr.38–40). Giảm khi Mệnh bị Tuần hoặc Triệt và sao thủ Mệnh là Thất Sát hoặc Tham Lang (tr.57); chỉ xét Tuần Triệt ở Mệnh (diễn giải: Không Vong án ngữ chính sao thủ Mệnh; tính cả Tài, Quan thì khớp 57% lá của cách, không còn phân biệt). Tăng khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh (tr.38: Thất Sát ở Thân Mệnh nhờ Tử Vi, Lộc Tồn mới giải; tr.40: Lộc Tồn giải tính điên của Phá Quân; Hóa Lộc tính theo thông lệ); Lộc ở Tài, Quan không tính để modifier còn phân biệt (tính cả tam phương thì khớp 58%). Phá Quân thủ Mệnh tách riêng theo ngoại lệ tr.57 (lời tiền nhân Việt sách chép lại, không phải câu Toàn Thư: Phá Quân gặp Triệt ít bị hại hơn Thất Sát, Tham Lang vì Phá thủy, Triệt kim sinh thủy): modifier pha_quan_gap_tuan chỉ giảm khi Mệnh bị Tuần; Phá Quân thủ Mệnh bị Triệt thì không giảm (diễn giải: effect chỉ có hai mức, "ít hại hơn" đọc là không hạ cách) (khớp 5,6% lá của cách; Phá Quân gặp Triệt 6,1%, không có modifier). Chưa xét: Tham Lang ngộ Không Vong lại đoan chính (tr.32), tức Tuần Triệt bớt tính phóng túng của Tham Lang dù hãm đà bứt phá; Sát Phá cần Kình Dương, Linh Tinh để có uy (tr.39). Thất Sát ở Dần, Thân, Tý, Ngọ đồng thời khớp that_sat_trieu_dau; hai rule cố ý chồng nhau. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.32, tr.38–40, tr.57, tr.96.)
+sources:
+- {work: quanshu_vi, loc: tr.57}
+- {work: quanshu_vi, loc: tr.96}
+- {work: quanshu_vi, loc: tr.38–40}
+- {work: quanshu_vi, loc: tr.38}
+- {work: quanshu_vi, loc: tr.40}
+- {work: quanshu_vi, loc: tr.32}
+- {work: quanshu_vi, loc: tr.39}
+- {work: convention, note: 'cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt, sách chỉ nhắc bộ ba ở tr.57 (Sát Phá Tham tối kỵ Tuần Triệt), tr.96 (tam phương sát phá lang)'}
+- {work: convention, note: Hóa Lộc tính theo thông lệ)}
+- {work: inference, note: 'chỉ xét Tuần Triệt ở Mệnh (diễn giải: Không Vong án ngữ chính sao thủ Mệnh'}
+- {work: inference, note: 'Phá Quân thủ Mệnh bị Triệt thì không giảm (diễn giải: effect chỉ có hai mức, "ít hại hơn" đọc là không hạ cách) (khớp 5,6% lá của cách'}
 scope: menh
 when:
   all:

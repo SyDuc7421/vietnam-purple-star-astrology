@@ -10,6 +10,13 @@ definition: >-
   "hội cát tinh" lấy ngưỡng ≥ 3 trong sáu sao ở tam phương (≥ 1 thì 80% lá có, không phân biệt); Thanh Long, Long Đức
   đọc là đồng cung; Tuần/Triệt bớt xấu là theo thông lệ. Chưa xét: Hóa Kỵ ở cung Thân (scope Mệnh), Thái Tuế ở hạn.
   Quét 57.258 lá: khớp 8,65%; 92% lá có ít nhất một điều kiện bớt xấu, 25% có điều kiện xấu thêm.
+sources:
+- {work: quanshu_vi, loc: tr.49}
+- {work: quanshu_vi, loc: tr.49–50}
+- {work: quanshu_vi, loc: tr.50}
+- {work: quanshu_vi, loc: tr.157}
+- {work: convention, note: Tuần/Triệt bớt xấu là theo thông lệ}
+- {work: inference, note: 'Diễn giải: `dac_dia` chỉ lấy miếu, vượng (sáu cung sách nêu), không lấy bậc đắc ở Thìn Tuất Sửu Mùi của bảng engine (sách không nói'}
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
