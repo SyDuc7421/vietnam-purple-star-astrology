@@ -18,7 +18,15 @@ sources:
 - {work: quanshu_vi, loc: tr.18}
 - {work: quanshu_vi, loc: tr.48}
 - {work: quanshu_vi, loc: tr.139}
-- {work: convention, note: 'hai dạng theo thông lệ (sonchu.vn, lyso.vn, docs/decisions/007)'}
+- {work: quanshu_zh, quote_zh: '科权禄合富贵双全', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '三方次吉，亦在凶多则不美', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '如命安在子宫，禄在亥宫，权在丑宫，为夹贵', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '权禄重逢杀凑虚誉之隆', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '科權祿拱，定為扳桂之高人', loc: 增補太微賦}
+- {work: quanshu_zh, quote_zh: '星論廟旺最怕空亡', loc: 形性賦}
+- {work: quanshu_zh, quote_zh: '恶曜来临并羊陀火忌冲照，亦不为害', loc: 问化禄星所主若何？}
+- {work: convention, note: 'tên cách và hai dạng (Mệnh–Tài–Quan; Huynh–Mệnh–Phụ, mỗi Hóa một cung) theo thông lệ (sonchu.vn, lyso.vn, docs/decisions/007)'}
+- {work: inference, note: 'quyen_tuan_triet: bản dịch tr.139 đọc là Quyền tinh sợ Không Vong; Hán văn ghi chung "sao miếu vượng sợ Không Vong"'}
 scope: menh
 when:
   any:

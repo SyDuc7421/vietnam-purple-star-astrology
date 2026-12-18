@@ -5,7 +5,10 @@ definition: >-
   Khúc ở Thiên Di buôn bán lớn; tr.38: Thiên Lương có cát tinh ở Thiên Di cũng buôn bán lớn). Vũ Khúc và Thiên Lương
   không bao giờ đồng cung nên đọc là một trong hai. 'Hội Khoa Quyền Lộc' đọc là từ hai sao ở tam phương Thiên Di (diễn
   giải). gap_loc theo tr.26 (Vũ Khúc rất cần Lộc Tồn), tr.78 (Lộc Tồn ở Thiên Di y lộc như ý); tính cả Hóa Lộc tại
-  cung là diễn giải. gap_sat theo tr.159 (nhiều sát tinh thì bình thường). Không phải cách Tài Ấm Hiệp Ấn tr.141
+  cung là diễn giải. gap_sat theo tr.159 (nhiều sát tinh thì bình thường); thêm vế Thiên Lương gặp Kình Dương hoặc Hóa
+  Kỵ đồng cung theo Hán văn quyển ba (Thiên Lương gặp cát ở Thiên Di buôn bán lớn, gặp Hình Kỵ thì bình thường; cùng mục,
+  lời chú câu Tử Vi cư Ngọ ghi Hình là Kình Dương; "gặp" đọc là đồng cung như tu_vi_cu_ngo). Hán văn câu gốc chỉ nói Tài Ấm ngồi Thiên Di; vế sáng và Khoa Quyền Lộc là lời
+  giảng của bản dịch tr.159, quyển ba cho Vũ Khúc ở Thiên Di cần nhiều cát. Không phải cách Tài Ấm Hiệp Ấn tr.141
   (Thiên Tướng thủ Mệnh). Khớp 3.9% lá quét.
 sources:
 - {work: quanshu_vi, loc: tr.159}
@@ -15,8 +18,15 @@ sources:
 - {work: quanshu_vi, loc: tr.26}
 - {work: quanshu_vi, loc: tr.78}
 - {work: quanshu_vi, loc: tr.141}
-- {work: inference, note: '''Hội Khoa Quyền Lộc'' đọc là từ hai sao ở tam phương Thiên Di (diễn giải)'}
-- {work: inference, note: tính cả Hóa Lộc tại cung là diễn giải}
+- {work: quanshu_zh, quote_zh: '財蔭坐於遷移，巨商高賈', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '財蔭居遷移為高商豪客', loc: 重補斗數彀率}
+- {work: quanshu_zh, quote_zh: '武曲迁移巨商高贾', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '天梁加吉坐迁移臣商高贾  加刑忌平常', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '刑乃擎羊也', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '居迁移则佳', loc: 问禄存星所主若何？}
+- {work: inference, note: '"hội Khoa Quyền Lộc" (lời giảng tr.159) đọc là từ hai sao ở tam phương Thiên Di'}
+- {work: inference, note: 'gap_loc tính cả Hóa Lộc tại cung (sách nói Lộc Tồn)'}
+- {work: inference, note: 'gap_sat: "gặp Hình Kỵ" của Thiên Lương đọc là Kình Dương hoặc Hóa Kỵ đồng cung'}
 scope: thien_di
 when:
   all:
@@ -32,6 +42,7 @@ modifiers:
     any:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}}
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
+    - all: [{palace_has: thien_luong}, {palace_has_any: [kinh_duong, hoa_ky]}]
   effect: lower
   note_key: pattern.tai_am_thien_di.gap_sat
 status: agent_reviewed
@@ -98,6 +109,40 @@ tests:
     than: ['thien_luong:V', 'hoa_quyen:H@thien_luong']
   effects: []
   note: Thiên Lương sáng ở Thiên Di
+- expect: true
+  real_chart: {dob: '1947-12-16', hour: 11, gender: female}
+  menh: suu
+  at: mui
+  than: hoi
+  stars:
+    mui: ['thien_luong:V', 'kinh_duong:D', thien_hinh]
+    suu: ['hoa_khoa:D@thien_co']
+    mao: ['hoa_loc:M@thai_am']
+    hoi: ['linh_tinh:H']
+  effects: [lower]
+  note: 'Thiên Lương gặp Kình Dương đồng cung, chưa tới ngưỡng sát chung: gap_sat'
+- expect: true
+  real_chart: {dob: '1947-06-04', hour: 11, gender: male}
+  menh: ngo
+  at: ty
+  than: thin
+  stars:
+    ty: ['thien_luong:V', 'dia_khong:H', thien_hinh]
+    thin: ['hoa_quyen:B@thien_dong']
+    than: ['hoa_loc:D@thai_am', 'hoa_khoa:D@thien_co']
+  effects: []
+  note: 'biên: Hình trong câu sách là Kình Dương, không phải sao Thiên Hình'
+- expect: true
+  real_chart: {dob: '1944-02-20', hour: 5, gender: male}
+  menh: dau
+  at: mao
+  than: mui
+  stars:
+    mao: ['vu_khuc:D', 'kinh_duong:H', 'hoa_khoa:V@vu_khuc']
+    mui: ['hoa_tinh:H', 'hoa_quyen:V@pha_quan']
+    hoi: ['hoa_loc:H@liem_trinh']
+  effects: []
+  note: 'biên: vế Kình Dương, Hóa Kỵ đồng cung chỉ xét Thiên Lương; Vũ Khúc gặp một Kình Dương chưa tới ngưỡng'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
   menh: hoi

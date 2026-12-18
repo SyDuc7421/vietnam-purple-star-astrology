@@ -21,8 +21,16 @@ sources:
 - {work: quanshu_vi, loc: tr.26}
 - {work: quanshu_vi, loc: tr.25}
 - {work: quanshu_vi, loc: tr.157}
-- {work: inference, note: 'Mệnh Ngọ: tài thật ở Mệnh (Cự vượng), nhưng đường công danh (Quan Lộc) bị che, ngọc lộ chậm hơn Mệnh Tý (diễn giải)'}
-- {work: inference, note: 'Tăng: từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương (đọc "Khoa Quyền Lộc" như cách đọc "quyền lộc" ở các rule khác, diễn giải'}
+- {work: quanshu_zh, quote_zh: '子午巨门石中隐玉', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '论石中隐玉格 命在子午逢巨门是也', loc: 女命骨髓赋}
+- {work: quanshu_zh, quote_zh: '更得三方科禄照，石中隐玉是丰隆', loc: 女命骨髓赋}
+- {work: quanshu_zh, quote_zh: '身命居子午宫为石中隐玉格，更会科权禄，终身福厚，会羊陀火铃化忌', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '三合化吉科权禄，官高极品', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '巨门子午科权禄石中隐玉福兴隆', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '辛癸人上格，丁己人次之，丙戊主男', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: inference, note: 'Mệnh Ngọ: Cự vượng ở Mệnh nhưng Thái Dương hãm ở Quan Lộc, ngọc lộ chậm hơn Mệnh Tý'}
+- {work: inference, note: 'gap_cat: từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương; can năm (Tân Quý thượng cách, Đinh Kỷ thứ) chưa mô hình hóa'}
+- {work: inference, note: 'gap_ky: Hóa Kỵ đọc là đồng cung Mệnh; sát tinh theo ngưỡng chung'}
 scope: menh
 when:
   all:

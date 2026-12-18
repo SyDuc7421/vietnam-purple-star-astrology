@@ -16,7 +16,18 @@ sources:
 - {work: quanshu_vi, loc: tr.80}
 - {work: quanshu_vi, loc: tr.139}
 - {work: quanshu_vi, loc: tr.30}
-- {work: inference, note: 'gap_tuan_triet theo tr.80, 139 (Vũ Khúc gặp Không Vong kiếm ba tiêu bốn), tr.30 (Thiên Phủ gặp Không Vong bị cô lập), áp cho Tử Vi là diễn giải'}
+- {work: quanshu_zh, quote_zh: '財居財位，遇者富奢', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '紫微丰足仓箱，加羊陀火铃空劫不旺，破军同先难后易', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '武曲丰足化吉有巨万家资', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '破军同东来西去先无后有', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃不聚极怕空亡', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '天府富足，见羊陀火铃空劫有成败', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '廉贞武曲同加权禄为富奢翁', loc: 五财帛}
+- {work: quanshu_zh, quote_zh: '與武曲入財位則東傾西敗', loc: 問破軍所主若何？}
+- {work: quanshu_zh, quote_zh: '財居空亡巴三覽四', loc: 形性賦}
+- {work: quanshu_zh, quote_zh: '金星專司財庫，最怕空亡', loc: 太微賦}
+- {work: inference, note: 'câu gốc chỉ nói Tài cư Tài vị; Tử Vi, Thiên Phủ, Vũ Khúc và Khoa Quyền là lời giảng tr.158'}
+- {work: inference, note: 'gap_tuan_triet áp cho Tử Vi (sách nói Vũ Khúc, Thiên Phủ gặp Không Vong)'}
 scope: tai_bach
 when: {all: [{palace_has_any: [tu_vi, thien_phu, vu_khuc]}, {trine_has_any: [hoa_khoa, hoa_quyen]}]}
 modifiers:

@@ -14,7 +14,12 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.82}
 - {work: quanshu_vi, loc: tr.31}
-- {work: inference, note: 'ham_thieu_cat (Thái Âm hãm, tự thân không hóa Lộc, Quyền, Khoa, tam phương Phu Thê có dưới hai trong Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) hạ cả hai giới: hãm kém theo tr.31, phần được giải là diễn giải'}
+- {work: quanshu_zh, quote_zh: '太阴入庙男女皆贵美夫妇', loc: 三妻妾}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫耗忌，不克主生离', loc: 三妻妾}
+- {work: quanshu_zh, quote_zh: '但失輝受制則不吉', loc: 問太陰星所主若何？}
+- {work: inference, note: 'nam_mieu_vuong chỉ nâng nam mệnh theo web thực hành Trung Quốc; Hán văn quyển hai cho cả nam lẫn nữ'}
+- {work: inference, note: 'ham_thieu_cat: phần được giải (Thái Âm tự hóa Lộc, Quyền, Khoa hoặc từ hai cát tinh ở tam phương)'}
+- {work: inference, note: 'thai_am_hoa_ky: Hán văn chỉ nói gặp Kỵ; đọc riêng Thái Âm hóa Kỵ theo web thực hành Trung Quốc'}
 scope: phu_the
 when: {palace_has: thai_am}
 modifiers:

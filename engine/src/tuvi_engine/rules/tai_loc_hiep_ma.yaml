@@ -9,8 +9,15 @@ sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.48}
 - {work: quanshu_vi, loc: tr.162}
-- {work: inference, note: gộp với "tử mã" tr.47 là diễn giải)}
-- {work: inference, note: 'ngưỡng hai là diễn giải, cùng điều kiện với loc_ma_giao_tri'}
+- {work: quanshu_zh, quote_zh: '财禄夹马 马守命武禄来夹是也，逢生旺尤妙', loc: 定富局}
+- {work: quanshu_zh, quote_zh: '喜禄存、紫府、昌曲，守照为吉', loc: 问天马星所主若何？}
+- {work: quanshu_zh, quote_zh: '逢空亡谓之死马、亡马', loc: 问天马星所主若何？}
+- {work: quanshu_zh, quote_zh: '居绝死谓之死马', loc: 问天马星所主若何？}
+- {work: quanshu_zh, quote_zh: '遇陀罗谓之折足马', loc: 问天马星所主若何？}
+- {work: quanshu_zh, quote_zh: '刑杀同宫谓之负尸马', loc: 问天马星所主若何？}
+- {work: quanshu_zh, quote_zh: '马落空亡 马既落亡虽禄冲会无用主奔波', loc: 定贫贱局}
+- {work: inference, note: '"Lộc" giáp Mệnh đọc là Hóa Lộc theo lời giảng tr.142; Hán văn chỉ ghi Lộc'}
+- {work: inference, note: 'gap_tu_phu_xuong_khuc: ngưỡng từ hai sao, cùng điều kiện với loc_ma_giao_tri'}
 scope: menh
 when:
   all:

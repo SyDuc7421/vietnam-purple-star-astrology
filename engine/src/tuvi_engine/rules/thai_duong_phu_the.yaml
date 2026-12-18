@@ -14,8 +14,12 @@ definition: >-
   Âm, Cự Môn, Thiên Lương ở Phu Thê.
 sources:
 - {work: quanshu_vi, loc: tr.82–83}
-- {work: inference, note: 'Nguồn đòi có sát mới nặng, nên KB của thai_duong_hoa_ky (không đòi sát, diễn giải) chỉ nói ở mức xa cách'}
-- {work: inference, note: '"gặp cát" đọc như vậy là diễn giải)'}
+- {work: quanshu_zh, quote_zh: '太阳庙旺迟娶吉，早娶克，因妻得贵', loc: 三妻妾}
+- {work: quanshu_zh, quote_zh: '夫妻亦為強宮，男為諸吉聚，可因妻得貴', loc: 問太陽所主若何？}
+- {work: quanshu_zh, quote_zh: '陷地加殺，傷妻不吉', loc: 問太陽所主若何？}
+- {work: inference, note: 'nu_mieu_vuong_gap_cat: theo web thực hành Trung Quốc, Hán văn chỉ nói nam mệnh'}
+- {work: inference, note: '"gặp cát" đọc là từ hai cát tinh ở tam phương và không bị sát nặng; sát của ham_gap_sat theo ngưỡng chung'}
+- {work: inference, note: 'thai_duong_hoa_ky: theo web thực hành Trung Quốc; nguồn đòi thêm sát, rule không đòi nên KB chỉ nói ở mức xa cách'}
 scope: phu_the
 when: {palace_has: thai_duong}
 modifiers:

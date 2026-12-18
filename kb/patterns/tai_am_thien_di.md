@@ -1,6 +1,6 @@
 ---
 key: pattern.tai_am_thien_di
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -15,7 +15,7 @@ sources:
 - Quan hệ: dễ gặp đối tác có vị trí, được người lớn tuổi tin.
 - Thời vận: các chặng vận đi qua Thiên Di thường là lúc mở rộng.
 
-**Khi nào mạnh, yếu:** Mạnh khi chính Thiên Di có Lộc Tồn hoặc Hóa Lộc. Bớt đi khi Thiên Di nhiều sát tinh.
+**Khi nào mạnh, yếu:** Mạnh khi chính Thiên Di có Lộc Tồn hoặc Hóa Lộc. Bớt đi khi Thiên Di nhiều sát tinh, hoặc Thiên Lương ở Thiên Di gặp Kình Dương, Hóa Kỵ cùng cung.
 
 **Đọc cùng các cách khác:** Nếu cùng lá có Lộc Mã ở Thiên Di, hai cách cùng chỉ một hướng là lợi từ bên ngoài. Cung Tài Bạch cho biết tiền làm ra có giữ được không.
 
