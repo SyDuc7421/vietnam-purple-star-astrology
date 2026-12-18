@@ -49,7 +49,7 @@ status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh Sửa 2026-12-19 theo Hán văn 全書: gap_sat thêm Thiên Lương đồng cung Kình Dương hoặc Hóa Kỵ; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng.'
 tests:
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 4, gender: male}

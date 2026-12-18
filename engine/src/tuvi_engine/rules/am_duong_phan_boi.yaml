@@ -62,7 +62,7 @@ status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh Sửa 2026-12-19 theo Hán văn 全書: nhat_nguyet_quyen_loc đổi tăng sang giảm; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng.'
 tests:
 - expect: true
   real_chart: {dob: '1946-02-04', hour: 3, gender: female}

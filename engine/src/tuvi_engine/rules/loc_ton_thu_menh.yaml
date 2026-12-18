@@ -59,7 +59,7 @@ modifiers:
   effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_co_khong_kiep_ky
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; 7 modifier có nguồn tr.46, 47, 73, 157, tối đa 46%; thế Kình Đà kẹp viết trong KB, trái chiều loc_phung_luong_sat có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; 7 modifier có nguồn tr.46, 47, 73, 157, tối đa 46%; thế Kình Đà kẹp viết trong KB, trái chiều loc_phung_luong_sat có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: ghi chú giảm thêm Linh Tinh, ghi chú tăng thêm Liêm Trinh, đổi hai note_key; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
   real_chart: {dob: '1978-02-13', hour: 9, gender: male}

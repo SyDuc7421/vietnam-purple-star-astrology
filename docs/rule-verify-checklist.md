@@ -282,3 +282,7 @@ Chọn từ `docs/research/2026-12-18-cach-cuc-con-thieu.md`, một lượt vi�
 - Chưa thêm: Tử Phủ Triều Viên (luôn trùng tu_phu_vu_tuong), Đồng Lương Dần Thân (chờ mục 2 ở trên), Tài Ấn Giáp Lộc và Tài Ấm Giáp Ấn (phải đọc lại chữ), 8 cách 定杂局 (luận hạn, cần primitive mới).
 - Cần người quyết: (17) vu_khuc_thu_vien — quyển 1 vừa cho Vũ Khúc ở Mão là quý cách, vừa cho Vũ hội sát, hao, tù ở cung Chấn là xấu; **giữ là cách tốt**, KB không hứa quý hiển. (18) quyen_loc_sinh_phung — 二星 **đọc là chính tinh mang Hóa**; nếu là chính hai Hóa thì tuổi Đinh Mệnh Tý bị loại.
 - Đề xuất: Hóa Lộc ở cung mộ (化禄…休向墓中藏) xét chung cho mọi rule có Hóa Lộc.
+
+### Review cuối nhánh (2026-12-19)
+- nhat_nguyet_chieu_bich: `nhat_nguyet_quyen_loc` chỉ còn tăng khi sao mang Hóa không hãm (trước đó 127/396 lá báo tăng dù sao hãm, trái với am_duong_phan_boi); còn 27% số lá khớp. nhat_nguyet_tinh_minh không có lá nào dính. Áp câu Hán mục Mệnh cung sang Điền Trạch là diễn giải; quyết cùng mục 12.
+- phu_bat_cung_chu: thay một test âm ghi sai lá. Sổ `review` của 10 rule đổi hành vi ghi thêm lần sửa này.

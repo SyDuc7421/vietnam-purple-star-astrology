@@ -15,7 +15,7 @@ Văn bản cổ, không còn bản quyền.
 | `quanshu/juan2.txt` | 紫微斗數全書/卷二 | 1963110 | 2026-12-18 | **giản thể**; an sao, phú các cung |
 | `quanshu/juan3.txt` | 紫微斗數全書/卷三 | 2268626 | 2026-12-18 | **giản thể** |
 
-Wikisource chưa có 卷四. Câu phú không thấy trong 卷一–三 ghi `han_missing`, không bịa dòng Hán.
+Wikisource chưa có 卷四. Câu phú không thấy trong 卷一–三 ghi `zh_missing`, không bịa dòng Hán.
 
 Đã bỏ template, link, thẻ wiki; tiêu đề mục thành dòng `## …`. Không sửa chữ nào (kể cả lỗi gõ
 hiển nhiên như 臣商 thay 巨商 ở 卷三, 丙戍 thay 丙戌 ở 卷一), không đổi giản thể sang phồn thể: trích dẫn phải chép đúng ký tự của file (`find` chỉ bỏ dấu câu và khoảng trắng).

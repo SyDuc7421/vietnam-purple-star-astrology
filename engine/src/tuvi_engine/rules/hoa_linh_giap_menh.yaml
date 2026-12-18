@@ -30,7 +30,7 @@ modifiers:
   effect: raise
   note_key: pattern.hoa_linh_giap_menh.gap_cat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (Mệnh Tý Ngọ Dần Thân), khớp 1,38%; gap_sat 23%, gap_ky 10% có nguồn tr.50, tr.152. 10 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (Mệnh Tý Ngọ Dần Thân), khớp 1,38%; gap_sat 23%, gap_ky 10% có nguồn tr.50, tr.152. 10 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: thêm gap_cat (tăng); xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
   real_chart: {dob: '1942-04-20', hour: 2, gender: male}
