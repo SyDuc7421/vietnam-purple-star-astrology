@@ -1,17 +1,17 @@
 "use client";
 
-import { MessageCircleQuestionIcon, RotateCcwIcon, ScrollTextIcon } from "lucide-react";
+import { RotateCcwIcon, ScrollTextIcon } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
+import { AskChat } from "@/components/chart/ask-chat";
 import { PublishReadingContext } from "@/components/chart/readings-context";
 import { Badge } from "@/components/ui/badge";
 import { DrumLoader } from "@/components/ornaments/drum-watermark";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useInterpretation } from "@/hooks/use-interpretation";
+import { type InterpretState, useInterpretation } from "@/hooks/use-interpretation";
 import { paragraphEvidence } from "@/lib/interpret/evidence";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { MAX_QUESTION_LENGTH, TOPIC_IDS, TOPIC_LABEL, type SectionId } from "@/lib/interpret/types";
+import { TOPIC_IDS, TOPIC_LABEL, type ChatTurn, type SectionId } from "@/lib/interpret/types";
 
 export const SOURCE_NOTE = {
   ai: "Luận giải do AI viết dựa trên dữ kiện lá số, đã qua kiểm tra tự động.",
@@ -24,18 +24,22 @@ export function InterpretationBlock({
   input,
   section,
   question,
+  history,
   startLabel,
   autoStart,
   onSelectPalace,
+  onDone,
 }: {
   input: string;
   section: SectionId;
   question?: string;
+  history?: ChatTurn[];
+  onDone?: (state: InterpretState) => void;
   startLabel?: string;
   autoStart?: boolean;
   onSelectPalace?: (palace: string) => void;
 }) {
-  const { state, start } = useInterpretation(input, section, question);
+  const { state, start } = useInterpretation(input, section, question, history);
 
   useEffect(() => {
     if (autoStart) void start();
@@ -45,7 +49,8 @@ export function InterpretationBlock({
   const publish = useContext(PublishReadingContext);
   useEffect(() => {
     if (state.status === "done") publish({ section, question, state });
-  }, [publish, section, question, state]);
+    if (state.status === "done" || state.status === "error") onDone?.(state);
+  }, [publish, section, question, state, onDone]);
 
   if (state.status === "idle") {
     return startLabel ? (
@@ -139,8 +144,6 @@ export function ChartInterpretation({
   const [active, setActive] = useState("overview");
   const [visited, setVisited] = useState<Set<string>>(() => new Set(["overview"]));
   const [topic, setTopic] = useState<(typeof TOPIC_IDS)[number]>(TOPIC_IDS[0]);
-  const [draft, setDraft] = useState("");
-  const [question, setQuestion] = useState<string | null>(null);
 
   const tabs: TabDef[] = [
     { id: "overview", label: "Tổng quan", kind: "section", section: "overview", autoStart: true },
@@ -212,35 +215,7 @@ export function ChartInterpretation({
                   ))}
                 </>
               )}
-              {visited.has(t.id) && t.kind === "ask" && (
-                // Hỏi thêm một câu về lá số (section "ask"): mỗi câu hỏi một lần gọi AI, cache theo câu hỏi
-                <form
-                  className="space-y-3"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const q = draft.replace(/\s+/g, " ").trim();
-                    if (q) setQuestion(q);
-                  }}
-                >
-                  <Textarea
-                    value={draft}
-                    maxLength={MAX_QUESTION_LENGTH}
-                    rows={2}
-                    placeholder="Ví dụ: Năm nay có nên đổi việc? Chuyện tình cảm sắp tới ra sao?"
-                    onChange={(e) => setDraft(e.target.value)}
-                  />
-                  <Button type="submit" variant="outline" className="w-full sm:w-auto" disabled={!draft.trim()}>
-                    <MessageCircleQuestionIcon />
-                    Hỏi
-                  </Button>
-                  {question && (
-                    <div className="space-y-3 pt-2">
-                      <p className="font-medium">Câu hỏi: {question}</p>
-                      <InterpretationBlock key={question} input={input} section="ask" question={question} autoStart onSelectPalace={onSelectPalace} />
-                    </div>
-                  )}
-                </form>
-              )}
+              {visited.has(t.id) && t.kind === "ask" && <AskChat input={input} onSelectPalace={onSelectPalace} />}
             </TabsContent>
           ))}
         </Tabs>

@@ -1,4 +1,5 @@
 // Luận giải AI (SPEC §7). Context lấy từ engine POST /v1/context.
+import type { ChartQuery } from "@/lib/chart/input";
 import type { RuleMatch } from "@/lib/chart/types";
 
 export const FIXED_SECTIONS = ["overview", "current_decade", "yearly", "monthly", "ask"] as const;
@@ -55,8 +56,30 @@ export type InterpretContext = {
 };
 
 // question: câu hỏi tự do của người xem (section "ask"), nằm trong cache key
-export type UserContext = { occupation?: string; relationship?: string; question?: string };
+// history: các lượt hỏi trước trong cùng cuộc hỏi đáp, để hỏi nối tiếp ("thế còn năm sau?"); cũng nằm trong cache key
+export type ChatTurn = { question: string; answer: string };
+export type UserContext = { occupation?: string; relationship?: string; question?: string; history?: ChatTurn[] };
 export const MAX_QUESTION_LENGTH = 300;
+
+/** Ngữ cảnh người xem từ URL lá số (nằm trong cache key): route luận giải và email dựng giống nhau. */
+export const viewerContext = (query: ChartQuery, extra: Pick<UserContext, "question" | "history"> = {}): UserContext => ({
+  ...(query.occupation && { occupation: query.occupation.slice(0, 120) }),
+  ...(query.relationship && { relationship: query.relationship }),
+  ...extra,
+});
+// Chỉ gửi vài lượt gần nhất, mỗi câu trả lời cắt ngắn: đủ để hiểu câu hỏi nối tiếp, không phình prompt
+export const MAX_HISTORY_TURNS = 4;
+export const MAX_ANSWER_LENGTH = 800;
+
+/** Lọc lịch sử client gửi lên: đúng dạng, cắt độ dài, chỉ giữ các lượt cuối. */
+export function cleanHistory(raw: unknown): ChatTurn[] {
+  if (!Array.isArray(raw)) return [];
+  const squash = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+  return raw
+    .map((t) => ({ question: squash(t?.question, MAX_QUESTION_LENGTH), answer: squash(t?.answer, MAX_ANSWER_LENGTH) }))
+    .filter((t) => t.question && t.answer)
+    .slice(-MAX_HISTORY_TURNS);
+}
 
 // Output contract (SPEC §7.4)
 export type Claim = { statement: string; fact_ids: string[]; kb_keys: string[] };

@@ -8,6 +8,7 @@ import { SaveChartButton } from "@/components/chart/save-chart-button";
 import { fetchChart, fetchFacts, fetchKb } from "@/lib/chart/engine";
 import { chartHref, parseChartQuery, queryToFormValues } from "@/lib/chart/input";
 import { kbKeysFor } from "@/lib/chart/kb";
+import { emailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = { title: "Lá số" };
 
@@ -60,6 +61,7 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/chart">, "searchPa
         combos={combos}
         kb={kb.ok ? kb.data.entries : null}
         input={chartHref(query).split("?")[1]}
+        emailEnabled={emailEnabled()}
       />
     </>
   );

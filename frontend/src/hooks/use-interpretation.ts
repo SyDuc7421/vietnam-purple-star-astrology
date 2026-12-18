@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import type { VerseEntry, InterpretEvent, OutputSource, Paragraph, SectionId } from "@/lib/interpret/types";
+import type { ChatTurn, VerseEntry, InterpretEvent, OutputSource, Paragraph, SectionId } from "@/lib/interpret/types";
 
 export type InterpretState = {
   status: "idle" | "loading" | "validating" | "done" | "error";
@@ -33,8 +33,8 @@ async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
   }
 }
 
-/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /chart; `question` cho section "ask". */
-export function useInterpretation(input: string, section: SectionId, question?: string) {
+/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /chart; `question`, `history` cho section "ask". */
+export function useInterpretation(input: string, section: SectionId, question?: string, history?: ChatTurn[]) {
   const [state, setState] = useState<InterpretState>(IDLE);
   const running = useRef(false);
 
@@ -46,7 +46,7 @@ export function useInterpretation(input: string, section: SectionId, question?: 
       const res = await fetch("/api/interpret", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ input, section, ...(question && { question }) }),
+        body: JSON.stringify({ input, section, ...(question && { question }), ...(history?.length && { history }) }),
       });
       if (!res.ok || !res.body) {
         const json = await res.json().catch(() => null);
@@ -64,7 +64,7 @@ export function useInterpretation(input: string, section: SectionId, question?: 
     } finally {
       running.current = false;
     }
-  }, [input, section, question]);
+  }, [input, section, question, history]);
 
   return { state, start };
 }

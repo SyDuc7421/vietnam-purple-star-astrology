@@ -4,6 +4,7 @@ import { PrinterIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ChartBoard } from "@/components/chart/chart-board";
+import { EmailChart } from "@/components/chart/email-chart";
 import { SOURCE_NOTE } from "@/components/chart/interpretation";
 import { PalacePanel } from "@/components/chart/palace-panel";
 import { QuickSummary } from "@/components/chart/quick-summary";
@@ -29,7 +30,12 @@ const ignore = () => {};
  * Xuất PDF qua hộp thoại in của trình duyệt (DESIGN.md §9). Bản in chỉ dựng lúc in (`beforeprint`,
  * nên Ctrl/Cmd+P cũng ra cùng bản) và chỉ gồm luận giải AI đã xong trên trang, không gọi AI thêm.
  */
-export function PrintableChart({ children, input, ...data }: ReportData & { input: string; children: React.ReactNode }) {
+export function PrintableChart({
+  children,
+  input,
+  emailEnabled,
+  ...data
+}: ReportData & { input: string; emailEnabled: boolean; children: React.ReactNode }) {
   const done = useRef(new Map<string, Reading>());
   const [readings, setReadings] = useState<Reading[] | null>(null); // null: không in
   const publish = useCallback((r: Reading) => void done.current.set(`${input}|${r.section}|${r.question ?? ""}`, r), [input]);
@@ -60,10 +66,13 @@ export function PrintableChart({ children, input, ...data }: ReportData & { inpu
     <PublishReadingContext value={publish}>
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <p className="text-caption text-ink-soft">PDF gồm bàn lá số, 12 cung và các phần luận giải AI đã mở bên dưới.</p>
-        <Button variant="outline" onClick={() => window.print()}>
-          <PrinterIcon />
-          Xuất PDF
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {emailEnabled && <EmailChart input={input} />}
+          <Button variant="outline" onClick={() => window.print()}>
+            <PrinterIcon />
+            Xuất PDF
+          </Button>
+        </div>
       </div>
       <div className="print:hidden">{children}</div>
       {readings && <PrintReport {...data} readings={readings} />}
