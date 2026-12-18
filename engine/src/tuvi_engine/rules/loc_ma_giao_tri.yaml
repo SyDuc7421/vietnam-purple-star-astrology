@@ -6,11 +6,17 @@ sources:
 - {work: quanshu_vi, loc: tr.47}
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.162}
-- {work: convention, note: tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải)}
-- {work: convention, note: 'Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ'}
-- {work: inference, note: tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải)}
-- {work: inference, note: gộp với "tử mã" tr.47 là diễn giải)}
-- {work: inference, note: 'ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt'}
+- {work: quanshu_zh, quote_zh: '如与禄存同宫，谓之禄马交驰', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '祿馬最喜交馳', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '喜禄存、紫府、昌曲，守照为吉', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '逢空亡谓之死马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '居绝死谓之死马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '遇陀罗谓之折足马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '刑杀同宫谓之负尸马', loc: '问天马星所主若何？'}
+- {work: quanshu_zh, quote_zh: '忌见杀羊火截路空亡', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'tính cả Hóa Lộc và thế Lộc, Mã xung chiếu giữa Mệnh và Thiên Di'}
+- {work: inference, note: 'ma_dat_tuyet: đọc 绝死 theo vòng Trường Sinh tại cung Thiên Mã (Mã không bao giờ ở Tử, chỉ còn Tuyệt)'}
+- {work: inference, note: 'gap_tu_phu_xuong_khuc: ngưỡng hai sao ở tam phương'}
 scope: menh
 when:
   any:

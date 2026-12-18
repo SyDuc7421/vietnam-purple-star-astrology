@@ -9,7 +9,10 @@ definition: >-
   khi Không hoặc Kiếp đồng cung; các combo chính tinh gặp sát tinh ở Tài Bạch.
 sources:
 - {work: quanshu_vi, loc: tr.81}
-- {work: inference, note: '"Gặp" Không Kiếp đọc là tam phương (diễn giải)'}
+- {work: quanshu_zh, quote_zh: '擎羊辰戌丑未宫闹中生财', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '陷地破祖不聚终不能发达', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '擎羊 庙辰戌丑未 陷子午卯酉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'gap_khong_kiep: "gặp" Không Kiếp đọc là tam phương; mục 五财帛 Hán không có vế này, chỉ dựa tr.81'}
 scope: tai_bach
 when: {palace_has: kinh_duong}
 modifiers:

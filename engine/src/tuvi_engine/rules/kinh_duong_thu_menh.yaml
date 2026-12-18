@@ -19,8 +19,24 @@ sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.73}
 - {work: quanshu_vi, loc: tr.74}
-- {work: inference, note: 'diễn giải: quý nhân là đủ Thiên Khôi, Thiên Việt ở tam phương)'}
-- {work: inference, note: 'diễn giải: nhàn cung là Tý Ngọ Mão Dậu'}
+- {work: quanshu_zh, quote_zh: '擎羊 庙辰戌丑未 陷子午卯酉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '擎羊入庙富贵声扬', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '入庙性刚果决，机谋好勇，主权贵', loc: '问擎羊星所主若何？'}
+- {work: quanshu_zh, quote_zh: '擎羊子午卯酉非夭折而刑伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '午凶卯次之', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '马头带剑 谓马有刃是也不是居午格', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '羊火同宫威权压众', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '辰戍人佳，丑未次之', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '擎羊守命性刚强，四墓生人福寿长，若得紫府来会合，须知财谷富仓箱', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '更得贵人相守照，兵权万里壮皇家', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '擎羊一曜落闲宫，陀火冲兮便是凶，更若身命同劫杀', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '卯酉遇擎羊为闲宫', loc: '论七杀重逢'}
+- {work: quanshu_zh, quote_zh: '加火忌劫空冲破，残疾离祖刑克六亲', loc: '问擎羊星所主若何？'}
+- {work: quanshu_zh, quote_zh: '擎羊逢力士李广难封', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'gap_khoi_viet: quý nhân đọc là đủ Thiên Khôi, Thiên Việt ở tam phương'}
+- {work: inference, note: 'gap_hoa_tinh: nhàn cung đọc là Tý Ngọ Mão Dậu (Kình hãm); chú Hán mục 论七杀重逢 chỉ nêu Mão Dậu'}
+- {work: inference, note: 'gap_tu_phu: giới hạn Kình ở tứ mộ theo bản dịch; Hán 四墓生人 là tuổi tứ mộ'}
+- {work: inference, note: '"xung phá" đọc là tam phương tứ chính'}
 scope: menh
 when: {palace_has: kinh_duong}
 modifiers:

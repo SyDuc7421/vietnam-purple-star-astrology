@@ -7,8 +7,15 @@ sources:
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.156}
 - {work: quanshu_vi, loc: tr.45}
-- {work: convention, note: 'Theo thông lệ, cách giáp kém Khôi Việt tọa Mệnh (tr.46 chỉ so tọa Mệnh với tam hợp chiếu, không nói về giáp)'}
-- {work: inference, note: đọc thành ngưỡng chung là diễn giải)}
+- {work: quanshu_zh, quote_zh: '魁钺夹命为奇格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '如命安在辰宫，魁在卯，钺在巳宫是也', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '科会魁钺贵显', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '左右魁钺为福寿', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '魁钺重逢杀凑痼疾尤多', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '杀乃羊铃空劫', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '在命身最妙，三方次之', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'cách giáp kém Khôi Việt tọa Mệnh: Hán chỉ xếp tọa Mệnh trên tam phương, không nói về giáp'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát ở Mệnh hoặc ba ở tam phương, và tính cả Đà La, Hỏa Tinh (Hán chỉ kể Dương, Linh, Không, Kiếp)'}
 scope: menh
 when:
   flank: [thien_khoi, thien_viet]

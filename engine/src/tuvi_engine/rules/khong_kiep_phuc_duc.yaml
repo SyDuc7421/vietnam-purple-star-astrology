@@ -16,8 +16,12 @@ sources:
 - {work: quanshu_vi, loc: tr.85}
 - {work: quanshu_vi, loc: tr.83–84}
 - {work: quanshu_vi, loc: tr.158}
-- {work: convention, note: 'engine xếp hai sao này đắc địa ở Dần, Thân, thông lệ có nơi coi là đỡ hơn, rule theo câu phú nói đúng cung này'}
-- {work: inference, note: áp vào Phúc Đức và ngưỡng ba là diễn giải}
+- {work: quanshu_zh, quote_zh: '福德遇空劫，奔走無力', loc: '斗數發微論'}
+- {work: quanshu_zh, quote_zh: '生来贫贱劫空临财福之乡', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '劫空临财幅之乡生来贫贱', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫奔走不得宁静', loc: '十一福德'}
+- {work: convention, note: 'dan_than: engine xếp Không Kiếp đắc ở Dần, Thân, rule vẫn giảm theo phú nôm tr.85 (không có dòng Hán)'}
+- {work: inference, note: 'gap_cat: áp nguyên tắc cát giải tr.158 vào Phúc Đức, ngưỡng ba sao'}
 scope: phuc_duc
 when: {palace_has_any: [dia_khong, dia_kiep]}
 modifiers:

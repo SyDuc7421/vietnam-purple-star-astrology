@@ -15,9 +15,12 @@ sources:
 - {work: quanshu_vi, loc: tr.142–143}
 - {work: quanshu_vi, loc: tr.43}
 - {work: quanshu_vi, loc: tr.72}
-- {work: convention, note: 'Dùng cho Mệnh theo thông lệ Việt (đã quyết, docs/kb-todo.md §1)'}
-- {work: convention, note: Vũ Khúc hóa Kỵ theo thông lệ)}
-- {work: inference, note: '"hội" đọc là tam phương tứ chính (diễn giải)'}
+- {work: quanshu_zh, quote_zh: '铃昌罗武限至投河', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '昌曲陷宫凶杀破虚誉之隆', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '只怕限冲逢火忌', loc: '一 命宫'}
+- {work: convention, note: 'câu Hán nói về hạn (限至); dùng cho Mệnh theo thông lệ Việt (đã quyết, docs/kb-todo.md §1)'}
+- {work: convention, note: 'xuong_vu_hoa_ky: vế Vũ Khúc hóa Kỵ theo thông lệ'}
+- {work: inference, note: '"hội" đọc là tam phương tứ chính'}
 scope: menh
 when:
   trine_has_all: [linh_tinh, van_xuong, da_la, vu_khuc]

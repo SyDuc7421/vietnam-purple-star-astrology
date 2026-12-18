@@ -10,8 +10,10 @@ definition: >-
   liem_trinh_kinh_duong.quan_loc khi Liêm Trinh cùng cung; combo chung_ta_huu_sat.quan_loc khi có Tả Phù hoặc Hữu Bật.
 sources:
 - {work: quanshu_vi, loc: tr.80}
-- {work: convention, note: 'Diễn giải "võ nghiệp" theo nghĩa hiện nay: nghề cần quyết đoán, chịu áp lực, cạnh tranh, kỷ luật (quân đội, công an, kỹ thuật, phẫu thuật, thể thao, kinh doanh ở thị trường gắt) — theo thông lệ'}
-- {work: inference, note: 'Diễn giải "võ nghiệp" theo nghĩa hiện nay: nghề cần quyết đoán, chịu áp lực, cạnh tranh, kỷ luật (quân đội, công an, kỹ thuật, phẫu thuật, thể thao, kinh doanh ở thị trường gắt) — theo thông lệ'}
+- {work: quanshu_zh, quote_zh: '擎羊入庙最利武职', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '陷地平常，虚名而已', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '擎羊 庙辰戌丑未 陷子午卯酉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'đọc "võ nghiệp" theo nghề hiện nay: quân đội, công an, kỹ thuật, phẫu thuật, thể thao, kinh doanh cạnh tranh'}
 scope: quan_loc
 when: {palace_has: kinh_duong}
 modifiers:

@@ -9,8 +9,13 @@ sources:
 - {work: quanshu_vi, loc: tr.162}
 - {work: quanshu_vi, loc: tr.46}
 - {work: quanshu_vi, loc: tr.143}
-- {work: convention, note: 'Thế giải (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) chỉ có trong thông lệ, chưa thấy nguồn sách nên chưa đưa vào'}
-- {work: inference, note: 'Modifier giảm khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh: tr.46 Lộc Tồn gặp Không Kiếp thì hãm, tr.143 Lộc Tồn, Hóa Lộc gặp Không Kiếp là bần tiện cách (đọc "gặp" gồm cả thế giáp là diễn giải)'}
+- {work: quanshu_zh, quote_zh: '劫空夹命为败局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '夹空夹劫主贫贱', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '三夹是劫空火铃羊陀是也', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '两重华盖 谓禄存化禄坐命遇空劫是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'thế giải cụ thể (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) theo thông lệ; Hán chỉ có nguyên tắc chung cát nhiều hung ít thì đỡ, chưa thành modifier'}
+- {work: inference, note: 'gap_loc: đọc "gặp Không Kiếp" của Lộc Tồn, Hóa Lộc tọa Mệnh gồm cả thế giáp'}
 scope: menh
 when:
   flank: [dia_khong, dia_kiep]

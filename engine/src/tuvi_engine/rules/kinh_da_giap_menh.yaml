@@ -20,7 +20,12 @@ sources:
 - {work: quanshu_vi, loc: tr.152}
 - {work: quanshu_vi, loc: tr.162}
 - {work: quanshu_vi, loc: tr.103}
-- {work: inference, note: ngưỡng hai sao và "xung phá" = tam phương tứ chính là diễn giải)}
+- {work: quanshu_zh, quote_zh: '羊陀夹忌为败局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '假如安命在申宫，又逢忌星，羊在酉陀在未夹之', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若单守禄存无吉星同垣，亦有灾殃之凶', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '夹羊夹陀为乞丐', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '夹身夹命有陀羊，火铃空劫又来伤', loc: '一 命宫'}
+- {work: inference, note: 'gap_hoa_linh_khong_kiep: ngưỡng hai sao, "xung phá" đọc là tam phương tứ chính'}
 scope: menh
 when:
   all:
