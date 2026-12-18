@@ -1,13 +1,21 @@
-// Gửi email qua Resend HTTP API (POST /emails), không cần SDK. Không có cấu hình thì tính năng ẩn.
+// Gửi email qua SMTP (nodemailer): Gmail, Zoho, Google Workspace, SES… Không có cấu hình thì tính năng ẩn.
+import nodemailer from "nodemailer";
 
-export type EmailConfig = { apiKey: string; from: string; siteUrl: string | null };
+export type EmailConfig = { host: string; port: number; user: string | null; pass: string | null; from: string; siteUrl: string | null };
 
 export function emailConfig(): EmailConfig | null {
-  const apiKey = process.env.RESEND_API_KEY;
+  const host = process.env.SMTP_HOST;
   const from = process.env.EMAIL_FROM;
-  if (!apiKey || !from) return null;
-  // Link trong email lấy từ SITE_URL, không lấy từ header Host của request (giả được, đưa link lạ vào email)
-  return { apiKey, from, siteUrl: process.env.SITE_URL?.replace(/\/$/, "") ?? null };
+  if (!host || !from) return null;
+  return {
+    host,
+    port: Number(process.env.SMTP_PORT) || 587,
+    user: process.env.SMTP_USER || null,
+    pass: process.env.SMTP_PASS || null,
+    from,
+    // Link trong email lấy từ SITE_URL, không lấy từ header Host của request (giả được, đưa link lạ vào email)
+    siteUrl: process.env.SITE_URL?.replace(/\/$/, "") ?? null,
+  };
 }
 
 export const emailEnabled = () => emailConfig() !== null;
@@ -16,16 +24,18 @@ export const emailEnabled = () => emailConfig() !== null;
 export const isEmail = (s: string) => s.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(s);
 
 export async function sendEmail(cfg: EmailConfig, msg: { to: string; subject: string; html: string; text: string }) {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: cfg.from, to: [msg.to], subject: msg.subject, html: msg.html, text: msg.text }),
-    signal: AbortSignal.timeout(15_000),
+  const transport = nodemailer.createTransport({
+    host: cfg.host,
+    port: cfg.port,
+    // 465: TLS ngay từ đầu; cổng khác (587): nâng lên TLS bằng STARTTLS
+    secure: cfg.port === 465,
+    ...(cfg.user && { auth: { user: cfg.user, pass: cfg.pass ?? "" } }),
+    // Mặc định chờ tới 2 phút; người dùng đang đợi trên trang nên báo lỗi sớm
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
-  if (!res.ok) {
-    const body = (await res.json().catch(() => null)) as { message?: string } | null;
-    throw new Error(`Resend ${res.status}: ${body?.message ?? "không đọc được phản hồi"}`);
-  }
+  await transport.sendMail({ from: cfg.from, to: msg.to, subject: msg.subject, html: msg.html, text: msg.text });
 }
 
 // Chống dùng form để rải thư: giới hạn theo IP và theo địa chỉ nhận. Bộ nhớ trong tiến trình, đủ cho một instance.

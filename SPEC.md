@@ -444,7 +444,7 @@ Thay cho chuyên gia ở MVP: một **LLM agent review offline** (không chạy 
 | GET | `/api/chart?name&dob&hour&gender&view_year` | → Chart JSON + display labels. Cacheable. |
 | GET | `/api/facts?…` | → FactSheet + RuleMatch[] (debug + panel cung). |
 | POST | `/api/interpret` | body `{ input, section }` (`input` = query string của `/chart`; công việc, mối quan hệ lấy từ đó làm `user_context`) → **SSE**: `section_start`, `paragraph`, `validating`, `section_done` (`source: ai|cache|fallback`), `error`. |
-| POST | `/api/email` | body `{ input, email, website }` (`website` = ô bẫy bot) → gửi qua Resend (`RESEND_API_KEY`, `EMAIL_FROM`, `SITE_URL`) email gồm link mở lại lá số, tóm tắt nhanh, cách cục và các phần luận giải chung đã có trong cache AI (không gọi AI thêm, không nhận nội dung từ client). Chưa cấu hình thì nút gửi ẩn. |
+| POST | `/api/email` | body `{ input, email, website }` (`website` = ô bẫy bot) → gửi qua SMTP bằng nodemailer (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `SITE_URL`) email gồm link mở lại lá số, tóm tắt nhanh, cách cục và các phần luận giải chung đã có trong cache AI (không gọi AI thêm, không nhận nội dung từ client). Chưa cấu hình thì nút gửi ẩn. |
 | GET | `/api/kb/{key}` | → KB entry (panel cung). |
 
 Engine service (internal): `POST /v1/chart`, `POST /v1/facts`, `POST /v1/rules/match`, `POST /v1/context` (context theo section, §7.2), `GET /v1/kb/{key}`, `POST /v1/kb/lookup`.

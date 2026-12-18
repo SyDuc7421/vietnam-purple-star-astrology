@@ -26,7 +26,7 @@ export function ChartView({
   combos: ComboMatch[] | null;
   kb: KbMap | null;
   input: string; // query string /chart, gửi cho /api/interpret
-  emailEnabled: boolean; // server đã cấu hình gửi email (RESEND_API_KEY, EMAIL_FROM)
+  emailEnabled: boolean; // server đã cấu hình gửi email (SMTP_HOST, EMAIL_FROM)
 }) {
   const [selected, setSelected] = useState<Branch>(chart.center.life_branch);
   // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
