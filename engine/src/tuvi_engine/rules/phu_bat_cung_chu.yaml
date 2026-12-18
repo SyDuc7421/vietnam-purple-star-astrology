@@ -1,20 +1,30 @@
 id: phu_bat_cung_chu
 name_key: pattern.phu_bat_cung_chu
 definition: >-
-  Tử Vi thủ Mệnh, Tả Phù và Hữu Bật hội ở tam phương tứ chính. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
+  Tử Vi thủ Mệnh, Tả Phù và Hữu Bật hội ở tam phương tứ chính hoặc giáp Mệnh. (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.)
   Sách tr.142 nêu hai dạng: Tả Hữu chiếu, xung về Mệnh có Tử Vi; và Tử Vi cùng Tả Hữu ở Mệnh (kèm Vũ
-  Khúc, Thiên Tướng chiếu). Rule dùng trine_has_all nên gồm cả Tả Hữu đồng cung Mệnh, chiếu, xung;
+  Khúc, Thiên Tướng chiếu). Hán văn mục Định quý cục thêm "giáp cũng vậy" (bản dịch tr.142 bỏ vế này) và Thái Vi phú cho Phụ Bật giáp
+  Đế là thượng phẩm, nên rule tính cả Tả Hữu giáp Mệnh (chỉ có ở Mệnh Sửu Mùi, Tử Vi đồng cung Phá Quân; dạng giáp
+  luôn khớp kèm ta_huu_giap_menh.phu_chu_tinh). Vế tam phương dùng trine_has_all nên gồm cả Tả Hữu đồng cung Mệnh, chiếu, xung;
   dạng đồng cung đủ Tử Vi, Tả, Hữu (chỉ có ở Mệnh Sửu Mùi, Vũ Khúc, Thiên Tướng luôn chiếu) luôn trùng
   quan_than_khanh_hoi (59/1.064 lá, quét 57.258 lá); giữ cả hai, đọc quan_than_khanh_hoi là dạng mạnh nhất của cách này.
-  Rule không phân biệt đồng cung mạnh hơn chiếu (tr.22).
+  Rule không phân biệt đồng cung mạnh hơn chiếu (tr.22). Khớp 2,15% lá quét (dạng giáp 0,23%), gap_sat 39%.
 sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.22}
+- {work: quanshu_zh, quote_zh: '紫微守命二星来拱是也，夹之亦然', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '輔弼夾帝為上品', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '紫府得辅弼同垣，及三方拱照嘉会，终身富贵', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '紫微辅弼同宫一呼百诺居上品  或作三方为次吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '縱有四殺沖破亦作中局', loc: '問紫微所主若何？'}
+- {work: inference, note: 'ngưỡng sát tinh của gap_sat (≥ 2 ở Mệnh hoặc ≥ 3 ở tam phương) là ngưỡng chung của bộ rule'}
 scope: menh
 when:
   all:
   - palace_has: tu_vi
-  - trine_has_all: [ta_phu, huu_bat]
+  - any:
+    - trine_has_all: [ta_phu, huu_bat]
+    - flank: [ta_phu, huu_bat]
 modifiers:
 - if:
     any:
@@ -22,7 +32,6 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.phu_bat_cung_chu.gap_sat
-evidence: [trine]
 status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Tử Vi thủ Mệnh, Tả Hữu ở tam phương tứ chính (tr.142 gồm cả chiếu, xung, đồng cung); khớp 1,77%, gap_sat 41%; chồng quan_than_khanh_hoi đã ghi chú. 7 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
@@ -90,3 +99,19 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   note: Tử Vi không ở Mệnh, Tả Hữu đủ ở tam phương
+- expect: true
+  real_chart: {dob: '1942-04-27', hour: 9, gender: male}
+  menh: mui
+  stars:
+    mui: ['tu_vi:V', 'pha_quan:V']
+    ngo: [ta_phu]
+    than: [huu_bat]
+  note: Tả Hữu giáp Mệnh có Tử Vi (Hán văn Định quý cục "giáp cũng vậy"), không ở tam phương
+- expect: false
+  real_chart: {dob: '1940-01-08', hour: 11, gender: male}
+  menh: suu
+  stars:
+    suu: ['thien_phu:M']
+    dan: [ta_phu]
+    ty: [huu_bat]
+  note: Tả Hữu giáp Mệnh nhưng Mệnh không có Tử Vi

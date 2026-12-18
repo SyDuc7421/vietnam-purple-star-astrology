@@ -10,10 +10,19 @@ sources:
 - {work: quanshu_vi, loc: tr.40}
 - {work: quanshu_vi, loc: tr.32}
 - {work: quanshu_vi, loc: tr.39}
-- {work: convention, note: 'cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt, sách chỉ nhắc bộ ba ở tr.57 (Sát Phá Tham tối kỵ Tuần Triệt), tr.96 (tam phương sát phá lang)'}
-- {work: convention, note: Hóa Lộc tính theo thông lệ)}
-- {work: inference, note: 'chỉ xét Tuần Triệt ở Mệnh (diễn giải: Không Vong án ngữ chính sao thủ Mệnh'}
-- {work: inference, note: 'Phá Quân thủ Mệnh bị Triệt thì không giảm (diễn giải: effect chỉ có hai mức, "ít hại hơn" đọc là không hạ cách) (khớp 5,6% lá của cách'}
+- {work: quanshu_zh, quote_zh: '只恐三方杀破狼', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '七杀破军宜出外', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '若四殺忌星沖破，巧藝平常之人', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '處空亡犯刑殺遭禍不輕', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '遇帝祿而可解', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '逢紫微天相禄存可解', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '天祿可解其狂', loc: '問破軍所主若何？'}
+- {work: quanshu_zh, quote_zh: '七殺破軍專依羊鈴之虐', loc: '太微賦'}
+- {work: convention, note: 'cách hiểu "Mệnh có một trong ba sao" là thông lệ Tử Vi Việt; sách chỉ nhắc bộ ba ở tam phương'}
+- {work: convention, note: 'Sát Phá Tham kỵ Tuần Triệt và ngoại lệ Phá Quân gặp Triệt là lời tiền nhân Việt chép ở tr.57, không phải câu Toàn Thư'}
+- {work: convention, note: 'gap_loc tính cả Hóa Lộc (sách chỉ nói Lộc Tồn)'}
+- {work: inference, note: 'gap_tuan_triet, gap_loc chỉ xét Mệnh (Không Vong, Lộc ở Tài Quan không tính) để modifier còn phân biệt'}
+- {work: inference, note: 'Phá Quân thủ Mệnh bị Triệt không giảm: "ít hại hơn" đọc là không hạ cách'}
 scope: menh
 when:
   all:

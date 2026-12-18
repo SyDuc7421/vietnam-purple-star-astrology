@@ -22,8 +22,15 @@ sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.157}
 - {work: convention, note: 'Rule đọc rộng hơn sách: sách nói hai Lộc cùng ở Mệnh/Thân, rule tính hai Lộc ở đâu trong tam phương (theo thông lệ: Lộc hội chiếu cũng là song lộc, chỉ nhẹ hơn)'}
-- {work: inference, note: 'Giảm khi Mệnh có ≥ 2 hoặc tam phương có ≥ 3 sát tinh (ngưỡng chung, diễn giải "xung phá")'}
-- {work: inference, note: '"gặp" đọc là đồng cung như luong_trung_hoa_cai, diễn giải)'}
+- {work: quanshu_zh, quote_zh: '双禄重返终身富贵', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '双禄守命吕后专权', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '祿逢沖破，吉處藏凶', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '禄逢冲破吉也成凶', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福，更凑火铃空劫', loc: '问禄存星所主若何？'}
+- {work: quanshu_zh, quote_zh: '禄坐空亡又逢空劫杀星是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '两重华盖 谓禄存化禄坐命遇空劫是也', loc: '定贫贱局'}
+- {work: inference, note: 'gap_sat: "xung phá" đọc là Mệnh có ≥ 2 hoặc tam phương có ≥ 3 sát tinh (ngưỡng chung)'}
+- {work: inference, note: 'gap_khong_kiep: "gặp" Không Kiếp đọc là đồng cung với một trong hai Lộc, như luong_trung_hoa_cai'}
 scope: menh
 when:
   trine_has_all: [loc_ton, hoa_loc]

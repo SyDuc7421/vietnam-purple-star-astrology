@@ -12,7 +12,12 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.31}
 - {work: quanshu_vi, loc: tr.118}
-- {work: convention, note: 'Modifier gap_sat và gap_ky, gap_tuan_triet là thông lệ, chưa có trang sách nêu riêng cho cách này'}
+- {work: quanshu_zh, quote_zh: '府相朝垣千锺食禄  命寅申，府相在财帛宫，禄官朝者，上格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '府相朝垣命必荣', loc: '女命骨髓赋'}
+- {work: quanshu_zh, quote_zh: '不喜四殺沖破，雖無官貴，亦主財田富足', loc: '問天府所主若何？'}
+- {work: quanshu_zh, quote_zh: '若值空亡是為孤立', loc: '問天府所主若何？'}
+- {work: convention, note: 'gap_ky và ngưỡng sát tinh của gap_sat là thông lệ; Hán chỉ nói Thiên Phủ sợ Tứ Sát xung phá'}
+- {work: inference, note: 'gap_tuan_triet xét Tuần Triệt ở Mệnh; Hán nói Thiên Phủ gặp Không Vong thì cô lập (cung Phủ, không phải Mệnh)'}
 scope: menh
 when:
   all:

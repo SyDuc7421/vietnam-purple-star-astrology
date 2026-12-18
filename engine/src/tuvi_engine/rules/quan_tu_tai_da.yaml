@@ -14,8 +14,12 @@ sources:
 - {work: quanshu_vi, loc: tr.149}
 - {work: quanshu_vi, loc: tr.150}
 - {work: quanshu_vi, loc: tr.49}
-- {work: inference, note: '''Có Tứ Sát'' đọc là có ít nhất một sao đồng cung, diễn giải: đủ bốn sao cùng Mệnh không xảy ra'}
-- {work: inference, note: Mệnh có thêm một chính tinh đang sáng cũng không tính (diễn giải)}
+- {work: quanshu_zh, quote_zh: '君子在野 谓四杀守身命而言临陷地是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '命缠弱地休逢忌，空劫擎羊加火铃', loc: '十二宫诸星失陷贫贱论'}
+- {work: quanshu_zh, quote_zh: '羊刃入庙 辰戍丑未守命遇吉是也', loc: '定贵局'}
+- {work: inference, note: '"có Tứ Sát" đọc là ít nhất một sao đồng cung Mệnh (đủ bốn sao cùng Mệnh không xảy ra)'}
+- {work: inference, note: '"lâm hãm địa" đọc theo bản dịch tr.143 là chính tinh Mệnh hãm; Mệnh có thêm chính tinh sáng thì không tính'}
+- {work: inference, note: 'gap_cat: từ ba cát tinh ở tam phương thì gỡ, theo nguyên tắc chung tr.158'}
 scope: menh
 when:
   all:

@@ -8,7 +8,14 @@ sources:
 - {work: quanshu_vi, loc: tr.26}
 - {work: quanshu_vi, loc: tr.25}
 - {work: quanshu_vi, loc: tr.79}
-- {work: convention, note: 'Modifier sinh_ban_ngay theo tr.26 (Thái Dương ở Mão là Nhật chiếu lôi môn, người sinh ban ngày phú quý nổi danh): sách không định nghĩa giờ ngày, rule theo thông lệ (ngày: giờ Mão đến giờ Thân'}
+- {work: quanshu_zh, quote_zh: '日在卯守命是也，守官禄宫亦然', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '日照雷门富贵荣华', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '日照雷门子辰卯地昼生富贵声扬', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若得左右、昌曲、魁鉺三合拱照財官二宮，富貴極品', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '以祿存而助福', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '與羊陀聚則有疾病，與火鈴合其苦楚不少', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '太阳化忌是非日有目还伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'giờ ngày của sinh_ban_ngay (giờ Mão đến giờ Thân): Hán "trú sinh" không định nghĩa giờ ngày, rule theo thông lệ'}
 scope: menh
 when:
   any:

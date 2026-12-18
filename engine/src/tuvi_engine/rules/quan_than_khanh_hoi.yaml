@@ -18,7 +18,12 @@ sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.22}
 - {work: quanshu_vi, loc: tr.159}
-- {work: inference, note: ngưỡng hai là diễn giải)}
+- {work: quanshu_zh, quote_zh: '紫微左右同守命是也，更会相武阴妙上', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '君臣慶會，材善經邦', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '紫微輔弼同宮，一呼百諾居上品', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '紫微权禄遇羊陀虽获吉而无道', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'Hán mục Định quý cục xếp Vũ Khúc, Thiên Tướng (và Thái Âm) hội là "càng đẹp", không phải điều kiện; rule giữ vế Vũ Tướng vì luôn thỏa'}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai Tứ Sát ở tam phương, bỏ Không Kiếp vì vị trí cố định theo giờ Tuất'}
 scope: menh
 when:
   all:

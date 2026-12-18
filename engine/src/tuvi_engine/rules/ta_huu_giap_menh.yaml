@@ -8,8 +8,13 @@ sources:
 - {work: quanshu_vi, loc: tr.116}
 - {work: quanshu_vi, loc: tr.155}
 - {work: quanshu_vi, loc: tr.80}
-- {work: convention, note: 'Sát tinh làm giảm chỉ có theo thông lệ (tr.80 nói Tả Hữu ở Quan Lộc gặp sát, không nói cách giáp) nên chưa đưa vào'}
-- {work: inference, note: 'Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải)'}
+- {work: quanshu_zh, quote_zh: '左右夹命为贵格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '輔弼夾帝為上品', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '失君为无用', loc: '问右弼所主若何？'}
+- {work: quanshu_zh, quote_zh: '若在紫微位，爵禄不须论', loc: '问右弼所主若何？'}
+- {work: quanshu_zh, quote_zh: '喜居日月侧', loc: '问右弼所主若何？'}
+- {work: quanshu_zh, quote_zh: '倘居闲位上，无爵更无名', loc: '问右弼所主若何？'}
+- {work: inference, note: '"vua" đọc là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng'}
 scope: menh
 when:
   flank: [ta_phu, huu_bat]

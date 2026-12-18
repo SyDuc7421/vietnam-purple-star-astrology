@@ -16,6 +16,13 @@ sources:
 - {work: quanshu_vi, loc: tr.164}
 - {work: quanshu_vi, loc: tr.130}
 - {work: quanshu_vi, loc: tr.57}
+- {work: quanshu_zh, quote_zh: '貪居亥子，名為犯水桃花', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '貪狼居子乃為泛水桃花', loc: '重補斗數彀率'}
+- {work: quanshu_zh, quote_zh: '贪遇羊陀居亥子名为泛水桃花', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '有吉曜则吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '喜見空亡，返主端正', loc: '問貪狼所主若何？'}
+- {work: quanshu_zh, quote_zh: '羊陀交並，必作風流之鬼', loc: '問貪狼所主若何？'}
+- {work: inference, note: 'cát tinh tính từ ba trong Tả Hữu, Khôi Việt, bỏ Xương Khúc; Hóa Kỵ thêm vào nhóm giảm cùng Kình Đà'}
 scope: menh
 when: {all: [{palace_has: tham_lang}, {branch_in: [hoi, ty]}]}
 modifiers:

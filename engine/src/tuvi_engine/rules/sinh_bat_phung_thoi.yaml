@@ -8,6 +8,12 @@ sources:
 - {work: quanshu_vi, loc: tr.29}
 - {work: quanshu_vi, loc: tr.130}
 - {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_zh, quote_zh: '生不逢时 命坐空亡逢廉贞是也', loc: '定贫贱局'}
+- {work: quanshu_zh, quote_zh: '同火曜於陷空之地', loc: '問廉貞所主若何？'}
+- {work: quanshu_zh, quote_zh: '廉贞四杀遭刑戮', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: '"gặp Liêm Trinh" đọc là Liêm Trinh thủ Mệnh; "Không Vong" chỉ gồm Tuần, Triệt'}
+- {work: inference, note: 'liem_tham_ty_hoi tăng theo bản dịch tr.29, tr.130; không thấy câu Hán tương ứng trong quyển 1–3'}
+- {work: inference, note: 'ngưỡng sát tinh của gap_sat (≥ 2 ở Mệnh hoặc ≥ 3 ở tam phương) là ngưỡng chung của bộ rule'}
 scope: menh
 when:
   all:
