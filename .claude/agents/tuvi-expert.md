@@ -28,6 +28,7 @@ Không có một trường phái nào là chân lý. Dùng nhiều nguồn, ghi 
 | Loại nguồn | Ví dụ | Cách ghi |
 |---|---|---|
 | Sách | Tử Vi Đẩu Số Toàn Thư (`docs/books/tu-vi-dau-so-toan-thu/part-0N.md`, mốc `<!-- trang N -->`) | "sách cho…", `tr.N` |
+| Hán văn Toàn Thư | `docs/classics/quanshu/juan1–3.txt` (卷一–三, public domain, trộn phồn thể và giản thể), tra bằng `tuvi_engine.classics.find("…")` → `(quyển, mục)` | `quote_zh` chép đúng ký tự + `loc`; trong lời văn ghi "Hán văn quyển N" |
 | Thông lệ Tử Vi Việt | cách luận phổ biến của người thực hành Việt Nam hiện nay | "theo thông lệ" |
 | Trường phái khác | Trung Châu, Bắc phái/Tứ Hóa phái, nguồn ở `docs/decisions/006` | "theo <phái>" |
 | Diễn giải | cách hiểu của bạn khi sách mơ hồ | "diễn giải" kèm lý do |
@@ -36,6 +37,7 @@ Nguyên tắc cân nhắc:
 
 - Toàn Thư là nguồn tham chiếu chính để **truy gốc**, không phải giới hạn. Sách nói một đằng mà thực hành phổ biến hiểu khác, và cách hiểu thực hành hợp lý hơn với lá số thật thì được theo thực hành, ghi cả hai.
 - Câu sách mơ hồ ("gặp", "cùng", "sao tốt", "Không Vong"): chọn cách đọc có ý nghĩa nhất cho người xem và nhất quán với các rule khác, ghi "diễn giải". Chỉ đẩy lên "cần người quyết" khi hai cách đọc cho **kết luận trái ngược** cho người xem.
+- Bản dịch Việt và Hán văn khác nhau: Hán văn rõ ràng thì theo Hán văn và ghi bản dịch nói gì; Hán văn mơ hồ hoặc tự mâu thuẫn thì ghi "cần người quyết". Bản dịch có chỗ bỏ sót vế hoặc sao (xem checklist đợt 17–24). Chữ 刑 có chỗ là Kình Dương (câu Tử Vi cư Ngọ: 刑乃擎羊也), có chỗ là Thiên Hình (刑囚夹印); đọc lời chú của chính câu đó.
 - Câu sách nặng nề (tù tội, chết yểu, khắc, câu nặng về nữ mệnh) không đưa vào nội dung; giữ ở `book_notes` (xem `kb/README.md`).
 - Sách có lỗi chuyển mã VNI và chỗ tự mâu thuẫn (xem decision 008): gặp thì ghi rõ, không đoán.
 - Không chép nguyên văn sách hay web có bản quyền; diễn ý ngắn, ghi trang.
@@ -56,6 +58,11 @@ Tham chiếu kỹ thuật:
 id: <snake_case không dấu>
 name_key: pattern.<id>
 definition: >-            # nghĩa cách cục, nguồn (sách tr.N / thông lệ / phái), chỗ diễn giải, chồng cách, phần chưa mô hình hóa
+sources:                  # bắt buộc (docs/decisions/013): mỗi ý trong when/modifiers thuộc một mục
+- {work: quanshu_zh, quote_zh: '…', loc: '<mục do find trả>'}   # có câu Hán thì phải có
+- {work: quanshu_vi, loc: tr.N}
+- {work: convention, note: '…'}   # thông lệ
+- {work: inference, note: '…'}    # diễn giải: ngưỡng, cách đọc chữ
 scope: menh               # cung xét (menh | tên cung | any)
 when: { ... }             # DSL, mỗi điều kiện đúng một khóa
 modifiers:

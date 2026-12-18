@@ -314,6 +314,11 @@ File YAML trong `rules/`, mỗi rule một file, có version:
 ```yaml
 id: sat_pha_tham
 name_key: pattern.sat_pha_tham       # label + mô tả nằm trong KB
+sources:                              # bắt buộc, docs/decisions/013
+  - { work: quanshu_vi, loc: tr.N }                                    # bản dịch Toàn Thư
+  - { work: quanshu_zh, quote_zh: "<câu Hán>", loc: "<tiêu đề mục>" }  # Hán văn, test kiểm có trong docs/classics
+  - { work: convention, note: "<vế nào là thông lệ>" }
+  - { work: inference, note: "<vế nào là diễn giải>" }
 scope: menh                           # palace được xét (hoặc "any")
 when:
   all:
@@ -331,6 +336,7 @@ review: { by: null, at: null, notes: null }
 ```
 - Primitive tối thiểu: `palace_has`, `palace_has_all/any`, `trine_has_all/any`, `opposite_has_any`, `flank`, `brightness_in`, `branch_in`, `no_main_star`, `not`, `all/any`. Bản cài đặt thêm `is_body`, `void`, `void_on`, `star_at`, `one_per_palace`, `same_palace`, `count_at_least`, `transforms`, `in_palace`, `six_harmony` (engine/src/tuvi_engine/rules.py).
 - Test dương/âm khai báo ngay trong file rule (`tests:` — lá số tổng hợp theo `menh`, `stars`, `than`, `tuan`, `triet`).
+- Nguồn: mỗi rule có `sources` (`rules.validate_sources`); trích dẫn Hán tra bằng `classics.find` trong corpus 紫微斗數全書 卷一–三 (`docs/classics/`). Đo tỉ lệ khớp bằng `engine/tools/sweep_rules.py`.
 - Output: `RuleMatch { rule_id, palace, effect[], evidence_fact_ids[] }`.
 
 **Danh sách cách cục khởi đầu (~30, điều kiện cần được Reviewer Agent đối chiếu — §7.7):**
