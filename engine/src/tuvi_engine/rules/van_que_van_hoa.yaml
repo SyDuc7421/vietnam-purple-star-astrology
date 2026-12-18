@@ -1,7 +1,8 @@
 id: van_que_van_hoa
 name_key: pattern.van_que_van_hoa
 definition: >-
-  Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Tên cách theo thông lệ Việt; căn cứ sách là câu "Xương Khúc lâm
+  Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Tên cách có trong Hán văn quyển 1 (Cốt tủy phú) nhưng
+  không ghi vị trí; gán cho Xương Khúc đồng cung Sửu Mùi là thông lệ Việt, căn cứ là câu "Xương Khúc lâm
   ư Sửu Mùi, thời phùng Mão Dậu cận thiên nhan" (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.43). Theo cách an sao Xương
   Khúc chỉ đồng cung ở Mùi (sinh giờ Mão) và Sửu (sinh giờ Dậu), nên điều kiện giờ sinh của sách luôn thỏa; branch_in
   giữ để rõ nghĩa. Cũng vì giờ Mão Dậu, Địa Không, Địa Kiếp luôn ở Dần và Thân: một sao giáp Mệnh, không bao giờ ở

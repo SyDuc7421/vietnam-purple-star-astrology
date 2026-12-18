@@ -7,7 +7,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × các nhóm đắc tính sao đó thực có trên lá số (kiểm bởi `test_du_star_palace_star_general_palace`) = 432 |
 | `star_general/<sao>.md` | `star.<sao>` | 97 |
 | `palace/<cung>.md` | `palace.<cung>` | 12 |
-| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 81 + 269 |
+| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 88 + 291 |
 | `transformations/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `periods/decade.<cung>.md`, `periods/minor_limit.<cung>.md`, `periods/guide.md` | `decade.<cung>`, `minor_limit.<cung>`, `period.guide` | 12 + 12 + 1 |
 | `periods/period_star.<sao>.md` | `period_star.<sao>`: sao vào đại, tiểu hạn theo các bài "nhập hạn ca" (tr.96–106); vào context `current_decade`, `yearly` | 28 |
@@ -15,7 +15,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `body/<sao>.md` | `body.<sao>`: vùng cơ thể theo sao ở Tật Ách, ngũ hành Đông y (thông lệ, chỉ vào context `palace.tat_ach`) | 37 |
 | `combos/<sao chủ\|chung>/<id>.<cung>.md` | `combo.<id>.<cung>`: tổ hợp sao tại một cung (vd Thái Dương gặp Thiên Hình, Hóa Kỵ ở Phụ Mẫu); thư mục `chung` cho câu sách không gắn với chính tinh nào. Front-matter thêm `scope` (cung), `when` (DSL của rule), `tests` (dương/âm, như `phu/`); `when`, `tests` không trả qua API. Nội dung: **Tính chất** · **Biểu hiện** (cụ thể trong chủ đề cung) · **Cần lưu ý**. Vào context `overview`, `palace.<cung>` khi khớp tại cung trọng tâm hoặc các cung tam phương, thêm cung Thân ở `overview` (`engine/src/tuvi_engine/combos.py`). Kình Dương, Đà La không bao giờ có một sao trong cung mà sao kia ở tam phương: điều kiện Kình Đà dùng đồng cung hoặc cả hai cùng chiếu về | 468 |
 | `base/menh_cuc.<quan hệ>.md`, `base/life_ruler.<sao>.md`, `base/body_ruler.<sao>.md` | `base.menh_cuc.<cuc_sinh_menh\|menh_sinh_cuc\|cuc_khac_menh\|menh_khac_cuc\|binh_hoa>`, `base.life_ruler.<sao>`, `base.body_ruler.<sao>`: tầng nền bản mệnh (sinh khắc hành nạp âm với hành Cục, Mệnh chủ, Thân chủ theo docs/decisions/001), theo fact `destiny_base`; chỉ vào context `overview` | 5 + 7 + 6 |
-| `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 166 |
+| `glossary.yaml` | thuật ngữ: `id`, `kind`, `label`, `aliases`, `gloss`, `forbidden_literal` | 209 |
 | `verses/*.yaml` | câu phú cổ thư (mục "Cổ thư luận"): `id`, `text`, `source`, `scope`, `when`, `gloss` — xem dưới | 70 |
 
 `star.` / `palace.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.

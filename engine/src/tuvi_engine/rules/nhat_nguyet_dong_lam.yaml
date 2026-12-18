@@ -1,0 +1,156 @@
+id: nhat_nguyet_dong_lam
+name_key: pattern.nhat_nguyet_dong_lam
+definition: >-
+  Thái Dương, Thái Âm đồng cung và thấy Mệnh theo một trong hai dạng: chiếu (cả hai ở Mùi, Mệnh Sửu vô chính diệu) hoặc
+  thủ (cả hai ngồi Mệnh, theo cách an sao chỉ ở Sửu, Mùi). Tên cách và lời khen thuộc dạng chiếu: Hán văn quyển 3 ghi
+  Nhật Nguyệt cùng ở Mùi, an Mệnh ở Sửu. Mệnh Mùi vô chính diệu có cặp sao ở Sửu chiếu về thì sách không nêu, rule không
+  nhận. Dạng thủ: sách nói Mệnh ở Sửu Mùi mà ba phương không có sao tốt thì lại xấu, và thủ không bằng chiếu. chieu_menh
+  (tăng) theo hai câu đó và quyết Mệnh Sửu: chính tọa bình thường, đối chiếu thì phú quý. thieu_cat chỉ xét dạng thủ: Tài
+  Bạch, Quan Lộc, Thiên Di không có sao nào trong mười cát tinh. sinh_ban_ngay, sinh_ban_dem: sách dặn Nhật Nguyệt đồng
+  cung thì xem giờ sinh, ngày hợp Thái Dương, đêm hợp Thái Âm; đọc là tăng khi giờ sinh cùng phía với cung (Mùi thuộc
+  ngày, Sửu thuộc đêm), vì nếu cả hai giờ đều tăng thì ghi chú không phân biệt được gì. Bản dịch dè dặt hơn: tr.66 đòi Khoa Quyền Lộc
+  hội, tr.76 (phú nôm) và lời bàn tr.145 cho công danh chật vật. Thái Dương ở Sửu Mùi là đắc nên không bao giờ khớp
+  nhat_nguyet_tinh_minh. Chồng cách: menh_vo_chinh_dieu 26% và tu_vi_tu_tuc 26% (luôn kèm dạng chiếu),
+  tuan_triet_an_menh 35%, duong_luong_xuong_loc 15%. Khớp 1,94% lá quét (thủ 1,44%, chiếu 0,50%).
+sources:
+- {work: quanshu_zh, quote_zh: '日月同临官居侯伯', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '日月同未命安丑侯伯之材', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日月命身居丑末三方无吉反为凶', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日月守命不如照合并明', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '正坐平常中局论，对照富贵祸皆消', loc: '十二宫诸星得地合格诀'}
+- {work: quanshu_zh, quote_zh: '如日月同宫，看人之生时。日喜太阳，夜宜太阴', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_vi, loc: tr.66}
+- {work: quanshu_vi, loc: tr.76}
+- {work: quanshu_vi, loc: tr.145}
+- {work: inference, note: 'gộp dạng thủ Mệnh vào cùng cách: câu Hán gọi tên cách cho dạng chiếu, dạng thủ được so sánh ngay bên cạnh'}
+- {work: inference, note: 'thieu_cat: "ba phương" đọc là Tài, Quan, Thiên Di; "cát" là Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Khoa, Quyền, Lộc'}
+- {work: inference, note: 'sinh_ban_ngay, sinh_ban_dem: chỉ tăng khi giờ sinh (ngày từ Mão đến Thân) cùng phía với cung Mệnh (Mùi ngày, Sửu đêm); sách chỉ nói ngày hợp Nhật, đêm hợp Nguyệt'}
+scope: menh
+when:
+  any:
+  - palace_has_all: [thai_duong, thai_am]
+  - all:
+    - branch_in: [suu]
+    - no_main_star: true
+    - opposite_has_any: [thai_duong]
+    - opposite_has_any: [thai_am]
+modifiers:
+- if: {opposite_has_any: [thai_duong]}
+  effect: raise
+  note_key: pattern.nhat_nguyet_dong_lam.chieu_menh
+- if:
+    all:
+    - palace_has: thai_duong
+    - not: {in_palace: {palace: tai_bach, when: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]}}}
+    - not: {in_palace: {palace: quan_loc, when: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]}}}
+    - not: {opposite_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa]}
+  effect: lower
+  note_key: pattern.nhat_nguyet_dong_lam.thieu_cat
+- if: {all: [{palace_has: thai_duong}, {branch_in: [mui]}, {birth_hour_in: [mao, thin, ti, ngo, mui, than]}]}
+  effect: raise
+  note_key: pattern.nhat_nguyet_dong_lam.sinh_ban_ngay
+- if: {all: [{palace_has: thai_am}, {branch_in: [suu]}, {birth_hour_in: [dau, tuat, hoi, ty, suu, dan]}]}
+  effect: raise
+  note_key: pattern.nhat_nguyet_dong_lam.sinh_ban_dem
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1944-07-09', hour: 5, gender: male}
+  menh: suu
+  than: hoi
+  hour: ti
+  stars:
+    suu: [thien_khoi]
+    ti: ['van_xuong:D']
+    mui: ['thai_duong:D', 'thai_am:D', thien_viet]
+    dau: ['van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'dạng chiếu: Nhật Nguyệt ở Mùi, Mệnh Sửu vô chính diệu'
+- expect: true
+  real_chart: {dob: '1944-10-16', hour: 8, gender: male}
+  menh: suu
+  than: ti
+  hour: than
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V', thien_khoi]
+    mui: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: 'dạng thủ Mệnh Sửu, sinh ban ngày, tam phương có cát tinh'
+- expect: true
+  real_chart: {dob: '1950-06-04', hour: 10, gender: female}
+  menh: mui
+  than: mao
+  hour: tuat
+  stars:
+    mui: ['thai_duong:D', 'thai_am:D', ta_phu, huu_bat, 'hoa_loc:B@thai_duong', 'hoa_khoa:V@thai_am']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'có ghi chú: thieu_cat'
+- expect: true
+  real_chart: {dob: '1945-02-03', hour: 6, gender: male}
+  menh: mui
+  than: mui
+  hour: ngo
+  stars:
+    suu: [thien_khoi]
+    mao: [ta_phu]
+    mui: ['thai_duong:D', 'thai_am:D', thien_viet]
+    hoi: [huu_bat]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'có ghi chú: sinh_ban_ngay'
+- expect: true
+  real_chart: {dob: '1944-12-21', hour: 11, gender: female}
+  menh: suu
+  than: hoi
+  hour: hoi
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V', thien_khoi]
+    mui: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'có ghi chú: sinh_ban_dem'
+- expect: false
+  real_chart: {dob: '1944-03-21', hour: 8, gender: female}
+  menh: mui
+  than: hoi
+  hour: than
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V', thien_khoi]
+    mui: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Nhật Nguyệt ở Sửu chiếu Mệnh Mùi, sách không nêu'
+- expect: false
+  real_chart: {dob: '1944-02-28', hour: 5, gender: male}
+  menh: tuat
+  than: than
+  hour: ti
+  stars:
+    dan: ['loc_ton:M']
+    thin: ['thai_am:H']
+    tuat: ['thai_duong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Nhật ở Mệnh, Nguyệt xung chiếu, không đồng cung'
+- expect: false
+  real_chart: {dob: '1944-01-26', hour: 1, gender: female}
+  menh: suu
+  than: mao
+  hour: suu
+  stars:
+    suu: ['thien_co:H', thien_khoi]
+    ti: ['van_khuc:D']
+    mui: [thien_viet]
+    dau: ['van_xuong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'Mệnh Sửu có chính tinh khác'

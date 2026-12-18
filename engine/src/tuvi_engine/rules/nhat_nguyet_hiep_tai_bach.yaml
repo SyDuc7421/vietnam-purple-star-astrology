@@ -1,0 +1,137 @@
+id: nhat_nguyet_hiep_tai_bach
+name_key: pattern.nhat_nguyet_hiep_tai_bach
+definition: >-
+  Thái Dương và Thái Âm giáp cung Tài Bạch (một sao ở Tật Ách, một sao ở Tử Tức). Hán văn quyển 1 (Định phú cục) nói
+  Nhật Nguyệt giáp Vũ Khúc thủ Mệnh là phú cách và cung Tài Bạch cũng vậy; bản dịch tr.142 bỏ vế Tài Bạch. Quyển 3 mục
+  Tài Bạch nói thêm cát diệu thì không sang cũng giàu, ví dụ Tài Bạch ở Mùi có Thiên Phủ, Nhật Ngọ, Nguyệt Thân. Không
+  đòi Vũ Khúc ở Tài Bạch, vì chính ví dụ của sách là Thiên Phủ. Theo cách an sao chỉ có ở Tài Bạch Sửu (Mệnh Tỵ) và Mùi
+  (Mệnh Hợi), sao trong cung là Vũ Khúc với Tham Lang hoặc Thiên Phủ; hai sao giáp luôn cùng sáng hoặc cùng hãm.
+  giap_sang: thế trong ví dụ của sách (Vũ Tham Sửu, Thiên Phủ Mùi). giap_ham: sách không nói riêng cho thế giáp, áp ý
+  Nhật Nguyệt ngại phản bối, như nhat_nguyet_hiep_tai. gap_cat: cát tinh đồng cung Tài Bạch, cùng danh sách với
+  nhat_nguyet_hiep_menh. Quyển 3 còn cho thế giáp Mệnh, giáp Tài gặp Kình Đà xung thủ thì hợp đời tu hành: chưa thành
+  ghi chú, sát tinh ở Tài Bạch đọc ở các cách khác. Không bao giờ khớp cùng nhat_nguyet_hiep_tai, nhat_nguyet_hiep_menh (hai rule
+  đó xét Mệnh). Chồng cách: sat_pha_tham 49%, tai_cu_tai_vi 40%, tuan_triet_an_menh 29%. Khớp 2,75% lá quét, giáp sáng
+  và giáp hãm mỗi bên một nửa.
+sources:
+- {work: quanshu_zh, quote_zh: '武守命日月来夹是也，财帛宫亦然', loc: '定富局'}
+- {work: quanshu_zh, quote_zh: '日月夾財，不權則富', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '日月夹财加吉曜不贵则富', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '如财帛宫在未天府星守，日在午月在申夹财是也', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '日月最嫌反背', loc: '太微賦'}
+- {work: quanshu_vi, loc: tr.142}
+- {work: convention, note: 'giap_ham: hai sao giáp đều hãm thì giảm, theo thông lệ như nhat_nguyet_hiep_tai; sách không nói riêng'}
+- {work: inference, note: 'giap_sang: ví dụ của quyển 3 là thế giáp sáng nên cho tăng; gap_cat: "gia cát diệu" đọc là có ít nhất một trong Tả Hữu, Xương Khúc, Khôi Việt, Khoa, Quyền, Hóa Lộc đồng cung Tài Bạch'}
+scope: tai_bach
+when:
+  flank: [thai_duong, thai_am]
+modifiers:
+- if:
+    any:
+    - in_palace: {palace: tat_ach, when: {brightness_in: {star: thai_duong, levels: [M, V]}}}
+    - in_palace: {palace: tu_tuc, when: {brightness_in: {star: thai_duong, levels: [M, V]}}}
+  effect: raise
+  note_key: pattern.nhat_nguyet_hiep_tai_bach.giap_sang
+- if:
+    any:
+    - in_palace: {palace: tat_ach, when: {brightness_in: {star: thai_duong, levels: [H]}}}
+    - in_palace: {palace: tu_tuc, when: {brightness_in: {star: thai_duong, levels: [H]}}}
+  effect: lower
+  note_key: pattern.nhat_nguyet_hiep_tai_bach.giap_ham
+- if: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, hoa_loc, hoa_quyen, hoa_khoa]}
+  effect: raise
+  note_key: pattern.nhat_nguyet_hiep_tai_bach.gap_cat
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1945-04-10', hour: 4, gender: male}
+  menh: hoi
+  at: mui
+  than: mui
+  stars:
+    ngo: ['thai_duong:M', 'van_xuong:H']
+    mui: ['thien_phu:M']
+    than: ['thai_am:V', 'van_khuc:H', thien_viet, 'hoa_loc:D@thien_co']
+    hoi: ['thien_tuong:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'ví dụ của sách: Tài Bạch Mùi có Thiên Phủ, Nhật Ngọ, Nguyệt Thân (giap_sang)'
+- expect: true
+  real_chart: {dob: '1945-03-19', hour: 10, gender: male}
+  menh: ti
+  at: suu
+  than: suu
+  stars:
+    ty: ['thai_am:V', 'van_xuong:H', thien_khoi]
+    suu: ['vu_khuc:M', 'tham_lang:M']
+    dan: ['thai_duong:V', 'van_khuc:H']
+    ti: ['tu_vi:M', 'that_sat:V', ta_phu, 'hoa_khoa:D@tu_vi']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'Tài Bạch Sửu có Vũ Khúc, Tham Lang, giáp sáng'
+- expect: true
+  real_chart: {dob: '1945-03-30', hour: 10, gender: female}
+  menh: ti
+  at: suu
+  than: suu
+  stars:
+    ty: ['thai_duong:H', 'van_xuong:H', thien_khoi]
+    suu: ['thien_phu:M']
+    dan: ['thai_am:H', 'van_khuc:H', 'hoa_loc:V@thien_co']
+    ti: ['thien_tuong:D', ta_phu]
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [lower]
+  note: 'có ghi chú: giap_ham'
+- expect: true
+  real_chart: {dob: '1944-04-12', hour: 5, gender: male}
+  menh: hoi
+  at: mui
+  than: dau
+  stars:
+    ngo: ['thai_duong:M', ta_phu]
+    mui: ['thien_phu:M', thien_viet]
+    than: ['thai_am:V', huu_bat]
+    hoi: ['thien_tuong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, raise]
+  note: 'có ghi chú: giap_sang, gap_cat'
+- expect: false
+  real_chart: {dob: '1944-01-26', hour: 7, gender: female}
+  menh: mui
+  at: mao
+  than: dau
+  stars:
+    mao: ['liem_trinh:H', 'pha_quan:H', 'van_xuong:H', 'hoa_loc:M@liem_trinh', 'hoa_quyen:V@pha_quan']
+    thin: [ta_phu]
+    mui: ['vu_khuc:M', 'tham_lang:M', thien_viet, 'hoa_khoa:V@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Nhật Nguyệt giáp Mệnh, không giáp Tài Bạch'
+- expect: false
+  real_chart: {dob: '1944-04-01', hour: 11, gender: female}
+  menh: ti
+  at: suu
+  than: mao
+  stars:
+    ty: ['hoa_khoa:B@vu_khuc']
+    suu: ['thai_duong:D', 'thai_am:V', thien_khoi]
+    ti: ['thien_luong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Nhật Nguyệt ngồi Tài Bạch, không phải giáp'
+- expect: false
+  real_chart: {dob: '1944-02-17', hour: 5, gender: female}
+  menh: dau
+  at: ti
+  than: mui
+  stars:
+    thin: ['thai_duong:V', ta_phu]
+    ti: ['van_xuong:D']
+    dau: ['thien_phu:B', 'van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'chỉ một sao kề Tài Bạch'

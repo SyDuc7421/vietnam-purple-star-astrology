@@ -48,6 +48,13 @@ export const PATTERN_LABEL: Record<string, string> = {
   khong_kiep_phuc_duc: "Không Kiếp ở Phúc Đức", that_sat_quan_loc: "Thất Sát Cư Quan", tai_cu_tai_vi: "Tài Cư Tài Vị",
   nhat_nguyet_phu_mau: "Nhật Nguyệt ở Phụ Mẫu", tu_vi_tu_tuc: "Tử Vi ở Tử Tức", ta_huu_no_boc: "Tả Hữu ở Nô Bộc",
   loc_ton_dien_trach: "Lộc Tồn ở Điền Trạch",
+  minh_loc_am_loc: "Minh Lộc Ám Lộc",
+  nhat_nguyet_hiep_tai_bach: "Nhật Nguyệt Hiệp Tài Bạch",
+  nhat_nguyet_dong_lam: "Nhật Nguyệt Đồng Lâm",
+  vu_khuc_thu_vien: "Vũ Khúc Thủ Viên",
+  duong_luong_xuong_loc: "Dương Lương Xương Lộc",
+  quyen_loc_sinh_phung: "Quyền Lộc Sinh Phùng",
+  khoa_quyen_doi_cung: "Khoa Quyền Đối Củng",
 };
 
 // note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
@@ -85,6 +92,8 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   nhat_nguyet_sang: "sao miếu vượng", nhat_nguyet_ham: "sao hãm", du_doi: "đủ Tả Hữu",
   ti_hoi: "ở Tỵ, Hợi", liem_trinh_ham: "Liêm Trinh hãm", gap_tham_liem: "gặp Tham Lang/Liêm Trinh", loc_gap_tuan_triet: "Lộc gặp Tuần/Triệt",
   don_thu: "Tử Vi đơn thủ", dong_pha_quan: "Phá Quân đồng cung",
+  giap_sang: "hai sao giáp đều sáng", chieu_menh: "Nhật Nguyệt chiếu Mệnh", thieu_cat: "ba phương thiếu cát tinh",
+  gap_quyen_loc_khoi_viet: "gặp Quyền/Lộc, Khôi/Việt", nhat_xuong_quan_loc: "Nhật, Xương ở Quan Lộc",
 };
 
 // Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị

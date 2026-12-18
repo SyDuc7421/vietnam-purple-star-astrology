@@ -2,8 +2,8 @@ id: nhat_nguyet_phu_mau
 name_key: pattern.nhat_nguyet_phu_mau
 definition: >-
   Thái Dương hoặc Thái Âm đóng Phụ Mẫu. Sách dặn xem Phụ Mẫu phải chú ý hai sao này: Thái Dương là cha, Thái Âm là mẹ,
-  hãm thì bất lợi cho người tương ứng (tr.86). nhat_nguyet_sang lấy miếu, vượng (sách nói cho Thái Âm, áp cho Thái
-  Dương là suy từ vế hãm); nhat_nguyet_ham lấy hãm. gap_sat theo tr.86, đồng cung. gap_tuan_triet theo phú nôm tr.87,
+  hãm thì bất lợi cho người tương ứng (tr.86). nhat_nguyet_sang lấy miếu, vượng (Hán văn quyển 2 nói thẳng cho cả hai:
+  Thái Dương nhập miếu không khắc, Thái Âm nhập miếu không khắc; bản dịch chỉ giữ vế Thái Âm); nhat_nguyet_ham lấy hãm. gap_sat theo tr.86, đồng cung. gap_tuan_triet theo phú nôm tr.87,
   trùng combo chung_nhat_nguyet_tuan_triet.phu_mau. gap_cu_mon theo tr.86 (Thái Dương cùng Cự Môn thì bất hòa, xa cách
   sớm). Vế giờ sinh ngày/đêm khi cả hai cùng hãm không đưa vào vì là lời về cha mẹ mất. Khớp 15.0% lá quét.
 sources:

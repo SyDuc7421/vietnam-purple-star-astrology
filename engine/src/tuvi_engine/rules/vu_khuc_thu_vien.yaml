@@ -1,0 +1,128 @@
+id: vu_khuc_thu_vien
+name_key: pattern.vu_khuc_thu_vien
+definition: >-
+  Vũ Khúc thủ Mệnh ở Mão. Hán văn quyển 1 (Định quý cục) ghi rõ chỉ cung Mão, cung khác không tính; bản dịch không có
+  mục này nhưng có ý gần: tr.144 Mệnh Mão có Vũ Khúc hợp tuổi Ất, Tân, tr.146 Vũ Khúc thủ Mão phúc dày. Sách có chỗ nói
+  khác: quyển 3 giảng câu "Vũ Khúc miếu viên uy danh lừng lẫy" là Mệnh ở Thìn Tuất, Sửu Mùi kém hơn (bản dịch tr.153
+  cũng vậy); đó là câu về Vũ Khúc miếu, tên khác, không gộp vào rule này. Theo cách an sao Vũ Khúc ở Mão luôn đồng cung
+  Thất Sát. Đắc tính engine: Vũ Khúc đắc, Thất Sát hãm ở Mão (decision 008), trong khi bảng quyển 3 cho Thất Sát vượng ở
+  Mão Dậu. gap_quyen_loc_khoi_viet theo quyển 1 Thập đẳng luận, mục võ chức (tr.150): Vũ Khúc Thất Sát tọa Mệnh thêm
+  Quyền Lộc, Khôi Việt củng; rule không đòi Tam Thai, Bát Tọa. tuoi_hop_cach: tuổi Ất, Tân. gap_kinh_duong: Mão Dậu không
+  ưa Kình Dương, chỉ có ở tuổi Giáp (luôn kèm gap_quyen_loc_khoi_viet). Chồng cách: sat_pha_tham 100%, nhat_nguyet_phu_mau 100% (Thái Dương luôn ở Thìn),
+  tuan_triet_an_menh 34%, tai_du_tu_cuu 15%; không bao giờ khớp cu_co_mao_dau. Khớp 0,71% lá quét.
+sources:
+- {work: quanshu_zh, quote_zh: '武守命卯宫是也，余不是', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '卯宫机巨武曲逢，辛乙生人福气隆', loc: '十二宫诸星得地合格诀'}
+- {work: quanshu_zh, quote_zh: '如武曲七杀坐命庙旺宫又得三台八座加化权禄及天魁天钺并拱主为武职', loc: '定富贵贫贱十等论'}
+- {work: quanshu_zh, quote_zh: '卯酉不喜逢羊刃', loc: '十二宫诸星失陷贫贱论'}
+- {work: quanshu_zh, quote_zh: '遇羊陀則孤克', loc: '問武曲星所主為何？'}
+- {work: quanshu_zh, quote_zh: '辰戍丑未生人安命在辰戍宫为四墓，若但在丑未次之', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_vi, loc: tr.144}
+- {work: quanshu_vi, loc: tr.146}
+- {work: quanshu_vi, loc: tr.150}
+- {work: quanshu_vi, loc: tr.153}
+- {work: inference, note: 'gap_quyen_loc_khoi_viet: "củng" đọc là tam phương tứ chính có Hóa Quyền hoặc Hóa Lộc, và có Thiên Khôi hoặc Thiên Việt; bỏ Tam Thai, Bát Tọa'}
+- {work: inference, note: 'gap_kinh_duong: "phùng" đọc là đồng cung Mệnh; Đà La không bao giờ ở Mão'}
+scope: menh
+when:
+  all:
+  - palace_has: vu_khuc
+  - branch_in: [mao]
+modifiers:
+- if: {all: [{trine_has_any: [hoa_quyen, hoa_loc]}, {trine_has_any: [thien_khoi, thien_viet]}]}
+  effect: raise
+  note_key: pattern.vu_khuc_thu_vien.gap_quyen_loc_khoi_viet
+- if: {year_stem_in: [at, tan]}
+  effect: raise
+  note_key: pattern.vu_khuc_thu_vien.tuoi_hop_cach
+- if: {palace_has: kinh_duong}
+  effect: lower
+  note_key: pattern.vu_khuc_thu_vien.gap_kinh_duong
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1946-04-19', hour: 1, gender: female}
+  menh: mao
+  than: ti
+  year_stem: binh
+  stars:
+    mao: ['vu_khuc:D', 'that_sat:H']
+    dau: [thien_viet]
+    hoi: [thien_khoi]
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: 'đủ điều kiện, không ghi chú'
+- expect: true
+  real_chart: {dob: '1948-03-23', hour: 0, gender: male}
+  menh: mao
+  than: mao
+  year_stem: mau
+  stars:
+    mao: ['vu_khuc:D', 'that_sat:H']
+    mui: [thien_viet]
+    hoi: ['hoa_loc:H@tham_lang']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  effects: [raise]
+  note: 'có ghi chú: gap_quyen_loc_khoi_viet'
+- expect: true
+  real_chart: {dob: '1945-03-19', hour: 0, gender: male}
+  menh: mao
+  than: mao
+  year_stem: at
+  stars:
+    mao: ['vu_khuc:D', 'that_sat:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'có ghi chú: tuoi_hop_cach'
+- expect: true
+  real_chart: {dob: '1944-06-28', hour: 3, gender: female}
+  menh: mao
+  than: dau
+  year_stem: giap
+  stars:
+    mao: ['vu_khuc:D', 'that_sat:H', 'kinh_duong:H']
+    mui: [thien_viet, 'hoa_quyen:V@pha_quan']
+    hoi: ['hoa_loc:H@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise, lower]
+  note: 'có ghi chú: gap_kinh_duong, tuổi Giáp luôn kèm gap_quyen_loc_khoi_viet'
+- expect: false
+  real_chart: {dob: '1944-04-01', hour: 7, gender: female}
+  menh: dau
+  than: hoi
+  year_stem: giap
+  stars:
+    suu: [thien_khoi, 'hoa_quyen:D@pha_quan']
+    mao: ['kinh_duong:H']
+    ti: ['hoa_loc:D@liem_trinh']
+    dau: ['vu_khuc:D', 'that_sat:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Vũ Khúc, Thất Sát ở Dậu, sách chỉ nhận Mão'
+- expect: false
+  real_chart: {dob: '1944-02-06', hour: 10, gender: female}
+  menh: thin
+  than: ty
+  year_stem: giap
+  stars:
+    ty: ['hoa_loc:M@liem_trinh']
+    thin: ['vu_khuc:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'Vũ Khúc miếu ở Thìn: câu khác của sách, không thuộc cách này'
+- expect: false
+  real_chart: {dob: '1944-01-26', hour: 11, gender: female}
+  menh: mao
+  than: suu
+  year_stem: giap
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V', 'kinh_duong:H']
+    mui: [thien_viet]
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'Mệnh Mão không có Vũ Khúc'

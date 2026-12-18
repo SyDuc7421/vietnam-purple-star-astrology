@@ -1,0 +1,116 @@
+id: duong_luong_xuong_loc
+name_key: pattern.duong_luong_xuong_loc
+definition: >-
+  Mệnh có Thái Dương hoặc Thiên Lương; Thái Dương, Thiên Lương, Văn Xương cùng ở tam phương tứ chính Mệnh, thêm Lộc Tồn
+  hoặc Hóa Lộc. Hán văn quyển 3 mục Thiên Lương: bốn sao hội thì đỗ đầu (bản dịch tr.37); quyển 2 mục Văn Xương: hội
+  Dương, Lương, Lộc Tồn thì tài quan rõ ràng. Tên bốn chữ là cách gọi của giới thực hành. Đòi Mệnh có Dương hoặc Lương là
+  diễn giải: câu quyển 3 nằm ở mục Thiên Lương, câu nôm tr.37 tả Thiên Lương thủ Mệnh có Nhật chiếu; bỏ vế này thì khớp
+  khoảng 4,6%. "Lộc" nhận cả hai sao: quyển 2 nêu Lộc Tồn, quyển 3 chỉ ghi Lộc. nhat_xuong_quan_loc: Thái Dương cùng
+  Văn Xương ở Quan Lộc (quyển 3 mục Thái Dương, tr.159). nhat_ham: Thái Dương có sáng mới tốt, sách không nói riêng
+  cho cách này. Chồng cách: thien_phu_tat_ach 58%, am_duong_phan_boi 30% (trái chiều, cùng dữ kiện với nhat_ham),
+  nhat_nguyet_tinh_minh 29%, song_loc 18%, nhat_nguyet_dong_lam 14%. Khớp 2,10% lá quét.
+sources:
+- {work: quanshu_zh, quote_zh: '天梁太阳昌禄会胪传第一名', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '会阳梁禄存财官昭卓', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '太阳文昌在官禄皇殿朝班', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '有輝則吉', loc: '問太陽所主若何？'}
+- {work: quanshu_vi, loc: tr.37}
+- {work: quanshu_vi, loc: tr.159}
+- {work: convention, note: 'tên Dương Lương Xương Lộc theo giới thực hành; trong Hán văn chỉ có câu nêu bốn sao'}
+- {work: inference, note: '"hội" đọc là tam phương tứ chính; đòi Mệnh có Thái Dương hoặc Thiên Lương để thu hẹp'}
+- {work: inference, note: '"Lộc" nhận Lộc Tồn hoặc Hóa Lộc'}
+- {work: inference, note: 'nhat_ham: áp ý Thái Dương có sáng thì tốt cho cách này'}
+scope: menh
+when:
+  all:
+  - palace_has_any: [thai_duong, thien_luong]
+  - trine_has_all: [thai_duong, thien_luong, van_xuong]
+  - trine_has_any: [loc_ton, hoa_loc]
+modifiers:
+- if: {in_palace: {palace: quan_loc, when: {palace_has_all: [thai_duong, van_xuong]}}}
+  effect: raise
+  note_key: pattern.duong_luong_xuong_loc.nhat_xuong_quan_loc
+- if: {brightness_in: {star: thai_duong, levels: [H], where: trine}}
+  effect: lower
+  note_key: pattern.duong_luong_xuong_loc.nhat_ham
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1945-02-25', hour: 11, gender: female}
+  menh: mao
+  than: suu
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V', 'loc_ton:M']
+    hoi: ['van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: []
+  note: 'Thiên Lương thủ Mệnh, các sao kia hội'
+- expect: true
+  real_chart: {dob: '1946-06-02', hour: 5, gender: female}
+  menh: suu
+  than: hoi
+  stars:
+    suu: ['thai_duong:D', 'thai_am:V']
+    ti: ['thien_luong:H', 'loc_ton:D', 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: 'Thái Dương thủ Mệnh, các sao kia hội'
+- expect: true
+  real_chart: {dob: '1945-07-07', hour: 5, gender: female}
+  menh: suu
+  than: hoi
+  stars:
+    suu: ['thien_luong:V']
+    ti: ['thai_duong:M', 'van_xuong:D']
+    mui: ['hoa_loc:B@thien_co']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  effects: [raise]
+  note: 'có ghi chú: nhat_xuong_quan_loc'
+- expect: true
+  real_chart: {dob: '1944-11-07', hour: 4, gender: male}
+  menh: ngo
+  than: dan
+  stars:
+    ty: ['thai_duong:H']
+    dan: ['loc_ton:M']
+    ngo: ['thien_luong:M', 'van_xuong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: 'có ghi chú: nhat_ham'
+- expect: false
+  real_chart: {dob: '1944-02-06', hour: 0, gender: female}
+  menh: dan
+  than: dan
+  stars:
+    dan: ['loc_ton:M']
+    than: ['thai_duong:H']
+    tuat: ['thien_luong:M', 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: đủ bốn sao ở tam phương nhưng Mệnh không có Thái Dương, Thiên Lương'
+- expect: false
+  real_chart: {dob: '1944-01-26', hour: 11, gender: female}
+  menh: mao
+  than: suu
+  stars:
+    mao: ['thai_duong:V', 'thien_luong:V']
+    hoi: ['van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'thiếu Lộc'
+- expect: false
+  real_chart: {dob: '1944-11-29', hour: 5, gender: female}
+  menh: ngo
+  than: thin
+  stars:
+    ty: ['thai_duong:H']
+    dan: ['loc_ton:M']
+    ngo: ['thien_luong:M']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'thiếu Văn Xương'

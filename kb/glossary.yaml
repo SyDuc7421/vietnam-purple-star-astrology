@@ -1212,3 +1212,45 @@
   aliases: []
   gloss: Lộc Tồn đóng cung Điền Trạch.
   forbidden_literal: []
+- id: minh_loc_am_loc
+  kind: pattern
+  label: Minh Lộc Ám Lộc
+  aliases: []
+  gloss: Một sao Lộc thủ Mệnh, sao Lộc kia ở cung lục hợp của Mệnh.
+  forbidden_literal: []
+- id: nhat_nguyet_hiep_tai_bach
+  kind: pattern
+  label: Nhật Nguyệt Hiệp Tài Bạch
+  aliases: []
+  gloss: Thái Dương, Thái Âm giáp cung Tài Bạch.
+  forbidden_literal: []
+- id: nhat_nguyet_dong_lam
+  kind: pattern
+  label: Nhật Nguyệt Đồng Lâm
+  aliases: []
+  gloss: Thái Dương, Thái Âm đồng cung, chiếu Mệnh Sửu hoặc thủ Mệnh Sửu, Mùi.
+  forbidden_literal: []
+- id: vu_khuc_thu_vien
+  kind: pattern
+  label: Vũ Khúc Thủ Viên
+  aliases: []
+  gloss: Vũ Khúc thủ Mệnh ở Mão.
+  forbidden_literal: []
+- id: duong_luong_xuong_loc
+  kind: pattern
+  label: Dương Lương Xương Lộc
+  aliases: []
+  gloss: Thái Dương, Thiên Lương, Văn Xương và Lộc hội về Mệnh.
+  forbidden_literal: []
+- id: quyen_loc_sinh_phung
+  kind: pattern
+  label: Quyền Lộc Sinh Phùng
+  aliases: []
+  gloss: Hóa Quyền, Hóa Lộc cùng thủ Mệnh, sao mang Hóa miếu vượng.
+  forbidden_literal: []
+- id: khoa_quyen_doi_cung
+  kind: pattern
+  label: Khoa Quyền Đối Củng
+  aliases: []
+  gloss: Hóa Khoa, Hóa Quyền đối nhau qua trục Mệnh, Thiên Di.
+  forbidden_literal: []

@@ -1,0 +1,127 @@
+id: khoa_quyen_doi_cung
+name_key: pattern.khoa_quyen_doi_cung
+definition: >-
+  Hóa Khoa và Hóa Quyền đối nhau qua trục Mệnh, Thiên Di: một sao ở Mệnh, sao kia ở Thiên Di, nhận cả hai chiều. Hán văn
+  quyển 1 (Cốt tủy phú): Khoa Quyền đối củng thì vượt cửa thi cử; quyển 3: Khoa ở Mệnh, Quyền chầu thì đỗ cao (tr.49).
+  Đọc "đối" là xung chiếu là theo chữ; bản dịch tr.154 thêm chữ Lộc và giảng rộng hơn (Khoa ở Mệnh, các Hóa kia ở tam
+  phương). hoa_loc_hoi: quyển 3 ghi thêm Quyền, Lộc thì trọn vẹn hơn, chỉ xét Hóa Lộc ở tam phương tứ chính. gap_sat:
+  Hóa Khoa đồng cung Kình Đà, Không Kiếp (quyển 3, tr.49), cùng danh sách với khoa_minh_loc_am. gap_tuan_triet: cung chứa
+  Hóa Khoa bị Tuần hoặc Triệt (quyển 2 mục Mệnh cung). Không bao giờ khớp tam_hoa_lien_chau (rule đó đòi mỗi Hóa một cung
+  trong Mệnh, Tài, Quan hoặc Huynh, Mệnh, Phụ). Chồng cách: tuan_triet_an_menh 36%, loc_ma_giao_tri 32%, sat_pha_tham
+  25%, tai_am_thien_di 23%. Khớp 0,89% lá quét (Khoa ở Mệnh 48%, Quyền ở Mệnh 52%).
+sources:
+- {work: quanshu_zh, quote_zh: '科权对拱跃三汲于禹门', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '科命权朝登庸甲第', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '或权或禄全更佳', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '科名陷于凶神苗而不秀', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '或又加羊陀劫空', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '但嫌截路空亡、旬空、亦畏忌天空', loc: '一 命宫'}
+- {work: quanshu_vi, loc: tr.49}
+- {work: quanshu_vi, loc: tr.154}
+- {work: inference, note: '"đối củng" đọc là một Hóa ở Mệnh, một Hóa ở Thiên Di, nhận cả chiều Quyền ở Mệnh; câu quyển 3 chỉ nêu Khoa ở Mệnh'}
+- {work: inference, note: 'hoa_loc_hoi: Hóa Lộc ở tam phương tứ chính; gap_sat: "gia" đọc là đồng cung với Hóa Khoa, một sao là đủ'}
+scope: menh
+when:
+  any:
+  - all: [{palace_has: hoa_khoa}, {opposite_has_any: [hoa_quyen]}]
+  - all: [{palace_has: hoa_quyen}, {opposite_has_any: [hoa_khoa]}]
+modifiers:
+- if: {trine_has_any: [hoa_loc]}
+  effect: raise
+  note_key: pattern.khoa_quyen_doi_cung.hoa_loc_hoi
+- if: {same_palace: {star: hoa_khoa, with_any: [kinh_duong, da_la, dia_khong, dia_kiep]}}
+  effect: lower
+  note_key: pattern.khoa_quyen_doi_cung.gap_sat
+- if: {void_on: hoa_khoa}
+  effect: lower
+  note_key: pattern.khoa_quyen_doi_cung.gap_tuan_triet
+status: draft
+review: {by: null, at: null, notes: null}
+tests:
+- expect: true
+  real_chart: {dob: '1946-10-01', hour: 11, gender: male}
+  menh: hoi
+  than: dau
+  stars:
+    ti: ['hoa_quyen:B@thien_co']
+    hoi: ['thai_am:M', 'hoa_khoa:B@van_xuong']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  effects: []
+  note: 'Khoa ở Mệnh, Quyền ở Thiên Di'
+- expect: true
+  real_chart: {dob: '1944-04-12', hour: 8, gender: female}
+  menh: than
+  than: ty
+  stars:
+    dan: ['hoa_khoa:V@vu_khuc']
+    than: ['pha_quan:H', 'hoa_quyen:H@pha_quan']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: []
+  note: 'Quyền ở Mệnh, Khoa ở Thiên Di'
+- expect: true
+  real_chart: {dob: '1944-01-26', hour: 0, gender: male}
+  menh: dan
+  than: dan
+  stars:
+    dan: ['vu_khuc:V', 'thien_tuong:M', 'hoa_khoa:V@vu_khuc']
+    than: ['hoa_quyen:H@pha_quan']
+    tuat: ['hoa_loc:V@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [raise]
+  note: 'có ghi chú: hoa_loc_hoi'
+- expect: true
+  real_chart: {dob: '1944-05-15', hour: 9, gender: female}
+  menh: than
+  than: dan
+  stars:
+    dan: ['dia_khong:D', 'hoa_khoa:V@vu_khuc']
+    than: ['pha_quan:H', 'dia_kiep:D', 'hoa_quyen:H@pha_quan']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: 'có ghi chú: gap_sat'
+- expect: true
+  real_chart: {dob: '1944-04-01', hour: 2, gender: male}
+  menh: dan
+  than: ngo
+  stars:
+    dan: ['pha_quan:H', 'hoa_quyen:V@pha_quan']
+    than: ['hoa_khoa:D@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  effects: [lower]
+  note: 'có ghi chú: gap_tuan_triet'
+- expect: false
+  real_chart: {dob: '1944-01-26', hour: 7, gender: female}
+  menh: mui
+  than: dau
+  stars:
+    suu: ['da_la:D']
+    mao: ['kinh_duong:H', 'hoa_loc:M@liem_trinh', 'hoa_quyen:V@pha_quan']
+    mui: ['vu_khuc:M', 'tham_lang:M', 'hoa_khoa:V@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Quyền ở tam hợp, không xung chiếu'
+- expect: false
+  real_chart: {dob: '1944-02-17', hour: 9, gender: female}
+  menh: ti
+  than: hoi
+  stars:
+    suu: ['da_la:D', 'hoa_loc:D@liem_trinh']
+    ti: ['vu_khuc:B', 'pha_quan:H', 'hoa_quyen:B@pha_quan', 'hoa_khoa:D@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'biên: Khoa, Quyền đồng cung Mệnh, không đối nhau'
+- expect: false
+  real_chart: {dob: '1944-02-06', hour: 10, gender: female}
+  menh: thin
+  than: ty
+  stars:
+    ty: ['hoa_loc:M@liem_trinh']
+    thin: ['vu_khuc:M', 'hoa_khoa:V@vu_khuc']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  note: 'Mệnh có Khoa, Quyền không hội'
