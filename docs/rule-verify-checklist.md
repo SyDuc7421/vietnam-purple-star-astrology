@@ -231,3 +231,46 @@ Corpus `docs/classics/quanshu/` (Wikisource 卷一–三). Mỗi câu có `zh` (
   - Phá cách chưa có: luong_thien_di_cat (加刑忌平常), vu_tham_tai_bach, vu_tham_dien_trach (忌空亡), phu_vu_tai_bach_quyen_loc (有左右禄存亦美: thêm cát).
   - Khác vị trí: tu_pha_tu_mo_cat (Hán 辰戌丑未, when chỉ Sửu Mùi; chỗ khác trong sách chê Thìn Tuất, nên ghi lý do), quyet_menh_ngo (when thiếu Thiên Lương, Thiên Phủ), quyet_menh_thin_tuat (gloss vế Tuất lấy ý bài Tử Vi ở Tuất gán cho Thiên Phủ), tham_hoa_linh_tu_mo (chiếu cũng tính), vu_khuc_mieu_vien (miếu viên = tứ mộ).
   - Điều kiện can năm, giờ sinh chưa mô hình (giữ trong gloss): nguyet_lang_thien_mon, luong_cu_ngo, pha_quan_ty_ngo_vo_sat, thach_trung_an_ngoc.
+
+### Đợt 17–24 — 81 rule đối chiếu Hán văn 全書 卷一–三 (2026-12-18, 19)
+Tám lượt `tuvi-expert`. Mỗi rule thêm `sources` loại `quanshu_zh` (trích đúng ký tự corpus, test kiểm), dọn mục `convention`/`inference` do migrate rút ra. Quét bằng `tools/sweep_rules.py`, 23.916 lá (bước 11 ngày). Không rule nào phải đổi điều kiện chính trừ phu_bat_cung_chu.
+
+**Đã sửa 9 rule:**
+- phu_bat_cung_chu: `when` nhận thêm Tả Hữu giáp Mệnh có Tử Vi (定贵局 夹之亦然; bản dịch tr.142 bỏ vế này); 1,92% → 2,15%.
+- am_duong_phan_boi: `nhat_nguyet_quyen_loc` đổi tăng sang giảm (卷二·一 命宫 陷地虽化权禄也凶; 陷地化吉科权禄，反以凶论). Chọn giảm thay vì bỏ ghi chú là phán đoán.
+- hoa_linh_giap_menh: thêm `gap_cat` tăng (卷三 吉多尚可，惟夹忌); ngưỡng ba trong sáu cát tinh là diễn giải.
+- loc_ton_thu_menh: thêm Linh Tinh vào ghi chú giảm (更凑火铃空劫), Liêm Trinh vào ghi chú tăng (紫府廉同会合); đổi note_key `gap_hoa_tinh` → `gap_hoa_linh`, `gap_tu_phu_dong` → `gap_tu_phu_liem_dong`.
+- tham_vu_dong_hanh: `gap_sat` tính thêm Hóa Kỵ (武曲贪狼加杀忌技艺之人).
+- that_sat_trieu_dau: `gap_sat` tính thêm Hóa Kỵ (四殺忌星沖破); thêm `gap_tuan_triet` giảm (落空亡无威力).
+- tu_vi_cu_ngo: chữ Hình là Kình Dương (刑乃擎羊也), không phải Thiên Hình; note_key `gap_hinh_ky` → `gap_sat_ky`.
+- ta_huu_no_boc: `gap_sat` thêm Đại Hao, Tiểu Hao, Hóa Kỵ (加羊陀火铃空劫耗忌); 41% → 56%.
+- tai_am_thien_di: `gap_sat` thêm Thiên Lương đồng cung Kình Dương hoặc Hóa Kỵ (加刑忌平常); 38% → 42%.
+- Dữ liệu test: thay 5 `real_chart` ghi sai lá (menh_vo_chinh_dieu, luong_trung_hoa_cai).
+
+**Không có nguồn Hán cho điều kiện chính** (dựa bản dịch, thông lệ hoặc diễn giải, ghi trong `sources`): sat_pha_tham, tu_phu_vu_tuong, sáu rule Thân (than_cu_*, than_menh_dong_cung).
+
+**Cần người quyết — điều kiện chính:**
+1. chung_thuy_trieu_dong: 太微賦 文耗居寅卯，謂之眾水朝東, 耗 là Phá Quân ở Dần Mão chứ không phải Song Hao Mão Dậu. **(a) giữ theo tr.58, 158 và thông lệ** · (b) viết lại theo Hán.
+2. co_nguyet_dong_luong: chú 命在寅申方论. **(a) giữ mọi vị trí** · (b) chỉ Dần Thân (1.000/2.991 lá).
+3. hinh_tu_hiep_an: 定贵局 天刑廉贞同临身命, không nhắc Thiên Tướng; 太微賦 luận xấu. **(a) giữ** · (b) siết về cùng ở Mệnh hoặc Thân.
+4. phu_tuong_trieu_vien: 命寅申…上格别宫次之. (a) giữ Dần Thân · **(b) mọi cung, Dần Thân là ghi chú tăng** (1,46% → 8,38%).
+5. quan_tu_tai_da: 谓四杀守身命而言临陷地是也 nghiêng về Tứ Sát hãm. (a) giữ chính tinh hãm (tr.143) · (b) theo Hán (7,21% → 16,35%), khi đó bỏ `sat_dac_dia`.
+6. nhat_nguyet_hiep_menh: 不坐空亡遇逢本宫有吉星是也 là điều kiện. (a) giữ · (b) bắt buộc (2,70% → 0,71%).
+7. tham_hoa_tuong_phung: 同居庙旺 và 三合照身命是也 nói khác nhau. **(a) giữ đồng cung** · (b) đòi miếu vượng · (c) thêm hội chiếu.
+8. van_que_van_hoa: 昌曲未宫命丑宫…化吉者方论. **(a) giữ** · (b) thêm xung chiếu · (c) bắt buộc hóa cát.
+
+**Cần người quyết — modifier:**
+9. Nhật Nguyệt sáng mà hóa Kỵ là phúc hay hại: 太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论 ↔ 太阳化忌是非. Ảnh hưởng nhat_le_trung_thien, nhat_nguyet_tinh_minh, nhat_nguyet_chieu_bich, hoa_ky_thu_menh. (a) giữ giảm · **(b) chỉ giảm khi hãm**.
+10. cu_nhat `nhat_ham`: 巨日命立申宫亦妙, 申宫得地. **(a) bỏ ghi chú** · (b) giữ · (c) chờ E11.
+11. kinh_duong_thu_menh: `gap_tu_phu` gắn tứ mộ (Hán: tứ mộ là tuổi sinh); `gap_hoa_tinh` nhàn cung chỉ Mão Dậu (卯酉遇擎羊为闲宫); Kình Hỏa tứ mộ sách tự mâu thuẫn. **(a) giữ cả ba** · (b) theo Hán từng điểm.
+12. nhat_nguyet_tang_huy `hoa_loc_hoi`: tr.66 "vô hại" ↔ 命强化禄也无益. (a) giữ · **(b) bỏ**.
+13. sat_pha_tham `gap_tuan_triet` với Tham Lang: 喜見空亡，返主端正 (tốt). (a) giữ · **(b) chỉ áp dụng cho Thất Sát**.
+14. thai_am_phu_the: nữ mệnh 太阴入庙男女皆贵美夫妇 **(a) thêm ghi chú nữ** · (b) giữ; gặp sát 不克主生离 ↔ tr.82: **(a) giữ** · (b) thêm giảm.
+15. ta_huu_phu_the: 左辅右弼谐老 ↔ 决定两妻成. **(a) giữ trung tính**, sửa câu definition "không trang nào dẫn được chương sách".
+16. nguyet_lang_thien_mon `tuoi_hop_cach`: tr.154 Bính Đinh Nhâm Quý; Hán Bính Đinh Nhâm Mậu Ất Canh. (a) giữ · (b) theo Hán · **(c) chỉ Bính Đinh Nhâm**.
+
+**Modifier nên thêm, có nguồn Hán, chưa làm:** ta_huu_giap_menh `gap_sat_ky` giảm (火忌冲破，虽富贵不久); loc_ton_tai_bach giảm khi Hỏa Linh Kỵ đồng cung (先无后有); menh_vo_chinh_dieu `gap_cat` tăng (财官二宫有吉星拱照，富贵全美); that_sat_trieu_dau tăng khi Khôi Việt Tả Hữu Xương Khúc hội; tu_phu_dong_cung tăng tuổi Giáp (甲人享幅终身); kinh_duong_quan_loc gặp cát (同吉星权贵); khong_kiep_giap_menh giáp Kỵ giảm (夹忌亦凶), nhiều cát đỡ (吉多凶少虽凶也吉); loc_ma_giao_tri gặp Kình, Hỏa giảm (忌见杀羊火); cu_co_mao_dau Thiên Cơ hóa Kỵ giảm.
+
+**Chữ trong definition/KB cần sửa, không đổi điều kiện:** nhat_nguyet_phu_mau (Hán nói thẳng cho Thái Dương), nhat_nguyet_tang_huy ("chưa đối chiếu bản gốc"), tu_phu_dong_cung (câu Tỵ Hợi có trong Hán: 紫府同临巳亥), van_que_van_hoa (tên cách có trong Hán), loc_ma_giao_tri (Hỏa "không xếp xấu"), loc_ton_dien_trach KB (田园多旺自置: tự gây dựng trước, cát tinh mới thừa hưởng).
+
+Đắc tính và Tứ Hóa so với Hán văn: E7–E14 trong `docs/open-questions.md`, báo cáo `docs/research/2026-12-18-bang-tinh-han-van.md`. that_sat_quan_loc và nhat_sinh_co_ban phụ thuộc E9, E10.
