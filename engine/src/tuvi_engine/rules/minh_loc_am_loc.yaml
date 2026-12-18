@@ -7,7 +7,8 @@ definition: >-
   thì Lộc ngầm trợ) là diễn giải. gap_khoa_quyen: quyển 3 cho Lộc Tồn ở Mệnh cùng Hóa Lộc, Khoa, Quyền càng hay, đọc
   là Khoa hoặc Quyền đồng cung Mệnh. gap_sat: Lộc gặp xung phá thì tốt hóa xấu, ngưỡng chung của project.
   loc_ton_tuan_triet: Lộc Tồn rất ngại rơi vào Không Vong, xét ở cung chứa Lộc Tồn (Mệnh hoặc cung lục hợp); Hóa Lộc bị
-  Tuần, Triệt không giảm vì sách không nói riêng. Hai Lộc cùng ở Mệnh là loc_ton_thu_menh.gap_hoa_loc, hai Lộc ở tam
+  Tuần, Triệt không giảm vì sách không nói riêng. Cốt tủy phú còn dặn Hóa Lộc chớ
+  ở cung mộ (Thìn, Tuất, Sửu, Mùi; gặp ở 50% lá khớp): chưa mô hình hóa, vì là ý chung của Hóa Lộc. Hai Lộc cùng ở Mệnh là loc_ton_thu_menh.gap_hoa_loc, hai Lộc ở tam
   phương là song_loc; cung lục hợp không bao giờ thuộc tam phương nên không trùng dữ kiện với song_loc. Chồng cách:
   loc_ton_thu_menh 48% (dạng Lộc Tồn ở Mệnh), tuan_triet_an_menh 41%, loc_ma_giao_tri 26%, quyen_loc_sinh_phung 5%; trái
   chiều loc_phung_luong_sat 19%, khi đó đọc cách xấu là lớp chặn phần Lộc ở Mệnh. Khớp 1,38% lá quét.
@@ -17,6 +18,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '在命方可喜，化禄，同科权，更妙', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '禄逢冲破吉也成凶', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福，更凑火铃空劫', loc: '问禄存星所主若何？'}
+- {work: quanshu_zh, quote_zh: '化禄还为好，休向墓中藏', loc: '斗数骨髓赋'}
 - {work: quanshu_vi, loc: tr.153}
 - {work: inference, note: '"ám" đọc là cung lục hợp của Mệnh, theo ví dụ Dần Hợi của Khoa minh Lộc ám (tr.153); câu Hán không ghi vị trí'}
 - {work: inference, note: 'nhận cả hai chiều: Hóa Lộc hay Lộc Tồn ở Mệnh đều là "minh lộc"'}
@@ -42,8 +44,8 @@ modifiers:
     - six_harmony: {all: [{palace_has: loc_ton}, {void: any}]}
   effect: lower
   note_key: pattern.minh_loc_am_loc.loc_ton_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. Điều kiện đúng hai câu Hán; ám = lục hợp là diễn giải. Sửa KB loc_ton_tuan_triet (18% lá cả hai Lộc cùng bị Tuần/Triệt), ghi vế Hóa Lộc ở mộ chưa mô hình hóa. Khớp 1,38%."}
 tests:
 - expect: true
   real_chart: {dob: '1944-09-24', hour: 10, gender: male}

@@ -7,7 +7,9 @@ definition: >-
   (Thái Âm hóa Lộc, Thiên Đồng hóa Quyền), tuổi Kỷ Mệnh Sửu, Mùi (Vũ Khúc hóa Lộc, Tham Lang hóa Quyền), tuổi Tân Mệnh
   Dần (Cự Môn hóa Lộc, Thái Dương hóa Quyền). Loại vì có sao hãm: tuổi Giáp Mệnh Mão Dậu (Liêm Trinh, Phá Quân), tuổi
   Đinh Mệnh Ngọ, tuổi Tân Mệnh Thân (Thái Dương hãm). Tuổi Ất Mệnh Thìn Tuất (Thiên Cơ bình, Thiên Lương miếu) ở giữa:
-  không hãm nhưng chưa miếu vượng, rule không nhận; bảng sao quyển 3 lại cho Thiên Cơ vượng ở Thìn. gap_cat, gap_sat
+  không hãm nhưng chưa miếu vượng, rule không nhận; quyển 2 cũng xếp Thiên Cơ ở Thìn Tuất bậc giữa, quyển 3 lại cho vượng
+  ở Thìn. Các lá này luôn khớp thien_am_trieu_cuong. Nếu đọc "hai sao" là chính Hóa Quyền, Hóa Lộc thì Hóa Quyền ở Tý hãm theo
+  bảng engine, tuổi Đinh Mệnh Tý sẽ bị loại; không theo cách này vì bảng đó lấy từ nguồn Việt, không phải Hán văn. gap_cat, gap_sat
   theo quyển 3 mục Khoa Quyền Lộc: hợp cát thì uy quyền, bị sát thì danh hão; ngưỡng là diễn giải. Chồng cách: tuổi Kỷ
   luôn kèm tham_vu_dong_hanh, nhat_nguyet_hiep_tai, nhat_nguyet_hiep_menh, sat_pha_tham (40%), tuổi Đinh luôn kèm
   thuy_trung_que_ngac, co_nguyet_dong_luong (33%), tuổi Tân luôn kèm cu_nhat (27%); song_loc 33%. Khớp 0,31% lá quét.
@@ -16,6 +18,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '禄权命逢合吉威权压众相王朝', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '权禄重逢财官双美', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '权禄重逢杀凑虚誉之隆', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '辰戌宫利益与天梁同度', loc: '一 命宫'}
 - {work: quanshu_vi, loc: tr.49}
 - {work: inference, note: 'miếu vượng xét theo hai chính tinh mang Hóa, cả hai phải M hoặc V theo bảng đắc tính engine'}
 - {work: inference, note: 'gap_cat: "hợp cát" đọc là ≥ 3 trong Tả Hữu, Xương Khúc, Khôi Việt ở tam phương tứ chính; gap_sat: ngưỡng chung hai sát ở Mệnh hoặc ba ở tam phương'}
@@ -47,8 +50,8 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.quyen_loc_sinh_phung.gap_sat
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass. Giữ điều kiện cả hai sao M/V; tuổi Ất Mệnh Thìn Tuất không nhận (Thiên Cơ bậc giữa theo engine và quyển 2). Khớp 0,31%."}
 tests:
 - expect: true
   real_chart: {dob: '1947-03-04', hour: 3, gender: male}

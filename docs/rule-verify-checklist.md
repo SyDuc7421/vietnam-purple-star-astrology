@@ -274,3 +274,11 @@ Tám lượt `tuvi-expert`. Mỗi rule thêm `sources` loại `quanshu_zh` (trí
 **Chữ trong definition/KB cần sửa, không đổi điều kiện:** nhat_nguyet_phu_mau (Hán nói thẳng cho Thái Dương), nhat_nguyet_tang_huy ("chưa đối chiếu bản gốc"), tu_phu_dong_cung (câu Tỵ Hợi có trong Hán: 紫府同临巳亥), van_que_van_hoa (tên cách có trong Hán), loc_ma_giao_tri (Hỏa "không xếp xấu"), loc_ton_dien_trach KB (田园多旺自置: tự gây dựng trước, cát tinh mới thừa hưởng).
 
 Đắc tính và Tứ Hóa so với Hán văn: E7–E14 trong `docs/open-questions.md`, báo cáo `docs/research/2026-12-18-bang-tinh-han-van.md`. that_sat_quan_loc và nhat_sinh_co_ban phụ thuộc E9, E10.
+
+### Đợt 25 — 7 rule mới có nguồn Hán văn (2026-12-19)
+Chọn từ `docs/research/2026-12-18-cach-cuc-con-thieu.md`, một lượt viết, một lượt review độc lập (cả 7 đạt sau sửa, `agent_reviewed`). Quét 23.916 lá.
+- minh_loc_am_loc 1,38%; nhat_nguyet_hiep_tai_bach 2,75%; nhat_nguyet_dong_lam 1,94%; vu_khuc_thu_vien 0,71%; duong_luong_xuong_loc 2,10%; quyen_loc_sinh_phung 0,31%; khoa_quyen_doi_cung 0,89%.
+- Review sửa: nhat_nguyet_dong_lam bỏ `thieu_cat` (báo ít người giúp trên lá có cát tinh ở Mệnh), thay bằng `thieu_khoa_quyen_loc`, thêm `gap_cat`, `gap_sat`, `tuoi_hop_cach`; nhat_nguyet_hiep_tai_bach và vu_khuc_thu_vien thêm `gap_sat`; duong_luong_xuong_loc `nhat_xuong_quan_loc` đòi Thái Dương không hãm.
+- Chưa thêm: Tử Phủ Triều Viên (luôn trùng tu_phu_vu_tuong), Đồng Lương Dần Thân (chờ mục 2 ở trên), Tài Ấn Giáp Lộc và Tài Ấm Giáp Ấn (phải đọc lại chữ), 8 cách 定杂局 (luận hạn, cần primitive mới).
+- Cần người quyết: (17) vu_khuc_thu_vien — quyển 1 vừa cho Vũ Khúc ở Mão là quý cách, vừa cho Vũ hội sát, hao, tù ở cung Chấn là xấu; **giữ là cách tốt**, KB không hứa quý hiển. (18) quyen_loc_sinh_phung — 二星 **đọc là chính tinh mang Hóa**; nếu là chính hai Hóa thì tuổi Đinh Mệnh Tý bị loại.
+- Đề xuất: Hóa Lộc ở cung mộ (化禄…休向墓中藏) xét chung cho mọi rule có Hóa Lộc.

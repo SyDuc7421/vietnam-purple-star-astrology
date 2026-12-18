@@ -7,7 +7,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × các nhóm đắc tính sao đó thực có trên lá số (kiểm bởi `test_du_star_palace_star_general_palace`) = 432 |
 | `star_general/<sao>.md` | `star.<sao>` | 97 |
 | `palace/<cung>.md` | `palace.<cung>` | 12 |
-| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 88 + 291 |
+| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 88 + 296 |
 | `transformations/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `periods/decade.<cung>.md`, `periods/minor_limit.<cung>.md`, `periods/guide.md` | `decade.<cung>`, `minor_limit.<cung>`, `period.guide` | 12 + 12 + 1 |
 | `periods/period_star.<sao>.md` | `period_star.<sao>`: sao vào đại, tiểu hạn theo các bài "nhập hạn ca" (tr.96–106); vào context `current_decade`, `yearly` | 28 |

@@ -6,20 +6,21 @@ definition: >-
   Dương, Lương, Lộc Tồn thì tài quan rõ ràng. Tên bốn chữ là cách gọi của giới thực hành. Đòi Mệnh có Dương hoặc Lương là
   diễn giải: câu quyển 3 nằm ở mục Thiên Lương, câu nôm tr.37 tả Thiên Lương thủ Mệnh có Nhật chiếu; bỏ vế này thì khớp
   khoảng 4,6%. "Lộc" nhận cả hai sao: quyển 2 nêu Lộc Tồn, quyển 3 chỉ ghi Lộc. nhat_xuong_quan_loc: Thái Dương cùng
-  Văn Xương ở Quan Lộc (quyển 3 mục Thái Dương, tr.159). nhat_ham: Thái Dương có sáng mới tốt, sách không nói riêng
-  cho cách này. Chồng cách: thien_phu_tat_ach 58%, am_duong_phan_boi 30% (trái chiều, cùng dữ kiện với nhat_ham),
+  Văn Xương ở Quan Lộc (quyển 3 mục Thái Dương), Thái Dương phải không hãm theo tr.159; theo cách an sao chỉ còn Mệnh
+  Sửu, Thái Dương ở Tỵ (1% lá khớp). nhat_ham: quyển 2 cho Thái Dương hãm thì dù có Quyền Lộc, quan lộc cũng không hiển, trước siêng
+  sau lười; sách không nói riêng cho cách này. Chồng cách: thien_phu_tat_ach 58%, am_duong_phan_boi 30% (trái chiều, cùng dữ kiện với nhat_ham),
   nhat_nguyet_tinh_minh 29%, song_loc 18%, nhat_nguyet_dong_lam 14%. Khớp 2,10% lá quét.
 sources:
 - {work: quanshu_zh, quote_zh: '天梁太阳昌禄会胪传第一名', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '会阳梁禄存财官昭卓', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '太阳文昌在官禄皇殿朝班', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
-- {work: quanshu_zh, quote_zh: '有輝則吉', loc: '問太陽所主若何？'}
+- {work: quanshu_zh, quote_zh: '陷地虽化权禄也凶，官禄亦不显，先勤终懒', loc: '一 命宫'}
 - {work: quanshu_vi, loc: tr.37}
 - {work: quanshu_vi, loc: tr.159}
 - {work: convention, note: 'tên Dương Lương Xương Lộc theo giới thực hành; trong Hán văn chỉ có câu nêu bốn sao'}
 - {work: inference, note: '"hội" đọc là tam phương tứ chính; đòi Mệnh có Thái Dương hoặc Thiên Lương để thu hẹp'}
 - {work: inference, note: '"Lộc" nhận Lộc Tồn hoặc Hóa Lộc'}
-- {work: inference, note: 'nhat_ham: áp ý Thái Dương có sáng thì tốt cho cách này'}
+- {work: inference, note: 'nhat_ham: áp lời chung về Thái Dương hãm cho cách này'}
 scope: menh
 when:
   all:
@@ -27,14 +28,14 @@ when:
   - trine_has_all: [thai_duong, thien_luong, van_xuong]
   - trine_has_any: [loc_ton, hoa_loc]
 modifiers:
-- if: {in_palace: {palace: quan_loc, when: {palace_has_all: [thai_duong, van_xuong]}}}
+- if: {in_palace: {palace: quan_loc, when: {all: [{brightness_in: {star: thai_duong, levels: [M, V, D, B]}}, {palace_has: van_xuong}]}}}
   effect: raise
   note_key: pattern.duong_luong_xuong_loc.nhat_xuong_quan_loc
 - if: {brightness_in: {star: thai_duong, levels: [H], where: trine}}
   effect: lower
   note_key: pattern.duong_luong_xuong_loc.nhat_ham
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. nhat_xuong_quan_loc đòi Thái Dương không hãm (tr.159); nguồn nhat_ham cũ nói về cung Phụ Mẫu, đã thay. Khớp 2,10%; nhat_ham 37%."}
 tests:
 - expect: true
   real_chart: {dob: '1945-02-25', hour: 11, gender: female}
@@ -82,6 +83,18 @@ tests:
   triet: [than, dau]
   effects: [lower]
   note: 'có ghi chú: nhat_ham'
+- expect: true
+  real_chart: {dob: '1947-07-14', hour: 11, gender: male}
+  menh: mui
+  than: ti
+  stars:
+    mao: ['hoa_loc:M@thai_am']
+    mui: ['thien_luong:V']
+    hoi: ['thai_duong:H', 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  effects: [lower]
+  note: 'biên: Thái Dương hãm cùng Văn Xương ở Quan Lộc, không tính nhat_xuong_quan_loc'
 - expect: false
   real_chart: {dob: '1944-02-06', hour: 0, gender: female}
   menh: dan

@@ -1,6 +1,6 @@
 ---
 key: pattern.nhat_nguyet_hiep_tai_bach
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,7 +17,7 @@ sources:
 - Gia đạo: hai sao giáp nằm ở Tử Tức và Tật Ách, nên con cái và sức khỏe là hai khoản chi gắn chặt với túi tiền.
 - Sức khỏe: giữ sức đều đặn cũng là giữ thu nhập; nên có khoản riêng cho khám định kỳ.
 
-**Khi nào mạnh, yếu:** Mạnh khi hai sao giáp đều sáng, hoặc Tài Bạch có thêm cát tinh. Giảm khi hai sao giáp đều hãm. Hai sao luôn cùng sáng hoặc cùng hãm, nên lá nào có cách này cũng hiện một trong hai ghi chú.
+**Khi nào mạnh, yếu:** Mạnh khi hai sao giáp đều sáng, hoặc Tài Bạch có thêm cát tinh. Giảm khi hai sao giáp đều hãm, hoặc nhiều sát tinh vây Tài Bạch. Hai sao luôn cùng sáng hoặc cùng hãm, nên lá nào có cách này cũng hiện một trong hai ghi chú.
 
 **Đọc cùng các cách khác:** Khác với Nhật Nguyệt Hiệp Tài và Nhật Nguyệt Hiệp Mệnh, hai cách đó xét hai sao giáp cung Mệnh. Có Tài Cư Tài Vị thì cùng nói về sao trong Tài Bạch, cách này thêm phần hỗ trợ hai bên.
 

@@ -1,6 +1,6 @@
 ---
 key: pattern.khoa_quyen_doi_cung
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -19,6 +19,6 @@ sources:
 
 **Khi nào mạnh, yếu:** Mạnh hơn khi có thêm Hóa Lộc hội về. Giảm khi Hóa Khoa đi cùng sát tinh, hoặc bị Tuần, Triệt.
 
-**Đọc cùng các cách khác:** Có Khoa Minh Lộc Ám thì phần Hóa Khoa ở Mệnh là cùng một dữ kiện. Có Lộc Mã Giao Trì thì việc đi xa, đổi nơi làm càng có lợi.
+**Đọc cùng các cách khác:** Có Khoa Minh Lộc Ám thì phần Hóa Khoa ở Mệnh là cùng một dữ kiện. Có Lộc Mã Giao Trì thì việc đi xa, đổi nơi làm càng có lợi. Có Nhất Sinh Cô Bần (Phá Quân hãm ở Mệnh) thì nền ban đầu vất vả, hay phải làm lại; cách này cho thấy đường đi lên từ đó là học vấn và tay nghề được công nhận.
 
 **Cần lưu ý:** Nên chọn nơi có thang bậc đánh giá rõ ràng để năng lực được nhìn thấy, và giữ việc học đều sau khi đã có chức.

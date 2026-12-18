@@ -92,7 +92,7 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   nhat_nguyet_sang: "sao miếu vượng", nhat_nguyet_ham: "sao hãm", du_doi: "đủ Tả Hữu",
   ti_hoi: "ở Tỵ, Hợi", liem_trinh_ham: "Liêm Trinh hãm", gap_tham_liem: "gặp Tham Lang/Liêm Trinh", loc_gap_tuan_triet: "Lộc gặp Tuần/Triệt",
   don_thu: "Tử Vi đơn thủ", dong_pha_quan: "Phá Quân đồng cung",
-  giap_sang: "hai sao giáp đều sáng", chieu_menh: "Nhật Nguyệt chiếu Mệnh", thieu_cat: "ba phương thiếu cát tinh",
+  giap_sang: "hai sao giáp đều sáng", chieu_menh: "Nhật Nguyệt chiếu Mệnh", thieu_khoa_quyen_loc: "thiếu Khoa Quyền Lộc",
   gap_quyen_loc_khoi_viet: "gặp Quyền/Lộc, Khôi/Việt", nhat_xuong_quan_loc: "Nhật, Xương ở Quan Lộc",
 };
 

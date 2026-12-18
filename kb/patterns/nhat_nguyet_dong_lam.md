@@ -1,10 +1,10 @@
 ---
 key: pattern.nhat_nguyet_dong_lam
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Hán văn Tử Vi Đẩu Số Toàn Thư, quyển 1 (Cốt tủy phú, quyết Mệnh Sửu) và quyển 3 (mục Thái Dương Thái Âm củng chiếu); Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.66, tr.76, tr.145 (dè dặt với thế đồng cung Sửu Mùi); phần ứng dụng theo thông lệ và diễn giải'
+- 'tham khảo: Hán văn Tử Vi Đẩu Số Toàn Thư, quyển 1 (Cốt tủy phú, quyết Mệnh Sửu), quyển 2 (quyết Thái Dương, Thái Âm) và quyển 3 (mục Thái Dương); Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.66, tr.76, tr.145 (dè dặt với thế đồng cung Sửu Mùi); phần ứng dụng theo thông lệ và diễn giải'
 ---
 **Tính chất:** Thái Dương và Thái Âm đứng chung một cung: ngày và đêm, cương và nhu gặp nhau. Có hai dạng. Dạng chiếu là Mệnh ở Sửu không có chính tinh, hai sao từ Mùi chiếu sang, được sách khen là có chức vị. Dạng thủ là hai sao ngồi ngay Mệnh ở Sửu hoặc Mùi, sách cho là bình thường hơn và cần sao tốt đi kèm.
 
@@ -16,7 +16,7 @@ sources:
 - Gia đạo: ảnh hưởng của cả cha lẫn mẹ đều đậm, đôi khi kéo về hai hướng khác nhau.
 - Sức khỏe: nên để ý giấc ngủ và mắt, vì nhịp sinh hoạt dễ lệch.
 
-**Khi nào mạnh, yếu:** Dạng chiếu mạnh hơn dạng thủ. Dạng thủ đỡ hơn khi giờ sinh hợp với cung, và kém đi khi ba phương không có cát tinh.
+**Khi nào mạnh, yếu:** Dạng chiếu mạnh hơn dạng thủ. Dạng thủ khá lên khi nhiều cát tinh hội về kèm Khoa, Quyền hoặc Lộc, kém đi khi thiếu cả ba Hóa này hoặc gặp nhiều sát tinh. Cả hai dạng đều thuận hơn khi giờ sinh hợp với cung hai sao đứng; Mệnh Sửu thêm thuận với tuổi Bính, Mậu.
 
 **Đọc cùng các cách khác:** Dạng chiếu luôn có Mệnh Vô Chính Diệu: cách đó nói về chỗ trống ở Mệnh, cách này nói về nguồn sáng lấp vào. Có Dương Lương Xương Lộc thì thêm thế mạnh học hành.
 

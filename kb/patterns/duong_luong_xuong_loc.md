@@ -1,6 +1,6 @@
 ---
 key: pattern.duong_luong_xuong_loc
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,7 +17,7 @@ sources:
 - Gia đạo: thường được người lớn trong nhà ủng hộ chuyện học, hoặc trở thành chỗ hỏi ý kiến của em cháu.
 - Sức khỏe: nên để ý mắt và giấc ngủ khi học, làm việc khuya.
 
-**Khi nào mạnh, yếu:** Mạnh hơn khi Thái Dương và Văn Xương cùng ở Quan Lộc. Giảm khi Thái Dương hãm.
+**Khi nào mạnh, yếu:** Mạnh hơn khi Thái Dương sáng và Văn Xương cùng ở Quan Lộc. Giảm khi Thái Dương hãm.
 
 **Đọc cùng các cách khác:** Có Nhật Nguyệt Tịnh Minh thì phần danh tiếng càng rõ. Có Âm Dương Phản Bối thì đó chính là mặt Thái Dương hãm đã nói ở ghi chú: học được, giỏi được, nhưng được công nhận muộn.
 

@@ -5,16 +5,20 @@ definition: >-
   quyển 1 (Cốt tủy phú): Khoa Quyền đối củng thì vượt cửa thi cử; quyển 3: Khoa ở Mệnh, Quyền chầu thì đỗ cao (tr.49).
   Đọc "đối" là xung chiếu là theo chữ; bản dịch tr.154 thêm chữ Lộc và giảng rộng hơn (Khoa ở Mệnh, các Hóa kia ở tam
   phương). hoa_loc_hoi: quyển 3 ghi thêm Quyền, Lộc thì trọn vẹn hơn, chỉ xét Hóa Lộc ở tam phương tứ chính. gap_sat:
-  Hóa Khoa đồng cung Kình Đà, Không Kiếp (quyển 3, tr.49), cùng danh sách với khoa_minh_loc_am. gap_tuan_triet: cung chứa
+  Hóa Khoa đồng cung Kình Đà, Không Kiếp (quyển 3, tr.49), cùng danh sách với khoa_minh_loc_am. Sách có chỗ nói nhẹ hơn:
+  quyển 2 cho Hóa Khoa gặp ác tinh vẫn là người văn chương, nên KB chỉ nói trắc trở, không phủ nhận năng lực. Vế Hóa Khoa ở
+  Thái Dương Tuất, Thái Âm Mão hãm của câu đó không bao giờ gặp trong cách này. gap_tuan_triet: cung chứa
   Hóa Khoa bị Tuần hoặc Triệt (quyển 2 mục Mệnh cung). Không bao giờ khớp tam_hoa_lien_chau (rule đó đòi mỗi Hóa một cung
   trong Mệnh, Tài, Quan hoặc Huynh, Mệnh, Phụ). Chồng cách: tuan_triet_an_menh 36%, loc_ma_giao_tri 32%, sat_pha_tham
-  25%, tai_am_thien_di 23%. Khớp 0,89% lá quét (Khoa ở Mệnh 48%, Quyền ở Mệnh 52%).
+  25%, tai_am_thien_di 23%;
+  trái chiều nhat_sinh_co_ban 18% (Phá Quân hãm thủ Mệnh), KB giải thích cách đọc chung. Khớp 0,89% lá quét (Khoa ở Mệnh 48%, Quyền ở Mệnh 52%).
 sources:
 - {work: quanshu_zh, quote_zh: '科权对拱跃三汲于禹门', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '科命权朝登庸甲第', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '或权或禄全更佳', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '科名陷于凶神苗而不秀', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '或又加羊陀劫空', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '如遇恶星，亦为文章秀士', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '但嫌截路空亡、旬空、亦畏忌天空', loc: '一 命宫'}
 - {work: quanshu_vi, loc: tr.49}
 - {work: quanshu_vi, loc: tr.154}
@@ -35,8 +39,8 @@ modifiers:
 - if: {void_on: hoa_khoa}
   effect: lower
   note_key: pattern.khoa_quyen_doi_cung.gap_tuan_triet
-status: draft
-review: {by: null, at: null, notes: null}
+status: agent_reviewed
+review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. Bổ sung nguồn quyển 2 nói nhẹ hơn về Hóa Khoa gặp ác tinh, giải thích chồng cách nhat_sinh_co_ban. Khớp 0,89%."}
 tests:
 - expect: true
   real_chart: {dob: '1946-10-01', hour: 11, gender: male}
