@@ -61,6 +61,7 @@ Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo
 
 - `text` chỉ chép nguyên văn câu Hán Việt (cổ văn), sửa lỗi dấu do chuyển mã. Sửa phụ âm hoặc thứ tự chữ chỉ khi chữ đúng có ở chỗ khác trong sách (vd "trạch trung ẩn ngọc" → "thạch trung ẩn ngọc" theo tr. 123, "triết quế" → "chiết quế" theo tr. 159). Không chép lời dịch, bình chú của bản Vũ Tài Lục.
 - `gloss` tự biên soạn: dùng làm gợi ý nghĩa cho model và làm lời giải khi fallback.
+- Mỗi câu có đúng một trong hai trường riêng (không trả qua API, `kb.PRIVATE`): `zh` là dòng Hán gốc chép đúng ký tự trong `docs/classics/quanshu/` (test kiểm bằng `classics.find`), hoặc `zh_missing` ghi lý do không tìm thấy (vd câu ở 卷四, Wikisource chưa có).
 - Không đưa câu nặng lời (chết chóc, tù tội, dâm…), câu mà bản chuyển mã lỗi không đọc chắc được, và câu chỉ đúng theo can năm sinh hay giới tính (DSL chưa có điều kiện này). Bài quyết bốn câu thì giữ nguyên, gloss ghi rõ tuổi mà sách cho là hợp.
 
 ## Trạng thái hiện tại

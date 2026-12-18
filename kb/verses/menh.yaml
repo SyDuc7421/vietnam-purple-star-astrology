@@ -7,6 +7,7 @@
 - id: tu_phu_y_phu_bat
   text: Tử Vi Thiên Phủ toàn y Phụ Bật chi công
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫微天府全依辅弼之功
   scope: menh
   when:
     all:
@@ -21,6 +22,7 @@
 - id: tu_vi_phu_bat_dong_cung
   text: Tử Vi Phụ Bật đồng cung, nhất hô bách nặc
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫微辅弼同宫一呼百诺居上品
   scope: menh
   when:
     palace_has_all: [tu_vi, ta_phu, huu_bat]
@@ -33,6 +35,7 @@
 - id: tu_phu_giap_menh
   text: Tử Phủ hiệp mệnh vi quý cách
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫府夹命为贵格
   scope: menh
   when:
     flank: [tu_vi, thien_phu]
@@ -45,6 +48,7 @@
 - id: tu_vi_xuong_khuc
   text: Tử Vi Xương Khúc, phú quý khả kỳ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫微昌曲富贵可期
   scope: menh
   when:
     all:
@@ -59,6 +63,7 @@
 - id: tu_sat_hoa_quyen
   text: Tử Vi Thất Sát Hóa Quyền, phản tác trinh tường
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫微七杀化权反作桢梓
   scope: menh
   when:
     all:
@@ -73,6 +78,7 @@
 - id: tu_sat_khong_vong
   text: Tử Vi Thất Sát gia Không Vong, hư danh thụ ấm
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh_missing: không có trong 卷一–三, có thể ở 卷四 hoặc bản khác; câu gần nhất là 辅弼星缠帝座中…空亡恶曜三方见，指是虚名受荫封 (卷二, 官禄 定公卿) nói Tử Vi gặp Phụ Bật, không nói Thất Sát
   scope: menh
   when:
     all:
@@ -87,6 +93,7 @@
 - id: tu_pha_tu_mo_cat
   text: Tử Phá lâm mệnh ư Thìn Tuất Sửu Mùi, tái gia cát diệu, phú quý kham kỳ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
+  zh: 紫破命临于辰戍丑未再加吉曜富贵堪期
   scope: menh
   when:
     all:
@@ -103,6 +110,7 @@
 - id: co_luong_gia_cat
   text: Cơ Lương thủ mệnh, gia cát diệu, phú quý từ tường
   source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  zh: 机梁守命，加吉曜，富贵慈祥
   scope: menh
   when:
     all:
@@ -119,6 +127,7 @@
 - id: co_luong_dam_binh
   text: Cơ Lương hội hợp thiện đàm binh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  zh: 机梁会合善谈兵
   scope: menh
   when:
     all:
@@ -133,6 +142,7 @@
 - id: co_nguyet_dong_luong
   text: Cơ Nguyệt Đồng Lương tác lại nhân
   source: Tử Vi Đẩu Số Toàn Thư, tr. 24
+  zh: 机月同梁作吏人
   scope: menh
   when:
     trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]
@@ -145,6 +155,7 @@
 - id: thien_co_mao
   text: Thiên Cơ tọa Mão quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 146
+  zh: 天机坐卯贵
   scope: menh
   when:
     all:
@@ -160,6 +171,7 @@
 - id: kim_xan_quang_huy
   text: Kim xán quang huy
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Phú cách)
+  zh: 金灿光辉
   scope: menh
   when:
     all:
@@ -174,6 +186,7 @@
 - id: nhat_xuat_phu_tang
   text: Nhật xuất phù tang
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  zh: 日出扶桑
   scope: menh
   when:
     all:
@@ -188,6 +201,7 @@
 - id: nhat_lac_mui_than
   text: Nhật lạc Mùi Thân tại mệnh vị, vi nhân tiên cần hậu lãn
   source: Tử Vi Đẩu Số Toàn Thư, tr. 26
+  zh: 日落未申在命位为人先勤后懒
   scope: menh
   when:
     all:
@@ -202,6 +216,7 @@
 - id: nhat_nguyet_giap_menh
   text: Nhật Nguyệt hiệp mệnh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  zh: 日月夹命
   scope: menh
   when:
     flank: [thai_duong, thai_am]
@@ -215,6 +230,7 @@
 - id: vu_khuc_mieu_vien
   text: Vũ Khúc miếu viên, uy danh hách hách
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲庙垣威名赫奕
   scope: menh
   when:
     brightness_in: {star: vu_khuc, levels: [M, V]}
@@ -227,6 +243,7 @@
 - id: vu_tuong_xuong_khuc
   text: Vũ Khúc Tướng ngộ Xương Khúc phùng, thông minh xảo nghệ định vô cùng
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲相遇昌曲逢聪明巧艺定无穷
   scope: menh
   when:
     all:
@@ -241,6 +258,7 @@
 - id: vu_loc_ma
   text: Vũ Khúc Lộc Mã giao trì, phát tài viễn quận
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲禄马交驰发财远郡
   scope: menh
   when:
     all:
@@ -256,6 +274,7 @@
 - id: vu_khoi_viet
   text: Vũ Khúc Khôi Việt cư miếu vượng, tài phú chi quan
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲魁钺居庙旺财赋之官
   scope: menh
   when:
     all:
@@ -270,6 +289,7 @@
 - id: vu_pha_lao_bac
   text: Vũ Khúc Phá Quân, phá tổ phá gia lao bác
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲破军破祖破家劳碌
   scope: menh
   when:
     palace_has_all: [vu_khuc, pha_quan]
@@ -282,6 +302,7 @@
 - id: tham_vu_tien_ban_hau_phu
   text: Tham Vũ tiên bần hậu phú
   source: Tử Vi Đẩu Số Toàn Thư, tr. 33
+  zh: 贪武先贫而后富
   scope: menh
   when:
     palace_has_all: [tham_lang, vu_khuc]
@@ -295,6 +316,7 @@
 - id: liem_tuong_mieu
   text: Trọng Do uy mãnh, Liêm Trinh nhập miếu hội tướng quân
   source: Tử Vi Đẩu Số Toàn Thư, tr. 29
+  zh: 仲由威猛廉贞入庙遇将军
   scope: menh
   when:
     all:
@@ -311,6 +333,7 @@
 - id: phu_tuong_trieu_vien
   text: Phủ Tướng triều viên, thiên chung thực lộc
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 府相朝垣千锺食禄
   scope: menh
   when:
     all:
@@ -329,6 +352,7 @@
 - id: phu_loc_xuong_khuc
   text: Thiên Phủ Lộc Tồn Xương Khúc, cự vạn chi tư
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 天府禄存昌曲巨万之资
   scope: menh
   when:
     all:
@@ -344,6 +368,7 @@
 - id: phu_xuong_khuc_ta_huu
   text: Thiên Phủ Xương Khúc Tả Hữu, cao đệ ân vinh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 天府昌曲左右高第恩荣
   scope: menh
   when:
     all:
@@ -360,6 +385,7 @@
 - id: nguyet_lang_thien_mon
   text: Nguyệt lãng Thiên Môn ư Hợi địa, đăng vân chức chưởng đại quyền
   source: Tử Vi Đẩu Số Toàn Thư, tr. 32
+  zh: 月朗天门于亥地登云职掌大权
   scope: menh
   when:
     all:
@@ -374,6 +400,7 @@
 - id: am_duong_da
   text: Thái Âm Dương Đà, tất chủ nhân ly tài sản
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 太阴羊陀必主人离财散
   scope: menh
   when:
     all:
@@ -389,6 +416,7 @@
 - id: tham_hoa_linh_tu_mo
   text: Tham Lang ngộ Linh Hỏa tứ mộ cung, hào phú gia tư hầu bá quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 33
+  zh: 贪狼遇铃火四墓宫豪富家资侯伯贵
   scope: menh
   when:
     all:
@@ -405,6 +433,7 @@
 - id: cu_nhat_menh_dan
   text: Cự Nhật mệnh cung Dần vị, thực lộc trì danh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨日命宫寅位食禄驰名
   scope: menh
   when:
     all:
@@ -419,6 +448,7 @@
 - id: cu_nhat_than_menh_dan
   text: Cự Nhật Thân, lập mệnh Dần, trì danh thực lộc
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨日申宫立命寅驰名食禄
   scope: menh
   when:
     all:
@@ -435,6 +465,7 @@
 - id: cu_hoi_nhat_ti
   text: Cự tại Hợi, Nhật mệnh Tị, thực lộc trì danh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨在亥宫日在巳食禄驰名
   scope: menh
   when:
     all:
@@ -450,6 +481,7 @@
 - id: cu_ti_nhat_hoi
   text: Cự tại Tị cung, Nhật mệnh Hợi, phản vi bất giai
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨在巳宫日在亥反为不佳
   scope: menh
   when:
     all:
@@ -465,6 +497,7 @@
 - id: thach_trung_an_ngoc
   text: Cự Môn Tí Ngọ, Khoa Quyền Lộc, thạch trung ẩn ngọc phúc hưng long
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨门子午科权禄石中隐玉福兴隆
   scope: menh
   when:
     all:
@@ -480,6 +513,7 @@
 - id: cu_mon_tu_sat
   text: Cự Môn Tứ Sát hãm nhi hung
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
+  zh: 巨门四杀陷而凶
   scope: menh
   when:
     all:
@@ -495,6 +529,7 @@
 - id: tuong_huu_bat
   text: Hữu Bật Thiên Tướng phúc lai lâm
   source: Tử Vi Đẩu Số Toàn Thư, tr. 36
+  zh: 右弼天相福来临
   scope: menh
   when:
     palace_has_all: [thien_tuong, huu_bat]
@@ -508,6 +543,7 @@
 - id: luong_thu_chieu_cat
   text: Thiên Lương thủ chiếu, cát tương phùng, bình sinh phúc thọ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  zh: 天梁守照吉相逢平生福寿
   scope: menh
   when:
     all:
@@ -526,6 +562,7 @@
 - id: luong_cu_ngo
   text: Thiên Lương cư Ngọ vị, quan tư thanh hiển triều đường
   source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  zh: 天梁居午位官资清显朝堂
   scope: menh
   when:
     all:
@@ -540,6 +577,7 @@
 - id: co_nguyet_dong_luong_dan_than
   text: Lương Đồng Cơ Nguyệt Dần Thân vị, nhất sinh lợi nghiệp thông minh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  zh: 梁同机月寅申位一生利业聪明
   scope: menh
   when:
     all:
@@ -554,6 +592,7 @@
 - id: duong_luong_xuong_loc
   text: Thiên Lương Thái Dương Xương Lộc hội, lô truyền đệ nhất danh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 37
+  zh: 天梁太阳昌禄会胪传第一名
   scope: menh
   when:
     all:
@@ -569,6 +608,7 @@
 - id: luong_xuong_mieu_vuong
   text: Thiên Lương Văn Xương cư miếu vượng, vị chí đài cương
   source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  zh: 天梁文昌居庙旺位至台纲
   scope: menh
   when:
     all:
@@ -583,6 +623,7 @@
 - id: luong_ma
   text: Thiên Lương Thiên Mã, vi nhân phiêu đãng phong lưu
   source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  zh: 天梁天马为人飘荡风流
   scope: menh
   when:
     all:
@@ -598,6 +639,7 @@
 - id: that_sat_tu_chinh
   text: Thất Sát Dần Thân Tí Ngọ, nhất sinh tước lộc vinh xương
   source: Tử Vi Đẩu Số Toàn Thư, tr. 39
+  zh: 七杀寅申子午一生爵禄荣昌
   scope: menh
   when:
     all:
@@ -614,6 +656,9 @@
     Thất Sát Tí Ngọ phùng Tả Hữu
     Văn Khúc gia chi cách tối thanh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 146
+  zh: |-
+    七杀子午逢左右
+    文曲加之格最清
   scope: menh
   when:
     all:
@@ -629,6 +674,7 @@
 - id: sat_pha_xuat_ngoai
   text: Thất Sát Phá Quân nghi xuất ngoại
   source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  zh: 七杀破军宜出外
   scope: menh
   when:
     all:
@@ -644,6 +690,7 @@
 - id: pha_quan_ty_ngo_vo_sat
   text: Phá Quân Tí Ngọ cung, vô sát, quan tư thanh hiển chí tam công
   source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  zh: 破军子午宫无杀官资清显至三公
   scope: menh
   when:
     all:
@@ -660,6 +707,7 @@
 - id: pha_quan_hoa_linh
   text: Phá Quân Hỏa Linh, bôn ba lao bác
   source: Tử Vi Đẩu Số Toàn Thư, tr. 40
+  zh: 破军火铃奔波劳碌
   scope: menh
   when:
     all:
@@ -674,6 +722,7 @@
 - id: pha_quan_nhat_dieu
   text: Phá Quân nhất diệu tính nan minh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 41
+  zh: 破军一曜性难明
   scope: menh
   when:
     all:
@@ -690,6 +739,7 @@
 - id: toa_quy_huong_quy
   text: Tọa quý hướng quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  zh: 坐贵向贵
   scope: menh
   when:
     any:
@@ -708,6 +758,7 @@
 - id: kinh_duong_nhap_mieu
   text: Kình Dương nhập miếu
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  zh: 羊刃入庙
   scope: menh
   when:
     all:
@@ -722,6 +773,7 @@
 - id: khoa_quyen_loc_cung
   text: Khoa Quyền Lộc củng
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
+  zh: 科权禄拱
   scope: menh
   when:
     trine_has_all: [hoa_khoa, hoa_quyen, hoa_loc]
@@ -735,6 +787,7 @@
 - id: thien_phu_lam_tuat
   text: Thiên Phủ lâm Tuất hữu tinh phù, yêu kim y tử
   source: Tử Vi Đẩu Số Toàn Thư, tr. 153
+  zh: 天府临戌有星扶腰金衣紫
   scope: menh
   when:
     all:
@@ -750,6 +803,7 @@
 - id: tham_hoa_mieu_vuong
   text: Tham Lang, Hỏa Tinh cư miếu vượng danh chấn chư bang
   source: Tử Vi Đẩu Số Toàn Thư, tr. 154
+  zh: 贪狼火星居庙旺名镇诸邦
   scope: menh
   when:
     all:
@@ -764,6 +818,7 @@
 - id: ma_ngo_khong_vong
   text: Mã ngộ Không Vong chung thân bôn tẩu
   source: Tử Vi Đẩu Số Toàn Thư, tr. 48, tr. 157
+  zh: 馬遇空亡，終身奔走
   scope: menh
   when:
     all:

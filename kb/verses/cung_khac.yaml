@@ -3,6 +3,7 @@
 - id: duong_xuong_quan_loc
   text: Thái Dương Văn Xương tại Quan Lộc, hoàng điện triều ban
   source: Tử Vi Đẩu Số Toàn Thư, tr. 26
+  zh: 太阳文昌在官禄皇殿朝班
   scope: quan_loc
   when:
     all:
@@ -18,6 +19,7 @@
 - id: vu_khuc_thien_di
   text: Vũ Khúc Thiên Di, cự thương cao cổ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲迁移巨商高贾
   scope: thien_di
   when:
     palace_has: vu_khuc
@@ -30,6 +32,7 @@
 - id: vu_tham_tai_bach
   text: Vũ Khúc Tham Lang Tài Trạch vị, hoạnh phát tư tài
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲贪狼财宅位横发资财
   scope: tai_bach
   when:
     palace_has_all: [vu_khuc, tham_lang]
@@ -42,6 +45,7 @@
 - id: vu_tham_dien_trach
   text: Vũ Khúc Tham Lang Tài Trạch vị, hoạnh phát tư tài
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
+  zh: 武曲贪狼财宅位横发资财
   scope: dien_trach
   when:
     palace_has_all: [vu_khuc, tham_lang]
@@ -54,6 +58,7 @@
 - id: phu_vu_tai_bach_quyen_loc
   text: Thiên Phủ Vũ Khúc cư Tài Trạch, cánh kiêm Quyền Lộc phú xa ông
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 天府武曲居财宅更兼权禄富奢翁
   scope: tai_bach
   when:
     all:
@@ -68,6 +73,7 @@
 - id: am_khuc_the_cung
   text: Thái Âm đồng Văn Khúc ư Thê cung, thiềm cung chiết quế
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
+  zh: 太阴同文曲于妻宫蟾宫折桂
   scope: phu_the
   when:
     all:
@@ -83,6 +89,7 @@
 - id: luong_thien_di_cat
   text: Thiên Lương gia cát tọa Thiên Di, cự thương cao cổ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 38
+  zh: 天梁加吉坐迁移臣商高贾
   scope: thien_di
   when:
     all:

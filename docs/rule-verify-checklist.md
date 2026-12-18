@@ -218,3 +218,16 @@ Bốn lượt `tuvi-expert` đọc lại sách và quét lá riêng: 1 pass (tha
 - Cách trái chiều trên cùng lá (Tham Hỏa và Quân Tử Tại Dã; Tài Dữ Tù Cừu và Tử Phủ Vũ Tướng; Tuần Triệt ở Tham Lang): giữ cả hai, KB giải thích cách đọc.
 - Nguồn web: đọc nguyên 8/15 trang; xem docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §4.
 - **Chọn theo khuyến nghị, người dùng có thể đổi:** Tham Hỏa ở Mão, Dậu không giảm; Quân Tử Tại Dã giữ lá có sát đắc địa và thêm raise; khoa_minh `gap_sat` giữ dù tr.48 nói ngược; tu_vi_tu_tuc `don_thu` chỉ ở Tý, Ngọ; Không Kiếp ở Phúc Đức Dần, Thân vẫn giảm theo tr.85.
+
+### Đợt 16 — câu phú đối chiếu Hán văn 全書 (2026-12-18)
+Corpus `docs/classics/quanshu/` (Wikisource 卷一–三). Mỗi câu có `zh` (dòng Hán, test kiểm bằng `classics.find`) hoặc `zh_missing`. Ba lượt `tuvi-expert`, mỗi file một lượt.
+- **69/70 có `zh`**, 1 `zh_missing`: tu_sat_khong_vong (không có trong 卷一–三; câu gần nhất ở 卷二 mục 官禄 nói Tử Vi với Phụ Bật, không có Thất Sát).
+- Nguồn: phần lớn câu Mệnh ở 卷三 mục 论诸星同垣各司所宜分别富贵贫贱夭寿 (đi theo thứ tự tr.22–41); bài quyết ở 卷一 mục 十二宫诸星得地合格诀; câu cung khác ở 卷三.
+- Lỗi gõ của corpus (giữ nguyên trong `zh`, `text` đúng): 戍 thay 戌 (卷一, 卷三), 臣商 thay 巨商 (卷三).
+- **Lệch phiên âm `text` so với Hán (chưa sửa, chờ người quyết có sửa `text` không):** tu_sat_hoa_quyen (桢梓 "trinh tử", text "trinh tường"), vu_khuc_mieu_vien (赫奕 "hách dịch"), vu_pha_lao_bac và pha_quan_hoa_linh (劳碌 "lao lục", text "lao bác"), am_duong_da (财散 "tài tán", text "tài sản"), liem_tuong_mieu (遇 "ngộ", text "hội"), tham_vu_tien_ban_hau_phu (thiếu 而), duong_luong_xuong_loc (胪传 "lư truyền"), tham_hoa_mieu_vuong (镇 "trấn"), cu_hoi_nhat_ti và cu_ti_nhat_hoi (日在 "nhật tại", text "nhật mệnh"), quyet_menh_ty (福兴隆 "phúc hưng long", text "phúc phi khinh"), quyet_menh_mao (đảo "vi đương"), quyet_menh_thin_tuat (宜到终 "nghi đáo chung", text "trực"), quyet_menh_ngo (紫府 "Tử Phủ", 机梁破杀, "sinh nhân phúc", 廪禄 "lẫm lộc"), quyet_menh_hoi (值 "trị thử"). Đọc quen Việt, không coi là lỗi: 夹 "hiệp", 羊刃 = Kình Dương.
+- **Hán nói khác `when`/`gloss` (chưa sửa, đưa vào các đợt rule của Task 7 hoặc chờ người quyết):**
+  - Cần người quyết: liem_tuong_mieu — 将军 có thể là sao Tướng Quân (vòng Bác Sĩ; lời chú xếp theo can năm) chứ không phải Thiên Tướng; 卷三 ghi Liêm Trinh miếu Dần Thân, gloss ghi thêm Tý Ngọ.
+  - Điều kiện bị bỏ: kinh_duong_nhap_mieu (chú 遇吉, cần cát tinh), nhat_nguyet_giap_menh (chú 不坐空亡…本宫有吉星), co_nguyet_dong_luong (chú 命在寅申方论; when khớp rộng hơn, chồng câu _dan_than), vu_khuc_thien_di (吉多方論), am_khuc_the_cung (文昌同亦然: Văn Xương cũng được).
+  - Phá cách chưa có: luong_thien_di_cat (加刑忌平常), vu_tham_tai_bach, vu_tham_dien_trach (忌空亡), phu_vu_tai_bach_quyen_loc (有左右禄存亦美: thêm cát).
+  - Khác vị trí: tu_pha_tu_mo_cat (Hán 辰戌丑未, when chỉ Sửu Mùi; chỗ khác trong sách chê Thìn Tuất, nên ghi lý do), quyet_menh_ngo (when thiếu Thiên Lương, Thiên Phủ), quyet_menh_thin_tuat (gloss vế Tuất lấy ý bài Tử Vi ở Tuất gán cho Thiên Phủ), tham_hoa_linh_tu_mo (chiếu cũng tính), vu_khuc_mieu_vien (miếu viên = tứ mộ).
+  - Điều kiện can năm, giờ sinh chưa mô hình (giữ trong gloss): nguyet_lang_thien_mon, luong_cu_ngo, pha_quan_ty_ngo_vo_sat, thach_trung_an_ngoc.

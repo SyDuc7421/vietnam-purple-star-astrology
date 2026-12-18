@@ -4,7 +4,7 @@
 
 Mỗi quyển ghi ra juan<N>.txt. Dòng đầu: `# 紫微斗數全書/卷N revid=<id> fetched=<YYYY-MM-DD> source=zh.wikisource.org`.
 Tiêu đề mục wiki (==…==) thành dòng `## …`; bỏ template, link, thẻ, chữ đậm. Không sửa chữ:
-卷二 trên Wikisource là giản thể, giữ nguyên. Wikisource chưa có 卷四.
+Wikisource trộn phồn thể và giản thể (卷二, 卷三, nửa sau 卷一), giữ nguyên. Wikisource chưa có 卷四.
 """
 
 import argparse

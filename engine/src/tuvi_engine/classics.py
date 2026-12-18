@@ -2,7 +2,7 @@
 
 Văn bản ở <repo>/docs/classics/quanshu/juan<N>.txt (tải bằng tools/fetch_classics.py),
 đổi bằng biến môi trường TUVI_CLASSICS_DIR. So khớp sau khi chuẩn hóa: bỏ dấu câu, ký hiệu,
-khoảng trắng; không đổi giản thể sang phồn thể (卷二 là giản thể), trích dẫn phải chép đúng ký tự.
+khoảng trắng; không đổi giản thể sang phồn thể (corpus trộn hai dạng), trích dẫn phải chép đúng ký tự.
 """
 
 import os

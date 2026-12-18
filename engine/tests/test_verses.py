@@ -49,3 +49,35 @@ def test_context_verses_only_overview_and_palace():
     assert set(build_context(chart, "overview")["verses"][0]) == {"id", "text", "source", "gloss"}
     assert build_context(chart, "current_decade")["verses"] == []
     assert build_context(chart, "yearly")["verses"] == []
+
+
+# --- Đối chiếu Hán văn 全書 (docs/classics) ---
+from tuvi_engine.classics import find  # noqa: E402
+from tuvi_engine.kb import PRIVATE  # noqa: E402
+from tuvi_engine.verses import match_verses  # noqa: E402
+
+
+@pytest.mark.parametrize("verse", VERSES, ids=[v["id"] for v in VERSES])
+def test_verse_traces_to_chinese_text(verse):
+    assert ("zh" in verse) != ("zh_missing" in verse), "cần đúng một trong zh / zh_missing"
+    if "zh" in verse:
+        assert find(verse["zh"]), f"không thấy trong corpus: {verse['zh']}"
+    else:
+        assert verse["zh_missing"].strip()
+
+
+def test_variant_characters_are_not_merged():
+    # 卷一 phồn thể, 卷二 giản thể: trích dẫn phải chép đúng ký tự của corpus
+    assert find("問紫微所主若何")
+    assert find("问紫微所主若何") == []
+
+
+def test_chinese_fields_private():
+    assert {"zh", "zh_missing"} <= PRIVATE
+    verse = next(v for v in VERSES if "zh" in v)
+    case = next(t for t in verse["tests"] if t["expect"])
+    at = BRANCHES.index(case["at"])
+    menh = BRANCHES[(at - PALACE_NAMES.index(verse["scope"])) % 12]
+    chart = synth(menh, case.get("stars", {}), tuan=case.get("tuan", ()), triet=case.get("triet", ()))
+    shown = next(v for v in match_verses(chart, verse["scope"]) if v["id"] == verse["id"])
+    assert "zh" not in shown and "zh_missing" not in shown

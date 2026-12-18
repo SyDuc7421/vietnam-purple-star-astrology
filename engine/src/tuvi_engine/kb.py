@@ -65,8 +65,8 @@ def load_kb() -> tuple[dict[str, dict], str]:
 
 
 # Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách");
-# when, tests của combo chỉ engine dùng
-PRIVATE = {"book_notes", "when", "tests"}
+# when, tests của combo chỉ engine dùng; zh, zh_missing: đối chiếu Hán văn của câu phú
+PRIVATE = {"book_notes", "when", "tests", "zh", "zh_missing"}
 
 
 def public(entry: dict) -> dict:
