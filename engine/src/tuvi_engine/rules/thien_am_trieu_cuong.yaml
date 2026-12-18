@@ -16,7 +16,17 @@ sources:
 - {work: quanshu_vi, loc: tr.113}
 - {work: quanshu_vi, loc: tr.146}
 - {work: quanshu_vi, loc: tr.160}
-- {work: convention, note: 'Theo số đông câu khen và thông lệ: giữ là cách tốt, KB nêu cả hai'}
+- {work: quanshu_zh, quote_zh: '善蔭朝綱，仁慈之長', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '辰戍机梁非小补', loc: 十二宫诸星得地富贵论}
+- {work: quanshu_zh, quote_zh: '辰戌宫入庙，与天机同度', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '机梁守命，加吉曜，富贵慈祥', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '與天梁、左右、昌曲交會，文為清顯', loc: 問天機所主如何？}
+- {work: quanshu_zh, quote_zh: '左右昌曲嘉会，则出将入相', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '天机加恶杀同宫', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '女人得此为孤独', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '机梁同照命身，又逢劫空，偏宜僧道', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: convention, note: 'giữ là cách tốt dù có trang chê (tr.70, 113, 146; Hán văn bài Thiên Lương nhập nam mệnh có vế nữ mệnh cô độc): theo số đông câu khen và thông lệ, KB nêu cả hai'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát đồng cung hoặc ba ở tam phương theo quy ước chung; gap_xuong_khuc chỉ xét Xương Khúc, Hán kể cả Tả Hữu'}
 scope: menh
 when: {palace_has_all: [thien_co, thien_luong]}
 modifiers:

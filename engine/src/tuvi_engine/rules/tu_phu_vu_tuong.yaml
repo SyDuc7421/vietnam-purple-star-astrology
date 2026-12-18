@@ -15,6 +15,13 @@ sources:
 - {work: quanshu_vi, loc: tr.31}
 - {work: quanshu_vi, loc: tr.150}
 - {work: quanshu_vi, loc: tr.142}
+- {work: quanshu_zh, quote_zh: '若得府相左右昌曲吉集，無有不貴', loc: 問紫微所主若何？}
+- {work: quanshu_zh, quote_zh: '有相為有用，無相為孤君', loc: 問紫微所主若何？}
+- {work: quanshu_zh, quote_zh: '逢祿存武曲，必有巨萬之富', loc: 問天府所主若何？}
+- {work: quanshu_zh, quote_zh: '縱有四殺沖破亦作中局', loc: 問紫微所主若何？}
+- {work: quanshu_zh, quote_zh: '不喜四殺沖破', loc: 問天府所主若何？}
+- {work: inference, note: 'cách tổng hợp: sách không gọi tên cách bốn sao hội đủ ở tam phương, ghép từ các câu Tử Vi cần Phủ Tướng, Thiên Phủ gặp Vũ Khúc'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát đồng cung hoặc ba ở tam phương theo quy ước chung'}
 scope: menh
 when:
   trine_has_all: [tu_vi, thien_phu, vu_khuc, thien_tuong]

@@ -15,7 +15,7 @@ sources:
 - Tình duyên: cần người tôn trọng mình và cũng có chỗ đứng riêng. Dễ vướng khi ai cũng muốn quyết.
 - Thời vận: lên dần và giữ được lâu, ít hợp kiểu ăn may.
 
-**Khi nào mạnh, yếu:** Mạnh với tuổi Giáp, Đinh, Kỷ, khi có Tả Phù, Hữu Bật ở tam phương, hoặc có từ hai sao trong Khoa, Quyền, Lộc hội về. Tuổi Giáp, Kỷ luôn có cả ghi chú tuổi hợp cách lẫn ghi chú Khoa, Quyền, Lộc, đọc là một lợi thế. Yếu khi nhiều sát tinh vây quanh, hoặc Thiên Hình, Hóa Kỵ ngay tại Mệnh.
+**Khi nào mạnh, yếu:** Mạnh với tuổi Giáp, Đinh, Kỷ, khi có Tả Phù, Hữu Bật ở tam phương, hoặc có từ hai sao trong Khoa, Quyền, Lộc hội về. Tuổi Giáp, Kỷ luôn có cả ghi chú tuổi hợp cách lẫn ghi chú Khoa, Quyền, Lộc, đọc là một lợi thế. Yếu khi nhiều sát tinh vây quanh, hoặc Kình Dương, Hóa Kỵ ngay tại Mệnh.
 
 **Đọc cùng các cách khác:** Luôn đi cùng cách Tử Phủ Vũ Tướng, nói về cùng bộ sao; cách này nhấn vào vị trí của Tử Vi. Khi tam phương có đủ cả Tả Phù và Hữu Bật thì hiện thêm Phụ Bật Củng Chủ, không cộng dồn.
 

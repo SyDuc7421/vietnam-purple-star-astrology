@@ -14,6 +14,16 @@ sources:
 - {work: quanshu_vi, loc: tr.45}
 - {work: quanshu_vi, loc: tr.160}
 - {work: quanshu_vi, loc: tr.45–46}
+- {work: quanshu_zh, quote_zh: '坐贵向贵 谓魁钺在命迭相坐拱是也', loc: 定贵局}
+- {work: quanshu_zh, quote_zh: '入命坐贵向贵，或得左右吉聚无不富贵', loc: 问天魁天钺星所主若何？}
+- {work: quanshu_zh, quote_zh: '魁钺命身多折桂  如吉方论，在命身最妙，三方次之', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '若魁临命，钺守身，更迭相守', loc: 问天魁天钺星所主若何？}
+- {work: quanshu_zh, quote_zh: '科会魁钺贵显', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '最喜逢魁钺，必中科第', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '若加恶杀亦为富贵，但不免私情淫佚', loc: 问天魁天钺星所主若何？}
+- {work: quanshu_zh, quote_zh: '魁钺重逢杀凑痼疾尤多', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: inference, note: 'chỉ lấy thế Khôi Việt đối nhau (một sao ngồi Mệnh, một sao ở cung đối diện), bỏ thế chiếu tam hợp vì sách cho tam phương kém hơn và rule sẽ quá rộng'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát đồng cung hoặc ba ở tam phương theo quy ước chung'}
 scope: menh
 when:
   any:

@@ -19,6 +19,14 @@ sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.160}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: 谈星要论}
+- {work: quanshu_zh, quote_zh: '身坐空亡論榮枯', loc: 斗數準繩}
+- {work: quanshu_zh, quote_zh: '星論廟旺最怕空亡', loc: 形性賦}
+- {work: quanshu_zh, quote_zh: '殺落空亡竟無威力', loc: 形性賦}
+- {work: quanshu_zh, quote_zh: '安截路空亡诀', loc: 安身命例}
+- {work: quanshu_zh, quote_zh: '安旬中空亡诀', loc: 安身命例}
+- {work: convention, note: 'triet_giai_sat theo phú Việt: tam phương xung sát may có một Triệt thì chống được; Hán văn chỉ nói sát tinh rơi vào Không Vong thì mất uy lực'}
+- {work: inference, note: 'triet_giai_sat: ngưỡng ba sát tinh ở tam phương theo quy ước chung'}
 scope: menh
 when: {void: any}
 modifiers:

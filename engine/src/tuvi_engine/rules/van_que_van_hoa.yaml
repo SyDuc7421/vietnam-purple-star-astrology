@@ -22,8 +22,17 @@ sources:
 - {work: quanshu_vi, loc: tr.44}
 - {work: quanshu_vi, loc: tr.41}
 - {work: quanshu_vi, loc: tr.156}
-- {work: convention, note: Tên cách theo thông lệ Việt}
-- {work: inference, note: '"Không Vong" đọc là Tuần Triệt, diễn giải như các rule khác)'}
+- {work: quanshu_zh, quote_zh: '文桂文华九重贵显', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '昌曲临于丑未时逢卯酉近天颜', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '贾谊卜商，昌曲未宫命丑宫。在命兼化吉者方论', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '只恐恶杀临，火铃羊陀激', loc: 问流年昌曲若何？}
+- {work: quanshu_zh, quote_zh: '空亡官无益', loc: 问流年昌曲若何？}
+- {work: quanshu_zh, quote_zh: '文曲守垣逢火忌', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '昌曲禄存犹为奇特', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '科星入命岂寻常，锦绣才华展庙廊，更遇曲昌魁钺宿', loc: 一 命宫}
+- {work: convention, note: 'tên Văn Quế Văn Hoa có trong phú Hán, nhưng phú không ghi vị trí; gán cho Xương Khúc đồng cung Mệnh Sửu Mùi là thông lệ Việt'}
+- {work: inference, note: 'Không Vong đọc là Tuần, Triệt như các rule khác'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát đồng cung hoặc ba ở tam phương theo quy ước chung'}
 scope: menh
 when:
   all:

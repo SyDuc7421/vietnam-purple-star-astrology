@@ -3,17 +3,24 @@ name_key: pattern.tu_vi_cu_ngo
 definition: >-
   Tử Vi thủ Mệnh ở Ngọ (còn gọi Cực Hướng Ly Minh theo thông lệ). Sách: Ngọ là đất miếu của Tử Vi (tr.21); không sát
   tinh thì làm tới bậc cao (tr.153 câu 20); tuổi Giáp, Đinh, Kỷ hợp cách (tr.23, 153); Khoa Quyền Lộc chiếu thì rất
-  quý (tr.21); thiếu Tả Hữu, để sát tinh vây thì kém (tr.20, 21). gap_hinh_ky theo tr.23 (đòi không gặp Thiên Hình,
-  Hóa Kỵ), đọc đồng cung là diễn giải vì tam phương quá rộng. Ngưỡng một trong hai Tả/Hữu, từ hai Khoa Quyền Lộc và
-  ngưỡng sát tinh là diễn giải. Ở Ngọ Tử Vi luôn đứng một mình, Vũ Khúc, Thiên Tướng ở Tài Bạch, Liêm Trinh, Thiên Phủ
-  ở Quan Lộc, nên luôn kèm tu_phu_vu_tuong. Khớp 0.9% lá quét.
+  quý (tr.21); thiếu Tả Hữu, để sát tinh vây thì kém (tr.20, 21). gap_sat_ky theo tr.23 và Hán văn quyển ba (đòi không
+  gặp Hình, Kỵ; lời chú Hán ghi Hình là Kình Dương, bản dịch tr.23 hiểu là Thiên Hình, rule theo Hán): Kình Dương hoặc
+  Hóa Kỵ đồng cung Mệnh, đọc đồng cung là diễn giải vì tam phương quá rộng; Đà La không bao giờ ở Ngọ. Ngưỡng một
+  trong hai Tả/Hữu, từ hai Khoa Quyền Lộc và ngưỡng sát tinh là diễn giải. Ở Ngọ Tử Vi luôn đứng một mình, Vũ Khúc,
+  Thiên Tướng ở Tài Bạch, Liêm Trinh, Thiên Phủ ở Quan Lộc, nên luôn kèm tu_phu_vu_tuong. Khớp 0.9% lá quét.
 sources:
 - {work: quanshu_vi, loc: tr.21}
 - {work: quanshu_vi, loc: tr.153}
 - {work: quanshu_vi, loc: tr.23}
 - {work: quanshu_vi, loc: tr.20}
-- {work: convention, note: Tử Vi thủ Mệnh ở Ngọ (còn gọi Cực Hướng Ly Minh theo thông lệ)}
-- {work: inference, note: 'gap_hinh_ky theo tr.23 (đòi không gặp Thiên Hình, Hóa Kỵ), đọc đồng cung là diễn giải vì tam phương quá rộng'}
+- {work: quanshu_zh, quote_zh: '紫微居午无杀凑位至三公', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '紫微 庙丑未午', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '紫微居午无刑忌甲丁己命至公卿', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '加刑忌平常刑乃擎羊也', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '紫微居子午科权禄照最为奇  科权禄三方照是也', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '無輔弼同行則為孤君', loc: 問紫微所主若何？}
+- {work: convention, note: tên Cực Hướng Ly Minh cho Tử Vi thủ Mệnh ở Ngọ theo thông lệ}
+- {work: inference, note: 'gap_sat_ky: Hình, Kỵ đọc là đồng cung Mệnh vì tam phương quá rộng'}
 - {work: inference, note: 'Ngưỡng một trong hai Tả/Hữu, từ hai Khoa Quyền Lộc và ngưỡng sát tinh là diễn giải'}
 scope: menh
 when: {all: [{palace_has: tu_vi}, {branch_in: [ngo]}]}
@@ -33,9 +40,9 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
   effect: lower
   note_key: pattern.tu_vi_cu_ngo.gap_sat
-- if: {palace_has_any: [thien_hinh, hoa_ky]}
+- if: {palace_has_any: [kinh_duong, hoa_ky]}
   effect: lower
-  note_key: pattern.tu_vi_cu_ngo.gap_hinh_ky
+  note_key: pattern.tu_vi_cu_ngo.gap_sat_ky
 status: agent_reviewed
 review:
   by: agent:tuvi-expert
@@ -52,8 +59,8 @@ tests:
     ngo: ['tu_vi:M', 'kinh_duong:H']
     tuat: ['thien_hinh:M']
   year_stem: mau
-  effects: []
-  note: đủ điều kiện, không ghi chú
+  effects: [lower]
+  note: 'có ghi chú: gap_sat_ky (Kình Dương đồng cung, một sát nên chưa tới gap_sat)'
 - expect: true
   real_chart: {dob: '1947-09-25', hour: 3, gender: female}
   menh: ngo
@@ -74,8 +81,8 @@ tests:
     ngo: ['tu_vi:M', 'kinh_duong:H']
     tuat: [huu_bat, 'hoa_ky:D@liem_trinh']
   year_stem: binh
-  effects: [raise]
-  note: 'có ghi chú: gap_ta_huu'
+  effects: [raise, lower]
+  note: 'có ghi chú: gap_ta_huu, gap_sat_ky (Kình Dương đồng cung)'
 - expect: true
   real_chart: {dob: '1944-05-21', hour: 11, gender: female}
   menh: ngo
@@ -107,8 +114,8 @@ tests:
     ty: ['hoa_ky:M@tham_lang']
     ngo: ['tu_vi:M', 'dia_khong:H', thien_hinh]
   year_stem: quy
-  effects: [lower]
-  note: 'có ghi chú: gap_hinh_ky'
+  effects: []
+  note: 'biên: Thiên Hình đồng cung không còn tính (lời chú Hán: Hình là Kình Dương), Địa Không một mình chưa tới gap_sat'
 - expect: true
   real_chart: {dob: '1951-10-29', hour: 4, gender: female}
   menh: ngo
@@ -120,7 +127,7 @@ tests:
     tuat: ['kinh_duong:D']
   year_stem: tan
   effects: [raise, lower]
-  note: 'vừa tăng vừa giảm: gap_ta_huu, gap_hinh_ky'
+  note: 'vừa tăng vừa giảm: gap_ta_huu, gap_sat_ky (Văn Xương hóa Kỵ đồng cung)'
 - expect: false
   real_chart: {dob: '1944-03-17', hour: 3, gender: male}
   menh: ty

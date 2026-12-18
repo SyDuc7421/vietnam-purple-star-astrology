@@ -5,7 +5,14 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.43}
 - {work: quanshu_vi, loc: tr.155}
-- {work: inference, note: 'rule đọc là một cung giáp có từ hai sao trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, tức Xương hoặc Khúc bị sát vây ngay tại chỗ (diễn giải, ngưỡng hai theo quy ước chung)'}
+- {work: quanshu_zh, quote_zh: '昌曲夹命最为奇', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '假若命在丑宫，文昌在寅，文曲在子是也', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '不贵即富，吉多方论此为贵', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '六夹是紫府左右昌曲魁钺科权禄日月是也', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '昌曲夹墀男命贵而且显', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '只恐恶杀临，火铃羊陀激', loc: 问流年昌曲若何？}
+- {work: inference, note: 'nhat_nguyet_thu_menh: phú Hán chỉ ghi Xương Khúc giáp thềm; hiểu thềm là Thái Dương, Thái Âm thủ Mệnh Sửu Mùi theo lời giải bản dịch tr.155'}
+- {work: inference, note: 'van_tinh_gap_sat: một cung giáp có từ hai sao trong Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, tức Xương hoặc Khúc bị sát vây ngay tại chỗ; ngưỡng hai theo quy ước chung'}
 scope: menh
 when:
   flank: [van_xuong, van_khuc]

@@ -9,6 +9,12 @@ sources:
 - {work: quanshu_vi, loc: tr.90}
 - {work: quanshu_vi, loc: tr.155}
 - {work: quanshu_vi, loc: tr.91}
+- {work: quanshu_zh, quote_zh: '天府灾少临灾有救', loc: 六疾厄}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫有疯疾', loc: 六疾厄}
+- {work: quanshu_zh, quote_zh: '廉贞同加劫杀空亡，半途伤残', loc: 六疾厄}
+- {work: quanshu_zh, quote_zh: '先看命宫星曜落陷', loc: 六疾厄}
+- {work: quanshu_zh, quote_zh: '天府乃南斗延壽解厄之星', loc: 問天府所主若何？}
+- {work: convention, note: 'gap_tuan_triet theo phú nôm tr.91 (Tuần Triệt ở Tật Ách thì qua khỏi); Hán văn không có câu tương ứng'}
 scope: tat_ach
 when: {palace_has: thien_phu}
 modifiers:

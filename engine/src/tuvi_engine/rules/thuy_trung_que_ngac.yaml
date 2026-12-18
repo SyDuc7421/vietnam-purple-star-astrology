@@ -11,8 +11,16 @@ sources:
 - {work: quanshu_vi, loc: tr.158}
 - {work: quanshu_vi, loc: tr.31}
 - {work: quanshu_vi, loc: tr.49}
-- {work: convention, note: 'sinh_ban_dem theo tr.31, giờ đêm Dậu đến Dần theo thông lệ'}
-- {work: inference, note: 'Đà La không bao giờ ở Tý, phần Hỏa Linh, Không Kiếp là diễn giải'}
+- {work: quanshu_zh, quote_zh: '太陰居子，號曰水澄桂萼，得清要之職，忠諫之材', loc: 太微賦}
+- {work: quanshu_zh, quote_zh: '子宫得地太阴星', loc: 十二宫诸星得地富贵论}
+- {work: quanshu_zh, quote_zh: '太阴居子丙丁富贵忠良', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '夜生人合局', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '太阴入庙化权星，清秀聪明贵无伦', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '太阴羊陀必主人离财散', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '怕羊陀以同度', loc: 問太陰星所主若何？}
+- {work: quanshu_zh, quote_zh: '太阴在酉戌亥子化忌为福论', loc: 一 命宫}
+- {work: convention, note: 'sinh_ban_dem: giờ đêm tính từ Dậu đến Dần theo thông lệ'}
+- {work: inference, note: 'gap_sat: sách chỉ nêu Kình Đà (Đà La không bao giờ ở Tý); thêm Hỏa Linh, Không Kiếp là diễn giải'}
 scope: menh
 when: {all: [{palace_has: thai_am}, {branch_in: [ty]}]}
 modifiers:
