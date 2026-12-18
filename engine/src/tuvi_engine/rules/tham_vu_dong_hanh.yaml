@@ -1,7 +1,7 @@
 id: tham_vu_dong_hanh
 name_key: pattern.tham_vu_dong_hanh
 definition: >-
-  Tham Lang và Vũ Khúc cùng thủ Mệnh (chỉ gặp nhau ở Sửu, Mùi), sách xếp quý cách, muộn mới phát (tr.139, tr.32–33). Giảm khi Mệnh có từ hai sao trong Kình Dương, Đà La, Địa Không, Địa Kiếp hoặc tam phương có từ ba (tr.27, tr.165). Hỏa Tinh, Linh Tinh không tính là sát tinh gây giảm vì sách cho Tham Lang gặp Hỏa Linh ở tứ mộ là phú quý (tr.33, tr.165). Tăng khi Mệnh có Hỏa Tinh hoặc Linh Tinh mà không có Kình Dương (tr.165: Hỏa Linh Tham Vũ ở tứ mộ có uy quyền, chớ gặp Kình Dương). (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.27, tr.32–33, tr.139, tr.153, tr.165.)
+  Tham Lang và Vũ Khúc cùng thủ Mệnh (chỉ gặp nhau ở Sửu, Mùi), sách xếp quý cách, muộn mới phát (tr.139, tr.32–33). Giảm khi Mệnh có từ hai sao trong Kình Dương, Đà La, Địa Không, Địa Kiếp, Hóa Kỵ hoặc tam phương có từ ba (tr.27, tr.165; Hán văn quyển một, quyển ba nêu cả Hóa Kỵ: Tham Vũ gặp sát, Kỵ thì thành người làm nghề kỹ nghệ). Hỏa Tinh, Linh Tinh không tính là sát tinh gây giảm vì sách cho Tham Lang gặp Hỏa Linh ở tứ mộ là phú quý (tr.33, tr.165). Tăng khi Mệnh có Hỏa Tinh hoặc Linh Tinh mà không có Kình Dương (tr.165: Hỏa Linh Tham Vũ ở tứ mộ có uy quyền, chớ gặp Kình Dương). (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.27, tr.32–33, tr.139, tr.153, tr.165.)
 sources:
 - {work: quanshu_vi, loc: tr.139}
 - {work: quanshu_vi, loc: tr.32–33}
@@ -9,14 +9,25 @@ sources:
 - {work: quanshu_vi, loc: tr.165}
 - {work: quanshu_vi, loc: tr.33}
 - {work: quanshu_vi, loc: tr.153}
+- {work: quanshu_zh, quote_zh: '贪武墓中居三十才发福', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '先贫后富武贪同身命之宫', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '贪武先贫而后富', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '贪武同行威镇边夷', loc: 斗数骨髓赋}
+- {work: quanshu_zh, quote_zh: '武曲贪狼加杀忌技艺之人', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
+- {work: quanshu_zh, quote_zh: '遇有贪狼武曲在命化忌、加杀，必作细巧艺术之人也', loc: 女命骨髓赋}
+- {work: quanshu_zh, quote_zh: '丑未宫入庙，与武曲同度，见火星，戊己庚生人贵格', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '入庙遇贪狼武曲，威镇边夷', loc: 一 命宫}
+- {work: quanshu_zh, quote_zh: '更与擎羊同垣，则襁褓灾厄', loc: 一 命宫}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai sao ở Mệnh hoặc từ ba ở tam phương là ngưỡng chung của project; sách không nêu số lượng'}
+- {work: inference, note: 'hoa_linh_tu_mo: điều kiện can năm (戊己庚) của câu Hán chưa mô hình hóa'}
 scope: menh
 when:
   palace_has_all: [tham_lang, vu_khuc]
 modifiers:
 - if:
     any:
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep], min: 2, where: palace}
-    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep], min: 3, where: trine}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_ky], min: 2, where: palace}
+    - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_ky], min: 3, where: trine}
   effect: lower
   note_key: pattern.tham_vu_dong_hanh.gap_sat
 - if:
@@ -102,3 +113,18 @@ tests:
     dau: [hoa_tinh]
   effects: []
   note: Hỏa Tinh ở tam phương không tính cho raise (chỉ xét đồng cung Mệnh)
+- expect: true
+  real_chart: {dob: '1942-04-05', hour: 8, gender: female}
+  menh: mui
+  stars:
+    mui: ['vu_khuc:M', 'tham_lang:M', 'dia_kiep:H', 'hoa_ky:D@vu_khuc']
+    mao: ['dia_khong:H']
+  effects: [lower]
+  note: Hóa Kỵ cùng một sát tinh ở Mệnh là đủ hai (Hán văn nêu cả sát lẫn Kỵ)
+- expect: true
+  real_chart: {dob: '1941-10-27', hour: 9, gender: male}
+  menh: suu
+  stars:
+    suu: ['vu_khuc:M', 'tham_lang:M', 'hoa_ky:D@van_xuong']
+  effects: []
+  note: Hóa Kỵ đơn lẻ ở Mệnh chưa đủ giảm

@@ -5,7 +5,11 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.64}
 - {work: quanshu_vi, loc: tr.151–152}
-- {work: inference, note: 'Diễn giải: Thân cư Mệnh nên "Thân Mệnh" ở cùng một chỗ là đúng nghĩa câu sách'}
+- {work: quanshu_zh, quote_zh: '假如正月生子时就在寅宫安身命', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '命居生旺定富貴', loc: '斗數準繩'}
+- {work: inference, note: 'ý tốt tăng tốt, xấu càng xấu (tr.64) và câu Tuyệt địa của tuyet_gap_sat (tr.151–152) không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'hai modifier: vòng Trường Sinh đọc ở cung Mệnh, danh sách cát tinh và ngưỡng hai sát tinh là diễn giải'}
 scope: menh
 when: {is_body: true}
 modifiers:

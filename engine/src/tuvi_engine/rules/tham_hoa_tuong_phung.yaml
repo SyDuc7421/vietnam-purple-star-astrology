@@ -22,7 +22,19 @@ sources:
 - {work: quanshu_vi, loc: tr.53}
 - {work: quanshu_vi, loc: tr.68}
 - {work: quanshu_vi, loc: tr.165}
-- {work: inference, note: 'ti_hoi thêm Tỵ theo tr.149 (Tham ở Tỵ Hợi là hãm), diễn giải'}
+- {work: quanshu_zh, quote_zh: '贪火相逢 谓二星守命同居庙旺是也', loc: '定贵局'}
+- {work: quanshu_zh, quote_zh: '贪狼火星居庙旺名镇诸邦', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '贪铃并守将相之名', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '惟會火鈴能富貴', loc: '問貪狼所主若何？'}
+- {work: quanshu_zh, quote_zh: '贪狼遇铃火四墓宫豪富家资侯伯贵', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '卯酉宫利益，与紫微同度，见火星贵', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '亥宫贪火天梁同，飘荡浪子走西东', loc: '十二宫诸星失陷破格诀'}
+- {work: quanshu_zh, quote_zh: '贪狠 庙辰戌丑未 旺子午 陷巳亥', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '贪狼守命擎羊逢，陀杀交加必困穷', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '火劫空贪性不常', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '陷地加羊陀化忌，则孤贫破相残疾', loc: '一 命宫'}
+- {work: inference, note: 'ti_hoi: câu phá cách chỉ nêu Hợi; thêm Tỵ vì Tham Lang hãm ở cả Tỵ, Hợi'}
+- {work: inference, note: 'gap_sat_ky: câu Hán nêu Hóa Kỵ khi Tham Lang hãm; áp cho mọi vị trí là diễn giải'}
 scope: menh
 when: {all: [{palace_has: tham_lang}, {palace_has_any: [hoa_tinh, linh_tinh]}]}
 modifiers:

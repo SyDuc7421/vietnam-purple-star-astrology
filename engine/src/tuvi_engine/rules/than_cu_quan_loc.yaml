@@ -17,9 +17,20 @@ sources:
 - {work: quanshu_vi, loc: tr.64}
 - {work: quanshu_vi, loc: tr.78–80}
 - {work: quanshu_vi, loc: tr.78–79}
-- {work: convention, note: 'Thông lệ Tử Vi Việt: cung Thân nói nửa sau đời, từ khoảng ba mươi tuổi, nên người Thân cư Quan Lộc lấy công việc, chức phận làm trục của đời mình'}
-- {work: convention, note: 'gap_tuan_triet theo thông lệ (Tuần, Triệt ở cung Thân làm thành quả nửa sau đời đến chậm), chưa xác minh trang'}
-- {work: inference, note: 'gap_cat theo các câu tr.78–79 (Tử Vi, Thiên Tướng, Thiên Đồng, Thiên Lương ở Quan Lộc hội Xương Khúc, Tả Hữu, Khôi Việt thì hiển đạt), diễn giải: từ hai sao trong sáu sao này đồng cung Quan Lộc (một sao hay tam phương thì gần như lá nào cũng có: 73% và 68%)'}
+- {work: quanshu_zh, quote_zh: '自人生月起子时逆至本生时安命，顺至本生时安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '寅时逆转子安命，顺至辰安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃平常', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫有贬谪', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '紫微庙旺遇左右昌曲魁钺，轩胜位至封候伯', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '天梁庙午会左右魁钺，文武之材', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: '谈星要论'}
+- {work: quanshu_zh, quote_zh: '身坐空亡論榮枯', loc: '斗數準繩'}
+- {work: convention, note: 'cung Thân nói nửa sau đời, nên lấy công việc, chức phận làm trục của đời mình'}
+- {work: convention, note: 'gap_tuan_triet: thành quả nửa sau đời đến chậm'}
+- {work: inference, note: 'gap_cat: ngưỡng từ hai sao đồng cung là diễn giải, sách chỉ nêu các sao'}
+- {work: inference, note: 'ý nghĩa Thân cư Quan Lộc chỉ có ở bản dịch tr.64, không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai sao đồng cung hoặc từ ba ở tam phương là ngưỡng chung của project'}
 scope: quan_loc
 when: {is_body: true}
 modifiers:

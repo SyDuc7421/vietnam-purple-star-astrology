@@ -9,8 +9,19 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.64}
 - {work: quanshu_vi, loc: tr.77–78}
-- {work: convention, note: Khôi Việt theo thông lệ}
-- {work: convention, note: gap_tuan_triet theo thông lệ}
+- {work: quanshu_zh, quote_zh: '自人生月起子时逆至本生时安命，顺至本生时安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '文昌出外遇贵发达', loc: '七迁移'}
+- {work: quanshu_zh, quote_zh: '文曲在外近贵', loc: '七迁移'}
+- {work: quanshu_zh, quote_zh: '禄存出外衣禄遂心', loc: '七迁移'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫在外不安静', loc: '七迁移'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃在外多是非身不安静', loc: '七迁移'}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: '谈星要论'}
+- {work: quanshu_zh, quote_zh: '身坐空亡論榮枯', loc: '斗數準繩'}
+- {work: convention, note: 'gap_cat: Thiên Khôi, Thiên Việt'}
+- {work: convention, note: 'gap_tuan_triet: Tuần, Triệt đóng cung Thân làm giảm'}
+- {work: inference, note: 'ý nghĩa Thân cư Thiên Di chỉ có ở bản dịch tr.64, không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai sao đồng cung hoặc từ ba ở tam phương là ngưỡng chung của project'}
 scope: thien_di
 when: {is_body: true}
 modifiers:

@@ -12,7 +12,19 @@ sources:
 - {work: quanshu_vi, loc: tr.84}
 - {work: quanshu_vi, loc: tr.43}
 - {work: quanshu_vi, loc: tr.83–84}
-- {work: convention, note: gap_tuan_triet theo thông lệ}
+- {work: quanshu_zh, quote_zh: '自人生月起子时逆至本生时安命，顺至本生时安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '丑时逆转丑安命，顺去卯安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '以子媳夫君福德为正强', loc: '论男女命同异'}
+- {work: quanshu_zh, quote_zh: '禄存终身福厚安静处世', loc: '十一福德'}
+- {work: quanshu_zh, quote_zh: '魁钺有贵人，为伴享福快乐', loc: '十一福德'}
+- {work: quanshu_zh, quote_zh: '文昌加吉星入庙享福快乐', loc: '十一福德'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫奔走不得宁静', loc: '十一福德'}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: '谈星要论'}
+- {work: quanshu_zh, quote_zh: '身坐空亡論榮枯', loc: '斗數準繩'}
+- {work: convention, note: 'gap_tuan_triet: Tuần, Triệt đóng cung Thân làm giảm'}
+- {work: inference, note: 'ý nghĩa Thân cư Phúc Đức chỉ có ở bản dịch tr.64, không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai sao đồng cung hoặc từ ba ở tam phương là ngưỡng chung của project'}
 scope: phuc_duc
 when: {is_body: true}
 modifiers:

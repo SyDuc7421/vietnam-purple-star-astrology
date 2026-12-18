@@ -13,9 +13,19 @@ sources:
 - {work: quanshu_vi, loc: tr.64}
 - {work: quanshu_vi, loc: tr.80–81}
 - {work: quanshu_vi, loc: tr.81}
-- {work: convention, note: 'Thông lệ Tử Vi Việt: nửa sau đời xoay quanh chuyện làm ra và giữ tiền'}
-- {work: convention, note: 'gap_loc theo tr.81 (Lộc Tồn ở Tài Bạch tiền đến tự nhiên) và Hóa Lộc là sao lộc (thông lệ), xét đồng cung'}
-- {work: convention, note: 'gap_tuan_triet theo thông lệ (của làm ra khó giữ trọn, tích lũy muộn), chưa xác minh trang'}
+- {work: quanshu_zh, quote_zh: '自人生月起子时逆至本生时安命，顺至本生时安身', loc: '安身命例'}
+- {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃空劫一生有成有败', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '见羊陀火铃空劫有成败', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '禄存富足仓箱堆金积玉', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '加羊陀火铃不聚极怕空亡', loc: '五财帛'}
+- {work: quanshu_zh, quote_zh: '看身安命禄马不落空亡天空截空最紧，旬空次之', loc: '谈星要论'}
+- {work: quanshu_zh, quote_zh: '身坐空亡論榮枯', loc: '斗數準繩'}
+- {work: convention, note: 'nửa sau đời xoay quanh chuyện làm ra và giữ tiền'}
+- {work: convention, note: 'gap_loc: Hóa Lộc tính như sao lộc'}
+- {work: convention, note: 'gap_tuan_triet: của làm ra khó giữ trọn, tích lũy muộn'}
+- {work: inference, note: 'ý nghĩa Thân cư Tài Bạch chỉ có ở bản dịch tr.64, không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'gap_sat: ngưỡng từ hai sao đồng cung hoặc từ ba ở tam phương là ngưỡng chung của project'}
 scope: tai_bach
 when: {is_body: true}
 modifiers:

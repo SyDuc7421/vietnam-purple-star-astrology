@@ -14,7 +14,13 @@ sources:
 - {work: quanshu_vi, loc: tr.150}
 - {work: quanshu_vi, loc: tr.139}
 - {work: quanshu_vi, loc: tr.57}
-- {work: inference, note: 'gap_quyen_loc theo tr.39 (có Quyền Lộc thì danh cao), tr.150, cả hai nói về Mệnh, áp cho Quan Lộc là diễn giải'}
+- {work: quanshu_zh, quote_zh: '七杀庙旺武职峥嵘权贵非小，不宜文人', loc: '九官禄'}
+- {work: quanshu_zh, quote_zh: '在官祿得地，化禍為祥', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '權祿名高食萬鍾', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '若四殺忌星沖破，巧藝平常之人', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '七殺破軍專依羊鈴之虐', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '落空亡无威力', loc: '一 命宫'}
+- {work: inference, note: 'gap_quyen_loc, gap_sat, gap_tuan_triet: câu sách nói về Thất Sát ở Mệnh, áp cho Quan Lộc là diễn giải'}
 scope: quan_loc
 when: {brightness_in: {star: that_sat, levels: [M, V], where: palace}}
 modifiers:
