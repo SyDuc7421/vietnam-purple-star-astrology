@@ -8,6 +8,16 @@ sources:
 - {work: quanshu_vi, loc: tr.148}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_vi, loc: tr.24}
+- {work: quanshu_zh, quote_zh: '巨机同宫公卿之位', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '卯上巨机为贵格', loc: '十二宫诸星得地富贵论'}
+- {work: quanshu_zh, quote_zh: '卯宫机巨武曲逢，辛乙生人福气隆', loc: '十二宫诸星得地合格诀'}
+- {work: quanshu_zh, quote_zh: '巨机居卯乙辛己丙至公卿', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '巨机酉上化吉者纵有财官也不终', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '酉逢机巨日无精', loc: '十二宫诸星失陷贫贱论'}
+- {work: quanshu_zh, quote_zh: '巨门忌星皆不吉', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '申宫机巨为破格', loc: '十二宫诸星失陷破格诀', note: 'cùng chữ Thân như tr.148; Cự Cơ không đồng cung ở Thân trên lá engine'}
+- {work: quanshu_zh, quote_zh: '巨机丑未为下格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'không thể là đồng cung, chưa mô hình hóa'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung, không phải câu sách'}
 scope: menh
 when:
   palace_has_all: [cu_mon, thien_co]

@@ -9,6 +9,16 @@ sources:
 - {work: quanshu_vi, loc: tr.36}
 - {work: quanshu_vi, loc: tr.29}
 - {work: quanshu_vi, loc: tr.55}
+- {work: quanshu_zh, quote_zh: '刑囚夹印 天刑廉贞同临身命主武勇之人', loc: '定贵局', note: 'Hán văn nói Thiên Hình, Liêm Trinh cùng lâm Thân Mệnh; đọc là hội tam phương Mệnh có Thiên Tướng là diễn giải'}
+- {work: quanshu_zh, quote_zh: '刑囚夾印，刑杖惟司', loc: '太微賦', note: 'cùng tên, nghĩa xấu, ứng với bản đọc tr.158'}
+- {work: quanshu_zh, quote_zh: '天相廉贞擎羊来多招刑杖难逃', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '廉贞四杀遭刑戮', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '刑居寅上并酉戌，更临卯位自光明，必遇文星成大业', loc: '问天刑星所主若何？'}
+- {work: quanshu_zh, quote_zh: '仲由威猛廉贞入庙遇将军', loc: '斗数骨髓赋', note: 'lời chú quyển 3 xếp vị trí theo can năm, có thể là sao Tướng Quân chứ không phải Thiên Tướng (xem liem_tuong_mieu)'}
+- {work: quanshu_zh, quote_zh: '遇刑忌則膿血不免', loc: '問廉貞所主若何？'}
+- {work: quanshu_zh, quote_zh: '不隨惡而變志，不因殺而改移', loc: '問天相星所主若何？'}
+- {work: inference, note: 'Hình và Liêm hội ở tam phương (gồm đồng cung) thay cho cùng lâm Thân Mệnh'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
 scope: menh
 when:
   all:

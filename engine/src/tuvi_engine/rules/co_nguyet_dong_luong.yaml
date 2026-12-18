@@ -7,7 +7,13 @@ sources:
 - {work: quanshu_vi, loc: tr.37}
 - {work: quanshu_vi, loc: tr.154}
 - {work: quanshu_vi, loc: tr.65}
-- {work: inference, note: 'Sách tr.24 chỉ nêu hạ cách khi gặp Địa Kiếp, Địa Không, Hóa Kỵ, nên có modifier riêng khong_kiep_ky: tam phương có từ hai trong ba sao này (diễn giải: đọc "Kiếp Không Hóa Kỵ" là cụm sao hội lại'}
+- {work: quanshu_zh, quote_zh: '机月同梁作吏人', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '凶杀空劫化忌为下格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '命在寅申方论', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'lời chú quyển 3 chỉ luận cách khi Mệnh ở Dần Thân; rule xét mọi vị trí theo thông lệ, chờ người quyết'}
+- {work: quanshu_zh, quote_zh: '梁同机月寅申位一生利业聪明', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: 'Bộ Cơ Nguyệt Đồng Lương hội tam phương ở mọi vị trí Mệnh là cách theo thông lệ Việt'}
+- {work: inference, note: 'khong_kiep_ky: đọc Không Kiếp Hóa Kỵ là cụm sao hội, ngưỡng hai trong ba sao ở tam phương'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
 scope: menh
 when:
   trine_has_all: [thien_co, thai_am, thien_dong, thien_luong]

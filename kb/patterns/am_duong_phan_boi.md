@@ -1,10 +1,10 @@
 ---
 key: pattern.am_duong_phan_boi
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26, tr.31, tr.49, tr.68, tr.108, tr.149, tr.152–153, tr.163–164; phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
+- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25–26, tr.31, tr.49, tr.68, tr.108, tr.149, tr.152–153, tr.163–164; Hán văn Toàn Thư quyển 2 mục Mệnh cung (sao hãm hóa Quyền Lộc vẫn xấu); phần còn lại theo thông lệ Tử Vi Việt và diễn giải'
 book_notes:
 - 'tr.108: Thái Dương phản bối nữ mệnh đoản thọ, khắc chồng con, nên làm lẽ'
 ---
@@ -17,7 +17,7 @@ book_notes:
 - Gia đạo: thường sớm tự lập; quan hệ với cha hoặc mẹ có khoảng cách hoặc thiếu thời gian bên nhau.
 - Sức khỏe: để ý mắt và giấc ngủ, vì nhịp sinh hoạt dễ lệch.
 
-**Khi nào mạnh, yếu:** Sáng lên khi chính Thái Dương hoặc Thái Âm hóa Quyền, hóa Lộc. Tối thêm khi một trong hai hóa Kỵ, hoặc nhiều sát tinh vây.
+**Khi nào mạnh, yếu:** Tối thêm khi một trong hai sao hóa Kỵ, hoặc nhiều sát tinh vây. Sao hãm mà hóa Quyền, hóa Lộc cũng không được tính là đỡ: sách cổ cho là danh lợi đến nhanh đi nhanh, khó giữ.
 
 **Đọc cùng các cách khác:** Nếu cùng lá có cách tốt ở Mệnh, hiểu là tư chất tốt nhưng được công nhận muộn. Xem thêm sao thủ Mệnh để biết sở trường, vì cách này chỉ nói về sự ghi nhận.
 

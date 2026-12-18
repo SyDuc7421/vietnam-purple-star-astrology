@@ -1,9 +1,9 @@
 ---
 key: pattern.am_duong_phan_boi.nhat_nguyet_quyen_loc
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
-- 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.25, tr.68; phần ứng dụng là diễn giải'
+- 'tham khảo: Hán văn Tử Vi Đẩu Số Toàn Thư quyển 2, mục Mệnh cung (Thái Dương hãm dù hóa Quyền Lộc vẫn xấu, hóa Lộc cũng vô ích; Thái Âm hãm hóa Khoa Quyền Lộc lại luận là xấu, ra ngoài lập nghiệp thì khá); Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch), tr.25 (Quyền Lộc chỉ đẹp khi miếu vượng); phần ứng dụng là diễn giải'
 ---
-Thái Dương hoặc Thái Âm hóa Quyền hay hóa Lộc. Như có ngọn đèn trong đêm, đỡ tối hơn cách gốc: việc thầm lặng vẫn có thể đem lại thu nhập hoặc vị trí, tuy đến chậm. Nên nhận phần việc khó có thước đo rõ để năng lực được nhìn thấy.
+Thái Dương hoặc Thái Âm đang hãm mà lại hóa Quyền hay hóa Lộc. Nhìn qua tưởng được cứu, nhưng sách cổ cho rằng sao tối mang Quyền, Lộc không đỡ được: dễ có chức danh, cơ hội hoặc khoản tiền đến nhanh rồi đi nhanh, danh lớn hơn thực, trách nhiệm nhận về nặng hơn sức đỡ. Biểu hiện thường thấy: được giao việc hoặc vị trí sớm nhưng thiếu người hậu thuẫn, kiếm được mà khó giữ. Nên nhận việc vừa sức, giữ tiền bằng cách tách khoản tích lũy riêng, và đừng dựa vào một cơ hội lớn duy nhất. Sách cũng nói ra ngoài, xa quê lập nghiệp thì khá hơn.

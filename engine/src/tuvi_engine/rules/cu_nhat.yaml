@@ -10,6 +10,16 @@ definition: >-
 sources:
 - {work: quanshu_vi, loc: tr.34}
 - {work: quanshu_vi, loc: tr.26}
+- {work: quanshu_zh, quote_zh: '巨日同宫官封三代', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '寅宫巨日足丰隆', loc: '十二宫诸星得地合格诀'}
+- {work: quanshu_zh, quote_zh: '巨日命宫寅位食禄驰名', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '巨日申宫立命寅驰名食禄', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '巨日命立申宫亦妙', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'Hán văn khen cả Mệnh Thân, trái với nhat_ham (giảm mọi lá Mệnh Thân); chờ người quyết'}
+- {work: quanshu_zh, quote_zh: '寅宫旺申宫得地与巨门同度', loc: '一 命宫', note: 'Hán văn xếp Thái Dương ở Thân là đắc địa, bảng engine là hãm'}
+- {work: quanshu_zh, quote_zh: '巨门忌星皆不吉', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '此星化暗不宜逢，更会杀星愈肆凶', loc: '一 命宫'}
+- {work: inference, note: 'nhat_ham: độ sáng Thái Dương hãm ở Thân lấy từ bảng engine'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
 scope: menh
 when:
   palace_has_all: [cu_mon, thai_duong]

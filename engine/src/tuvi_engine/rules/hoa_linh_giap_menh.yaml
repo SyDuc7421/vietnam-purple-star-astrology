@@ -1,11 +1,16 @@
 id: hoa_linh_giap_menh
 name_key: pattern.hoa_linh_giap_menh
 definition: >-
-  Hỏa Tinh, Linh Tinh giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao cách chỉ có ở Mệnh Tý, Ngọ, Dần, Thân, và Hỏa Tinh ở cung giáp không bao giờ ở miếu địa (chỉ đắc, bình, hãm); Hỏa Linh đồng cung (cũng chỉ ở Tý, Ngọ, Dần, Thân) không tính là giáp. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.52 "Hỏa Linh hiệp mệnh vi bại cục"; tr.152 câu 4, lời giảng cho Mệnh có Hóa Kỵ lại giáp Liêm Trinh, Dương Đà, Hỏa Linh là hạ cách; tr.50 Kình Đà Hỏa Linh gặp cát thì phát tài, gặp hung thì rất kỵ. Modifier gap_sat theo tr.50 (ngưỡng hai sao đồng cung hoặc ba sao tam phương là quy ước chung của bộ rule); gap_ky theo tr.152 (Hóa Kỵ đồng cung Mệnh). Vế "gặp cát thì phát tài" tr.50 nói về sát tinh thủ Mệnh, không nói thế giáp, nên chưa thêm modifier tăng. Chồng cách: hay kèm tuan_triet_an_menh, loc_ma_giao_tri, co_nguyet_dong_luong, sat_pha_tham, kinh_duong_thu_menh; khi Lộc Tồn thủ Mệnh thì Kình Đà và Hỏa Linh chia hai cung giáp (có thêm Hóa Kỵ ở Mệnh thì kèm kinh_da_giap_menh, Dương Đà giáp Kỵ).
+  Hỏa Tinh, Linh Tinh giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao cách chỉ có ở Mệnh Tý, Ngọ, Dần, Thân, và Hỏa Tinh ở cung giáp không bao giờ ở miếu địa (chỉ đắc, bình, hãm); Hỏa Linh đồng cung (cũng chỉ ở Tý, Ngọ, Dần, Thân) không tính là giáp. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.52 "Hỏa Linh hiệp mệnh vi bại cục"; tr.152 câu 4, lời giảng cho Mệnh có Hóa Kỵ lại giáp Liêm Trinh, Dương Đà, Hỏa Linh là hạ cách; tr.50 Kình Đà Hỏa Linh gặp cát thì phát tài, gặp hung thì rất kỵ. Modifier gap_sat theo tr.50 (ngưỡng hai sao đồng cung hoặc ba sao tam phương là quy ước chung của bộ rule); gap_ky theo tr.152 (Hóa Kỵ đồng cung Mệnh). Modifier gap_cat (tăng) theo lời chú Hán văn quyển 3 cho chính câu Hỏa Linh giáp Mệnh: nhiều cát tinh thì còn khá, chỉ ngại giáp Kỵ; đọc "nhiều cát" là từ ba trong sáu sao Tả Hữu, Xương Khúc, Khôi Việt ở tam phương là diễn giải. Chồng cách: hay kèm tuan_triet_an_menh, loc_ma_giao_tri, co_nguyet_dong_luong, sat_pha_tham, kinh_duong_thu_menh; khi Lộc Tồn thủ Mệnh thì Kình Đà và Hỏa Linh chia hai cung giáp (có thêm Hóa Kỵ ở Mệnh thì kèm kinh_da_giap_menh, Dương Đà giáp Kỵ).
 sources:
 - {work: quanshu_vi, loc: tr.52}
 - {work: quanshu_vi, loc: tr.152}
 - {work: quanshu_vi, loc: tr.50}
+- {work: quanshu_zh, quote_zh: '火铃夹命为败局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '吉多尚可，惟夹忌', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '夹忌劫空火铃羊陀凶', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'gap_cat: nhiều cát đọc là từ ba trong sáu sao Tả Hữu Xương Khúc Khôi Việt ở tam phương'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
 scope: menh
 when:
   flank: [hoa_tinh, linh_tinh]
@@ -20,6 +25,10 @@ modifiers:
     palace_has: hoa_ky
   effect: lower
   note_key: pattern.hoa_linh_giap_menh.gap_ky
+- if:
+    count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}
+  effect: raise
+  note_key: pattern.hoa_linh_giap_menh.gap_cat
 status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (Mệnh Tý Ngọ Dần Thân), khớp 1,38%; gap_sat 23%, gap_ky 10% có nguồn tr.50, tr.152. 10 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
@@ -109,3 +118,26 @@ tests:
     mui: ['linh_tinh:H']
   effects: []
   note: Hóa Kỵ ở xung chiếu không tính
+- expect: true
+  real_chart: {dob: '1946-04-19', hour: 8, gender: male}
+  menh: than
+  stars:
+    ty: ['van_khuc:H']
+    dan: ['van_xuong:H']
+    thin: ['da_la:D']
+    mui: ['linh_tinh:H', 'dia_kiep:H']
+    than: [huu_bat, 'hoa_ky:V']
+    dau: ['hoa_tinh:B', thien_viet]
+  effects: [lower, raise]
+  note: ba cát tinh Hữu Bật, Xương, Khúc ở tam phương (gap_cat), Mệnh có Hóa Kỵ (gap_ky)
+- expect: true
+  real_chart: {dob: '1946-02-12', hour: 0, gender: male}
+  menh: dan
+  stars:
+    suu: ['hoa_tinh:B']
+    mao: ['linh_tinh:D']
+    thin: [ta_phu, 'van_khuc:D']
+    ngo: ['kinh_duong:H']
+    tuat: [huu_bat, 'van_xuong:D']
+  effects: []
+  note: biên, mới hai cát tinh ở tam phương, chưa đủ ngưỡng gap_cat

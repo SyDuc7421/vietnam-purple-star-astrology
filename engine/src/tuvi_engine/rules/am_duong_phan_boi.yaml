@@ -4,8 +4,9 @@ definition: >-
   Thái Dương và Thái Âm đều hãm, cùng ở Mệnh hoặc tam phương tứ chính Mệnh (tr.149 liệt kê vị trí hãm của hai sao;
   Nhật Nguyệt phản bối thì không nên chiếu, tr.152 câu 9, tính cả khi một sao tọa Mệnh là diễn giải; Thái Dương phản
   bối, tr.108; phụ: Nguyệt Mão, Nhật Tuất đi với Hóa Khoa, tr.49, 153). Tên cách theo thông lệ. nhat_nguyet_quyen_loc,
-  nhat_nguyet_hoa_ky cùng định nghĩa với nhat_nguyet_tinh_minh; tr.25 chỉ nói Quyền Lộc khi miếu vượng, áp cho hãm địa
-  là diễn giải, đọc là đỡ tối chứ không thành quý (tr.68). gap_sat theo tr.31, 68, 108, 163 câu 20 (Nhật Nguyệt hãm
+  nhat_nguyet_hoa_ky cùng định nghĩa với nhat_nguyet_tinh_minh. nhat_nguyet_quyen_loc là giảm (đổi từ tăng ngày
+  2026-12-18): Hán văn quyển 2 mục Mệnh cung cho Thái Dương hãm dù hóa Quyền Lộc vẫn xấu, hóa Lộc cũng vô ích, Thái Âm hãm
+  hóa Khoa Quyền Lộc lại luận là xấu; tr.25 cũng chỉ nói Quyền Lộc khi miếu vượng. gap_sat theo tr.31, 68, 108, 163 câu 20 (Nhật Nguyệt hãm
   gặp sát thì vất vả), ngưỡng chung. Không thêm vế 'Tuần Triệt làm sáng lại' của thông lệ vì tr.164 câu 34 nói Nguyệt
   hãm gặp Triệt vẫn không thành quý. Đối nghĩa với nhat_nguyet_tinh_minh, hai cách không bao giờ cùng lá. Không bao
   giờ cùng lá với nhat_nguyet_tang_huy (Cự Môn thủ Mệnh thì Thái Âm không hội về). Khớp 7.8% lá quét.
@@ -20,9 +21,17 @@ sources:
 - {work: quanshu_vi, loc: tr.31}
 - {work: quanshu_vi, loc: tr.163}
 - {work: quanshu_vi, loc: tr.164}
-- {work: convention, note: Tên cách theo thông lệ}
-- {work: inference, note: 'Nhật Nguyệt phản bối thì không nên chiếu, tr.152 câu 9, tính cả khi một sao tọa Mệnh là diễn giải'}
-- {work: inference, note: 'tr.25 chỉ nói Quyền Lộc khi miếu vượng, áp cho hãm địa là diễn giải, đọc là đỡ tối chứ không thành quý (tr.68)'}
+- {work: quanshu_zh, quote_zh: '日月最嫌反背', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '日月最嫌反背乃为失辉', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '陷地虽化权禄也凶', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '命强化禄也无益', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '陷地化吉科权禄，反以凶论', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '失陷太阳居反背，化忌逢之多蹇昧', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '日月陷宫逢恶杀劳碌奔波', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: convention, note: Tên Âm Dương Phản Bối theo thông lệ Việt (Hán văn gọi Nhật Nguyệt phản bối)}
+- {work: inference, note: 'Tính cả khi một sao tọa Mệnh, sao kia ở tam phương (tr.152 câu 9 nói không nên chiếu)'}
+- {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
 scope: menh
 when:
   all:
@@ -35,7 +44,7 @@ modifiers:
     - {transforms: {transformation: hoa_loc, star: thai_duong, where: trine}}
     - {transforms: {transformation: hoa_quyen, star: thai_am, where: trine}}
     - {transforms: {transformation: hoa_loc, star: thai_am, where: trine}}
-  effect: raise
+  effect: lower
   note_key: pattern.am_duong_phan_boi.nhat_nguyet_quyen_loc
 - if:
     any:
@@ -73,8 +82,8 @@ tests:
     mui: ['kinh_duong:D']
     dau: ['hoa_quyen:H@thien_dong']
     hoi: ['thai_duong:H', 'linh_tinh:H']
-  effects: [raise]
-  note: 'có ghi chú: nhat_nguyet_quyen_loc'
+  effects: [lower]
+  note: 'Thái Âm hãm hóa Lộc: Hán văn luận là xấu chứ không đỡ (nhat_nguyet_quyen_loc giảm)'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 8, gender: male}
   menh: ngo
@@ -105,8 +114,8 @@ tests:
     ti: ['da_la:H', 'hoa_ky:H@cu_mon']
     mui: ['kinh_duong:D', 'linh_tinh:H']
     hoi: ['thai_duong:H']
-  effects: [raise, lower]
-  note: 'vừa tăng vừa giảm: nhat_nguyet_quyen_loc, gap_sat'
+  effects: [lower, lower]
+  note: 'hai ghi chú giảm: nhat_nguyet_quyen_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: female}
   menh: dan

@@ -16,8 +16,12 @@ sources:
 - {work: quanshu_vi, loc: tr.81}
 - {work: quanshu_vi, loc: tr.163}
 - {work: quanshu_vi, loc: tr.36}
-- {work: inference, note: 'hai trang không nói Mệnh, giới hạn ở Mệnh là diễn giải)'}
-- {work: inference, note: 'gap_khong_kiep theo tr.80 (Song Hao, Không Kiếp phá nghiệp), câu gốc nói về Liêm Trinh ở Tài Bạch, áp cho Mệnh là diễn giải'}
+- {work: quanshu_zh, quote_zh: '文耗居寅卯，謂之眾水朝東', loc: '太微賦', note: 'Hán văn đặt tên cách cho Văn Khúc và Phá Quân (hóa khí là Hao) ở Dần Mão, không phải Song Hao ở Mão Dậu; rule theo bản dịch tr.158 và thông lệ Việt, chờ người quyết'}
+- {work: quanshu_zh, quote_zh: '遇耗因以虛花', loc: '問貪狼所主若何？'}
+- {work: quanshu_zh, quote_zh: '如耗劫天空常在官府中破财', loc: '五财帛'}
+- {work: convention, note: 'Song Hao ở Mão Dậu là Chúng Thủy Triều Đông, cách tốt (bản dịch tr.158 câu 89, tr.58 và thông lệ Việt; Hán văn không có câu này)'}
+- {work: inference, note: 'Giới hạn ở Mệnh: tr.158, tr.58 không nói cung'}
+- {work: inference, note: 'gap_khong_kiep: câu gốc tr.80 nói Liêm Trinh ở Tài Bạch, áp cho Mệnh'}
 scope: menh
 when: {all: [{palace_has_any: [dai_hao, tieu_hao]}, {branch_in: [mao, dau]}]}
 modifiers:

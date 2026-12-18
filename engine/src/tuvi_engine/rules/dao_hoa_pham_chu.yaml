@@ -13,6 +13,12 @@ sources:
 - {work: quanshu_vi, loc: tr.74}
 - {work: quanshu_vi, loc: tr.80}
 - {work: quanshu_vi, loc: tr.146}
+- {work: quanshu_zh, quote_zh: '桃花犯主為至淫', loc: '太微賦'}
+- {work: quanshu_zh, quote_zh: '卯酉宫利益，与紫微同度，见火星贵', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '极居卯酉遇劫空，十人之命九人僧', loc: '女命骨髓赋'}
+- {work: quanshu_zh, quote_zh: '紫微卯酉劫空四杀多为脱俗之僧', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '卯酉不喜逢羊刃', loc: '十二宫诸星失陷贫贱论'}
+- {work: inference, note: 'gap_ta_huu: Tả Hữu làm bớt chỉ có ở bản dịch tr.159, không thấy dòng Hán; xét tam phương là diễn giải'}
 scope: menh
 when: {palace_has_all: [tu_vi, tham_lang]}
 modifiers:

@@ -15,8 +15,17 @@ sources:
 - {work: quanshu_vi, loc: tr.49–50}
 - {work: quanshu_vi, loc: tr.50}
 - {work: quanshu_vi, loc: tr.157}
-- {work: convention, note: Tuần/Triệt bớt xấu là theo thông lệ}
-- {work: inference, note: 'Diễn giải: `dac_dia` chỉ lấy miếu, vượng (sáu cung sách nêu), không lấy bậc đắc ở Thìn Tuất Sửu Mùi của bảng engine (sách không nói'}
+- {work: quanshu_zh, quote_zh: '守身命一生不顺', loc: '问化忌星所主若何？'}
+- {work: quanshu_zh, quote_zh: '忌星入庙反为佳', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'dac_dia hiện xét theo cung của Hóa Kỵ, chưa xét theo sao gốc như câu này'}
+- {work: quanshu_zh, quote_zh: '若得吉星来助救，纵然富贵不丰隆', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '与忌同宫又兼四杀共处，即发财亦不佳，功名亦不成就', loc: '问化忌星所主若何？'}
+- {work: quanshu_zh, quote_zh: '羊陀夹忌为败局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '巨门忌星皆不吉', loc: '斗数骨髓赋'}
+- {work: quanshu_zh, quote_zh: '忌暗同居身命疾厄，沉困尪羸', loc: '太微賦'}
+- {work: convention, note: 'gap_tuan_triet: Tuần/Triệt làm Hóa Kỵ bớt xấu'}
+- {work: inference, note: 'dac_dia: chỉ lấy bậc miếu, vượng ở sáu cung tr.49 nêu, không lấy bậc đắc của bảng engine'}
+- {work: inference, note: 'gap_cat: ngưỡng ba trong sáu sao ở tam phương; gap_long: đọc là đồng cung'}
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
