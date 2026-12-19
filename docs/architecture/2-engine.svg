@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -90 1660 1170" width="1660" height="1170" font-family="Helvetica, Arial, sans-serif"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect x="-30" y="-90" width="1660" height="1170" fill="#fff"/>
+<text x="0.0" y="-30.6" font-size="30" fill="#1e1e1e" xml:space="preserve">2. Bên trong engine: từ ngày giờ sinh đến context luận giải</text>
+<rect x="0" y="0" width="1600" height="250" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="1" opacity="0.28" stroke-dasharray="8 6"/>
+<text x="16.0" y="31.6" font-size="20" fill="#1971c2" xml:space="preserve">A. Lập lá số</text>
+<rect x="0" y="290" width="1600" height="290" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="1" opacity="0.28" stroke-dasharray="8 6"/>
+<text x="16.0" y="321.6" font-size="20" fill="#6741d9" xml:space="preserve">B. Đọc lá số</text>
+<rect x="0" y="620" width="1600" height="200" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" opacity="0.28" stroke-dasharray="8 6"/>
+<text x="16.0" y="651.6" font-size="20" fill="#2f9e44" xml:space="preserve">C. Tri thức (file trong repo)</text>
+<rect x="0" y="860" width="1600" height="190" rx="12" fill="#ffd8a8" stroke="#e8590c" stroke-width="1" opacity="0.28" stroke-dasharray="8 6"/>
+<text x="16.0" y="891.6" font-size="20" fill="#e8590c" xml:space="preserve">D. Đầu ra</text>
+<rect x="30" y="80" width="230" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text x="145.0" y="118.1" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">Đầu vào</text>
+<text x="145.0" y="140.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">ngày dương, giờ, giới tính</text>
+<text x="145.0" y="157.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">miền Bắc/Nam, giờ Tý muộn</text>
+<text x="145.0" y="175.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">năm xem</text>
+<rect x="320" y="80" width="250" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text x="445.0" y="126.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">normalize.py</text>
+<text x="445.0" y="149.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">múi giờ theo thời kỳ</text>
+<text x="445.0" y="166.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">đổi dương sang âm lịch</text>
+<rect x="630" y="80" width="250" height="120" rx="12" fill="#f1f3f5" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text x="755.0" y="126.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">lasotuvi (bản fork)</text>
+<text x="755.0" y="149.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">an sao lên 12 cung</text>
+<text x="755.0" y="166.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">có đánh dấu chỗ vá</text>
+<rect x="940" y="80" width="290" height="120" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text x="1085.0" y="126.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">chart.py và stars.py</text>
+<text x="1085.0" y="149.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">thiên bàn, can cung, sao lưu</text>
+<text x="1085.0" y="166.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">đắc tính theo sách</text>
+<rect x="1290" y="80" width="280" height="120" rx="12" fill="#fff3bf" stroke="#b08900" stroke-width="2" opacity="1.0"/>
+<text x="1430.0" y="126.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">Chart JSON</text>
+<text x="1430.0" y="149.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">dạng chuẩn duy nhất</text>
+<text x="1430.0" y="166.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">mọi bước sau chỉ đọc nó</text>
+<polyline points="265.0,140.0 315.0,140.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="575.0,140.0 625.0,140.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="885.0,140.0 935.0,140.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1235.0,140.0 1285.0,140.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="400" width="300" height="130" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text x="180.0" y="443.1" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">facts.py</text>
+<text x="180.0" y="465.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">mỗi dữ kiện có id ổn định</text>
+<text x="180.0" y="482.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">sao, tam phương, giáp cung,</text>
+<text x="180.0" y="500.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">Tuần Triệt, Tứ Hóa, hạn</text>
+<rect x="450" y="400" width="340" height="130" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text x="620.0" y="443.1" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">rules.py</text>
+<text x="620.0" y="465.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">đánh giá điều kiện DSL</text>
+<text x="620.0" y="482.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">cách cục khớp, ghi chú tăng giảm</text>
+<text x="620.0" y="500.2" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">kèm id dữ kiện làm căn cứ</text>
+<rect x="880" y="400" width="310" height="130" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text x="1035.0" y="451.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">combos.py</text>
+<text x="1035.0" y="474.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">tổ hợp sao tại một cung</text>
+<text x="1035.0" y="491.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">dùng lại evaluate() của rules.py</text>
+<rect x="1270" y="400" width="300" height="130" rx="12" fill="#d0bfff" stroke="#6741d9" stroke-width="2" opacity="1.0"/>
+<text x="1420.0" y="451.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">verses.py</text>
+<text x="1420.0" y="474.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">câu phú khớp lá số</text>
+<text x="1420.0" y="491.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">dùng lại evaluate()</text>
+<polyline points="1430.0,205.0 1430.0,350.0 180.0,350.0 180.0,395.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1430.0,205.0 1430.0,350.0 620.0,350.0 620.0,395.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1430.0,205.0 1430.0,350.0 1035.0,350.0 1035.0,395.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1430.0,205.0 1429.9,395.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<rect x="450" y="690" width="340" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="620.0" y="730.6" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">rules/*.yaml</text>
+<text x="620.0" y="752.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">88 cách cục</text>
+<rect x="880" y="690" width="310" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="1035.0" y="730.6" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">kb/combos</text>
+<text x="1035.0" y="752.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">468 tổ hợp</text>
+<rect x="1270" y="690" width="300" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="1420.0" y="730.6" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">kb/verses</text>
+<text x="1420.0" y="752.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">70 câu phú, có Hán văn</text>
+<rect x="30" y="690" width="300" height="90" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="180.0" y="721.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">kb/ còn lại</text>
+<text x="180.0" y="744.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">sao theo cung, cách cục,</text>
+<text x="180.0" y="761.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">hạn, thuật ngữ</text>
+<polyline points="620.0,685.0 620.0,535.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1035.0,685.0 1035.0,535.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1420.0,685.0 1420.0,535.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<rect x="450" y="925" width="740" height="90" rx="12" fill="#fff3bf" stroke="#b08900" stroke-width="2" opacity="1.0"/>
+<text x="820.0" y="956.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">context.py</text>
+<text x="820.0" y="979.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">chọn phần liên quan cho từng mục: tổng quan, 12 cung, hạn, chủ đề, hỏi đáp</text>
+<text x="820.0" y="996.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">gồm dữ kiện, cách cục, KB, câu phú, thuật ngữ</text>
+<rect x="1290" y="925" width="280" height="90" rx="12" fill="#ffd8a8" stroke="#e8590c" stroke-width="2" opacity="1.0"/>
+<text x="1430.0" y="965.6" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">api.py</text>
+<text x="1430.0" y="987.7" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">trả JSON cho Next.js</text>
+<rect x="30" y="925" width="300" height="90" rx="12" fill="#f1f3f5" stroke="#495057" stroke-width="2" opacity="1.0"/>
+<text x="180.0" y="956.9" font-size="18" fill="#1e1e1e" text-anchor="middle" xml:space="preserve">Phiên bản</text>
+<text x="180.0" y="979.0" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">engine, rules, kb</text>
+<text x="180.0" y="996.5" font-size="14" fill="#343a40" text-anchor="middle" xml:space="preserve">là một phần khóa cache</text>
+<polyline points="1195.0,970.0 1285.0,970.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="335.0,970.0 445.0,970.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)" stroke-dasharray="8 6"/>
+<polyline points="180.0,785.0 180.0,832.0 560.0,832.0 560.0,920.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="335.0,465.0 390.0,465.0 390.0,848.0 620.0,848.0 620.0,920.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="795.0,465.0 835.0,465.0 835.0,840.0 835.0,840.0 835.0,920.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1195.0,465.0 1230.0,465.0 1230.0,840.0 1000.0,840.0 1000.0,920.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1575.0,465.0 1585.0,465.0 1585.0,845.0 1100.0,845.0 1100.0,920.0" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#m)"/>
+</svg>
