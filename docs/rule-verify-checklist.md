@@ -310,3 +310,10 @@ Chọn từ `docs/research/2026-12-18-cach-cuc-con-thieu.md`, một lượt vi�
 | cu_co_mao_dau | `thien_co_hoa_ky` (tuổi Mậu) | giảm | 10% |
 
 Ngưỡng số sao và việc áp câu nói về một sao sang thế giáp là diễn giải, ghi `inference` hoặc `note` trong `sources`.
+
+**Câu phú (đợt 16):** đã sửa phiên âm `text` ở 16 câu theo Hán văn. Giữ nguyên điều kiện `when` của mọi câu đã nêu ở đợt 16:
+- liem_tuong_mieu đọc 将军 là Thiên Tướng theo bản dịch (decision 008).
+- Các câu bị bỏ điều kiện phụ (cần cát tinh, can năm, giờ sinh, kỵ Không Vong) vẫn khớp rộng hơn sách; điều kiện đó để ở `gloss`. Rule cùng tên đã có ghi chú tăng giảm cho các điều kiện này.
+- quyet_menh_ngo chưa tính Thiên Lương, Thiên Phủ ở Ngọ dù câu Hán có nhắc.
+
+**Đắc tính (E7–E14):** đổi Thất Sát theo Hán văn, các ô khác giữ; xem decision 006, 008 và `docs/open-questions.md`.
