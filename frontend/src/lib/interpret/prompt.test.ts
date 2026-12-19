@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildUserPrompt, PROMPT_VERSION, sectionBrief, SYSTEM_PROMPT } from "./prompt";
-import { isSectionId } from "./types";
+import { buildUserPrompt, OUTPUT_SCHEMA, PROMPT_VERSION, retryPrompt, sectionBrief, SYSTEM_PROMPT } from "./prompt";
+import { FIXED_SECTIONS, isSectionId, PALACE_IDS, TOPIC_IDS } from "./types";
 import type { InterpretContext } from "./types";
 
 describe("buildUserPrompt", () => {
@@ -75,7 +76,6 @@ const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "
 
 describe("p19", () => {
   it("p19: payload key tiếng Anh, prompt không nhắc field cũ", () => {
-    expect(PROMPT_VERSION).toBe("p27");
     const ctx = { section: "overview", focus: { palace: "menh" }, subject: { gender: "male", age: 25, view_year: 2026 }, limits: {}, facts: [], matches: [], kb: [], verses: [], glossary: [] } as unknown as InterpretContext;
     expect(Object.keys(JSON.parse(buildUserPrompt(ctx, {})))).toEqual(["task", "section", "focus_palace", "viewer", "limits", "palace_branch", "facts", "matches", "kb", "verses", "glossary"]);
     const old = OLD_FACT_NAMES.filter((t) => new RegExp(`(?<![A-Za-z0-9_])${t}(?![A-Za-z0-9_])`).test(SYSTEM_PROMPT));
@@ -104,5 +104,47 @@ describe("p26", () => {
     expect(JSON.parse(buildUserPrompt(ctx, {})).facts[0]).toEqual({
       id: "f.destiny_base", type: "destiny_base", nayin: "Sơn Đầu Hỏa", nayin_element: "Hỏa", cuc: "Kim Tứ Cục", cuc_element: "Kim", relation: "Mệnh khắc Cục", life_ruler: "Lộc Tồn", body_ruler: "Văn Xương",
     });
+  });
+});
+
+const RELEASED_PROMPT = { version: "p27", hash: "30319645affc24fb" };
+
+function promptHash() {
+  const palace = { palace: "menh", branch: "than" };
+  const groups = ["main", "six_auspicious", "six_malefic", "loc_ma", "transformation", "romance", "punishment", "minor_auspicious", "other"];
+  const facts = [
+    ...["M", "V", "D", "B", "H"].map((brightness) => ({ id: `f.${brightness}`, type: "star_in_palace", ...palace, star: "tu_vi", brightness })),
+    ...groups.map((group) => ({ id: `f.${group}`, type: "star_in_palace", ...palace, star: "tu_vi", group })),
+    ...["cuc_sinh_menh", "menh_sinh_cuc", "cuc_khac_menh", "menh_khac_cuc", "binh_hoa"].map((relation) => ({
+      id: `f.${relation}`, type: "destiny_base", nayin: "son_dau_hoa", nayin_element: "hoa", cuc: "kim_tu_cuc", cuc_element: "kim", relation, life_ruler: "loc_ton", body_ruler: "van_xuong",
+    })),
+    { id: "f.minor", type: "minor_stars", ...palace, main: [{ star: "tu_vi", brightness: "M", ...palace }], same_palace: { six_auspicious: ["ta_phu"] }, opposite: {}, trine_palaces: {}, flank: {} },
+  ];
+  const term = { id: "menh", kind: "palace", label: "Mệnh", aliases: ["Mạng"], gloss: "bản thân", forbidden_literal: [] };
+  const user = { occupation: "kỹ sư", relationship: "doc_than", question: "Có nên đổi việc?", history: [{ question: "Hỏi", answer: "Đáp" }] };
+  const sections = [...FIXED_SECTIONS, ...PALACE_IDS.map((p) => `palace.${p}`), ...TOPIC_IDS.map((t) => `topic.${t}`)];
+  const userPrompts = sections.map((section) =>
+    buildUserPrompt(
+      {
+        section,
+        focus: { ...palace, borrowed_from: null },
+        subject: { gender: "male", age: 25, view_year: 2026 },
+        limits: { ages: [1, 120], years: [2002, 2122] },
+        facts,
+        matches: [{ rule_id: "sat_pha_tham", name_key: "pattern.sat_pha_tham", palace: "menh", branch: "than", effects: [], evidence_fact_ids: ["f.M"] }],
+        kb: [{ key: "palace.menh", body: "KB" }],
+        verses: [{ id: "v1", text: "Câu phú", source: "Nguồn", gloss: "Nghĩa" }],
+        glossary: [term],
+      } as unknown as InterpretContext,
+      user,
+    ),
+  );
+  return createHash("sha256").update(JSON.stringify([SYSTEM_PROMPT, OUTPUT_SCHEMA, retryPrompt(["lỗi"]), userPrompts])).digest("hex").slice(0, 16);
+}
+
+describe("PROMPT_VERSION", () => {
+  it("prompt đổi thì phải tăng version", () => {
+    const current = { version: PROMPT_VERSION, hash: promptHash() };
+    expect(current, "Prompt đã đổi: tăng PROMPT_VERSION trong prompt.ts (cache key), rồi chép version và hash mới vào RELEASED_PROMPT").toEqual(RELEASED_PROMPT);
   });
 });
