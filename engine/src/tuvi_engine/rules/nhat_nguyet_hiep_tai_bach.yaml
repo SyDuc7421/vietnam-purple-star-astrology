@@ -66,6 +66,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [giap_sang]
   note: 'ví dụ của sách: Tài Bạch Mùi có Thiên Phủ, Nhật Ngọ, Nguyệt Thân (giap_sang)'
 - expect: true
   real_chart: {dob: '1945-06-15', hour: 1, gender: female}
@@ -81,6 +82,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [giap_sang]
   note: 'Tài Bạch Sửu có Vũ Khúc, Tham Lang, giáp sáng'
 - expect: true
   real_chart: {dob: '1945-06-26', hour: 1, gender: male}
@@ -96,6 +98,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [giap_ham]
   note: 'có ghi chú: giap_ham'
 - expect: true
   real_chart: {dob: '1944-04-23', hour: 6, gender: male}
@@ -112,6 +115,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise, raise]
+  notes: [gap_cat, giap_sang]
   note: 'có ghi chú: giap_sang, gap_cat'
 - expect: true
   real_chart: {dob: '1945-03-30', hour: 10, gender: female}
@@ -127,6 +131,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower, lower]
+  notes: [gap_sat, giap_ham]
   note: 'có ghi chú: giap_ham, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-26', hour: 7, gender: female}

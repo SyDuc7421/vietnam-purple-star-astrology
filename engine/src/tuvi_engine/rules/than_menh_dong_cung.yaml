@@ -34,6 +34,7 @@ tests:
   stars: {}
   than: ty
   effects: []
+  notes: []
   note: Thân cư Mệnh tại Tý
 - expect: true
   real_chart: {dob: '1940-03-11', hour: 0, gender: male}
@@ -41,6 +42,7 @@ tests:
   stars: {}
   than: mao
   effects: []
+  notes: []
   note: Thân cư Mệnh tại Mão
 - expect: false
   real_chart: {dob: '1940-02-12', hour: 2, gender: male}
@@ -61,20 +63,21 @@ tests:
   than: than
   note: Thân ở Tài Bạch
 - expect: true
-  real_chart: {dob: '1953-03-16', hour: 2, gender: male}
+  real_chart: {dob: '1973-07-11', hour: 6, gender: male}
   menh: suu
   stars:
     ty: ['loc_ton:M']
     suu: ['kinh_duong:D', 'hoa_khoa:D@thai_am']
     ti: [thien_viet]
-  tuan: [ngo, mui]
+  tuan: [dan, mao]
   triet: [ty, suu]
   life_stage: {ty: suy, suu: de_vuong, dan: lam_quan, ti: truong_sinh, mui: thai,
     dau: mo}
   effects: [raise]
+  notes: [sinh_vuong_cat]
   note: "Thân Mệnh ở Trường Sinh hoặc Đế Vượng, có cát tinh đồng cung (sinh_vuong_cat)"
 - expect: true
-  real_chart: {dob: '1973-02-05', hour: 1, gender: male}
+  real_chart: {dob: '1973-07-29', hour: 6, gender: male}
   menh: suu
   stars:
     ty: ['loc_ton:M']
@@ -85,6 +88,7 @@ tests:
   life_stage: {ty: suy, suu: de_vuong, dan: lam_quan, ti: truong_sinh, mui: thai,
     dau: mo}
   effects: []
+  notes: []
   note: "Thân Mệnh ở Đế Vượng nhưng không có cát tinh đồng cung"
 - expect: true
   real_chart: {dob: '1946-06-03', hour: 0, gender: male}
@@ -97,6 +101,7 @@ tests:
   triet: [thin, ti]
   life_stage: {ty: tu, dan: tuyet, ti: truong_sinh, ngo: moc_duc, mui: quan_doi, tuat: suy}
   effects: []
+  notes: []
   note: "có cát tinh nhưng Thân Mệnh ở Mộc Dục, không tăng"
 - expect: true
   real_chart: {dob: '1940-11-18', hour: 0, gender: female}
@@ -110,6 +115,7 @@ tests:
   triet: [ngo, mui]
   life_stage: {ty: mo, mao: suy, ti: lam_quan, mui: moc_duc, tuat: thai, hoi: tuyet}
   effects: [lower]
+  notes: [tuyet_gap_sat]
   note: "Thân Mệnh ở Tuyệt, hai sát tinh đồng cung (tuyet_gap_sat)"
 - expect: true
   real_chart: {dob: '1952-01-28', hour: 0, gender: male}
@@ -122,4 +128,5 @@ tests:
   triet: [dan, mao]
   life_stage: {suu: mo, dan: tuyet, mao: thai, ngo: moc_duc, than: lam_quan, tuat: suy}
   effects: []
+  notes: []
   note: "Thân Mệnh ở Tuyệt, một sát tinh, chưa giảm"

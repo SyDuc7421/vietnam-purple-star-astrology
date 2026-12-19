@@ -64,6 +64,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: 'tuổi Đinh, Mệnh Tý'
 - expect: true
   real_chart: {dob: '1949-02-05', hour: 1, gender: male}
@@ -77,6 +78,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: 'tuổi Kỷ, Vũ Khúc và Tham Lang miếu'
 - expect: true
   real_chart: {dob: '1951-10-12', hour: 8, gender: male}
@@ -90,6 +92,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [raise, lower]
+  notes: [gap_cat, gap_sat]
   note: 'tuổi Tân, Mệnh Dần, hai ghi chú ngược chiều'
 - expect: true
   real_chart: {dob: '1947-06-22', hour: 6, gender: female}
@@ -103,6 +106,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [raise]
+  notes: [gap_cat]
   note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1947-05-31', hour: 5, gender: male}
@@ -115,6 +119,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: false
   real_chart: {dob: '1944-02-06', hour: 11, gender: male}

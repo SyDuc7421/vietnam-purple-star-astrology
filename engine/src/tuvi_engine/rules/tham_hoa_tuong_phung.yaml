@@ -61,6 +61,7 @@ tests:
     ti: ['dia_kiep:D', 'dia_khong:D']
     dau: ['tham_lang:H', 'hoa_tinh:B']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1947-01-21', hour: 6, gender: female}
@@ -70,6 +71,7 @@ tests:
     mao: ['hoa_ky:V@liem_trinh']
     mui: ['tham_lang:M', 'hoa_tinh:H']
   effects: [raise]
+  notes: [mieu_vuong]
   note: 'có ghi chú: mieu_vuong'
 - expect: true
   real_chart: {dob: '1944-08-20', hour: 3, gender: male}
@@ -79,6 +81,7 @@ tests:
     suu: ['da_la:D']
     ti: ['tham_lang:H', 'hoa_tinh:D']
   effects: [lower]
+  notes: [ti_hoi]
   note: 'có ghi chú: ti_hoi'
 - expect: true
   real_chart: {dob: '1945-03-16', hour: 1, gender: male}
@@ -88,6 +91,7 @@ tests:
     dan: ['tham_lang:D', 'da_la:H', 'hoa_tinh:M']
     tuat: ['dia_khong:H']
   effects: [lower]
+  notes: [gap_sat_ky]
   note: 'có ghi chú: gap_sat_ky'
 - expect: true
   real_chart: {dob: '1946-08-31', hour: 3, gender: female}
@@ -98,6 +102,7 @@ tests:
     ngo: ['tham_lang:V', 'kinh_duong:H', 'linh_tinh:D']
     tuat: ['hoa_tinh:M']
   effects: [raise, lower]
+  notes: [gap_sat_ky, mieu_vuong]
   note: 'vừa tăng vừa giảm: mieu_vuong, gap_sat_ky'
 - expect: true
   real_chart: {dob: '1947-09-12', hour: 11, gender: male}
@@ -107,6 +112,7 @@ tests:
     ti: ['da_la:H']
     dau: ['tham_lang:H', 'linh_tinh:H']
   effects: []
+  notes: []
   note: 'Tham Lang ở Mão/Dậu: không tính giảm vì hãm'
 - expect: false
   real_chart: {dob: '1944-03-30', hour: 10, gender: male}

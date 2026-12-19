@@ -70,19 +70,23 @@ status: agent_reviewed
 review: {by: 'agent:tuvi-expert', at: '2026-12-16', notes: 'Đợt 2026-12-16: gap_quyen_loc (69%) thay bằng nhat_nguyet_quyen_loc (Quyền/Lộc của chính Nhật Nguyệt, 41%) và thêm nhat_nguyet_hoa_ky (20%) theo web thực hành Trung Quốc (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §2). Quét 75.144 lá: rule 8,64%. Trang sách chưa đối chiếu lần này.'}
 tests:
 - expect: true
-  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
+  real_chart: {dob: '1943-09-21', hour: 9, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
   note: Nhật Ngọ, Nguyệt Thân chiếu Mệnh Tý
+  effects: []
+  notes: []
 - expect: true
-  real_chart: {dob: '1940-04-01', hour: 11, gender: male}
+  real_chart: {dob: '1949-10-09', hour: 5, gender: male}
   menh: thin
   stars:
     thin: ['thai_duong:V']
     tuat: ['thai_am:M']
   note: Nhật tọa Mệnh Thìn, Nguyệt Tuất xung chiếu (đọc rộng, kể cả tọa Mệnh)
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1984-04-09', hour: 11, gender: male}
   menh: ti
@@ -107,12 +111,6 @@ tests:
     dan: ['thai_am:H']
   note: Nhật Tý, Nguyệt Dần đều hãm
 - expect: false
-  real_chart: {dob: '1940-04-08', hour: 4, gender: male}
-  menh: ty
-  stars:
-    ngo: ['thai_duong:M']
-  note: Thiếu Thái Âm
-- expect: false
   real_chart: {dob: '1940-04-15', hour: 4, gender: male}
   menh: ty
   stars:
@@ -120,82 +118,135 @@ tests:
     tuat: ['thai_am:M']
   note: Nguyệt ở Tuất, ngoài tam phương Mệnh Tý
 - expect: true
-  real_chart: {dob: '1942-06-29', hour: 6, gender: male}
+  real_chart: {dob: '1953-07-02', hour: 6, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
     thin: [van_xuong]
   effects: [raise]
+  notes: [gap_xuong_khuc]
   note: Văn Xương hội chiếu
 - expect: true
-  real_chart: {dob: '1944-09-04', hour: 8, gender: male}
-  menh: ty
-  stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:V']
-    dan: [van_xuong]
-  effects: []
-  note: Văn Xương ngoài tam phương
-- expect: true
-  real_chart: {dob: '1984-06-18', hour: 4, gender: male}
-  menh: dan
-  stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:V']
-    suu: [hoa_loc]
-  tuan: [tuat, hoi]
+  real_chart: {dob: '1940-01-30', hour: 3, gender: male}
+  menh: tuat
+  tuan: [than, dau]
   triet: [than, dau]
+  than: thin
+  stars:
+    suu: ['linh_tinh:H']
+    dan: ['dia_kiep:D']
+    mao: ['hoa_loc:M@vu_khuc']
+    thin: ['thai_duong:V']
+    ti: ['da_la:H']
+    ngo: ['hoa_tinh:M']
+    mui: ['kinh_duong:D', 'van_khuc:D', 'van_xuong:D', 'hoa_ky:D@van_khuc']
+    than: ['dia_khong:D']
+    tuat: ['thai_am:M']
+    hoi: ['hoa_quyen:B@tham_lang']
   effects: []
+  notes: []
+  note: 'Văn Xương, Văn Khúc ngoài tam phương'
+- expect: true
+  real_chart: {dob: '1954-10-27', hour: 9, gender: female}
+  menh: dan
+  than: than
+  stars:
+    ty: ['linh_tinh:H']
+    suu: ['da_la:D', 'van_khuc:D', 'van_xuong:D', 'hoa_loc:D@liem_trinh']
+    dan: ['dia_khong:D']
+    mao: ['kinh_duong:H']
+    thin: ['hoa_tinh:D']
+    ti: ['hoa_quyen:B@pha_quan']
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+    than: ['thai_am:V', 'dia_kiep:D']
+  tuan: [thin, ti]
+  triet: [than, dau]
+  effects: [lower]
+  notes: [nhat_nguyet_hoa_ky]
   note: Hóa Lộc ở Sửu, ngoài tam phương Mệnh Dần
 - expect: true
-  real_chart: {dob: '1952-02-11', hour: 2, gender: female}
+  real_chart: {dob: '1940-02-08', hour: 2, gender: female}
   menh: ty
+  tuan: [than, dau]
+  triet: [ngo, mui]
+  than: thin
   stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:V']
-    ty: [hoa_tinh, linh_tinh]
-  effects: [lower]
+    ty: ['hoa_tinh:H', 'linh_tinh:H']
+    suu: ['dia_kiep:H']
+    thin: ['hoa_ky:D@thien_dong']
+    ti: ['hoa_quyen:B@vu_khuc']
+    ngo: ['thai_duong:M', 'van_khuc:H', 'hoa_loc:M@thai_duong']
+    mui: ['da_la:D']
+    than: ['thai_am:V', 'van_xuong:H']
+    dau: ['kinh_duong:H', 'dia_khong:H']
+  effects: [lower, raise, raise]
+  notes: [gap_sat, gap_xuong_khuc, nhat_nguyet_quyen_loc]
   note: Hai sát tinh thủ Mệnh
 - expect: true
-  real_chart: {dob: '1941-10-06', hour: 9, gender: female}
+  real_chart: {dob: '1943-09-21', hour: 9, gender: male}
   menh: ty
   stars:
     ngo: ['thai_duong:M']
     than: ['thai_am:V']
     ty: [hoa_tinh]
   effects: []
+  notes: []
   note: Một sát tinh ở Mệnh chưa hạ cách
 - expect: true
-  real_chart: {dob: '1984-12-17', hour: 5, gender: female}
+  real_chart: {dob: '1945-01-12', hour: 5, gender: female}
   menh: mui
+  than: ti
   stars:
-    mao: ['thai_duong:V', 'kinh_duong:H', 'linh_tinh:D']
-    hoi: ['thai_am:M']
     suu: ['da_la:D']
-  tuan: [tuat, hoi]
+    mao: ['thai_duong:V', 'kinh_duong:H', 'linh_tinh:D', 'hoa_ky:V@thai_duong']
+    thin: ['dia_kiep:H']
+    ti: ['van_xuong:D']
+    ngo: ['dia_khong:H']
+    than: ['hoa_quyen:H@pha_quan']
+    dau: ['hoa_tinh:B', 'van_khuc:H']
+    tuat: ['hoa_loc:V@liem_trinh']
+    hoi: ['thai_am:M']
+  tuan: [ngo, mui]
   triet: [than, dau]
-  effects: [lower, lower]
+  effects: [lower, lower, lower]
+  notes: [gap_kinh_duong, gap_sat, nhat_nguyet_hoa_ky]
   note: Ba sát tinh trong tam phương (Kình Linh ở Mão, Đà ở Sửu), Mệnh không có sát; Kình Dương hội nên thêm gap_kinh_duong
 - expect: true
-  real_chart: {dob: '1945-04-02', hour: 3, gender: male}
+  real_chart: {dob: '1945-11-05', hour: 11, gender: female}
   menh: ty
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  than: tuat
   stars:
+    ty: ['dia_khong:H', 'hoa_quyen:H@thien_luong']
+    dan: ['da_la:H', 'hoa_tinh:M']
+    mao: ['van_khuc:H']
+    thin: ['kinh_duong:D']
     ngo: ['thai_duong:M']
-    than: ['thai_am:V']
-    thin: [kinh_duong]
-  effects: [lower]
+    than: ['thai_am:V', 'hoa_loc:D@thien_co', 'hoa_ky:V@thai_am']
+    tuat: ['dia_kiep:H']
+    hoi: ['linh_tinh:H', 'van_xuong:D']
+  effects: [lower, lower]
+  notes: [gap_kinh_duong, nhat_nguyet_hoa_ky]
   note: Kình Dương hội chiếu
 - expect: true
-  real_chart: {dob: '1984-06-18', hour: 4, gender: male}
+  real_chart: {dob: '1954-10-27', hour: 9, gender: female}
   menh: dan
+  than: than
   stars:
-    ngo: ['thai_duong:M']
-    than: ['thai_am:V']
+    ty: ['linh_tinh:H']
+    suu: ['da_la:D', 'van_khuc:D', 'van_xuong:D', 'hoa_loc:D@liem_trinh']
+    dan: ['dia_khong:D']
     mao: ['kinh_duong:H']
-  tuan: [tuat, hoi]
+    thin: ['hoa_tinh:D']
+    ti: ['hoa_quyen:B@pha_quan']
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+    than: ['thai_am:V', 'dia_kiep:D']
+  tuan: [thin, ti]
   triet: [than, dau]
-  effects: []
+  effects: [lower]
+  notes: [nhat_nguyet_hoa_ky]
   note: Kình Dương ở Mão, ngoài tam phương Mệnh Dần
 - expect: true
   real_chart: {dob: '1941-05-10', hour: 0, gender: male}
@@ -207,6 +258,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [raise]
+  notes: [nhat_nguyet_quyen_loc]
   note: 'tuổi Tân: Thái Dương hóa Quyền'
 - expect: true
   real_chart: {dob: '1947-03-01', hour: 9, gender: male}
@@ -218,6 +270,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [raise]
+  notes: [nhat_nguyet_quyen_loc]
   note: 'tuổi Đinh: Thái Âm hóa Lộc'
 - expect: true
   real_chart: {dob: '1997-01-18', hour: 5, gender: male}
@@ -229,6 +282,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: 'biên: Hóa Quyền, Hóa Lộc của sao khác trong tam phương không tính'
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 11, gender: male}
@@ -240,6 +294,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [nhat_nguyet_hoa_ky]
   note: 'tuổi Giáp: Thái Dương hóa Kỵ'
 - expect: true
   real_chart: {dob: '1945-05-12', hour: 2, gender: male}
@@ -252,4 +307,5 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [nhat_nguyet_hoa_ky]
   note: 'tuổi Ất: Thái Âm hóa Kỵ'

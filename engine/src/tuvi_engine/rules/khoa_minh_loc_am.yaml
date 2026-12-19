@@ -48,6 +48,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-12-02', hour: 0, gender: female}
@@ -61,6 +62,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1945-10-23', hour: 3, gender: female}
@@ -73,6 +75,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: 'có ghi chú: gap_tuan_triet'
 - expect: true
   real_chart: {dob: '1946-09-26', hour: 2, gender: male}
@@ -85,6 +88,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [loc_gap_tuan_triet]
   note: 'có ghi chú: loc_gap_tuan_triet'
 - expect: false
   real_chart: {dob: '1945-03-29', hour: 6, gender: male}

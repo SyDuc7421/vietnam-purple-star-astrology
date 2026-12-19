@@ -82,6 +82,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [raise]
+  notes: [dac_dia]
   note: đắc địa ở Sửu (tuổi Quý); một mình Thiên Việt ở tam phương chưa đủ quý nhân
 - expect: true
   real_chart: {dob: '1940-02-12', hour: 5, gender: male}
@@ -91,6 +92,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [ham_dia]
   note: hãm địa ở Dậu (tuổi Canh)
 - expect: true
   real_chart: {dob: '1946-02-25', hour: 8, gender: male}
@@ -101,6 +103,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [ham_dia]
   note: hãm ở Ngọ; Tử Vi ở Phụ Mẫu ngoài tam phương
 - expect: true
   real_chart: {dob: '1943-05-10', hour: 4, gender: female}
@@ -112,6 +115,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [lower, raise, raise]
+  notes: [dac_dia, gap_hoa_tinh_tu_mo, gap_khong_kiep]
   note: Kình Hỏa đồng cung ở tứ mộ — luôn kèm Không/Kiếp ở tam phương trên lá thật
 - expect: true
   real_chart: {dob: '1940-02-12', hour: 5, gender: female}
@@ -121,6 +125,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower, lower]
+  notes: [gap_hoa_tinh, ham_dia]
   note: Hỏa Tinh đồng cung nhưng ở Dậu, không phải tứ mộ — thành xung phá
 - expect: true
   real_chart: {dob: '1950-09-18', hour: 0, gender: male}
@@ -131,6 +136,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower, lower]
+  notes: [gap_hoa_tinh, ham_dia]
   note: Hỏa Tinh ở Quan Lộc (tam phương), Kình Dương hãm
 - expect: true
   real_chart: {dob: '1940-01-15', hour: 6, gender: male}
@@ -142,6 +148,7 @@ tests:
   tuan: [than, dau]
   triet: [than, dau]
   effects: [raise]
+  notes: [dac_dia]
   note: biên — Hỏa Tinh ở tam phương nhưng Kình Dương ở tứ mộ, không tính xung phá
 - expect: true
   real_chart: {dob: '1947-02-03', hour: 7, gender: male}
@@ -152,6 +159,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [raise, raise]
+  notes: [dac_dia, gap_tu_phu]
   note: Tử Vi đồng cung, Kình Dương ở tứ mộ
 - expect: true
   real_chart: {dob: '1940-02-19', hour: 5, gender: male}
@@ -161,9 +169,10 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [ham_dia]
   note: Thiên Phủ đồng cung nhưng Kình Dương không ở tứ mộ
 - expect: true
-  real_chart: {dob: '1940-12-30', hour: 4, gender: male}
+  real_chart: {dob: '1941-01-03', hour: 4, gender: male}
   menh: dau
   stars:
     mao: ['dia_kiep:H']
@@ -171,6 +180,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower, lower]
+  notes: [gap_khong_kiep, ham_dia]
   note: Địa Kiếp ở Thiên Di xung chiếu
 - expect: true
   real_chart: {dob: '1942-02-16', hour: 2, gender: male}
@@ -181,6 +191,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [ham_dia]
   note: biên — Địa Kiếp ở Phụ Mẫu, ngoài tam phương
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 5, gender: male}
@@ -190,6 +201,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower, lower]
+  notes: [gap_ky, ham_dia]
   note: Hóa Kỵ đồng cung (tuổi Canh)
 - expect: true
   real_chart: {dob: '1949-05-30', hour: 11, gender: male}
@@ -201,6 +213,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower, raise]
+  notes: [dac_dia, gap_ky]
   note: Hóa Kỵ ở Tài Bạch, Kình Dương đắc địa
 - expect: true
   real_chart: {dob: '1945-02-19', hour: 10, gender: male}
@@ -213,6 +226,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise, raise]
+  notes: [dac_dia, gap_khoi_viet]
   note: đủ Khôi Việt ở tam phương (tuổi Ất); Hóa Kỵ ở Huynh Đệ ngoài tam phương
 - expect: false
   real_chart: {dob: '1941-01-27', hour: 3, gender: male}

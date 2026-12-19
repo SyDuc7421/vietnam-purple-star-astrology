@@ -48,6 +48,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: 'Hữu Bật đơn thủ, không sát, không Kỵ'
 - expect: true
   real_chart: {dob: '1940-05-11', hour: 8, gender: male}
@@ -60,6 +61,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Tả Hữu đồng cung (Sửu, Mùi)'
 - expect: true
   real_chart: {dob: '1940-11-30', hour: 8, gender: male}
@@ -73,6 +75,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [don_thu_gap_sat_ky]
   note: 'Tả Phù đơn thủ, sát tinh đồng cung'
 - expect: true
   real_chart: {dob: '1941-12-20', hour: 10, gender: male}
@@ -85,6 +88,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [don_thu_gap_sat_ky]
   note: 'Hữu Bật đơn thủ, Hóa Kỵ đồng cung, không sát'
 - expect: true
   real_chart: {dob: '1940-04-27', hour: 8, gender: male}
@@ -99,6 +103,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [don_thu_gap_sat_ky]
   note: 'Tả Hữu chia ở Mệnh và Phu Thê (Phu Thê Ngọ), Phu Thê có Hóa Kỵ'
 - expect: true
   real_chart: {dob: '1940-04-13', hour: 8, gender: male}
@@ -112,6 +117,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'biên: sát tinh chỉ ở tam phương, không đồng cung'
 - expect: true
   real_chart: {dob: '1940-03-09', hour: 4, gender: male}
@@ -125,6 +131,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'biên: sao kia hội ở tam phương (đủ Tả Hữu), có sát đồng cung, không phải đơn thủ'
 - expect: false
   real_chart: {dob: '1940-03-09', hour: 2, gender: male}

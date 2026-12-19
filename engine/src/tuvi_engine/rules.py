@@ -159,7 +159,7 @@ def evaluate(cond: dict, ctx: Context) -> Result:
     raise ValueError(f"Primitive không hỗ trợ: {op}")
 
 
-REQUIRED = {"id", "name_key", "scope", "when", "status", "tests"}
+REQUIRED = {"id", "name_key", "scope", "when", "sources", "status", "tests"}
 # Nguồn của rule (docs/decisions/013-nguon-rule.md): trường bắt buộc theo loại `work`
 SOURCE_WORKS = {"quanshu_vi", "quanshu_zh", "convention", "inference"}
 _SOURCE_FIELDS = {"quanshu_vi": ("loc",), "quanshu_zh": ("quote_zh", "loc"), "convention": ("note",), "inference": ("note",)}
@@ -177,7 +177,7 @@ def validate_sources(sources: list[dict]) -> None:
         for field in _SOURCE_FIELDS[work]:
             if not str(s.get(field, "")).strip():
                 raise ValueError(f"sources: {work} thiếu {field}")
-        if work == "quanshu_vi" and not re.fullmatch(r"tr\.\d+(–\d+)?", s["loc"]):
+        if work == "quanshu_vi" and not re.fullmatch(r"tr\.\d+(–\d+)?", str(s["loc"])):
             raise ValueError(f"sources: loc phải dạng tr.N hoặc tr.N–M: {s['loc']}")
 
 
@@ -193,11 +193,10 @@ def _validate(rule: dict, source: str) -> dict:
     for m in rule.get("modifiers", []):
         if m["effect"] not in ("raise", "lower"):
             raise ValueError(f"{source}: effect phải là raise|lower")
-    if "sources" in rule:
-        try:
-            validate_sources(rule["sources"])
-        except ValueError as e:
-            raise ValueError(f"{source}: {e}") from None
+    try:
+        validate_sources(rule["sources"])
+    except ValueError as e:
+        raise ValueError(f"{source}: {e}") from None
     return rule
 
 

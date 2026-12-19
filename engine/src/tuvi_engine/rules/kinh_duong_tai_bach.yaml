@@ -48,6 +48,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [dac_dia]
   note: Kình Dương đắc địa ở tứ mộ
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 7, gender: male}
@@ -62,6 +63,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [ham_dia]
   note: Kình Dương hãm
 - expect: true
   real_chart: {dob: '1944-02-27', hour: 8, gender: male}
@@ -75,6 +77,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower, lower]
+  notes: [gap_khong_kiep, ham_dia]
   note: Kình Dương hãm, Không/Kiếp ở tam phương
 - expect: true
   real_chart: {dob: '1945-03-18', hour: 7, gender: male}
@@ -88,6 +91,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [dac_dia]
   note: 'đắc địa gặp Không/Kiếp: câu sách chỉ nói khi hãm'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 1, gender: male}

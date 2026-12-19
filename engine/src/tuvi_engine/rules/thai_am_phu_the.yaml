@@ -61,6 +61,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nam_mieu_vuong]
   note: 'nam mệnh, Thái Âm miếu'
 - expect: true
   real_chart: {dob: '1940-03-16', hour: 3, gender: female}
@@ -75,6 +76,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'nữ mệnh, Thái Âm miếu: không có ghi chú nam mệnh (sai giới)'
 - expect: true
   real_chart: {dob: '1940-03-02', hour: 0, gender: male}
@@ -89,6 +91,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nam_mieu_vuong]
   note: 'nam mệnh, Thái Âm vượng cùng Thiên Đồng ở Tý'
 - expect: true
   real_chart: {dob: '1940-05-25', hour: 8, gender: male}
@@ -101,6 +104,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'biên: Thái Âm đắc (Mùi) không phải miếu vượng'
 - expect: true
   real_chart: {dob: '1940-07-06', hour: 1, gender: female}
@@ -115,6 +119,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'nữ mệnh, Thái Âm hãm, ít cát tinh nhưng tự hóa Khoa nên không hạ'
 - expect: true
   real_chart: {dob: '1940-07-06', hour: 1, gender: male}
@@ -129,6 +134,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'nam mệnh, Thái Âm hãm, ít cát tinh nhưng tự hóa Khoa nên không hạ'
 - expect: true
   real_chart: {dob: '1940-02-24', hour: 10, gender: male}
@@ -143,6 +149,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Thái Âm hãm nhưng có từ hai cát tinh ở tam phương giải'
 - expect: false
   real_chart: {dob: '1940-02-17', hour: 4, gender: male}
@@ -179,6 +186,7 @@ tests:
     dan: ['thai_am:H', 'loc_ton:M']
     tuat: ['thien_dong:H']
   effects: [lower]
+  notes: [ham_thieu_cat]
   note: 'nam mệnh, Thái Âm hãm, ít cát tinh: hạ cả hai giới'
 - expect: true
   real_chart: {dob: '1944-07-25', hour: 3, gender: female}
@@ -189,6 +197,7 @@ tests:
     dan: ['thai_am:H', 'loc_ton:M']
     tuat: ['thien_dong:H']
   effects: [lower]
+  notes: [ham_thieu_cat]
   note: 'nữ mệnh, Thái Âm hãm, tam phương dưới hai cát tinh, không tự hóa'
 - expect: true
   real_chart: {dob: '1945-03-03', hour: 5, gender: female}
@@ -200,6 +209,7 @@ tests:
     hoi: ['hoa_quyen:B@thien_luong']
     mao: ['loc_ton:M']
   effects: [lower]
+  notes: [thai_am_hoa_ky]
   note: 'tuổi Ất, Thái Âm hóa Kỵ, không hãm thiếu cát'
 - expect: true
   real_chart: {dob: '1945-03-03', hour: 11, gender: male}
@@ -210,4 +220,5 @@ tests:
     suu: ['thai_duong:D', 'thai_am:V', 'hoa_ky:D@thai_am']
     ti: ['hoa_quyen:B@thien_luong']
   effects: [raise, lower]
+  notes: [nam_mieu_vuong, thai_am_hoa_ky]
   note: 'nam mệnh, Thái Âm sáng nhưng hóa Kỵ: có cả hai ghi chú'

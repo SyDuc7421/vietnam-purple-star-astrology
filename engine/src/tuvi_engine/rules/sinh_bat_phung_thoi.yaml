@@ -38,11 +38,13 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Liêm Trinh thủ Mệnh bị Tuần/Triệt; khớp 2,48%, luôn kèm tuan_triet_an_menh; thêm chồng cách với tu_phu_vu_tuong (50%), phu_tuong_trieu_vien (21%) vào definition và mục đọc cùng trong KB. Không Vong chỉ gồm Tuần/Triệt, chưa tính Thiên Không (tr.139); người dùng đã chốt giữ nguyên. 12 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1964-03-09', hour: 0, gender: male}
+  real_chart: {dob: '1964-09-02', hour: 6, gender: male}
   menh: dan
   stars:
     dan: [liem_trinh]
   tuan: [dan, mao]
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-01-15', hour: 11, gender: male}
   menh: dan
@@ -55,6 +57,7 @@ tests:
     dan: [liem_trinh, hoa_tinh]
   tuan: [dan, mao]
   effects: [lower]
+  notes: [gap_hoa_tinh]
   note: Hỏa Tinh cùng Liêm Trinh ở Mệnh
 - expect: true
   real_chart: {dob: '1944-09-04', hour: 2, gender: female}
@@ -65,6 +68,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Hỏa Tinh ở cung ngoài Mệnh (tam phương) không tính
 - expect: true
   real_chart: {dob: '1958-11-17', hour: 7, gender: female}
@@ -75,6 +79,7 @@ tests:
   tuan: [thin, ti]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh ngay Mệnh
 - expect: true
   real_chart: {dob: '1944-11-20', hour: 5, gender: male}
@@ -84,15 +89,17 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: một sát tinh chưa đủ giảm
 - expect: true
-  real_chart: {dob: '1986-03-10', hour: 10, gender: male}
+  real_chart: {dob: '1986-10-27', hour: 5, gender: male}
   menh: ti
   stars:
     ti: ['liem_trinh:H', 'tham_lang:H']
   tuan: [tuat, hoi]
   triet: [thin, ti]
   effects: [raise]
+  notes: [liem_tham_ty_hoi]
   note: Liêm Tham ở Tỵ gặp Triệt
 - expect: true
   real_chart: {dob: '1986-04-28', hour: 5, gender: male}
@@ -102,6 +109,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [thin, ti]
   effects: [raise]
+  notes: [liem_tham_ty_hoi]
   note: Liêm Tham ở Hợi gặp Tuần/Triệt; Liêm Trinh ở Tỵ Hợi luôn đồng cung Tham Lang nên không có test Liêm Tỵ thiếu Tham
 - expect: false
   real_chart: {dob: '1945-05-07', hour: 9, gender: male}
@@ -129,6 +137,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh trong tam phương (một ở Mệnh, hai ở cung khác), tam phương gồm cả Mệnh
 - expect: true
   real_chart: {dob: '1941-02-17', hour: 10, gender: female}
@@ -141,4 +150,5 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở các cung tam phương khác Mệnh thì giảm

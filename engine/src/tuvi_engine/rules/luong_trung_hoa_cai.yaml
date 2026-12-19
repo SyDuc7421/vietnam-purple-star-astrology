@@ -22,6 +22,8 @@ tests:
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc, dia_kiep]
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-01-15', hour: 7, gender: male}
   menh: ngo
@@ -40,6 +42,8 @@ tests:
   menh: ngo
   stars:
     ngo: [loc_ton, hoa_loc, dia_khong]
+  effects: []
+  notes: []
 - expect: true
   real_chart: {dob: '1946-11-11', hour: 6, gender: male}
   menh: ti
@@ -50,6 +54,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Lộc Tồn, Hóa Lộc, Địa Không, Địa Kiếp cùng ở Mệnh (Không Kiếp chỉ đồng cung ở Tỵ Hợi)
 - expect: false
   real_chart: {dob: '1940-11-25', hour: 5, gender: male}

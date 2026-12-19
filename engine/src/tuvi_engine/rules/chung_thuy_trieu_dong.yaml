@@ -50,6 +50,7 @@ tests:
     ti: ['thien_co:B']
     dau: ['tieu_hao:D']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1947-04-22', hour: 1, gender: female}
@@ -59,6 +60,7 @@ tests:
     mao: ['thien_co:M', 'cu_mon:M', 'dai_hao:D']
     dau: ['tieu_hao:D']
   effects: [raise]
+  notes: [gap_co_cu]
   note: 'có ghi chú: gap_co_cu'
 - expect: true
   real_chart: {dob: '1947-07-22', hour: 4, gender: female}
@@ -70,6 +72,7 @@ tests:
     dau: ['tieu_hao:D']
     hoi: ['thien_co:B']
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: 'có ghi chú: gap_khong_kiep'
 - expect: true
   real_chart: {dob: '1947-05-18', hour: 7, gender: female}
@@ -80,6 +83,7 @@ tests:
     mao: ['dai_hao:D']
     dau: ['tham_lang:H', 'tieu_hao:D']
   effects: [lower]
+  notes: [gap_tham_liem]
   note: 'có ghi chú: gap_tham_liem'
 - expect: true
   real_chart: {dob: '1953-08-09', hour: 4, gender: female}
@@ -90,6 +94,7 @@ tests:
     mui: ['dia_khong:H']
     dau: ['dai_hao:D']
   effects: [raise, lower]
+  notes: [gap_co_cu, gap_khong_kiep]
   note: 'vừa tăng vừa giảm: gap_co_cu, gap_khong_kiep'
 - expect: false
   real_chart: {dob: '1945-02-18', hour: 2, gender: female}

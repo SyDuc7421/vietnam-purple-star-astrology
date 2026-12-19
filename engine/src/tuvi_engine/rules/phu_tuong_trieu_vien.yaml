@@ -54,13 +54,15 @@ tests:
     ngo: [thien_phu]
     tuat: [thien_tuong]
   effects: []
+  notes: []
 - expect: true
-  real_chart: {dob: '1941-06-23', hour: 4, gender: male}
+  real_chart: {dob: '1979-04-03', hour: 2, gender: male}
   menh: dan
   stars:
     ngo: [thien_phu, hoa_ky]
     tuat: [thien_tuong]
   effects: [lower]
+  notes: [gap_ky]
   note: gặp Hóa Kỵ
 - expect: false
   real_chart: {dob: '1940-01-01', hour: 0, gender: male}
@@ -88,6 +90,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
   real_chart: {dob: '1948-05-17', hour: 9, gender: male}
@@ -100,6 +103,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương
 - expect: true
   real_chart: {dob: '1951-05-28', hour: 9, gender: male}
@@ -112,6 +116,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
   real_chart: {dob: '1969-03-24', hour: 1, gender: male}
@@ -122,6 +127,7 @@ tests:
   tuan: [dan, mao]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Mệnh bị Tuần
 - expect: true
   real_chart: {dob: '1974-03-25', hour: 8, gender: male}
@@ -132,15 +138,17 @@ tests:
   tuan: [ty, suu]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Mệnh bị Triệt
 - expect: true
-  real_chart: {dob: '1940-01-29', hour: 5, gender: male}
+  real_chart: {dob: '1945-12-11', hour: 4, gender: female}
   menh: than
   stars:
     than: [liem_trinh]
     ty: [thien_phu]
     thin: [thien_tuong]
   effects: []
+  notes: []
   note: dương Mệnh Thân (Tướng ở Tài Bạch Thìn, Phủ ở Quan Lộc Tý)
 - expect: false
   real_chart: {dob: '1954-03-22', hour: 7, gender: male}

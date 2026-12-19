@@ -41,6 +41,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 1, gender: female}
@@ -53,6 +54,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
+  notes: [gap_tuan_triet]
   note: 'có ghi chú: gap_tuan_triet'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 8, gender: male}
@@ -65,6 +67,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1944-03-30', hour: 5, gender: female}
@@ -77,6 +80,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise, lower]
+  notes: [gap_sat, gap_tuan_triet]
   note: 'vừa tăng vừa giảm: gap_tuan_triet, gap_sat'
 - expect: true
   real_chart: {dob: '1951-06-23', hour: 9, gender: male}
@@ -91,6 +95,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: 'ngoại lệ: Thiên Phủ cùng Liêm Trinh gặp Triệt, không tăng'
 - expect: false
   real_chart: {dob: '1944-02-07', hour: 6, gender: male}

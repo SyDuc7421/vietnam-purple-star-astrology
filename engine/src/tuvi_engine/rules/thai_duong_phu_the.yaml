@@ -75,6 +75,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nu_mieu_vuong_gap_cat]
   note: 'nữ mệnh, Thái Dương miếu gặp cát tinh'
 - expect: true
   real_chart: {dob: '1940-02-17', hour: 8, gender: male}
@@ -89,6 +90,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nam_mieu_vuong_gap_cat]
   note: 'nam mệnh, Thái Dương sáng gặp cát tinh'
 - expect: true
   real_chart: {dob: '1940-04-06', hour: 10, gender: female}
@@ -103,6 +105,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'nữ mệnh, Thái Dương sáng nhưng chỉ một cát tinh'
 - expect: true
   real_chart: {dob: '1940-04-20', hour: 9, gender: male}
@@ -117,6 +120,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Thái Dương sáng, đủ cát tinh nhưng sát nặng: không nâng'
 - expect: true
   real_chart: {dob: '1940-04-13', hour: 3, gender: male}
@@ -131,6 +135,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [ham_gap_sat]
   note: 'Thái Dương hãm, sát tinh nặng'
 - expect: true
   real_chart: {dob: '1940-02-17', hour: 0, gender: male}
@@ -145,6 +150,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Thái Dương hãm, sát nhẹ: chưa hạ'
 - expect: true
   real_chart: {dob: '1944-02-05', hour: 0, gender: male}
@@ -157,6 +163,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [thai_duong_hoa_ky]
   note: 'tuổi Giáp: Thái Dương hóa Kỵ tại Phu Thê'
 - expect: false
   real_chart: {dob: '1944-01-29', hour: 7, gender: male}

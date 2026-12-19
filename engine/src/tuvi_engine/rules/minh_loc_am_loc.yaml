@@ -59,6 +59,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: 'Hóa Lộc ở Mệnh, Lộc Tồn ở cung lục hợp'
 - expect: true
   real_chart: {dob: '1944-06-28', hour: 4, gender: male}
@@ -71,6 +72,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: 'Lộc Tồn ở Mệnh, Hóa Lộc ở cung lục hợp'
 - expect: true
   real_chart: {dob: '1945-08-09', hour: 10, gender: female}
@@ -84,6 +86,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [gap_khoa_quyen]
   note: 'có ghi chú: gap_khoa_quyen'
 - expect: true
   real_chart: {dob: '1944-06-28', hour: 7, gender: female}
@@ -98,6 +101,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1946-03-28', hour: 7, gender: female}
@@ -111,6 +115,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [loc_ton_tuan_triet]
   note: 'có ghi chú: loc_ton_tuan_triet, Lộc Tồn ở cung lục hợp bị Tuần hoặc Triệt'
 - expect: false
   real_chart: {dob: '1944-01-26', hour: 4, gender: male}

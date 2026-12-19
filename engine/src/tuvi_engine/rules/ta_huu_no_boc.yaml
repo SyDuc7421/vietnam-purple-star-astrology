@@ -41,6 +41,7 @@ tests:
     than: ['dia_khong:D']
     tuat: [huu_bat]
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-02-28', hour: 11, gender: male}
@@ -53,6 +54,7 @@ tests:
     ti: ['tieu_hao:H', ta_phu]
     dau: [huu_bat]
   effects: [raise]
+  notes: [du_doi]
   note: 'có ghi chú: du_doi; sát tinh, Hao chỉ ở cung tam hợp và xung chiếu nên không gap_sat'
 - expect: true
   real_chart: {dob: '1944-06-29', hour: 3, gender: male}
@@ -63,6 +65,7 @@ tests:
     dan: ['dia_kiep:D']
     than: ['dia_khong:D', ta_phu]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 11, gender: female}
@@ -75,6 +78,7 @@ tests:
     ti: [ta_phu]
     dau: ['linh_tinh:H', huu_bat]
   effects: [raise, lower]
+  notes: [du_doi, gap_sat]
   note: 'vừa tăng vừa giảm: du_doi, gap_sat'
 - expect: true
   real_chart: {dob: '1944-04-25', hour: 3, gender: female}
@@ -87,6 +91,7 @@ tests:
     mui: [ta_phu, huu_bat]
     hoi: ['hoa_tinh:H']
   effects: [raise]
+  notes: [du_doi]
   note: Tả Hữu đồng cung
 - expect: true
   real_chart: {dob: '1944-01-26', hour: 9, gender: female}
@@ -97,6 +102,7 @@ tests:
     thin: [ta_phu]
     tuat: [huu_bat, 'hoa_ky:D@thai_duong']
   effects: [lower]
+  notes: [gap_sat]
   note: 'Hóa Kỵ đồng cung, không sát tinh (Hán văn kể Hao, Kỵ); Tả Phù ở xung chiếu nên không du_doi'
 - expect: true
   real_chart: {dob: '1944-08-08', hour: 7, gender: male}
@@ -107,6 +113,7 @@ tests:
     ti: ['tieu_hao:H', huu_bat]
     dau: ['hoa_tinh:B', ta_phu]
   effects: [raise, lower]
+  notes: [du_doi, gap_sat]
   note: 'Tiểu Hao đồng cung, không sát tinh; Tả Phù ở tam hợp nên du_doi'
 - expect: false
   real_chart: {dob: '1944-03-04', hour: 5, gender: female}

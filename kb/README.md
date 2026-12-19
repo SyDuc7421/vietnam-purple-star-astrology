@@ -66,7 +66,7 @@ Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo
 
 ## Trạng thái hiện tại
 
-Toàn bộ 779 entry là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 1.564 entry Markdown là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
 
 432 entry `star_palace` (version 2–3) viết lại theo từng sao × cung: đọc đoạn sao (part-02), bài ca Mệnh (part-04) và đoạn "Có sao X…" trong phần luận 12 cung (part-04, part-05) của Tử Vi Đẩu Số Toàn Thư; nhóm đắc tính khớp sao đồng cung cố định của engine; mỗi lô được một agent đối chiếu lại với sách. `sources` ghi trang sách và "phần còn lại theo thông lệ" cho câu suy diễn. `engine/tests/test_kb.py` kiểm phần "Cần lưu ý" không chép giữa các cung của cùng một sao.
 

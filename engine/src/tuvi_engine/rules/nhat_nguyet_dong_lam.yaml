@@ -91,6 +91,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
+  notes: [chieu_menh]
   note: 'dạng chiếu: Nhật Nguyệt ở Mùi, Mệnh Sửu vô chính diệu, sinh ban đêm'
 - expect: true
   real_chart: {dob: '1944-07-09', hour: 5, gender: male}
@@ -106,6 +107,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise, raise]
+  notes: [chieu_menh, sinh_ban_ngay]
   note: 'dạng chiếu, sinh ban ngày: cặp sao ở Mùi'
 - expect: true
   real_chart: {dob: '1947-08-16', hour: 7, gender: female}
@@ -121,6 +123,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: 'dạng thủ Mệnh Sửu, sinh ban ngày, có Hóa nhưng chưa đủ bốn cát tinh'
 - expect: true
   real_chart: {dob: '1944-10-16', hour: 8, gender: male}
@@ -134,6 +137,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [thieu_khoa_quyen_loc]
   note: 'có ghi chú: thieu_khoa_quyen_loc'
 - expect: true
   real_chart: {dob: '1950-05-13', hour: 9, gender: male}
@@ -147,6 +151,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [gap_cat]
   note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1947-08-05', hour: 0, gender: female}
@@ -160,6 +165,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1946-06-02', hour: 5, gender: female}
@@ -174,6 +180,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [raise, raise]
+  notes: [gap_cat, tuoi_hop_cach]
   note: 'có ghi chú: tuoi_hop_cach, gap_cat'
 - expect: true
   real_chart: {dob: '1952-03-14', hour: 8, gender: male}
@@ -188,6 +195,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [raise]
+  notes: [sinh_ban_ngay]
   note: 'có ghi chú: sinh_ban_ngay, dạng thủ Mệnh Mùi'
 - expect: true
   real_chart: {dob: '1945-12-08', hour: 11, gender: female}
@@ -201,6 +209,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [sinh_ban_dem]
   note: 'có ghi chú: sinh_ban_dem'
 - expect: false
   real_chart: {dob: '1944-03-21', hour: 8, gender: female}

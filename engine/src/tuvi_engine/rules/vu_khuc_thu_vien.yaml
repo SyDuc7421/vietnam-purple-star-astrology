@@ -68,6 +68,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: 'đủ điều kiện, không ghi chú'
 - expect: true
   real_chart: {dob: '1948-03-23', hour: 0, gender: male}
@@ -81,6 +82,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ty, suu]
   effects: [raise]
+  notes: [gap_quyen_loc_khoi_viet]
   note: 'có ghi chú: gap_quyen_loc_khoi_viet'
 - expect: true
   real_chart: {dob: '1944-06-28', hour: 3, gender: female}
@@ -94,6 +96,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise, lower]
+  notes: [gap_kinh_duong, gap_quyen_loc_khoi_viet]
   note: 'có ghi chú: gap_kinh_duong, tuổi Giáp luôn kèm gap_quyen_loc_khoi_viet'
 - expect: true
   real_chart: {dob: '1946-07-16', hour: 4, gender: male}
@@ -108,6 +111,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1945-06-15', hour: 3, gender: female}
@@ -120,6 +124,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [tuoi_hop_cach]
   note: 'có ghi chú: tuoi_hop_cach'
 - expect: false
   real_chart: {dob: '1944-04-01', hour: 7, gender: female}

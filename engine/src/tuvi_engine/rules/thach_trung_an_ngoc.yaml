@@ -62,6 +62,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: Mệnh Tý, Thái Dương vượng ở Quan Lộc Thìn; Lộc Tồn ở cung giáp không tính
 - expect: true
   real_chart: {dob: '1943-03-01', hour: 8, gender: male}
@@ -74,6 +75,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [raise]
+  notes: [gap_cat]
   note: tuổi Quý — Cự Môn hóa Quyền, Lộc Tồn ở Thiên Di; Mệnh Ngọ (Thái Dương hãm ở Quan Lộc, Cự vượng nên không khớp nhat_nguyet_tang_huy)
 - expect: true
   real_chart: {dob: '1940-06-03', hour: 11, gender: male}
@@ -85,6 +87,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: chỉ một Hóa Lộc ở tam phương, chưa đủ hai để tăng
 - expect: true
   real_chart: {dob: '1943-01-25', hour: 1, gender: male}
@@ -95,6 +98,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: Kình Dương, Địa Kiếp đồng cung Mệnh (gap_sat)
 - expect: true
   real_chart: {dob: '1957-06-17', hour: 6, gender: male}
@@ -106,6 +110,7 @@ tests:
   tuan: [thin, ti]
   triet: [dan, mao]
   effects: [lower, raise]
+  notes: [gap_cat, gap_ky]
   note: tuổi Đinh — Cự Môn hóa Kỵ (gap_ky), Lộc Tồn và Hóa Khoa ở Thiên Di (gap_cat)
 - expect: true
   real_chart: {dob: '1942-05-04', hour: 4, gender: male}
@@ -117,6 +122,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: biên — một Hóa Khoa ở tam phương, Lộc Tồn ở cung giáp không tính
 - expect: false
   real_chart: {dob: '1950-01-23', hour: 9, gender: male}

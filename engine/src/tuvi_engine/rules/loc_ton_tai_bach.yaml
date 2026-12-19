@@ -49,6 +49,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Lộc Tồn đóng cung, không Tuần Triệt
 - expect: true
   real_chart: {dob: '1944-11-06', hour: 4, gender: male}
@@ -62,6 +63,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
+  notes: [gap_hoa_loc]
   note: song Lộc đồng cung
 - expect: true
   real_chart: {dob: '1946-02-11', hour: 5, gender: male}
@@ -75,6 +77,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần hoặc Triệt đóng cung
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 8, gender: male}
@@ -87,6 +90,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Hóa Lộc ở tam phương, không đồng cung
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}

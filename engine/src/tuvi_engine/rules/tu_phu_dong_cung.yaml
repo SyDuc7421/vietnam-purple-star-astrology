@@ -40,6 +40,8 @@ tests:
   menh: dan
   stars:
     dan: [tu_vi, thien_phu]
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-02-26', hour: 2, gender: male}
   menh: ty
@@ -50,11 +52,12 @@ tests:
   triet: [ngo, mui]
   note: Thiên Phủ ở tam phương, không đồng cung
 - expect: true
-  real_chart: {dob: '1940-02-05', hour: 5, gender: male}
+  real_chart: {dob: '1947-07-11', hour: 10, gender: male}
   menh: than
   stars:
     than: [tu_vi, thien_phu]
   effects: []
+  notes: []
   note: dương ở Thân
 - expect: true
   real_chart: {dob: '1964-06-01', hour: 3, gender: male}
@@ -63,15 +66,17 @@ tests:
     dan: [tu_vi, thien_phu]
   tuan: [dan, mao]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Mệnh bị Tuần (tr.160)
 - expect: true
-  real_chart: {dob: '1954-03-22', hour: 7, gender: male}
+  real_chart: {dob: '1954-04-30', hour: 8, gender: male}
   menh: than
   stars:
     than: ['tu_vi:M', 'thien_phu:B']
   tuan: [thin, ti]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Mệnh bị Triệt (tr.160)
 - expect: false
   real_chart: {dob: '1942-04-27', hour: 9, gender: male}
@@ -106,6 +111,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Tuần, Triệt ở cung khác trong tam phương, không ở Mệnh, không tính
 - expect: true
   real_chart: {dob: '1942-01-19', hour: 11, gender: male}
@@ -117,4 +123,5 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: gặp sát tinh (gap_sat)

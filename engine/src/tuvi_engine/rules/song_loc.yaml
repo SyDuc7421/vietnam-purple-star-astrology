@@ -64,6 +64,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: tuổi Nhâm Ngọ, Hóa Lộc ở Mệnh, Lộc Tồn ở Quan Lộc, không điều kiện giảm
 - expect: true
   real_chart: {dob: '1942-03-23', hour: 10, gender: female}
@@ -75,6 +76,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương (Không, Linh Sửu; Kiếp Dậu)
 - expect: true
   real_chart: {dob: '1940-04-08', hour: 4, gender: male}
@@ -85,6 +87,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [loc_ton_tuan_triet]
   note: tuổi Canh Thìn, Lộc Tồn Thân gặp Tuần; Hóa Lộc Ngọ gặp Triệt không tính
 - expect: true
   real_chart: {dob: '1944-02-28', hour: 9, gender: male}
@@ -95,9 +98,10 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: Địa Không đồng cung Lộc Tồn (Lưỡng Trùng Hoa Cái tr.143); Tuần ở Mệnh nhưng cung Lộc Tồn không bị
 - expect: false
-  real_chart: {dob: '1942-02-16', hour: 3, gender: male}
+  real_chart: {dob: '1942-02-17', hour: 3, gender: male}
   menh: hoi
   stars:
     ty: ['kinh_duong:H']
@@ -125,6 +129,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: Hóa Lộc ở Quan Lộc gặp Tuần, rule chỉ giảm khi cung Lộc Tồn bị Tuần/Triệt
 - expect: true
   real_chart: {dob: '1940-01-22', hour: 1, gender: male}
@@ -136,4 +141,5 @@ tests:
   tuan: [than, dau]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Địa Kiếp ở Mệnh, không đồng cung Lộc nào, chưa đủ ngưỡng sát tinh

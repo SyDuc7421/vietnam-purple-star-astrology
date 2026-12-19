@@ -51,6 +51,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Mệnh Mùi, Địa Không ở Thiên Di (luôn có), Linh Tinh ở cung giáp ngoài tam phương, chưa tới ngưỡng
 - expect: true
   real_chart: {dob: '1945-11-19', hour: 10, gender: male}
@@ -63,6 +64,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: biên — Mệnh Sửu, Không thủ Mệnh và Kiếp ở Tài Bạch (cố định) cùng một Hỏa Tinh; mới một Tứ Sát, không giảm
 - expect: true
   real_chart: {dob: '1940-11-04', hour: 10, gender: male}
@@ -74,6 +76,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_sat]
   note: Mệnh Sửu, Kình Dương ở Tài Bạch, Đà La ở Thiên Di, đủ hai Tứ Sát (gap_sat)
 - expect: true
   real_chart: {dob: '1952-05-05', hour: 10, gender: male}
@@ -85,6 +88,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_ky]
   note: Vũ Khúc hóa Kỵ ở Tài Bạch (tuổi Nhâm, gap_ky)
 - expect: false
   real_chart: {dob: '1944-05-22', hour: 4, gender: male}

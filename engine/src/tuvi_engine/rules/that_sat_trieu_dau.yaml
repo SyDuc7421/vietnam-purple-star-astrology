@@ -39,6 +39,8 @@ tests:
   menh: dan
   stars:
     dan: ['that_sat:M']
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-01-15', hour: 9, gender: male}
   menh: thin
@@ -52,6 +54,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh ngay Mệnh
 - expect: true
   real_chart: {dob: '1942-06-01', hour: 3, gender: male}
@@ -63,6 +66,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower, lower]
+  notes: [gap_sat, gap_tuan_triet]
   note: Mệnh một sát tinh, tam phương thêm hai là đủ ba trong tam phương; Triệt đóng Mệnh giảm thêm
 - expect: true
   real_chart: {dob: '1940-01-22', hour: 11, gender: male}
@@ -73,6 +77,7 @@ tests:
   tuan: [than, dau]
   triet: [than, dau]
   effects: []
+  notes: []
   note: tổng hai sát tinh trong tam phương, chưa đủ ba
 - expect: true
   real_chart: {dob: '1943-04-19', hour: 2, gender: male}
@@ -83,6 +88,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: sát tinh ở hai cung giáp, ngoài tam phương, không tính
 - expect: false
   real_chart: {dob: '1940-01-15', hour: 9, gender: male}
@@ -105,6 +111,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh cộng Hóa Kỵ ở tam phương là đủ ba
 - expect: true
   real_chart: {dob: '1940-01-06', hour: 6, gender: female}
@@ -115,6 +122,7 @@ tests:
   tuan: [than, dau]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Hóa Kỵ đơn lẻ ở tam phương chưa đủ giảm
 - expect: true
   real_chart: {dob: '1949-08-26', hour: 2, gender: female}
@@ -124,4 +132,5 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần đóng cung Mệnh (gap_tuan_triet)

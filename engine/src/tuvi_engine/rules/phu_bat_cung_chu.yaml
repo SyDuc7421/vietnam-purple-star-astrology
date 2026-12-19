@@ -36,11 +36,13 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Tử Vi thủ Mệnh, Tả Hữu ở tam phương tứ chính (tr.142 gồm cả chiếu, xung, đồng cung); khớp 1,77%, gap_sat 41%; chồng quan_than_khanh_hoi đã ghi chú. 7 test có lá thật. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: `when` nhận thêm Tả Hữu giáp Mệnh có Tử Vi; khớp 2,15%; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
-  real_chart: {dob: '1943-03-29', hour: 10, gender: male}
+  real_chart: {dob: '1951-03-16', hour: 10, gender: female}
   menh: ti
   stars:
     ti: [tu_vi, ta_phu]
     dau: [huu_bat]
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-08-12', hour: 8, gender: male}
   menh: ty
@@ -60,6 +62,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: Tả Hữu đồng cung Mệnh (chỉ có ở Sửu Mùi), lá luôn khớp kèm quan_than_khanh_hoi
 - expect: true
   real_chart: {dob: '1945-06-18', hour: 6, gender: male}
@@ -71,6 +74,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: một trong Tả Hữu ở xung chiếu vẫn tính vào tam phương tứ chính
 - expect: true
   real_chart: {dob: '1943-09-20', hour: 10, gender: male}
@@ -81,6 +85,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh đồng cung Mệnh
 - expect: false
   real_chart: {dob: '1944-02-17', hour: 1, gender: female}
@@ -109,6 +114,8 @@ tests:
     ngo: [ta_phu]
     than: [huu_bat]
   note: Tả Hữu giáp Mệnh có Tử Vi (Hán văn Định quý cục "giáp cũng vậy"), không ở tam phương
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-01-08', hour: 11, gender: male}
   menh: suu

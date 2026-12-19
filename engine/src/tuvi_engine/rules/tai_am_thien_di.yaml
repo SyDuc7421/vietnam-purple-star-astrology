@@ -60,6 +60,7 @@ tests:
     ty: ['hoa_loc:M@liem_trinh']
     thin: ['vu_khuc:M', 'hoa_khoa:V@vu_khuc']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 7, gender: female}
@@ -72,6 +73,7 @@ tests:
     than: ['hoa_quyen:H@pha_quan']
     tuat: ['hoa_loc:V@liem_trinh']
   effects: [raise]
+  notes: [gap_loc]
   note: 'có ghi chú: gap_loc'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 5, gender: female}
@@ -84,6 +86,7 @@ tests:
     dau: ['hoa_tinh:B']
     hoi: ['hoa_loc:H@liem_trinh']
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1945-11-05', hour: 7, gender: male}
@@ -96,6 +99,7 @@ tests:
     ngo: ['dia_kiep:H']
     tuat: ['thien_luong:M', 'hoa_loc:V@thien_co', 'hoa_quyen:V@thien_luong']
   effects: [raise, lower]
+  notes: [gap_loc, gap_sat]
   note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
 - expect: true
   real_chart: {dob: '1945-02-24', hour: 0, gender: female}
@@ -108,6 +112,7 @@ tests:
     thin: ['kinh_duong:D']
     than: ['thien_luong:V', 'hoa_quyen:H@thien_luong']
   effects: []
+  notes: []
   note: Thiên Lương sáng ở Thiên Di
 - expect: true
   real_chart: {dob: '1947-12-16', hour: 11, gender: female}
@@ -120,6 +125,7 @@ tests:
     mao: ['hoa_loc:M@thai_am']
     hoi: ['linh_tinh:H']
   effects: [lower]
+  notes: [gap_sat]
   note: 'Thiên Lương gặp Kình Dương đồng cung, chưa tới ngưỡng sát chung: gap_sat'
 - expect: true
   real_chart: {dob: '1947-06-04', hour: 11, gender: male}
@@ -131,6 +137,7 @@ tests:
     thin: ['hoa_quyen:B@thien_dong']
     than: ['hoa_loc:D@thai_am', 'hoa_khoa:D@thien_co']
   effects: []
+  notes: []
   note: 'biên: Hình trong câu sách là Kình Dương, không phải sao Thiên Hình'
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 5, gender: male}
@@ -142,6 +149,7 @@ tests:
     mui: ['hoa_tinh:H', 'hoa_quyen:V@pha_quan']
     hoi: ['hoa_loc:H@liem_trinh']
   effects: []
+  notes: []
   note: 'biên: vế Kình Dương, Hóa Kỵ đồng cung chỉ xét Thiên Lương; Vũ Khúc gặp một Kình Dương chưa tới ngưỡng'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}

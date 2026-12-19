@@ -41,10 +41,12 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Tham Vũ đồng cung (chỉ Sửu, Mùi); khớp 1,38%, luôn kèm nhat_nguyet_hiep_menh, hiep_tai, sat_pha_tham (cùng chiều, đã ghi chú); gap_sat 19%, hoa_linh_tu_mo 11% (tr.165). 9 test có lá thật. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: gap_sat tính thêm Hóa Kỵ; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
-  real_chart: {dob: '1940-03-18', hour: 2, gender: male}
+  real_chart: {dob: '1940-02-17', hour: 1, gender: male}
   menh: suu
   stars:
     suu: [tham_lang, vu_khuc]
+  effects: []
+  notes: []
 - expect: false
   real_chart: {dob: '1940-01-22', hour: 3, gender: male}
   menh: tuat
@@ -61,6 +63,7 @@ tests:
   stars:
     mui: [tham_lang, vu_khuc, kinh_duong, dia_kiep]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh ngay Mệnh
 - expect: true
   real_chart: {dob: '1944-04-24', hour: 10, gender: male}
@@ -72,6 +75,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương, không có ở Mệnh
 - expect: true
   real_chart: {dob: '1943-07-26', hour: 6, gender: male}
@@ -82,6 +86,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_sat]
   note: một sát tinh ở Mệnh cộng hai ở tam phương là đủ ba trong tam phương (tam phương gồm cả cung Mệnh)
 - expect: true
   real_chart: {dob: '1951-01-29', hour: 6, gender: male}
@@ -91,6 +96,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [hoa_linh_tu_mo]
   note: Hỏa/Linh ở tứ mộ không bị tính là sát tinh gây giảm
 - expect: true
   real_chart: {dob: '1940-04-29', hour: 9, gender: female}
@@ -98,13 +104,21 @@ tests:
   stars:
     mui: [tham_lang, vu_khuc, linh_tinh]
   effects: [raise]
+  notes: [hoa_linh_tu_mo]
 - expect: true
   real_chart: {dob: '1953-03-30', hour: 2, gender: male}
   menh: suu
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  than: ti
   stars:
-    suu: [tham_lang, vu_khuc, hoa_tinh, kinh_duong]
-  effects: []
-  note: có Kình Dương thì không tăng; một sát tinh chưa đủ giảm
+    ty: ['linh_tinh:H']
+    suu: ['vu_khuc:M', 'tham_lang:M', 'kinh_duong:D', 'dia_kiep:H', 'hoa_tinh:B', 'hoa_ky:D@tham_lang']
+    dau: ['dia_khong:H']
+    hoi: ['da_la:H']
+  effects: [lower]
+  notes: [gap_sat]
+  note: có Kình Dương thì Hỏa Tinh không tăng; Kình Dương và Hóa Kỵ cùng cung là đủ giảm
 - expect: true
   real_chart: {dob: '1941-07-14', hour: 6, gender: male}
   menh: suu
@@ -112,6 +126,7 @@ tests:
     suu: [tham_lang, vu_khuc]
     dau: [hoa_tinh]
   effects: []
+  notes: []
   note: Hỏa Tinh ở tam phương không tính cho raise (chỉ xét đồng cung Mệnh)
 - expect: true
   real_chart: {dob: '1942-04-05', hour: 8, gender: female}
@@ -120,6 +135,7 @@ tests:
     mui: ['vu_khuc:M', 'tham_lang:M', 'dia_kiep:H', 'hoa_ky:D@vu_khuc']
     mao: ['dia_khong:H']
   effects: [lower]
+  notes: [gap_sat]
   note: Hóa Kỵ cùng một sát tinh ở Mệnh là đủ hai (Hán văn nêu cả sát lẫn Kỵ)
 - expect: true
   real_chart: {dob: '1941-10-27', hour: 9, gender: male}
@@ -127,4 +143,5 @@ tests:
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M', 'hoa_ky:D@van_xuong']
   effects: []
+  notes: []
   note: Hóa Kỵ đơn lẻ ở Mệnh chưa đủ giảm

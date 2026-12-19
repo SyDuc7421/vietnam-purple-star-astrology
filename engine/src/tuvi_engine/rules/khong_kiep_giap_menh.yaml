@@ -35,6 +35,7 @@ tests:
     thin: ['dia_khong:H']
     ngo: ['dia_kiep:H']
   effects: []
+  notes: []
   note: giờ Mùi, Không Thìn, Kiếp Ngọ
 - expect: true
   real_chart: {dob: '1940-10-21', hour: 5, gender: male}
@@ -44,6 +45,7 @@ tests:
     ngo: ['dia_khong:H']
     thin: ['dia_kiep:H']
   effects: []
+  notes: []
   note: giờ Tỵ, đổi bên vẫn là giáp
 - expect: true
   real_chart: {dob: '1941-12-22', hour: 1, gender: male}
@@ -53,6 +55,7 @@ tests:
     tuat: ['dia_khong:H']
     ty: ['dia_kiep:H']
   effects: []
+  notes: []
   note: giờ Sửu, Mệnh Hợi
 - expect: false
   real_chart: {dob: '1940-01-01', hour: 0, gender: male}
@@ -75,6 +78,7 @@ tests:
     tuat: ['dia_khong:H']
     ty: ['dia_kiep:H']
   effects: [lower]
+  notes: [gap_loc]
   note: tuổi Nhâm, Lộc Tồn ở Mệnh
 - expect: true
   real_chart: {dob: '1940-12-16', hour: 7, gender: male}
@@ -84,6 +88,7 @@ tests:
     thin: ['dia_khong:H']
     ngo: ['dia_kiep:H']
   effects: [lower]
+  notes: [gap_loc]
   note: Hóa Lộc ở Mệnh
 - expect: true
   real_chart: {dob: '1948-12-27', hour: 1, gender: male}
@@ -94,6 +99,7 @@ tests:
     ty: ['dia_kiep:H']
     ti: ['loc_ton:D']
   effects: []
+  notes: []
   note: Lộc Tồn ở cung đối không tính
 - expect: true
   real_chart: {dob: '1947-12-15', hour: 1, gender: male}
@@ -104,4 +110,5 @@ tests:
     ty: ['dia_kiep:H']
     mao: ['hoa_loc:M']
   effects: []
+  notes: []
   note: Hóa Lộc ở tam phương không tính

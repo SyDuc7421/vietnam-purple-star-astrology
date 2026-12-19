@@ -64,22 +64,49 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Dương Mão thủ Mệnh hoặc ở Quan Lộc Mệnh Hợi; khớp 1,73%, luôn kèm nhat_nguyet_tinh_minh (đã chốt không gộp). Tám modifier đều có nguồn, mỗi cái 10–55%; 98% lá có ít nhất một modifier (nhiều raise), KB đọc theo ghi chú. 18 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1966-12-26', hour: 9, gender: male}
+  real_chart: {dob: '2007-01-03', hour: 9, gender: male}
   menh: mao
   year_stem: binh
   hour: dau
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  than: dau
   stars:
+    ty: [huu_bat]
+    suu: ['van_khuc:D', 'van_xuong:D']
+    dan: ['dia_khong:D', ta_phu]
     mao: ['thai_duong:V']
-  note: Thái Dương ở Mão thủ Mệnh (trên lá thật cách luôn kèm ít nhất một cát tinh hội nên không kiểm effects)
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H', 'linh_tinh:D']
+    than: ['dia_kiep:D']
+    dau: [thien_viet]
+    tuat: ['hoa_tinh:M', 'hoa_ky:D@liem_trinh']
+    hoi: [thien_khoi]
+  note: Thái Dương ở Mão thủ Mệnh (trên lá thật cách luôn kèm ít nhất một cát tinh hội)
+  effects: [raise]
+  notes: [gap_khoi_viet]
 - expect: true
-  real_chart: {dob: '1947-01-06', hour: 2, gender: male}
+  real_chart: {dob: '1946-12-29', hour: 2, gender: male}
   menh: hoi
   year_stem: binh
   hour: dan
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  than: mao
   stars:
-    hoi: ['thai_am:M']
-    mao: ['thai_duong:V']
+    suu: ['dia_kiep:H', 'linh_tinh:H']
+    mao: ['thai_duong:V', 'hoa_tinh:D', ta_phu]
+    thin: ['da_la:D']
+    ti: ['loc_ton:D']
+    ngo: ['kinh_duong:H', 'van_khuc:H']
+    than: ['van_xuong:H']
+    dau: ['dia_khong:H', thien_viet]
+    tuat: ['hoa_ky:D@liem_trinh']
+    hoi: ['thai_am:M', huu_bat, thien_khoi]
   note: Thái Dương ở Mão tại Quan Lộc
+  effects: [raise, raise, raise]
+  notes: [gap_khoi_viet, gap_loc_ton, gap_ta_huu]
 - expect: false
   real_chart: {dob: '1956-09-24', hour: 2, gender: male}
   menh: mui
@@ -116,6 +143,7 @@ tests:
   year_stem: giap
   hour: dau
   effects: [lower, raise]
+  notes: [gap_khoi_viet, gap_ky]
   note: "nhánh Hợi, Hóa Kỵ đồng cung Thái Dương ở Quan Lộc"
 - expect: true
   real_chart: {dob: '1964-04-13', hour: 1, gender: male}
@@ -130,6 +158,7 @@ tests:
   year_stem: giap
   hour: suu
   effects: [lower, lower, raise, raise]
+  notes: [gap_khoi_viet, gap_ky, gap_sat, gap_xuong_khuc]
   note: "hai sát tinh thủ Mệnh"
 - expect: true
   real_chart: {dob: '1940-12-23', hour: 9, gender: male}
@@ -145,6 +174,7 @@ tests:
   year_stem: canh
   hour: dau
   effects: [lower, raise]
+  notes: [gap_sat, tuoi_hop_cach]
   note: "ba sát tinh tam phương"
 - expect: true
   real_chart: {dob: '1948-04-19', hour: 1, gender: male}
@@ -159,6 +189,7 @@ tests:
   year_stem: mau
   hour: suu
   effects: [raise, raise]
+  notes: [gap_khoi_viet, gap_xuong_khuc]
   note: "một sát tinh ở Mệnh chưa hạ cách"
 - expect: true
   real_chart: {dob: '1969-01-27', hour: 10, gender: male}
@@ -175,6 +206,7 @@ tests:
   year_stem: mau
   hour: tuat
   effects: [raise, raise]
+  notes: [gap_khoi_viet, gap_ta_huu]
   note: "Văn Khúc ở cung giáp, ngoài tam phương"
 - expect: true
   real_chart: {dob: '1943-12-06', hour: 9, gender: male}
@@ -188,6 +220,7 @@ tests:
   year_stem: quy
   hour: dau
   effects: [raise]
+  notes: [gap_khoi_viet]
   note: "Khôi Việt hội; giờ Dậu là giờ đêm, tuổi Quý không hợp cách, nên chỉ một lần tăng"
 - expect: true
   real_chart: {dob: '1993-05-31', hour: 2, gender: male}
@@ -202,6 +235,7 @@ tests:
   year_stem: quy
   hour: dan
   effects: [raise, raise]
+  notes: [gap_khoi_viet, gap_ta_huu]
   note: "Tả Hữu hội"
 - expect: true
   real_chart: {dob: '1972-01-03', hour: 9, gender: male}
@@ -216,6 +250,7 @@ tests:
   year_stem: tan
   hour: dau
   effects: [raise, raise]
+  notes: [gap_loc_ton, tuoi_hop_cach]
   note: "Lộc Tồn hội"
 - expect: true
   real_chart: {dob: '1964-04-13', hour: 1, gender: female}
@@ -231,6 +266,7 @@ tests:
   year_stem: giap
   hour: suu
   effects: [lower, raise, raise]
+  notes: [gap_khoi_viet, gap_ky, gap_xuong_khuc]
   note: "Lộc Tồn ở cung giáp"
 - expect: true
   real_chart: {dob: '1959-02-09', hour: 11, gender: male}
@@ -246,6 +282,7 @@ tests:
   year_stem: ky
   hour: hoi
   effects: [lower, raise]
+  notes: [gap_ky, gap_xuong_khuc]
   note: "Hóa Kỵ đồng cung Thái Dương ở Mệnh"
 - expect: true
   real_chart: {dob: '1990-12-17', hour: 9, gender: male}
@@ -260,6 +297,7 @@ tests:
   year_stem: canh
   hour: dau
   effects: [raise]
+  notes: [tuoi_hop_cach]
   note: "tuổi hợp cách"
 - expect: true
   real_chart: {dob: '1950-04-17', hour: 5, gender: male}
@@ -273,6 +311,7 @@ tests:
   year_stem: canh
   hour: ti
   effects: [raise, raise, raise]
+  notes: [gap_xuong_khuc, sinh_ban_ngay, tuoi_hop_cach]
   note: "tuổi hợp và sinh ngày, nhánh Hợi"
 - expect: true
   real_chart: {dob: '1969-06-16', hour: 3, gender: male}
@@ -286,4 +325,5 @@ tests:
   year_stem: ky
   hour: mao
   effects: [raise, raise]
+  notes: [gap_xuong_khuc, sinh_ban_ngay]
   note: "sinh ban ngày"

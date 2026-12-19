@@ -67,6 +67,7 @@ tests:
     dau: ['liem_trinh:H', 'pha_quan:H', huu_bat]
     hoi: ['thien_phu:D', 'dia_kiep:D', 'dia_khong:D']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 11, gender: male}
@@ -77,6 +78,7 @@ tests:
     mui: ['liem_trinh:D', 'that_sat:D', thien_viet]
     hoi: ['vu_khuc:B', 'pha_quan:H', 'linh_tinh:H', 'van_xuong:D']
   effects: [raise]
+  notes: [gap_cat]
   note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 0, gender: female}
@@ -87,6 +89,7 @@ tests:
     ngo: ['thien_luong:M']
     tuat: ['thien_dong:H', 'linh_tinh:H', huu_bat, 'van_xuong:D']
   effects: [raise]
+  notes: [sat_dac_dia]
   note: 'có ghi chú: sat_dac_dia'
 - expect: true
   real_chart: {dob: '1944-07-25', hour: 4, gender: female}
@@ -98,6 +101,7 @@ tests:
     dau: ['thien_dong:H', ta_phu]
     hoi: ['thai_duong:H', 'hoa_ky:M@thai_duong']
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: 'có ghi chú: gap_khong_kiep'
 - expect: true
   real_chart: {dob: '1949-05-28', hour: 1, gender: male}
@@ -109,6 +113,7 @@ tests:
     dau: ['van_xuong:H']
     hoi: ['thien_dong:M', 'linh_tinh:H']
   effects: [lower]
+  notes: [gap_ky]
   note: 'có ghi chú: gap_ky'
 - expect: true
   real_chart: {dob: '1945-03-16', hour: 11, gender: male}
@@ -120,6 +125,7 @@ tests:
     than: ['thien_dong:M', 'thien_luong:V', thien_viet]
     tuat: ['thai_duong:H', 'dia_kiep:H']
   effects: [raise, lower]
+  notes: [gap_ky, sat_dac_dia]
   note: 'vừa tăng vừa giảm: sat_dac_dia, gap_ky'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 1, gender: male}

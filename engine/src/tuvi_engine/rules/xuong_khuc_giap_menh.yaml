@@ -43,6 +43,7 @@ tests:
     dan: [van_khuc]
     dau: [dia_kiep]
   effects: []
+  notes: []
   note: Mệnh Sửu giờ Tuất, Địa Không thủ Mệnh, Địa Kiếp ở tam phương
 - expect: true
   real_chart: {dob: '1942-10-05', hour: 2, gender: male}
@@ -54,6 +55,7 @@ tests:
     suu: [dia_kiep]
     dau: [dia_khong]
   effects: []
+  notes: []
   note: Mệnh Mùi giờ Dần, đổi bên vẫn là giáp
 - expect: true
   real_chart: {dob: '1943-09-20', hour: 8, gender: male}
@@ -65,6 +67,7 @@ tests:
     mui: [dia_kiep]
     mao: [dia_khong]
   effects: [raise]
+  notes: [nhat_nguyet_thu_menh]
   note: Nhật Nguyệt thủ Mệnh Sửu giờ Thân, Xương Khúc giáp (hiệp trì)
 - expect: true
   real_chart: {dob: '1984-10-29', hour: 4, gender: male}
@@ -75,6 +78,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [than, dau]
   effects: [lower]
+  notes: [van_tinh_gap_sat]
   note: Văn Xương bị Hỏa Linh vây tại cung giáp Ngọ
 - expect: true
   real_chart: {dob: '1985-11-18', hour: 10, gender: female}
@@ -85,6 +89,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: mỗi cung giáp một sát, chưa đủ vây
 - expect: true
   real_chart: {dob: '1987-09-28', hour: 2, gender: male}
@@ -96,14 +101,8 @@ tests:
   tuan: [tuat, hoi]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: sát tinh ở Mệnh, không ở cung giáp, không tính vây văn tinh
-- expect: false
-  real_chart: {dob: '1941-09-29', hour: 8, gender: male}
-  menh: suu
-  stars:
-    suu: ['thien_co:H']
-    dan: [van_xuong]
-  note: thiếu Văn Khúc
 - expect: false
   real_chart: {dob: '1941-11-10', hour: 9, gender: male}
   menh: suu

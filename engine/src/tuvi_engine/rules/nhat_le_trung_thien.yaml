@@ -65,6 +65,7 @@ tests:
   triet: [thin, ti]
   year_stem: binh
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1957-06-13', hour: 0, gender: female}
@@ -77,6 +78,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: [raise]
+  notes: [tuoi_hop_cach]
   note: 'có ghi chú: tuoi_hop_cach'
 - expect: true
   real_chart: {dob: '1958-12-11', hour: 6, gender: female}
@@ -91,6 +93,7 @@ tests:
   triet: [ty, suu]
   year_stem: mau
   effects: [raise]
+  notes: [gap_cat]
   note: 'có ghi chú: gap_cat'
 - expect: true
   real_chart: {dob: '1946-08-18', hour: 2, gender: female}
@@ -103,6 +106,7 @@ tests:
   triet: [thin, ti]
   year_stem: binh
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: 'có ghi chú: gap_tuan_triet'
 - expect: true
   real_chart: {dob: '1984-07-14', hour: 1, gender: female}
@@ -116,6 +120,7 @@ tests:
   triet: [than, dau]
   year_stem: giap
   effects: [lower]
+  notes: [thai_duong_hoa_ky]
   note: 'có ghi chú: thai_duong_hoa_ky'
 - expect: true
   real_chart: {dob: '1958-04-08', hour: 9, gender: female}
@@ -129,6 +134,7 @@ tests:
   triet: [ty, suu]
   year_stem: mau
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1945-05-07', hour: 10, gender: female}
@@ -142,6 +148,7 @@ tests:
   triet: [ngo, mui]
   year_stem: at
   effects: [raise, lower]
+  notes: [gap_cat, gap_tuan_triet]
   note: 'vừa tăng vừa giảm: gap_cat, gap_tuan_triet'
 - expect: false
   real_chart: {dob: '1944-03-17', hour: 10, gender: female}

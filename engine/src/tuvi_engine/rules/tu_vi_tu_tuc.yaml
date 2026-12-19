@@ -53,6 +53,7 @@ tests:
     dan: ['tu_vi:M', 'hoa_tinh:M']
     tuat: ['linh_tinh:H']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 9, gender: female}
@@ -64,6 +65,7 @@ tests:
     mui: ['linh_tinh:H']
     dau: [huu_bat]
   effects: [raise]
+  notes: [gap_ta_huu]
   note: 'có ghi chú: gap_ta_huu'
 - expect: true
   real_chart: {dob: '1944-05-08', hour: 5, gender: male}
@@ -76,6 +78,7 @@ tests:
     ti: ['linh_tinh:D']
     dau: ['tu_vi:B']
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1948-10-19', hour: 4, gender: male}
@@ -86,6 +89,7 @@ tests:
     mao: ['tu_vi:B', 'dia_kiep:H']
     mui: ['dia_khong:H']
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: 'có ghi chú: gap_khong_kiep'
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 6, gender: male}
@@ -95,6 +99,7 @@ tests:
   stars:
     ngo: ['tu_vi:M']
   effects: [lower]
+  notes: [don_thu]
   note: 'có ghi chú: don_thu'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 3, gender: female}
@@ -106,6 +111,7 @@ tests:
     thin: [ta_phu]
     than: ['tu_vi:M', 'dia_khong:D']
   effects: [raise, lower]
+  notes: [gap_khong_kiep, gap_ta_huu]
   note: 'vừa tăng vừa giảm: gap_ta_huu, gap_khong_kiep'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 6, gender: female}

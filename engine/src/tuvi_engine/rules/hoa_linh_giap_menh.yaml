@@ -33,12 +33,13 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (Mệnh Tý Ngọ Dần Thân), khớp 1,38%; gap_sat 23%, gap_ky 10% có nguồn tr.50, tr.152. 10 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: thêm gap_cat (tăng); xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
-  real_chart: {dob: '1942-04-20', hour: 2, gender: male}
+  real_chart: {dob: '1942-12-11', hour: 10, gender: female}
   menh: dan
   stars:
     mao: ['hoa_tinh:D']
     suu: ['linh_tinh:H']
   effects: []
+  notes: []
   note: Mệnh Dần vô chính diệu, Hỏa Mão, Linh Sửu
 - expect: true
   real_chart: {dob: '1952-03-10', hour: 3, gender: female}
@@ -48,6 +49,7 @@ tests:
     hoi: ['hoa_tinh:H']
     suu: ['linh_tinh:H']
   effects: []
+  notes: []
 - expect: true
   real_chart: {dob: '1940-12-30', hour: 1, gender: female}
   menh: ty
@@ -56,6 +58,7 @@ tests:
     suu: ['hoa_tinh:B']
     hoi: ['linh_tinh:H']
   effects: []
+  notes: []
   note: đổi bên vẫn là giáp
 - expect: false
   real_chart: {dob: '1940-03-11', hour: 2, gender: female}
@@ -78,6 +81,7 @@ tests:
     ti: ['linh_tinh:D']
     mui: ['hoa_tinh:H']
   effects: [lower]
+  notes: [gap_sat]
   note: Kình Dương, Địa Không ngay Mệnh
 - expect: true
   real_chart: {dob: '1948-03-22', hour: 3, gender: female}
@@ -90,6 +94,7 @@ tests:
     thin: ['da_la:D']
     than: ['dia_khong:D']
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương
 - expect: true
   real_chart: {dob: '1940-11-04', hour: 5, gender: male}
@@ -99,6 +104,7 @@ tests:
     ti: ['linh_tinh:D']
     mui: ['hoa_tinh:H']
   effects: []
+  notes: []
   note: một sát tinh ngay Mệnh chưa đủ giảm
 - expect: true
   real_chart: {dob: '1940-09-23', hour: 3, gender: male}
@@ -108,6 +114,7 @@ tests:
     ti: ['hoa_tinh:D']
     mui: ['linh_tinh:H']
   effects: [lower]
+  notes: [gap_ky]
   note: Mệnh có Hóa Kỵ lại giáp Hỏa Linh (tr.152)
 - expect: true
   real_chart: {dob: '1948-03-15', hour: 9, gender: female}
@@ -117,6 +124,7 @@ tests:
     ti: ['hoa_tinh:D']
     mui: ['linh_tinh:H']
   effects: []
+  notes: []
   note: Hóa Kỵ ở xung chiếu không tính
 - expect: true
   real_chart: {dob: '1946-04-19', hour: 8, gender: male}
@@ -129,6 +137,7 @@ tests:
     than: [huu_bat, 'hoa_ky:V']
     dau: ['hoa_tinh:B', thien_viet]
   effects: [lower, raise]
+  notes: [gap_cat, gap_ky]
   note: ba cát tinh Hữu Bật, Xương, Khúc ở tam phương (gap_cat), Mệnh có Hóa Kỵ (gap_ky)
 - expect: true
   real_chart: {dob: '1946-02-12', hour: 0, gender: male}
@@ -140,4 +149,5 @@ tests:
     ngo: ['kinh_duong:H']
     tuat: [huu_bat, 'van_xuong:D']
   effects: []
+  notes: []
   note: biên, mới hai cát tinh ở tam phương, chưa đủ ngưỡng gap_cat

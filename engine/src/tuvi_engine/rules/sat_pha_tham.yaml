@@ -56,13 +56,14 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Mệnh có một trong ba sao (thông lệ); khớp 25,07%, KB nói rõ đây là khuynh hướng chung; gap_sat 36%, gap_tuan_triet 20%, gap_loc 18%, pha_quan_gap_tuan 5%. 17 test có lá thật. Chưa xét: Sát Phá cần Kình Linh (tr.39). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1940-01-15', hour: 5, gender: male}
+  real_chart: {dob: '1945-09-03', hour: 0, gender: male}
   menh: than
   stars:
     than: [that_sat]
     ty: [pha_quan]
     thin: [tham_lang]
   effects: []
+  notes: []
 - expect: true
   real_chart: {dob: '1943-01-18', hour: 5, gender: female}
   menh: than
@@ -73,6 +74,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower, lower]
+  notes: [gap_sat, pha_quan_gap_tuan]
   note: "hai sát tinh đồng cung Mệnh; Mệnh Thân Phá Quân bị Tuần nên thêm pha_quan_gap_tuan"
 - expect: true
   real_chart: {dob: '1942-06-08', hour: 9, gender: male}
@@ -85,9 +87,10 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower, lower]
+  notes: [gap_sat, pha_quan_gap_tuan]
   note: "ba sát tinh ở tam phương; Mệnh Thân Phá Quân bị Tuần nên thêm pha_quan_gap_tuan"
 - expect: true
-  real_chart: {dob: '1944-02-21', hour: 9, gender: male}
+  real_chart: {dob: '1944-04-20', hour: 11, gender: female}
   menh: ti
   stars:
     suu: ['pha_quan:V', 'da_la:D']
@@ -96,6 +99,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
+  notes: [gap_loc]
   note: Hóa Lộc đồng cung Mệnh (gap_loc)
 - expect: false
   real_chart: {dob: '1942-03-23', hour: 1, gender: male}
@@ -125,15 +129,17 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: hai sát tinh nhưng một ở Mệnh, một ở tam phương, chưa đủ hai ở Mệnh hay ba ở tam phương
 - expect: true
-  real_chart: {dob: '1940-03-04', hour: 6, gender: male}
+  real_chart: {dob: '1950-04-12', hour: 7, gender: female}
   menh: than
   stars:
     than: [that_sat, loc_ton]
     ty: [pha_quan]
     thin: [tham_lang]
   effects: [raise]
+  notes: [gap_loc]
   note: Lộc Tồn đồng cung Mệnh (gap_loc)
 - expect: true
   real_chart: {dob: '1940-01-15', hour: 5, gender: male}
@@ -144,9 +150,10 @@ tests:
     thin: [tham_lang]
   tuan: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần ở Mệnh, Thất Sát thủ Mệnh (gap_tuan_triet)
 - expect: true
-  real_chart: {dob: '1940-03-04', hour: 3, gender: male}
+  real_chart: {dob: '1940-07-01', hour: 7, gender: male}
   menh: hoi
   stars:
     mao: ['pha_quan:H']
@@ -155,6 +162,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Triệt hoặc Tuần ở cung Tham Lang (Tài/Quan), Mệnh không bị Không Vong: gap_tuan_triet chỉ xét Mệnh'
 - expect: true
   real_chart: {dob: '1944-04-03', hour: 4, gender: male}
@@ -167,9 +175,10 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Triệt chỉ ở Phá Quân, ngoại lệ ít bị hại (tr.57) nên không giảm
 - expect: true
-  real_chart: {dob: '1945-04-02', hour: 2, gender: male}
+  real_chart: {dob: '1945-04-12', hour: 3, gender: male}
   menh: suu
   stars:
     suu: ['that_sat:D']
@@ -179,6 +188,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Tuần/Triệt ở cung xung chiếu không có sao của bộ ba
 - expect: true
   real_chart: {dob: '1955-05-16', hour: 10, gender: male}
@@ -190,6 +200,7 @@ tests:
   tuan: [thin, ti]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tham Lang thủ Mệnh bị Triệt (gap_tuan_triet)
 - expect: true
   real_chart: {dob: '1942-04-27', hour: 8, gender: male}
@@ -201,6 +212,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [pha_quan_gap_tuan]
   note: 'Phá Quân thủ Mệnh bị Tuần (pha_quan_gap_tuan): gap_tuan_triet chỉ xét Thất Sát, Tham Lang'
 - expect: true
   real_chart: {dob: '1940-08-05', hour: 8, gender: male}
@@ -212,6 +224,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Lộc Tồn ở tam phương ngoài Mệnh: gap_loc chỉ xét đồng cung Mệnh'
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 3, gender: female}
@@ -223,6 +236,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: "một sát tinh chưa đủ giảm cách"
 - expect: true
   real_chart: {dob: '1971-04-12', hour: 11, gender: male}
@@ -234,4 +248,5 @@ tests:
   tuan: [dan, mao]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: "Phá Quân thủ Mệnh bị Triệt: ít bị hại (tr.57), không giảm"

@@ -1,6 +1,8 @@
 """Rule cách cục (SPEC §6.2, §10.2). Test dương/âm khai báo ngay trong file YAML."""
 
 import json
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -33,6 +35,10 @@ def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
                                            "stem_branch": {"year": f"{year_stem}_ty", "hour": f"giap_{hour}"}}}
 
 
+def _notes(matches: list[dict]) -> list[str]:
+    return sorted(e["note_key"].rsplit(".", 1)[-1] for e in matches[0]["effects"])
+
+
 CASES = [(r, i, t) for r in RULES for i, t in enumerate(r["tests"])]
 
 
@@ -44,8 +50,33 @@ def test_rule_case(rule, i, case):
     # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
     matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
-    if case["expect"] and "effects" in case:
+    if case["expect"]:
+        assert _notes(matches) == sorted(case["notes"])
         assert sorted(e["effect"] for e in matches[0]["effects"]) == sorted(case["effects"])
+
+
+@pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
+def test_rule_case_on_real_chart(rule, i, case):
+    """Cùng kết quả trên lá engine dựng từ `real_chart`; sao, đắc tính, Tuần Triệt ghi trong ca test phải có thật."""
+    given = case["real_chart"]
+    chart = build_chart(ChartInput(dob=date.fromisoformat(given["dob"]), hour=given["hour"], gender=given["gender"]))
+    center = chart["center"]
+    assert center["life_branch"] == case["menh"]
+    assert center["body_branch"] == case.get("than", center["body_branch"])
+    assert set(case.get("tuan", ())) <= set(center["tuan"])
+    assert set(case.get("triet", ())) <= set(center["triet"])
+    natal = {(p["branch"], s["id"]): s for p in chart["palaces"] for s in p["stars"] if not s.get("flowing")}
+    for branch, specs in case.get("stars", {}).items():
+        for spec in specs:
+            spec, _, host = spec.partition("@")
+            star, _, brightness = spec.partition(":")
+            placed = natal[branch, star]
+            assert not brightness or placed["brightness"] == brightness, (branch, spec)
+            assert not host or placed["transforms"] == host, (branch, spec, host)
+    matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
+    assert bool(matches) == case["expect"], case.get("note", "")
+    if case["expect"]:
+        assert _notes(matches) == sorted(case["notes"])
 
 
 def test_thirty_patterns_unique_ids():
@@ -225,3 +256,23 @@ def test_rule_with_only_convention_is_allowed():
 def test_invalid_sources_rejected(bad):
     with pytest.raises(ValueError):
         validate_sources(bad)
+
+
+def test_rule_without_sources_rejected():
+    from tuvi_engine.rules import _validate
+
+    rule = {k: v for k, v in RULES[0].items() if k != "sources"}
+    with pytest.raises(ValueError, match="x.yaml.*sources"):
+        _validate(rule, "x.yaml")
+
+
+def test_numeric_page_reported_as_value_error():
+    with pytest.raises(ValueError, match="tr.N"):
+        validate_sources([{"work": "quanshu_vi", "loc": 142}])
+
+
+def test_sweep_rejects_unknown_rule_id():
+    root = Path(__file__).parents[1]
+    run = subprocess.run([sys.executable, "tools/sweep_rules.py", "--rule", "no_such_rule"], cwd=root, capture_output=True, text=True)
+    assert run.returncode == 2
+    assert "no_such_rule" in run.stderr

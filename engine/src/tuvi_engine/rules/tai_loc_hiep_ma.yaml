@@ -58,6 +58,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [raise]
+  notes: [gap_tu_phu_xuong_khuc]
   note: tuổi Quý, Mệnh Tỵ, Vũ Khúc Thìn, Phá Quân hóa Lộc Ngọ, Xương Khúc hội; Đà La xung chiếu không đồng cung Mã
 - expect: true
   real_chart: {dob: '1943-08-23', hour: 3, gender: male}
@@ -72,6 +73,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_sat]
   note: Kình Linh ở Tài Bạch, Đà La ở Thiên Di, ba sát tinh hội; Hỏa Tinh ở cung giáp không tính
 - expect: false
   real_chart: {dob: '1940-07-22', hour: 5, gender: male}
@@ -113,6 +115,7 @@ tests:
   triet: [ty, suu]
   life_stage: {ty: de_vuong, mao: tu, ti: tuyet, mui: duong, tuat: quan_doi, hoi: lam_quan}
   effects: [lower]
+  notes: [gap_da_la]
   note: "nữ Mệnh Hợi ở Lâm Quan: Đà La đồng cung Mã (ngựa què), Mã không ở Tuyệt"
 - expect: true
   real_chart: {dob: '1993-08-23', hour: 9, gender: female}
@@ -125,6 +128,7 @@ tests:
   triet: [ty, suu]
   life_stage: {ty: de_vuong, mao: tu, ti: tuyet, mui: duong, tuat: quan_doi, hoi: lam_quan}
   effects: [lower, lower]
+  notes: [gap_da_la, ma_khong_vong]
   note: "Tuần ở Mệnh Hợi (Mã lạc Không Vong) và Đà La"
 - expect: true
   real_chart: {dob: '1953-05-18', hour: 6, gender: female}
@@ -138,6 +142,7 @@ tests:
   triet: [ty, suu]
   life_stage: {ty: de_vuong, mao: tu, ti: tuyet, mui: duong, tuat: quan_doi, hoi: lam_quan}
   effects: [lower, lower]
+  notes: [gap_da_la, gap_sat]
   note: "Đà Hỏa ở Mệnh, Không Kiếp ở Quan, Tài (gap_sat)"
 - expect: true
   real_chart: {dob: '1943-07-12', hour: 2, gender: female}
@@ -153,6 +158,7 @@ tests:
   triet: [ty, suu]
   life_stage: {suu: suy, thin: mo, ti: tuyet, ngo: thai, dau: moc_duc, hoi: lam_quan}
   effects: [lower, lower]
+  notes: [gap_sat, ma_dat_tuyet]
   note: "nữ Mệnh Tỵ ở Tuyệt: Mã ở đất Tuyệt (ma_dat_tuyet), ba sát tinh hội (gap_sat)"
 - expect: true
   real_chart: {dob: '1954-01-11', hour: 2, gender: male}
@@ -165,6 +171,7 @@ tests:
   triet: [ty, suu]
   life_stage: {ty: mo, mao: suy, ti: lam_quan, mui: moc_duc, tuat: thai, hoi: tuyet}
   effects: [lower, lower]
+  notes: [gap_da_la, ma_dat_tuyet]
   note: "nam Mệnh Hợi ở Tuyệt: Đà La đồng cung Mã và Mã ở đất Tuyệt"
 - expect: true
   real_chart: {dob: '1953-12-07', hour: 1, gender: female}
@@ -178,4 +185,5 @@ tests:
   triet: [ty, suu]
   life_stage: {hoi: lam_quan}
   effects: [lower]
+  notes: [gap_da_la]
   note: "biên — nữ Mệnh Hợi ở Lâm Quan, Văn Khúc ở Thiên Di là sao duy nhất trong Tử Phủ Xương Khúc ở tam phương, chưa đủ hai, không tăng; chỉ còn Đà La đồng cung Mã"

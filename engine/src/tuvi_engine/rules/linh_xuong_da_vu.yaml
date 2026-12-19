@@ -46,6 +46,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: đủ bốn sao ở cung tam hợp Mùi, Văn Xương đắc, không Hóa Kỵ
 - expect: true
   real_chart: {dob: '1940-02-19', hour: 7, gender: male}
@@ -57,6 +58,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [xuong_ham]
   note: Văn Xương hãm ở Mão (xuong_ham)
 - expect: true
   real_chart: {dob: '1941-06-09', hour: 6, gender: male}
@@ -68,6 +70,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [xuong_vu_hoa_ky]
   note: Văn Xương hóa Kỵ (tuổi Tân)
 - expect: true
   real_chart: {dob: '1952-02-18', hour: 0, gender: male}
@@ -78,6 +81,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [xuong_vu_hoa_ky]
   note: Vũ Khúc hóa Kỵ ngay Mệnh (tuổi Nhâm)
 - expect: false
   real_chart: {dob: '1943-03-01', hour: 6, gender: male}

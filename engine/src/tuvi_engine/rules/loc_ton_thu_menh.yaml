@@ -62,7 +62,7 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; 7 modifier có nguồn tr.46, 47, 73, 157, tối đa 46%; thế Kình Đà kẹp viết trong KB, trái chiều loc_phung_luong_sat có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: ghi chú giảm thêm Linh Tinh, ghi chú tăng thêm Liêm Trinh, đổi hai note_key; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
 tests:
 - expect: true
-  real_chart: {dob: '1978-02-13', hour: 9, gender: male}
+  real_chart: {dob: '1978-08-16', hour: 3, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -71,9 +71,10 @@ tests:
   tuan: [ty, suu]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: tuổi Mậu Ngọ, Lộc Tồn Tỵ, Kình Ngọ, Đà Thìn, không điều kiện nào
 - expect: true
-  real_chart: {dob: '1958-02-24', hour: 9, gender: male}
+  real_chart: {dob: '1958-08-25', hour: 3, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -82,9 +83,10 @@ tests:
   tuan: [thin, ti]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: tuổi Mậu Tuất, Tuần ở Mệnh
 - expect: true
-  real_chart: {dob: '1956-02-13', hour: 9, gender: male}
+  real_chart: {dob: '1956-09-11', hour: 4, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -93,21 +95,23 @@ tests:
   tuan: [thin, ti]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: tuổi Bính Thân, Lộc Tồn Tỵ luôn bị Triệt; Tuần Triệt cùng ở Mệnh chỉ tính một lần
 - expect: true
-  real_chart: {dob: '1948-04-12', hour: 11, gender: male}
+  real_chart: {dob: '1978-04-12', hour: 11, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
     ti: ['loc_ton:D']
     ngo: ['kinh_duong:H']
     hoi: ['van_xuong:D']
-  tuan: [ngo, mui]
+  tuan: [ty, suu]
   triet: [ty, suu]
   effects: [raise]
+  notes: [gap_xuong_khuc]
   note: Văn Xương ở Thiên Di xung chiếu
 - expect: true
-  real_chart: {dob: '1948-09-06', hour: 4, gender: male}
+  real_chart: {dob: '1948-09-11', hour: 4, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -116,30 +120,20 @@ tests:
   tuan: [ngo, mui]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: Văn Xương ở Ngọ (cung giáp), ngoài tam phương Mệnh Tỵ
 - expect: true
-  real_chart: {dob: '1948-03-22', hour: 10, gender: male}
-  menh: ti
-  stars:
-    suu: ['tu_vi:V']
-    thin: ['da_la:D']
-    ti: ['loc_ton:D', 'hoa_loc:D@tham_lang']
-    ngo: ['kinh_duong:H']
-  tuan: [ngo, mui]
-  triet: [ty, suu]
-  effects: [raise]
-  note: tuổi Mậu, Hóa Lộc (Tham Lang) đồng cung Lộc Tồn; Tử Vi ở Sửu chỉ hội, không tính gap_tu_phu_liem_dong
-- expect: true
-  real_chart: {dob: '1942-03-02', hour: 3, gender: male}
+  real_chart: {dob: '1953-01-30', hour: 2, gender: male}
   menh: hoi
   stars:
     ty: ['thien_dong:V', 'kinh_duong:H']
     ti: ['tu_vi:M']
     tuat: ['da_la:D']
     hoi: ['thien_phu:D', 'loc_ton:D']
-  tuan: [than, dau]
+  tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [raise]
+  notes: [gap_tu_phu_liem_dong]
   note: tuổi Nhâm, Thiên Phủ đồng cung Lộc Tồn
 - expect: true
   real_chart: {dob: '1945-12-30', hour: 9, gender: female}
@@ -153,9 +147,10 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [gap_tu_phu_liem_dong]
   note: tuổi Ất, Liêm Trinh đồng cung Lộc Tồn; Tử Vi ở Hợi chỉ hội
 - expect: true
-  real_chart: {dob: '1968-02-19', hour: 9, gender: male}
+  real_chart: {dob: '1969-02-08', hour: 8, gender: male}
   menh: ti
   stars:
     suu: ['thien_phu:M']
@@ -165,9 +160,10 @@ tests:
   tuan: [dan, mao]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: Thiên Phủ ở Sửu chỉ hội về Mệnh, không đồng cung
 - expect: true
-  real_chart: {dob: '1988-02-22', hour: 9, gender: female}
+  real_chart: {dob: '1988-08-24', hour: 3, gender: male}
   menh: ti
   stars:
     thin: ['da_la:D']
@@ -176,6 +172,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_hoa_linh]
   note: Hỏa Tinh đồng cung Lộc Tồn
 - expect: true
   real_chart: {dob: '1945-12-20', hour: 9, gender: male}
@@ -190,6 +187,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_hoa_linh]
   note: 'tuổi Ất, Linh Tinh ở Quan Lộc Mùi, không Hỏa Tinh: Hán văn ghi Hỏa Linh (火铃), giảm như Hỏa Tinh'
 - expect: true
   real_chart: {dob: '1944-07-24', hour: 5, gender: male}
@@ -202,6 +200,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: tuổi Giáp, Địa Không ở Ngọ hội về Mệnh Dần
 - expect: true
   real_chart: {dob: '1958-01-20', hour: 7, gender: male}
@@ -214,6 +213,7 @@ tests:
   tuan: [thin, ti]
   triet: [dan, mao]
   effects: [lower, lower]
+  notes: [gap_co_khong_kiep_ky, gap_khong_kiep]
   note: tuổi Đinh, Thiên Cơ xung chiếu, Địa Kiếp và Hóa Kỵ (Cự Môn) đồng cung, thêm tổ hợp Cơ Không Kiếp Kỵ
 - expect: false
   real_chart: {dob: '1948-02-16', hour: 3, gender: male}

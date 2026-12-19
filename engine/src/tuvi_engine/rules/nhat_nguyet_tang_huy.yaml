@@ -88,6 +88,7 @@ tests:
   triet: [than, dau]
   year_stem: ky
   effects: [lower]
+  notes: [gap_sat]
   note: "hai sát tinh thủ Mệnh"
 - expect: true
   real_chart: {dob: '1952-08-25', hour: 3, gender: male}
@@ -99,6 +100,7 @@ tests:
   triet: [dan, mao]
   year_stem: nham
   effects: []
+  notes: []
   note: "một sát tinh ở Mệnh chưa đủ giảm"
 - expect: true
   real_chart: {dob: '1954-02-08', hour: 10, gender: male}
@@ -112,6 +114,7 @@ tests:
   triet: [than, dau]
   year_stem: giap
   effects: [lower]
+  notes: [nhat_ham_ky]
   note: "tuổi Giáp, Thái Dương hãm ở Tý hóa Kỵ chiếu Mệnh Thìn (nhat_ham_ky)"
 - expect: true
   real_chart: {dob: '1947-01-27', hour: 9, gender: male}
@@ -123,6 +126,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: []
+  notes: []
   note: "Hóa Kỵ ở tam phương, không đồng cung Thái Dương"
 - expect: false
   real_chart: {dob: '1953-04-13', hour: 7, gender: male}
@@ -145,6 +149,7 @@ tests:
   triet: [dan, mao]
   year_stem: nham
   effects: []
+  notes: []
   note: "Cự ở Tỵ, Thái Dương ở Hợi xung chiếu"
 - expect: true
   real_chart: {dob: '1971-02-22', hour: 9, gender: male}
@@ -156,6 +161,7 @@ tests:
   triet: [thin, ti]
   year_stem: tan
   effects: [raise]
+  notes: [hoa_loc_hoi]
   note: "Hóa Lộc hội ở tam phương (hoa_loc_hoi)"
 - expect: true
   real_chart: {dob: '1941-12-22', hour: 8, gender: male}
@@ -170,6 +176,7 @@ tests:
   triet: [thin, ti]
   year_stem: tan
   effects: [raise, raise]
+  notes: [hoa_loc_hoi, tuoi_tan_thin]
   note: "tuổi Tân, Mệnh Thìn: Cự Môn hóa Lộc ngay Mệnh, hoa_loc_hoi và tuoi_tan_thin"
 - expect: true
   real_chart: {dob: '1943-04-26', hour: 0, gender: male}
@@ -183,6 +190,7 @@ tests:
   triet: [ty, suu]
   year_stem: quy
   effects: []
+  notes: []
   note: "Mệnh Thìn nhưng không phải tuổi Tân"
 - expect: false
   real_chart: {dob: '1945-04-02', hour: 1, gender: male}

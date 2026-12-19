@@ -47,6 +47,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: 'Thiên Lương thủ Mệnh, các sao kia hội'
 - expect: true
   real_chart: {dob: '1946-06-02', hour: 5, gender: female}
@@ -58,6 +59,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: 'Thái Dương thủ Mệnh, các sao kia hội'
 - expect: true
   real_chart: {dob: '1945-07-07', hour: 5, gender: female}
@@ -70,6 +72,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nhat_xuong_quan_loc]
   note: 'có ghi chú: nhat_xuong_quan_loc'
 - expect: true
   real_chart: {dob: '1944-11-07', hour: 4, gender: male}
@@ -82,6 +85,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [nhat_ham]
   note: 'có ghi chú: nhat_ham'
 - expect: true
   real_chart: {dob: '1947-07-14', hour: 11, gender: male}
@@ -94,6 +98,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [nhat_ham]
   note: 'biên: Thái Dương hãm cùng Văn Xương ở Quan Lộc, không tính nhat_xuong_quan_loc'
 - expect: false
   real_chart: {dob: '1944-02-06', hour: 0, gender: female}

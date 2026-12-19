@@ -42,17 +42,19 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Nhật đồng cung (chỉ Dần, Thân); khớp 1,38%, nhat_ham 37% (= Mệnh Thân), gap_sat 30%, gap_ky 25%; không chồng trái chiều. 9 test có lá thật. Sửa nhỏ KB gap_sat (Kình Đà không đồng cung). Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1940-01-08', hour: 10, gender: male}
+  real_chart: {dob: '1940-05-26', hour: 3, gender: male}
   menh: dan
   stars:
     dan: [cu_mon, thai_duong:V]
   effects: []
+  notes: []
 - expect: true
   real_chart: {dob: '1940-05-27', hour: 9, gender: male}
   menh: than
   stars:
     than: [cu_mon, thai_duong:H]
   effects: [lower]
+  notes: [nhat_ham]
 - expect: false
   real_chart: {dob: '1966-02-21', hour: 10, gender: male}
   menh: ti
@@ -68,6 +70,7 @@ tests:
   stars:
     dan: [cu_mon, thai_duong:V, hoa_ky]
   effects: [lower]
+  notes: [gap_ky]
   note: Hóa Kỵ cùng cung Mệnh
 - expect: true
   real_chart: {dob: '1941-03-31', hour: 2, gender: male}
@@ -76,6 +79,7 @@ tests:
     dan: [cu_mon, thai_duong:V]
     than: [hoa_ky]
   effects: []
+  notes: []
   note: Hóa Kỵ ở cung đối không tính
 - expect: true
   real_chart: {dob: '1945-04-02', hour: 1, gender: male}
@@ -86,6 +90,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh đồng cung Mệnh
 - expect: true
   real_chart: {dob: '1945-07-16', hour: 5, gender: female}
@@ -97,6 +102,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương
 - expect: true
   real_chart: {dob: '1949-03-28', hour: 1, gender: male}
@@ -107,6 +113,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: chỉ hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: false
   real_chart: {dob: '1946-03-04', hour: 2, gender: male}

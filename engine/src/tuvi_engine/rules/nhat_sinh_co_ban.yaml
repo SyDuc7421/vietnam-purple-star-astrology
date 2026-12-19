@@ -94,6 +94,7 @@ tests:
   triet: [ngo, mui]
   year_stem: at
   effects: []
+  notes: []
   note: "Phá Quân hãm ở Dần, không điều kiện tăng giảm"
 - expect: true
   real_chart: {dob: '1958-01-20', hour: 10, gender: male}
@@ -107,6 +108,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: []
+  notes: []
   note: "Liêm Phá ở Mão"
 - expect: true
   real_chart: {dob: '1958-01-27', hour: 2, gender: male}
@@ -121,6 +123,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: []
+  notes: []
   note: "Vũ Phá ở Hợi"
 - expect: true
   real_chart: {dob: '1961-06-05', hour: 2, gender: male}
@@ -132,6 +135,7 @@ tests:
   triet: [thin, ti]
   year_stem: tan
   effects: [raise]
+  notes: [gap_loc_ton]
   note: "Lộc Tồn hội chiếu"
 - expect: true
   real_chart: {dob: '1949-05-16', hour: 8, gender: male}
@@ -145,9 +149,10 @@ tests:
   triet: [than, dau]
   year_stem: ky
   effects: [raise]
+  notes: [gap_khoa_quyen_loc]
   note: "hai trong ba Khoa Quyền Lộc hội"
 - expect: true
-  real_chart: {dob: '1960-03-07', hour: 4, gender: male}
+  real_chart: {dob: '1961-01-30', hour: 2, gender: male}
   menh: hoi
   stars:
     ty: ['hoa_loc:M@thai_duong']
@@ -158,6 +163,7 @@ tests:
   triet: [ngo, mui]
   year_stem: canh
   effects: []
+  notes: []
   note: "chỉ một trong ba Khoa Quyền Lộc, chưa đủ ngưỡng"
 - expect: true
   real_chart: {dob: '1946-11-25', hour: 4, gender: male}
@@ -170,6 +176,7 @@ tests:
   triet: [thin, ti]
   year_stem: binh
   effects: [lower]
+  notes: [gap_xuong_khuc]
   note: "Văn Xương hoặc Văn Khúc đồng cung Mệnh"
 - expect: true
   real_chart: {dob: '1946-07-29', hour: 0, gender: male}
@@ -181,6 +188,7 @@ tests:
   triet: [thin, ti]
   year_stem: binh
   effects: []
+  notes: []
   note: "Xương Khúc chỉ hội chiếu, chưa đồng cung"
 - expect: true
   real_chart: {dob: '1957-03-25', hour: 7, gender: male}
@@ -193,6 +201,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: [lower]
+  notes: [gap_hoa_linh]
   note: "Hỏa Tinh hoặc Linh Tinh đồng cung Mệnh"
 - expect: true
   real_chart: {dob: '1947-03-17', hour: 7, gender: male}
@@ -206,6 +215,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: []
+  notes: []
   note: "Hỏa Linh chỉ hội chiếu"
 - expect: true
   real_chart: {dob: '1958-01-20', hour: 5, gender: male}
@@ -219,6 +229,7 @@ tests:
   triet: [dan, mao]
   year_stem: dinh
   effects: [lower]
+  notes: [gap_hinh_ky]
   note: "Thiên Hình hoặc Hóa Kỵ đồng cung Mệnh"
 - expect: true
   real_chart: {dob: '1942-08-24', hour: 0, gender: male}
@@ -232,6 +243,7 @@ tests:
   triet: [dan, mao]
   year_stem: nham
   effects: []
+  notes: []
   note: "Hóa Kỵ ở tam phương, không đồng cung"
 - expect: true
   real_chart: {dob: '1960-08-01', hour: 10, gender: male}
@@ -244,6 +256,7 @@ tests:
   triet: [ngo, mui]
   year_stem: canh
   effects: [lower]
+  notes: [gap_sat]
   note: "hai sát tinh thủ Mệnh"
 - expect: true
   real_chart: {dob: '1966-06-13', hour: 3, gender: male}
@@ -256,9 +269,10 @@ tests:
   triet: [thin, ti]
   year_stem: binh
   effects: [lower]
+  notes: [gap_sat]
   note: "ba sát tinh ở tam phương, không có Hỏa Linh ở Mệnh"
 - expect: true
-  real_chart: {dob: '1943-05-31', hour: 0, gender: male}
+  real_chart: {dob: '1943-08-16', hour: 3, gender: female}
   menh: ti
   stars:
     suu: ['kinh_duong:D']
@@ -269,9 +283,10 @@ tests:
   triet: [ty, suu]
   year_stem: quy
   effects: [raise]
+  notes: [tuoi_hop_cach]
   note: "tuổi Giáp hoặc Quý, Hóa của Phá Quân ở Mệnh (tuoi_hop_cach)"
 - expect: true
-  real_chart: {dob: '1944-03-20', hour: 10, gender: male}
+  real_chart: {dob: '1945-02-08', hour: 8, gender: male}
   menh: ti
   stars:
     suu: ['da_la:D', 'hoa_loc:D@liem_trinh']
@@ -281,4 +296,5 @@ tests:
   triet: [than, dau]
   year_stem: giap
   effects: [raise, raise]
+  notes: [gap_khoa_quyen_loc, tuoi_hop_cach]
   note: "tuổi hợp cách và đủ hai Hóa ở tam phương, hai lần tăng"

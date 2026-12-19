@@ -49,6 +49,7 @@ tests:
     than: ['hoa_tinh:H']
   hour: ngo
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1947-05-31', hour: 5, gender: male}
@@ -60,6 +61,7 @@ tests:
     ngo: ['dia_khong:H']
   hour: ti
   effects: [raise]
+  notes: [gap_khoa_quyen_loc]
   note: 'có ghi chú: gap_khoa_quyen_loc'
 - expect: true
   real_chart: {dob: '1945-12-14', hour: 0, gender: male}
@@ -70,6 +72,7 @@ tests:
     thin: ['kinh_duong:D', 'hoa_loc:V@thien_co', 'hoa_quyen:B@thien_luong']
   hour: ty
   effects: [raise]
+  notes: [sinh_ban_dem]
   note: 'có ghi chú: sinh_ban_dem'
 - expect: true
   real_chart: {dob: '1945-04-11', hour: 3, gender: male}
@@ -81,6 +84,7 @@ tests:
     than: ['dia_khong:D']
   hour: mao
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1944-10-24', hour: 10, gender: male}
@@ -90,6 +94,7 @@ tests:
     ty: ['thai_am:V', 'hoa_tinh:H', 'linh_tinh:H']
   hour: tuat
   effects: [raise, lower]
+  notes: [gap_sat, sinh_ban_dem]
   note: 'vừa tăng vừa giảm: sinh_ban_dem, gap_sat'
 - expect: false
   real_chart: {dob: '1944-05-08', hour: 6, gender: female}

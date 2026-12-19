@@ -54,6 +54,7 @@ tests:
     ngo: ['dia_kiep:H']
     tuat: ['thien_co:B', 'thien_luong:M']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 10, gender: male}
@@ -63,6 +64,7 @@ tests:
     ty: ['hoa_tinh:H', 'linh_tinh:H', 'van_xuong:H']
     thin: ['thien_co:B', 'thien_luong:M']
   effects: [raise]
+  notes: [gap_xuong_khuc]
   note: 'có ghi chú: gap_xuong_khuc'
 - expect: true
   real_chart: {dob: '1945-03-29', hour: 11, gender: female}
@@ -73,6 +75,7 @@ tests:
     thin: ['thien_co:B', 'thien_luong:M', 'kinh_duong:D']
     tuat: ['dia_kiep:H']
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1945-05-07', hour: 6, gender: female}
@@ -83,6 +86,7 @@ tests:
     thin: ['kinh_duong:D', 'linh_tinh:D', 'van_xuong:D']
     tuat: ['thien_co:B', 'thien_luong:M', 'van_khuc:D']
   effects: [raise, lower]
+  notes: [gap_sat, gap_xuong_khuc]
   note: 'vừa tăng vừa giảm: gap_xuong_khuc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-02-20', hour: 1, gender: male}

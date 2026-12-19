@@ -46,6 +46,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Tuần đóng Mệnh Ngọ
 - expect: true
   real_chart: {dob: '1946-02-04', hour: 9, gender: male}
@@ -54,6 +55,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Triệt đóng Mệnh Tỵ, tam phương ít sát tinh
 - expect: true
   real_chart: {dob: '1940-03-11', hour: 8, gender: male}
@@ -64,6 +66,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [triet_giai_sat]
   note: Triệt đóng Mệnh, tam phương có Đà La, Địa Kiếp, Địa Không
 - expect: true
   real_chart: {dob: '1940-02-12', hour: 5, gender: female}
@@ -74,6 +77,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Tuần (không phải Triệt) đóng Mệnh có ba sát tinh, không tăng
 - expect: true
   real_chart: {dob: '1940-01-15', hour: 4, gender: male}
@@ -84,6 +88,7 @@ tests:
   tuan: [than, dau]
   triet: [than, dau]
   effects: [raise]
+  notes: [triet_giai_sat]
   note: Tuần và Triệt cùng đóng Mệnh, có ba sát tinh hội
 - expect: false
   real_chart: {dob: '1940-02-12', hour: 2, gender: male}

@@ -55,6 +55,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Mệnh Mùi Thiên Phủ, Thái Dương miếu ở Ngọ, Thái Âm vượng ở Thân giáp sáng; Thiên Việt ở cung giáp không tính
 - expect: true
   real_chart: {dob: '1941-02-17', hour: 1, gender: male}
@@ -66,9 +67,10 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [giap_ham]
   note: Mệnh Sửu Thiên Phủ, Thái Dương ở Tý, Thái Âm ở Dần đều hãm (giap_ham)
 - expect: true
-  real_chart: {dob: '1942-04-06', hour: 8, gender: male}
+  real_chart: {dob: '1942-03-07', hour: 7, gender: male}
   menh: mui
   stars:
     mao: [thien_khoi]
@@ -79,9 +81,10 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [lower]
+  notes: [giap_ham]
   note: Mệnh Mùi Vũ Tham, Thái Dương ở Thân, Thái Âm ở Ngọ đều hãm; Tuần ở cung giáp Thân, không ở Mệnh
 - expect: true
-  real_chart: {dob: '1949-04-25', hour: 9, gender: male}
+  real_chart: {dob: '2009-07-20', hour: 11, gender: male}
   menh: mui
   stars:
     ngo: ['thai_duong:M']
@@ -90,6 +93,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần đóng Mệnh
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 7, gender: male}
@@ -100,9 +104,10 @@ tests:
     than: ['thai_am:V']
   triet: [ngo, mui]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Triệt đóng Mệnh
 - expect: true
-  real_chart: {dob: '1964-04-20', hour: 3, gender: male}
+  real_chart: {dob: '1965-04-30', hour: 3, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M']
@@ -110,6 +115,7 @@ tests:
     ty: ['thai_am:V']
   tuan: [dan, mao]
   effects: []
+  notes: []
   note: Tuần ở cung giáp, không ở Mệnh
 - expect: true
   real_chart: {dob: '1942-10-26', hour: 3, gender: male}
@@ -122,6 +128,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: [raise]
+  notes: [gap_cat]
   note: Văn Xương, Văn Khúc đồng cung Mệnh; Thiên Khôi ở tam phương không tính
 - expect: true
   real_chart: {dob: '1942-03-02', hour: 7, gender: female}
@@ -135,6 +142,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: Văn Xương, Văn Khúc ở tam phương không tính; Địa Kiếp, Hỏa Tinh ở cung giáp ngoài tam phương
 - expect: true
   real_chart: {dob: '1969-04-14', hour: 8, gender: female}
@@ -148,6 +156,7 @@ tests:
   tuan: [dan, mao]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: Kình Dương, Địa Kiếp thủ Mệnh (gap_sat)
 - expect: false
   real_chart: {dob: '1952-04-28', hour: 5, gender: male}

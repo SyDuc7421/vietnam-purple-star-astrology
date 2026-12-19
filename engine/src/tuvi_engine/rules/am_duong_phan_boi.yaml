@@ -72,6 +72,7 @@ tests:
     mao: ['thai_am:H']
     hoi: ['thai_duong:H']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1947-02-03', hour: 11, gender: female}
@@ -83,6 +84,7 @@ tests:
     dau: ['hoa_quyen:H@thien_dong']
     hoi: ['thai_duong:H', 'linh_tinh:H']
   effects: [lower]
+  notes: [nhat_nguyet_quyen_loc]
   note: 'Thái Âm hãm hóa Lộc: Hán văn luận là xấu chứ không đỡ (nhat_nguyet_quyen_loc giảm)'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 8, gender: male}
@@ -93,6 +95,7 @@ tests:
     dan: ['thai_am:H', 'linh_tinh:D']
     tuat: ['hoa_tinh:M']
   effects: [lower]
+  notes: [nhat_nguyet_hoa_ky]
   note: 'có ghi chú: nhat_nguyet_hoa_ky'
 - expect: true
   real_chart: {dob: '1946-03-15', hour: 7, gender: male}
@@ -104,6 +107,7 @@ tests:
     thin: ['da_la:D', 'dia_khong:H']
     than: ['hoa_tinh:H', 'linh_tinh:H']
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1947-02-03', hour: 3, gender: female}
@@ -115,6 +119,7 @@ tests:
     mui: ['kinh_duong:D', 'linh_tinh:H']
     hoi: ['thai_duong:H']
   effects: [lower, lower]
+  notes: [gap_sat, nhat_nguyet_quyen_loc]
   note: 'hai ghi chú giảm: nhat_nguyet_quyen_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: female}

@@ -105,6 +105,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Mệnh Mão trống, không Tuần Triệt, không Không Kiếp hội, không đủ Nhật Nguyệt sáng chiếu
 - expect: false
   real_chart: {dob: '1941-01-27', hour: 11, gender: male}
@@ -122,6 +123,7 @@ tests:
   tuan: [thin, ti]
   triet: [dan, mao]
   effects: [raise]
+  notes: [sat_dac_dia]
   note: Kình Dương đắc địa tọa thủ Mệnh Mùi trống
 - expect: true
   real_chart: {dob: '1950-02-20', hour: 5, gender: male}
@@ -131,14 +133,16 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Kình Dương hãm ở Dậu, không tính đắc địa
 - expect: true
-  real_chart: {dob: '1947-01-27', hour: 7, gender: male}
+  real_chart: {dob: '1952-04-02', hour: 9, gender: male}
   menh: mui
   stars: {}
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần đóng Mệnh, Triệt ở cung khác
 - expect: true
   real_chart: {dob: '1941-09-22', hour: 8, gender: male}
@@ -148,6 +152,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: Địa Kiếp xung chiếu từ Thiên Di
 - expect: true
   real_chart: {dob: '1946-11-25', hour: 1, gender: male}
@@ -158,9 +163,10 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Không Kiếp giáp Mệnh Hợi, ngoài tam phương, không tính
 - expect: true
-  real_chart: {dob: '1940-06-03', hour: 3, gender: male}
+  real_chart: {dob: '1940-03-06', hour: 0, gender: male}
   menh: dan
   stars:
     ngo: ['thai_duong:M']
@@ -168,6 +174,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [nhat_nguyet_chieu]
   note: Thái Dương miếu ở Quan Lộc, Thái Âm vượng ở Thiên Di cùng chiếu Mệnh trống
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 0, gender: male}
@@ -178,6 +185,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Nhật Nguyệt cùng chiếu nhưng đều hãm, không tăng
 - expect: true
   real_chart: {dob: '1940-11-11', hour: 9, gender: male}
@@ -189,6 +197,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower, raise, raise]
+  notes: [dac_tam_khong, gap_khong_kiep, sat_dac_dia]
   note: Địa Không đắc địa tọa Mệnh, vừa tăng (tr.151) vừa giảm (tr.156); Tuần ở Thân (Thiên Di), Triệt ở Ngọ (Quan Lộc) nên cũng đắc Tam Không
 - expect: true
   real_chart: {dob: '1976-05-05', hour: 4, gender: male}
@@ -198,6 +207,7 @@ tests:
   tuan: [ty, suu]
   triet: [thin, ti]
   effects: [lower, lower, raise]
+  notes: [dac_tam_khong, gap_khong_kiep, gap_tuan_triet]
   note: Tuần thủ Mệnh, Triệt ở Tỵ (Quan Lộc) và Địa Không ở Mùi (Thiên Di) chiếu về, đắc Tam Không (thông lệ, tr.151) cùng hai lower tr.156
 - expect: true
   real_chart: {dob: '1947-12-01', hour: 1, gender: male}
@@ -208,6 +218,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower, raise]
+  notes: [dac_tam_khong, gap_khong_kiep]
   note: Địa Không thủ Mệnh Tuất, Tuần ở Ngọ và Triệt ở Dần (hai cung tam hợp) chiếu về, đắc Tam Không
 - expect: true
   real_chart: {dob: '1958-05-19', hour: 4, gender: male}
@@ -217,6 +228,7 @@ tests:
   tuan: [thin, ti]
   triet: [ty, suu]
   effects: [lower, lower, raise]
+  notes: [dac_tam_khong, gap_khong_kiep, gap_tuan_triet]
   note: Triệt thủ Mệnh Sửu, Tuần ở Tỵ, Địa Không ở Mùi chiếu về, đắc Tam Không
 - expect: true
   real_chart: {dob: '1967-11-06', hour: 8, gender: male}
@@ -227,14 +239,16 @@ tests:
   tuan: [dan, mao]
   triet: [dan, mao]
   effects: [lower, lower, lower]
+  notes: [gap_khong_kiep, gap_tuan_triet, tam_khong_thu_menh]
   note: Tuần, Triệt, Địa Không cùng ở Mệnh Mão, ba Không thủ Mệnh (tr.151, tr.161)
 - expect: true
-  real_chart: {dob: '1947-01-27', hour: 7, gender: male}
+  real_chart: {dob: '1952-04-02', hour: 9, gender: male}
   menh: mui
   stars: {}
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần thủ Mệnh, Triệt ở Mão (Tài Bạch) nhưng Địa Không ngoài tam phương, chưa đủ Tam Không
 - expect: true
   real_chart: {dob: '1978-05-07', hour: 4, gender: male}
@@ -244,4 +258,5 @@ tests:
   tuan: [ty, suu]
   triet: [ty, suu]
   effects: [lower, lower]
+  notes: [gap_khong_kiep, gap_tuan_triet]
   note: Tuần và Triệt cùng ở Mệnh, chỉ Địa Không chiếu về; hai Không thủ, một Không chiếu, không phải đắc Tam Không

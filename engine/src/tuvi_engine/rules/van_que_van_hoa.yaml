@@ -77,6 +77,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: Mệnh Sửu, sát tinh chỉ ở cung giáp, không Hóa của Xương Khúc
 - expect: true
   real_chart: {dob: '1987-10-26', hour: 3, gender: female}
@@ -88,6 +89,7 @@ tests:
   tuan: [tuat, hoi]
   triet: [dan, mao]
   effects: [lower]
+  notes: [gap_sat]
   note: Kình Dương, Linh Tinh đồng cung Mệnh (gap_sat); Lộc Tồn ở cung giáp không tính
 - expect: true
   real_chart: {dob: '1969-10-13', hour: 3, gender: male}
@@ -100,6 +102,7 @@ tests:
   tuan: [dan, mao]
   triet: [than, dau]
   effects: [lower]
+  notes: [xuong_khuc_hoa_ky]
   note: Văn Khúc hóa Kỵ (tuổi Kỷ)
 - expect: true
   real_chart: {dob: '1948-10-04', hour: 3, gender: male}
@@ -111,6 +114,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ty, suu]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần ở Mệnh Mùi
 - expect: true
   real_chart: {dob: '1946-09-30', hour: 9, gender: male}
@@ -122,6 +126,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [raise, raise]
+  notes: [gap_loc_ton, xuong_khuc_hoa_khoa]
   note: Văn Xương hóa Khoa (tuổi Bính), Lộc Tồn ở Tỵ tam hợp
 - expect: true
   real_chart: {dob: '1941-10-20', hour: 3, gender: male}
@@ -133,6 +138,7 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   effects: [lower, raise]
+  notes: [xuong_khuc_hoa_khoa, xuong_khuc_hoa_ky]
   note: tuổi Tân — Văn Khúc hóa Khoa và Văn Xương hóa Kỵ cùng Mệnh
 - expect: false
   real_chart: {dob: '1942-04-20', hour: 3, gender: male}

@@ -49,6 +49,7 @@ tests:
   stars:
     mui: ['liem_trinh:D', 'that_sat:D']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1944-07-12', hour: 11, gender: female}
@@ -59,6 +60,7 @@ tests:
     mao: ['kinh_duong:H', 'hoa_tinh:D']
     mui: ['liem_trinh:D', 'that_sat:D', 'hoa_loc:B@liem_trinh']
   effects: [raise]
+  notes: [gap_loc]
   note: 'có ghi chú: gap_loc'
 - expect: true
   real_chart: {dob: '1946-02-17', hour: 1, gender: male}
@@ -67,6 +69,7 @@ tests:
   stars:
     suu: ['liem_trinh:D', 'that_sat:D', 'hoa_ky:D@liem_trinh']
   effects: [lower]
+  notes: [gap_ky]
   note: 'có ghi chú: gap_ky'
 - expect: true
   real_chart: {dob: '1945-11-05', hour: 10, gender: female}
@@ -76,6 +79,7 @@ tests:
     suu: ['liem_trinh:D', 'that_sat:D', 'dia_khong:H', 'hoa_tinh:B']
     dau: ['dia_kiep:H']
   effects: [lower]
+  notes: [gap_sat]
   note: 'có ghi chú: gap_sat'
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 7, gender: female}
@@ -86,6 +90,7 @@ tests:
     mao: ['kinh_duong:H']
     mui: ['liem_trinh:D', 'that_sat:D', 'hoa_tinh:H', 'hoa_loc:B@liem_trinh']
   effects: [raise, lower]
+  notes: [gap_loc, gap_sat]
   note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
 - expect: false
   real_chart: {dob: '1944-02-07', hour: 9, gender: female}

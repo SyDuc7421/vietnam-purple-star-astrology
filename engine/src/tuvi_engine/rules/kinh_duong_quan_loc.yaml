@@ -44,6 +44,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [dac_dia]
   note: Kình Dương đắc địa ở tứ mộ
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
@@ -56,6 +57,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [ham_dia]
   note: Kình Dương hãm
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 9, gender: male}

@@ -65,6 +65,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Thân cư cung, không modifier
 - expect: true
   real_chart: {dob: '1944-10-26', hour: 8, gender: male}
@@ -78,6 +79,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_tuan_triet]
   note: Tuần hoặc Triệt đóng cung
 - expect: true
   real_chart: {dob: '1944-07-30', hour: 8, gender: male}
@@ -91,6 +93,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh đồng cung
 - expect: true
   real_chart: {dob: '1944-02-27', hour: 2, gender: male}
@@ -104,6 +107,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương, đồng cung chưa tới hai
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}
@@ -117,6 +121,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: true
   real_chart: {dob: '1945-04-20', hour: 8, gender: male}
@@ -131,6 +136,7 @@ tests:
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]
+  notes: [gap_cat]
   note: hai cát tinh đồng cung
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}
@@ -144,6 +150,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: một cát tinh đồng cung, chưa đủ
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: male}

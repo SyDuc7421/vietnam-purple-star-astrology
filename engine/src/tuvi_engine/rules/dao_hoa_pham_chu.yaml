@@ -45,6 +45,7 @@ tests:
     mao: ['kinh_duong:H']
     dau: ['tu_vi:B', 'tham_lang:H']
   effects: []
+  notes: []
   note: đủ điều kiện, không ghi chú
 - expect: true
   real_chart: {dob: '1945-03-29', hour: 6, gender: male}
@@ -54,6 +55,7 @@ tests:
     ti: ['dia_kiep:D', 'dia_khong:D', ta_phu]
     dau: ['tu_vi:B', 'tham_lang:H', huu_bat]
   effects: [raise]
+  notes: [gap_ta_huu]
   note: 'có ghi chú: gap_ta_huu'
 - expect: true
   real_chart: {dob: '1945-11-18', hour: 8, gender: male}
@@ -63,6 +65,7 @@ tests:
     mao: ['tu_vi:B', 'tham_lang:H', 'dia_khong:H']
     mui: ['dia_kiep:H']
   effects: [lower]
+  notes: [gap_khong_kiep]
   note: 'có ghi chú: gap_khong_kiep'
 - expect: true
   real_chart: {dob: '1944-02-20', hour: 11, gender: male}
@@ -71,6 +74,7 @@ tests:
   stars:
     mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H']
   effects: [lower]
+  notes: [gap_kinh_duong]
   note: 'có ghi chú: gap_kinh_duong'
 - expect: true
   real_chart: {dob: '1944-09-28', hour: 6, gender: male}
@@ -80,6 +84,7 @@ tests:
     mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H', huu_bat]
     hoi: [ta_phu]
   effects: [raise, lower]
+  notes: [gap_kinh_duong, gap_ta_huu]
   note: 'vừa tăng vừa giảm: gap_ta_huu, gap_kinh_duong'
 - expect: true
   real_chart: {dob: '1945-07-24', hour: 10, gender: female}
@@ -90,6 +95,7 @@ tests:
     ti: [huu_bat]
     dau: ['tu_vi:B', 'tham_lang:H', 'dia_kiep:H', ta_phu]
   effects: [raise, lower]
+  notes: [gap_khong_kiep, gap_ta_huu]
   note: Tử Tham ở Dậu
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 8, gender: female}

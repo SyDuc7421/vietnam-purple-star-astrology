@@ -46,15 +46,17 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Mã ở Mệnh Tỵ bị Triệt
 - expect: true
-  real_chart: {dob: '1985-01-21', hour: 3, gender: male}
+  real_chart: {dob: '1985-01-21', hour: 3, gender: female}
   menh: hoi
   stars:
     hoi: ['thien_ma:H']
   tuan: [tuat, hoi]
   triet: [ngo, mui]
   effects: []
+  notes: []
   note: Mã ở Mệnh Hợi bị Tuần
 - expect: true
   real_chart: {dob: '1951-04-02', hour: 10, gender: male}
@@ -65,6 +67,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: Hóa Lộc đồng cung Mã — không tăng (tr.143), lá còn khớp loc_ma_giao_tri
 - expect: true
   real_chart: {dob: '1954-02-08', hour: 6, gender: male}
@@ -75,6 +78,7 @@ tests:
   tuan: [thin, ti]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Lộc Tồn xung chiếu từ Thiên Di — không tăng (tr.143)
 - expect: true
   real_chart: {dob: '1959-02-09', hour: 9, gender: male}
@@ -84,9 +88,10 @@ tests:
   tuan: [thin, ti]
   triet: [than, dau]
   effects: [lower]
+  notes: [gap_da_la]
   note: Mã đồng cung Đà La
 - expect: true
-  real_chart: {dob: '1952-01-28', hour: 0, gender: male}
+  real_chart: {dob: '1952-01-30', hour: 0, gender: female}
   menh: dan
   stars:
     dan: ['thien_ma:D']
@@ -94,6 +99,7 @@ tests:
   tuan: [ngo, mui]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: biên — Đà La ở tam phương, không đồng cung Mã
 - expect: true
   real_chart: {dob: '1951-10-01', hour: 5, gender: male}
@@ -103,6 +109,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: [lower]
+  notes: [gap_thien_hinh]
   note: Mã đồng cung Thiên Hình
 - expect: true
   real_chart: {dob: '1951-02-12', hour: 9, gender: male}
@@ -113,6 +120,7 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   effects: []
+  notes: []
   note: biên — Thiên Hình ở tam phương, không đồng cung Mã
 - expect: false
   real_chart: {dob: '1940-02-12', hour: 0, gender: male}
@@ -139,6 +147,7 @@ tests:
   triet: [thin, ti]
   life_stage: {suu: suy, thin: mo, ti: tuyet, ngo: thai, dau: moc_duc, hoi: lam_quan}
   effects: [lower]
+  notes: [ma_dat_tuyet]
   note: "Mã ở Mệnh bị Triệt, ở đất Tuyệt (ma_dat_tuyet)"
 - expect: true
   real_chart: {dob: '1968-01-29', hour: 0, gender: male}
@@ -150,4 +159,5 @@ tests:
   triet: [ty, suu]
   life_stage: {suu: suy, dan: benh, mao: tu, ngo: thai, than: truong_sinh, tuat: quan_doi}
   effects: []
+  notes: []
   note: "Mã ở Mệnh bị Tuần, ở Bệnh: không thêm giảm"

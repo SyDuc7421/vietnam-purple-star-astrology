@@ -32,6 +32,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: []
+  notes: []
   note: Lộc Tồn đóng cung, không Tuần Triệt
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 4, gender: male}

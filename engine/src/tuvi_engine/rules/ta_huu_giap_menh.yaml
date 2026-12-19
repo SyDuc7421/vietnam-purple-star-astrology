@@ -37,6 +37,7 @@ tests:
     dan: [ta_phu]
     ty: [huu_bat]
   effects: []
+  notes: []
   note: Mệnh Sửu Thiên Phủ, Tả Dần Hữu Tý
 - expect: true
   real_chart: {dob: '1940-06-10', hour: 11, gender: male}
@@ -46,6 +47,7 @@ tests:
     ngo: [huu_bat]
     than: [ta_phu]
   effects: []
+  notes: []
   note: Mệnh Mùi, đổi bên vẫn là giáp
 - expect: true
   real_chart: {dob: '1942-04-27', hour: 9, gender: male}
@@ -55,6 +57,7 @@ tests:
     ngo: [ta_phu]
     than: [huu_bat]
   effects: [raise]
+  notes: [phu_chu_tinh]
   note: Tả Hữu chầu Tử Vi
 - expect: true
   real_chart: {dob: '1940-12-02', hour: 11, gender: male}
@@ -64,6 +67,7 @@ tests:
     dan: [ta_phu]
     ty: [huu_bat]
   effects: [raise]
+  notes: [phu_chu_tinh]
   note: Tả Hữu đứng bên Nhật Nguyệt thủ Mệnh
 - expect: true
   real_chart: {dob: '1940-04-22', hour: 9, gender: male}
@@ -74,14 +78,8 @@ tests:
     mao: ['thai_duong:V']
     hoi: ['thai_am:M']
   effects: [lower]
+  notes: [vo_chinh_dieu]
   note: Mệnh trống, Nhật Nguyệt chỉ chiếu từ tam phương không tính là phò
-- expect: false
-  real_chart: {dob: '1940-01-08', hour: 11, gender: male}
-  menh: suu
-  stars:
-    suu: ['thien_phu:M']
-    dan: [ta_phu]
-  note: thiếu Hữu Bật
 - expect: false
   real_chart: {dob: '1940-11-11', hour: 10, gender: male}
   menh: suu

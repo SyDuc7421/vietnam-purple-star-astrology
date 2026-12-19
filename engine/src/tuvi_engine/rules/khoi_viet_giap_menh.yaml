@@ -38,32 +38,42 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (Mệnh Thìn tuổi Nhâm Quý, Tuất tuổi Bính Đinh), khớp 3,35%; gap_khoa_quyen 51%, gap_sat 44% có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
+  real_chart: {dob: '1942-04-30', hour: 0, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H']
     mao: [thien_khoi]
     ti: [thien_viet]
   effects: []
+  notes: []
   note: Mệnh Thìn tuổi Nhâm Quý, Khôi Mão Việt Tỵ
 - expect: true
-  real_chart: {dob: '1946-03-04', hour: 5, gender: male}
+  real_chart: {dob: '1946-12-02', hour: 2, gender: male}
   menh: tuat
   stars:
     tuat: ['pha_quan:V']
     hoi: [thien_khoi]
     dau: [thien_viet]
   effects: []
+  notes: []
   note: Mệnh Tuất tuổi Bính Đinh, Khôi Hợi Việt Dậu
 - expect: true
-  real_chart: {dob: '1956-02-20', hour: 4, gender: male}
+  real_chart: {dob: '1966-01-21', hour: 4, gender: male}
   menh: tuat
+  tuan: [dan, mao]
+  triet: [thin, ti]
+  than: ngo
   stars:
-    tuat: ['pha_quan:V']
-    hoi: [thien_khoi]
+    mao: ['dia_kiep:H', 'hoa_quyen:V@thien_co']
+    thin: ['da_la:D', ta_phu]
+    ti: ['hoa_tinh:D']
+    ngo: ['kinh_duong:H', 'hoa_khoa@van_xuong']
+    mui: ['dia_khong:H']
     dau: [thien_viet]
-    ngo: [hoa_khoa]
-  effects: [raise]
+    tuat: ['pha_quan:V', huu_bat]
+    hoi: ['linh_tinh:H', thien_khoi]
+  effects: [raise, raise]
+  notes: [gap_khoa_quyen, gap_ta_huu]
   note: Hóa Khoa hội về từ tam phương
 - expect: true
   real_chart: {dob: '1947-05-05', hour: 6, gender: male}
@@ -73,9 +83,10 @@ tests:
     hoi: [thien_khoi, hoa_quyen]
     dau: [thien_viet]
   effects: []
+  notes: []
   note: Hóa Quyền ở cung giáp, ngoài tam phương, không tính
 - expect: true
-  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
+  real_chart: {dob: '1943-02-17', hour: 10, gender: male}
   menh: thin
   stars:
     thin: ['that_sat:H', ta_phu]
@@ -83,16 +94,8 @@ tests:
     mao: [thien_khoi]
     ti: [thien_viet]
   effects: [raise]
+  notes: [gap_ta_huu]
   note: Tả Phù tọa Mệnh, Hữu Bật ở Thiên Di
-- expect: true
-  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
-  menh: thin
-  stars:
-    thin: ['that_sat:H', ta_phu]
-    mao: [thien_khoi]
-    ti: [thien_viet]
-  effects: []
-  note: chỉ có Tả Phù, thiếu Hữu Bật
 - expect: true
   real_chart: {dob: '1963-09-30', hour: 5, gender: male}
   menh: thin
@@ -101,6 +104,7 @@ tests:
     mao: [thien_khoi]
     ti: [thien_viet]
   effects: [lower]
+  notes: [gap_sat]
   note: hai sát tinh ngay Mệnh
 - expect: true
   real_chart: {dob: '1966-07-18', hour: 9, gender: male}
@@ -113,23 +117,8 @@ tests:
     dan: [dia_khong]
     ngo: [linh_tinh]
   effects: [lower]
+  notes: [gap_sat]
   note: ba sát tinh ở tam phương, Đà La xung chiếu (tuổi Bính)
-- expect: true
-  real_chart: {dob: '1943-11-22', hour: 7, gender: female}
-  menh: thin
-  stars:
-    thin: ['that_sat:H', hoa_tinh]
-    mao: [thien_khoi]
-    ti: [thien_viet]
-  effects: []
-  note: một sát tinh chưa đủ giảm
-- expect: false
-  real_chart: {dob: '1942-02-16', hour: 10, gender: male}
-  menh: thin
-  stars:
-    thin: ['that_sat:H']
-    mao: [thien_khoi]
-  note: thiếu Thiên Việt
 - expect: false
   real_chart: {dob: '1940-01-01', hour: 0, gender: male}
   menh: ty

@@ -44,6 +44,7 @@ tests:
   tuan: [than, dau]
   triet: [ty, suu]
   effects: []
+  notes: []
   note: tuổi Quý, Lộc Tồn Tý luôn bị Triệt, Địa Không ở Thân hội về
 - expect: true
   real_chart: {dob: '1942-09-21', hour: 1, gender: male}
@@ -54,6 +55,7 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   effects: []
+  notes: []
   note: tuổi Nhâm Ngọ, Hóa Lộc (Thiên Lương) ở Mệnh gặp Tuần, Địa Kiếp ở Tý hội về
 - expect: true
   real_chart: {dob: '1940-11-25', hour: 5, gender: male}
@@ -64,6 +66,7 @@ tests:
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [khong_kiep_thu_menh]
   note: tuổi Canh, Hóa Lộc gặp Triệt, Địa Không đồng cung Mệnh
 - expect: false
   real_chart: {dob: '1940-03-04', hour: 8, gender: male}

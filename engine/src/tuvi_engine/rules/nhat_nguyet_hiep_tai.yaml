@@ -47,13 +47,14 @@ status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Vũ Khúc thủ Mệnh, Nhật Nguyệt giáp (chỉ Sửu, Mùi); khớp 1,38%, luôn kèm hiep_menh (giap_ham cùng dữ kiện, KB ghi không cộng dồn); gap_sat 40%, giap_ham 37% (= Mệnh Mùi), gap_loc_ma 5%. 9 test có lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
 - expect: true
-  real_chart: {dob: '1940-03-18', hour: 2, gender: male}
+  real_chart: {dob: '1941-01-21', hour: 0, gender: male}
   menh: suu
   stars:
     suu: ['vu_khuc:M', 'tham_lang:M']
     dan: ['thai_duong:V']
     ty: ['thai_am:V']
   effects: []
+  notes: []
 - expect: true
   real_chart: {dob: '1955-02-14', hour: 7, gender: male}
   menh: mui
@@ -65,6 +66,7 @@ tests:
   tuan: [thin, ti]
   triet: [ngo, mui]
   effects: [lower]
+  notes: [giap_ham]
   note: Mệnh Mùi, Thái Dương ở Thân, Thái Âm ở Ngọ đều hãm (giap_ham); Lộc Tồn ở Mão thiếu Thiên Mã
 - expect: false
   real_chart: {dob: '1942-05-11', hour: 1, gender: female}
@@ -88,6 +90,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [lower, lower]
+  notes: [gap_sat, giap_ham]
   note: Mệnh Mùi giáp hãm, thêm Đà La, Địa Không, Kình Dương ở tam phương (gap_sat)
 - expect: false
   real_chart: {dob: '1940-01-08', hour: 11, gender: male}
@@ -107,6 +110,7 @@ tests:
     dau: [loc_ton]
     ti: [thien_ma]
   effects: [raise]
+  notes: [gap_loc_ma]
   note: Lộc Tồn ở Dậu, Thiên Mã ở Tỵ cùng hội (tuổi Tân Hợi, Tân Mão, Tân Mùi)
 - expect: true
   real_chart: {dob: '1941-02-03', hour: 1, gender: male}
@@ -117,6 +121,7 @@ tests:
     ty: ['thai_am:V']
     dau: [loc_ton]
   effects: []
+  notes: []
   note: Chỉ có Lộc Tồn, thiếu Thiên Mã
 - expect: true
   real_chart: {dob: '1943-10-04', hour: 9, gender: female}
@@ -126,6 +131,7 @@ tests:
     dan: ['thai_duong:V']
     ty: ['thai_am:V']
   effects: [lower]
+  notes: [gap_sat]
   note: Hai sát tinh thủ Mệnh
 - expect: true
   real_chart: {dob: '1943-03-01', hour: 1, gender: male}
@@ -135,4 +141,5 @@ tests:
     dan: ['thai_duong:V']
     ty: ['thai_am:V']
   effects: []
+  notes: []
   note: Một sát tinh chưa đủ giảm

@@ -45,7 +45,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rule", action="append", help="chỉ in các rule này")
     args = ap.parse_args()
+    known = {r["id"] for r in load_rules()[0]}
     wanted = set(args.rule) if args.rule else None
+    if wanted and wanted - known:
+        ap.error(f"không có rule: {', '.join(sorted(wanted - known))}")
     total, hits, mods = sweep(wanted)
     ids = sorted(wanted) if wanted else [r["id"] for r in load_rules()[0]]
     print(f"{total} lá")
