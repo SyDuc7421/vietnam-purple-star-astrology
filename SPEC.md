@@ -19,8 +19,7 @@
 - Gói báo cáo, thanh toán (PayOS), promo, affiliate/UTM.
 - Tài khoản người dùng, đăng nhập.
 - Bát Tự / Tứ Trụ, đối chiếu Tử Vi ↔ Bát Tự (Phase 3).
-- Gửi email (Phase 2). Xuất PDF đã làm qua bản in của trình duyệt (DESIGN.md §9).
-- Chat hỏi thêm theo lá số (Phase 2).
+- Phase 2 đã làm: xuất PDF qua bản in của trình duyệt (DESIGN.md §9), gửi lá số qua email (§8 `/api/email`), hỏi đáp nối tiếp theo lá số (§7 section `ask`, `history`).
 - Blog / Học Tử Vi / Từ điển (ngoài phạm vi engine).
 
 ### 1.3 Nguyên tắc thiết kế
@@ -160,7 +159,7 @@ Layout 4×4, 12 cung theo địa chi cố định, ô trung tâm 2×2 là **Thi�
 ```
 Next.js (App Router, shadcn/ui, Tailwind)
   ├─ UI: /, /chart, /saved
-  └─ Route handlers (BFF): /api/chart, /api/interpret (SSE)
+  └─ Route handlers (BFF): /api/chart, /api/interpret (SSE), /api/email
             │ HTTP (internal)
             ▼
 Engine service (Python, FastAPI)
@@ -372,7 +371,7 @@ sources: ["tự biên soạn", "tham khảo: <sách/tác giả>"]
 - **Nguồn nội dung**: tự biên soạn hoặc LLM nháp → người review. **Không chép nguyên văn** sách/web có bản quyền; chỉ ghi nguồn tham khảo.
 - Lưu trong repo (`kb/`, xem `kb/README.md`). Engine đọc trực tiếp lúc khởi động; `kb_version` = hash nội dung. `sao.` / `cung.` có tiền tố vì `phuc_duc` vừa là sao vừa là cung.
 - **Glossary** `kb/glossary.yaml`: mọi thuật ngữ Hán Việt (sao, cung, cách cục, vòng sao, can chi), gồm `id`, `label` (chuẩn chính tả, viết hoa từng âm tiết: "Tham Lang"), `aliases` (Tham lang, Tham-Lang…), `gloss` (tính chất một dòng), và `forbidden_literal` (vd `["sói tham lam", "con sói"]`). Glossary là nguồn cho i18n label, prompt và validator.
-- Vector search (pgvector) chỉ dùng cho Phase 2 chat tự do.
+- Vector search (pgvector): chưa cần. Hỏi đáp nối tiếp (`ask`) nạp cả lá số vào context nên không phải tìm KB theo câu hỏi; xét lại nếu context vượt giới hạn.
 
 ### 7.1.1 Phương pháp luận giải tham khảo
 [duandigi/tu-vi-dau-so-research](https://github.com/duandigi/tu-vi-dau-so-research) (MIT, 07/2026) là một agent skill mô tả quy trình luận giải 9 tầng: chất lượng dữ liệu → Mệnh–Cục–Âm Dương → Mệnh/Thân → chính cung → tam phương tứ chính → cung giáp & liên cung → Tứ Hóa → vận hạn → nghiệm lý/phản chứng. Repo cũng có ma trận chứng cứ, cách xử lý mâu thuẫn (chính cung tốt nhưng tam phương xấu, gốc tốt nhưng vận xấu…), và tách kết luận thành 3 loại: cấu trúc / kịch bản / thời điểm.
@@ -390,7 +389,7 @@ Với mỗi section: `FactSheet (lọc theo section)` + `RuleMatch[]` + `KB snip
 | `current_decade` | Đại hạn đang chạy (10 năm) | period, cung đại hạn + tam phương |
 | `yearly` | Năm xem (`view_year`) | đại hạn đang chạy (bối cảnh), tiểu hạn, sao lưu niên, Lưu Tứ Hóa năm |
 | `monthly` | 12 tháng âm lịch của năm xem (on-demand) | tháng Giêng tại lưu Đẩu Quân (docs/decisions/010), sao mọi cung kể cả sao lưu, hạn hiện tại, Lưu Tứ Hóa |
-| `ask` | Câu hỏi tự do của người xem (`question`, ≤ 300 ký tự, nằm trong cache key) | cả lá số: sao, fact tổng hợp, cách cục, tổ hợp, câu phú 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; model tự chọn cung liên quan; trả lời theo mẫu kết luận tạm → căn cứ → phản chứng → thời điểm → điều cần để ý |
+| `ask` | Câu hỏi tự do của người xem (`question`, ≤ 300 ký tự) kèm `history`: tối đa 4 lượt hỏi trước trong cùng cuộc hỏi đáp, mỗi câu trả lời là câu tóm tắt + đoạn "Trả lời", cắt 800 ký tự, chỉ để hiểu câu hỏi nối tiếp, không làm căn cứ; lượt fallback không đưa vào; cả hai nằm trong cache key | cả lá số: sao, fact tổng hợp, cách cục, tổ hợp, câu phú 12 cung, hạn hiện tại, Lưu Tứ Hóa, lưu nguyệt; model tự chọn cung liên quan; trả lời theo mẫu kết luận tạm → căn cứ → phản chứng → thời điểm → điều cần để ý |
 | `topic.{topic}` | Chuyên đề xuyên cung (on-demand): `career_finance`, `love_family`, `health` | cung chính + cung chức năng (`context.TOPICS`), fact tổng hợp, cách cục, tổ hợp, câu phú của mọi cung đó, hạn hiện tại |
 
 ### 7.4 Prompt & output contract
@@ -451,6 +450,7 @@ Thay cho chuyên gia ở MVP: một **LLM agent review offline** (không chạy 
 | GET | `/api/chart?name&dob&hour&gender&view_year` | → Chart JSON + display labels. Cacheable. |
 | GET | `/api/facts?…` | → FactSheet + RuleMatch[] (debug + panel cung). |
 | POST | `/api/interpret` | body `{ input, section }` (`input` = query string của `/chart`; công việc, mối quan hệ lấy từ đó làm `user_context`) → **SSE**: `section_start`, `paragraph`, `validating`, `section_done` (`source: ai|cache|fallback`), `error`. |
+| POST | `/api/email` | body `{ input, email, website }` (`website` = ô bẫy bot) → gửi qua SMTP bằng nodemailer (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `SITE_URL`) email gồm link mở lại lá số, tóm tắt nhanh, cách cục và các phần luận giải chung đã có trong cache AI (không gọi AI thêm, không nhận nội dung từ client). Chưa cấu hình thì nút gửi ẩn. |
 | GET | `/api/kb/{key}` | → KB entry (panel cung). |
 
 Engine service (internal): `POST /v1/chart`, `POST /v1/facts`, `POST /v1/rules/match`, `POST /v1/context` (context theo section, §7.2), `GET /v1/kb/{key}`, `POST /v1/kb/lookup`.
@@ -465,6 +465,7 @@ Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 - **Không lưu họ tên** trong cache; tên chỉ dùng để hiển thị ở client. Chart canonical không chứa tên.
 - Log: không log họ tên/ngày sinh đầy đủ; dùng hash input.
 - Rate limit `/api/interpret` theo IP (chống đốt token).
+- Email: không lưu địa chỉ; giới hạn 5 lần mỗi giờ theo IP và 3 lần mỗi ngày theo địa chỉ nhận (chống dùng form để rải thư); link trong email lấy từ `SITE_URL`, không lấy từ header Host.
 
 ---
 
@@ -495,7 +496,7 @@ Lỗi chuẩn: `{ "error": { "code": "INVALID_DATE", "message": "…" } }`.
 | **M3 — Facts & Rules** | FactSheet + rule engine + 30 cách cục (draft) | Test rules pass; panel hiển thị cách cục |
 | **M4 — KB** | KB `star_palace` + `star_general` + `palace` + `patterns` (draft) | Mọi key được rule/facts tham chiếu đều có entry |
 | **M5 — AI** | `/api/interpret` SSE, 4 section, validator, cache | Validator pass ≥ ngưỡng chốt sau đợt chấm đầu |
-| Phase 2 | Chat theo lá số, PDF (đã làm), email | — |
+| Phase 2 | Hỏi đáp nối tiếp theo lá số, PDF, email (đã làm) | — |
 | Phase 3 | Bát Tự + đối chiếu, port engine sang TS (tùy chọn) | — |
 
 ---

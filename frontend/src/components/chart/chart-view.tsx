@@ -18,6 +18,7 @@ export function ChartView({
   combos,
   kb,
   input,
+  emailEnabled,
 }: {
   chart: Chart;
   name: string;
@@ -25,6 +26,7 @@ export function ChartView({
   combos: ComboMatch[] | null;
   kb: KbMap | null;
   input: string; // query string /chart, gửi cho /api/interpret
+  emailEnabled: boolean; // server đã cấu hình gửi email (SMTP_HOST, EMAIL_FROM)
 }) {
   const [selected, setSelected] = useState<Branch>(chart.center.life_branch);
   // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
@@ -36,7 +38,7 @@ export function ChartView({
   const board = <ChartBoard chart={chart} name={name} selected={selected} onSelect={setSelected} />;
 
   return (
-    <PrintableChart chart={chart} name={name} matches={matches} combos={combos} kb={kb} input={input}>
+    <PrintableChart chart={chart} name={name} matches={matches} combos={combos} kb={kb} input={input} emailEnabled={emailEnabled}>
       <div id="chart-board" className="scroll-mt-4 space-y-6">
         {/* < sm: tab Bàn lá số / Danh sách cung */}
         <Tabs defaultValue="board" className="sm:hidden">
