@@ -1,6 +1,6 @@
 ---
 key: pattern.nhat_nguyet_dong_lam
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -16,7 +16,7 @@ sources:
 - Gia đạo: ảnh hưởng của cả cha lẫn mẹ đều đậm, đôi khi kéo về hai hướng khác nhau.
 - Sức khỏe: nên để ý giấc ngủ và mắt, vì nhịp sinh hoạt dễ lệch.
 
-**Khi nào mạnh, yếu:** Dạng chiếu mạnh hơn dạng thủ. Dạng thủ khá lên khi nhiều cát tinh hội về kèm Khoa, Quyền hoặc Lộc, kém đi khi thiếu cả ba Hóa này hoặc gặp nhiều sát tinh. Cả hai dạng đều thuận hơn khi giờ sinh hợp với cung hai sao đứng; Mệnh Sửu thêm thuận với tuổi Bính, Mậu.
+**Khi nào mạnh, yếu:** Dạng chiếu mạnh hơn dạng thủ. Dạng thủ khá lên khi nhiều cát tinh hội về kèm Khoa, Quyền hoặc Lộc, kém đi khi thiếu cả ba Hóa này hoặc gặp nhiều sát tinh, hoặc khi Thái Dương ở Sửu, Thái Âm ở Mùi hóa Kỵ. Cả hai dạng đều thuận hơn khi giờ sinh hợp với cung hai sao đứng; Mệnh Sửu thêm thuận với tuổi Bính, Mậu.
 
 **Đọc cùng các cách khác:** Dạng chiếu luôn có Mệnh Vô Chính Diệu: cách đó nói về chỗ trống ở Mệnh, cách này nói về nguồn sáng lấp vào. Có Dương Lương Xương Lộc thì thêm thế mạnh học hành.
 

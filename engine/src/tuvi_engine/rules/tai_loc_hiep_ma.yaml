@@ -2,8 +2,8 @@ id: tai_loc_hiep_ma
 name_key: pattern.tai_loc_hiep_ma
 definition: >-
   Thiên Mã thủ Mệnh, Vũ Khúc và Hóa Lộc giáp Mệnh. (Phú cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142; tr.26–27 Vũ Khúc gặp Lộc Mã phát tài nơi xa; tr.47 Mã cần Lộc Tồn, Tử Phủ, Xương Khúc, gặp Đà La là ngựa què; tr.143, tr.48 Mã gặp Tuần Triệt.) Quan hệ cố định (quét 57.258 lá, khớp 76 lá, 0,13%): chỉ có ở tuổi Quý, Hóa Lộc là của Phá Quân, Mệnh ở Tỵ hoặc Hợi; Mệnh Hợi luôn có Đà La đồng cung Mã, Mệnh Tỵ luôn có Kình Dương ở Tài Bạch và Đà La ở Thiên Di; Triệt (Tý Sửu) không bao giờ ở Mệnh. Sách nói Mệnh ở đất Trường Sinh, Đế Vượng càng hay: theo vòng Trường Sinh engine dựng, Mệnh của cách này luôn ở Lâm Quan hoặc Tuyệt, nên vế này không xảy ra (Đế Vượng không bao giờ ở Dần Thân Tỵ Hợi); đọc là "tứ sinh địa" thì luôn đúng. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Ở cách này (tuổi Quý, can âm) Mã ở Tuyệt đúng khi nam Mệnh Hợi hoặc nữ Mệnh Tỵ, ở Lâm Quan khi nam Mệnh Tỵ hoặc nữ Mệnh Hợi (quét lá thật); modifier khớp 50% lá (51/102, quét 75.144 lá 1940–1999), tức khoảng nửa số lá có cách bị giảm vì Mã ở Tuyệt; vẫn giữ vì là câu sách nói thẳng về Mã và chia lá thành hai nhóm rõ. Ghi chú gap_da_la khớp 67% lá (68/102): đúng bằng nhóm Mệnh Hợi (Đà La luôn đồng cung Mã ở Hợi, Mệnh Tỵ không bao giờ có); giữ vì là câu sách nói thẳng về Mã (tr.47, tr.162) và chia lá theo chi Mệnh rõ ràng, KB nói rõ hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47; ngưỡng hai là diễn giải, cùng điều kiện với loc_ma_giao_tri; 24% lá). Chồng cách: ma_lac_khong_vong 31% (trái chiều), tuan_triet_an_menh 30%.
-  Chưa mô hình hóa: Hán văn quyển một xếp Hỏa Tinh đồng cung Thiên Mã (ngựa trận) cùng nhóm với Đà La, Hình; cách này hiếm nên
-  mới xét Đà La.
+  gap_thien_hinh, gap_hoa_tinh: Hán văn quyển một xếp Hỏa Tinh đồng cung Thiên Mã (ngựa trận) cùng nhóm với Đà La, Hình, gặp thì chủ tai bệnh;
+  Hỏa Tinh miếu thì không giảm, như loc_ma_giao_tri (tr.162 câu 4). Quét 23.916 lá: Thiên Hình 3/33, Hỏa Tinh 2/33 lá của cách.
 sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.26–27}
@@ -20,6 +20,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '马落空亡 马既落亡虽禄冲会无用主奔波', loc: 定贫贱局}
 - {work: inference, note: '"Lộc" giáp Mệnh đọc là Hóa Lộc theo lời giảng tr.142; Hán văn chỉ ghi Lộc'}
 - {work: inference, note: 'gap_tu_phu_xuong_khuc: ngưỡng từ hai sao, cùng điều kiện với loc_ma_giao_tri'}
+- {work: quanshu_zh, quote_zh: '火星同宫谓之战马', loc: '问天马星所主若何？', note: 'gap_hoa_tinh'}
 scope: menh
 when:
   all:
@@ -44,6 +45,12 @@ modifiers:
 - if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
   effect: lower
   note_key: pattern.tai_loc_hiep_ma.ma_dat_tuyet
+- if: {all: [{palace_has: hoa_tinh}, {brightness_in: {star: hoa_tinh, levels: [B, H]}}]}
+  effect: lower
+  note_key: pattern.tai_loc_hiep_ma.gap_hoa_tinh
+- if: {same_palace: {star: thien_ma, with_any: [thien_hinh]}}
+  effect: lower
+  note_key: pattern.tai_loc_hiep_ma.gap_thien_hinh
 status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi thành từ hai sao (24%, cùng điều kiện loc_ma_giao_tri); gap_da_la 67% giữ, ghi lý do (đúng bằng nhóm Mệnh Hợi, câu sách tr.47, 162); cập nhật số liệu ma_dat_tuyet 50%. Thêm 1 test biên; 11 test lá thật. Trang sách chưa đối chiếu lần này."}
 tests:
@@ -189,3 +196,47 @@ tests:
   effects: [lower]
   notes: [gap_da_la]
   note: "biên — nữ Mệnh Hợi ở Lâm Quan, Văn Khúc ở Thiên Di là sao duy nhất trong Tử Phủ Xương Khúc ở tam phương, chưa đủ hai, không tăng; chỉ còn Đà La đồng cung Mã"
+- expect: true
+  real_chart: {dob: '1983-10-28', hour: 5, gender: female}
+  menh: ti
+  than: mao
+  stars:
+    suu: ['kinh_duong:D']
+    dan: ['hoa_tinh:M']
+    thin: ['vu_khuc:M', 'dia_kiep:H']
+    ti: ['thai_duong:M', 'linh_tinh:D', 'van_xuong:D', 'thien_hinh', 'thien_ma:D']
+    ngo: ['pha_quan:M', 'dia_khong:H', 'hoa_loc:M@pha_quan']
+    than: ['tu_vi:M', 'thien_phu:B']
+    dau: ['van_khuc:H']
+    hoi: ['da_la:H']
+  tuan: [ty, suu]
+  triet: [ty, suu]
+  year_stem: quy
+  hour: ti
+  effects: [lower, lower, raise, lower]
+  notes: [gap_sat, gap_thien_hinh, gap_tu_phu_xuong_khuc, ma_dat_tuyet]
+  life_stage: {ti: tuyet}
+  note: 'Thiên Hình đồng cung Thiên Mã'
+- expect: true
+  real_chart: {dob: '1993-02-27', hour: 4, gender: male}
+  menh: hoi
+  than: mui
+  stars:
+    ty: ['vu_khuc:V', 'thien_phu:M']
+    suu: ['kinh_duong:D']
+    dan: ['linh_tinh:D']
+    mao: ['dia_kiep:H']
+    thin: ['tu_vi:V']
+    ngo: ['van_xuong:H']
+    mui: ['dia_khong:H']
+    than: ['van_khuc:H']
+    tuat: ['pha_quan:V', 'thien_hinh:M', 'hoa_loc:V@pha_quan']
+    hoi: ['thien_dong:M', 'da_la:H', 'hoa_tinh:H', 'thien_ma:H']
+  tuan: [tuat, hoi]
+  triet: [ty, suu]
+  year_stem: quy
+  hour: thin
+  effects: [lower, lower, lower, lower, lower]
+  notes: [gap_da_la, gap_hoa_tinh, gap_sat, ma_dat_tuyet, ma_khong_vong]
+  life_stage: {hoi: tuyet}
+  note: 'Hỏa Tinh không sáng đồng cung Thiên Mã'

@@ -15,8 +15,9 @@ definition: >-
   tr.76 (phú nôm) và lời bàn tr.145 cho công danh chật vật. Thái Dương ở Sửu Mùi theo engine là đắc nên không bao giờ khớp
   nhat_nguyet_tinh_minh. Chồng cách: menh_vo_chinh_dieu 26% và tu_vi_tu_tuc 26% (luôn kèm dạng chiếu),
   tuan_triet_an_menh 35%, duong_luong_xuong_loc 15%. Khớp 1,94% lá quét (thủ 1,44%, chiếu 0,50%).
-  Chưa mô hình hóa: Nhật Nguyệt hóa Kỵ ngay tại Mệnh. Hán văn xếp Nhật ở Sửu, Nguyệt ở Mùi là hãm, hãm mà hóa Kỵ thì xấu,
-  còn bảng engine để là đắc nên câu này không chạm tới.
+  nhat_nguyet_hoa_ky: hai sao ngồi Mệnh, Thái Dương ở Sửu hoặc Thái Âm ở Mùi hóa Kỵ. Hán văn xếp hai thế này là hãm, hãm mà
+  hóa Kỵ thì rất xấu; bảng engine để là đắc nên rule xét theo chi. Sao kia của cặp (Thái Âm ở Sửu, Thái Dương ở Mùi) không hãm,
+  không tính. Quét 23.916 lá: 35/464 lá của cách.
 sources:
 - {work: quanshu_zh, quote_zh: '日月同临官居侯伯', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '日月同未命安丑侯伯之材', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
@@ -38,6 +39,8 @@ sources:
 - {work: inference, note: 'gap_cat: "nhiều cát" đọc là ≥ 4 trong Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Khoa, Quyền, Lộc, trong đó có ít nhất một Hóa; gap_sat: ngưỡng chung của project'}
 - {work: inference, note: 'tuoi_hop_cach: chữ 戍 trong câu Hán đọc là can Mậu (戊) vì các câu cùng bài đều nêu can; áp cho cả dạng thủ và chiếu ở Mệnh Sửu'}
 - {work: inference, note: 'sinh_ban_ngay, sinh_ban_dem: chỉ tăng khi giờ sinh (ngày từ Mão đến Thân) cùng phía với cung của cặp sao (Mùi ngày, Sửu đêm); câu Hán về giờ sinh không nêu cung'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫', note: 'nhat_nguyet_hoa_ky'}
+- {work: quanshu_zh, quote_zh: '卯辰巳午未為陷地', loc: '問太陰星所主若何？', note: 'Thái Âm ở Mùi là hãm'}
 scope: menh
 when:
   any:
@@ -78,6 +81,12 @@ modifiers:
 - if: {all: [{star_at: {star: thai_am, branch_in: [suu]}}, {birth_hour_in: [dau, tuat, hoi, ty, suu, dan]}]}
   effect: raise
   note_key: pattern.nhat_nguyet_dong_lam.sinh_ban_dem
+- if:
+    any:
+    - all: [{branch_in: [suu]}, {palace_has: thai_duong}, {transforms: {transformation: hoa_ky, star: thai_duong}}]
+    - all: [{branch_in: [mui]}, {palace_has: thai_am}, {transforms: {transformation: hoa_ky, star: thai_am}}]
+  effect: lower
+  note_key: pattern.nhat_nguyet_dong_lam.nhat_nguyet_hoa_ky
 status: agent_reviewed
 review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. Thay thieu_cat (27/30 lá có cát tinh ngay Mệnh) bằng thieu_khoa_quyen_loc theo quyển 2; thêm gap_cat, gap_sat, tuoi_hop_cach; sinh_ban_ngay áp cả dạng chiếu. Khớp 1,94%."}
 tests:
@@ -127,20 +136,6 @@ tests:
   effects: []
   notes: []
   note: 'dạng thủ Mệnh Sửu, sinh ban ngày, có Hóa nhưng chưa đủ bốn cát tinh'
-- expect: true
-  real_chart: {dob: '1944-10-16', hour: 8, gender: male}
-  menh: suu
-  than: ti
-  year_stem: giap
-  hour: than
-  stars:
-    suu: ['thai_duong:D', 'thai_am:V', 'da_la:D', thien_khoi]
-    mui: ['dia_kiep:H', thien_viet]
-  tuan: [ngo, mui]
-  triet: [than, dau]
-  effects: [lower]
-  notes: [thieu_khoa_quyen_loc]
-  note: 'có ghi chú: thieu_khoa_quyen_loc'
 - expect: true
   real_chart: {dob: '1950-05-13', hour: 9, gender: male}
   menh: mui
@@ -249,3 +244,65 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   note: 'Mệnh Sửu có chính tinh khác'
+- expect: true
+  real_chart: {dob: '1944-10-16', hour: 8, gender: male}
+  menh: suu
+  than: ti
+  stars:
+    ty: ['vu_khuc:V', 'van_khuc:H', 'hoa_khoa:B@vu_khuc']
+    suu: ['thai_duong:D', 'thai_am:V', 'da_la:D', 'thien_khoi', 'hoa_ky:D@thai_duong']
+    dan: ['loc_ton:M', 'linh_tinh:D', 'van_xuong:H']
+    mao: ['kinh_duong:H', 'dia_khong:H', 'huu_bat']
+    mui: ['dia_kiep:H', 'thien_viet']
+    than: ['liem_trinh:V', 'hoa_loc:D@liem_trinh']
+    tuat: ['pha_quan:V', 'hoa_tinh:M', 'hoa_quyen:V@pha_quan']
+    hoi: ['ta_phu']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: than
+  effects: [lower, lower]
+  notes: [nhat_nguyet_hoa_ky, thieu_khoa_quyen_loc]
+  note: 'Thái Dương ở Sửu hóa Kỵ; có thieu_khoa_quyen_loc'
+- expect: true
+  real_chart: {dob: '1946-01-21', hour: 6, gender: male}
+  menh: mui
+  than: mui
+  stars:
+    ty: ['thien_khoi']
+    dan: ['da_la:H']
+    mao: ['loc_ton:M', 'ta_phu']
+    thin: ['kinh_duong:D', 'linh_tinh:D', 'van_xuong:D']
+    ti: ['dia_kiep:D', 'dia_khong:D']
+    mui: ['thai_duong:D', 'thai_am:D', 'hoa_ky:D@thai_am']
+    than: ['thien_viet']
+    dau: ['thien_co:M', 'hoa_tinh:B', 'hoa_loc:M@thien_co']
+    tuat: ['tu_vi:V', 'van_khuc:D', 'hoa_khoa:V@tu_vi']
+    hoi: ['thien_luong:H', 'huu_bat', 'hoa_quyen:B@thien_luong']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: ngo
+  effects: [raise, lower, raise]
+  notes: [gap_cat, nhat_nguyet_hoa_ky, sinh_ban_ngay]
+  note: 'Thái Âm ở Mùi hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1945-11-27', hour: 10, gender: female}
+  menh: suu
+  than: dau
+  stars:
+    ty: ['linh_tinh:H', 'van_xuong:H', 'thien_khoi']
+    suu: ['thai_duong:D', 'thai_am:V', 'dia_khong:H', 'hoa_tinh:B', 'ta_phu', 'huu_bat', 'hoa_ky:D@thai_am']
+    dan: ['da_la:H', 'van_khuc:H']
+    mao: ['thien_co:M', 'loc_ton:M', 'hoa_loc:M@thien_co']
+    thin: ['tu_vi:V', 'kinh_duong:D', 'hoa_khoa:V@tu_vi']
+    ti: ['thien_luong:H', 'hoa_quyen:B@thien_luong']
+    than: ['thien_viet']
+    dau: ['dia_kiep:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: tuat
+  effects: [lower, raise]
+  notes: [gap_sat, sinh_ban_dem]
+  note: 'biên: Thái Âm ở Sửu hóa Kỵ thì không tính'

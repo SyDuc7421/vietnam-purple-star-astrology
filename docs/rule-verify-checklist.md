@@ -348,6 +348,14 @@ Sáu agent chỉ đọc, chia theo nhóm; lỗi cao và vừa được kiểm l�
 - kinh_duong_quan_loc với hinh_tu_hiep_an (40): uy có, dễ va quy định.
 - Hỏa Tinh được khen ở kinh_duong_thu_menh, tham_vu_dong_hanh nhưng tính là sát ở nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai.
 
-**Ghi là chưa mô hình hóa, không làm:** Hỏa Tinh đồng cung Mã ở ma_lac_khong_vong, tai_loc_hiep_ma; Nhật Nguyệt hóa Kỵ ngay Mệnh ở nhat_nguyet_dong_lam; Cự Môn ở Thìn tuổi Tân ở hoa_ky_thu_menh; Tả Phù vượng tướng ở ta_huu_no_boc.
+**Vế Hán văn làm thêm (quét 23.916 lá, tỉ lệ trên số lá của cách):**
 
-**Còn lại:** tỉ lệ cũ trong `review.notes` giữ nguyên vì là nhật ký từng đợt; các cặp ghi chú cùng dữ kiện chỉ đọc theo nhóm, chưa đọc từng cặp; câu "gặp sát thì lập gia đình muộn" ở `kb/star_palace/thai_duong/phu_the.ham.md`, `phu_the.dac_binh.md` dựa tr.82, bản Hán văn ghi cho Thiên Phủ, chưa sửa.
+- ma_lac_khong_vong: thêm `gap_hoa_tinh` (giảm, 25/635).
+- tai_loc_hiep_ma: thêm `gap_hoa_tinh` (giảm, 2/33), `gap_thien_hinh` (giảm, 3/33).
+- nhat_nguyet_dong_lam: thêm `nhat_nguyet_hoa_ky` (giảm, 35/464) cho Thái Dương ở Sửu, Thái Âm ở Mùi hóa Kỵ ngay Mệnh.
+- hoa_ky_thu_menh: `gap_cu_mon` không áp cho Mệnh Thìn tuổi Tân.
+- ta_huu_no_boc: không làm được, vì bảng đắc tính không có Tả Phù và Hán văn quyển 1–3 không kể cung nào là vượng.
+
+**Từng cặp ghi chú trái chiều:** liệt kê 625 cặp, tính cả ghi chú mới (một tăng, một giảm, khác rule, cùng hiện trên một lá, dùng chung ít nhất một sao). Không cặp nào phải đổi điều kiện. Mỗi cặp có ít nhất một trong 39 ghi chú hay lặp lại; 39 ghi chú này được thêm đoạn "Đọc cùng các cách khác" nói hai lời nói về hai mặt nào và đọc gộp ra sao.
+
+**Còn lại:** tỉ lệ cũ trong `review.notes` giữ nguyên vì là nhật ký từng đợt. Câu "gặp sát thì lập gia đình muộn" ở `kb/star_palace/thai_duong/phu_the.ham.md`, `phu_the.dac_binh.md` (tr.82 ghi nhầm câu của Thiên Phủ) đã bỏ.

@@ -1,6 +1,6 @@
 ---
 key: pattern.tai_loc_hiep_ma
-version: 7
+version: 8
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -20,6 +20,6 @@ sources:
 - Gia đạo: gắn với cha mẹ, anh em qua chuyện làm ăn; dễ ở xa nhà.
 - Thời vận: thường khá lên rõ từ lúc rời quê hoặc đổi môi trường làm việc.
 
-**Khi nào mạnh, yếu:** Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (đi nhiều mà thu ít); khi Thiên Mã gặp Tuần, Triệt, là ngựa lạc đường, có Lộc chiếu cũng khó dùng (tr.143, tr.48), lá khi đó còn hiện cách Mã Lạc Không Vong; khi Mã đồng cung Đà La (tr.47), luôn có ở Mệnh Hợi. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47; khoảng 1 trên 4 lá). Sách nói Mệnh ở đất Trường Sinh, Đế Vượng thì càng hay (tr.142); theo vòng Trường Sinh của lá số, Mệnh của cách này luôn rơi vào Lâm Quan hoặc Tuyệt, nên điều "càng hay" đó không xảy ra. Khoảng một nửa số lá ở Tuyệt (nam Mệnh Hợi, nữ Mệnh Tỵ), mà phú nôm nói Mã ở đất Tuyệt thì cùng đường (tr.162): rule giảm (ghi chú Mã ở đất Tuyệt).
+**Khi nào mạnh, yếu:** Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba (đi nhiều mà thu ít); khi Thiên Mã gặp Tuần, Triệt, là ngựa lạc đường, có Lộc chiếu cũng khó dùng (tr.143, tr.48), lá khi đó còn hiện cách Mã Lạc Không Vong; khi Mã đồng cung Đà La (tr.47), luôn có ở Mệnh Hợi; khi Mã đồng cung Thiên Hình hoặc Hỏa Tinh không sáng (hiếm). Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47; khoảng 1 trên 4 lá). Sách nói Mệnh ở đất Trường Sinh, Đế Vượng thì càng hay (tr.142); theo vòng Trường Sinh của lá số, Mệnh của cách này luôn rơi vào Lâm Quan hoặc Tuyệt, nên điều "càng hay" đó không xảy ra. Khoảng một nửa số lá ở Tuyệt (nam Mệnh Hợi, nữ Mệnh Tỵ), mà phú nôm nói Mã ở đất Tuyệt thì cùng đường (tr.162): rule giảm (ghi chú Mã ở đất Tuyệt).
 
 **Cần lưu ý:** Nên đi có kế hoạch, giữ chắc nguồn thu chính trước khi mở thêm nơi, tính kỹ chi phí mỗi chuyến. Tiền góp chung với người thân nên ghi rõ phần của mỗi bên. Với Mệnh Hợi, nên chủ động đặt hạn chót cho từng việc vì dễ đắn đo lâu.

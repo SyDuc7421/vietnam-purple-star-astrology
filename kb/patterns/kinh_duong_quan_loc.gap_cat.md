@@ -1,6 +1,6 @@
 ---
 key: pattern.kinh_duong_quan_loc.gap_cat
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -11,3 +11,5 @@ sources:
 **Đổi gì so với cách gốc:** Sức tranh đấu của Kình Dương có người giúp hoặc có chuyên môn dẫn đường, nên cứng rắn thành quyền thật. Dễ lên vị trí chỉ huy trong việc đòi quyết nhanh: kỹ thuật, phẫu thuật, pháp lý, an ninh, vận hành, kinh doanh cạnh tranh.
 
 **Nên làm gì:** Nhận việc khó mà người khác ngại, nhưng xin quyền hạn rõ ngay từ đầu; giữ người phụ giỏi và nghe lời can trước khi ra quyết định gắt.
+
+**Đọc cùng các cách khác:** Cách khác trên cùng lá có thể ghi gặp Kình Dương hoặc gặp nhiều sát tinh là giảm. Cát tinh cùng cung cho người giúp và chuyên môn, không xóa sức ép đó. Đọc gộp: có quyền thật, đi kèm việc nặng.

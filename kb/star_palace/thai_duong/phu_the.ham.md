@@ -1,6 +1,6 @@
 ---
 key: thai_duong.phu_the.ham
-version: 2
+version: 3
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.82–83; phần còn lại theo thông lệ']
 ---
@@ -8,4 +8,4 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 
 **Thuận lợi:** Biết nhường nhau trong lời nói thì vẫn giữ được hòa khí.
 
-**Cần lưu ý:** Cùng Cự Môn (Thân) thì hay tranh cãi; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì lập gia đình muộn thường hợp hơn.
+**Cần lưu ý:** Cùng Cự Môn (Thân) thì hay tranh cãi; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người phối ngẫu dễ vất vả, hai người càng cần nhường nhịn.

@@ -13,7 +13,8 @@ definition: >-
   là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%. Quét 23.916 lá sau khi có sao_goc_ham: 90% lá có điều kiện bớt xấu, 35% có điều kiện xấu thêm, 30% có cả hai.
   sao_goc_ham: Thái Dương, Thái Âm, Tham Lang hãm hoặc Liêm Trinh ở Hợi hóa Kỵ thì Hán văn quyển hai luận là xấu, nên giảm và không
   tính dac_dia dù Hóa Kỵ đóng ở cung miếu, vượng. Câu nạp âm thủy mệnh không kỵ (火入泉乡) chưa mô hình hóa.
-  Chưa mô hình hóa: Cự Môn ở Thìn, người tuổi Tân lại tốt (巨门在辰化忌辛生人返佳); gap_cu_mon vẫn giảm ở thế này.
+  gap_cu_mon không áp cho Mệnh Thìn tuổi Tân: Hán văn cho Cự Môn ở Thìn, người tuổi Tân lại tốt (cùng ý với
+  nhat_nguyet_tang_huy.tuoi_tan_thin).
 sources:
 - {work: quanshu_vi, loc: tr.49}
 - {work: quanshu_vi, loc: tr.49–50}
@@ -32,6 +33,7 @@ sources:
 - {work: inference, note: 'gap_cat: ngưỡng ba trong sáu sao ở tam phương; gap_long: đọc là đồng cung'}
 - {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫', note: 'modifier sao_goc_ham'}
 - {work: quanshu_zh, quote_zh: '贪狼破军居陷地，遇吉化忌终不利', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '巨门在辰化忌辛生人返佳', loc: '一 命宫', note: 'gap_cu_mon không áp cho thế này'}
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
@@ -71,7 +73,7 @@ modifiers:
 - if: {palace_has_any: [thanh_long, long_duc]}
   effect: raise
   note_key: pattern.hoa_ky_thu_menh.gap_long
-- if: {palace_has: cu_mon}
+- if: {all: [{palace_has: cu_mon}, {not: {all: [{branch_in: [thin]}, {year_stem_in: [tan]}]}}]}
   effect: lower
   note_key: pattern.hoa_ky_thu_menh.gap_cu_mon
 - if: {any: [{all: [{transforms: {transformation: hoa_ky, star: thai_duong}}, {branch_in: [dan, mao, thin, ti, ngo]}]}, {all: [{transforms: {transformation: hoa_ky, star: thai_am}}, {branch_in: [dau, tuat, hoi, ty]}]}]}
@@ -454,3 +456,25 @@ tests:
   effects: [raise, lower]
   notes: [gap_cat, sao_goc_ham]
   note: 'Tham Lang hãm hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1971-10-22', hour: 6, gender: female}
+  menh: thin
+  than: thin
+  stars:
+    ty: ['thai_duong:H', 'ta_phu', 'hoa_quyen:H@thai_duong']
+    suu: ['thien_phu:M']
+    dan: ['thai_am:H', 'huu_bat']
+    mao: ['tu_vi:B', 'tham_lang:H', 'hoa_tinh:D']
+    thin: ['cu_mon:H', 'linh_tinh:D', 'van_xuong:D', 'hoa_ky:D@van_xuong']
+    ngo: ['long_duc']
+    mui: ['liem_trinh:D']
+    than: ['da_la:H']
+    tuat: ['kinh_duong:D', 'van_khuc:D']
+    hoi: ['thanh_long']
+  tuan: [dan, mao]
+  triet: [thin, ti]
+  year_stem: tan
+  hour: ngo
+  effects: [raise, raise, raise]
+  notes: [gap_cat, gap_quyen, gap_tuan_triet]
+  note: 'biên: Cự Môn ở Thìn tuổi Tân thì gap_cu_mon không áp'
