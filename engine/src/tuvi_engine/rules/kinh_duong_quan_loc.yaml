@@ -8,12 +8,15 @@ definition: >-
   phẫu thuật, thể thao, kinh doanh ở thị trường gắt) — theo thông lệ. Chưa xét: Kình Dương đồng cung Hỏa Tinh, gặp
   Không Kiếp ở Quan Lộc (không tìm được câu sách riêng cho Quan Lộc trong repo). Chồng cách: combo
   liem_trinh_kinh_duong.quan_loc khi Liêm Trinh cùng cung; combo chung_ta_huu_sat.quan_loc khi có Tả Phù hoặc Hữu Bật.
+  gap_cat: Hán văn quyển hai cho Kình Dương ở Quan Lộc cùng cát tinh thì có quyền quý; rule đọc là một trong sáu cát tinh đồng
+  cung (diễn giải).
 sources:
 - {work: quanshu_vi, loc: tr.80}
 - {work: quanshu_zh, quote_zh: '擎羊入庙最利武职', loc: '九官禄'}
 - {work: quanshu_zh, quote_zh: '陷地平常，虚名而已', loc: '九官禄'}
 - {work: quanshu_zh, quote_zh: '擎羊 庙辰戌丑未 陷子午卯酉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: convention, note: 'đọc "võ nghiệp" theo nghề hiện nay: quân đội, công an, kỹ thuật, phẫu thuật, thể thao, kinh doanh cạnh tranh'}
+- {work: quanshu_zh, quote_zh: '擎羊入庙最利武职，同吉星权贵', loc: '九官禄'}
 scope: quan_loc
 when: {palace_has: kinh_duong}
 modifiers:
@@ -25,6 +28,9 @@ modifiers:
     brightness_in: {star: kinh_duong, levels: [H]}
   effect: lower
   note_key: pattern.kinh_duong_quan_loc.ham_dia
+- if: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet]}
+  effect: raise
+  note_key: pattern.kinh_duong_quan_loc.gap_cat
 status: agent_reviewed
 review:
   by: agent:tuvi-expert
@@ -43,8 +49,8 @@ tests:
     tuat: [huu_bat]
   tuan: [ngo, mui]
   triet: [ngo, mui]
-  effects: [raise]
-  notes: [dac_dia]
+  effects: [raise, raise]
+  notes: [dac_dia, gap_cat]
   note: Kình Dương đắc địa ở tứ mộ
 - expect: true
   real_chart: {dob: '1944-01-25', hour: 3, gender: male}
@@ -82,3 +88,35 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   note: Kình Dương ở cung tam hợp, không đồng cung
+- expect: true
+  real_chart: {dob: '1944-06-22', hour: 7, gender: female}
+  menh: hoi
+  at: mao
+  than: suu
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    suu: [thien_khoi]
+    mao: ['kinh_duong:H', 'van_xuong:H']
+    ngo: [huu_bat]
+    mui: [thien_viet]
+    than: [ta_phu]
+    hoi: ['van_khuc:D']
+  effects: [lower, raise]
+  notes: [gap_cat, ham_dia]
+  note: 'cát tinh đồng cung Kình Dương'
+- expect: true
+  real_chart: {dob: '1944-04-29', hour: 6, gender: male}
+  menh: hoi
+  at: mao
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    suu: [thien_khoi]
+    mao: ['kinh_duong:H']
+    thin: ['van_xuong:D']
+    mui: [ta_phu, huu_bat, thien_viet]
+    tuat: ['van_khuc:D']
+  effects: [lower]
+  notes: [ham_dia]
+  note: 'biên: Tả Phù chỉ hội về, không đồng cung'

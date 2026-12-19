@@ -1,6 +1,6 @@
 ---
 key: pattern.nhat_le_trung_thien
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -15,7 +15,7 @@ sources:
 - Gia đạo: quen gánh vác cho cả nhà, dễ ôm hết việc rồi mệt.
 - Sức khỏe: hay quá sức; nên để ý mắt, đầu và giấc ngủ.
 
-**Khi nào mạnh, yếu:** Mạnh hơn với tuổi Canh, Tân, Đinh, Kỷ, hoặc khi tam phương có nhiều cát tinh phụ giúp. Yếu đi khi Mệnh bị Tuần, Triệt, nhiều sát tinh vây, hoặc Thái Dương hóa Kỵ (tuổi Giáp).
+**Khi nào mạnh, yếu:** Mạnh hơn với tuổi Canh, Tân, Đinh, Kỷ, hoặc khi tam phương có nhiều cát tinh phụ giúp. Yếu đi khi Mệnh bị Tuần, Triệt, hoặc nhiều sát tinh vây. Tuổi Giáp có Thái Dương hóa Kỵ thì không tính là yếu: ở Ngọ mặt trời sáng nhất, bản Hán văn quyển hai cho sáng mà hóa Kỵ vẫn là phúc; chỉ nên giữ lời vì người nổi bật dễ bị soi.
 
 **Đọc cùng các cách khác:** Nếu có thêm Kình Dương ở Mệnh, đọc phần Ngọ của cách Kình Dương thủ Mệnh. Khi Tuần hoặc Triệt đóng Mệnh, ghi chú ở đây và cách Tuần Triệt án Mệnh là cùng một dữ kiện.
 

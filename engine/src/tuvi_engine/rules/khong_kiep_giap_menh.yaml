@@ -2,6 +2,8 @@ id: khong_kiep_giap_menh
 name_key: pattern.khong_kiep_giap_menh
 definition: >-
   Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao (Không, Kiếp đối xứng qua trục Tỵ–Hợi) cách chỉ có ở Mệnh Tỵ hoặc Hợi, sinh giờ Sửu, Tỵ, Mùi, Hợi; Không Kiếp đồng cung (chỉ ở Tỵ, Hợi) không tính là giáp. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.54 "Kiếp Không hiệp Mệnh vi bại cục"; tr.152 câu 4 giáp Không giáp Kiếp chủ bần tiện; tr.155 đặt Không Kiếp giáp Mệnh đối lập Nhật Nguyệt giáp Mệnh; tr.162 phú nôm Kình Đà hoặc Không Kiếp giáp Mệnh là xấu. Modifier giảm khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh: tr.46 Lộc Tồn gặp Không Kiếp thì hãm, tr.143 Lộc Tồn, Hóa Lộc gặp Không Kiếp là bần tiện cách (đọc "gặp" gồm cả thế giáp là diễn giải). Thế giải (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) chỉ có trong thông lệ, chưa thấy nguồn sách nên chưa đưa vào. Chồng cách: khi Lộc Tồn thủ Mệnh (tuổi Bính, Mậu Mệnh Tỵ; tuổi Nhâm Mệnh Hợi) luôn khớp kèm loc_ton_thu_menh, Kình Đà và Không Kiếp cùng kẹp (Lộc bị kẹp hai lớp; có thêm Hóa Kỵ ở Mệnh thì kèm kinh_da_giap_menh, Dương Đà giáp Kỵ); hay kèm tuan_triet_an_menh, sat_pha_tham, hoa_ky_thu_menh.
+  gap_ky: Hán văn quyển ba cho thế giáp có Kỵ cũng xấu. gap_cat: cùng quyển, cát nhiều hung ít thì tuy xấu mà thành tốt; đọc
+  là từ ba trong sáu cát tinh ở tam phương (diễn giải), `raise` nghĩa là bớt xấu.
 sources:
 - {work: quanshu_vi, loc: tr.54}
 - {work: quanshu_vi, loc: tr.152}
@@ -16,6 +18,8 @@ sources:
 - {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: convention, note: 'thế giải cụ thể (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) theo thông lệ; Hán chỉ có nguyên tắc chung cát nhiều hung ít thì đỡ, chưa thành modifier'}
 - {work: inference, note: 'gap_loc: đọc "gặp Không Kiếp" của Lộc Tồn, Hóa Lộc tọa Mệnh gồm cả thế giáp'}
+- {work: quanshu_zh, quote_zh: '夹忌亦凶孤贫刑伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'đọc là Không Kiếp giáp Mệnh có Hóa Kỵ'}
+- {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: menh
 when:
   flank: [dia_khong, dia_kiep]
@@ -24,8 +28,14 @@ modifiers:
     palace_has_any: [loc_ton, hoa_loc]
   effect: lower
   note_key: pattern.khong_kiep_giap_menh.gap_loc
+- if: {palace_has: hoa_ky}
+  effect: lower
+  note_key: pattern.khong_kiep_giap_menh.gap_ky
+- if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
+  effect: raise
+  note_key: pattern.khong_kiep_giap_menh.gap_cat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (chỉ Mệnh Tỵ Hợi), khớp 2,67%; gap_loc 22% có nguồn tr.46, tr.143. 9 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (chỉ Mệnh Tỵ Hợi), khớp 2,67%; gap_loc 22% có nguồn tr.46, tr.143. 9 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-01', hour: 7, gender: male}
@@ -74,11 +84,15 @@ tests:
   real_chart: {dob: '1953-01-05', hour: 1, gender: male}
   menh: hoi
   stars:
-    hoi: ['thai_am:M', 'loc_ton:D']
+    ty: ['dia_kiep:H', huu_bat]
+    dan: [ta_phu, 'hoa_ky:V@vu_khuc']
+    mao: [thien_khoi, 'hoa_loc:M@thien_luong']
+    ti: ['van_khuc:D', thien_viet]
+    dau: ['van_xuong:H']
     tuat: ['dia_khong:H']
-    ty: ['dia_kiep:H']
-  effects: [lower]
-  notes: [gap_loc]
+    hoi: ['thai_am:M', 'loc_ton:D']
+  effects: [lower, raise]
+  notes: [gap_cat, gap_loc]
   note: tuổi Nhâm, Lộc Tồn ở Mệnh
 - expect: true
   real_chart: {dob: '1940-12-16', hour: 7, gender: male}
@@ -112,3 +126,74 @@ tests:
   effects: []
   notes: []
   note: Hóa Lộc ở tam phương không tính
+- expect: true
+  real_chart: {dob: '1945-12-29', hour: 1, gender: female}
+  menh: hoi
+  than: suu
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  stars:
+    ty: ['dia_kiep:H', huu_bat, thien_khoi]
+    dan: [ta_phu]
+    mao: ['loc_ton:M']
+    ti: ['van_khuc:D', 'hoa_loc:D@thien_co']
+    than: [thien_viet]
+    dau: ['van_xuong:H']
+    tuat: ['dia_khong:H']
+    hoi: ['hoa_ky:M@thai_am']
+  effects: [lower]
+  notes: [gap_ky]
+  note: 'Hóa Kỵ ở Mệnh bị Không Kiếp giáp'
+- expect: true
+  real_chart: {dob: '1944-12-19', hour: 7, gender: female}
+  menh: ti
+  than: mui
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: [huu_bat]
+    suu: [thien_khoi]
+    dan: ['loc_ton:M', ta_phu]
+    mao: ['van_xuong:H']
+    thin: ['dia_khong:H']
+    ngo: ['dia_kiep:H', 'hoa_loc:M@liem_trinh']
+    mui: [thien_viet]
+    hoi: ['van_khuc:D', 'hoa_ky:M@thai_duong']
+  effects: []
+  notes: []
+  note: 'biên: Hóa Kỵ ở Thiên Di, không ở Mệnh'
+- expect: true
+  real_chart: {dob: '1947-12-29', hour: 7, gender: female}
+  menh: ti
+  than: mui
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  stars:
+    ty: [huu_bat]
+    suu: ['hoa_loc:D@thai_am']
+    dan: [ta_phu]
+    mao: ['van_xuong:H', 'hoa_ky:V@cu_mon']
+    thin: ['dia_khong:H']
+    ngo: ['loc_ton:M', 'dia_kiep:H']
+    dau: [thien_viet]
+    hoi: ['van_khuc:D', thien_khoi]
+  effects: [raise]
+  notes: [gap_cat]
+  note: 'từ ba cát tinh ở tam phương'
+- expect: true
+  real_chart: {dob: '1944-12-19', hour: 1, gender: female}
+  menh: hoi
+  than: suu
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: ['dia_kiep:H', huu_bat]
+    suu: [thien_khoi]
+    dan: ['loc_ton:M', ta_phu]
+    ti: ['van_khuc:D', 'hoa_loc:D@liem_trinh']
+    mui: [thien_viet]
+    dau: ['van_xuong:H']
+    tuat: ['dia_khong:H', 'hoa_ky:D@thai_duong']
+  effects: []
+  notes: []
+  note: 'biên: mới hai cát tinh ở tam phương'

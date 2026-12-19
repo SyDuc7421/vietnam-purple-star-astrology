@@ -7,7 +7,7 @@ Nội dung tra theo key, dùng cho panel giải thích cung và (M5) prompt lu�
 | `star_palace/<sao>/<cung>.<nhóm>.md` | `<sao>.<cung>.<nhóm>` — nhóm: `mieu_vuong` (M, V) · `dac_binh` (Đ, B) · `ham` (H) | 14 chính tinh × 12 cung × các nhóm đắc tính sao đó thực có trên lá số (kiểm bởi `test_du_star_palace_star_general_palace`) = 432 |
 | `star_general/<sao>.md` | `star.<sao>` | 97 |
 | `palace/<cung>.md` | `palace.<cung>` | 12 |
-| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 88 + 296 |
+| `patterns/<id>[.<ghi chú>].md` | `pattern.<id>`, `pattern.<id>.<ghi chú>` (ghi chú = `note_key` của modifier trong rule) | 88 + 305 |
 | `transformations/<hóa>.<cung>.md` | `hoa_<loc\|quyen\|khoa\|ky>.<cung>` | 4 × 12 = 48 |
 | `periods/decade.<cung>.md`, `periods/minor_limit.<cung>.md`, `periods/guide.md` | `decade.<cung>`, `minor_limit.<cung>`, `period.guide` | 12 + 12 + 1 |
 | `periods/period_star.<sao>.md` | `period_star.<sao>`: sao vào đại, tiểu hạn theo các bài "nhập hạn ca" (tr.96–106); vào context `current_decade`, `yearly` | 28 |
@@ -66,7 +66,7 @@ Câu phú trích từ Tử Vi Đẩu Số Toàn Thư, khớp với lá số theo
 
 ## Trạng thái hiện tại
 
-Toàn bộ 1.564 entry Markdown là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
+Toàn bộ 1.573 entry Markdown là **bản nháp do AI viết, chưa duyệt** (`status: draft`). Danh sách sách tham khảo và người duyệt: `docs/open-questions.md` K1, K2.
 
 432 entry `star_palace` (version 2–3) viết lại theo từng sao × cung: đọc đoạn sao (part-02), bài ca Mệnh (part-04) và đoạn "Có sao X…" trong phần luận 12 cung (part-04, part-05) của Tử Vi Đẩu Số Toàn Thư; nhóm đắc tính khớp sao đồng cung cố định của engine; mỗi lô được một agent đối chiếu lại với sách. `sources` ghi trang sách và "phần còn lại theo thông lệ" cho câu suy diễn. `engine/tests/test_kb.py` kiểm phần "Cần lưu ý" không chép giữa các cung của cùng một sao.
 

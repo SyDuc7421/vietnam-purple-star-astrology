@@ -1,6 +1,6 @@
 ---
 key: pattern.thai_am_phu_the
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -16,7 +16,7 @@ sources:
 - Nam mệnh: vợ thường khéo léo, tế nhị, có gu. Nữ mệnh: mình là người giữ nhịp cho gia đình, nhạy với tâm trạng của chồng con.
 - Thái Âm sáng (miếu ở Dậu, Tuất, Hợi; vượng ở Tý, Sửu, Thân) thì các nét trên rõ và êm; hãm (Dần, Mão, Thìn, Tỵ, Ngọ) thì dễ thành lo nghĩ, buồn âm thầm.
 
-**Khi nào mạnh, yếu:** Nam mệnh có Thái Âm miếu vượng ở Phu Thê thì nâng (ghi chú nam mệnh, sao miếu vượng). Thái Âm hãm mà tam phương Phu Thê có dưới hai cát tinh (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) thì giảm cho cả hai giới (ghi chú hãm, ít cát tinh); riêng khi chính Thái Âm hóa Lộc, Quyền hoặc Khoa thì không giảm, vì đó là sự bù lại. Thái Âm hóa Kỵ ở Phu Thê (tuổi Ất) thì giảm cho cả hai giới.
+**Khi nào mạnh, yếu:** Nam mệnh có Thái Âm miếu vượng ở Phu Thê thì nâng (ghi chú nam mệnh, sao miếu vượng); nữ mệnh cũng vậy (ghi chú nữ mệnh, sao miếu vượng), vì bản Hán văn quyển hai nói Thái Âm sáng thì nam nữ đều được vợ chồng tốt đẹp. Thái Âm hãm mà tam phương Phu Thê có dưới hai cát tinh (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) thì giảm cho cả hai giới (ghi chú hãm, ít cát tinh); riêng khi chính Thái Âm hóa Lộc, Quyền hoặc Khoa thì không giảm, vì đó là sự bù lại. Thái Âm hóa Kỵ ở Phu Thê (tuổi Ất) thì giảm cho cả hai giới.
 
 **Đọc cùng các cách khác:** Các tổ hợp Thái Âm cùng Thiên Cơ, Thiên Đồng, Thái Dương, Văn Khúc, Tang Môn, Bạch Hổ ở Phu Thê nói cụ thể hơn về người bạn đời. Ở Sửu, Mùi, Thái Âm đồng cung Thái Dương nên cách Thái Dương ở Phu Thê cũng hiện (khoảng 1 trên 6 lá có cách này).
 

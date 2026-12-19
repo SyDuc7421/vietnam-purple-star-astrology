@@ -2,7 +2,7 @@ id: nhat_le_trung_thien
 name_key: pattern.nhat_le_trung_thien
 definition: >-
   Thái Dương đơn thủ Mệnh ở Ngọ (Nhật Lệ Trung Thiên tr.158; Kim Sán Quang Huy tr.142). Ở Ngọ Thái Dương luôn đứng một
-  mình. Tuổi Canh, Tân, Đinh, Kỷ hợp cách (tr.26). thai_duong_hoa_ky chỉ xảy ra ở tuổi Giáp. tr.144 cho tuổi Giáp Đinh
+  mình. Tuổi Canh, Tân, Đinh, Kỷ hợp cách (tr.26). Thái Dương hóa Kỵ (tuổi Giáp) không hạ cách: ở Ngọ Thái Dương miếu, Hán văn quyển hai cho sáng mà hóa Kỵ luận là phúc. tr.144 cho tuổi Giáp Đinh
   Kỷ Quý hợp Mệnh Ngọ nói chung cho nhiều sao, nên theo tr.26 nói riêng Thái Dương. Hóa Quyền, Hóa Lộc tại Mệnh (tr.25
   khen) luôn rơi vào tuổi hợp cách nên không tách. gap_tuan_triet theo thông lệ, sách không nói riêng. gap_sat theo
   tr.25 (ác tinh như mây che), tr.26 (Tứ Sát vây thì đau mắt), ngưỡng chung. Kình Dương đồng cung sách có hai ý
@@ -22,7 +22,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '太阳居午庚辛丁己人富贵双全', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '子宫陷午宫旺，丁己生人财官格', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '命里逢阳福寿浓，更兼权禄两相逢，魁昌左右来相凑', loc: '一 命宫'}
-- {work: quanshu_zh, quote_zh: '太阳化忌是非日有目还伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '又嫌火鈴、刑忌', loc: '問太陽所主若何？'}
 - {work: quanshu_zh, quote_zh: '處黑星則勞心費力', loc: '問太陽所主若何？'}
 - {work: convention, note: 'gap_tuan_triet theo thông lệ, sách không nói riêng'}
@@ -39,9 +39,6 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.nhat_le_trung_thien.gap_tuan_triet
-- if: {transforms: {transformation: hoa_ky, star: thai_duong, where: palace}}
-  effect: lower
-  note_key: pattern.nhat_le_trung_thien.thai_duong_hoa_ky
 - if:
     any:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 2, where: palace}}
@@ -119,9 +116,9 @@ tests:
   tuan: [tuat, hoi]
   triet: [than, dau]
   year_stem: giap
-  effects: [lower]
-  notes: [thai_duong_hoa_ky]
-  note: 'có ghi chú: thai_duong_hoa_ky'
+  effects: []
+  notes: []
+  note: 'tuổi Giáp, Thái Dương miếu hóa Kỵ không giảm'
 - expect: true
   real_chart: {dob: '1958-04-08', hour: 9, gender: female}
   menh: ngo

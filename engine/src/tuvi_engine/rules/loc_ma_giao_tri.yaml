@@ -1,7 +1,7 @@
 id: loc_ma_giao_tri
 name_key: pattern.loc_ma_giao_tri
 definition: >-
-  Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143). Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã): Hán văn quyển 1 xếp chung vào nhóm chủ tai bệnh khi hạn gặp, quyển 3 dặn Lộc Mã ngại gặp sát, Kình Dương, Hỏa; rule chưa có ghi chú giảm cho Hỏa Tinh. Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 19% lá của cách. Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ; giữ để thẻ phân biệt hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47 Mã cần Tử Phủ Xương Khúc thủ chiếu; ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt; ngưỡng hai khớp 40%). Quét 75.144 lá (1940–1999, mỗi 7 ngày, đủ 12 giờ, hai giới): khớp 8,53%. Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
+  Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143). Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã): Hán văn quyển 1 xếp chung vào nhóm chủ tai bệnh khi hạn gặp, quyển 3 dặn Lộc Mã ngại gặp sát, Kình Dương, Hỏa; vì vậy gap_hoa_tinh giảm (Kình Dương không bao giờ đồng cung Thiên Mã). Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 19% lá của cách. Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ; giữ để thẻ phân biệt hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47 Mã cần Tử Phủ Xương Khúc thủ chiếu; ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt; ngưỡng hai khớp 40%). Quét 75.144 lá (1940–1999, mỗi 7 ngày, đủ 12 giờ, hai giới): khớp 8,53%. Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
 sources:
 - {work: quanshu_vi, loc: tr.47}
 - {work: quanshu_vi, loc: tr.143}
@@ -17,6 +17,7 @@ sources:
 - {work: convention, note: 'tính cả Hóa Lộc và thế Lộc, Mã xung chiếu giữa Mệnh và Thiên Di'}
 - {work: inference, note: 'ma_dat_tuyet: đọc 绝死 theo vòng Trường Sinh tại cung Thiên Mã (Mã không bao giờ ở Tử, chỉ còn Tuyệt)'}
 - {work: inference, note: 'gap_tu_phu_xuong_khuc: ngưỡng hai sao ở tam phương'}
+- {work: quanshu_zh, quote_zh: '禄马最喜交驰  忌见杀羊火', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: menh
 when:
   any:
@@ -54,9 +55,12 @@ modifiers:
 - if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
   effect: lower
   note_key: pattern.loc_ma_giao_tri.ma_dat_tuyet
+- if: {same_palace: {star: thien_ma, with_any: [hoa_tinh]}}
+  effect: lower
+  note_key: pattern.loc_ma_giao_tri.gap_hoa_tinh
 evidence: [trine]
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi từ một sao (65%) thành từ hai sao ở tam phương (40%, diễn giải như thach_trung_an_ngoc.gap_cat); dong_cung 69% giữ, ghi lý do (chia dạng sách / dạng xung chiếu thông lệ). Thêm 1 test, sửa note 1 test; 14 test lá thật. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi từ một sao (65%) thành từ hai sao ở tam phương (40%, diễn giải như thach_trung_an_ngoc.gap_cat); dong_cung 69% giữ, ghi lý do (chia dạng sách / dạng xung chiếu thông lệ). Thêm 1 test, sửa note 1 test; 14 test lá thật. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1998-03-25', hour: 7, gender: female}
@@ -151,9 +155,9 @@ tests:
     thin: ['van_khuc:D']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: [raise]
-  notes: [dong_cung]
-  note: Lộc Mã ở Thiên Di; Hỏa Tinh đồng cung Mã (chiến mã) không giảm; một mình Văn Khúc hội chưa đủ hai sao Tử Phủ Xương Khúc
+  effects: [lower, raise]
+  notes: [dong_cung, gap_hoa_tinh]
+  note: Lộc Mã ở Thiên Di; Hỏa Tinh đồng cung Mã (chiến mã) giảm; một mình Văn Khúc hội chưa đủ hai sao Tử Phủ Xương Khúc
 - expect: true
   real_chart: {dob: '1940-04-15', hour: 2, gender: female}
   menh: dan
@@ -226,3 +230,39 @@ tests:
   effects: [raise]
   notes: [dong_cung]
   note: "Mã đồng cung Lộc Tồn ở Mệnh Trường Sinh, không giảm"
+- expect: true
+  real_chart: {dob: '1948-09-02', hour: 0, gender: male}
+  menh: than
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  life_stage: {ty: moc_duc, suu: quan_doi, dan: lam_quan, mao: de_vuong, thin: suy, ti: benh, ngo: tu, mui: mo, than: tuyet, dau: thai, tuat: duong, hoi: truong_sinh}
+  stars:
+    dan: ['hoa_tinh:M', 'thien_ma:D']
+    mao: ['thien_hinh:M']
+    thin: ['da_la:D', 'van_khuc:D']
+    ti: ['loc_ton:D']
+    ngo: ['thien_phu:M', 'kinh_duong:H']
+    than: ['hoa_loc:D@tham_lang']
+    tuat: ['tu_vi:V', 'linh_tinh:H', 'van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  effects: [lower]
+  notes: [gap_hoa_tinh]
+  note: 'Hỏa Tinh đồng cung Thiên Mã'
+- expect: true
+  real_chart: {dob: '1956-09-02', hour: 6, gender: male}
+  menh: dan
+  tuan: [thin, ti]
+  triet: [thin, ti]
+  life_stage: {ty: moc_duc, suu: quan_doi, dan: lam_quan, mao: de_vuong, thin: suy, ti: benh, ngo: tu, mui: mo, than: tuyet, dau: thai, tuat: duong, hoi: truong_sinh}
+  stars:
+    suu: ['tu_vi:V']
+    dan: ['thien_ma:D']
+    mao: ['thien_phu:V', 'thien_hinh:M']
+    thin: ['da_la:D', 'linh_tinh:D', 'van_xuong:D']
+    ti: ['loc_ton:D', 'dia_kiep:D', 'dia_khong:D']
+    ngo: ['kinh_duong:H']
+    than: ['hoa_tinh:H', 'hoa_loc:D@thien_dong']
+    tuat: ['van_khuc:D']
+  effects: []
+  notes: []
+  note: 'biên: Hỏa Tinh ở tam phương nhưng không cùng cung Thiên Mã'

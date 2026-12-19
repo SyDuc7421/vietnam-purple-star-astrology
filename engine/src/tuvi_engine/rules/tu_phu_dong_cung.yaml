@@ -9,6 +9,8 @@ definition: >-
   kèm tu_phu_vu_tuong (Vũ Khúc, Thiên Tướng luôn ở Tài, Quan); không bao giờ khớp cùng
   phu_tuong_trieu_vien (rule đó đòi Thiên Phủ không đóng Mệnh). Quét 75.168 lá (1940–2000):
   1,44%, gap_tuan_triet 32%, gap_sat 29%.
+  tuoi_giap: Hán văn quyển ba cho Tử Phủ đồng cung không gặp sát, người tuổi Giáp trọn đời hưởng phúc (vế không sát đã ở
+  gap_sat).
 sources:
 - {work: quanshu_vi, loc: tr.22}
 - {work: quanshu_vi, loc: tr.160}
@@ -19,6 +21,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '不落空亡，更坐生鄉，可為貴論', loc: 問紫微所主若何？}
 - {work: inference, note: 'gap_tuan_triet: câu Tuần Triệt tr.160 không có trong Hán văn; Hán chỉ nói Thiên Phủ gặp Không Vong là cô lập, Tử Vi cần không rơi vào Không Vong'}
 - {work: inference, note: 'gap_sat: ngưỡng hai sát đồng cung hoặc ba ở tam phương theo quy ước chung'}
+- {work: quanshu_zh, quote_zh: '紫微天府同宫无杀凑甲人享幅终身', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: menh
 when:
   palace_has_all: [tu_vi, thien_phu]
@@ -32,12 +35,16 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.tu_phu_dong_cung.gap_tuan_triet
+- if: {year_stem_in: [giap]}
+  effect: raise
+  note_key: pattern.tu_phu_dong_cung.tuoi_giap
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng (đồng cung, chỉ Dần Thân); modifier có nguồn tr.22, tr.160; 10 test đủ dương/âm/biên, đều có lá thật. Sửa chồng cách trong definition (không bao giờ cùng phu_tuong_trieu_vien). Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng (đồng cung, chỉ Dần Thân); modifier có nguồn tr.22, tr.160; 10 test đủ dương/âm/biên, đều có lá thật. Sửa chồng cách trong definition (không bao giờ cùng phu_tuong_trieu_vien). Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-29', hour: 11, gender: male}
   menh: dan
+  year_stem: ky
   stars:
     dan: [tu_vi, thien_phu]
   effects: []
@@ -54,6 +61,7 @@ tests:
 - expect: true
   real_chart: {dob: '1947-07-11', hour: 10, gender: male}
   menh: than
+  year_stem: dinh
   stars:
     than: [tu_vi, thien_phu]
   effects: []
@@ -65,8 +73,8 @@ tests:
   stars:
     dan: [tu_vi, thien_phu]
   tuan: [dan, mao]
-  effects: [lower]
-  notes: [gap_tuan_triet]
+  effects: [lower, raise]
+  notes: [gap_tuan_triet, tuoi_giap]
   note: Mệnh bị Tuần (tr.160)
 - expect: true
   real_chart: {dob: '1954-04-30', hour: 8, gender: male}
@@ -75,8 +83,8 @@ tests:
     than: ['tu_vi:M', 'thien_phu:B']
   tuan: [thin, ti]
   triet: [than, dau]
-  effects: [lower]
-  notes: [gap_tuan_triet]
+  effects: [lower, raise]
+  notes: [gap_tuan_triet, tuoi_giap]
   note: Mệnh bị Triệt (tr.160)
 - expect: false
   real_chart: {dob: '1942-04-27', hour: 9, gender: male}
@@ -110,12 +118,13 @@ tests:
     dan: ['tu_vi:M', 'thien_phu:M']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [tuoi_giap]
   note: Tuần, Triệt ở cung khác trong tam phương, không ở Mệnh, không tính
 - expect: true
   real_chart: {dob: '1942-01-19', hour: 11, gender: male}
   menh: dan
+  year_stem: tan
   stars:
     dan: ['tu_vi:M', 'thien_phu:M']
     than: ['da_la:H']
@@ -125,3 +134,33 @@ tests:
   effects: [lower]
   notes: [gap_sat]
   note: gặp sát tinh (gap_sat)
+- expect: true
+  real_chart: {dob: '1944-01-30', hour: 0, gender: male}
+  menh: dan
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  stars:
+    suu: ['da_la:D']
+    dan: ['tu_vi:M', 'thien_phu:M', 'hoa_tinh:M']
+    mao: ['kinh_duong:H']
+    tuat: ['linh_tinh:H']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  effects: [raise]
+  notes: [tuoi_giap]
+  note: 'tuổi Giáp'
+- expect: true
+  real_chart: {dob: '1945-02-17', hour: 0, gender: male}
+  menh: dan
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  stars:
+    dan: ['tu_vi:M', 'thien_phu:M', 'da_la:H']
+    mao: ['hoa_tinh:D']
+    thin: ['kinh_duong:D']
+    tuat: ['linh_tinh:H']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  effects: []
+  notes: []
+  note: 'biên: tuổi khác Giáp'

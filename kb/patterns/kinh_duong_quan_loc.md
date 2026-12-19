@@ -1,6 +1,6 @@
 ---
 key: pattern.kinh_duong_quan_loc
-version: 1
+version: 2
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.80 (Kình Dương ở Quan Lộc: miếu địa lợi võ nghiệp, hãm địa có danh mà hư), theo kb/patterns/kinh_duong_thu_menh*.md; tr.50 (tính chất Kình Dương); nghề cụ thể theo thông lệ Tử Vi Việt', 'số liệu quét 47.808 lá (60 năm can chi)']
 ---
@@ -12,7 +12,7 @@ sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/o
 - Tiền bạc: thu nhập gắn với mức độ dám xông vào việc khó.
 - Quan hệ: đồng nghiệp nể nhưng dễ va chạm với cấp trên hoặc đối thủ.
 
-**Khi nào mạnh, yếu:** Kình Dương chỉ đóng Thìn, Tuất, Sửu, Mùi (đắc địa) hoặc Tý, Ngọ, Mão, Dậu (hãm), mỗi nhóm khoảng một nửa số lá có cách này. Đắc địa thì sự quyết liệt thành uy, được giao việc lớn. Hãm thì nóng thành vội, danh có mà dễ hư (tr.80).
+**Khi nào mạnh, yếu:** Kình Dương chỉ đóng Thìn, Tuất, Sửu, Mùi (đắc địa) hoặc Tý, Ngọ, Mão, Dậu (hãm), mỗi nhóm khoảng một nửa số lá có cách này. Đắc địa thì sự quyết liệt thành uy, được giao việc lớn. Hãm thì nóng thành vội, danh có mà dễ hư (tr.80). Có cát tinh (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt) đồng cung thì tăng: cứng rắn thành quyền thật.
 
 **Đọc cùng các cách khác:** Khoảng 1 trên 6 lá có cách này cũng có Thân cư Quan Lộc: nét quyết liệt trong công việc thành trục của nửa sau đời. Khi có Tả Phù hoặc Hữu Bật cùng cung, xem thêm tổ hợp Tả Hữu gặp sát ở Quan Lộc (khoảng 1 trên 7 lá).
 

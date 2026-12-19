@@ -1,7 +1,7 @@
 id: nguyet_lang_thien_mon
 name_key: pattern.nguyet_lang_thien_mon
 definition: >-
-  Thái Âm thủ Mệnh tại Hợi (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142 xếp quý cách "Nguyệt lạc Hợi cung"; tr.32, tr.154, tr.163 nói thêm). Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc ở modifier raise cũng là quy ước, không phải sách. Modifier da_la_dong_cung theo tr.31 (Thái Âm rất sợ Kình Dương, Đà La đồng cung; Thái Âm gặp Dương Đà thì xa của): trên lá thật Kình Dương không bao giờ ở Hợi (chỉ ở Tý Ngọ Mão Dậu, Thìn Tuất Sửu Mùi), nên phần đồng cung của câu sách chỉ còn Đà La. Kình Dương ở tam phương (Mão, Mùi) khớp 177/536 lá nhưng sách chỉ nói đồng cung nên không tính. gap_sat và da_la_dong_cung chồng hiệu ứng khi Đà La cùng một sát tinh khác ở Mệnh (hai lần lower, không dedupe). Modifier tuoi_hop_cach theo tr.154 (Mệnh Hợi Thái Âm tọa thủ, tuổi Bính, Đinh thì quý, tuổi Nhâm, Quý thì phú); rule gộp bốn can thành một lần tăng, chưa tách quý với phú. Modifier sinh_ban_dem theo tr.32 (Nguyệt lãng thiên môn hợp người sinh ban đêm): sách không định nghĩa giờ đêm, rule theo thông lệ (đêm: giờ Dậu đến giờ Dần; ngày: Mão đến Thân). Hai modifier này là điều kiện năm, giờ sinh nên tách đôi số lá (41% và 52%). Đà La chỉ ở Hợi khi tuổi Quý (Lộc Tồn ở Tý), nên da_la_dong_cung luôn đi cùng tuoi_hop_cach: sách cho tuổi Quý phú nhưng Đà La đồng cung làm hao, người xem đọc là có của mà dễ thất thoát. Chưa mô hình hóa: tr.32 còn nói "tuổi Tí" (chi năm Tý), DSL chỉ đọc can năm.
+  Thái Âm thủ Mệnh tại Hợi (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142 xếp quý cách "Nguyệt lạc Hợi cung"; tr.32, tr.154, tr.163 nói thêm). Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc ở modifier raise cũng là quy ước, không phải sách. Modifier da_la_dong_cung theo tr.31 (Thái Âm rất sợ Kình Dương, Đà La đồng cung; Thái Âm gặp Dương Đà thì xa của): trên lá thật Kình Dương không bao giờ ở Hợi (chỉ ở Tý Ngọ Mão Dậu, Thìn Tuất Sửu Mùi), nên phần đồng cung của câu sách chỉ còn Đà La. Kình Dương ở tam phương (Mão, Mùi) khớp 177/536 lá nhưng sách chỉ nói đồng cung nên không tính. gap_sat và da_la_dong_cung chồng hiệu ứng khi Đà La cùng một sát tinh khác ở Mệnh (hai lần lower, không dedupe). Modifier tuoi_hop_cach theo tr.154 (Mệnh Hợi Thái Âm tọa thủ, tuổi Bính, Đinh thì quý, tuổi Nhâm, Quý thì phú) và Hán văn quyển hai (Bính, Đinh, Nhâm, thêm Ất, Canh, Mậu): chỉ lấy ba can cả hai nguồn cùng nêu. Modifier sinh_ban_dem theo tr.32 (Nguyệt lãng thiên môn hợp người sinh ban đêm): sách không định nghĩa giờ đêm, rule theo thông lệ (đêm: giờ Dậu đến giờ Dần; ngày: Mão đến Thân). Hai modifier này là điều kiện năm, giờ sinh nên chia số lá. Đà La chỉ ở Hợi khi tuổi Quý (Lộc Tồn ở Tý), nên da_la_dong_cung không bao giờ đi cùng tuoi_hop_cach. Chưa mô hình hóa: tr.32 còn nói "tuổi Tí" (chi năm Tý), DSL chỉ đọc can năm.
 sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.32}
@@ -20,7 +20,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '身命若見惡殺交沖', loc: '問太陰星所主若何？'}
 - {work: convention, note: 'gap_sat (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương) và ngưỡng 2/3 Khoa Quyền Lộc là quy ước chung của project'}
 - {work: convention, note: 'sinh_ban_dem: sách không định nghĩa giờ đêm, theo thông lệ đêm là giờ Dậu đến giờ Dần'}
-- {work: inference, note: 'tuoi_hop_cach lấy Bính, Đinh, Nhâm, Quý theo tr.154; Hán 卷二 cho Bính, Đinh, Nhâm (thêm Ất, Canh, Mậu), không nêu Quý'}
+- {work: inference, note: 'tuoi_hop_cach lấy Bính, Đinh, Nhâm: ba can tr.154 và Hán 卷二 cùng nêu'}
 scope: menh
 when:
   all:
@@ -42,7 +42,7 @@ modifiers:
   effect: lower
   note_key: pattern.nguyet_lang_thien_mon.da_la_dong_cung
 - if:
-    year_stem_in: [binh, dinh, nham, quy]
+    year_stem_in: [binh, dinh, nham]
   effect: raise
   note_key: pattern.nguyet_lang_thien_mon.tuoi_hop_cach
 - if:
@@ -50,7 +50,7 @@ modifiers:
   effect: raise
   note_key: pattern.nguyet_lang_thien_mon.sinh_ban_dem
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Âm thủ Mệnh Hợi; khớp 0,87%, luôn kèm nhat_nguyet_tinh_minh, nhat_xuat_phu_tang (đã chốt không gộp). Modifier gap_khoa_quyen_loc 51%, sinh_ban_dem 50%, tuoi_hop_cach 40%, gap_sat 37%, da_la_dong_cung 7%. 15 test có lá thật. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Âm thủ Mệnh Hợi; khớp 0,87%, luôn kèm nhat_nguyet_tinh_minh, nhat_xuat_phu_tang (đã chốt không gộp). Modifier gap_khoa_quyen_loc 51%, sinh_ban_dem 50%, tuoi_hop_cach 40%, gap_sat 37%, da_la_dong_cung 7%. 15 test có lá thật. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: false
   real_chart: {dob: '1955-08-22', hour: 3, gender: male}
@@ -185,8 +185,8 @@ tests:
   triet: [ty, suu]
   year_stem: quy
   hour: mao
-  effects: [lower, raise]
-  notes: [da_la_dong_cung, tuoi_hop_cach]
+  effects: [lower]
+  notes: [da_la_dong_cung]
   note: "Đà La đồng cung (da_la_dong_cung)"
 - expect: true
   real_chart: {dob: '1943-07-12', hour: 8, gender: male}
@@ -199,8 +199,8 @@ tests:
   triet: [ty, suu]
   year_stem: quy
   hour: than
-  effects: [lower, lower, raise]
-  notes: [da_la_dong_cung, gap_sat, tuoi_hop_cach]
+  effects: [lower, lower]
+  notes: [da_la_dong_cung, gap_sat]
   note: "Đà La cùng sát tinh khác đồng cung, gap_sat và da_la_dong_cung chồng (không dedupe)"
 - expect: true
   real_chart: {dob: '1942-07-06', hour: 7, gender: male}

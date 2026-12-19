@@ -1,6 +1,6 @@
 ---
 key: pattern.thai_am_phu_the.nam_mieu_vuong
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -8,7 +8,7 @@ sources:
 - 'web thực hành Trung Quốc, nguồn thứ cấp, đọc nguyên trang 2026-12-17 (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §4): https://blog.sina.com.cn/s/blog_58dc33a90100znq9.html, https://www.shenpowang.com/ziwei/rumen/d47694.html, https://m.yi958.com/ziwei/posts/5608'
 - 'số liệu quét 75.144 lá (60 năm can chi, hai giới): 55% lá nam mệnh có cách này'
 ---
-**Điều kiện:** Nam mệnh, Thái Âm miếu hoặc vượng ở Phu Thê (Tý, Sửu, Thân, Dậu, Tuất, Hợi). Nữ mệnh có cùng vị trí sao thì không có ghi chú này; khi đó Thái Âm sáng nói về sự vun vén, êm ấm của chính mình trong hôn nhân.
+**Điều kiện:** Nam mệnh, Thái Âm miếu hoặc vượng ở Phu Thê (Tý, Sửu, Thân, Dậu, Tuất, Hợi). Nữ mệnh có cùng vị trí sao thì đọc ở ghi chú nữ mệnh.
 
 **Đổi gì so với cách gốc:** Theo sách và thực hành Trung Quốc hiện nay, nam mệnh có Thái Âm sáng ở Phu Thê thì vợ đẹp người, đảm việc, khéo giữ tiền và giữ nếp nhà. Người vợ thường là chỗ dựa về tinh thần và tài chính gia đình; hôn nhân êm, ít tranh quyền. Có thêm Văn Xương, Văn Khúc thì lời cổ cho là nhờ vợ mà thêm danh giá, nhưng nguồn cũng nói đây là lời cổ, nay chưa chắc ứng.
 

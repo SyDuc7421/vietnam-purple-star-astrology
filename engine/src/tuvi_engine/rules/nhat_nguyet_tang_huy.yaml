@@ -1,7 +1,7 @@
 id: nhat_nguyet_tang_huy
 name_key: pattern.nhat_nguyet_tang_huy
 definition: >-
-  Cự Môn thủ Mệnh, không miếu vượng, Thái Dương hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143: Thái Âm, Thái Dương hãm gặp Cự Môn.) Theo cách an sao Thái Âm luôn đứng trước Cự Môn hai cung nên không bao giờ hội Cự Môn ở tam phương; vế Thái Âm của sách không xảy ra, rule bỏ. Nguồn thêm: tr.26 Thái Dương gặp Cự Môn nơi hãm địa thì nghèo hèn; người dùng duyệt 2026-11-28 đọc "nơi hãm địa" là Cự Môn không miếu, vượng (vế `not brightness_in` Cự M, V), vì Cự Môn vượng ở Ngọ (thach_trung_an_ngoc) và Cự Nhật miếu ở Thân (cu_nhat) là cách tốt có mục riêng, để chúng ra bần tiện cách thì người xem thấy hai kết luận ngược nhau. Theo cách an sao (Nhật ≡ 4 − Cự), cách nay chỉ còn ở Mệnh Thìn (Cự hãm, Nhật Tý hãm) và Mệnh Tỵ (Cự hãm, Nhật Hợi hãm xung chiếu); tr.34 Cự ở Tỵ mà Thái Dương thủ Mệnh Hợi thì không hay; tr.66 bài ca Thái Dương thất hãm gặp Cự, thêm Hóa Kỵ thì trắc trở, Mệnh cường có Hóa Lộc thì không hại. Hóa Lộc rule xét ở tam phương (diễn giải); "Mệnh cường" chưa mô hình hóa. Modifier tuoi_tan_thin theo tr.34 (Cự Môn ở Thìn là hãm địa, người tuổi Tân lại thành cách kỳ lạ): bản dịch chép "gặp Hóa Kỵ", nhưng tuổi Tân Cự Môn hóa Lộc (Hóa Kỵ là của Văn Xương), và câu phú Hán thường dẫn là "Tân nhân hóa cát"; rule đọc là tuổi Tân, Mệnh Thìn, không đòi Hóa Kỵ (diễn giải; đã đối chiếu Hán văn: quyển 1 Cốt tủy phú chép tuổi Tân hóa cát, quyển 3 chép hóa Kỵ). Cự Môn ở Thìn thì Thái Dương luôn ở Tý hãm nên Mệnh Thìn luôn khớp cách; Cự ở Tuất thì Thái Dương ở Ngọ sáng, cách không khớp, nên câu "Thìn Tuất" của bản Hán chỉ còn Thìn. Lá tuổi Tân Mệnh Thìn luôn có thêm hoa_loc_hoi (Cự Môn hóa Lộc ngay Mệnh): hai lần tăng là cố ý, sách tách ý giải hại (tr.66) với ý đảo thành kỳ cách (tr.34). Thái Dương hãm ở Thân lấy từ bảng đắc tính của engine, sách tr.25 không nêu Thân; nay Mệnh Thân không còn khớp. Quét 57.258 lá: khớp 1,68% (961 lá: Tỵ 487, Thìn 474; trước khi thu hẹp 2,87%, 1.646 lá, gồm Mệnh Ngọ chồng thach_trung_an_ngoc và Mệnh Thân chồng cu_nhat); gap_sat 369, nhat_ham_ky 85, hoa_loc_hoi 405, tuoi_tan_thin 61. Câu tr.148 "Mệnh Mùi có Cự Môn, Thái Dương" không thể xảy ra theo cách an sao, nghi sách chép sai.
+  Cự Môn thủ Mệnh, không miếu vượng, Thái Dương hãm ở tam phương. (Bần tiện cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.143: Thái Âm, Thái Dương hãm gặp Cự Môn.) Theo cách an sao Thái Âm luôn đứng trước Cự Môn hai cung nên không bao giờ hội Cự Môn ở tam phương; vế Thái Âm của sách không xảy ra, rule bỏ. Nguồn thêm: tr.26 Thái Dương gặp Cự Môn nơi hãm địa thì nghèo hèn; người dùng duyệt 2026-11-28 đọc "nơi hãm địa" là Cự Môn không miếu, vượng (vế `not brightness_in` Cự M, V), vì Cự Môn vượng ở Ngọ (thach_trung_an_ngoc) và Cự Nhật miếu ở Thân (cu_nhat) là cách tốt có mục riêng, để chúng ra bần tiện cách thì người xem thấy hai kết luận ngược nhau. Theo cách an sao (Nhật ≡ 4 − Cự), cách nay chỉ còn ở Mệnh Thìn (Cự hãm, Nhật Tý hãm) và Mệnh Tỵ (Cự hãm, Nhật Hợi hãm xung chiếu); tr.34 Cự ở Tỵ mà Thái Dương thủ Mệnh Hợi thì không hay; tr.66 bài ca Thái Dương thất hãm gặp Cự, thêm Hóa Kỵ thì trắc trở, Mệnh cường có Hóa Lộc thì không hại. Hán văn quyển hai cùng câu ấy chép ngược lại: Mệnh cường, có Hóa Lộc cũng vô ích; vì vậy từ 2026-12-19 rule bỏ modifier Hóa Lộc hội. Modifier tuoi_tan_thin theo tr.34 (Cự Môn ở Thìn là hãm địa, người tuổi Tân lại thành cách kỳ lạ): bản dịch chép "gặp Hóa Kỵ", nhưng tuổi Tân Cự Môn hóa Lộc (Hóa Kỵ là của Văn Xương), và câu phú Hán thường dẫn là "Tân nhân hóa cát"; rule đọc là tuổi Tân, Mệnh Thìn, không đòi Hóa Kỵ (diễn giải; đã đối chiếu Hán văn: quyển 1 Cốt tủy phú chép tuổi Tân hóa cát, quyển 3 chép hóa Kỵ). Cự Môn ở Thìn thì Thái Dương luôn ở Tý hãm nên Mệnh Thìn luôn khớp cách; Cự ở Tuất thì Thái Dương ở Ngọ sáng, cách không khớp, nên câu "Thìn Tuất" của bản Hán chỉ còn Thìn. Thái Dương hãm ở Thân lấy từ bảng đắc tính của engine, sách tr.25 không nêu Thân; nay Mệnh Thân không còn khớp. Quét 57.258 lá: khớp 1,68% (961 lá: Tỵ 487, Thìn 474; trước khi thu hẹp 2,87%, 1.646 lá, gồm Mệnh Ngọ chồng thach_trung_an_ngoc và Mệnh Thân chồng cu_nhat); gap_sat 369, nhat_ham_ky 85, tuoi_tan_thin 61. Câu tr.148 "Mệnh Mùi có Cự Môn, Thái Dương" không thể xảy ra theo cách an sao, nghi sách chép sai.
 sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.26}
@@ -17,7 +17,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '巨门辰戌为陷地，辛人化吉禄峥嵘', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '巨门辰宫化忌辛人命遇反为奇', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '未宫巨宿太阳嫌', loc: '十二宫诸星失陷破格诀'}
-- {work: inference, note: 'hoa_loc_hoi theo bản dịch tr.66 (Mệnh cường có Hóa Lộc thì không hại), xét Hóa Lộc ở tam phương; Hán 卷二 cùng câu chép 命强化禄也无益 (cũng vô ích)'}
+- {work: quanshu_zh, quote_zh: '命强化禄也无益', loc: '一 命宫', note: 'bản dịch tr.66 nói ngược (không hại); theo Hán văn, không có modifier Hóa Lộc'}
 - {work: inference, note: 'tuoi_tan_thin không đòi Hóa Kỵ: theo 骨髓赋 (辛人化吉); 卷三 ghi 化忌 nhưng tuổi Tân Cự Môn hóa Lộc, không hóa Kỵ'}
 scope: menh
 when:
@@ -39,17 +39,13 @@ modifiers:
   effect: lower
   note_key: pattern.nhat_nguyet_tang_huy.nhat_ham_ky
 - if:
-    trine_has_any: [hoa_loc]
-  effect: raise
-  note_key: pattern.nhat_nguyet_tang_huy.hoa_loc_hoi
-- if:
     all:
     - branch_in: [thin]
     - year_stem_in: [tan]
   effect: raise
   note_key: pattern.nhat_nguyet_tang_huy.tuoi_tan_thin
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Môn không miếu vượng thủ Mệnh, Thái Dương hãm tam phương (chỉ Mệnh Thìn, Tỵ); khớp 1,70%, không còn chồng trái chiều. hoa_loc_hoi 41%, gap_sat 39%, nhat_ham_ky 8%, tuoi_tan_thin 6%. 13 test có lá thật. tr.34 tuổi Tân đọc không đòi Hóa Kỵ là diễn giải, chưa đối chiếu bản gốc. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Môn không miếu vượng thủ Mệnh, Thái Dương hãm tam phương (chỉ Mệnh Thìn, Tỵ); khớp 1,70%, không còn chồng trái chiều. hoa_loc_hoi 41%, gap_sat 39%, nhat_ham_ky 8%, tuoi_tan_thin 6%. 13 test có lá thật. tr.34 tuổi Tân đọc không đòi Hóa Kỵ là diễn giải, chưa đối chiếu bản gốc. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: false
   real_chart: {dob: '1945-07-16', hour: 7, gender: male}
@@ -160,9 +156,9 @@ tests:
   tuan: [dan, mao]
   triet: [thin, ti]
   year_stem: tan
-  effects: [raise]
-  notes: [hoa_loc_hoi]
-  note: "Hóa Lộc hội ở tam phương (hoa_loc_hoi)"
+  effects: []
+  notes: []
+  note: "Hóa Lộc hội ở tam phương không gỡ được cách"
 - expect: true
   real_chart: {dob: '1941-12-22', hour: 8, gender: male}
   menh: thin
@@ -175,9 +171,9 @@ tests:
   tuan: [than, dau]
   triet: [thin, ti]
   year_stem: tan
-  effects: [raise, raise]
-  notes: [hoa_loc_hoi, tuoi_tan_thin]
-  note: "tuổi Tân, Mệnh Thìn: Cự Môn hóa Lộc ngay Mệnh, hoa_loc_hoi và tuoi_tan_thin"
+  effects: [raise]
+  notes: [tuoi_tan_thin]
+  note: "tuổi Tân, Mệnh Thìn: Cự Môn hóa Lộc ngay Mệnh, chỉ tuoi_tan_thin"
 - expect: true
   real_chart: {dob: '1943-04-26', hour: 0, gender: male}
   menh: thin

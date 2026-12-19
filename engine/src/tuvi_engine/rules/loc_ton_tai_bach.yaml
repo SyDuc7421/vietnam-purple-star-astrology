@@ -9,6 +9,8 @@ definition: >-
   câu sách nói về Mệnh, áp cho Tài Bạch); gap_tuan_triet theo tr.157 (Tuần Triệt gặp Lộc Tồn cơ nghiệp đổ vỡ) và tr.46
   (Lộc Tồn gặp Không Vong), như loc_ton_thu_menh. Lộc Tồn không đóng Thìn Tuất Sửu Mùi. Chồng cách: song_loc (Mệnh)
   khớp khi Hóa Lộc ở tam phương Mệnh; các combo Thái Dương, Thiên Phủ, Liêm Trinh với Lộc Tồn ở Tài Bạch.
+  gap_hoa_linh_ky: Hán văn quyển hai cho Lộc Tồn ở Tài Bạch gặp Hỏa, Linh, Kỵ thì trước không sau mới có (phần Không Kiếp
+  đã ở combo, Kình Đà không bao giờ đồng cung Lộc Tồn).
 sources:
 - {work: quanshu_vi, loc: tr.81}
 - {work: quanshu_vi, loc: tr.47}
@@ -22,6 +24,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '財源卻怕逢空亡', loc: 形性賦}
 - {work: quanshu_zh, quote_zh: '最嫌落于陷空不能为福', loc: '问禄存星所主若何？'}
 - {work: inference, note: 'gap_hoa_loc xét Hóa Lộc đồng cung Tài Bạch (lời chú 化禄更妙 nói chung cho tài trạch, "đồng cung" là diễn giải)'}
+- {work: quanshu_zh, quote_zh: '羊陀火铃空劫耗忌先无后有', loc: '五财帛'}
 scope: tai_bach
 when: {palace_has: loc_ton}
 modifiers:
@@ -31,6 +34,9 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.loc_ton_tai_bach.gap_tuan_triet
+- if: {palace_has_any: [hoa_tinh, linh_tinh, hoa_ky]}
+  effect: lower
+  note_key: pattern.loc_ton_tai_bach.gap_hoa_linh_ky
 status: agent_reviewed
 review:
   by: agent:tuvi-expert
@@ -89,8 +95,8 @@ tests:
     tuat: ['hoa_tinh:M', huu_bat, 'hoa_loc:V']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [lower]
+  notes: [gap_hoa_linh_ky]
   note: Hóa Lộc ở tam phương, không đồng cung
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}
@@ -115,3 +121,32 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   note: Lộc Tồn ở cung tam hợp, không đồng cung
+- expect: true
+  real_chart: {dob: '1944-06-22', hour: 0, gender: male}
+  menh: ngo
+  at: dan
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    dan: ['loc_ton:M', 'hoa_tinh:M']
+    mao: ['hoa_loc:M@liem_trinh']
+    than: ['hoa_ky:V@thai_duong']
+    tuat: ['linh_tinh:H']
+  effects: [lower]
+  notes: [gap_hoa_linh_ky]
+  note: 'Hỏa, Linh hoặc Hóa Kỵ đồng cung Lộc Tồn'
+- expect: true
+  real_chart: {dob: '1944-12-19', hour: 6, gender: male}
+  menh: ngo
+  at: dan
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    dan: ['loc_ton:M']
+    thin: ['linh_tinh:D']
+    ngo: ['hoa_loc:M@liem_trinh']
+    than: ['hoa_tinh:H']
+    hoi: ['hoa_ky:M@thai_duong']
+  effects: []
+  notes: []
+  note: 'biên: Hỏa Tinh chỉ hội về, không đồng cung'

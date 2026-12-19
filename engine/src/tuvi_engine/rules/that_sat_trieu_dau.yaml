@@ -1,7 +1,7 @@
 id: that_sat_trieu_dau
 name_key: pattern.that_sat_trieu_dau
 definition: >-
-  Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ (quý cách, tr.142; bài ca tr.39). Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba, Hóa Kỵ tính cùng sát tinh vì sách nêu Tứ Sát, Kỵ tinh xung phá (tr.38–39). Giảm khi Tuần hoặc Triệt đóng cung Mệnh: sách cho Thất Sát rơi Không Vong thì không còn uy lực (Hán văn quyển hai). Chưa xét: sách dặn cần Khôi Việt, Xương Khúc tọa chiếu mới trọn cách (tr.153), và Thất Sát cần chút Kình Dương, Linh Tinh để có uy (tr.39). Rule này chồng với sat_pha_tham ở Dần/Thân/Tý/Ngọ (Thất Sát thủ Mệnh luôn có Phá Quân, Tham Lang ở tam hợp); cố ý giữ cả hai. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.38, tr.39, tr.142, tr.153.)
+  Thất Sát thủ Mệnh ở Dần, Thân, Tý, Ngọ (quý cách, tr.142; bài ca tr.39). Giảm khi Mệnh có từ hai sát tinh hoặc tam phương có từ ba, Hóa Kỵ tính cùng sát tinh vì sách nêu Tứ Sát, Kỵ tinh xung phá (tr.38–39). Giảm khi Tuần hoặc Triệt đóng cung Mệnh: sách cho Thất Sát rơi Không Vong thì không còn uy lực (Hán văn quyển hai). Tăng khi tam phương có từ ba trong Tả Hữu, Xương Khúc, Khôi Việt: sách dặn cần Khôi Việt, Xương Khúc tọa chiếu mới trọn cách (tr.153), ngưỡng ba là diễn giải. Chưa xét: Thất Sát cần chút Kình Dương, Linh Tinh để có uy (tr.39). Rule này chồng với sat_pha_tham ở Dần/Thân/Tý/Ngọ (Thất Sát thủ Mệnh luôn có Phá Quân, Tham Lang ở tam hợp); cố ý giữ cả hai. (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.38, tr.39, tr.142, tr.153.)
 sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.39}
@@ -16,6 +16,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '落空亡无威力', loc: '一 命宫'}
 - {work: inference, note: 'gap_sat: ngưỡng từ hai sao đồng cung hoặc từ ba ở tam phương là ngưỡng chung của project; Địa Không, Địa Kiếp tính thêm ngoài Tứ Sát và Hóa Kỵ'}
 - {work: inference, note: 'gap_tuan_triet: đọc Không Vong là Tuần hoặc Triệt đóng cung Mệnh'}
+- {work: inference, note: 'gap_cat: ngưỡng ba trong sáu cát tinh ở tam phương'}
 scope: menh
 when:
   all:
@@ -31,8 +32,11 @@ modifiers:
 - if: {void: any}
   effect: lower
   note_key: pattern.that_sat_trieu_dau.gap_tuan_triet
+- if: {count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}}
+  effect: raise
+  note_key: pattern.that_sat_trieu_dau.gap_cat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thất Sát (luôn miếu) thủ Mệnh Dần Thân Tý Ngọ; khớp 2,91%, luôn kèm sat_pha_tham (đã ghi chú); gap_sat 34%. 8 test có lá thật. Chưa xét raise Khôi Việt/Xương Khúc (tr.153, sách không rõ đủ cặp hay một sao). Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: gap_sat tính thêm Hóa Kỵ, thêm gap_tuan_triet (giảm); xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thất Sát (luôn miếu) thủ Mệnh Dần Thân Tý Ngọ; khớp 2,91%, luôn kèm sat_pha_tham (đã ghi chú); gap_sat 34%. 8 test có lá thật. Chưa xét raise Khôi Việt/Xương Khúc (tr.153, sách không rõ đủ cặp hay một sao). Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: gap_sat tính thêm Hóa Kỵ, thêm gap_tuan_triet (giảm); xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-22', hour: 11, gender: male}
@@ -83,12 +87,21 @@ tests:
   real_chart: {dob: '1943-04-19', hour: 2, gender: male}
   menh: dan
   stars:
+    ty: ['linh_tinh:H']
     suu: ['kinh_duong:D', 'dia_kiep:H']
     dan: ['that_sat:M']
+    mao: [thien_khoi]
+    ti: [thien_viet]
+    ngo: [ta_phu, 'van_khuc:H']
+    mui: ['hoa_tinh:H']
+    than: [huu_bat, 'van_xuong:H']
+    dau: ['dia_khong:H']
+    tuat: ['hoa_ky:D@tham_lang']
+    hoi: ['da_la:H']
   tuan: [than, dau]
   triet: [ty, suu]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [gap_cat]
   note: sát tinh ở hai cung giáp, ngoài tam phương, không tính
 - expect: false
   real_chart: {dob: '1940-01-15', hour: 9, gender: male}
@@ -106,31 +119,87 @@ tests:
   real_chart: {dob: '1941-06-09', hour: 0, gender: female}
   menh: ngo
   stars:
-    ngo: ['that_sat:M']
-    tuat: ['kinh_duong:D', 'linh_tinh:H', 'hoa_ky:D@van_xuong']
+    dan: [thien_viet]
+    mao: ['hoa_tinh:D']
+    thin: ['van_khuc:D']
+    ngo: ['that_sat:M', huu_bat, thien_khoi]
+    than: ['da_la:H', ta_phu]
+    tuat: ['kinh_duong:D', 'linh_tinh:H', 'van_xuong:D', 'hoa_ky:D@van_xuong']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
   tuan: [than, dau]
   triet: [thin, ti]
-  effects: [lower]
-  notes: [gap_sat]
+  effects: [lower, raise]
+  notes: [gap_cat, gap_sat]
   note: hai sát tinh cộng Hóa Kỵ ở tam phương là đủ ba
 - expect: true
   real_chart: {dob: '1940-01-06', hour: 6, gender: female}
   menh: ngo
   stars:
+    ty: [huu_bat, thien_khoi]
+    dan: [ta_phu]
+    mao: ['hoa_tinh:D']
+    thin: ['linh_tinh:D', 'van_xuong:D']
+    ti: ['da_la:H', 'dia_kiep:D', 'dia_khong:D']
     ngo: ['that_sat:M']
-    tuat: ['hoa_ky:D@van_khuc']
+    mui: ['kinh_duong:D']
+    than: [thien_viet]
+    tuat: ['van_khuc:D', 'hoa_ky:D@van_khuc']
   tuan: [than, dau]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [gap_cat]
   note: Hóa Kỵ đơn lẻ ở tam phương chưa đủ giảm
 - expect: true
   real_chart: {dob: '1949-08-26', hour: 2, gender: female}
   menh: ngo
   stars:
-    ngo: ['that_sat:M']
+    ty: [thien_khoi]
+    suu: ['dia_kiep:H']
+    thin: [huu_bat]
+    ti: ['da_la:H', 'hoa_tinh:D']
+    ngo: ['that_sat:M', 'van_khuc:H', 'hoa_ky:H@van_khuc']
+    mui: ['kinh_duong:D']
+    than: ['linh_tinh:H', 'van_xuong:H', thien_viet]
+    dau: ['dia_khong:H']
+    tuat: [ta_phu]
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: [lower]
-  notes: [gap_tuan_triet]
+  effects: [lower, raise]
+  notes: [gap_cat, gap_tuan_triet]
   note: Tuần đóng cung Mệnh (gap_tuan_triet)
+- expect: true
+  real_chart: {dob: '1944-04-11', hour: 4, gender: female}
+  menh: ty
+  than: than
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: ['that_sat:M']
+    suu: ['da_la:D', thien_khoi]
+    dan: ['linh_tinh:D']
+    mao: ['kinh_duong:H', 'dia_kiep:H']
+    ngo: [ta_phu, 'van_xuong:H']
+    mui: ['dia_khong:H', thien_viet, 'hoa_ky:D@thai_duong']
+    than: [huu_bat, 'van_khuc:H']
+    tuat: ['hoa_tinh:M']
+  effects: [raise]
+  notes: [gap_cat]
+  note: 'từ ba cát tinh ở tam phương'
+- expect: true
+  real_chart: {dob: '1944-11-04', hour: 10, gender: female}
+  menh: ty
+  than: than
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: ['that_sat:M', ta_phu, 'van_xuong:H']
+    suu: ['da_la:D', 'dia_khong:H', thien_khoi]
+    dan: [huu_bat, 'van_khuc:H']
+    mao: ['kinh_duong:H']
+    thin: ['hoa_tinh:D']
+    mui: [thien_viet, 'hoa_ky:D@thai_duong']
+    than: ['linh_tinh:H']
+    dau: ['dia_kiep:H']
+  effects: []
+  notes: []
+  note: 'biên: mới hai cát tinh ở tam phương'

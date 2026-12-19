@@ -286,3 +286,27 @@ Chọn từ `docs/research/2026-12-18-cach-cuc-con-thieu.md`, một lượt vi�
 ### Review cuối nhánh (2026-12-19)
 - nhat_nguyet_chieu_bich: `nhat_nguyet_quyen_loc` chỉ còn tăng khi sao mang Hóa không hãm (trước đó 127/396 lá báo tăng dù sao hãm, trái với am_duong_phan_boi); còn 27% số lá khớp. nhat_nguyet_tinh_minh không có lá nào dính. Áp câu Hán mục Mệnh cung sang Điền Trạch là diễn giải; quyết cùng mục 12.
 - phu_bat_cung_chu: thay một test âm ghi sai lá. Sổ `review` của 10 rule đổi hành vi ghi thêm lần sửa này.
+
+### Quyết định 2026-12-19 (người dùng giao tự quyết: "theo đề xuất")
+**18 mục ở các đợt 17–25:**
+- Giữ nguyên, không đổi điều kiện: 1, 2, 3, 5, 6, 7, 8, 11, 14 (vế gặp sát), 15, 17, 18. Mục 5 giữ vì câu Hán nói "Tứ Sát … lâm hãm địa" còn mơ hồ, theo nó thì 7% lên 16% số lá mang một cách xấu. Mục 6 giữ vì hai điều kiện đã có ở ghi chú; bắt buộc thì còn 0,71%.
+- 4: phu_tuong_trieu_vien nhận mọi cung, Mệnh Dần Thân thành ghi chú tăng `dan_than`; 1,46% → 8,38%. Câu phú cùng tên vẫn giữ Dần Thân vì chú Hán viết cho hai cung đó.
+- 9: Nhật Nguyệt miếu vượng hóa Kỵ không xấu. Bỏ ghi chú ở nhat_nguyet_tinh_minh, nhat_le_trung_thien; nhat_nguyet_chieu_bich chỉ giảm khi sao hóa Kỵ không miếu vượng (20% → 11%); hoa_ky_thu_menh thêm `nhat_nguyet_sang` (bớt xấu, 8%).
+- 10: cu_nhat bỏ `nhat_ham`. 12: nhat_nguyet_tang_huy bỏ `hoa_loc_hoi`. 13: sat_pha_tham `gap_tuan_triet` chỉ áp Thất Sát. 14: thai_am_phu_the thêm `nu_mieu_vuong`. 16: nguyet_lang_thien_mon `tuoi_hop_cach` còn Bính, Đinh, Nhâm.
+
+**Ghi chú mới có nguồn Hán** (tỉ lệ trên số lá khớp cách, 23.916 lá quét):
+
+| Cách | Ghi chú | Chiều | Tỉ lệ |
+|---|---|---|---|
+| ta_huu_giap_menh | `gap_sat_ky`: Hỏa, Linh, Kỵ ở Mệnh hoặc xung chiếu | giảm | 50% |
+| loc_ton_tai_bach | `gap_hoa_linh_ky` đồng cung | giảm | 23% |
+| menh_vo_chinh_dieu | `gap_cat`: Tài Bạch và Quan Lộc đều có cát tinh | tăng | 17% |
+| that_sat_trieu_dau | `gap_cat`: từ ba trong sáu cát tinh | tăng | 34% |
+| tu_phu_dong_cung | `tuoi_giap` | tăng | 9% |
+| kinh_duong_quan_loc | `gap_cat` đồng cung | tăng | 25% |
+| khong_kiep_giap_menh | `gap_ky` ở Mệnh | giảm | 13% |
+| khong_kiep_giap_menh | `gap_cat`: từ ba trong sáu cát tinh | bớt xấu | 39% |
+| loc_ma_giao_tri | `gap_hoa_tinh` đồng cung Mã | giảm | 8% |
+| cu_co_mao_dau | `thien_co_hoa_ky` (tuổi Mậu) | giảm | 10% |
+
+Ngưỡng số sao và việc áp câu nói về một sao sang thế giáp là diễn giải, ghi `inference` hoặc `note` trong `sources`.

@@ -120,14 +120,14 @@ def test_primitive_gender():
 
 
 def test_phu_the_modifier_by_gender():
-    # Test YAML chỉ so hướng raise/lower; ở đây kiểm đúng ghi chú theo giới (cùng cấu hình sao, đổi giới)
+    # Cùng cấu hình sao, đổi giới thì đổi ghi chú
     rules = {r["id"]: r for r in RULES}
     stars = {"ngo": ["thai_duong:M", "thien_khoi"], "tuat": ["huu_bat", "van_khuc:D"], "dan": ["thien_viet"]}
     for gender, tail in (("female", "nu_mieu_vuong_gap_cat"), ("male", "nam_mieu_vuong_gap_cat")):
         m = match_rule(rules["thai_duong_phu_the"], synth("than", stars, gender=gender))[0]
         assert [e["note_key"].split(".")[-1] for e in m["effects"]] == [tail]
     moon = {"tuat": ["thai_am:M"]}
-    for gender, tails in (("male", ["nam_mieu_vuong"]), ("female", [])):
+    for gender, tails in (("male", ["nam_mieu_vuong"]), ("female", ["nu_mieu_vuong"])):
         m = match_rule(rules["thai_am_phu_the"], synth("ty", moon, gender=gender))[0]
         assert [e["note_key"].split(".")[-1] for e in m["effects"]] == tails
 

@@ -9,7 +9,8 @@ definition: >-
   sách nêu), không lấy bậc đắc ở Thìn Tuất Sửu Mùi của bảng engine (sách không nói; lấy cả thì 85% lá có điều kiện này);
   "hội cát tinh" lấy ngưỡng ≥ 3 trong sáu sao ở tam phương (≥ 1 thì 80% lá có, không phân biệt); Thanh Long, Long Đức
   đọc là đồng cung; Tuần/Triệt bớt xấu là theo thông lệ. Chưa xét: Hóa Kỵ ở cung Thân (scope Mệnh), Thái Tuế ở hạn.
-  Quét 57.258 lá: khớp 8,65%; 92% lá có ít nhất một điều kiện bớt xấu, 25% có điều kiện xấu thêm.
+  nhat_nguyet_sang: chính Thái Dương (Dần đến Ngọ) hoặc Thái Âm (Dậu đến Tý) hóa Kỵ khi đang sáng thì Hán văn quyển hai luận
+  là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%; 92% lá có ít nhất một điều kiện bớt xấu, 25% có điều kiện xấu thêm.
 sources:
 - {work: quanshu_vi, loc: tr.49}
 - {work: quanshu_vi, loc: tr.49–50}
@@ -17,7 +18,7 @@ sources:
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_zh, quote_zh: '守身命一生不顺', loc: '问化忌星所主若何？'}
 - {work: quanshu_zh, quote_zh: '忌星入庙反为佳', loc: '一 命宫'}
-- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'dac_dia hiện xét theo cung của Hóa Kỵ, chưa xét theo sao gốc như câu này'}
+- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'modifier nhat_nguyet_sang'}
 - {work: quanshu_zh, quote_zh: '若得吉星来助救，纵然富贵不丰隆', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '与忌同宫又兼四杀共处，即发财亦不佳，功名亦不成就', loc: '问化忌星所主若何？'}
 - {work: quanshu_zh, quote_zh: '羊陀夹忌为败局', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
@@ -58,8 +59,11 @@ modifiers:
 - if: {palace_has: cu_mon}
   effect: lower
   note_key: pattern.hoa_ky_thu_menh.gap_cu_mon
+- if: {any: [{all: [{transforms: {transformation: hoa_ky, star: thai_duong}}, {branch_in: [dan, mao, thin, ti, ngo]}]}, {all: [{transforms: {transformation: hoa_ky, star: thai_am}}, {branch_in: [dau, tuat, hoi, ty]}]}]}
+  effect: raise
+  note_key: pattern.hoa_ky_thu_menh.nhat_nguyet_sang
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,64%; 8 modifier có nguồn tr.49, 50, 157, dac_dia 53% (miếu vượng theo sách). 16 test lá thật (1 âm, nhiều biên). Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,64%; 8 modifier có nguồn tr.49, 50, 157, dac_dia 53% (miếu vượng theo sách). 16 test lá thật (1 âm, nhiều biên). Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1944-06-05', hour: 7, gender: male}
@@ -147,8 +151,8 @@ tests:
     tuat: ['cu_mon:H']
   tuan: [dan, mao]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [nhat_nguyet_sang]
   note: biên — Hóa Quyền ở Huynh Đệ (cung giáp), ngoài tam phương không tính
 - expect: true
   real_chart: {dob: '1974-05-20', hour: 3, gender: male}
@@ -159,8 +163,8 @@ tests:
     mao: ['kinh_duong:H']
   tuan: [ty, suu]
   triet: [than, dau]
-  effects: [lower, lower, raise]
-  notes: [dac_dia, gap_cu_mon, kinh_da_giap]
+  effects: [lower, lower, raise, raise]
+  notes: [dac_dia, gap_cu_mon, kinh_da_giap, nhat_nguyet_sang]
   note: Dương Đà hiệp Kỵ (Lộc Tồn đồng cung Mệnh), Cự Môn đồng cung, Kỵ vượng
 - expect: true
   real_chart: {dob: '1964-11-23', hour: 7, gender: female}
@@ -172,8 +176,8 @@ tests:
     ti: ['linh_tinh:D']
   tuan: [dan, mao]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [nhat_nguyet_sang]
   note: biên — Kình Dương một bên, bên kia không có Đà La, chưa giáp
 - expect: true
   real_chart: {dob: '1954-08-23', hour: 10, gender: male}
@@ -245,8 +249,8 @@ tests:
     hoi: ['cu_mon:V']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [nhat_nguyet_sang]
   note: biên — Cự Môn ở Thiên Di xung chiếu, không đồng cung
 - expect: false
   real_chart: {dob: '1954-04-12', hour: 10, gender: male}
@@ -256,3 +260,42 @@ tests:
   tuan: [thin, ti]
   triet: [than, dau]
   note: Hóa Kỵ ở Thiên Di, không thủ Mệnh
+- expect: true
+  real_chart: {dob: '1944-03-15', hour: 10, gender: female}
+  menh: ti
+  than: suu
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: [thanh_long, 'van_xuong:H']
+    suu: ['da_la:D']
+    dan: ['van_khuc:H']
+    mao: [long_duc, 'kinh_duong:H']
+    thin: ['hoa_tinh:D']
+    ti: ['thai_duong:M', ta_phu, 'hoa_ky:H@thai_duong']
+    ngo: ['hoa_quyen:B@pha_quan']
+    than: ['tu_vi:M', 'thien_phu:B', 'linh_tinh:H']
+    dau: ['thai_am:M', huu_bat]
+    hoi: ['cu_mon:V']
+  effects: [raise]
+  notes: [nhat_nguyet_sang]
+  note: 'chính Thái Dương hoặc Thái Âm sáng hóa Kỵ ở Mệnh'
+- expect: true
+  real_chart: {dob: '1944-05-17', hour: 7, gender: female}
+  menh: tuat
+  than: ty
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: [thanh_long]
+    suu: ['tu_vi:V', 'da_la:D', 'hoa_quyen:D@pha_quan']
+    mao: ['thien_phu:V', long_duc, 'kinh_duong:H', 'van_xuong:H']
+    thin: ['thai_am:H']
+    ti: ['linh_tinh:D']
+    ngo: ['cu_mon:V']
+    mui: ['hoa_tinh:H', ta_phu, huu_bat]
+    tuat: ['thai_duong:H', 'hoa_ky:D@thai_duong']
+    hoi: ['van_khuc:D']
+  effects: []
+  notes: []
+  note: 'biên: Thái Dương hãm hóa Kỵ không tính là bớt xấu'

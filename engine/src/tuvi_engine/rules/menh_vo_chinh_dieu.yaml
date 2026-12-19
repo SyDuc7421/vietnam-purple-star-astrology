@@ -21,6 +21,8 @@ definition: >-
   mệnh (tr.118, tr.151, DSL không có giới tính). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
   trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm nhat_nguyet_tinh_minh 19%,
   than_menh_dong_cung 17%. Quét 57.258 lá: khớp 16,33%.
+  gap_cat: Hán văn quyển ba cho Mệnh trống mà Tài Bạch, Quan Lộc có cát tinh chiếu thì giàu sang đều tốt; rule đòi mỗi
+  cung có ít nhất một trong sáu cát tinh (diễn giải).
 sources:
 - {work: quanshu_vi, loc: tr.16}
 - {work: quanshu_vi, loc: tr.151}
@@ -37,6 +39,7 @@ sources:
 - {work: convention, note: 'sat_dac_dia, nhat_nguyet_chieu, dac_tam_khong, tam_khong_thu_menh dựa lời bàn của người dịch ở tr.151 (người dịch nói Toàn Thư không có lời giải riêng cho Mệnh trống; Tam Không ghi là theo các sách Tử Vi Việt), không có câu Hán tương ứng trong 卷一–三'}
 - {work: convention, note: 'Sao "Không" đọc là Địa Không cùng Tuần, Triệt theo thông lệ Việt; Hán văn câu 命里逢空 không nói rõ sao nào'}
 - {work: inference, note: 'nhat_nguyet_chieu đọc chung cho cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng; "gặp" Không Kiếp đọc là hội tam phương, kể cả tọa thủ'}
+- {work: quanshu_zh, quote_zh: '财官二宫有吉星拱照，富贵全美', loc: '谈星要论'}
 scope: menh
 when: {no_main_star: true}
 modifiers:
@@ -95,8 +98,11 @@ modifiers:
     - palace_has: dia_khong
   effect: lower
   note_key: pattern.menh_vo_chinh_dieu.tam_khong_thu_menh
+- if: {all: [{in_palace: {palace: tai_bach, when: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet]}}}, {in_palace: {palace: quan_loc, when: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet]}}}]}
+  effect: raise
+  note_key: pattern.menh_vo_chinh_dieu.gap_cat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 16,38%; Tam Không theo quyết định 2026-11-28 (nói cả hai mặt); 6 modifier tối đa 45%. 16 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 16,38%; Tam Không theo quyết định 2026-11-28 (nói cả hai mặt); 6 modifier tối đa 45%. 16 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
 tests:
 - expect: true
   real_chart: {dob: '1941-02-11', hour: 11, gender: male}
@@ -119,11 +125,20 @@ tests:
   real_chart: {dob: '1957-02-08', hour: 7, gender: male}
   menh: mui
   stars:
+    ty: ['thai_am:V']
+    dan: ['thai_duong:V']
+    mao: ['van_xuong:H']
+    thin: ['dia_khong:H', ta_phu]
+    ti: ['da_la:H']
+    ngo: ['dia_kiep:H']
     mui: ['kinh_duong:D']
+    dau: [thien_viet]
+    tuat: [huu_bat]
+    hoi: ['van_khuc:D', thien_khoi]
   tuan: [thin, ti]
   triet: [dan, mao]
-  effects: [raise]
-  notes: [sat_dac_dia]
+  effects: [raise, raise]
+  notes: [gap_cat, sat_dac_dia]
   note: Kình Dương đắc địa tọa thủ Mệnh Mùi trống
 - expect: true
   real_chart: {dob: '1950-02-20', hour: 5, gender: male}
@@ -169,23 +184,35 @@ tests:
   real_chart: {dob: '1940-03-06', hour: 0, gender: male}
   menh: dan
   stars:
-    ngo: ['thai_duong:M']
+    dan: [thien_viet]
+    thin: [ta_phu, 'van_khuc:D']
+    ngo: ['thai_duong:M', thien_khoi]
+    mui: ['da_la:D']
     than: ['thai_am:V']
+    dau: ['kinh_duong:H']
+    tuat: [huu_bat, 'van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
   tuan: [than, dau]
   triet: [ngo, mui]
-  effects: [raise]
-  notes: [nhat_nguyet_chieu]
+  effects: [raise, raise]
+  notes: [gap_cat, nhat_nguyet_chieu]
   note: Thái Dương miếu ở Quan Lộc, Thái Âm vượng ở Thiên Di cùng chiếu Mệnh trống
 - expect: true
   real_chart: {dob: '1940-03-04', hour: 0, gender: male}
   menh: dan
   stars:
-    ngo: ['thai_am:H']
+    dan: [thien_viet]
+    thin: [ta_phu, 'van_khuc:D']
+    ngo: ['thai_am:H', thien_khoi]
+    mui: ['da_la:D']
     than: ['thai_duong:H']
+    dau: ['kinh_duong:H']
+    tuat: [huu_bat, 'van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
   tuan: [than, dau]
   triet: [ngo, mui]
-  effects: []
-  notes: []
+  effects: [raise]
+  notes: [gap_cat]
   note: Nhật Nguyệt cùng chiếu nhưng đều hãm, không tăng
 - expect: true
   real_chart: {dob: '1940-11-11', hour: 9, gender: male}
@@ -260,3 +287,38 @@ tests:
   effects: [lower, lower]
   notes: [gap_khong_kiep, gap_tuan_triet]
   note: Tuần và Triệt cùng ở Mệnh, chỉ Địa Không chiếu về; hai Không thủ, một Không chiếu, không phải đắc Tam Không
+- expect: true
+  real_chart: {dob: '1944-07-10', hour: 1, gender: female}
+  menh: ti
+  than: mui
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    ty: ['dia_kiep:H']
+    suu: ['da_la:D', thien_khoi]
+    mao: ['kinh_duong:H']
+    thin: ['thai_duong:V']
+    ti: ['van_khuc:D']
+    ngo: [huu_bat]
+    mui: [thien_viet]
+    than: [ta_phu]
+    dau: ['van_xuong:H']
+    tuat: ['thai_am:M', 'dia_khong:H']
+  effects: [raise]
+  notes: [gap_cat]
+  note: 'Tài Bạch và Quan Lộc đều có cát tinh'
+- expect: true
+  real_chart: {dob: '1944-02-08', hour: 0, gender: male}
+  menh: dan
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  stars:
+    suu: ['da_la:D', thien_khoi]
+    mao: ['kinh_duong:H']
+    thin: ['thai_am:H', ta_phu, 'van_khuc:D']
+    mui: [thien_viet]
+    tuat: ['thai_duong:H', huu_bat, 'van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  effects: []
+  notes: []
+  note: 'biên: chỉ Tài Bạch có cát tinh'
