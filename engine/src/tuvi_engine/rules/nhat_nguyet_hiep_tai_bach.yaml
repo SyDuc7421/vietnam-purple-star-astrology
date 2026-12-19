@@ -6,7 +6,7 @@ definition: >-
   Tài Bạch nói thêm cát diệu thì không sang cũng giàu, ví dụ Tài Bạch ở Mùi có Thiên Phủ, Nhật Ngọ, Nguyệt Thân. Không
   đòi Vũ Khúc ở Tài Bạch, vì chính ví dụ của sách là Thiên Phủ. Theo cách an sao chỉ có ở Tài Bạch Sửu (Mệnh Tỵ) và Mùi
   (Mệnh Hợi), sao trong cung là Vũ Khúc với Tham Lang hoặc Thiên Phủ; hai sao giáp luôn cùng sáng hoặc cùng hãm.
-  giap_sang: thế trong ví dụ của sách (Vũ Tham Sửu, Thiên Phủ Mùi). giap_ham: sách không nói riêng cho thế giáp, áp ý
+  giap_sang: thế Thiên Phủ ở Mùi trong ví dụ của sách. giap_ham: quyển 3 kể cả thế Sửu (Nhật Tý, Nguyệt Dần, đều hãm) là giáp, nhưng không so sáng với hãm; vẫn giảm theo thông lệ, áp ý
   Nhật Nguyệt ngại phản bối, như nhat_nguyet_hiep_tai. gap_cat: cát tinh đồng cung Tài Bạch, cùng danh sách với
   nhat_nguyet_hiep_menh. gap_sat: quyển 3 ghi thế
   giáp Mệnh, giáp Tài gặp Kình Đà xung thủ thì hợp đời tu hành, tức phần giàu giảm; đọc theo ngưỡng chung như
@@ -21,9 +21,10 @@ sources:
 - {work: quanshu_zh, quote_zh: '日月最嫌反背', loc: '太微賦'}
 - {work: quanshu_zh, quote_zh: '加羊陀冲守，宜僧', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_vi, loc: tr.142}
-- {work: convention, note: 'giap_ham: hai sao giáp đều hãm thì giảm, theo thông lệ như nhat_nguyet_hiep_tai; sách không nói riêng'}
+- {work: convention, note: 'giap_ham: hai sao giáp đều hãm thì giảm, theo thông lệ như nhat_nguyet_hiep_tai; sách kể thế này là giáp nhưng không chê'}
 - {work: inference, note: 'giap_sang: ví dụ của quyển 3 là thế giáp sáng nên cho tăng; gap_cat: "gia cát diệu" đọc là có ít nhất một trong Tả Hữu, Xương Khúc, Khôi Việt, Khoa, Quyền, Hóa Lộc đồng cung Tài Bạch'}
 - {work: inference, note: 'gap_sat: sách chỉ nêu Kình Đà xung thủ; rule đọc là Tài Bạch có ≥ 2 hoặc tam phương Tài Bạch có ≥ 3 sát tinh'}
+- {work: quanshu_zh, quote_zh: '财官在丑日在子月在寅是夹也', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'thế giáp hãm ở Sửu vẫn là giáp'}
 scope: tai_bach
 when:
   flank: [thai_duong, thai_am]
@@ -50,7 +51,7 @@ modifiers:
   effect: lower
   note_key: pattern.nhat_nguyet_hiep_tai_bach.gap_sat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. Thêm gap_sat (quyển 3: gia Kình Đà xung thủ). Khớp 2,75%; giap_sang 50%, giap_ham 50%, gap_cat 43%, gap_sat 40%."}
+review: {by: "agent:tuvi-expert", at: "2026-12-19", notes: "Pass sau sửa. Thêm gap_sat (quyển 3: gia Kình Đà xung thủ). Khớp 2,75%; giap_sang 50%, giap_ham 50%, gap_cat 43%, gap_sat 40%. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1945-07-07', hour: 7, gender: female}

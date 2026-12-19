@@ -317,3 +317,26 @@ Ngưỡng số sao và việc áp câu nói về một sao sang thế giáp là 
 - quyet_menh_ngo chưa tính Thiên Lương, Thiên Phủ ở Ngọ dù câu Hán có nhắc.
 
 **Đắc tính (E7–E14):** đổi Thất Sát theo Hán văn, các ô khác giữ; xem decision 006, 008 và `docs/open-questions.md`.
+
+### Đợt 26 — verify độc lập lại 88 rule (2026-12-19)
+Sáu agent chỉ đọc, chia theo nhóm; lỗi cao và vừa được kiểm lại bằng script riêng. Kết quả: 68 đạt, 20 cần sửa; 3 lỗi cao, khoảng 20 lỗi vừa, đã sửa hết. Các điểm treo do người dùng giao tự quyết ("tự quyết đi").
+
+**Lỗi cao (báo ngược câu Hán):**
+- hoa_ky_thu_menh: Nhật, Nguyệt hãm hóa Kỵ (主大凶) bị báo bớt xấu ở 139/150 lá. Thêm ghi chú giảm `sao_goc_ham` (12%), gồm cả Tham Lang hãm và Liêm Trinh ở Hợi; các lá này không còn `dac_dia`.
+- kinh_duong_quan_loc: `gap_cat` chỉ khi Kình Dương nhập miếu, 25% xuống 11%.
+- nhat_xuat_phu_tang: bỏ `gap_ky`, Thái Dương ở Mão luôn vượng (áp tiếp quyết định 9).
+
+**Điều kiện đổi:**
+- cu_nhat `gap_ky`: trừ Thái Dương ở Dần hóa Kỵ (25% xuống 20%).
+- cu_co_mao_dau: thêm `gap_kinh_duong` (Mệnh Mão, 5%).
+- kinh_da_giap_menh: thêm `gap_cat` (bớt xấu, 43%).
+- ta_huu_giap_menh: `gap_sat_ky` thành `gap_hoa_tinh_ky`, bỏ Linh Tinh (50% xuống 28%).
+- dao_hoa_pham_chu: `gap_ta_huu` thành `gap_phu_bat_xuong_khuc`, đòi đủ cặp Tả Hữu hoặc Xương Khúc (51%; tính lẻ từng sao thì 85%).
+- loc_ton_thu_menh: `gap_co_khong_kiep` không đòi Hóa Kỵ (忌 là "kỵ gặp"), 15%.
+- loc_ma_giao_tri: `gap_hoa_tinh` chỉ khi Hỏa Tinh bình hoặc hãm, 4%.
+- thach_trung_an_ngoc: thêm `tuoi_binh_mau` (giảm, 22%).
+- Tách nhãn `gap_sat`: ta_huu_no_boc `gap_sat_hao_ky`, thien_phu_tat_ach `gap_sat_dong_cung`, tai_am_thien_di `gap_sat_ky`.
+
+**Giữ nguyên:** thai_duong_phu_the vẫn giảm khi Thái Dương sáng hóa Kỵ (câu 为福论 chỉ nói Mệnh); tai_loc_hiep_ma chỉ nhận Hóa Lộc; nhat_nguyet_hiep_tai_bach vẫn giảm khi giáp hãm.
+
+**Còn lại:** khoảng 60 lỗi nhỏ agent báo (báo cáo gốc ở `docs/research/verify-2026-12-19/`), chưa kiểm lại, phần lớn là lời nguồn, số trang, tỉ lệ cũ. Mâu thuẫn chéo chưa kết luận: nhat_nguyet_tang_huy với song_loc và loc_ton_thu_menh, hoa_linh_giap_menh với loc_ma_giao_tri, nhat_sinh_co_ban với song_loc và loc_ma_giao_tri.

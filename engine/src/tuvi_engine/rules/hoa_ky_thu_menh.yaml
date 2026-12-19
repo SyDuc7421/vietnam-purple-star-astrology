@@ -10,7 +10,7 @@ definition: >-
   "hội cát tinh" lấy ngưỡng ≥ 3 trong sáu sao ở tam phương (≥ 1 thì 80% lá có, không phân biệt); Thanh Long, Long Đức
   đọc là đồng cung; Tuần/Triệt bớt xấu là theo thông lệ. Chưa xét: Hóa Kỵ ở cung Thân (scope Mệnh), Thái Tuế ở hạn.
   nhat_nguyet_sang: chính Thái Dương (Dần đến Ngọ) hoặc Thái Âm (Dậu đến Tý) hóa Kỵ khi đang sáng thì Hán văn quyển hai luận
-  là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%; 92% lá có ít nhất một điều kiện bớt xấu, 25% có điều kiện xấu thêm.
+  là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%. Quét 23.916 lá sau khi có sao_goc_ham: 90% lá có điều kiện bớt xấu, 35% có điều kiện xấu thêm, 30% có cả hai.
   sao_goc_ham: Thái Dương, Thái Âm, Tham Lang hãm hoặc Liêm Trinh ở Hợi hóa Kỵ thì Hán văn quyển hai luận là xấu, nên giảm và không
   tính dac_dia dù Hóa Kỵ đóng ở cung miếu, vượng. Câu nạp âm thủy mệnh không kỵ (火入泉乡) chưa mô hình hóa.
 sources:

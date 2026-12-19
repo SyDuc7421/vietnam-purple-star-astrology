@@ -5,8 +5,8 @@ definition: >-
   trí; rule theo tr.158, Kình Đà Kỵ là modifier giảm. Ở Hợi luôn đồng cung Liêm Trinh, hãm. gap_cat: nhiều cát tinh
   thì phong nhã (tr.33), đọc là từ ba trong Tả Hữu, Khôi Việt; không tính Xương Khúc vì Tham Lang tụ Xương Khúc thì
   nhiều hư ít thực (tr.32, tr.156). gap_tuan_triet: Tham Lang gặp Không Vong lại đoan chính (tr.32; tr.164 câu 35 nói
-  Tý, Ngọ; tr.130 nhắc thuyết Liêm Tham Tỵ Hợi gặp Tuần Triệt với giọng dè dặt); ngược chiều
-  sat_pha_tham.gap_tuan_triet (tr.57), giữ cả hai, KB giải thích. Kình Dương chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm
+  Tý, Ngọ; tr.130 nhắc thuyết Liêm Tham Tỵ Hợi gặp Tuần Triệt với giọng dè dặt);
+  sat_pha_tham.gap_tuan_triet chỉ xét Thất Sát nên không khớp kèm. Kình Dương chỉ ở Tý, Đà La chỉ ở Hợi. Luôn kèm
   sat_pha_tham. Khớp 1.6% lá quét.
 sources:
 - {work: quanshu_vi, loc: tr.158}
@@ -39,7 +39,7 @@ status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26).'
 tests:
 - expect: true
   real_chart: {dob: '1944-03-04', hour: 3, gender: female}

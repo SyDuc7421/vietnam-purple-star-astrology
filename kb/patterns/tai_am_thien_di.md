@@ -1,6 +1,6 @@
 ---
 key: pattern.tai_am_thien_di
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -19,4 +19,4 @@ sources:
 
 **Đọc cùng các cách khác:** Nếu cùng lá có Lộc Mã ở Thiên Di, hai cách cùng chỉ một hướng là lợi từ bên ngoài. Cung Tài Bạch cho biết tiền làm ra có giữ được không.
 
-**Cần lưu ý:** Nên xây thương hiệu cá nhân và hợp đồng chuẩn ngay từ đầu. Lớn dần theo vốn thật thay vì theo đơn hàng hứa hẹn. Nếu sao ở Thiên Di là Vũ Khúc, sách dặn đừng vội khi việc đang gấp (tr.77); nên để qua một ngày rồi mới chốt khoản lớn.
+**Cần lưu ý:** Nên xây thương hiệu cá nhân và hợp đồng chuẩn ngay từ đầu. Lớn dần theo vốn thật thay vì theo đơn hàng hứa hẹn. Nếu sao ở Thiên Di là Vũ Khúc thì hợp chủ động đi ra ngoài hơn là ngồi chờ (bản Hán văn quyển hai; bản dịch tr.77 lại dặn giữ tĩnh lúc gấp). Đi nhanh nhưng khoản lớn thì nên xem lại giấy tờ trước khi chốt.

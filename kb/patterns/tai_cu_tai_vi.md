@@ -1,6 +1,6 @@
 ---
 key: pattern.tai_cu_tai_vi
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,6 +17,6 @@ sources:
 
 **Khi nào mạnh, yếu:** Mạnh khi Tài Bạch có Lộc Tồn hoặc Hóa Lộc. Giảm khi Tài Bạch bị Tuần, Triệt, có Phá Quân cùng cung hoặc nhiều sát tinh. Nếu Vũ Khúc hóa Kỵ ở đây thì tiền vẫn có nhưng hay vướng giấy tờ, nợ nần; người Việt còn đọc Hóa Kỵ ở Tài Bạch như người giữ cửa (tr.49).
 
-**Đọc cùng các cách khác:** Khi cùng lá có Tử Phủ Vũ Tướng, phần sao ở Tài Bạch đã tính trong đó. Khi có Lộc Tồn ở Tài Bạch thì ghi chú gặp Lộc là cùng dữ kiện.
+**Đọc cùng các cách khác:** Khi cùng lá có Tử Phủ Vũ Tướng, phần sao ở Tài Bạch đã tính trong đó. Khi có Lộc Tồn ở Tài Bạch thì ghi chú gặp Lộc là cùng dữ kiện. Khi có Nhật Sinh Cô Bần (Phá Quân hãm ở Mệnh), sức kiếm tiền vẫn có, nhưng tính hay đổi hướng làm khó giữ: nên theo một hướng đủ lâu và để riêng phần dành dụm.
 
 **Cần lưu ý:** Nên tách tiền kinh doanh và tiền nhà, đặt sẵn nguyên tắc cho vay với người quen, và xem lại danh mục tài sản mỗi năm.
