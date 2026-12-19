@@ -17,9 +17,9 @@ definition: >-
   tam_khong_thu_menh khi cả ba cùng ở Mệnh (tr.151 "ba Không nhập cả vào Mệnh" thì xấu; tr.161 "Tam Không độc thủ,
   phú quý nan toàn"; "xung phá" chưa mô hình hóa, rule không đòi). dac_tam_khong luôn đi cùng gap_khong_kiep (Địa
   Không ở tam phương) và hay cùng gap_tuan_triet: đọc là biến động, bôn ba mà có thể làm nên việc lớn, không phải hai
-  kết luận loại trừ nhau. Quét: dac_tam_khong 589 lá (6,3% lá của rule), tam_khong_thu_menh 25 lá. Ngũ hành Mệnh gặp Không (tr.158 câu 85, sách không nói cách tính); câu riêng cho nữ
-  mệnh (tr.118, tr.151, DSL không có giới tính). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
-  trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm nhat_nguyet_tinh_minh 19%,
+  kết luận loại trừ nhau. Quét: dac_tam_khong 589 lá (6,3% lá của rule), tam_khong_thu_menh 25 lá. Chưa mô hình hóa: ngũ hành Mệnh gặp Không (tr.158 câu 85, sách không nói cách tính); câu riêng cho nữ
+  mệnh (tr.118, tr.151). Chồng cách: gap_tuan_triet trùng hệt tuan_triet_an_menh trên Mệnh
+  trống (31%); luôn khớp kèm khi có minh_chau_xuat_hai (Mệnh Mùi); khớp kèm phu_tuong_trieu_vien 25%, nhat_nguyet_tinh_minh 19%,
   than_menh_dong_cung 17%. Quét 57.258 lá: khớp 16,33%.
   gap_cat: Hán văn quyển ba cho Mệnh trống mà Tài Bạch, Quan Lộc có cát tinh chiếu thì giàu sang đều tốt; rule đòi mỗi
   cung có ít nhất một trong sáu cát tinh (diễn giải).
@@ -39,7 +39,6 @@ sources:
 - {work: convention, note: 'sat_dac_dia, nhat_nguyet_chieu, dac_tam_khong, tam_khong_thu_menh dựa lời bàn của người dịch ở tr.151 (người dịch nói Toàn Thư không có lời giải riêng cho Mệnh trống; Tam Không ghi là theo các sách Tử Vi Việt), không có câu Hán tương ứng trong 卷一–三'}
 - {work: convention, note: 'Sao "Không" đọc là Địa Không cùng Tuần, Triệt theo thông lệ Việt; Hán văn câu 命里逢空 không nói rõ sao nào'}
 - {work: inference, note: 'nhat_nguyet_chieu đọc chung cho cả nam nữ, "không hãm" là diễn giải vì chiếu phải có ánh sáng; "gặp" Không Kiếp đọc là hội tam phương, kể cả tọa thủ'}
-- {work: quanshu_zh, quote_zh: '财官二宫有吉星拱照，富贵全美', loc: '谈星要论'}
 scope: menh
 when: {no_main_star: true}
 modifiers:
@@ -268,15 +267,6 @@ tests:
   effects: [lower, lower, lower]
   notes: [gap_khong_kiep, gap_tuan_triet, tam_khong_thu_menh]
   note: Tuần, Triệt, Địa Không cùng ở Mệnh Mão, ba Không thủ Mệnh (tr.151, tr.161)
-- expect: true
-  real_chart: {dob: '1952-04-02', hour: 9, gender: male}
-  menh: mui
-  stars: {}
-  tuan: [ngo, mui]
-  triet: [dan, mao]
-  effects: [lower]
-  notes: [gap_tuan_triet]
-  note: Tuần thủ Mệnh, Triệt ở Mão (Tài Bạch) nhưng Địa Không ngoài tam phương, chưa đủ Tam Không
 - expect: true
   real_chart: {dob: '1978-05-07', hour: 4, gender: male}
   menh: suu

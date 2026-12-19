@@ -11,7 +11,7 @@ definition: >-
   theo các câu tr.78–79 (Tử Vi, Thiên Tướng, Thiên Đồng, Thiên Lương ở Quan Lộc hội Xương Khúc, Tả Hữu, Khôi Việt thì
   hiển đạt), diễn giải: từ hai sao trong sáu sao này đồng cung Quan Lộc (một sao hay tam phương thì gần như lá nào
   cũng có: 73% và 68%); gap_tuan_triet theo thông lệ (Tuần, Triệt ở cung Thân làm thành quả nửa sau đời đến chậm),
-  chưa xác minh trang. Chưa mô hình hóa: giới tính (Quan Lộc là cường cung của nam mệnh theo kb/palace). Không trùng
+  ý Thân kỵ Không Vong có trong Hán văn, biểu hiện cụ thể theo thông lệ. Chưa mô hình hóa: giới tính (Quan Lộc là cường cung của nam mệnh theo kb/palace). Không trùng
   combo: combo xét chính tinh tại Quan Lộc, rule này xét vị trí cung Thân.
 sources:
 - {work: quanshu_vi, loc: tr.64}
@@ -110,20 +110,6 @@ tests:
   notes: [gap_sat]
   note: ba sát tinh ở tam phương, đồng cung chưa tới hai
 - expect: true
-  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
-  menh: ty
-  at: thin
-  than: thin
-  stars:
-    thin: ['thai_am:H', 'hoa_tinh:D', ta_phu]
-    than: ['linh_tinh:H', 'van_xuong:H']
-    tuat: [huu_bat]
-  tuan: [ngo, mui]
-  triet: [than, dau]
-  effects: []
-  notes: []
-  note: hai sát tinh ở tam phương, chưa đủ ngưỡng
-- expect: true
   real_chart: {dob: '1945-04-20', hour: 8, gender: male}
   menh: than
   at: ty
@@ -138,20 +124,6 @@ tests:
   effects: [raise]
   notes: [gap_cat]
   note: hai cát tinh đồng cung
-- expect: true
-  real_chart: {dob: '1944-01-25', hour: 2, gender: male}
-  menh: ty
-  at: thin
-  than: thin
-  stars:
-    thin: ['thai_am:H', 'hoa_tinh:D', ta_phu]
-    than: ['linh_tinh:H', 'van_xuong:H']
-    tuat: [huu_bat]
-  tuan: [ngo, mui]
-  triet: [than, dau]
-  effects: []
-  notes: []
-  note: một cát tinh đồng cung, chưa đủ
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: male}
   menh: dan

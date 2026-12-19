@@ -1,10 +1,10 @@
 ---
 key: pattern.loc_ma_giao_tri
-version: 11
+version: 12
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục dịch): tr.47 (Thiên Mã cần Lộc Tồn, Tử Phủ, Xương Khúc; Lộc Mã giao trì; các tên Mã gặp Đà La, Hỏa Tinh, Thiên Hình; Lộc gặp xung phá), tr.27 (Vũ Khúc gặp Lộc Mã phát tài nơi xa), tr.102 (hạn Lộc Mã kỵ Thiên Không, Địa Kiếp), tr.143 (Mã lạc Không Vong), tr.153 (Lộc Mã ở Thiên Di), tr.155 (Lộc Mã vào đất bại tuyệt); phần còn lại theo thông lệ']
 ---
-**Tính chất:** Thiên Mã gặp Lộc Tồn hoặc Hóa Lộc: đồng cung ở một cung trong tam phương tứ chính Mệnh, hoặc một sao ở Mệnh, sao kia ở Thiên Di xung chiếu. Sách có câu "Lộc Mã tối hỉ giao trì": Thiên Mã đồng cung Lộc Tồn gọi là Lộc Mã giao trì, và Thiên Mã ở Mệnh cần Lộc Tồn, Tử Vi, Thiên Phủ, Xương Khúc mới thật tốt (tr.47). Thiên Mã là sức động, Lộc là của: của đến nhờ chuyển động. Sách chỉ nói Mã đồng cung Lộc Tồn; tính cả Hóa Lộc và thế xung chiếu Mệnh–Thiên Di là theo thông lệ. Khoảng 1 trên 11 lá có cách này.
+**Tính chất:** Thiên Mã gặp Lộc Tồn hoặc Hóa Lộc: đồng cung ở một cung trong tam phương tứ chính Mệnh, hoặc một sao ở Mệnh, sao kia ở Thiên Di xung chiếu. Sách có câu "Lộc Mã tối hỉ giao trì": Thiên Mã đồng cung Lộc Tồn gọi là Lộc Mã giao trì, và Thiên Mã ở Mệnh cần Lộc Tồn, Tử Vi, Thiên Phủ, Xương Khúc mới thật tốt (tr.47). Thiên Mã là sức động, Lộc là của: của đến nhờ chuyển động. Sách chỉ nói Mã đồng cung Lộc Tồn; tính cả Hóa Lộc và thế xung chiếu Mệnh–Thiên Di là theo thông lệ. Khoảng 1 trên 12 lá có cách này.
 
 **Biểu hiện:** Năng động, nhanh nhạy, khó ngồi yên một chỗ. Hợp buôn bán, giao thương, xuất nhập khẩu, vận tải, du lịch, bán hàng nhiều nơi, việc hay đi công tác (theo thông lệ). Tiền kiếm nhờ vòng quay: hàng đi, tiền về; dễ khá lên ở nơi xa quê (tr.27), Lộc Mã ở Thiên Di thì ra ngoài dễ kiếm tiền (tr.153). Quan hệ rộng nhưng ít ở gần nhà. Thường khởi sắc khi đổi môi trường, chuyển nơi làm việc, hoặc khi đại hạn có Lộc Mã; sách cho hạn Lộc Mã giao trì tốt (tr.102).
 

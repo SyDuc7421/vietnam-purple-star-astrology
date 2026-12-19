@@ -19,6 +19,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '未宫巨宿太阳嫌', loc: '十二宫诸星失陷破格诀'}
 - {work: quanshu_zh, quote_zh: '命强化禄也无益', loc: '一 命宫', note: 'bản dịch tr.66 nói ngược (không hại); theo Hán văn, không có modifier Hóa Lộc'}
 - {work: inference, note: 'tuoi_tan_thin không đòi Hóa Kỵ: theo 骨髓赋 (辛人化吉); 卷三 ghi 化忌 nhưng tuổi Tân Cự Môn hóa Lộc, không hóa Kỵ'}
+- {work: quanshu_zh, quote_zh: '巨在巳宫日在亥反为不佳', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'thế Mệnh Tỵ'}
 scope: menh
 when:
   all:

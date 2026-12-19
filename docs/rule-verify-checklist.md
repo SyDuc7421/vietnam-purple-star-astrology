@@ -339,4 +339,15 @@ Sáu agent chỉ đọc, chia theo nhóm; lỗi cao và vừa được kiểm l�
 
 **Giữ nguyên:** thai_duong_phu_the vẫn giảm khi Thái Dương sáng hóa Kỵ (câu 为福论 chỉ nói Mệnh); tai_loc_hiep_ma chỉ nhận Hóa Lộc; nhat_nguyet_hiep_tai_bach vẫn giảm khi giáp hãm.
 
-**Còn lại:** khoảng 60 lỗi nhỏ agent báo (báo cáo gốc ở `docs/research/verify-2026-12-19/`), chưa kiểm lại, phần lớn là lời nguồn, số trang, tỉ lệ cũ. Mâu thuẫn chéo chưa kết luận: nhat_nguyet_tang_huy với song_loc và loc_ton_thu_menh, hoa_linh_giap_menh với loc_ma_giao_tri, nhat_sinh_co_ban với song_loc và loc_ma_giao_tri.
+**Lỗi nhỏ (lượt sau, cùng ngày):** kiểm lại từng mục với Hán văn, trang sách và YAML, rồi sửa lời nguồn, số trang, tỉ lệ cũ, KB; báo cáo gốc ở `docs/research/verify-2026-12-19/`. Không đổi điều kiện khớp của rule nào. Thêm hai ca test (that_sat_quan_loc ở cung trước đây ghi hãm, khoi_viet_giap_menh một sát tinh), bỏ sáu ca trùng hệt. Nhãn `nhat_nguyet_sang` đổi thành "Nhật, Nguyệt sáng".
+
+**Cặp trái chiều, kết luận:** không cặp nào phải đổi rule, hai cách nói hai mặt khác nhau; KB đã thêm phần đọc cùng.
+- nhat_nguyet_tang_huy với song_loc (73 lá), loc_ton_thu_menh (50): có tiền, nhưng ít được nhìn nhận, phải qua tranh cãi.
+- hoa_linh_giap_menh với loc_ma_giao_tri (106): cơ hội thật, nhịp sống giục giã.
+- nhat_sinh_co_ban với song_loc (95), loc_ma_giao_tri (144), và Xương Khúc được cách khác kể là cát: kiếm được, khó giữ.
+- kinh_duong_quan_loc với hinh_tu_hiep_an (40): uy có, dễ va quy định.
+- Hỏa Tinh được khen ở kinh_duong_thu_menh, tham_vu_dong_hanh nhưng tính là sát ở nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai.
+
+**Ghi là chưa mô hình hóa, không làm:** Hỏa Tinh đồng cung Mã ở ma_lac_khong_vong, tai_loc_hiep_ma; Nhật Nguyệt hóa Kỵ ngay Mệnh ở nhat_nguyet_dong_lam; Cự Môn ở Thìn tuổi Tân ở hoa_ky_thu_menh; Tả Phù vượng tướng ở ta_huu_no_boc.
+
+**Còn lại:** tỉ lệ cũ trong `review.notes` giữ nguyên vì là nhật ký từng đợt; các cặp ghi chú cùng dữ kiện chỉ đọc theo nhóm, chưa đọc từng cặp; câu "gặp sát thì lập gia đình muộn" ở `kb/star_palace/thai_duong/phu_the.ham.md`, `phu_the.dac_binh.md` dựa tr.82, bản Hán văn ghi cho Thiên Phủ, chưa sửa.

@@ -10,10 +10,10 @@ sources:
 - {work: quanshu_vi, loc: tr.40}
 - {work: quanshu_vi, loc: tr.32}
 - {work: quanshu_vi, loc: tr.39}
-- {work: quanshu_zh, quote_zh: '只恐三方杀破狼', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '只恐三方杀破狼', loc: '一 命宫', note: 'trong quyết Tử Vi nhập hạn; chỉ dẫn việc sách gọi bộ ba ở tam phương'}
 - {work: quanshu_zh, quote_zh: '七杀破军宜出外', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '若四殺忌星沖破，巧藝平常之人', loc: '問七殺星所主若何？'}
-- {work: quanshu_zh, quote_zh: '處空亡犯刑殺遭禍不輕', loc: '問七殺星所主若何？'}
+- {work: quanshu_zh, quote_zh: '落空亡无威力', loc: '一 命宫', note: 'Thất Sát gặp Không Vong, căn cứ của gap_tuan_triet'}
 - {work: quanshu_zh, quote_zh: '遇帝祿而可解', loc: '問七殺星所主若何？'}
 - {work: quanshu_zh, quote_zh: '逢紫微天相禄存可解', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '天祿可解其狂', loc: '問破軍所主若何？'}
@@ -214,7 +214,7 @@ tests:
   triet: [dan, mao]
   effects: [lower]
   notes: [pha_quan_gap_tuan]
-  note: 'Phá Quân thủ Mệnh bị Tuần (pha_quan_gap_tuan): gap_tuan_triet chỉ xét Thất Sát, Tham Lang'
+  note: 'Phá Quân thủ Mệnh bị Tuần (pha_quan_gap_tuan): gap_tuan_triet chỉ xét Thất Sát'
 - expect: true
   real_chart: {dob: '1940-08-05', hour: 8, gender: male}
   menh: ty

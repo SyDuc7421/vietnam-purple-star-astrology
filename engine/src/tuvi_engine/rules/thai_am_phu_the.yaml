@@ -49,7 +49,7 @@ status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: đọc nguyên trang nguồn web, sửa definition và KB theo nội dung thật'
+  notes: 'đợt 15: đọc nguyên trang nguồn web, sửa definition và KB theo nội dung thật. 2026-12-19: thêm nu_mieu_vuong, tách miếu vượng theo giới'
 tests:
 - expect: true
   real_chart: {dob: '1940-03-16', hour: 3, gender: male}

@@ -7,7 +7,7 @@ definition: >-
   gặp Hình, Kỵ; lời chú Hán ghi Hình là Kình Dương, bản dịch tr.23 hiểu là Thiên Hình, rule theo Hán): Kình Dương hoặc
   Hóa Kỵ đồng cung Mệnh, đọc đồng cung là diễn giải vì tam phương quá rộng; Đà La không bao giờ ở Ngọ. Ngưỡng một
   trong hai Tả/Hữu, từ hai Khoa Quyền Lộc và ngưỡng sát tinh là diễn giải. Ở Ngọ Tử Vi luôn đứng một mình, Vũ Khúc,
-  Thiên Tướng ở Tài Bạch, Liêm Trinh, Thiên Phủ ở Quan Lộc, nên luôn kèm tu_phu_vu_tuong. Khớp 0.9% lá quét.
+  Thiên Tướng ở Tài Bạch, Liêm Trinh, Thiên Phủ ở Quan Lộc, nên luôn kèm tu_phu_vu_tuong và phu_tuong_trieu_vien. Khớp 0.9% lá quét.
 sources:
 - {work: quanshu_vi, loc: tr.21}
 - {work: quanshu_vi, loc: tr.153}

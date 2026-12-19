@@ -8,8 +8,10 @@ sources:
 - {work: quanshu_zh, quote_zh: '假如正月生子时就在寅宫安身命', loc: '安身命例'}
 - {work: quanshu_zh, quote_zh: '立命可知贵贱，安身便晓根基', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '命居生旺定富貴', loc: '斗數準繩'}
-- {work: inference, note: 'ý tốt tăng tốt, xấu càng xấu (tr.64) và câu Tuyệt địa của tuyet_gap_sat (tr.151–152) không thấy trong Hán văn quyển một đến ba'}
+- {work: inference, note: 'ý tốt tăng tốt, xấu càng xấu (tr.64) và lời chú Trường Sinh, Tuyệt địa (tr.151–152) không thấy trong Hán văn quyển một đến ba; đôi câu phú gốc thì có'}
 - {work: inference, note: 'hai modifier: vòng Trường Sinh đọc ở cung Mệnh, danh sách cát tinh và ngưỡng hai sát tinh là diễn giải'}
+- {work: quanshu_zh, quote_zh: '命好身好限好到老荣昌', loc: '斗数骨髓赋', note: 'câu gốc của sinh_vuong_cat'}
+- {work: quanshu_zh, quote_zh: '命衰身衰限衰终身乞丐', loc: '斗数骨髓赋', note: 'câu gốc của tuyet_gap_sat'}
 scope: menh
 when: {is_body: true}
 modifiers:

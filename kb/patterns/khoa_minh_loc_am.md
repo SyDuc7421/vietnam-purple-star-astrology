@@ -1,6 +1,6 @@
 ---
 key: pattern.khoa_minh_loc_am
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -11,7 +11,7 @@ sources:
 **Biểu hiện:**
 - Con người: hiểu biết, lịch sự, giữ lời; có nét nho nhã. Ít khoe những gì mình có.
 - Sự nghiệp: hợp con đường chuyên môn có bằng cấp, chứng chỉ, công trình: giáo dục, y, luật, nghiên cứu, tư vấn, viết. Danh đến trước, lợi theo sau.
-- Tiền bạc: hay có nguồn đỡ kín đáo như gia đình, người quen, tài sản cũ, khoản thu phụ. Lúc thiếu thường xoay được. Cung lục hợp chứa Lộc cho biết nguồn từ đâu: Huynh Đệ là anh em, bạn thân; Tử Tức là con cái hoặc việc riêng mình gây dựng.
+- Tiền bạc: hay có nguồn đỡ kín đáo như gia đình, người quen, tài sản cũ, khoản thu phụ. Lúc thiếu thường xoay được. Cung lục hợp chứa Lộc cho biết nguồn từ đâu: Phụ Mẫu là cha mẹ, cấp trên; Huynh Đệ là anh em, bạn thân; Nô Bộc là cộng sự, khách quen; Điền Trạch là nhà đất; Tử Tức là con cái hoặc việc riêng mình gây dựng; Tật Ách là khoản tích lũy cho bản thân.
 - Học hành, thi cử: thường thuận hơn khi Mệnh không có sát tinh và chuẩn bị kỹ.
 - Quan hệ: được giúp mà người giúp không kể công.
 

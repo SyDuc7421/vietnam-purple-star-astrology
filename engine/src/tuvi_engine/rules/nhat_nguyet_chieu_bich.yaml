@@ -24,6 +24,7 @@ sources:
 - {work: inference, note: 'nhat_nguyet_hoa_ky: sách chỉ nói Thái Âm hãm thêm Hóa Kỵ thì mất nhà đất; sao không miếu vượng thì hạ, suy cùng lý'}
 - {work: convention, note: 'gap_tuan_triet theo phú nôm của người Việt chép ở tr.89, không phải lời Toàn Thư'}
 - {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'câu ở mục Mệnh cung, áp sang Điền Trạch là diễn giải'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫', note: 'nhat_nguyet_hoa_ky khi sao hãm; câu ở mục Mệnh cung, áp sang Điền Trạch là diễn giải'}
 scope: dien_trach
 when:
   any:

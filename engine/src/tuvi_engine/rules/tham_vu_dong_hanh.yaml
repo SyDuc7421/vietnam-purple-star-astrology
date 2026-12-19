@@ -2,6 +2,7 @@ id: tham_vu_dong_hanh
 name_key: pattern.tham_vu_dong_hanh
 definition: >-
   Tham Lang và Vũ Khúc cùng thủ Mệnh (chỉ gặp nhau ở Sửu, Mùi), sách xếp quý cách, muộn mới phát (tr.139, tr.32–33). Giảm khi Mệnh có từ hai sao trong Kình Dương, Đà La, Địa Không, Địa Kiếp, Hóa Kỵ hoặc tam phương có từ ba (tr.27, tr.165; Hán văn quyển một, quyển ba nêu cả Hóa Kỵ: Tham Vũ gặp sát, Kỵ thì thành người làm nghề kỹ nghệ). Hỏa Tinh, Linh Tinh không tính là sát tinh gây giảm vì sách cho Tham Lang gặp Hỏa Linh ở tứ mộ là phú quý (tr.33, tr.165). Tăng khi Mệnh có Hỏa Tinh hoặc Linh Tinh mà không có Kình Dương (tr.165: Hỏa Linh Tham Vũ ở tứ mộ có uy quyền, chớ gặp Kình Dương). (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.27, tr.32–33, tr.139, tr.153, tr.165.)
+  Chồng cách: luôn kèm nhat_nguyet_hiep_menh, nhat_nguyet_hiep_tai, nhat_nguyet_phu_mau và sat_pha_tham.
 sources:
 - {work: quanshu_vi, loc: tr.139}
 - {work: quanshu_vi, loc: tr.32–33}

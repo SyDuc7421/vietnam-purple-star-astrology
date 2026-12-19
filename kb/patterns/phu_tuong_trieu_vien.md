@@ -1,6 +1,6 @@
 ---
 key: pattern.phu_tuong_trieu_vien
-version: 7
+version: 8
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -16,7 +16,7 @@ sources:
 - Thìn, Tuất: Vũ Khúc thủ Mệnh, thực tế, rành chuyện tiền; Tử Vi cùng Thiên Phủ ở Quan Lộc, Liêm Trinh cùng Thiên Tướng ở Tài Bạch.
 - Sáu cung còn lại: Mệnh không có chính tinh. Bản thân dễ đổi theo hoàn cảnh, nhưng công việc và tiền bạc lại có nền; chọn được nơi làm ổn định thì cách mới hiện rõ.
 
-**Thành cách, phá cách:** Mệnh ở Dần, Thân thì tăng. Giảm trong ba trường hợp: Mệnh có từ hai sát tinh hoặc tam phương có từ ba, khi đó lộc chức phải giành giật; tam phương có Hóa Kỵ, khi đó vướng giấy tờ, lời nói; Mệnh bị Tuần hoặc Triệt, khi đó phần chầu đến chậm, không đủ. Sách nói Thiên Phủ rơi vào Không Vong, Tứ Sát thì thành người bị cô lập (tr.30).
+**Thành cách, phá cách:** Mệnh ở Dần, Thân thì tăng. Giảm trong ba trường hợp: Mệnh có từ hai sát tinh hoặc tam phương có từ ba, khi đó lộc chức phải giành giật; tam phương có Hóa Kỵ, khi đó vướng giấy tờ, lời nói; Mệnh bị Tuần hoặc Triệt, khi đó phần chầu đến chậm, không đủ. Sách chỉ nói Thiên Phủ rơi vào Không Vong, Tứ Sát thì bị cô lập (tr.30); xét Tuần, Triệt ngay tại Mệnh là diễn giải.
 
 **Đọc cùng các cách khác:** Mệnh ở Dần, Thân, Tý, Ngọ, Thìn, Tuất thì lá cũng hiện cách Tử Phủ Vũ Tướng: cùng một bộ sao, không cộng dồn. Mệnh không có chính tinh thì lá cũng hiện cách Mệnh Vô Chính Diệu: cách đó nói về con người, cách này nói về chỗ dựa công việc, tiền bạc.
 

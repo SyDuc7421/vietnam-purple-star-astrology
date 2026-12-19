@@ -1,6 +1,6 @@
 ---
 key: pattern.song_loc
-version: 5
+version: 6
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -10,7 +10,7 @@ sources:
 
 **Biểu hiện:**
 - Con người: có khiếu với tiền: biết thu, biết giữ, nhìn ra chỗ sinh lợi. Một mình Lộc Tồn dễ thành người giữ của chặt tay (tr.46), thêm Hóa Lộc thì cởi mở hơn.
-- Sự nghiệp: hợp kinh doanh, tài chính, buôn bán, quản lý tài sản; sách có câu song Lộc thì buôn bán dễ giàu (tr.162).
+- Sự nghiệp: hợp kinh doanh, tài chính, buôn bán, quản lý tài sản; phú nôm có câu song Lộc thì buôn bán dễ giàu (tr.162, nói cho thế có Thiên Đồng, Thiên Lương sáng).
 - Tiền bạc: Lộc nằm cung nào thì lợi đến từ mảng đó: Mệnh là tự thân làm ra, Tài Bạch là tiền trực tiếp, Quan Lộc là chức việc sinh lợi, Thiên Di là lợi ở xa, nhờ giao thiệp. Lộc Tồn luôn có Kình Dương, Đà La kề hai bên, nên quanh chỗ có tiền thường có cạnh tranh.
 - Thời vận: các vận đi qua cung có Lộc thường là lúc tiền vào rõ.
 

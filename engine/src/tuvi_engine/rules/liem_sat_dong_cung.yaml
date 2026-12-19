@@ -3,10 +3,11 @@ name_key: pattern.liem_sat_dong_cung
 definition: >-
   Liêm Trinh, Thất Sát đồng cung thủ Mệnh, chỉ có ở Sửu, Mùi. Sách hai chiều: khen là người tích được của khi ở miếu
   vượng (tr.29; tr.152 câu 5, nhưng lời giảng lấy thế Liêm ở Mùi, Sát ở Ngọ); chê khi đồng độ, có chỗ không kèm điều
-  kiện (tr.39, nêu đích danh Sửu Mùi), có chỗ chỉ khi thêm Hóa Kỵ, sát tinh, hao tinh (tr.152, 159). Ở Sửu Mùi hai sao
-  đều đắc nên lấy vế khen làm gốc: diễn giải. Đại, Tiểu Hao không bao giờ ở Mệnh này (quét). gap_loc: tr.29 nói Lộc
+  kiện (tr.39, nêu đích danh Sửu Mùi), có chỗ chỉ khi thêm Hóa Kỵ, sát tinh, hao tinh (tr.152, 159). Ở Sửu Mùi
+  Liêm Trinh đắc, Thất Sát miếu nên lấy vế khen làm gốc: diễn giải. Đại, Tiểu Hao không bao giờ ở Mệnh này (quét). gap_loc: tr.29 nói Lộc
   Tồn, nhưng Lộc Tồn không bao giờ ở Sửu Mùi, nên chỉ xét Hóa Lộc (thông lệ, tuổi Giáp). Nhánh gặp Hóa Kỵ trùng combo
   liem_trinh_that_sat_hoa_ky.menh. Luôn kèm sat_pha_tham. Khớp 1.4% lá quét.
+  gap_ky: hai câu Hán về Hóa Kỵ đều kèm điều kiện hãm địa, mà Sửu Mùi không hãm; giảm ở đây theo tr.152, 159, là diễn giải.
 sources:
 - {work: quanshu_vi, loc: tr.29}
 - {work: quanshu_vi, loc: tr.152}

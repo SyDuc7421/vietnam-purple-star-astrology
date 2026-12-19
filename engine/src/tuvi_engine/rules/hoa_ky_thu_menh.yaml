@@ -13,13 +13,14 @@ definition: >-
   là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%. Quét 23.916 lá sau khi có sao_goc_ham: 90% lá có điều kiện bớt xấu, 35% có điều kiện xấu thêm, 30% có cả hai.
   sao_goc_ham: Thái Dương, Thái Âm, Tham Lang hãm hoặc Liêm Trinh ở Hợi hóa Kỵ thì Hán văn quyển hai luận là xấu, nên giảm và không
   tính dac_dia dù Hóa Kỵ đóng ở cung miếu, vượng. Câu nạp âm thủy mệnh không kỵ (火入泉乡) chưa mô hình hóa.
+  Chưa mô hình hóa: Cự Môn ở Thìn, người tuổi Tân lại tốt (巨门在辰化忌辛生人返佳); gap_cu_mon vẫn giảm ở thế này.
 sources:
 - {work: quanshu_vi, loc: tr.49}
 - {work: quanshu_vi, loc: tr.49–50}
 - {work: quanshu_vi, loc: tr.50}
 - {work: quanshu_vi, loc: tr.157}
 - {work: quanshu_zh, quote_zh: '守身命一生不顺', loc: '问化忌星所主若何？'}
-- {work: quanshu_zh, quote_zh: '忌星入庙反为佳', loc: '一 命宫'}
+- {work: quanshu_zh, quote_zh: '忌星入庙反为佳', loc: '一 命宫', note: 'trong quyết Hóa Kỵ nhập hạn, áp cho Mệnh là diễn giải'}
 - {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'modifier nhat_nguyet_sang'}
 - {work: quanshu_zh, quote_zh: '若得吉星来助救，纵然富贵不丰隆', loc: '一 命宫'}
 - {work: quanshu_zh, quote_zh: '与忌同宫又兼四杀共处，即发财亦不佳，功名亦不成就', loc: '问化忌星所主若何？'}

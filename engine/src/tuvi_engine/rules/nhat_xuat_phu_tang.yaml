@@ -16,6 +16,8 @@ sources:
 - {work: quanshu_zh, quote_zh: '與羊陀聚則有疾病，與火鈴合其苦楚不少', loc: '問太陽所主若何？'}
 - {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'Thái Dương ở Mão hóa Kỵ không hạ cách'}
 - {work: convention, note: 'giờ ngày của sinh_ban_ngay (giờ Mão đến giờ Thân): Hán "trú sinh" không định nghĩa giờ ngày, rule theo thông lệ'}
+- {work: quanshu_zh, quote_zh: '六庚生人命坐卯宫第一', loc: '一 命宫', note: 'tuoi_hop_cach, tuổi Canh'}
+- {work: quanshu_zh, quote_zh: '乙辛生人财官格，甲庚生人困', loc: '一 命宫', note: 'cùng mục lại chê tuổi Canh; giữ Canh theo câu trên và tr.154'}
 scope: menh
 when:
   any:

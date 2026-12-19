@@ -1,6 +1,6 @@
 ---
 key: pattern.ta_huu_phu_the
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -8,7 +8,7 @@ sources:
 - 'web thực hành Trung Quốc, nguồn thứ cấp, đọc nguyên trang 2026-12-17 (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §4): https://www.xuanmen.com.cn/archives/861.html (bản chép lại ở ziwei.yi958.com/Article_7128.html), https://www.daoisms.com.cn/2011/20/16/91804/'
 - 'số liệu quét 75.144 lá (60 năm can chi, hai giới): 15,3% lá có cách này'
 ---
-**Tính chất:** Tả Phù, Hữu Bật là hai sao phụ giúp. Ở Phu Thê, chúng cho thấy người bạn đời là người biết hỗ trợ, có nhiều bạn bè, đồng nghiệp quanh mình, và hôn nhân có "người ngoài" tham gia nhiều hơn bình thường: theo hướng tốt là được giúp đỡ, theo hướng xấu là bị chen vào. Có hai ý ngược nhau: sách cho là vợ chồng gắn bó đến già (tr.83), còn giới thực hành Trung Quốc hiện nay hay lo hôn nhân phải làm lại lần nữa, cưới muộn thì êm hơn. Cách đọc ở đây dung hòa: không gặp sát tinh thì là trợ lực từ bạn đời; một sao đứng riêng mà gặp sát tinh hoặc Hóa Kỵ thì mới nghiêng về sóng gió.
+**Tính chất:** Tả Phù, Hữu Bật là hai sao phụ giúp. Ở Phu Thê, chúng cho thấy người bạn đời là người biết hỗ trợ, có nhiều bạn bè, đồng nghiệp quanh mình, và hôn nhân có "người ngoài" tham gia nhiều hơn bình thường: theo hướng tốt là được giúp đỡ, theo hướng xấu là bị chen vào. Có hai ý ngược nhau: mục Phu Thê của sách cho là vợ chồng gắn bó đến già (tr.83), còn mục Hữu Bật trong bản Hán văn và giới thực hành Trung Quốc hiện nay lại lo hôn nhân phải làm lại lần nữa, cưới muộn thì êm hơn. Cách đọc ở đây dung hòa: không gặp sát tinh thì là trợ lực từ bạn đời; một sao đứng riêng mà gặp sát tinh hoặc Hóa Kỵ thì mới nghiêng về sóng gió.
 
 **Biểu hiện:**
 - Tình duyên: hay quen nhau qua bạn bè, đồng nghiệp, nhóm chung; bạn đời dễ gần, được người khác quý.

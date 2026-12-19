@@ -26,8 +26,9 @@ sources:
 - {work: quanshu_zh, quote_zh: '與武曲入財位則東傾西敗', loc: 問破軍所主若何？}
 - {work: quanshu_zh, quote_zh: '財居空亡巴三覽四', loc: 形性賦}
 - {work: quanshu_zh, quote_zh: '金星專司財庫，最怕空亡', loc: 太微賦}
-- {work: inference, note: 'câu gốc chỉ nói Tài cư Tài vị; Tử Vi, Thiên Phủ, Vũ Khúc và Khoa Quyền là lời giảng tr.158'}
+- {work: inference, note: 'câu gốc chỉ nói Tài cư Tài vị; ba sao Tử Vi, Thiên Phủ, Vũ Khúc có ở câu quyển 3, Hóa Khoa là lời giảng tr.158'}
 - {work: inference, note: 'gap_tuan_triet áp cho Tử Vi (sách nói Vũ Khúc, Thiên Phủ gặp Không Vong)'}
+- {work: quanshu_zh, quote_zh: '紫府武曲临财宅更兼权禄富奢翁', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: tai_bach
 when: {all: [{palace_has_any: [tu_vi, thien_phu, vu_khuc]}, {trine_has_any: [hoa_khoa, hoa_quyen]}]}
 modifiers:

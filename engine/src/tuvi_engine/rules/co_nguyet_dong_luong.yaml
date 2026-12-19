@@ -9,7 +9,7 @@ sources:
 - {work: quanshu_vi, loc: tr.65}
 - {work: quanshu_zh, quote_zh: '机月同梁作吏人', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '凶杀空劫化忌为下格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
-- {work: quanshu_zh, quote_zh: '命在寅申方论', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'lời chú quyển 3 chỉ luận cách khi Mệnh ở Dần Thân; rule xét mọi vị trí theo thông lệ, chờ người quyết'}
+- {work: quanshu_zh, quote_zh: '命在寅申方论', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'lời chú quyển 3 chỉ luận cách khi Mệnh ở Dần Thân; rule xét mọi vị trí theo thông lệ (đã chốt 2026-12-19)'}
 - {work: quanshu_zh, quote_zh: '梁同机月寅申位一生利业聪明', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: convention, note: 'Bộ Cơ Nguyệt Đồng Lương hội tam phương ở mọi vị trí Mệnh là cách theo thông lệ Việt'}
 - {work: inference, note: 'khong_kiep_ky: đọc Không Kiếp Hóa Kỵ là cụm sao hội, ngưỡng hai trong ba sao ở tam phương'}

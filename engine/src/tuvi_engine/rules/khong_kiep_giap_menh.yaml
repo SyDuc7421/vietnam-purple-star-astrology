@@ -1,7 +1,7 @@
 id: khong_kiep_giap_menh
 name_key: pattern.khong_kiep_giap_menh
 definition: >-
-  Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao (Không, Kiếp đối xứng qua trục Tỵ–Hợi) cách chỉ có ở Mệnh Tỵ hoặc Hợi, sinh giờ Sửu, Tỵ, Mùi, Hợi; Không Kiếp đồng cung (chỉ ở Tỵ, Hợi) không tính là giáp. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.54 "Kiếp Không hiệp Mệnh vi bại cục"; tr.152 câu 4 giáp Không giáp Kiếp chủ bần tiện; tr.155 đặt Không Kiếp giáp Mệnh đối lập Nhật Nguyệt giáp Mệnh; tr.162 phú nôm Kình Đà hoặc Không Kiếp giáp Mệnh là xấu. Modifier giảm khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh: tr.46 Lộc Tồn gặp Không Kiếp thì hãm, tr.143 Lộc Tồn, Hóa Lộc gặp Không Kiếp là bần tiện cách (đọc "gặp" gồm cả thế giáp là diễn giải). Thế giải (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) chỉ có trong thông lệ, chưa thấy nguồn sách nên chưa đưa vào. Chồng cách: khi Lộc Tồn thủ Mệnh (tuổi Bính, Mậu Mệnh Tỵ; tuổi Nhâm Mệnh Hợi) luôn khớp kèm loc_ton_thu_menh, Kình Đà và Không Kiếp cùng kẹp (Lộc bị kẹp hai lớp; có thêm Hóa Kỵ ở Mệnh thì kèm kinh_da_giap_menh, Dương Đà giáp Kỵ); hay kèm tuan_triet_an_menh, sat_pha_tham, hoa_ky_thu_menh.
+  Địa Không, Địa Kiếp giáp Mệnh: hai cung kề Mệnh, mỗi cung một sao. Theo cách an sao (Không, Kiếp đối xứng qua trục Tỵ–Hợi) cách chỉ có ở Mệnh Tỵ hoặc Hợi, sinh giờ Sửu, Tỵ, Mùi, Hợi; Không Kiếp đồng cung (chỉ ở Tỵ, Hợi) không tính là giáp. Nguồn (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch): tr.54 "Kiếp Không hiệp Mệnh vi bại cục"; tr.152 câu 4 giáp Không giáp Kiếp chủ bần tiện; tr.155 đặt Không Kiếp giáp Mệnh đối lập Nhật Nguyệt giáp Mệnh; tr.162 phú nôm Kình Đà hoặc Không Kiếp giáp Mệnh là xấu. Modifier giảm khi Lộc Tồn hoặc Hóa Lộc đồng cung Mệnh: tr.46 Lộc Tồn gặp Không Kiếp thì hãm, tr.143 Lộc Tồn, Hóa Lộc gặp Không Kiếp là bần tiện cách (đọc "gặp" gồm cả thế giáp là diễn giải). Thế giải riêng (chính tinh sáng, Tử Phủ, Khoa) chỉ có trong thông lệ nên chưa đưa vào; nguyên tắc cát nhiều thì đỡ đã thành gap_cat. Chồng cách: khi Lộc Tồn thủ Mệnh (tuổi Bính, Mậu Mệnh Tỵ; tuổi Nhâm Mệnh Hợi) luôn khớp kèm loc_ton_thu_menh, Kình Đà và Không Kiếp cùng kẹp (Lộc bị kẹp hai lớp; có thêm Hóa Kỵ ở Mệnh thì kèm kinh_da_giap_menh, Dương Đà giáp Kỵ); hay kèm tuan_triet_an_menh, sat_pha_tham, hoa_ky_thu_menh.
   gap_ky: Hán văn quyển ba cho thế giáp có Kỵ cũng xấu. gap_cat: cùng quyển, cát nhiều hung ít thì tuy xấu mà thành tốt; đọc
   là từ ba trong sáu cát tinh ở tam phương (diễn giải), `raise` nghĩa là bớt xấu.
 sources:
@@ -16,10 +16,9 @@ sources:
 - {work: quanshu_zh, quote_zh: '三夹是劫空火铃羊陀是也', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '两重华盖 谓禄存化禄坐命遇空劫是也', loc: '定贫贱局'}
 - {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
-- {work: convention, note: 'thế giải cụ thể (chính tinh sáng, Tử Phủ, Khoa, Khôi Việt) theo thông lệ; Hán chỉ có nguyên tắc chung cát nhiều hung ít thì đỡ, chưa thành modifier'}
+- {work: convention, note: 'thế giải cụ thể (chính tinh sáng, Tử Phủ, Khoa) theo thông lệ, chưa thành modifier; nguyên tắc chung cát nhiều hung ít thì đỡ là gap_cat'}
 - {work: inference, note: 'gap_loc: đọc "gặp Không Kiếp" của Lộc Tồn, Hóa Lộc tọa Mệnh gồm cả thế giáp'}
 - {work: quanshu_zh, quote_zh: '夹忌亦凶孤贫刑伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'đọc là Không Kiếp giáp Mệnh có Hóa Kỵ'}
-- {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: menh
 when:
   flank: [dia_khong, dia_kiep]

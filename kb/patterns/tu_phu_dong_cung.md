@@ -1,8 +1,8 @@
 ---
 key: pattern.tu_phu_dong_cung
-version: 5
+version: 6
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20 (Tử Vi là đế tọa, được Tả Hữu, Phủ Tướng trợ thì quyền quý, không quý cũng phú), tr.22 (Tử Phủ đồng cung không gặp sát tinh hưởng phúc suốt đời; Tử Phủ gặp Lộc Tồn phúc hậu, chức cao; Tử Phủ cần Tả Hữu; Tử Phủ gặp Kình Dương có Vũ Khúc chiếu thì buôn bán lớn), tr.30 (Thiên Phủ là kho lộc, chế được Kình Đà, gặp Không Vong, Tứ Sát thì bị cô lập), tr.78 (Tử Vi cùng Thiên Phủ ở Quan Lộc danh lợi đều có), tr.160 (Tử Phủ đồng cung rất phúc hậu, chỉ hiềm Tuần Triệt cản trở); tr.22 cũng có câu Tử Phủ đồng cung ở Tỵ, Hợi là lỗi của sách, không theo; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.20 (Tử Vi là đế tọa, được Tả Hữu, Phủ Tướng trợ thì quyền quý, không quý cũng phú), tr.22 (Tử Phủ đồng cung không gặp sát tinh hưởng phúc suốt đời; Tử Phủ gặp Lộc Tồn phúc hậu, chức cao; Tử Phủ cần Tả Hữu; Tử Phủ gặp Kình Dương có Vũ Khúc chiếu thì buôn bán lớn), tr.30 (Thiên Phủ là kho lộc, chế được Kình Đà, gặp Không Vong, Tứ Sát thì bị cô lập), tr.78 (Tử Vi cùng Thiên Phủ ở Quan Lộc danh lợi đều có), tr.160 (Tử Phủ đồng cung rất phúc hậu, chỉ hiềm Tuần Triệt cản trở); tr.22 cũng có câu Tử Phủ ở Tỵ, Hợi: bản Hán văn viết cùng lâm, hợp với thế xung chiếu, rule không xét; phần còn lại theo thông lệ']
 ---
 **Tính chất:** Tử Vi và Thiên Phủ cùng thủ Mệnh, theo cách an sao chỉ gặp nhau ở Dần hoặc Thân. Cung xung chiếu có Thất Sát, tam hợp có Liêm Trinh cùng Thiên Tướng và Vũ Khúc, nên cách này luôn kèm Tử Phủ Vũ Tướng. Tử Vi là đế tọa chủ uy quyền, Thiên Phủ là kho lộc chủ tiền của, đất đai (tr.20, tr.30); hai sao chủ chốt của hai chòm đứng chung một cung. Sách khen: không gặp sát tinh thì hưởng phúc suốt đời, gặp thêm Lộc Tồn thì phúc hậu, chức vị cao (tr.22); Tử Phủ đồng cung là rất phúc hậu (tr.160).
 

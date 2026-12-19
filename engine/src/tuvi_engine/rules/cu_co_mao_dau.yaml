@@ -22,6 +22,7 @@ sources:
 - {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung, không phải câu sách'}
 - {work: inference, note: 'thien_co_hoa_ky: suy cùng lý với cu_mon_hoa_ky'}
 - {work: quanshu_zh, quote_zh: '甲人平常何也，因甲禄到寅卯宫有擎羊破格耳', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '与天机同度，乙辛己丙生人财官格，丁戊生人有成败', loc: '一 命宫', note: 'tuổi Đinh (Cự Môn hóa Kỵ), tuổi Mậu (Thiên Cơ hóa Kỵ) lúc thành lúc bại'}
 scope: menh
 when:
   palace_has_all: [cu_mon, thien_co]

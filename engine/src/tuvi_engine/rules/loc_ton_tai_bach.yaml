@@ -97,7 +97,7 @@ tests:
   triet: [than, dau]
   effects: [lower]
   notes: [gap_hoa_linh_ky]
-  note: Hóa Lộc ở tam phương, không đồng cung
+  note: Linh Tinh đồng cung Lộc Tồn (gap_hoa_linh_ky); Hóa Lộc ở tam phương, không đồng cung nên không tính
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 2, gender: male}
   menh: ty

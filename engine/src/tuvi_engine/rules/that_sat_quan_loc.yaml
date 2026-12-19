@@ -142,7 +142,7 @@ tests:
     hoi: ['linh_tinh:H', 'hoa_quyen:B@pha_quan']
   effects: [lower, lower, raise]
   notes: [gap_quyen_loc, gap_sat, gap_tuan_triet]
-  note: 'Thất Sát ở Quan Lộc, cung trước đây ghi hãm, nay sáng theo Hán văn'
+  note: 'Thất Sát ở Quan Lộc, ở Mùi, Thất Sát miếu'
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 8, gender: female}
   menh: ngo
@@ -155,3 +155,23 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   note: 'biên: Thất Sát ở xung chiếu (Phu Thê)'
+- expect: true
+  real_chart: {dob: '1944-01-26', hour: 9, gender: female}
+  menh: ti
+  at: dau
+  than: hoi
+  stars:
+    suu: ['pha_quan:V', 'da_la:D', 'hoa_quyen:D@pha_quan']
+    dan: ['dia_khong:D']
+    mao: ['kinh_duong:H']
+    ti: ['liem_trinh:H', 'hoa_tinh:D', 'hoa_loc:D@liem_trinh']
+    mui: ['linh_tinh:H']
+    than: ['dia_kiep:D']
+    dau: ['vu_khuc:D', 'that_sat:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: dau
+  effects: [raise, lower, lower]
+  notes: [gap_quyen_loc, gap_sat, gap_tuan_triet]
+  note: 'Thất Sát ở Quan Lộc tại Mão, Dậu, Thìn hoặc Tuất, trước đây bảng engine ghi hãm'

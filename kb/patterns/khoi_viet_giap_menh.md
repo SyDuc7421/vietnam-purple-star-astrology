@@ -1,8 +1,8 @@
 ---
 key: pattern.khoi_viet_giap_menh
-version: 5
+version: 6
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.46 (Khôi Việt giáp Mệnh là kỳ cách; Khôi Việt ở Mệnh Thân danh cao, ở tam hợp chiếu thì kém đi; Khôi Việt gặp Dương Đà, Linh Hỏa, Không Kiếp thì hay có tật), tr.45–46 (Khôi Việt là quý nhân, chủ hòa hợp, văn hay học giỏi; gặp nạn có quý nhân giúp; hội Tả Phù, Hữu Bật thì phú quý; Tả Hữu Khôi Việt là phúc thọ), tr.156 (Khoa Quyền gặp Khôi Việt dễ thành công), tr.157 (Khôi Việt giáp nhau, người xưa đỗ đạt sớm); vị trí Mệnh và tuổi suy từ cách an sao; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.46 (Khôi Việt giáp Mệnh là kỳ cách; Khôi Việt ở Mệnh Thân danh cao, ở tam hợp chiếu thì kém đi; Khôi Việt gặp Dương Đà, Linh Hỏa, Không Kiếp thì hay có tật), tr.45–46 (Khôi Việt là quý nhân, chủ hòa hợp, văn hay học giỏi; gặp nạn có quý nhân giúp; hội Tả Phù, Hữu Bật thì phú quý; Tả Hữu Khôi Việt là phúc thọ), tr.156 (Khoa Quyền gặp Khôi Việt dễ thành công); vị trí Mệnh và tuổi suy từ cách an sao; phần còn lại theo thông lệ']
 ---
 **Tính chất:** Thiên Khôi và Thiên Việt, hai sao quý nhân, đóng ở hai cung kề Mệnh (Phụ Mẫu và Huynh Đệ), mỗi bên một sao. Sách gọi Khôi Việt giáp Mệnh là kỳ cách (tr.46). Khôi Việt chủ sự hòa hợp, việc học, thi cử và cơ hội được người trên để ý. Do Khôi Việt an theo can năm sinh, thế này chỉ gặp ở Mệnh Tuất (tuổi Bính, Đinh) hoặc Mệnh Thìn (tuổi Nhâm, Quý).
 

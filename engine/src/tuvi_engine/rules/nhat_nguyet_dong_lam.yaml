@@ -15,6 +15,8 @@ definition: >-
   tr.76 (phú nôm) và lời bàn tr.145 cho công danh chật vật. Thái Dương ở Sửu Mùi theo engine là đắc nên không bao giờ khớp
   nhat_nguyet_tinh_minh. Chồng cách: menh_vo_chinh_dieu 26% và tu_vi_tu_tuc 26% (luôn kèm dạng chiếu),
   tuan_triet_an_menh 35%, duong_luong_xuong_loc 15%. Khớp 1,94% lá quét (thủ 1,44%, chiếu 0,50%).
+  Chưa mô hình hóa: Nhật Nguyệt hóa Kỵ ngay tại Mệnh. Hán văn xếp Nhật ở Sửu, Nguyệt ở Mùi là hãm, hãm mà hóa Kỵ thì xấu,
+  còn bảng engine để là đắc nên câu này không chạm tới.
 sources:
 - {work: quanshu_zh, quote_zh: '日月同临官居侯伯', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '日月同未命安丑侯伯之材', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}

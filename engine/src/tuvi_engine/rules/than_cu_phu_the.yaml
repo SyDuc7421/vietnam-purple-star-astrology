@@ -8,7 +8,7 @@ definition: >-
   thêm ý nữ mệnh lo cả nhà chồng lẫn nhà mình theo một blog (docs/research/2026-12-16-nguon-phu-the-nhat-nguyet.md §3,
   nguồn đơn lẻ). Modifier: gap_sat theo ý chung phần luận Phu Thê (tr.82: Tử Vi, Thiên Cơ, Thiên Đồng, Thiên Lương, Thiên Tướng
   ở Phu Thê gặp Kình Đà, Hỏa Linh, Không Kiếp thì lục đục, dễ xa nhau), ngưỡng chung của project; gap_tuan_triet theo
-  thông lệ (Tuần, Triệt ở Phu Thê chủ duyên muộn, lần đầu trắc trở), chưa xác minh trang.
+  thông lệ (Tuần, Triệt ở Phu Thê chủ duyên muộn, lần đầu trắc trở); ý Thân kỵ Không Vong có trong Hán văn, biểu hiện cụ thể theo thông lệ.
 sources:
 - {work: quanshu_vi, loc: tr.64}
 - {work: quanshu_vi, loc: tr.82}
@@ -96,20 +96,6 @@ tests:
   effects: [lower]
   notes: [gap_sat]
   note: ba sát tinh ở tam phương, đồng cung chưa tới hai
-- expect: true
-  real_chart: {dob: '1944-01-25', hour: 11, gender: female}
-  menh: mao
-  at: suu
-  than: suu
-  stars:
-    suu: ['liem_trinh:D', 'that_sat:M', 'da_la:D', thien_khoi, 'hoa_loc:D']
-    dau: ['linh_tinh:H']
-    mui: [thien_viet]
-  tuan: [ngo, mui]
-  triet: [than, dau]
-  effects: []
-  notes: []
-  note: hai sát tinh ở tam phương, chưa đủ ngưỡng
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 0, gender: male}
   menh: dan

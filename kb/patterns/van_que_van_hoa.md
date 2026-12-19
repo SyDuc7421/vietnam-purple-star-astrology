@@ -1,14 +1,14 @@
 ---
 key: pattern.van_que_van_hoa
-version: 4
+version: 5
 status: draft
-sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tên cách theo thông lệ Tử Vi Việt', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.41 (Văn Xương chủ khoa giáp, trước khó sau dễ, trung niên có danh, cần Quyền Lộc; gặp Thái Dương Thái Âm thi đỗ cao), tr.42 (Văn Khúc tài hoa, ưa đi cặp Văn Xương; Văn Xương gặp Hóa Khoa đỗ sớm), tr.43 (bài ca Xương Khúc: Thân Mệnh cực tốt, kỵ Dương Đà, Hỏa Linh, bị Không Vong xung phá thì đường quan gián đoạn; phú: Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu được gần vua), tr.44 (Xương Khúc gặp Lộc Tồn là kỳ cách), tr.72, tr.160 câu 119 (Văn Xương, Văn Khúc gặp Hóa Kỵ), tr.118 (nữ mệnh), tr.156 (Xương Khúc cần Nhật Nguyệt); số liệu quét 57.258 lá; phần còn lại theo thông lệ']
+sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tên cách có trong Hán văn quyển 1 (Cốt tủy phú); gán cho Xương Khúc ở Sửu Mùi là thông lệ Tử Vi Việt', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.41 (Văn Xương chủ khoa giáp, trước khó sau dễ, trung niên có danh, cần Quyền Lộc; gặp Thái Dương Thái Âm thi đỗ cao), tr.42 (Văn Khúc tài hoa, ưa đi cặp Văn Xương; Văn Xương gặp Hóa Khoa đỗ sớm), tr.43 (bài ca Xương Khúc: Thân Mệnh cực tốt, kỵ Dương Đà, Hỏa Linh, bị Không Vong xung phá thì đường quan gián đoạn; phú: Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu được gần vua), tr.44 (Xương Khúc gặp Lộc Tồn là kỳ cách), tr.72, tr.160 câu 119 (Văn Xương, Văn Khúc gặp Hóa Kỵ), tr.118 (nữ mệnh), tr.156 (Xương Khúc cần Nhật Nguyệt); số liệu quét 57.258 lá; phần còn lại theo thông lệ']
 book_notes:
 - 'tr.43, tr.44, tr.118: sách nhiều lần cho nữ mệnh Xương Khúc thông minh, giàu sang nhưng đa dâm, phúc không toàn.'
 - 'tr.44: Xương Khúc thủ Mệnh người tuổi Kỷ, Tân, Nhâm hạn gặp Thìn Tuất sách dặn phòng nạn sông nước.'
 - 'tr.160: Văn Khúc gặp Hóa Kỵ, hạn xấu sách cho nam mệnh phòng yểu.'
 ---
-**Tính chất:** Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Theo cách an sao, hai sao chỉ gặp nhau ở hai cung này: Mệnh Mùi khi sinh giờ Mão, Mệnh Sửu khi sinh giờ Dậu. Vì vậy câu sách "Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu thì được gần vua" (tr.43) luôn đúng với cách này. Văn Xương chủ học hành, thi cử; Văn Khúc chủ tài hoa, ăn nói; hai sao ưa đi cặp (tr.41–42), ngồi chung một cung là văn tinh hội đủ. Tên Văn Quế Văn Hoa là cách gọi của thông lệ Việt.
+**Tính chất:** Văn Xương và Văn Khúc cùng thủ Mệnh tại Sửu hoặc Mùi. Theo cách an sao, hai sao chỉ gặp nhau ở hai cung này: Mệnh Mùi khi sinh giờ Mão, Mệnh Sửu khi sinh giờ Dậu. Vì vậy câu sách "Xương Khúc ở Sửu Mùi, sinh giờ Mão Dậu thì được gần vua" (tr.43) luôn đúng với cách này. Văn Xương chủ học hành, thi cử; Văn Khúc chủ tài hoa, ăn nói; hai sao ưa đi cặp (tr.41–42), ngồi chung một cung là văn tinh hội đủ. Tên Văn Quế Văn Hoa có trong phú cổ; gán cho thế này là thông lệ Việt.
 
 **Biểu hiện:**
 - Con người: sáng dạ, ham đọc, nói và viết trôi chảy, phong thái nho nhã, dễ gây thiện cảm. Điểm yếu: hay mơ mộng, nói hay hơn làm, dễ mềm lòng.
