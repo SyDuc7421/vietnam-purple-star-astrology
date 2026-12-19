@@ -96,7 +96,8 @@ BRIGHTNESS_EXTRA: dict[str, dict[str, str]] = {
 }
 
 # Đắc tính theo Tử Vi Đẩu Số Toàn Thư ở mọi ô sách nêu rõ mà lệch tuvidaiviet về bậc
-# (tốt M/V · giữa Đ/B · hãm H), ưu tiên trên bảng lasotuvi (docs/decisions/008, 009). Trừ Thất Sát: sách tự mâu thuẫn.
+# (tốt M/V · giữa Đ/B · hãm H), ưu tiên trên bảng lasotuvi (docs/decisions/008, 009).
+# Thất Sát theo bản Hán văn vì bản dịch tự mâu thuẫn.
 # Golden test đổi giá trị nguồn theo bảng này.
 BRIGHTNESS_BOOK: dict[str, dict[str, str]] = {
     "tu_vi": {"ty": "V", "suu": "V", "mui": "V", "hoi": "V"},  # tr. 21: vượng Thân Hợi Thìn Tị Tí Sửu Mùi
@@ -110,6 +111,8 @@ BRIGHTNESS_BOOK: dict[str, dict[str, str]] = {
     "tham_lang": {"ty": "V", "ngo": "V"},  # tr. 32: vượng Tý Ngọ
     "cu_mon": {"than": "M", "hoi": "V"},  # tr. 34: miếu Thân, vượng Hợi
     "thien_luong": {"suu": "V", "mui": "V"},  # tr. 37: vượng Sửu Mùi
+    "that_sat": {"mao": "V", "dau": "V", "thin": "M", "tuat": "M", "suu": "M", "mui": "M",
+                 "ti": "B", "hoi": "B"},  # Hán văn quyển 3: miếu Thìn Tuất Sửu Mùi Dần Thân, vượng Tý Ngọ Mão Dậu, bình Tỵ Hợi, không hãm
     "pha_quan": {"thin": "V", "tuat": "V"},  # tr. 40: vượng Thìn Tuất
     # Phụ tinh (docs/decisions/009). Hóa Kỵ, Hóa Lộc: sách chỉ dẫn lời người Việt.
     "hoa_ky": {"ty": "M", "hoi": "M", "dan": "V", "mao": "V", "than": "V", "dau": "V"},  # tr. 49

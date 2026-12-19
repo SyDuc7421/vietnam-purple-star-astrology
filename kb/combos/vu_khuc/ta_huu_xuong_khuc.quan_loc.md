@@ -14,7 +14,7 @@ when:
 tests:
 - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M', ta_phu], ngo: [van_khuc]}}
 - {expect: false, at: tuat, stars: {tuat: ['vu_khuc:M', ta_phu], thin: [huu_bat]}, note: thiếu Văn Xương, Văn Khúc}
-- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:H', ta_phu, van_xuong]}, note: Vũ Khúc chỉ đắc}
+- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:V', ta_phu, van_xuong]}, note: Vũ Khúc chỉ đắc}
 ---
 **Tính chất:** Vũ Khúc miếu vượng ở Quan Lộc đã mạnh về điều hành, kỷ luật. Có Tả Phù hoặc Hữu Bật (người trợ giúp) cùng Văn Xương hoặc Văn Khúc (học thức, giấy tờ) hội về, một trong số đó đồng cung, sách cho là ngành võ dễ làm lớn; thêm Hóa Khoa, Hóa Quyền, Hóa Lộc thì vừa có chức vừa giàu.
 

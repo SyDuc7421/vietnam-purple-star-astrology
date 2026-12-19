@@ -12,8 +12,8 @@ when:
   - palace_has_any: [tham_lang, that_sat, thien_tuong]
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
-- {expect: true, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:H', kinh_duong]}}
-- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:H']}, note: không có sát tinh đồng cung}
+- {expect: true, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:V', kinh_duong]}}
+- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:V']}, note: không có sát tinh đồng cung}
 - {expect: false, at: ty, stars: {ty: ['vu_khuc:V', 'thien_phu:M', kinh_duong]}, note: cùng Thiên Phủ chứ không phải Tham Lang, Thất Sát, Thiên Tướng}
 ---
 **Tính chất:** Sách cho Vũ Khúc ở Phụ Mẫu là duyên với cha mẹ mỏng từ sớm, sống xa cha mẹ thì đỡ. Khi Vũ Khúc đi cùng Tham Lang, Thất Sát hoặc Thiên Tướng mà có thêm sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung, sách nói sự xa cách nặng hơn.

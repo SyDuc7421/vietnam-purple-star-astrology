@@ -18,7 +18,7 @@ Giữ bảng lasotuvi/tuvidaiviet làm nền. Chỉ đè các ô sách nói rõ 
 | Thiên Cơ | Hợi | hãm | bình | tr. 24: "Bình thường Tị Hợi" |
 
 **Không đổi:**
-- Thất Sát ở Mão, Dậu (engine hãm, phú ghi "vô hãm"): sách tự mâu thuẫn — lời chú cùng trang nói Trần Đoàn có nêu hãm địa. Giữ engine.
+- (Đã thay bằng quyết định 2026-12-19 ở cuối file.) Thất Sát ở Mão, Dậu (engine hãm, phú ghi "vô hãm"): sách tự mâu thuẫn — lời chú cùng trang nói Trần Đoàn có nêu hãm địa. Giữ engine.
 - Các ô lệch giữa tốt và giữa (vd Tử Vi Tý: sách vượng, engine bình; Thiên Phủ Thân: sách bình, engine miếu; Liêm Trinh Thìn Tuất: sách bình, engine miếu).
 - Ô sách không nêu.
 - Đắc tính phụ tinh (sách có bảng riêng cho Văn Xương, Văn Khúc, Đà La… — chưa đối chiếu).
@@ -53,3 +53,14 @@ Câu tr. 29 "miếu địa Dần Thân, Tí Ngọ bình thường Thìn, Tuất,
 - `BRIGHTNESS_BOOK["liem_trinh"]` bỏ Tý, Ngọ (lasotuvi vượng, cùng bậc tốt với sách) → tổng 31 ô chính tinh.
 - KB Liêm Trinh: nội dung cùng Thiên Tướng (Tý, Ngọ) chuyển từ `*.dac_binh` sang `*.mieu_vuong` (Mệnh, Điền Trạch, Phụ Mẫu, Quan Lộc, Tài Bạch, Thiên Di, Nô Bộc).
 - Câu phú `liem_tuong_mieu`: gloss nhận cả Tý, Ngọ; test Liêm Tướng đồng cung ở Tý đổi thành khớp.
+
+## Mở rộng (2026-12-19): Thất Sát theo bản Hán văn
+Bản dịch Việt tự mâu thuẫn về Thất Sát (tr. 39), còn bản Hán văn thống nhất: 「七杀 庙辰戌丑未寅申 旺子午卯酉 平巳亥 无陷」 (quyển 3, 论诸星同垣…), 「卯酉宫旺地，与武曲同度」 (quyển 2, 一 命宫). Người dùng giao tự quyết, chọn theo đề xuất ở `docs/open-questions.md` E9.
+
+- `BRIGHTNESS_BOOK["that_sat"]`: Mão Dậu vượng, Thìn Tuất Sửu Mùi miếu, Tỵ Hợi bình. Dần Thân Tý Ngọ giữ nguyên (đã sáng).
+- Thất Sát không còn ô hãm: bỏ 12 entry `that_sat.*.ham`; `dac_binh` chỉ còn Tỵ, Hợi (cùng Tử Vi), các cung khác vào `mieu_vuong`; 24 entry viết lại.
+- Rule `that_sat_quan_loc` khớp 4,3% → 7,0% lá; `quan_tu_tai_da` 7,1% → 6,7%.
+- Tổ hợp viết cho "Thất Sát hãm": ở Phúc Đức và Tử Tức đọc là Tỵ, Hợi (bậc thấp nhất, diễn giải); ở Tật Ách bỏ điều kiện hãm vì câu gốc không đòi.
+- Chỗ chưa khớp: quyển 1 và quyển 2 vẫn có vài câu nói "Thất Sát ở hãm địa" mà không nêu cung nào.
+
+**Các ô khác lệch Hán văn vẫn giữ** (E8, E10–E14): bảng hiện tại theo bản dịch, và Hán văn tự mâu thuẫn ở nhiều ô. Đáng chú ý nhất là Phá Quân ở Dần, Thân, Tỵ, Hợi: engine hãm theo bản dịch tr. 40, Hán văn chỉ hãm Mão, Dậu. Danh sách từng ô: `docs/research/2026-12-18-bang-tinh-han-van.md`.

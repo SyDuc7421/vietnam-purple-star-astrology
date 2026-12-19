@@ -10,8 +10,8 @@ when:
   all:
   - palace_has_all: [vu_khuc, that_sat, hoa_tinh]
 tests:
-- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', hoa_tinh]}}
-- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H'], dau: [hoa_tinh]}, note: Hỏa Tinh ở đối cung}
+- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V', hoa_tinh]}}
+- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V'], dau: [hoa_tinh]}, note: Hỏa Tinh ở đối cung}
 ---
 **Tính chất:** Vũ Khúc với Thất Sát (Mão, Dậu) đã là bộ đôi cương, nóng, thích làm nhanh. Thêm Hỏa Tinh đồng cung thì như lửa gặp kim loại: quyết liệt, bốc đồng. Sách cho là vì tiền bạc mà gặp hại, tức tai họa đến từ chính chuyện tiền.
 

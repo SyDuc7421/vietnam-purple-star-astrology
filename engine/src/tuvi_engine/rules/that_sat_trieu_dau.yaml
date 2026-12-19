@@ -49,7 +49,7 @@ tests:
   real_chart: {dob: '1940-01-15', hour: 9, gender: male}
   menh: thin
   stars:
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
 - expect: true
   real_chart: {dob: '1943-02-01', hour: 1, gender: male}
   menh: ty

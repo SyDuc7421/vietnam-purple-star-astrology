@@ -10,8 +10,8 @@ when:
   - palace_has_any: [ta_phu, huu_bat]
   - trine_has_all: [ta_phu, huu_bat]
 tests:
-- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', ta_phu], dau: [huu_bat]}}
-- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', ta_phu]}, note: thiếu Hữu Bật}
+- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B', ta_phu], dau: [huu_bat]}}
+- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B', ta_phu]}, note: thiếu Hữu Bật}
 ---
 **Tính chất:** Tả Phù, Hữu Bật là hai sao phò tá. Tử Vi ở Thiên Di có Tả Hữu thì như người đứng đầu ra ngoài có tùy tùng: sách cho là xuất ngoại được quý nhân giúp, phát phúc.
 

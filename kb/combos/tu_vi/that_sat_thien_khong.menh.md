@@ -9,9 +9,9 @@ when:
   - palace_has: [tu_vi, that_sat]
   - trine_has_any: [thien_khong]
 tests:
-- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V', thien_khong]}}
-- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V'], hoi: [thien_khong]}, note: Thiên Không xung chiếu}
-- {expect: false, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V']}, note: thiếu Thiên Không}
+- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B', thien_khong]}}
+- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B'], hoi: [thien_khong]}, note: Thiên Không xung chiếu}
+- {expect: false, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B']}, note: thiếu Thiên Không}
 ---
 **Tính chất:** Tử Vi cùng Thất Sát vốn là bộ sao của quyền lực và hành động. Thiên Không làm trống, làm hụt, nên sách cho rằng danh có mà thực không nhiều: phần được hưởng chủ yếu là tiếng tăm, nền nếp của cha ông để lại.
 

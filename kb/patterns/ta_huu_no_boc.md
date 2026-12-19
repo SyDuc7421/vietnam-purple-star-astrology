@@ -1,6 +1,6 @@
 ---
 key: pattern.ta_huu_no_boc
-version: 2
+version: 3
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,6 +17,6 @@ sources:
 
 **Khi nào mạnh, yếu:** Mạnh khi đủ cả Tả Phù và Hữu Bật ở Nô Bộc hoặc hai cung tam hợp. Cần chọn lọc khi có sát tinh, Đại Hao, Tiểu Hao hoặc Hóa Kỵ cùng cung.
 
-**Đọc cùng các cách khác:** Sao chủ ở Nô Bộc cho biết kiểu người quanh mình. Nếu là Cự Môn, Thất Sát hoặc Phá Quân hãm thì người giúp vẫn đông nhưng dễ có oán trách, lấn lướt: nên chọn ít người để giao việc quan trọng. Tả Phù ở đây chỉ có ở người sinh giờ Mão, nên luôn đi cùng Thân cư Thiên Di: quan hệ bên ngoài là trục của đời, và bạn bè là người mở đường.
+**Đọc cùng các cách khác:** Sao chủ ở Nô Bộc cho biết kiểu người quanh mình. Nếu là Thất Sát, hoặc Cự Môn, Phá Quân hãm thì người giúp vẫn đông nhưng dễ có oán trách, lấn lướt: nên chọn ít người để giao việc quan trọng. Tả Phù ở đây chỉ có ở người sinh giờ Mão, nên luôn đi cùng Thân cư Thiên Di: quan hệ bên ngoài là trục của đời, và bạn bè là người mở đường.
 
 **Cần lưu ý:** Nên phân rõ bạn và người làm, có thỏa thuận viết ra khi hùn hạp. Nhờ nhiều thì cũng nên đáp lại đều.

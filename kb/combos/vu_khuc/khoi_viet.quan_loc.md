@@ -13,7 +13,7 @@ when:
 tests:
 - {expect: true, at: suu, stars: {suu: ['vu_khuc:M', 'tham_lang:M', thien_khoi], mui: [thien_viet]}}
 - {expect: false, at: suu, stars: {suu: ['vu_khuc:M', 'tham_lang:M', thien_khoi]}, note: thiếu Thiên Việt}
-- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', thien_khoi], mui: [thien_viet]}, note: Vũ Khúc chỉ đắc}
+- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V', thien_khoi], mui: [thien_viet]}, note: Vũ Khúc chỉ đắc}
 ---
 **Tính chất:** Vũ Khúc miếu vượng ở Quan Lộc là người làm việc cứng rắn, giỏi quản lý tiền và việc. Thiên Khôi, Thiên Việt là hai sao quý nhân, cơ hội được cất nhắc. Sách gọi tổ hợp này là người vừa có tài vừa có chức: giỏi kiếm tiền mà cũng được giao quyền.
 

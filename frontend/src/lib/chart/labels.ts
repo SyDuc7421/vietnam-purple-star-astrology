@@ -138,7 +138,7 @@ export const COMBO_LABEL: Record<string, string> = {
   thien_dong: "Thiên Đồng", thien_phu: "Thiên Phủ", tu_vi: "Tử Vi", tuong_quan_loc_ma: "Tướng Quân, Lộc, Mã",
   vu_khuc: "Vũ Khúc",
   cu_mon_dan: "Cự Môn ở Dần", cu_mon_dau: "Cự Môn ở Dậu", cu_mon_mao: "Cự Môn ở Mão", cu_mon_than: "Cự Môn ở Thân",
-  ham_sat: "hãm, gặp sát tinh", liem_trinh: "Liêm Trinh", nhat_nguyet_tuan_triet: "Thái Dương, Thái Âm, Tuần Triệt",
+  ham_sat: "ở Tỵ/Hợi, gặp sát tinh", liem_trinh: "Liêm Trinh", nhat_nguyet_tuan_triet: "Thái Dương, Thái Âm, Tuần Triệt",
   da_la_ham: "Đà La hãm", da_la_tu_mo_tu_phu: "Đà La ở tứ mộ, Tử Phủ", giap_liem_sat: "Liêm Trinh, Thất Sát giáp cung",
   hoa_khoa_van: "Hóa Khoa, văn tinh", hoa_linh_ham: "Hỏa Linh hãm", hoa_linh_tu_phu: "Hỏa Linh sáng, Tử Phủ, Tham Lang",
   hoa_quyen_cat: "Hóa Quyền, cát tinh", hong_loan_bat_toa: "Hồng Loan, Bát Tọa",

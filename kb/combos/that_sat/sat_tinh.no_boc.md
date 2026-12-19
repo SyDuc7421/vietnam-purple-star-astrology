@@ -14,8 +14,8 @@ when:
         min: 2
         where: trine
 tests:
-- {"expect": true, "at": "thin", "stars": {"thin": ["that_sat:H", "kinh_duong"]}}
-- {"expect": false, "at": "thin", "stars": {"thin": ["that_sat:H"]}}
+- {"expect": true, "at": "thin", "stars": {"thin": ["that_sat:M", "kinh_duong"]}}
+- {"expect": false, "at": "thin", "stars": {"thin": ["that_sat:M"]}}
 ---
 **Tính chất:** Thất Sát ở Nô Bộc vốn là người dưới khó trị; thêm sát tinh thì sách dặn phải hết sức cẩn thận. Sức mạnh của người quanh mình dễ quay thành đối đầu hoặc mất mát tài sản.
 

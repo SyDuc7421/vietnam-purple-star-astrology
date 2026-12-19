@@ -13,9 +13,9 @@ when:
   - palace_has_any: [dia_khong, dia_kiep]
   - trine_has_all: [dia_khong, dia_kiep]
 tests:
-- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', dia_khong], hoi: [dia_kiep]}}
-- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', dia_khong]}, note: thiếu Địa Kiếp}
-- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V'], hoi: [dia_khong, dia_kiep]}, note: Không Kiếp đều ở ngoài cung}
+- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B', dia_khong], hoi: [dia_kiep]}}
+- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B', dia_khong]}, note: thiếu Địa Kiếp}
+- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B'], hoi: [dia_khong, dia_kiep]}, note: Không Kiếp đều ở ngoài cung}
 ---
 **Tính chất:** Địa Không, Địa Kiếp là hai sao làm hụt, làm trống. Tử Vi là sao gom quyền, giữ của; gặp Không Kiếp thì cái nắm trong tay dễ vuột: dựng được việc lớn mà nền không chắc, thành rồi lại hụt. Sách nhấn mạnh nhất khi Tử Vi ở Mão, Dậu (bình, cùng Tham Lang): phần nhiều hướng về tu hành.
 

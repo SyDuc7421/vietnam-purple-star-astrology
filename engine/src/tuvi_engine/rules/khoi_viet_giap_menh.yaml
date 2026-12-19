@@ -41,7 +41,7 @@ tests:
   real_chart: {dob: '1942-04-30', hour: 0, gender: male}
   menh: thin
   stars:
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     mao: [thien_khoi]
     ti: [thien_viet]
   effects: []
@@ -89,7 +89,7 @@ tests:
   real_chart: {dob: '1943-02-17', hour: 10, gender: male}
   menh: thin
   stars:
-    thin: ['that_sat:H', ta_phu]
+    thin: ['that_sat:M', ta_phu]
     tuat: [huu_bat]
     mao: [thien_khoi]
     ti: [thien_viet]
@@ -100,7 +100,7 @@ tests:
   real_chart: {dob: '1963-09-30', hour: 5, gender: male}
   menh: thin
   stars:
-    thin: ['that_sat:H', hoa_tinh, dia_kiep]
+    thin: ['that_sat:M', hoa_tinh, dia_kiep]
     mao: [thien_khoi]
     ti: [thien_viet]
   effects: [lower]

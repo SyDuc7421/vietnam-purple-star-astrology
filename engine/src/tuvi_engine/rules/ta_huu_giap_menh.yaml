@@ -120,7 +120,7 @@ tests:
   tuan: [ngo, mui]
   triet: [than, dau]
   stars:
-    mui: ['liem_trinh:D', 'that_sat:D']
+    mui: ['liem_trinh:D', 'that_sat:M']
     ty: ['thai_duong:H', 'hoa_ky:M@thai_duong']
     suu: ['linh_tinh:H']
     dan: ['thai_am:H']

@@ -8,7 +8,7 @@ when:
   all:
   - palace_has_all: [vu_khuc, that_sat]
 tests:
-- {"expect": true, "at": "mao", "stars": {"mao": ["vu_khuc:D", "that_sat:H"]}}
+- {"expect": true, "at": "mao", "stars": {"mao": ["vu_khuc:D", "that_sat:V"]}}
 - {"expect": false, "at": "mao", "stars": {"mao": ["vu_khuc:D"]}}
 ---
 **Tính chất:** Hai sao cứng gặp nhau ở cung người dưới quyền, sách cho là dễ bị phản. Người quanh mình có tài và có chí riêng, không dễ chịu đứng dưới ai lâu.

@@ -77,7 +77,7 @@ tests:
   at: ti
   than: mui
   stars:
-    ti: ['tu_vi:M', 'that_sat:V', 'loc_ton:D', 'van_xuong:D']
+    ti: ['tu_vi:M', 'that_sat:B', 'loc_ton:D', 'van_xuong:D']
     dau: ['van_khuc:H', thien_viet]
     hoi: [thien_khoi]
   tuan: [ngo, mui]

@@ -70,7 +70,7 @@ tests:
   menh: than
   stars:
     ty: ['tham_lang:V', 'kinh_duong:H']
-    thin: ['that_sat:H', 'dia_kiep:H']
+    thin: ['that_sat:M', 'dia_kiep:H']
     than: ['pha_quan:H', 'hoa_tinh:H', 'linh_tinh:H']
   tuan: [than, dau]
   triet: [dan, mao]
@@ -83,7 +83,7 @@ tests:
   stars:
     ty: ['tham_lang:V', 'kinh_duong:H']
     dan: ['dia_khong:D']
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     than: ['pha_quan:H', 'dia_kiep:D']
   tuan: [than, dau]
   triet: [dan, mao]
@@ -96,7 +96,7 @@ tests:
   stars:
     suu: ['pha_quan:V', 'da_la:D']
     ti: ['tham_lang:H', 'hoa_loc:D@liem_trinh']
-    dau: ['that_sat:H']
+    dau: ['that_sat:V']
   tuan: [ngo, mui]
   triet: [than, dau]
   effects: [raise]
@@ -124,7 +124,7 @@ tests:
   menh: than
   stars:
     ty: ['tham_lang:V', 'dia_khong:H']
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     mui: ['kinh_duong:D']
     than: ['pha_quan:H', 'hoa_tinh:H']
   tuan: [ngo, mui]
@@ -159,7 +159,7 @@ tests:
   stars:
     mao: ['pha_quan:H']
     mui: ['tham_lang:M', 'da_la:D']
-    hoi: ['that_sat:V']
+    hoi: ['that_sat:B']
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
@@ -171,7 +171,7 @@ tests:
   stars:
     ty: ['tham_lang:V']
     suu: ['da_la:D']
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     than: ['pha_quan:H']
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -182,7 +182,7 @@ tests:
   real_chart: {dob: '1945-04-12', hour: 3, gender: male}
   menh: suu
   stars:
-    suu: ['that_sat:D']
+    suu: ['that_sat:M']
     dan: ['da_la:H']
     ti: ['pha_quan:H']
     dau: ['tham_lang:H']
@@ -197,7 +197,7 @@ tests:
   stars:
     dan: ['pha_quan:H', 'da_la:H']
     ngo: ['tham_lang:V']
-    tuat: ['that_sat:H']
+    tuat: ['that_sat:M']
   tuan: [thin, ti]
   triet: [ngo, mui]
   effects: []
@@ -208,7 +208,7 @@ tests:
   menh: than
   stars:
     ty: ['tham_lang:V', 'kinh_duong:H']
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     than: ['pha_quan:H']
   tuan: [than, dau]
   triet: [dan, mao]
@@ -220,7 +220,7 @@ tests:
   menh: ty
   stars:
     ty: ['tham_lang:V']
-    thin: ['that_sat:H']
+    thin: ['that_sat:M']
     than: ['pha_quan:H', 'loc_ton:B']
   tuan: [than, dau]
   triet: [ngo, mui]
@@ -233,7 +233,7 @@ tests:
   stars:
     mao: ['pha_quan:H']
     mui: ['tham_lang:M', 'da_la:D']
-    hoi: ['that_sat:V', 'hoa_tinh:H']
+    hoi: ['that_sat:B', 'hoa_tinh:H']
   tuan: [than, dau]
   triet: [ngo, mui]
   effects: []
@@ -243,7 +243,7 @@ tests:
   real_chart: {dob: '1971-04-12', hour: 11, gender: male}
   menh: ti
   stars:
-    suu: ['that_sat:D']
+    suu: ['that_sat:M']
     ti: ['pha_quan:H']
     dau: ['tham_lang:H', 'loc_ton:B']
   tuan: [dan, mao]

@@ -47,7 +47,7 @@ tests:
   menh: mui
   than: dau
   stars:
-    mui: ['liem_trinh:D', 'that_sat:D']
+    mui: ['liem_trinh:D', 'that_sat:M']
   effects: []
   notes: []
   note: đủ điều kiện, không ghi chú
@@ -58,7 +58,7 @@ tests:
   stars:
     suu: ['da_la:D']
     mao: ['kinh_duong:H', 'hoa_tinh:D']
-    mui: ['liem_trinh:D', 'that_sat:D', 'hoa_loc:B@liem_trinh']
+    mui: ['liem_trinh:D', 'that_sat:M', 'hoa_loc:B@liem_trinh']
   effects: [raise]
   notes: [gap_loc]
   note: 'có ghi chú: gap_loc'
@@ -67,7 +67,7 @@ tests:
   menh: suu
   than: mao
   stars:
-    suu: ['liem_trinh:D', 'that_sat:D', 'hoa_ky:D@liem_trinh']
+    suu: ['liem_trinh:D', 'that_sat:M', 'hoa_ky:D@liem_trinh']
   effects: [lower]
   notes: [gap_ky]
   note: 'có ghi chú: gap_ky'
@@ -76,7 +76,7 @@ tests:
   menh: suu
   than: dau
   stars:
-    suu: ['liem_trinh:D', 'that_sat:D', 'dia_khong:H', 'hoa_tinh:B']
+    suu: ['liem_trinh:D', 'that_sat:M', 'dia_khong:H', 'hoa_tinh:B']
     dau: ['dia_kiep:H']
   effects: [lower]
   notes: [gap_sat]
@@ -88,7 +88,7 @@ tests:
   stars:
     suu: ['da_la:D']
     mao: ['kinh_duong:H']
-    mui: ['liem_trinh:D', 'that_sat:D', 'hoa_tinh:H', 'hoa_loc:B@liem_trinh']
+    mui: ['liem_trinh:D', 'that_sat:M', 'hoa_tinh:H', 'hoa_loc:B@liem_trinh']
   effects: [raise, lower]
   notes: [gap_loc, gap_sat]
   note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
@@ -98,7 +98,7 @@ tests:
   than: hoi
   stars:
     suu: ['da_la:D']
-    ti: ['that_sat:V', 'hoa_tinh:D']
+    ti: ['that_sat:B', 'hoa_tinh:D']
     dau: ['liem_trinh:H', 'hoa_loc:M@liem_trinh']
   note: 'biên: Liêm Trinh ở tam phương, không đồng cung'
 - expect: false

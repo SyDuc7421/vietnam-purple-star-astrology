@@ -8,8 +8,8 @@ when:
   all:
   - palace_has_all: [liem_trinh, that_sat]
 tests:
-- {"expect": true, "at": "suu", "stars": {"suu": ["liem_trinh:D", "that_sat:D"]}}
-- {"expect": false, "at": "suu", "stars": {"suu": ["that_sat:D"]}}
+- {"expect": true, "at": "suu", "stars": {"suu": ["liem_trinh:D", "that_sat:M"]}}
+- {"expect": false, "at": "suu", "stars": {"suu": ["that_sat:M"]}}
 ---
 **Tính chất:** Sách nói hai ý gần nhau: người dưới không đắc lực và dễ quay lưng. Liêm Trinh mang tính hơn thua, Thất Sát mang tính tự quyết, nên khó giữ được người chịu làm theo ý mình.
 

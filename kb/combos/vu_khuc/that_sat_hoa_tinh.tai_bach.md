@@ -10,8 +10,8 @@ when:
   all:
   - palace_has_all: [vu_khuc, that_sat, hoa_tinh]
 tests:
-- {expect: true, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:H', hoa_tinh]}}
-- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:H']}, note: thiếu Hỏa Tinh}
+- {expect: true, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:V', hoa_tinh]}}
+- {expect: false, at: dau, stars: {dau: ['vu_khuc:D', 'that_sat:V']}, note: thiếu Hỏa Tinh}
 ---
 **Tính chất:** Vũ Khúc cùng Thất Sát ở Tài Bạch là tay trắng làm nên, tiền kiếm bằng sức và sự liều. Hỏa Tinh đồng cung làm mọi thứ nhanh và gắt hơn: tiền đến nhanh, rủi ro cũng đến nhanh. Sách cho tổ hợp này là vì tiền mà chuốc họa.
 

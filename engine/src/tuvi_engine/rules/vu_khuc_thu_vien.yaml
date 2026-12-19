@@ -5,8 +5,7 @@ definition: >-
   mục này nhưng có ý gần: tr.144 Mệnh Mão có Vũ Khúc hợp tuổi Ất, Tân, tr.146 Vũ Khúc thủ Mão phúc dày. Sách có chỗ nói
   khác: quyển 3 giảng câu "Vũ Khúc miếu viên uy danh lừng lẫy" là Mệnh ở Thìn Tuất, Sửu Mùi kém hơn (bản dịch tr.153
   cũng vậy); đó là câu về Vũ Khúc miếu, tên khác, không gộp vào rule này. Theo cách an sao Vũ Khúc ở Mão luôn đồng cung
-  Thất Sát. Đắc tính engine: Vũ Khúc đắc, Thất Sát hãm ở Mão (decision 008), trong khi bảng quyển 3 cho Thất Sát vượng ở
-  Mão Dậu. Quyển 1 mục Vũ Khúc còn nói ngược: Vũ Khúc hội sát, hao, tù ở cung Chấn (Mão) thì dễ gặp nạn (tr.27 chép với Phá
+  Thất Sát. Đắc tính engine: Vũ Khúc đắc, Thất Sát vượng ở Mão (decision 008, theo bảng quyển 3). Quyển 1 mục Vũ Khúc còn nói ngược: Vũ Khúc hội sát, hao, tù ở cung Chấn (Mão) thì dễ gặp nạn (tr.27 chép với Phá
   Quân, Liêm Trinh); hai sao đó luôn ở tam phương Mệnh này, nên KB chỉ tả tính chất, không hứa quý hiển. gap_quyen_loc_khoi_viet theo quyển 1 Thập đẳng luận, mục võ chức (tr.150): Vũ Khúc Thất Sát tọa Mệnh thêm
   Quyền Lộc, Khôi Việt củng; sách đòi sao ở cung miếu vượng, theo engine Mão không đạt nên vế này bỏ;
   rule không đòi Tam Thai, Bát Tọa. tuoi_hop_cach: tuổi Ất, Tân, quyển 2 cũng nêu hai tuổi này cho Vũ Khúc, Thất Sát ở Mão
@@ -62,7 +61,7 @@ tests:
   than: ti
   year_stem: binh
   stars:
-    mao: ['vu_khuc:D', 'that_sat:H']
+    mao: ['vu_khuc:D', 'that_sat:V']
     dau: [thien_viet]
     hoi: [thien_khoi]
   tuan: [ngo, mui]
@@ -76,7 +75,7 @@ tests:
   than: mao
   year_stem: mau
   stars:
-    mao: ['vu_khuc:D', 'that_sat:H']
+    mao: ['vu_khuc:D', 'that_sat:V']
     mui: [thien_viet]
     hoi: ['hoa_loc:H@tham_lang']
   tuan: [ngo, mui]
@@ -90,7 +89,7 @@ tests:
   than: dau
   year_stem: giap
   stars:
-    mao: ['vu_khuc:D', 'that_sat:H', 'kinh_duong:H']
+    mao: ['vu_khuc:D', 'that_sat:V', 'kinh_duong:H']
     mui: [thien_viet, 'hoa_quyen:V@pha_quan']
     hoi: ['hoa_loc:H@liem_trinh']
   tuan: [ngo, mui]
@@ -104,7 +103,7 @@ tests:
   than: hoi
   year_stem: binh
   stars:
-    mao: ['vu_khuc:D', 'that_sat:H', 'dia_kiep:H']
+    mao: ['vu_khuc:D', 'that_sat:V', 'dia_kiep:H']
     mui: ['dia_khong:H']
     dau: [thien_viet]
     hoi: ['linh_tinh:H', thien_khoi]
@@ -119,7 +118,7 @@ tests:
   than: dau
   year_stem: at
   stars:
-    mao: ['vu_khuc:D', 'that_sat:H']
+    mao: ['vu_khuc:D', 'that_sat:V']
     mui: ['linh_tinh:H']
   tuan: [ngo, mui]
   triet: [ngo, mui]
@@ -135,7 +134,7 @@ tests:
     suu: [thien_khoi, 'hoa_quyen:D@pha_quan']
     mao: ['kinh_duong:H']
     ti: ['hoa_loc:D@liem_trinh']
-    dau: ['vu_khuc:D', 'that_sat:H']
+    dau: ['vu_khuc:D', 'that_sat:V']
   tuan: [ngo, mui]
   triet: [than, dau]
   note: 'biên: Vũ Khúc, Thất Sát ở Dậu, sách chỉ nhận Mão'

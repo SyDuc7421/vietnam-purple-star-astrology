@@ -11,9 +11,9 @@ when:
   - palace_has: vu_khuc
   - palace_has_any: [kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep]
 tests:
-- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', linh_tinh]}}
+- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V', linh_tinh]}}
 - {expect: true, at: tuat, stars: {tuat: ['vu_khuc:M', da_la]}}
-- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H'], dau: [linh_tinh]}, note: Linh Tinh chỉ ở đối cung}
+- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V'], dau: [linh_tinh]}, note: Linh Tinh chỉ ở đối cung}
 ---
 **Tính chất:** Vũ Khúc ở Phu Thê đã là duyên dễ trắc trở, sách khuyên lập gia đình muộn. Có sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung thì cái cứng của Vũ Khúc bị khuếch đại. Sách cho nặng nhất khi Vũ Khúc đi cùng Thất Sát (Mão, Dậu): hôn nhân có thể phải qua hơn một lần mới yên.
 

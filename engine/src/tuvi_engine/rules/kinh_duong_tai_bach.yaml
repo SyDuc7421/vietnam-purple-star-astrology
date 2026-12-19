@@ -99,7 +99,7 @@ tests:
   at: dau
   than: mao
   stars:
-    dau: ['vu_khuc:D', 'that_sat:H', 'linh_tinh:H', 'van_xuong:H']
+    dau: ['vu_khuc:D', 'that_sat:V', 'linh_tinh:H', 'van_xuong:H']
     suu: ['da_la:D', thien_khoi]
     ti: ['van_khuc:D', 'hoa_loc:D']
     mao: ['kinh_duong:H', 'hoa_tinh:D']

@@ -10,8 +10,8 @@ when:
   - palace_has_any: [dia_khong, dia_kiep]
   - trine_has_all: [dia_khong, dia_kiep]
 tests:
-- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', dia_kiep], mui: [dia_khong]}}
-- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:H', dia_kiep]}, note: thiếu Địa Không}
+- {expect: true, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V', dia_kiep], mui: [dia_khong]}}
+- {expect: false, at: mao, stars: {mao: ['vu_khuc:D', 'that_sat:V', dia_kiep]}, note: thiếu Địa Không}
 ---
 **Tính chất:** Vũ Khúc ở Điền Trạch chủ tài sản tích lũy bằng sức mình. Địa Không, Địa Kiếp là hai sao làm trống, làm mất. Sách cho tổ hợp này là nhà đất vô thường: có lúc nhiều, có lúc hết sạch.
 

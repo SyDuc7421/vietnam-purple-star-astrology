@@ -77,7 +77,7 @@ tests:
     ty: ['thai_am:V']
     suu: ['vu_khuc:M', 'tham_lang:M']
     dan: ['thai_duong:V']
-    ti: ['tu_vi:M', 'that_sat:V', 'van_khuc:D', 'hoa_khoa:D@tu_vi']
+    ti: ['tu_vi:M', 'that_sat:B', 'van_khuc:D', 'hoa_khoa:D@tu_vi']
     dau: ['linh_tinh:H', 'van_xuong:H']
   tuan: [ngo, mui]
   triet: [ngo, mui]

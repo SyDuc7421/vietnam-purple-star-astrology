@@ -18,9 +18,9 @@ when:
       - palace_has_any: [dia_khong, dia_kiep]
       - trine_has_all: [dia_khong, dia_kiep]
 tests:
-- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V', dia_khong], ti: [dia_kiep]}}
-- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V', da_la]}, note: Đà La đồng cung}
-- {expect: false, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V', dia_khong]}, note: thiếu Địa Kiếp}
+- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B', dia_khong], ti: [dia_kiep]}}
+- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B', da_la]}, note: Đà La đồng cung}
+- {expect: false, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B', dia_khong]}, note: thiếu Địa Kiếp}
 ---
 **Tính chất:** Tử Vi ở Điền Trạch vốn chủ nhà cửa ruộng vườn tốt tươi. Sách cho bị Hỏa Tinh, Linh Tinh, Kình Dương, Đà La hoặc Địa Không, Địa Kiếp thì tài sản lúc còn lúc phải bán: có gây dựng nhưng không giữ trọn.
 

@@ -1,6 +1,6 @@
 ---
 key: pattern.that_sat_quan_loc
-version: 1
+version: 2
 status: draft
 sources:
 - tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)
@@ -17,6 +17,6 @@ sources:
 
 **Khi nào mạnh, yếu:** Mạnh khi tam phương Quan Lộc có Hóa Quyền hoặc Hóa Lộc. Gập ghềnh khi nhiều sát tinh hoặc Quan Lộc bị Tuần, Triệt.
 
-**Đọc cùng các cách khác:** Luôn đi cùng Sát Phá Tham: cách đó nói cả đời nhiều biến động, cách này chỉ ra rằng biến động tập trung ở nghề. Mệnh khi đó luôn có Tham Lang nên sự khéo giao tế của Mệnh bù cho nét cứng ở chỗ làm. Ở Tỵ, Hợi Thất Sát đi cùng Tử Vi: nếu hiện tổ hợp Tử Vi gặp Tứ Sát ở Quan Lộc thì hiểu là vẫn có uy, nhưng đường lên chật hơn.
+**Đọc cùng các cách khác:** Luôn đi cùng Sát Phá Tham: cách đó nói cả đời nhiều biến động, cách này chỉ ra rằng biến động tập trung ở nghề. Mệnh khi đó luôn có Tham Lang nên sự khéo giao tế của Mệnh bù cho nét cứng ở chỗ làm. Ở Sửu, Mùi Thất Sát đi cùng Liêm Trinh, ở Mão, Dậu đi cùng Vũ Khúc: nghề càng nghiêng về kỷ luật, kỹ thuật, tiền bạc.
 
 **Cần lưu ý:** Trước khi từ chối hoặc phản đối, nên chờ một nhịp rồi hãy trả lời. Ghi công người khác trước mặt mọi người sẽ giúp bạn đi xa hơn.

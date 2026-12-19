@@ -9,9 +9,9 @@ when:
   - palace_has: [tu_vi, that_sat]
   - trine_has_any: [hoa_quyen]
 tests:
-- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V', hoa_quyen]}}
-- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:V'], mao: [hoa_quyen]}, note: Hóa Quyền ở tam hợp}
-- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:V']}, note: thiếu Hóa Quyền}
+- {expect: true, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B', hoa_quyen]}}
+- {expect: true, at: hoi, stars: {hoi: ['tu_vi:V', 'that_sat:B'], mao: [hoa_quyen]}, note: Hóa Quyền ở tam hợp}
+- {expect: false, at: ti, stars: {ti: ['tu_vi:M', 'that_sat:B']}, note: thiếu Hóa Quyền}
 ---
 **Tính chất:** Tử Vi cùng Thất Sát (Tỵ, Hợi): sao chủ chế được sao tướng, sách gọi là đem Thất Sát làm uy quyền, thuộc cách võ. Thêm Hóa Quyền thì sách cho là cái hung của Thất Sát lại hóa thành điềm lành, công danh hiển đạt.
 

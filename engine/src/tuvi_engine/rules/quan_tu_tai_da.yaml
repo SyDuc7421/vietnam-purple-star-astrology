@@ -5,7 +5,8 @@ definition: >-
   Sát' đọc là có ít nhất một sao đồng cung, diễn giải: đủ bốn sao cùng Mệnh không xảy ra. Mệnh vô chính diệu không
   tính; Mệnh có thêm một chính tinh đang sáng cũng không tính (diễn giải). sat_dac_dia theo tr.160 câu 110 (hung tinh
   đắc địa phát như sấm), tr.142. gap_cat theo nguyên tắc sao tốt nhiều thì gỡ (tr.158 câu 86, 87). gap_khong_kiep,
-  gap_ky theo tr.149, 150 (Hóa Kỵ hãm địa; Hóa Kỵ miếu, vượng thì không tính, tr.49). Khớp 7.1% lá quét.
+  gap_ky theo tr.149, 150 (Hóa Kỵ hãm địa; Hóa Kỵ miếu, vượng thì không tính, tr.49). Thất Sát không còn
+  ở danh sách chính tinh hãm vì theo Hán văn sao này không hãm cung nào (decision 008, 2026-12-19). Khớp 6,7% lá quét.
 sources:
 - {work: quanshu_vi, loc: tr.143}
 - {work: quanshu_vi, loc: tr.160}
@@ -34,7 +35,6 @@ when:
     - {brightness_in: {star: cu_mon, levels: [H], where: palace}}
     - {brightness_in: {star: thien_tuong, levels: [H], where: palace}}
     - {brightness_in: {star: thien_luong, levels: [H], where: palace}}
-    - {brightness_in: {star: that_sat, levels: [H], where: palace}}
     - {brightness_in: {star: pha_quan, levels: [H], where: palace}}
   - {not: {any: [{brightness_in: {star: tu_vi, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_co, levels: [M, V, D], where: palace}}, {brightness_in: {star: thai_duong, levels: [M, V, D], where: palace}}, {brightness_in: {star: vu_khuc, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_dong, levels: [M, V, D], where: palace}}, {brightness_in: {star: liem_trinh, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_phu, levels: [M, V, D], where: palace}}, {brightness_in: {star: thai_am, levels: [M, V, D], where: palace}}, {brightness_in: {star: tham_lang, levels: [M, V, D], where: palace}}, {brightness_in: {star: cu_mon, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_tuong, levels: [M, V, D], where: palace}}, {brightness_in: {star: thien_luong, levels: [M, V, D], where: palace}}, {brightness_in: {star: that_sat, levels: [M, V, D], where: palace}}, {brightness_in: {star: pha_quan, levels: [M, V, D], where: palace}}]}}
 modifiers:
@@ -75,7 +75,7 @@ tests:
   than: suu
   stars:
     mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H', 'van_khuc:H']
-    mui: ['liem_trinh:D', 'that_sat:D', thien_viet]
+    mui: ['liem_trinh:D', 'that_sat:M', thien_viet]
     hoi: ['vu_khuc:B', 'pha_quan:H', 'linh_tinh:H', 'van_xuong:D']
   effects: [raise]
   notes: [gap_cat]
@@ -135,7 +135,7 @@ tests:
     suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D', thien_khoi]
     ti: ['liem_trinh:H', 'tham_lang:H', 'van_khuc:D']
     mui: ['thien_tuong:D', thien_viet]
-    dau: ['vu_khuc:D', 'that_sat:H', 'linh_tinh:H', 'van_xuong:H']
+    dau: ['vu_khuc:D', 'that_sat:V', 'linh_tinh:H', 'van_xuong:H']
   note: có Tứ Sát nhưng chính tinh sáng
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 5, gender: male}

@@ -46,7 +46,7 @@ tests:
   at: suu
   than: suu
   stars:
-    suu: ['liem_trinh:D', 'that_sat:D', 'da_la:D', thien_khoi, 'hoa_loc:D']
+    suu: ['liem_trinh:D', 'that_sat:M', 'da_la:D', thien_khoi, 'hoa_loc:D']
     dau: ['linh_tinh:H']
     mui: [thien_viet]
   tuan: [ngo, mui]
@@ -74,7 +74,7 @@ tests:
   at: suu
   than: suu
   stars:
-    suu: ['liem_trinh:D', 'that_sat:D', 'da_la:D', 'hoa_tinh:B', thien_khoi, 'hoa_loc:D']
+    suu: ['liem_trinh:D', 'that_sat:M', 'da_la:D', 'hoa_tinh:B', thien_khoi, 'hoa_loc:D']
     mui: [thien_viet]
   tuan: [ngo, mui]
   triet: [than, dau]
@@ -102,7 +102,7 @@ tests:
   at: suu
   than: suu
   stars:
-    suu: ['liem_trinh:D', 'that_sat:D', 'da_la:D', thien_khoi, 'hoa_loc:D']
+    suu: ['liem_trinh:D', 'that_sat:M', 'da_la:D', thien_khoi, 'hoa_loc:D']
     dau: ['linh_tinh:H']
     mui: [thien_viet]
   tuan: [ngo, mui]

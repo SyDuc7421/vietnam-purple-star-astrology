@@ -143,7 +143,7 @@ tests:
     mao: ['liem_trinh:H', 'pha_quan:H', 'loc_ton:M']
     thin: ['kinh_duong:D']
     ti: ['thien_phu:D']
-    hoi: ['tu_vi:V', 'that_sat:V']
+    hoi: ['tu_vi:V', 'that_sat:B']
   tuan: [ngo, mui]
   triet: [ngo, mui]
   effects: [raise]

@@ -12,9 +12,9 @@ when:
   - palace_has_all: [that_sat, liem_trinh]
   - trine_has_any: [dai_hao, tieu_hao]
 tests:
-- {expect: true, at: suu, stars: {suu: ['that_sat:D', 'liem_trinh:D'], ti: [dai_hao]}}
-- {expect: true, at: mui, stars: {mui: ['that_sat:D', 'liem_trinh:D'], mao: [tieu_hao]}}
-- {expect: false, at: suu, stars: {suu: ['that_sat:D', 'liem_trinh:D'], mao: [dai_hao]}, note: Đại Hao không ở tam phương}
+- {expect: true, at: suu, stars: {suu: ['that_sat:M', 'liem_trinh:D'], ti: [dai_hao]}}
+- {expect: true, at: mui, stars: {mui: ['that_sat:M', 'liem_trinh:D'], mao: [tieu_hao]}}
+- {expect: false, at: suu, stars: {suu: ['that_sat:M', 'liem_trinh:D'], mao: [dai_hao]}, note: Đại Hao không ở tam phương}
 ---
 **Tính chất:** Liêm Trinh cùng Thất Sát ở Thiên Di (Sửu, Mùi) vốn là thế ra ngoài làm ra tiền nhưng đường đi nhiều sóng gió. Đại Hao, Tiểu Hao (không đóng ở Sửu, Mùi nên chỉ hội về từ tam hợp) là sao hao tán, mất mát. Sách xếp tổ hợp này vào thế đi xa hay gặp rủi ro trên đường; thêm Hóa Kỵ thì sách nói nặng hơn.
 
