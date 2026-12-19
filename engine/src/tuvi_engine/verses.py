@@ -1,11 +1,3 @@
-"""[6] phu: câu phú cổ thư khớp với lá số, dùng cho mục "Cổ thư luận" của luận giải (SPEC §7.1).
-
-Nội dung ở <kb>/phu/*.yaml, mỗi file một danh sách câu:
-  id, text (nguyên văn Hán Việt), source, scope (cung xét), when (DSL của rules.py), gloss, status, tests.
-  Thêm đúng một trong: zh (dòng Hán gốc trong docs/classics, kiểm bằng classics.find) hoặc zh_missing (lý do).
-Chỉ chép câu Hán Việt (cổ văn); lời dịch, bình chú của bản dịch có bản quyền thì không chép, `gloss` tự biên soạn.
-"""
-
 from functools import cache
 
 import yaml
@@ -45,7 +37,6 @@ def verse_matches(verse: dict, chart: dict, branch: str) -> bool:
 
 
 def match_verses(chart: dict, palace: str) -> list[dict]:
-    """Câu phú có scope = cung `palace` và điều kiện đúng tại cung đó."""
     branch = next(p["branch"] for p in chart["palaces"] if p["name"] == palace)
     return [
         {k: v[k] for k in ("id", "text", "source", "gloss")}

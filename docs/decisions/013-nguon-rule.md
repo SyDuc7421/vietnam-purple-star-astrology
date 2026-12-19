@@ -25,7 +25,7 @@ không phân biệt ý nào có trong sách, ý nào là thông lệ Việt, ý 
 - `definition` giữ nguyên: là lời giải thích cho người đọc rule, `sources` là bản máy đọc được.
 
 ## Chuyển đổi
-`engine/tools/migrate_rule_sources.py` (chạy một lần) rút `tr.N` thành `quanshu_vi`, vế câu có "thông lệ"/"diễn giải" thành
+`engine/tools/migrate_rule_sources.py` (chạy một lần, đã xóa) rút `tr.N` thành `quanshu_vi`, vế câu có "thông lệ"/"diễn giải" thành
 `convention`/`inference`. Đây là heuristic: các đợt đối chiếu Hán văn (plan Task 7) rà lại từng mục và thêm `quanshu_zh`.
 
 ## Hệ quả

@@ -7,11 +7,10 @@ import { Input } from "@/components/ui/input";
 
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; message: string };
 
-/** Gửi lá số tới email người xem (POST /api/email): link mở lại, tóm tắt và các phần luận giải AI đã có. */
 export function EmailChart({ input }: { input: string }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [trap, setTrap] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   if (!open) {
@@ -29,7 +28,7 @@ export function EmailChart({ input }: { input: string }) {
       const res = await fetch("/api/email", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ input, email: email.trim(), website: trap }),
+        body: JSON.stringify({ input, email: email.trim(), website: honeypot }),
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error?.message ?? "Không gửi được email, vui lòng thử lại.");
@@ -65,8 +64,7 @@ export function EmailChart({ input }: { input: string }) {
           }}
           className="sm:flex-1"
         />
-        {/* Ô bẫy bot: người thật không thấy, không điền */}
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
         <Button type="submit" disabled={status.kind === "sending" || status.kind === "sent"}>
           <SendIcon />
           {status.kind === "sending" ? "Đang gửi…" : "Gửi"}

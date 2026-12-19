@@ -8,7 +8,7 @@ def test_corpus_has_three_volumes_with_revision():
 
 
 def test_known_sections_present():
-    assert find("太微賦")  # tiêu đề mục 卷一
+    assert find("太微賦")
     assert find("問紫微所主若何")
 
 

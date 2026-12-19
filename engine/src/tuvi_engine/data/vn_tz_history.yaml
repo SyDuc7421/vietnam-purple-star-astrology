@@ -1,7 +1,4 @@
-# Múi giờ lịch sử Việt Nam cho phần đổi dương → âm lịch (SPEC §5.2).
 # Nguồn: IANA tzdata (Asia/Ho_Chi_Minh); mốc miền Bắc 08/08/1967 theo IANA tz mailing list 05/2011.
-# Các giai đoạn miền Bắc "cần xác minh" (1947–1959) tạm giữ giống miền Nam.
-# from: ngày bắt đầu (bao gồm). Trước mốc đầu tiên dùng +7.
 - {from: 1911-05-01, north: 7, south: 7}
 - {from: 1943-01-01, north: 8, south: 8}
 - {from: 1945-03-15, north: 9, south: 9}

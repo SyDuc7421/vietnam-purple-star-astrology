@@ -1,9 +1,5 @@
 import type { Brightness, Chart, Element, Star } from "./types";
 
-// Fixture cho unit test FE (cùng lá số với engine/tests/golden/2026-10-01_suu_duong_nam.json).
-// Chép tay từ một lá số tham chiếu;
-// ngũ hành sao là tạm, chưa đối chiếu (SPEC §5.3 P7).
-
 const c = (id: string, brightness: Brightness, element: Element): Star => ({ id, kind: "main", brightness, element, polarity: null });
 const tot = (id: string, element: Element, brightness?: Brightness, flowing?: boolean): Star => ({ id, kind: "minor", element, polarity: "good", ...(brightness && { brightness }), ...(flowing && { flowing }) });
 const xau = (id: string, element: Element, brightness?: Brightness, flowing?: boolean): Star => ({ id, kind: "minor", element, polarity: "bad", ...(brightness && { brightness }), ...(flowing && { flowing }) });

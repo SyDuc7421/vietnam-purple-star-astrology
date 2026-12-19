@@ -1,5 +1,3 @@
-"""Contract tiếng Anh của output engine (docs/decisions/012)."""
-
 from datetime import date
 
 import pytest

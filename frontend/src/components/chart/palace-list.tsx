@@ -5,7 +5,6 @@ import { BRANCH_LABEL, PALACE_LABEL, starLabel } from "@/lib/chart/labels";
 import type { KbMap } from "@/lib/chart/kb";
 import type { Branch, Chart, RuleMatch, ComboMatch } from "@/lib/chart/types";
 
-/** Danh sách 12 cung dạng accordion cho mobile (SPEC §3.3). */
 export function PalaceList({
   chart,
   matches,

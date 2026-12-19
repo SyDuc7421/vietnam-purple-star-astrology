@@ -1,9 +1,3 @@
-# Câu phú về chính tinh và cách cục thủ Mệnh — Tử Vi Đẩu Số Toàn Thư (bản Vũ Tài Lục, Ngân Hà Thư Xã).
-# text: nguyên văn Hán Việt (cổ văn), đã sửa lỗi chuyển mã hiển nhiên. gloss: tự biên soạn, không chép lời dịch của sách.
-# Sát tinh: kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh. Cát tinh: Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Hóa Lộc/Quyền/Khoa.
-# Test: at = địa chi của cung scope; stars = {chi: ["sao", "sao:M"]}.
-
-# --- Tử Vi ---
 - id: tu_phu_y_phu_bat
   text: Tử Vi Thiên Phủ toàn y Phụ Bật chi công
   source: Tử Vi Đẩu Số Toàn Thư, tr. 22
@@ -106,7 +100,6 @@
   - {expect: true, at: suu, stars: {suu: [tu_vi, pha_quan], ti: [van_xuong]}}
   - {expect: false, at: suu, stars: {suu: [tu_vi, pha_quan]}}
 
-# --- Thiên Cơ ---
 - id: co_luong_gia_cat
   text: Cơ Lương thủ mệnh, gia cát diệu, phú quý từ tường
   source: Tử Vi Đẩu Số Toàn Thư, tr. 24
@@ -116,7 +109,6 @@
     all:
     - palace_has_all: [thien_co, thien_luong]
     - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
-  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Cơ, Thiên Lương cùng thủ Mệnh lại có cát tinh hội thì người hiền lành, mưu trí, sung túc và được nể trọng.
   status: draft
   tests:
@@ -167,7 +159,6 @@
   - {expect: true, at: mao, stars: {mao: [thien_co, cu_mon]}}
   - {expect: false, at: dau, stars: {dau: [thien_co, cu_mon]}}
 
-# --- Thái Dương ---
 - id: kim_xan_quang_huy
   text: Kim xán quang huy
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Phú cách)
@@ -226,7 +217,6 @@
   - {expect: true, at: dan, stars: {suu: [thai_am], mao: [thai_duong]}}
   - {expect: false, at: dan, stars: {suu: [thai_am], thin: [thai_duong]}}
 
-# --- Vũ Khúc ---
 - id: vu_khuc_mieu_vien
   text: Vũ Khúc miếu viên, uy danh hách dịch
   source: Tử Vi Đẩu Số Toàn Thư, tr. 27
@@ -312,7 +302,6 @@
   - {expect: true, at: suu, stars: {suu: [tham_lang, vu_khuc]}}
   - {expect: false, at: suu, stars: {suu: [tham_lang], mui: [vu_khuc]}}
 
-# --- Liêm Trinh ---
 - id: liem_tuong_mieu
   text: Trọng Do uy mãnh, Liêm Trinh nhập miếu ngộ tướng quân
   source: Tử Vi Đẩu Số Toàn Thư, tr. 29
@@ -329,7 +318,6 @@
   - {expect: false, at: dan, stars: {dan: ['liem_trinh:M'], mao: [thien_tuong]}}
   - {expect: true, at: ty, stars: {ty: ['liem_trinh:V', thien_tuong]}, note: Liêm Tướng đồng cung ở Tý — sách tr.29 miếu Tí Ngọ}
 
-# --- Thiên Phủ ---
 - id: phu_tuong_trieu_vien
   text: Phủ Tướng triều viên, thiên chung thực lộc
   source: Tử Vi Đẩu Số Toàn Thư, tr. 31
@@ -381,7 +369,6 @@
   - {expect: true, at: suu, stars: {suu: [thien_phu, van_khuc], dau: [huu_bat]}}
   - {expect: false, at: suu, stars: {suu: [thien_phu, van_khuc]}}
 
-# --- Thái Âm ---
 - id: nguyet_lang_thien_mon
   text: Nguyệt lãng Thiên Môn ư Hợi địa, đăng vân chức chưởng đại quyền
   source: Tử Vi Đẩu Số Toàn Thư, tr. 32
@@ -412,7 +399,6 @@
   - {expect: true, at: hoi, stars: {hoi: [thai_am, da_la]}}
   - {expect: false, at: hoi, stars: {hoi: [thai_am], mao: [kinh_duong]}}
 
-# --- Tham Lang ---
 - id: tham_hoa_linh_tu_mo
   text: Tham Lang ngộ Linh Hỏa tứ mộ cung, hào phú gia tư hầu bá quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 33
@@ -429,7 +415,6 @@
   - {expect: true, at: thin, stars: {thin: [tham_lang, hoa_tinh]}}
   - {expect: false, at: ty, stars: {ty: [tham_lang, hoa_tinh]}}
 
-# --- Cự Môn ---
 - id: cu_nhat_menh_dan
   text: Cự Nhật mệnh cung Dần vị, thực lộc trì danh
   source: Tử Vi Đẩu Số Toàn Thư, tr. 34
@@ -525,7 +510,6 @@
   - {expect: true, at: thin, stars: {thin: ['cu_mon:H'], ty: [da_la]}}
   - {expect: false, at: thin, stars: {thin: ['cu_mon:H']}}
 
-# --- Thiên Tướng ---
 - id: tuong_huu_bat
   text: Hữu Bật Thiên Tướng phúc lai lâm
   source: Tử Vi Đẩu Số Toàn Thư, tr. 36
@@ -539,7 +523,6 @@
   - {expect: true, at: mao, stars: {mao: [thien_tuong, huu_bat]}}
   - {expect: false, at: mao, stars: {mao: [thien_tuong], mui: [huu_bat]}}
 
-# --- Thiên Lương ---
 - id: luong_thu_chieu_cat
   text: Thiên Lương thủ chiếu, cát tương phùng, bình sinh phúc thọ
   source: Tử Vi Đẩu Số Toàn Thư, tr. 37
@@ -551,7 +534,6 @@
       - palace_has: thien_luong
       - opposite_has_any: [thien_luong]
     - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
-  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương là sao ấm che chở, thủ hoặc chiếu Mệnh mà gặp cát tinh thì một đời nhiều phúc, gặp nạn có người giúp.
   status: draft
   tests:
@@ -635,7 +617,6 @@
   - {expect: true, at: ti, stars: {ti: [thien_luong, thien_ma]}}
   - {expect: false, at: ti, stars: {ti: [thien_luong]}}
 
-# --- Thất Sát ---
 - id: that_sat_tu_chinh
   text: Thất Sát Dần Thân Tí Ngọ, nhất sinh tước lộc vinh xương
   source: Tử Vi Đẩu Số Toàn Thư, tr. 39
@@ -686,7 +667,6 @@
   - {expect: true, at: than, stars: {than: [that_sat], ty: [pha_quan]}}
   - {expect: false, at: than, stars: {than: [that_sat]}}
 
-# --- Phá Quân ---
 - id: pha_quan_ty_ngo_vo_sat
   text: Phá Quân Tí Ngọ cung, vô sát, quan tư thanh hiển chí tam công
   source: Tử Vi Đẩu Số Toàn Thư, tr. 40
@@ -735,7 +715,6 @@
   - {expect: true, at: ngo, stars: {ngo: [pha_quan]}}
   - {expect: false, at: suu, stars: {suu: [pha_quan, tu_vi]}}
 
-# --- Phụ tinh ---
 - id: toa_quy_huong_quy
   text: Tọa quý hướng quý
   source: Tử Vi Đẩu Số Toàn Thư, tr. 142 (Quý cách)
@@ -783,7 +762,6 @@
   - {expect: true, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen], ngo: [hoa_loc]}}
   - {expect: false, at: ty, stars: {ty: [hoa_khoa], thin: [hoa_quyen]}}
 
-# --- Bổ sung từ danh sách phú đoán có đánh số (tr.153–157)
 - id: thien_phu_lam_tuat
   text: Thiên Phủ lâm Tuất hữu tinh phù, yêu kim y tử
   source: Tử Vi Đẩu Số Toàn Thư, tr. 153

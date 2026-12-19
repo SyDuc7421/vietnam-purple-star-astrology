@@ -18,7 +18,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# (dd-mm-yyyy, khung giờ 0..11 hoặc "late_rat_hour", giới tính, ghi chú độ phủ)
 CASES = [
     ("15-03-1984", 3, "male", "Giáp, dương nam"),
     ("07-08-1985", 5, "female", "Ất, âm nữ"),
@@ -48,18 +47,15 @@ CASES = [
     ("03-03-1930", 2, "male", "trước 1943 (+7 cả hai miền)"),
     ("17-11-2011", 8, "female", ""),
     ("26-05-1996", 9, "female", ""),
-    # Đợt 2: kiểm tra trên dữ liệu chưa dùng để lập bảng đắc tính (khớp 100%, trừ Cô/Quả năm Thìn)
     ("11-11-1977", 1, "female", "held-out"),
     ("02-07-1983", 10, "male", "held-out"),
     ("18-01-2003", 5, "female", "held-out"),
     ("29-04-2012", 7, "male", "held-out, năm Thìn"),
     ("06-10-2019", 3, "female", "held-out"),
     ("21-03-1995", 0, "male", "held-out, Tý sớm"),
-    # Đợt 3 (E2): lấp ô đắc tính chưa gặp — engine dò ngày giờ cho đúng vị trí
     ("09-12-1985", 6, "male", "Thiên Phủ ở Thân"),
     ("02-11-1985", 2, "male", "Hóa Quyền ở Tuất"),
     ("10-01-1985", 2, "male", "Hóa Khoa ở Tị"),
-    # Đợt 4 (2026-10-24): 7 ô sao × cung golden chưa gặp — engine dò ngày giờ
     ("15-09-1998", 10, "male", "Ân Quang ở Hợi, Thiên Quý ở Mão"),
     ("16-08-1984", 8, "female", "Bệnh Phù Ngọ, Quan Phủ Mão, Tấu Thư Dậu, Thanh Long Tý"),
     ("26-11-1993", 8, "male", "Hỏa Tinh ở Mùi"),

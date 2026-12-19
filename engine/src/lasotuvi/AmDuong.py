@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 (c) 2016 doanguyen <dungnv2410@gmail.com>.
 """
@@ -216,23 +215,7 @@ diaChi = [
 
 
 def ngayThangNam(nn, tt, nnnn, duongLich=True, timeZone=7):
-    """Summary
-
-    Args:
-        nn (TYPE): ngay
-        tt (TYPE): thang
-        nnnn (TYPE): nam
-        duongLich (bool, optional): bool
-        timeZone (int, optional): +7 Vietnam
-
-    Returns:
-        TYPE: Description
-
-    Raises:
-        Exception: Description
-    """
     thangNhuan = 0
-    # if nnnn > 1000 and nnnn < 3000 and nn > 0 and \
     if nn > 0 and \
        nn < 32 and tt < 13 and tt > 0:
         if duongLich is True:
@@ -243,62 +226,19 @@ def ngayThangNam(nn, tt, nnnn, duongLich=True, timeZone=7):
 
 
 def canChiNgay(nn, tt, nnnn, duongLich=True, timeZone=7, thangNhuan=False):
-    """Summary
-
-    Args:
-        nn (int): ngày
-        tt (int): tháng
-        nnnn (int): năm
-        duongLich (bool, optional): True nếu là dương lịch, False âm lịch
-        timeZone (int, optional): Múi giờ
-        thangNhuan (bool, optional): Có phải là tháng nhuận không?
-
-    Returns:
-        TYPE: Description
-    """
     if duongLich is False:
         [nn, tt, nnnn] = L2S(nn, tt, nnnn, thangNhuan, timeZone)
     jd = jdFromDate(nn, tt, nnnn)
-    # print jd
     canNgay = (jd + 9) % 10 + 1
     chiNgay = (jd + 1) % 12 + 1
     return [canNgay, chiNgay]
 
 
-def canChiGio(canNgay, gio):
-    """Phần này có lẽ chưa cần thiết và sẽ bổ sung sau.
-
-    Args:
-        canNgay (int): Can của ngày cần xem, 1: Giáp, 2: Ất, 3: Bính,...
-        gio (int): Chi của giờ, 1: Tý, 2: Sửu,...
-
-    Returns:
-        TYPE: Description
-    """
-    return False
-
-
 def ngayThangNamCanChi(nn, tt, nnnn, duongLich=True, timeZone=7):
-    """chuyển đổi năm, tháng âm/dương lịch sang Can, Chi trong tiếng Việt.
-    Không tính đến can ngày vì phải chuyển đổi qua lịch Julius.
-
-    Hàm tìm can ngày là hàm canChiNgay(nn, tt, nnnn, duongLich=True,\
-                                    timeZone=7, thangNhuan=False)
-
-    Args:
-        nn (int): Ngày
-        tt (int): Tháng
-        nnnn (int): Năm
-
-    Returns:
-        TYPE: Description
-    """
     if duongLich is True:
         [nn, tt, nnnn, thangNhuan] = \
             ngayThangNam(nn, tt, nnnn, timeZone=timeZone)
-    # Can của tháng
     canThang = (nnnn * 12 + tt + 3) % 10 + 1
-    # Can chi của năm
     canNamSinh = (nnnn + 6) % 10 + 1
     chiNam = (nnnn + 8) % 12 + 1
 
@@ -306,17 +246,6 @@ def ngayThangNamCanChi(nn, tt, nnnn, duongLich=True, timeZone=7):
 
 
 def nguHanh(tenHanh):
-    """
-    Args:
-        tenHanh (string): Tên Hành trong ngũ hành, Kim hoặc K, Moc hoặc M,
-        Thuy hoặc T, Hoa hoặc H, Tho hoặc O
-
-    Returns:
-        Dictionary: ID của Hành, tên đầy đủ của Hành, số Cục của Hành
-
-    Raises:
-        Exception: Description
-    """
     if tenHanh in ["Kim", "K"]:
         return {"id": 1, "tenHanh": "Kim", "cuc": 4, "tenCuc": "Kim tứ Cục",
                 "css": "hanhKim"}
@@ -339,14 +268,6 @@ def nguHanh(tenHanh):
 
 
 def sinhKhac(hanh1, hanh2):
-    """
-    Args:
-        hanh1 (TYPE): Description
-        hanh2 (TYPE): Description
-
-    Returns:
-        TYPE: Description
-    """
     matranSinhKhac = [
         [None, None, None, None, None, None],
         [None, 0, -1, 1, -1j, 1j],
@@ -421,12 +342,11 @@ def nguHanhNapAm(diaChi, thienCan, xuatBanMenh=False):
                 return banMenh[nh]
             else:
                 return nh[0]
-    except:
-        raise Exception(nguHanhNapAm.__doc__)
+    except (IndexError, TypeError) as e:
+        raise ValueError(f"Không có nạp âm cho chi {diaChi}, can {thienCan}") from e
 
 
 def dichCung(cungBanDau, *args):
-    # PATCH P10 (tuvi-engine): các phép so sánh "is <số>" trong file đã đổi thành "=="
     cungSauKhiDich = int(cungBanDau)
     for soCungDich in args:
         cungSauKhiDich += int(soCungDich)
@@ -436,7 +356,7 @@ def dichCung(cungBanDau, *args):
 
 
 def khoangCachCung(cung1, cung2, chieu=1):
-    if chieu == 1:  # Con trai, chiều dương
+    if chieu == 1:
         return (cung1 - cung2 + 12) % 12
     else:
         return (cung2 - cung1 + 12) % 12
@@ -451,57 +371,29 @@ def timCuc(viTriCungMenhTrenDiaBan, canNamSinh):
 
 
 def timTuVi(cuc, ngaySinhAmLich):
-    """Tìm vị trí của sao Tử vi
-
-    Args:
-        cuc (TYPE): Description
-        ngaySinhAmLich (TYPE): Description
-
-    Returns:
-        TYPE: Description
-
-    Raises:
-        Exception: Description
-    """
-    cungDan = 3  # Vị trí cung Dần ban đầu là 3
+    cungDan = 3
     cucBanDau = cuc
-    if cuc not in [2, 3, 4, 5, 6]:  # Tránh trường hợp infinite loop
+    if cuc not in [2, 3, 4, 5, 6]:
         raise Exception("Số cục phải là 2, 3, 4, 5, 6")
     while cuc < ngaySinhAmLich:
         cuc += cucBanDau
-        cungDan += 1  # Dịch vị trí cung Dần
+        cungDan += 1
     saiLech = cuc - ngaySinhAmLich
     if saiLech % 2 == 1:
-        saiLech = -saiLech  # Nếu sai lệch là chẵn thì tiến, lẻ thì lùi
+        saiLech = -saiLech
     return dichCung(cungDan, saiLech)
 
 
 def timTrangSinh(cucSo):
-    """Tìm vị trí của Tràng sinh
-    Theo thứ tự cục số
-    vị trí Tràng sinh sẽ là Dần, Tỵ, Thân hoặc Hợi
-
-    *LƯU Ý* Theo cụ Thiên Lương: Nam -> Thuận, Nữ -> Nghịch
-
-    Args:
-        cucSo (int): số cục (2, 3, 4, 5, 6)
-
-    Returns:
-        int: Vị trí sao Tràng sinh
-
-    Raises:
-        Exception: Description
-    """
-    if cucSo == 6:  # Hỏa lục cục
-        return 3  # Tràng sinh ở Dần
-    elif cucSo == 4:  # Kim tứ cục
-        return 6  # Tràng sinh ở Tỵ
-    elif cucSo == 2 or cucSo == 5:  # Thủy nhị cục, Thổ ngũ cục
-        return 9  # Tràng sinh ở Thân
-    elif cucSo == 3:  # Mộc tam cục
-        return 12  # Tràng sinh ở Hợi
+    if cucSo == 6:
+        return 3
+    elif cucSo == 4:
+        return 6
+    elif cucSo == 2 or cucSo == 5:
+        return 9
+    elif cucSo == 3:
+        return 12
     else:
-        # print cucSo
         raise Exception("Không tìm được cung an sao Trường sinh")
 
 
@@ -513,7 +405,6 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
         khoiCungHoaTinh = 3
         khoiCungLinhTinh = 11
     elif chiNamSinh in [6, 10, 2]:
-        # PATCH P13 (tuvi-engine): Tị Dậu Sửu — Hỏa khởi Mão, Linh khởi Tuất (gốc đảo)
         khoiCungHoaTinh = 4
         khoiCungLinhTinh = 11
     elif chiNamSinh in [12, 4, 8]:
@@ -521,7 +412,6 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
         khoiCungLinhTinh = 11
     else:
         raise Exception("Không thể khởi cung tìm Hỏa-Linh")
-    # print khoiCungHoaTinh, khoiCungLinhTinh
 
     if (gioiTinh * amDuongNamSinh) == -1:
         viTriHoaTinh = dichCung(khoiCungHoaTinh + 1, (-1) * gioSinh)
@@ -534,9 +424,6 @@ def timHoaLinh(chiNamSinh, gioSinh, gioiTinh, amDuongNamSinh):
 
 
 def timThienKhoi(canNam):
-    # PATCH P14 (tuvi-engine): câu phú Việt Nam — Giáp Mậu Sửu, Ất Kỷ Tý, Bính Đinh Hợi,
-    # Nhâm Quý Mão, Canh Tân phùng Mã Hổ: Khôi Ngọ (Việt đối xứng qua trục Sửu–Mùi → Dần)
-    # docs/decisions/006, 007
     khoiViet = [None, 2, 1, 12, 12, 2, 1, 7, 7, 4, 4]
     try:
         return khoiViet[canNam]
@@ -545,14 +432,8 @@ def timThienKhoi(canNam):
 
 
 def timThienQuanThienPhuc(canNam):
-    # Giáp dương Nhâm khuyển Ất long nghi
-    # Mậu thổ Canh chư Quý mã thượng
-    # Kỳ nhân quý hiển khả tiên tri
     thienQuan = [None, 8, 5, 6, 3, 4, 10, 12, 10, 11, 7]
 
-    # Giáp ái kim kê Ất ái hầu
-    # Đinh chư Bính thử Kỷ hổ đầu
-    # Tân quý phùng xà phúc lộc nhiêu
     thienPhuc = [None, 10, 9, 1, 12, 4, 3, 7, 6, 7, 6]
     try:
         return thienQuan[canNam], thienPhuc[canNam]
@@ -586,7 +467,6 @@ def timThienMa(chiNam):
 
 
 def timPhaToai(chiNam):
-    # PATCH P3 (tuvi-engine): gốc đảo Tỵ/Dậu cho hai nhóm Tý Ngọ Mão Dậu và Dần Thân Tỵ Hợi
     demNghich = chiNam % 3
     if demNghich == 0:
         return 10
@@ -599,23 +479,18 @@ def timPhaToai(chiNam):
 
 
 def timTriet(canNam):
-    # Giáp Kỷ, Thân Dậu cung
     if canNam in [1, 6]:
         return 9, 10
 
-    # Ất Canh, Ngọ Mùi cung
     elif canNam in [2, 7]:
         return 7, 8
 
-    # Bính Tân, Thìn Tị cung
     elif canNam in [3, 8]:
         return 5, 6
 
-    # Đinh Nhâm, Dần Mão cung
     elif canNam in [4, 9]:
         return 3, 4
 
-    # Mậu Quý, Tý Sửu cung
     elif canNam in [5, 10]:
         return 1, 2
     else:
@@ -623,7 +498,6 @@ def timTriet(canNam):
 
 
 def timLuuTru(canNam):
-    # PATCH P15 (tuvi-engine): Đinh ở Thân, Canh ở Thìn theo tham chiếu (gốc đảo hai can này)
     maTranLuuHa = [None, 10, 11, 8, 9, 6, 7, 5, 4, 12, 3]
     maTranThienTru = [None, 6, 7, 1, 6, 7, 9, 3, 7, 10, 11]
     try:

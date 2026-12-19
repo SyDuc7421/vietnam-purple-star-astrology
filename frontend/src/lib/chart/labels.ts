@@ -1,7 +1,5 @@
 import type { Branch, Brightness, Element, Star, Stem } from "./types";
 
-// Nhãn hiển thị tạm. Sẽ thay bằng glossary / i18n/vi.json (SPEC §5.4, §7.1).
-
 export const BRANCH_LABEL: Record<Branch, string> = {
   ty: "Tý", suu: "Sửu", dan: "Dần", mao: "Mão", thin: "Thìn", ti: "Tỵ",
   ngo: "Ngọ", mui: "Mùi", than: "Thân", dau: "Dậu", tuat: "Tuất", hoi: "Hợi",
@@ -18,7 +16,6 @@ export const PALACE_LABEL: Record<string, string> = {
   tai_bach: "Tài Bạch", tu_tuc: "Tử Tức", phu_the: "Phu Thê", huynh_de: "Huynh Đệ",
 };
 
-// Cách cục (SPEC §6.2) — tên tạm, mô tả đầy đủ nằm ở KB (M4)
 export const PATTERN_LABEL: Record<string, string> = {
   tu_phu_dong_cung: "Tử Phủ Đồng Cung", tu_phu_vu_tuong: "Tử Phủ Vũ Tướng", sat_pha_tham: "Sát Phá Tham",
   co_nguyet_dong_luong: "Cơ Nguyệt Đồng Lương", cu_nhat: "Cự Nhật", nhat_nguyet_tinh_minh: "Nhật Nguyệt Tịnh Minh",
@@ -57,7 +54,6 @@ export const PATTERN_LABEL: Record<string, string> = {
   khoa_quyen_doi_cung: "Khoa Quyền Đối Củng",
 };
 
-// note_key của modifier → mô tả ngắn (phần đuôi sau id cách cục)
 export const PATTERN_NOTE_LABEL: Record<string, string> = {
   gap_sat: "gặp nhiều sát tinh", gap_loc: "gặp Lộc", gap_cat: "gặp cát tinh", gap_tuan_triet: "gặp Tuần/Triệt", gap_ky: "gặp Hóa Kỵ", dong_cung: "Mã, Lộc đồng cung",
   dac_dia: "đắc địa", ham_dia: "hãm địa", ma_khong_vong: "Mã gặp Tuần/Triệt", nhat_ham: "Thái Dương hãm", dau: "Mệnh ở Dậu",
@@ -100,7 +96,6 @@ export const PATTERN_NOTE_LABEL: Record<string, string> = {
   gap_quyen_loc_khoi_viet: "gặp Quyền/Lộc, Khôi/Việt", nhat_xuong_quan_loc: "Nhật, Xương ở Quan Lộc",
 };
 
-// Tổ hợp sao (kb/combos): phần sau sao chủ trong key `combo.<sao>_<tổ hợp>.<cung>` → tên hiển thị
 export const COMBO_LABEL: Record<string, string> = {
   ac_sat: "ác sát tinh", bach_ho: "Bạch Hổ", cat_tinh: "cát tinh", co_hao: "Thiên Cơ, Đại/Tiểu Hao",
   co_loc_ma: "Thiên Cơ, Lộc, Mã", cu_mon_sat: "Cự Môn, sát tinh", da_ho_tue: "Đà La, Bạch Hổ, Thái Tuế",
@@ -158,10 +153,8 @@ const MAIN_STARS = [
   "thai_am", "tham_lang", "cu_mon", "thien_luong", "that_sat", "thien_tuong", "pha_quan",
 ];
 
-/** `combo.thai_duong_hinh_ky.phu_mau` → "Thái Dương + Thiên Hình, Hóa Kỵ" */
 export function comboTitle(key: string) {
   const rest = key.replace(/^combo\./, "").split(".")[0];
-  // Nhóm `chung`: câu sách không gắn với chính tinh nào
   if (rest.startsWith("chung_")) return COMBO_LABEL[rest.slice(6)] ?? rest;
   const star = MAIN_STARS.find((s) => rest.startsWith(`${s}_`));
   if (!star) return rest;
@@ -193,7 +186,6 @@ export const ELEMENT_LABEL: Record<Element, string> = {
 export const MISC_LABEL: Record<string, string> = {
   duong_nam: "Dương Nam", am_nam: "Âm Nam", duong_nu: "Dương Nữ", am_nu: "Âm Nữ",
   concordant: "Âm Dương thuận lý", discordant: "Âm Dương nghịch lý",
-  // nạp âm (id theo engine, docs/decisions/003)
   hai_trung_kim: "Hải Trung Kim", kim_bach_kim: "Kim Bạch Kim", bach_lap_kim: "Bạch Lạp Kim",
   sa_trung_kim: "Sa Trung Kim", kiem_phong_kim: "Kiếm Phong Kim", thoa_xuyen_kim: "Thoa Xuyến Kim",
   tang_do_moc: "Tang Đố Mộc", tung_bach_moc: "Tùng Bách Mộc", dai_lam_moc: "Đại Lâm Mộc",
@@ -209,26 +201,21 @@ export const MISC_LABEL: Record<string, string> = {
 };
 
 export const STAR_LABEL: Record<string, string> = {
-  // chính tinh
   tu_vi: "Tử Vi", thien_co: "Thiên Cơ", thai_duong: "Thái Dương", vu_khuc: "Vũ Khúc",
   thien_dong: "Thiên Đồng", liem_trinh: "Liêm Trinh", thien_phu: "Thiên Phủ", thai_am: "Thái Âm",
   tham_lang: "Tham Lang", cu_mon: "Cự Môn", thien_tuong: "Thiên Tướng", thien_luong: "Thiên Lương",
   that_sat: "Thất Sát", pha_quan: "Phá Quân",
-  // phụ tinh
   van_xuong: "Văn Xương", van_khuc: "Văn Khúc", ta_phu: "Tả Phù", huu_bat: "Hữu Bật",
   thien_khoi: "Thiên Khôi", thien_viet: "Thiên Việt", loc_ton: "Lộc Tồn",
   kinh_duong: "Kình Dương", da_la: "Đà La", hoa_tinh: "Hỏa Tinh", linh_tinh: "Linh Tinh",
   dia_khong: "Địa Không", dia_kiep: "Địa Kiếp", thien_ma: "Thiên Mã",
   hoa_loc: "Hóa Lộc", hoa_quyen: "Hóa Quyền", hoa_khoa: "Hóa Khoa", hoa_ky: "Hóa Kỵ",
-  // vòng Bác Sĩ
   bac_sy: "Bác Sĩ", luc_si: "Lực Sĩ", thanh_long: "Thanh Long", tieu_hao: "Tiểu Hao",
   tuong_quan: "Tướng Quân", tau_thu: "Tấu Thư", phi_liem: "Phi Liêm", hy_than: "Hỷ Thần",
   benh_phu: "Bệnh Phù", dai_hao: "Đại Hao", phuc_binh: "Phục Binh", quan_phu_bs: "Quan Phủ",
-  // vòng Thái Tuế
   thai_tue: "Thái Tuế", thieu_duong: "Thiếu Dương", tang_mon: "Tang Môn", thieu_am: "Thiếu Âm",
   quan_phu: "Quan Phù", tu_phu: "Tử Phù", tue_pha: "Tuế Phá", long_duc: "Long Đức",
   bach_ho: "Bạch Hổ", phuc_duc: "Phúc Đức", dieu_khach: "Điếu Khách", truc_phu: "Trực Phù",
-  // khác
   tam_thai: "Tam Thai", bat_toa: "Bát Tọa", an_quang: "Ân Quang", thien_quy: "Thiên Quý",
   long_tri: "Long Trì", phuong_cac: "Phượng Các", giai_than: "Giải Thần", thien_giai: "Thiên Giải",
   dia_giai: "Địa Giải", thien_duc: "Thiên Đức", nguyet_duc: "Nguyệt Đức", hong_loan: "Hồng Loan",
@@ -242,19 +229,16 @@ export const STAR_LABEL: Record<string, string> = {
   luu_nien_van_tinh: "LN Văn Tinh",
 };
 
-// Sao lưu niên của năm xem có prefix "L."
 export function starLabel(star: Pick<Star, "id" | "flowing">) {
   const label = STAR_LABEL[star.id] ?? star.id;
   return star.flowing ? `L.${label}` : label;
 }
 
-// "mau_than" → "Mậu Thân"
 export function stemBranchLabel(id: string) {
   const [stem, branch] = id.split("_") as [Stem, Branch];
   return `${STEM_LABEL[stem]} ${BRANCH_LABEL[branch]}`;
 }
 
-// Viết tắt can trên ô cung: "B.Thân", "Ấ.Mùi"
 export function stemShort(stem: Stem) {
   return STEM_LABEL[stem][0];
 }

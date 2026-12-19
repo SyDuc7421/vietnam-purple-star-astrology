@@ -66,7 +66,7 @@ def convert(ref: dict, source: str, region: str) -> dict:
     hh = int(re.match(r"(\d+)", board["Giờ sinh"]).group(1))
     hour = ((hh + 1) // 2) % 12
     late_rat_hour = hh == 23
-    yin_yang = slug(board["Giới tính âm dương"])  # duong_nam …
+    yin_yang = slug(board["Giới tính âm dương"])
     dob = f"{int(board['Năm sinh']):04d}-{int(solar_m):02d}-{int(solar_d):02d}"
 
     palaces = {}

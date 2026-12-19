@@ -18,7 +18,6 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        // CTA chính, nền /assets/button-bg.svg (DESIGN.md §6); chữ cố định màu nâu đậm, không đổi theo theme
         gilded:
           "rounded-none bg-[url(/assets/button-bg.svg)] bg-size-[100%_100%] bg-no-repeat font-semibold text-[#5c3d0a] hover:brightness-105",
       },
@@ -34,7 +33,6 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
-        // đi cùng variant "gilded": giữ đúng tỉ lệ 213×56 của button-bg.svg
         cta: "h-14 min-w-[213px] gap-2 px-6 pb-1 text-base",
       },
     },

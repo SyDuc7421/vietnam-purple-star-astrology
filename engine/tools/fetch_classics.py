@@ -31,7 +31,7 @@ def fetch(page: str, revid: int | None) -> tuple[int, str]:
 
 
 def clean(wikitext: str) -> str:
-    t = re.sub(r"\{\{YL\|([^}]*)\}\}", r"\1", wikitext)  # 年號: giữ chữ
+    t = re.sub(r"\{\{YL\|([^}]*)\}\}", r"\1", wikitext)
     t = re.sub(r"\{\{[^{}]*\}\}", "", t)
     t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
     t = re.sub(r"</?(?:onlyinclude|poem|nowiki)\s*/?>", "", t)

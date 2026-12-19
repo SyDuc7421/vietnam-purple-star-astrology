@@ -1,5 +1,3 @@
-"""Knowledge base (SPEC §7.1): độ phủ key, glossary, quy tắc ngôn ngữ (§1.3, §7.5)."""
-
 import re
 from datetime import date, timedelta
 
@@ -27,7 +25,6 @@ def test_entries_valid():
 
 
 def test_every_rule_key_has_entry():
-    # Tiêu chí thoát M4 (SPEC §11)
     keys = {r["name_key"] for r in RULES} | {m["note_key"] for r in RULES for m in r.get("modifiers", [])}
     assert sorted(keys - KB.keys()) == []
 
@@ -35,7 +32,6 @@ def test_every_rule_key_has_entry():
 
 
 def _nhom_tren_la_so_that() -> dict[str, set[str]]:
-    """Nhóm đắc tính mỗi chính tinh thực sự có trên lá số (bảng engine + BRIGHTNESS_BOOK)."""
     seen = {s: set() for s in MAIN_STARS}
     d = date(1984, 2, 2)
     while d < date(1986, 2, 2):
@@ -49,7 +45,6 @@ def _nhom_tren_la_so_that() -> dict[str, set[str]]:
 
 
 def test_du_star_palace_star_general_palace():
-    """star_palace có đúng các nhóm đắc tính xuất hiện trên lá số: không thiếu, không thừa entry không bao giờ dùng."""
     groups = _nhom_tren_la_so_that()
     want = {f"{s}.{p}.{g}" for s, gs in groups.items() for g in gs for p in PALACE_NAMES}
     have = {k for k in KB if k.split(".")[0] in MAIN_STARS and k.count(".") == 2}
@@ -82,7 +77,6 @@ def test_no_literal_translation_no_chinese_chars():
         assert not han.search(e["body"]), key
 
 
-# Mức cấm của lời khuyên (kb/README "Lời khuyên"): sinh mạng, bệnh hiểm nghèo, quyết định lớn thay người xem.
 CAM = re.compile(
     r"(?<![\w])(chết|tử vong|qua đời|mất mạng|yểu mệnh|đoản thọ|sống lâu|trường thọ|tuổi thọ|ung thư|đột quỵ|tai biến|xơ gan|tiểu đường|suy thận|tang sự|tang ma|tang chế|có tang"
     r"|nên (ly hôn|ly dị|chia tay|bỏ (vợ|chồng)|kiện|bỏ việc|nghỉ việc))(?![\w])"
@@ -94,7 +88,6 @@ def test_no_life_or_major_decisions():
 
 
 def test_cautions_per_palace():
-    """Lỗi cũ: một câu "Cần lưu ý" chép cho cả 12 cung của một sao."""
     seen = {}
     for k in KB:
         if k.split(".")[0] in MAIN_STARS and "**Cần lưu ý:**" in KB[k]["body"]:
@@ -139,7 +132,6 @@ def test_transformations_by_palace_and_period():
 
 
 def test_book_notes_hidden_from_api():
-    """Ý gốc của sách (tù tội, chết…) chỉ lưu trong KB, không trả qua API, không vào body."""
     key = "liem_trinh.menh.ham"
     assert KB[key]["book_notes"]
     assert "book_notes" not in client.get(f"/v1/kb/{key}").json()["entry"]
@@ -164,9 +156,9 @@ def test_kb_dirs_and_key_prefixes_english():
 
 
 def test_destiny_base_kb_complete():
-    from tuvi_engine.chart import BODY_RULER, LIFE_RULER
+    from tuvi_engine.chart import BODY_RULER_BY_YEAR_BRANCH, LIFE_RULER_BY_YEAR_BRANCH
 
     relations = ("cuc_sinh_menh", "menh_sinh_cuc", "cuc_khac_menh", "menh_khac_cuc", "binh_hoa")
     want = {f"base.menh_cuc.{r}" for r in relations}
-    want |= {f"base.life_ruler.{s}" for s in LIFE_RULER} | {f"base.body_ruler.{s}" for s in BODY_RULER}
+    want |= {f"base.life_ruler.{s}" for s in LIFE_RULER_BY_YEAR_BRANCH} | {f"base.body_ruler.{s}" for s in BODY_RULER_BY_YEAR_BRANCH}
     assert sorted(want - KB.keys()) == []

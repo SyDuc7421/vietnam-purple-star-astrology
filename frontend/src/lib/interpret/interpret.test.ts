@@ -184,7 +184,6 @@ describe("validateOutput", () => {
   });
 
   it("Hóa nằm sai sao", () => {
-    // ctx: Hóa Lộc gốc trên Liêm Trinh
     expect(validateOutput(withText("Hóa Lộc năm nay nhập Mệnh trên Tham Lang."), ctx).join()).toMatch(/Hóa Lộc không nằm trên Tham Lang; trên lá số Hóa Lộc ở trên Liêm Trinh/);
     expect(validateOutput(withText("Hóa Lộc nhập Quan Lộc trên Liêm Trinh."), ctx).join()).not.toMatch(/không nằm trên/);
     expect(validateOutput(withText("Hóa Lộc gốc và năm nay thêm Lưu Hóa Quyền trên Tham Lang."), ctx).join()).not.toMatch(/Hóa Lộc không nằm trên/);
@@ -237,7 +236,7 @@ function deps(over: Partial<Deps> = {}): Deps {
     generate: vi.fn(async () => JSON.stringify(good)),
     cache: { get: async (k) => store.get(k) ?? null, set: async (k, _s, p) => void store.set(k, p) },
     allowCall: () => true,
-    budgetMs: 300_000,
+    sectionBudgetMs: 300_000,
     ...over,
   };
 }
@@ -256,7 +255,6 @@ describe("interpretSection", () => {
     expect(done(first).source).toBe("ai");
     const p = first.find((e) => e.event === "paragraph")!.data as { paragraph: { text: string } };
     expect(p.paragraph.text.startsWith("Tham Lang")).toBe(true);
-    // nguyên văn câu phú lấy từ KB, lời giải từ model
     expect((done(first) as unknown as { co_thu: unknown }).co_thu).toEqual([
       { id: "tham_hoa_linh_tu_mo", text: ctx.verses[0].text, source: ctx.verses[0].source, explanation: good.co_thu[0].explanation },
     ]);
@@ -299,7 +297,7 @@ describe("interpretSection", () => {
     let now = 0;
     const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
     const generate = vi.fn(async () => {
-      now += 200_000; // mỗi lần gọi mất 200 giây
+      now += 200_000;
       return JSON.stringify(withText("Dễ chết."));
     });
     const events = await run(deps({ generate }));
@@ -375,10 +373,10 @@ describe("layeredStore", () => {
     const memory = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, _s: string, p: SectionOutput) => void mem.set(k, p) };
     const pg = { get: vi.fn(async () => good), set: vi.fn(async () => { throw new Error("ECONNREFUSED"); }) };
     const store = layeredStore(memory, pg);
-    expect(await store.get("a")).toEqual(good); // từ Postgres
-    expect(await store.get("a")).toEqual(good); // lần hai từ bộ nhớ
+    expect(await store.get("a")).toEqual(good);
+    expect(await store.get("a")).toEqual(good);
     expect(pg.get).toHaveBeenCalledTimes(1);
     await expect(store.set("b", "overview", good, {})).rejects.toThrow("ECONNREFUSED");
-    expect(await store.get("b")).toEqual(good); // bộ nhớ đã giữ dù Postgres lỗi
+    expect(await store.get("b")).toEqual(good);
   });
 });

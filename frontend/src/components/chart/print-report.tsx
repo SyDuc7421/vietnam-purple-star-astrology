@@ -26,10 +26,6 @@ type ReportData = {
 
 const ignore = () => {};
 
-/**
- * Xuất PDF qua hộp thoại in của trình duyệt (DESIGN.md §9). Bản in chỉ dựng lúc in (`beforeprint`,
- * nên Ctrl/Cmd+P cũng ra cùng bản) và chỉ gồm luận giải AI đã xong trên trang, không gọi AI thêm.
- */
 export function PrintableChart({
   children,
   input,
@@ -37,7 +33,7 @@ export function PrintableChart({
   ...data
 }: ReportData & { input: string; emailEnabled: boolean; children: React.ReactNode }) {
   const done = useRef(new Map<string, Reading>());
-  const [readings, setReadings] = useState<Reading[] | null>(null); // null: không in
+  const [readings, setReadings] = useState<Reading[] | null>(null);
   const publish = useCallback((r: Reading) => void done.current.set(`${input}|${r.section}|${r.question ?? ""}`, r), [input]);
   const fileTitle = pdfTitle(data.name, data.chart.center.solar);
 
@@ -84,7 +80,6 @@ function PrintReport({ chart, name, matches, combos, kb, readings }: ReportData 
   const general = generalReadings(readings);
   return (
     <div className="print-report hidden print:block">
-      {/* 176mm: bàn lá số (tỉ lệ 3:4) vừa một trang, cả khổ A4 lẫn Letter */}
       <div className="mx-auto w-[176mm] max-w-full">
         <ChartBoard chart={chart} name={name} selected={chart.center.life_branch} onSelect={ignore} />
       </div>

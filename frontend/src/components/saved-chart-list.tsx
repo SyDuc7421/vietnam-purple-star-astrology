@@ -9,7 +9,6 @@ import { HOURS, chartHref } from "@/lib/chart/input";
 
 const formatDate = (iso: string) => iso.split("-").reverse().join("/");
 
-/** Danh sách lá số đã lưu trong trình duyệt này. */
 export function SavedChartList() {
   const { list, save, remove } = useSavedCharts();
 
@@ -40,7 +39,6 @@ export function SavedChartList() {
             <Button variant="ghost" size="icon" aria-label={`Xóa lá số ${q.name}`} onClick={() => {
                 remove(q);
                 toast(`Đã xóa lá số ${q.name}`, {
-                  // lưu lại với savedAt cũ → về đúng vị trí trong danh sách
                   action: { label: "Hoàn tác", onClick: () => save(q, savedAt) },
                 });
               }}>

@@ -1,5 +1,5 @@
-// Gửi email qua SMTP (nodemailer): Gmail, Zoho, Google Workspace, SES… Không có cấu hình thì tính năng ẩn.
 import nodemailer from "nodemailer";
+import { slidingWindowLimiter } from "@/lib/rate-limit";
 
 export type EmailConfig = { host: string; port: number; user: string | null; pass: string | null; from: string; siteUrl: string | null };
 
@@ -20,7 +20,7 @@ export function emailConfig(): EmailConfig | null {
 
 export const emailEnabled = () => emailConfig() !== null;
 
-// Kiểm dạng đơn giản: một @, có tên miền có dấu chấm, không khoảng trắng; độ dài theo RFC 5321
+// độ dài theo RFC 5321
 export const isEmail = (s: string) => s.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(s);
 
 export async function sendEmail(cfg: EmailConfig, msg: { to: string; subject: string; html: string; text: string }) {
@@ -38,15 +38,5 @@ export async function sendEmail(cfg: EmailConfig, msg: { to: string; subject: st
   await transport.sendMail({ from: cfg.from, to: msg.to, subject: msg.subject, html: msg.html, text: msg.text });
 }
 
-// Chống dùng form để rải thư: giới hạn theo IP và theo địa chỉ nhận. Bộ nhớ trong tiến trình, đủ cho một instance.
-function limiter(max: number, windowMs: number) {
-  const hits = new Map<string, number[]>();
-  return (key: string, now = Date.now()) => {
-    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-    if (recent.length >= max) return false;
-    hits.set(key, [...recent, now]);
-    return true;
-  };
-}
-export const allowByIp = limiter(Number(process.env.EMAIL_RATE_LIMIT ?? 5), 60 * 60_000);
-export const allowByAddress = limiter(3, 24 * 60 * 60_000);
+export const allowByIp = slidingWindowLimiter(Number(process.env.EMAIL_RATE_LIMIT ?? 5), 60 * 60_000);
+export const allowByAddress = slidingWindowLimiter(3, 24 * 60 * 60_000);

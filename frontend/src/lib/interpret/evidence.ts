@@ -1,4 +1,3 @@
-// Chip "căn cứ" cho mỗi đoạn luận giải (SPEC §3.4): nhãn đọc được + cung để highlight trên bàn lá số.
 import { PALACE_LABEL, STAR_LABEL, patternLabel, comboTitle } from "@/lib/chart/labels";
 import type { Claim } from "./types";
 
@@ -50,7 +49,6 @@ export function kbEvidence(key: string): Evidence {
   return { id: key, label: `${star(a)} tại ${palace(b)}`, palace: b };
 }
 
-/** Căn cứ của một đoạn, bỏ trùng. */
 export function paragraphEvidence(claims: Claim[]): Evidence[] {
   const all = claims.flatMap((c) => [...c.fact_ids.map(factEvidence), ...c.kb_keys.map(kbEvidence)]);
   return [...new Map(all.map((e) => [e.id, e])).values()];

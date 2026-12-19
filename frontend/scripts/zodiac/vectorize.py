@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 src, out = sys.argv[1], Path(sys.argv[2])
 bw = Image.open(src).convert("L").point(lambda v: 0 if v < 128 else 255)
-bw = bw.crop(ImageOps.invert(bw).getbbox())  # cắt sát phần đen
+bw = bw.crop(ImageOps.invert(bw).getbbox())
 
 with tempfile.TemporaryDirectory() as tmp:
     png, raw = Path(tmp, "in.png"), Path(tmp, "out.svg")
@@ -21,7 +21,6 @@ with tempfile.TemporaryDirectory() as tmp:
     cfg.convert_file(str(png), str(raw))
     paths = "".join(re.findall(r"<path[^>]*/>", raw.read_text()))
 
-# vừa khung 213×296, lề 8, căn giữa
 w, h = bw.size
 k = min((213 - 16) / w, (296 - 16) / h)
 tx, ty = (213 - w * k) / 2, (296 - h * k) / 2

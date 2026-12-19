@@ -14,7 +14,6 @@ export type InterpretState = {
 
 const IDLE: InterpretState = { status: "idle", paragraphs: [], summary: null, verseEntries: [], source: null, error: null };
 
-// Đọc luồng SSE "event: …\ndata: …\n\n" từ POST /api/interpret
 async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
   const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
   let buf = "";
@@ -33,7 +32,6 @@ async function* readEvents(res: Response): AsyncGenerator<InterpretEvent> {
   }
 }
 
-/** Luận giải một section (SPEC §7.3), hiển thị dần theo đoạn. `input` = query string của /chart; `question`, `history` cho section "ask". */
 export function useInterpretation(input: string, section: SectionId, question?: string, history?: ChatTurn[]) {
   const [state, setState] = useState<InterpretState>(IDLE);
   const running = useRef(false);

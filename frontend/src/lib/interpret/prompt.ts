@@ -1,4 +1,3 @@
-// Prompt theo section (SPEC §7.4, khung thứ tự §7.1.1). Đổi nội dung prompt thì tăng PROMPT_VERSION (đổi cache key).
 import { BRANCH_LABEL, ELEMENT_LABEL, MISC_LABEL, STAR_LABEL } from "@/lib/chart/labels";
 import type { Branch, Element } from "@/lib/chart/types";
 import { TOPIC_LABEL, type InterpretContext, type SectionId, type UserContext } from "./types";
@@ -111,7 +110,6 @@ export function sectionBrief(section: SectionId, ctx: InterpretContext) {
 }
 
 const BRIGHTNESS: Record<string, string> = { M: "miếu", V: "vượng", D: "đắc", B: "bình", H: "hãm" };
-// Nhóm sao (engine facts.STAR_GROUP) đổi sang chữ để model luận theo nhóm
 const GROUP: Record<string, string> = {
   main: "chính tinh",
   six_auspicious: "lục cát tinh",
@@ -132,14 +130,11 @@ const RELATION: Record<string, string> = {
   binh_hoa: "Mệnh Cục bình hòa",
 };
 
-// Bỏ branch (trùng với palace), đổi mã đắc tính và nhóm sao sang chữ để model không chép mã vào bài
 function compactFact(fact: Record<string, unknown>) {
   const f = { ...fact };
   delete f.branch;
   if (typeof f.brightness === "string") f.brightness = BRIGHTNESS[f.brightness] ?? f.brightness;
   if (typeof f.group === "string") f.group = GROUP[f.group] ?? f.group;
-  // minor_stars: { main: [{star, brightness, palace, branch}], same_palace|opposite|trine_palaces|flank: {nhóm: [sao]} }
-  // destiny_base: nạp âm, Cục, quan hệ sinh khắc, Mệnh chủ, Thân chủ đổi sang chữ (prompt chỉ thấy id)
   if (f.type === "destiny_base") {
     f.nayin = MISC_LABEL[f.nayin as string] ?? f.nayin;
     f.cuc = MISC_LABEL[f.cuc as string] ?? f.cuc;
@@ -161,7 +156,6 @@ function compactFact(fact: Record<string, unknown>) {
   return f;
 }
 
-// Địa chi của từng cung (facts đã bỏ branch): câu phú, KB hay nhắc chi, thiếu bảng này model đoán sai (eval14)
 function palaceBranch(ctx: InterpretContext) {
   const out: Record<string, string> = {};
   for (const f of ctx.facts)
@@ -194,11 +188,9 @@ export function buildUserPrompt(ctx: InterpretContext, user: UserContext) {
   return JSON.stringify(data);
 }
 
-// Lần thử lại: gửi danh sách lỗi validator (SPEC §7.5)
 export const retryPrompt = (errors: string[]) =>
   `Bản trước không đạt kiểm tra. Viết lại toàn bộ section, sửa các lỗi sau:\n- ${errors.join("\n- ")}`;
 
-// Structured output (SPEC §7.4)
 export const OUTPUT_SCHEMA = {
   type: "object",
   properties: {

@@ -2,7 +2,6 @@ import { summaryRows } from "@/lib/chart/facts";
 import { patternLabel } from "@/lib/chart/labels";
 import type { Chart, RuleMatch } from "@/lib/chart/types";
 
-/** Tóm tắt nhanh đầu trang lá số (SPEC §2): rule-based, không gọi AI. */
 export function QuickSummary({ chart, matches }: { chart: Chart; matches: RuleMatch[] | null }) {
   const items: [string, React.ReactNode][] = [
     ...summaryRows(chart),

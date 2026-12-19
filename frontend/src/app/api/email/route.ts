@@ -10,7 +10,6 @@ import { cacheKey, cacheStore } from "@/lib/interpret/cache";
 import { llmConfig } from "@/lib/interpret/llm";
 import { TOPIC_IDS, viewerContext, type SectionId } from "@/lib/interpret/types";
 
-// Luận giải chung đưa vào email, theo thứ tự tab trên trang; chỉ lấy bản AI đã có trong cache, không gọi AI thêm
 const SECTIONS: SectionId[] = ["overview", "current_decade", "yearly", "monthly", ...TOPIC_IDS.map((t) => `topic.${t}` as const)];
 
 const fail = (status: number, code: string, message: string) => Response.json({ error: { code, message } }, { status });
@@ -24,8 +23,8 @@ export async function POST(request: NextRequest) {
   const query = typeof body?.input === "string" ? parseChartQuery(new URLSearchParams(body.input)) : null;
   const to = typeof body?.email === "string" ? body.email.trim() : "";
   if (!query || !isEmail(to)) return fail(400, "INVALID_INPUT", "Địa chỉ email không hợp lệ.");
-  // Bot điền ô ẩn: trả như đã gửi, không gửi gì
-  if (body?.website) return Response.json({ ok: true });
+  const honeypotFilled = Boolean(body?.website);
+  if (honeypotFilled) return Response.json({ ok: true });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   if (!allowByIp(ip) || !allowByAddress(to.toLowerCase())) {

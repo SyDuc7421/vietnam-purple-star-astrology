@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 (c) 2016 doanguyen <dungnv2410@gmail.com>.
 """
@@ -9,9 +8,7 @@ from lasotuvi.AmDuong import diaChi, dichCung, khoangCachCung
 
 
 class cungDiaBan(object):
-    """docstring for cungDiaBan"""
     def __init__(self, cungID):
-        # super(cungDiaBan, self).__init__()
         hanhCung = [None, "Thủy", "Thổ", "Mộc", "Mộc", "Thổ", "Hỏa",
                     "Hỏa", "Thổ", "Kim", "Kim", "Thổ", "Thủy"]
         self.cungSo = cungID
@@ -22,8 +19,6 @@ class cungDiaBan(object):
         self.cungThan = False
 
     def themSao(self, sao):
-        # PATCH P12 (tuvi-engine): sao là object dùng chung cấp module; an đắc tính trên
-        # bản sao để đắc tính không rò sang cung/lá số khác (và an toàn khi chạy song song)
         sao = copy.copy(sao)
         sao.saoDacTinh = None
         dacTinhSao(self.cungSo, sao)
@@ -68,9 +63,9 @@ class diaBan(object):
         cungPhucDuc = dichCung(self.cungMenh, 2)
         cungDienTrach = dichCung(self.cungMenh, 3)
         cungQuanLoc = dichCung(self.cungMenh, 4)
-        self.cungNoboc = dichCung(self.cungMenh, 5)  # Để an sao Thiên thương
+        self.cungNoboc = dichCung(self.cungMenh, 5)
         cungThienDi = dichCung(self.cungMenh, 6)
-        self.cungTatAch = dichCung(self.cungMenh, 7)  # an sao Thiên sứ
+        self.cungTatAch = dichCung(self.cungMenh, 7)
         cungTaiBach = dichCung(self.cungMenh, 8)
         cungTuTuc = dichCung(self.cungMenh, 9)
         cungTheThiep = dichCung(self.cungMenh, 10)
@@ -157,26 +152,14 @@ class diaBan(object):
         return self
 
     def nhapDaiHan(self, cucSo, gioiTinh):
-        """Nhap dai han
-
-        Args:
-            cucSo (TYPE): Description
-            gioiTinh (TYPE): Description
-
-        Returns:
-            TYPE: Description
-        """
         for cung in self.thapNhiCung:
             khoangCach = khoangCachCung(cung.cungSo, self.cungMenh, gioiTinh)
             cung.daiHan(cucSo + khoangCach * 10)
         return self
 
     def nhapTieuHan(self, khoiTieuHan, gioiTinh, chiNam):
-        # Vị trí khởi tiểu Hạn là của năm sinh theo chi
-        # vì vậy cần phải tìm vị trí cung Tý của năm đó
         viTriCungTy1 = dichCung(khoiTieuHan, -gioiTinh * (chiNam - 1))
 
-        # Tiếp đó là nhập hạn
         for cung in self.thapNhiCung:
             khoangCach = khoangCachCung(cung.cungSo, viTriCungTy1, gioiTinh)
             cung.tieuHan(khoangCach)
@@ -238,7 +221,6 @@ def dacTinhSao(viTriDiaBan, sao):
              "H", "H"],
         56: ["Hỏa tinh", "H", "H", "Đ", "Đ", "Đ", "Đ", "Đ", "H", "H", "H",
              "H", "H"],
-        # PATCH P17 (tuvi-engine): Mão hãm, Thìn đắc (gốc đảo hai ô này)
         57: ["Văn xương", "H", "Đ", "H", "H", "Đ", "Đ", "H", "Đ", "H", "H",
              "Đ", "Đ"],
         58: ["Văn khúc", "H", "Đ", "H", "H", "Đ", "Đ", "H", "Đ", "H", "H",

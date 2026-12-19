@@ -1,6 +1,3 @@
-// Adapter LLM (SPEC §7.4): OpenAI Responses API + structured output (json_schema, strict).
-// Đổi provider = viết adapter khác cùng chữ ký complete().
-
 export type Message = { role: "system" | "user" | "assistant"; content: string };
 
 export type LlmConfig = { apiKey: string; model: string; temperature?: number; reasoningEffort?: string; baseUrl: string };
@@ -30,7 +27,7 @@ type ResponsesBody = {
   error?: { message?: string } | null;
 };
 
-export async function complete(cfg: LlmConfig, messages: Message[], schema: object, name: string, timeoutMs: number): Promise<string> {
+export async function complete(cfg: LlmConfig, messages: Message[], schema: object, name: string, remainingMs: number): Promise<string> {
   const t0 = Date.now();
   const res = await fetch(`${cfg.baseUrl}/responses`, {
     method: "POST",
@@ -42,8 +39,7 @@ export async function complete(cfg: LlmConfig, messages: Message[], schema: obje
       ...(cfg.reasoningEffort && { reasoning: { effort: cfg.reasoningEffort } }),
       text: { format: { type: "json_schema", name, schema, strict: true } },
     }),
-    // Thời gian còn lại trong ngân sách của section (interpret.ts), không phải mỗi lần gọi
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: AbortSignal.timeout(remainingMs),
   });
   const body = (await res.json().catch(() => null)) as ResponsesBody | null;
   if (!res.ok || !body) throw new LlmError(`OpenAI ${res.status}: ${body?.error?.message ?? "không đọc được phản hồi"}`);
@@ -54,7 +50,6 @@ export async function complete(cfg: LlmConfig, messages: Message[], schema: obje
     .map((c) => c.text ?? "")
     .join("");
   if (!text) throw new LlmError(`OpenAI trả rỗng (status ${body.status})`);
-  // Đo chi phí và tốc độ (docs/open-questions.md AI3): token vào/ra (trong đó token suy luận), thời gian mỗi lần gọi
   const u = body.usage;
   console.info(
     `[llm] ${cfg.model} ${name}: ${u?.input_tokens ?? "?"} vào, ${u?.output_tokens ?? "?"} ra (suy luận ${u?.output_tokens_details?.reasoning_tokens ?? "?"}), ${((Date.now() - t0) / 1000).toFixed(1)} giây`,

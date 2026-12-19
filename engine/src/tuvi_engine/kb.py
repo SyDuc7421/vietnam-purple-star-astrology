@@ -17,7 +17,6 @@ import yaml
 
 REQUIRED = {"key", "version", "status", "sources"}
 STATUSES = {"draft", "agent_reviewed", "expert_reviewed"}
-# Nhóm đắc tính dùng trong key star_palace
 GROUPS = {"M": "mieu_vuong", "V": "mieu_vuong", "D": "dac_binh", "B": "dac_binh", "H": "ham"}
 
 
@@ -48,7 +47,6 @@ def _parse(path: Path) -> dict:
 
 @cache
 def load_kb() -> tuple[dict[str, dict], str]:
-    """(entries theo key, kb_version)."""
     root = kb_dir()
     digest = hashlib.sha256()
     entries: dict[str, dict] = {}
@@ -64,8 +62,6 @@ def load_kb() -> tuple[dict[str, dict], str]:
     return entries, digest.hexdigest()[:12]
 
 
-# Trường chỉ để lưu, không trả qua API, không đưa vào luận giải (kb/README "Ghi chú gốc của sách");
-# when, tests của combo chỉ engine dùng; zh, zh_missing: đối chiếu Hán văn của câu phú
 PRIVATE = {"book_notes", "when", "tests", "zh", "zh_missing"}
 
 

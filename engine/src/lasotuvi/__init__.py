@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 __title__ = 'lasotuvi'
 __version__ = '1.0.1'
 __author__ = 'doanguyen'

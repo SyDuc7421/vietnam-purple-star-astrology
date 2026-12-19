@@ -12,6 +12,7 @@ import json
 import sys
 import time
 import urllib.request
+from http.client import HTTPException
 from pathlib import Path
 
 CHARTS = [
@@ -64,7 +65,7 @@ def main() -> int:
         for section in args.sections.split(","):
             try:
                 r = run(args.base, inp, section, args.question)
-            except Exception as e:  # noqa: BLE001 — ghi lỗi mạng rồi chạy tiếp
+            except (OSError, HTTPException, ValueError) as e:
                 r = {"section": section, "input": inp, "error": {"message": str(e)}, "validating": [], "paragraphs": [], "seconds": 0, "chars": 0}
             name = f"{inp.split('&')[0][5:]}_{section.replace('.', '_')}.json"
             (out_dir / name).write_text(json.dumps(r, ensure_ascii=False, indent=1))

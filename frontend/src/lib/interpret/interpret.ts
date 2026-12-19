@@ -1,4 +1,3 @@
-// Luận giải một section (SPEC §7): cache → LLM → validator (thử lại tối đa 2 lần) → fallback.
 import { cacheKey, cacheStore } from "./cache";
 import { fallbackOutput } from "./fallback";
 import { complete, llmConfig, type Message } from "./llm";
@@ -9,11 +8,9 @@ import { normalizeTerms, repairKbKeys, repairText, validateOutput } from "./vali
 const MAX_RETRIES = 2;
 
 export type Deps = {
-  model: string | null; // null = không có key → fallback
-  // timeoutMs: thời gian còn lại của ngân sách section
-  generate: (messages: Message[], timeoutMs: number) => Promise<string>;
-  // Tổng thời gian cho mọi lần gọi model của một section, kể cả thử lại (trước đây mỗi lần gọi 300 giây, ba lần là 15 phút)
-  budgetMs: number;
+  model: string | null;
+  generate: (messages: Message[], remainingMs: number) => Promise<string>;
+  sectionBudgetMs: number;
   cache: ReturnType<typeof cacheStore>;
   allowCall: () => boolean;
 };
@@ -22,15 +19,13 @@ export function defaultDeps(allowCall: () => boolean): Deps {
   const cfg = llmConfig();
   return {
     model: cfg?.model ?? null,
-    generate: (messages, timeoutMs) => complete(cfg!, messages, OUTPUT_SCHEMA, "luan_giai", timeoutMs),
-    // Bài luận dài, không giới hạn số đoạn; 180 giây từng hết giờ ở lá dài khi API chậm (eval6, eval18)
-    budgetMs: Number(process.env.OPENAI_TIMEOUT_MS) || 300_000,
+    generate: (messages, remainingMs) => complete(cfg!, messages, OUTPUT_SCHEMA, "luan_giai", remainingMs),
+    sectionBudgetMs: Number(process.env.OPENAI_TIMEOUT_MS) || 300_000,
     cache: cacheStore(),
     allowCall,
   };
 }
 
-// Nguyên văn câu phú luôn lấy từ KB theo verse_id, model chỉ viết lời giải
 const verseEntries = (ctx: InterpretContext, out: SectionOutput): VerseEntry[] =>
   (out.co_thu ?? []).flatMap((n) => {
     const v = ctx.verses.find((v) => v.id === n.verse_id);
@@ -74,14 +69,13 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     let raw: string;
     try {
-      raw = await deps.generate(messages, t0 + deps.budgetMs - Date.now());
+      raw = await deps.generate(messages, t0 + deps.sectionBudgetMs - Date.now());
     } catch (e) {
       console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: LLM lỗi`, (e as Error).message);
       log("fallback", attempt + 1);
       return yield* emit(ctx, fallbackOutput(ctx), "fallback");
     }
     const parsed = parse(raw);
-    // Trường section chỉ là nhãn model chép lại; lấy theo context thay vì bắt lỗi khi model ghi khác
     const out = parsed && repairText(repairKbKeys({ ...parsed, section: ctx.section }, ctx), ctx);
     const errors = out ? validateOutput(out, ctx) : ["output không phải JSON đúng schema"];
     if (out && !errors.length) {
@@ -96,8 +90,7 @@ export async function* interpretSection(ctx: InterpretContext, user: UserContext
       log("ai", attempt + 1);
       return yield* emit(ctx, normalized, "ai");
     }
-    // Hết lượt hoặc hết ngân sách thời gian: không thử lại
-    if (attempt === MAX_RETRIES || Date.now() >= t0 + deps.budgetMs) {
+    if (attempt === MAX_RETRIES || Date.now() >= t0 + deps.sectionBudgetMs) {
       console.warn(`[interpret] ${key.slice(0, 12)} ${ctx.section}: validator trượt sau ${attempt + 1} lần`, errors);
       log("fallback", attempt + 1);
       break;

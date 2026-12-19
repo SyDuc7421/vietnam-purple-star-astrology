@@ -1,6 +1,3 @@
-// Form lập lá số → URL /chart (SPEC §2, §5.1–5.2).
-
-// hour: 0 = Tý … 11 = Hợi
 export const HOURS = [
   { label: "Tý", range: "23:00–00:59" },
   { label: "Sửu", range: "01:00–02:59" },
@@ -27,22 +24,21 @@ export type Region = "north" | "south";
 
 export type ChartFormValues = {
   name: string;
-  dob: string; // dd/mm/yyyy
-  hour: string; // "" | "0".."11" | "late_rat_hour" (giờ Tý, sinh 23:00–23:59)
+  dob: string;
+  hour: string;
   gender: "" | "male" | "female";
   region: Region;
   occupation: string;
   relationship: string;
 };
 
-// Input lá số trên URL /chart — nguồn sự thật (SPEC §2)
 export type ChartQuery = {
   name: string;
-  dob: string; // YYYY-MM-DD
+  dob: string;
   hour: number;
   gender: "male" | "female";
   region?: Region;
-  late_rat_hour?: boolean; // chỉ đi với hour = 0 (docs/decisions/004)
+  late_rat_hour?: boolean;
   occupation?: string;
   relationship?: string;
 };
@@ -51,8 +47,9 @@ export type ChartFormErrors = Partial<Record<keyof ChartFormValues, string>>;
 
 const MIN_YEAR = 1900;
 
-// Năm < 1976 mới cần phân biệt múi giờ Bắc/Nam
-export const needsRegion = (year: number) => year < 1976;
+const FIRST_UNIFIED_TIMEZONE_YEAR = 1976;
+
+export const needsRegion = (year: number) => year < FIRST_UNIFIED_TIMEZONE_YEAR;
 
 export function formatDobInput(raw: string) {
   const digits = raw.replace(/\D/g, "").slice(0, 8);
@@ -121,14 +118,12 @@ export function chartHref(q: ChartQuery) {
 
 const LEGACY_REGION: Record<string, Region> = { bac: "north", nam: "south" };
 
-// Đọc query /chart; sai bất kỳ trường bắt buộc nào → null
 export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   const name = params.get("name")?.trim();
   const dob = params.get("dob") ?? "";
   const hourRaw = params.get("hour") ?? "";
   const hour = Number(hourRaw);
   const gender = params.get("gender");
-  // Link và lá số lưu trước decision 012 dùng region=bac|nam, ty_muon=1, cong_viec, moi_quan_he
   const regionRaw = params.get("region");
   const region = regionRaw === null ? null : (LEGACY_REGION[regionRaw] ?? regionRaw);
 
@@ -156,7 +151,6 @@ export function parseChartQuery(params: URLSearchParams): ChartQuery | null {
   };
 }
 
-// Điền lại form từ URL (khi lá số lỗi, cho người dùng sửa — SPEC §3.5)
 export function queryToFormValues(q: ChartQuery): ChartFormValues {
   return {
     name: q.name,

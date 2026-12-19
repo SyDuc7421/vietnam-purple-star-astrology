@@ -1,4 +1,3 @@
-// Key knowledge base cần cho một lá số (SPEC §7.1, cùng quy ước với engine/src/tuvi_engine/kb.py).
 import { periodInfo, trineOf } from "./facts";
 import type { Branch, Brightness, Chart, RuleMatch, ComboMatch } from "./types";
 
@@ -9,7 +8,6 @@ const GROUP: Record<Brightness, string> = { M: "mieu_vuong", V: "mieu_vuong", D:
 
 export const brightnessGroup = (b?: Brightness) => (b ? GROUP[b] : null);
 
-// Chính tinh để tra "ý nghĩa sao trong cung"; Vô Chính Diệu thì mượn cung xung chiếu
 export function starPalaceKeys(chart: Chart, branch: Branch) {
   const palace = chart.palaces.find((p) => p.branch === branch)!;
   const own = palace.stars.filter((s) => s.kind === "main" && !s.flowing);
@@ -28,7 +26,6 @@ export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, combos: Com
     keys.add(`palace.${p.name}`);
     keys.add(`decade.${p.name}`);
     for (const { key } of starPalaceKeys(chart, p.branch)) keys.add(key);
-    // Tứ Hóa theo cung
     for (const s of p.stars) if (TRANSFORMATION_IDS.has(s.id) && !s.flowing) keys.add(`${s.id}.${p.name}`);
   }
   const minorLimitPalace = chart.palaces.find((p) => p.branch === periodInfo(chart).minorLimit.branch)!;
@@ -41,7 +38,6 @@ export function kbKeysFor(chart: Chart, matches: RuleMatch[] | null, combos: Com
   return [...keys];
 }
 
-// Markdown tối thiểu của KB: đoạn cách nhau bằng dòng trống, **in đậm**
 export function parseKbBody(body: string) {
   return body
     .split(/\n\s*\n/)

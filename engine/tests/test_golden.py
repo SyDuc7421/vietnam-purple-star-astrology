@@ -1,11 +1,3 @@
-"""Golden test (SPEC §10.1): lá số tham chiếu nhập tay. Metric: % vị trí sao khớp; yêu cầu 100%.
-
-Không so ngũ hành sao (P7 chưa chốt). Thiên bàn chỉ so các trường có trong nguồn.
-`known_diffs` trong file golden: chỗ nguồn được đánh giá là sai, bỏ qua khi so (kèm lý do):
-    {"center": ["tuan"], "stars": ["co_than"], "reason": "..."}
-Đắc tính ở các ô trong `BRIGHTNESS_BOOK` theo sách, không theo nguồn (docs/decisions/008, 009).
-"""
-
 import json
 from datetime import date
 from pathlib import Path
@@ -77,7 +69,6 @@ def test_golden(path: Path):
     known = g.get("known_diffs", {})
     skip_stars = set(known.get("stars", []))
     exp_tb = {k: v for k, v in g["expected"]["center"].items() if k not in known.get("center", [])}
-    # can chi: chỉ so các trường nguồn có (Tý muộn bỏ ngày/giờ)
     center["stem_branch"] = {k: center["stem_branch"][k] for k in exp_tb.get("stem_branch", {})}
     assert {k: center[k] for k in exp_tb} == exp_tb
 

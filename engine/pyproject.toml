@@ -14,7 +14,6 @@ dependencies = [
 ]
 
 [tool.uv.build-backend]
-# lasotuvi vendored nguyên gói (import tuyệt đối "lasotuvi.*"), giữ LICENSE MIT
 module-name = ["tuvi_engine", "lasotuvi"]
 
 [tool.pytest.ini_options]

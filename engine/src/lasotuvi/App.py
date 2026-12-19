@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 (c) 2016 doanguyen <dungnv2410@gmail.com>.
 """
@@ -45,24 +44,15 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     amDuongNamSinh = thienCan[canNam]["amDuong"]
     amDuongChiNamSinh = diaChi[chiNam]["amDuong"]
 
-    # Bản Mệnh chính là Ngũ hành nạp âm của năm sinh
-    # banMenh = nguHanhNapAm(canNam, chiNam)
-
     hanhCuc = timCuc(diaBan.cungMenh, canNam)
     cuc = nguHanh(hanhCuc)
     cucSo = cuc['cuc']
 
-    # Nhập đại hạn khi đã biết được số cục
-    # Theo sách Số tử vi dưới góc nhìn khoa học
-    # Dương Nam - Âm Nữ theo chiều thuận
-    # Âm Nam - Dương Nữ theo chiều nghịch
     diaBan = diaBan.nhapDaiHan(cucSo, gioiTinh * amDuongChiNamSinh)
 
-    # Nhập tiểu hạn
     khoiHan = dichCung(11, -3 * (chiNam - 1))
     diaBan = diaBan.nhapTieuHan(khoiHan, gioiTinh, chiNam)
 
-    # Bắt đầu an Tử vi tinh hệ
     viTriTuVi = timTuVi(cucSo, nn)
     diaBan.nhapSao(viTriTuVi, saoTuVi)
 
@@ -81,8 +71,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriThienCo = dichCung(viTriTuVi, 11)
     diaBan.nhapSao(viTriThienCo, saoThienCo)
 
-    # Thiên phủ tinh hệ
-    # viTriTuVi = 4
     viTriThienPhu = dichCung(3, 3 - viTriTuVi)
     diaBan.nhapSao(viTriThienPhu, saoThienPhu)
 
@@ -107,9 +95,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriPhaQuan = dichCung(viTriThienPhu, 10)
     diaBan.nhapSao(viTriPhaQuan, saoPhaQuan)
 
-    # Vòng Lộc tồn
-    # Vị trí sao Lộc tồn ở Can của năm sinh trên địa bàn
-    #  sao Bác sỹ ở cùng cung với Lộc tồn
     viTriLocTon = thienCan[canNam]['vitriDiaBan']
     diaBan.nhapSao(viTriLocTon, saoLocTon, saoBacSy)
 
@@ -147,7 +132,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriQuanPhu2 = dichCung(viTriLocTon, 11 * amDuongNamNu)
     diaBan.nhapSao(viTriQuanPhu2, saoQuanPhu2)
 
-    # Vòng Địa chi - Thái tuế
     viTriThaiTue = chiNam
     diaBan.nhapSao(viTriThaiTue, saoThaiTue)
 
@@ -184,12 +168,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriTrucPhu = dichCung(viTriThaiTue, 11)
     diaBan.nhapSao(viTriTrucPhu, saoTrucPhu)
 
-    #  Vòng ngũ hành cục Tràng sinh
-    # !!! Đã sửa !!! *LƯU Ý Phần này đã sửa* Theo cụ Thiên Lương: Nam -> Thuận,
-    # Nữ -> Nghịch (Không phù hợp)
-    # **ISSUE 2**: Dương nam, Âm nữ theo chiều thuận, Âm nam Dương nữ theo
-    # chiều nghịch
-
     viTriTrangSinh = timTrangSinh(cucSo)
     diaBan.nhapSao(viTriTrangSinh, saoTrangSinh)
 
@@ -220,23 +198,18 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriTuyet = dichCung(viTriTrangSinh, amDuongNamNu * 9)
     diaBan.nhapSao(viTriTuyet, saoTuyet)
 
-    # PATCH P11 (tuvi-engine): sau Tuyệt là Thai rồi Dưỡng (gốc đảo hai sao này)
-    viTriThai = dichCung(viTriTrangSinh, amDuongNamNu * (-2))
+    viTriThai = dichCung(viTriTrangSinh, amDuongNamNu * 10)
     diaBan.nhapSao(viTriThai, saoThai)
 
-    viTriDuong = dichCung(viTriTrangSinh, amDuongNamNu * (-1))
+    viTriDuong = dichCung(viTriTrangSinh, amDuongNamNu * 11)
     diaBan.nhapSao(viTriDuong, saoDuong)
 
-    # An sao đôi
-    #    Kình dương - Đà la
     viTriDaLa = dichCung(viTriLocTon, -1)
     diaBan.nhapSao(viTriDaLa, saoDaLa)
 
     viTriKinhDuong = dichCung(viTriLocTon, 1)
     diaBan.nhapSao(viTriKinhDuong, saoKinhDuong)
 
-    #  Không - Kiếp
-    # Khởi giờ Tý ở cung Hợi, đếm thuận đến giờ sinh được cung Địa kiếp
     viTriDiaKiep = dichCung(11, gioSinh)
     diaBan.nhapSao(viTriDiaKiep, saoDiaKiep)
 
@@ -272,23 +245,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriBatToa = dichCung(2, 2 - viTriTamThai)
     diaBan.nhapSao(viTriBatToa, saoBatToa)
 
-    # ! Vị trí sao Ân Quang - Thiên Quý
-    # ! Lấy cung thìn làm mồng 1 đếm thuận đến ngày sinh,
-    # ! lui lại một cung để lấy đó làm giờ tý đếm thuận đến giờ sinh là
-    #  Ân Quang
-    # ! Thiên Quý đối với Ân Quang qua trục Sửu Mùi
-    # @ viTriAnQuang = dichCung(5, nn + gioSinh - 3)
-    # @ viTriThienQuy = dichCung(2, 2 - viTriAnQuang)
-    # Phía trên là cách an Quang-Quý theo cụ Vu Thiên
-    # Sau khi tìm hiểu thì Quang-Quý sẽ được an theo Xương-Khúc như sau:
-    # Ân Quang − Xem Văn Xương ở cung nào, kể cung ấy là mồng một
-    # bắt đầu đếm thoe chiều thuận đến ngày sinh, lùi lại một cung,
-    # an Ân Quang.
-    # Thiên Quý − Xem Văn Khúc ở cung nào, kể cung ấy là mồng một,
-    # !!! bắt đầu đếm theo chiều nghịch đến ngày sinh, lùi lại một cung,
-    # an Thiên Quý.!!!
-    # ??? Thiên Quý ở đối cung của Ân Quang qua trục Sửu Mùi mới chính xác???
-
     viTriAnQuang = dichCung(viTriVanXuong, nn - 2)
     diaBan.nhapSao(viTriAnQuang, saoAnQuang)
 
@@ -319,7 +275,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriThienHy = dichCung(viTriHongLoan, 6)
     diaBan.nhapSao(viTriThienHy, saoThienHy)
 
-    #  Thiên Quan - Thiên Phúc
     viTriThienQuan, viTriThienPhuc = timThienQuanThienPhuc(canNam)
     diaBan.nhapSao(viTriThienQuan, saoThienQuan)
     diaBan.nhapSao(viTriThienPhuc, saoThienPhuc)
@@ -345,25 +300,18 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriQuocAn = dichCung(viTriDuongPhu, 3)
     diaBan.nhapSao(viTriQuocAn, saoQuocAn)
 
-    # Thai phụ - Phong Cáo
     viTriThaiPhu = dichCung(viTriVanKhuc, 2)
     diaBan.nhapSao(viTriThaiPhu, saoThaiPhu)
 
     viTriPhongCao = dichCung(viTriVanKhuc, -2)
     diaBan.nhapSao(viTriPhongCao, saoPhongCao)
 
-    # Thiên giải - Địa giải
-    #    Theo cụ Thiên Lương: Lấy cung Thân làm tháng Giêng, đếm thuận nhưng
-    #    nhảy cung là Thiên giải. Một số trang web đếm nhưng không nhảy cung???
-    #    Liệu phương cách nào đúng?
-    # PATCH P4 (tuvi-engine): khởi Thân là tháng Giêng, đếm thuận theo tháng, không nhảy cung
     viTriThienGiai = dichCung(9, tt - 1)
     diaBan.nhapSao(viTriThienGiai, saoThienGiai)
 
     viTriDiaGiai = dichCung(viTriTaPhu, 3)
     diaBan.nhapSao(viTriDiaGiai, saoDiaGiai)
 
-    # Thiên la - Địa võng, Thiên thương - Thiên sứ
     viTriThienLa = 5
     diaBan.nhapSao(viTriThienLa, saoThienLa)
 
@@ -376,7 +324,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriThienSu = diaBan.cungTatAch
     diaBan.nhapSao(viTriThienSu, saoThienSu)
 
-    # Vòng Thiên mã
     viTriThienMa = timThienMa(chiNam)
     diaBan.nhapSao(viTriThienMa, saoThienMa)
 
@@ -389,17 +336,11 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriDaoHoa = dichCung(viTriKiepSat, 4)
     diaBan.nhapSao(viTriDaoHoa, saoDaoHoa)
 
-    # Phá toái
     viTriPhaToai = timPhaToai(chiNam)
     diaBan.nhapSao(viTriPhaToai, saoPhaToai)
 
-    # Đẩu quân
     viTriDauQuan = dichCung(chiNam, -tt + gioSinh)
     diaBan.nhapSao(viTriDauQuan, saoDauQuan)
-
-    #  Tứ Hóa
-    # An theo 10 câu của cụ Thiên Lương trong cuốn
-    # Số tử vi dưới mắt khoa học
 
     if canNam == 1:
         viTriHoaLoc = viTriLiemTrinh
@@ -432,7 +373,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
         viTriHoaKhoa = viTriThienLuong
         viTriHoaKy = viTriVanKhuc
     elif canNam == 7:
-        # PATCH P16 (tuvi-engine): Canh — Nhật Vũ Âm Đồng (Khoa Thái Âm, Kỵ Thiên Đồng)
         viTriHoaLoc = vitriThaiDuong
         viTriHoaQuyen = viTriVuKhuc
         viTriHoaKhoa = viTriThaiAm
@@ -443,7 +383,6 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
         viTriHoaKhoa = viTriVanKhuc
         viTriHoaKy = viTriVanXuong
     elif canNam == 9:
-        # PATCH P16 (tuvi-engine): Nhâm — Lương Tử Tả Vũ (Khoa Tả Phù)
         viTriHoaLoc = viTriThienLuong
         viTriHoaQuyen = viTriTuVi
         viTriHoaKhoa = viTriTaPhu
@@ -459,14 +398,10 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     diaBan.nhapSao(viTriHoaKhoa, saoHoaKhoa)
     diaBan.nhapSao(viTriHoaKy, saoHoaKy)
 
-    #  An Lưu Hà - Thiên Trù
-    # Sách cụ Thiên Lương không đề cập đến 2 sao này
-    # Mong mọi người kiểm chứng
     viTriLuuHa, viTriThienTru = timLuuTru(canNam)
     diaBan.nhapSao(viTriLuuHa, saoLuuHa)
     diaBan.nhapSao(viTriThienTru, saoThienTru)
 
-    # An Tuần, Triệt
     ketThucTuan = dichCung(chiNam, 10 - canNam)
     viTriTuan1 = dichCung(ketThucTuan, 1)
     viTriTuan2 = dichCung(viTriTuan1, 1)

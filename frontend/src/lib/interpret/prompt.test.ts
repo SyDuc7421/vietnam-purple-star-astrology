@@ -67,7 +67,6 @@ describe("SYSTEM_PROMPT", () => {
   });
 });
 
-// Lớp "facts" của guard engine/tests/test_naming.py (decision 012)
 const OLD_FACT_NAMES = ["dai_han", "dai_han_hien_tai", "tieu_han", "luu_nien", "luu_nguyet", "luu_tu_hoa", "phu_tinh", "giap_cung",
   "tuan_triet", "sat_tinh_hoi", "sat_hoi", "tam_phuong", "tam_hop", "xung_chieu", "dong_cung", "than_cu", "hoa_goc", "hien_tai",
   "giai_doan", "trung_dai_han", "luu_thai_tue", "vcd_from", "tong_quan", "chu_de", "su_nghiep_tai_chinh", "tinh_duyen_gia_dao",

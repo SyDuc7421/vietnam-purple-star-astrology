@@ -23,7 +23,6 @@ def normalize(s: str) -> str:
 
 @cache
 def _volumes() -> tuple[tuple[str, str, tuple[tuple[int, str], ...]], ...]:
-    """(quyển, văn bản đã chuẩn hóa, [(vị trí bắt đầu, tiêu đề mục)]) cho từng quyển."""
     out = []
     for path in sorted(classics_dir().glob("juan*.txt")):
         head, *lines = path.read_text().splitlines()

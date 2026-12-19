@@ -19,7 +19,6 @@ export const SOURCE_NOTE = {
   fallback: "Tóm lược từ tri thức có sẵn, chưa có luận giải AI cho phần này.",
 } as const;
 
-/** Một section luận giải AI (SPEC §3.4, §3.5): stream theo đoạn, mỗi đoạn kèm chip căn cứ. */
 export function InterpretationBlock({
   input,
   section,
@@ -45,7 +44,6 @@ export function InterpretationBlock({
     if (autoStart) void start();
   }, [autoStart, start]);
 
-  // Phần đã xong được đưa vào bản in / PDF
   const publish = useContext(PublishReadingContext);
   useEffect(() => {
     if (state.status === "done") publish({ section, question, state });
@@ -130,7 +128,6 @@ type TabDef =
   | { id: string; label: string; kind: "topics" }
   | { id: string; label: string; kind: "ask" };
 
-/** Chia luận giải thành các tab (mỗi tab một chủ đề), chỉ gọi AI cho tab được mở; tab đã mở giữ nguyên nội dung. */
 export function ChartInterpretation({
   input,
   viewYear,
@@ -149,7 +146,6 @@ export function ChartInterpretation({
     { id: "overview", label: "Tổng quan", kind: "section", section: "overview", autoStart: true },
     { id: "current_decade", label: "Đại hạn", kind: "section", section: "current_decade", autoStart: true },
     { id: "yearly", label: `Năm ${viewYear}`, kind: "section", section: "yearly", autoStart: true },
-    // Lưu nguyệt gọi theo yêu cầu (SPEC §7.3): mỗi phần một lần gọi AI
     { id: "monthly", label: "Từng tháng", kind: "section", section: "monthly", autoStart: false, startLabel: "Luận từng tháng trong năm" },
     { id: "topics", label: "Chuyên đề", kind: "topics" },
     { id: "ask", label: "Hỏi thêm", kind: "ask" },

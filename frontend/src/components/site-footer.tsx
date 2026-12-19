@@ -1,4 +1,3 @@
-// SPEC §3.5 — disclaimer cố định cuối trang
 export function SiteFooter() {
   return (
     <footer className="border-t border-wood print:hidden">

@@ -1,5 +1,3 @@
-"""Rule cách cục (SPEC §6.2, §10.2). Test dương/âm khai báo ngay trong file YAML."""
-
 import json
 import subprocess
 import sys
@@ -19,12 +17,11 @@ RULES, VERSION = load_rules()
 
 def synth(menh: str, stars: dict, than: str | None = None, tuan=(), triet=(),
           year_stem: str = "giap", hour: str = "ty", life_stage: dict | None = None, gender: str = "male") -> dict:
-    """Lá số tổng hợp: stars = {chi: ["sao", "sao:M", …]}, life_stage = {chi: "truong_sinh", …}."""
     palaces = []
     for b in BRANCHES:
         items = []
         for spec in stars.get(b, []):
-            spec, _, host = spec.partition("@")  # "hoa_ky@thai_duong": Hóa của sao gốc
+            spec, _, host = spec.partition("@")
             sid, _, bri = spec.partition(":")
             items.append({"id": sid, "kind": "main" if sid in MAIN_STARS else "minor", "brightness": bri or None})
             if host:
@@ -47,7 +44,6 @@ def test_rule_case(rule, i, case):
     chart = synth(case["menh"], case.get("stars", {}), case.get("than"), case.get("tuan", ()), case.get("triet", ()),
                   case.get("year_stem", "giap"), case.get("hour", "ty"), case.get("life_stage"),
                   case.get("gender", case.get("real_chart", {}).get("gender", "male")))
-    # rule xét cung khác Mệnh (vd Điền Trạch): `at` là địa chi của cung đó
     matches = [m for m in match_rule(rule, chart) if m["branch"] == case.get("at", case["menh"])]
     assert bool(matches) == case["expect"], case.get("note", "")
     if case["expect"]:
@@ -57,7 +53,6 @@ def test_rule_case(rule, i, case):
 
 @pytest.mark.parametrize(("rule", "i", "case"), CASES, ids=[f"{r['id']}-{i}" for r, i, _ in CASES])
 def test_rule_case_on_real_chart(rule, i, case):
-    """Cùng kết quả trên lá engine dựng từ `real_chart`; sao, đắc tính, Tuần Triệt ghi trong ca test phải có thật."""
     given = case["real_chart"]
     chart = build_chart(ChartInput(dob=date.fromisoformat(given["dob"]), hour=given["hour"], gender=given["gender"]))
     center = chart["center"]
@@ -87,7 +82,6 @@ def test_thirty_patterns_unique_ids():
 
 
 def test_evidence_is_real_fact_id():
-    # Mọi fact id rule trả ra phải tồn tại trong FactSheet của lá số đó
     for path in sorted((Path(__file__).parent / "golden").glob("*.json")):
         i = json.loads(path.read_text("utf-8"))["input"]
         chart = build_chart(ChartInput(dob=date.fromisoformat(i["dob"]), hour=i["hour"], gender=i["gender"],
@@ -120,7 +114,6 @@ def test_primitive_gender():
 
 
 def test_phu_the_modifier_by_gender():
-    # Cùng cấu hình sao, đổi giới thì đổi ghi chú
     rules = {r["id"]: r for r in RULES}
     stars = {"ngo": ["thai_duong:M", "thien_khoi"], "tuat": ["huu_bat", "van_khuc:D"], "dan": ["thien_viet"]}
     for gender, tail in (("female", "nu_mieu_vuong_gap_cat"), ("male", "nam_mieu_vuong_gap_cat")):
@@ -133,7 +126,7 @@ def test_phu_the_modifier_by_gender():
 
 
 def test_new_primitives_on_real_chart():
-    chart = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="male"))  # Canh Ngọ, giờ Tỵ
+    chart = build_chart(ChartInput(dob=date(1990, 5, 10), hour=5, gender="male"))
     ctx = Context(chart, chart["center"]["life_branch"])
     assert evaluate({"year_stem_in": ["canh"]}, ctx)[0]
     assert evaluate({"birth_hour_in": ["ti"]}, ctx)[0]
@@ -147,7 +140,6 @@ def test_primitive_la_bao_loi():
 
 
 def test_sat_pha_tham_tren_la_so_that():
-    # Golden 1994: Mệnh Thân Thất Sát, tam phương có Phá Quân (Tý), Tham Lang (Thìn)
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
     m = next(m for m in match_rules(chart)["matches"] if m["rule_id"] == "sat_pha_tham")
     assert m["palace"] == "menh"
@@ -164,7 +156,6 @@ def test_transforms_distinguish_natal_star():
 
 
 def test_in_palace_checks_condition_at_other_palace():
-    # Mệnh ở Ngọ thì Tật Ách ở Sửu (cách Mệnh 7 theo thứ tự PALACE_NAMES)
     tat_ach = BRANCHES[(BRANCHES.index("ngo") + PALACE_NAMES.index("tat_ach")) % 12]
     chart = synth("ngo", {"ngo": ["tu_vi:M"]})
     ctx = Context(chart, tat_ach)
@@ -175,7 +166,6 @@ def test_in_palace_checks_condition_at_other_palace():
 
 
 def test_six_harmony_checks_condition_at_paired_palace():
-    # Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi
     for a, b in (("ty", "suu"), ("dan", "hoi"), ("mao", "tuat"), ("thin", "dau"), ("ti", "than"), ("ngo", "mui")):
         for x, y in ((a, b), (b, a)):
             ctx = Context(synth(x, {y: ["loc_ton"]}), x)
@@ -220,7 +210,6 @@ def test_rule_dsl_english():
     assert effects == {"raise", "lower"}
 
 
-# --- sources có cấu trúc (docs/decisions/013-nguon-rule.md) ---
 from tuvi_engine.classics import find  # noqa: E402
 from tuvi_engine.rules import SOURCE_WORKS, validate_sources  # noqa: E402
 

@@ -1,7 +1,6 @@
 import { BRANCH_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, stemBranchLabel } from "@/lib/chart/labels";
 import type { Chart } from "@/lib/chart/types";
 
-/** Ô 2×2 giữa bàn lá số (SPEC §3.3, DESIGN.md §7). */
 export function CenterBoard({ chart, name }: { chart: Chart; name: string }) {
   const board = chart.center;
   const { input } = chart.meta;

@@ -47,7 +47,6 @@ def test_facts_kem_cach_cuc():
 
 
 def test_facts_with_combos():
-    # Golden 1981-03-10 giờ Ngọ: Thái Dương hãm + Hình Kỵ ở Phụ Mẫu
     r = client.post("/v1/facts", json={"dob": "1981-03-10", "hour": 6, "gender": "male", "view_year": 2026})
     got = {t["key"]: t for t in r.json()["combos"]}
     assert got["combo.thai_duong_hinh_ky.phu_mau"]["palace"] == "phu_mau"

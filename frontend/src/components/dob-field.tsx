@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 const pad = (n: number) => String(n).padStart(2, "0");
 const WEEKDAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
-// Lịch theo theme (DESIGN.md §6): ngày chọn nền son, hôm nay viền vàng kim, Chủ nhật chữ son
 const NAV_BUTTON = cn(buttonVariants({ variant: "ghost" }), "size-8 rounded-full p-0 text-gilt-text select-none hover:bg-accent aria-disabled:opacity-40");
 const CALENDAR_CLASSES = {
   button_previous: NAV_BUTTON,
@@ -39,7 +38,6 @@ function DobCalendar({ value, onPick }: { value: string; onPick: (date: Date) =>
   const today = new Date();
   return (
     <Calendar
-      // gõ ngày hợp lệ khi lịch đang mở → dựng lại để nhảy tới đúng tháng
       key={selected?.getTime()}
       mode="single"
       locale={vi}
@@ -59,7 +57,6 @@ function DobCalendar({ value, onPick }: { value: string; onPick: (date: Date) =>
   );
 }
 
-/** Ngày sinh dd/mm/yyyy: gõ tay hoặc chọn trên lịch. */
 export function DobField({
   value,
   onChange,

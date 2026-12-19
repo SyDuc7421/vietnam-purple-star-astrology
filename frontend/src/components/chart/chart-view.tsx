@@ -10,7 +10,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { KbMap } from "@/lib/chart/kb";
 import type { Branch, Chart, RuleMatch, ComboMatch } from "@/lib/chart/types";
 
-/** Bàn lá số ở giữa, giải thích cung đang chọn ở ngay bên dưới (DESIGN.md §9). */
 export function ChartView({
   chart,
   name,
@@ -25,11 +24,10 @@ export function ChartView({
   matches: RuleMatch[] | null;
   combos: ComboMatch[] | null;
   kb: KbMap | null;
-  input: string; // query string /chart, gửi cho /api/interpret
-  emailEnabled: boolean; // server đã cấu hình gửi email (SMTP_HOST, EMAIL_FROM)
+  input: string;
+  emailEnabled: boolean;
 }) {
   const [selected, setSelected] = useState<Branch>(chart.center.life_branch);
-  // Chip căn cứ → chọn cung đó và cuộn lên bàn lá số (SPEC §3.4)
   const selectPalace = (name: string) => {
     setSelected(chart.palaces.find((p) => p.name === name)!.branch);
     document.getElementById("chart-board")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -40,7 +38,6 @@ export function ChartView({
   return (
     <PrintableChart chart={chart} name={name} matches={matches} combos={combos} kb={kb} input={input} emailEnabled={emailEnabled}>
       <div id="chart-board" className="scroll-mt-4 space-y-6">
-        {/* < sm: tab Bàn lá số / Danh sách cung */}
         <Tabs defaultValue="board" className="sm:hidden">
           <TabsList className="w-full">
             <TabsTrigger value="board">Bàn lá số</TabsTrigger>

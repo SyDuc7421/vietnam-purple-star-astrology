@@ -37,13 +37,11 @@ def combo_matches(combo: dict, chart: dict, branch: str) -> bool:
 
 
 def match_combos(chart: dict, palace: str) -> list[str]:
-    """Key các tổ hợp có scope = `palace` và điều kiện đúng tại cung đó."""
     branch = next(p["branch"] for p in chart["palaces"] if p["name"] == palace)
     return [c["key"] for c in load_combos() if c["scope"] == palace and combo_matches(c, chart, branch)]
 
 
 def match_combos_all(chart: dict) -> list[dict]:
-    """Mọi tổ hợp khớp trên lá số: [{key, palace, branch}] (panel cung)."""
     by_name = {p["name"]: p["branch"] for p in chart["palaces"]}
     return [
         {"key": c["key"], "palace": c["scope"], "branch": by_name[c["scope"]]}

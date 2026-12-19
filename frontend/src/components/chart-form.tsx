@@ -28,7 +28,6 @@ import {
 
 const INITIAL: ChartFormValues = { name: "", dob: "", hour: "", gender: "", region: "north", occupation: "", relationship: "" };
 
-// thứ tự focus khi có lỗi
 const FIELD_ORDER = ["name", "dob", "hour", "gender"] as const;
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -46,7 +45,6 @@ function Optional() {
 
 const iconClass = "pointer-events-none size-4 text-gilt-text";
 
-/** Select có icon vàng kim ở đầu, cùng kiểu với Input (DESIGN.md §6). */
 function IconSelect({
   id,
   icon: Icon,
@@ -82,7 +80,6 @@ function IconSelect({
   );
 }
 
-// Giờ Tý tách sớm / muộn: Tý muộn (23:00–23:59) tính sang ngày hôm sau (docs/decisions/004)
 const HOUR_OPTIONS = [
   { value: "late_rat_hour", label: "Tý muộn (23:00–23:59)" },
   { value: "0", label: "Tý sớm (00:00–00:59)" },
@@ -97,13 +94,11 @@ const REGION_OPTIONS = [
   { value: "south", label: "Miền Nam" },
 ] as const;
 
-/** Form lập lá số (SPEC §2). Submit hợp lệ → /chart?name&dob&hour&gender[&region]. */
 export function ChartForm({ initial = INITIAL }: { initial?: ChartFormValues }) {
   const router = useRouter();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<ChartFormErrors>({});
 
-  // chỉ cần năm để quyết định hiện "Nơi sinh"; kiểm tra đầy đủ chạy lúc blur / submit
   const year = Number(/^\d{2}\/\d{2}\/(\d{4})$/.exec(values.dob)?.[1]);
   const showRegion = year >= 1900 && needsRegion(year);
 

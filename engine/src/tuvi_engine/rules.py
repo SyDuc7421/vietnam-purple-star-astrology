@@ -116,7 +116,6 @@ def evaluate(cond: dict, ctx: Context) -> Result:
         bs = ctx.find(arg["star"], arg["branch_in"])
         return bool(bs), {ctx.fid(b, arg["star"]) for b in bs}
     if op == "one_per_palace":
-        # mỗi sao một cung, phủ đủ ba cung: trine = Mệnh, Quan, Tài · adjacent = Huynh Đệ, Mệnh, Phụ Mẫu
         b = ctx.branch
         group = [b, _shift(b, 4), _shift(b, 8)] if arg["palaces"] == "trine" else [_shift(b, -1), b, _shift(b, 1)]
         found = {s: ctx.find(s, group) for s in arg["stars"]}
@@ -160,21 +159,18 @@ def evaluate(cond: dict, ctx: Context) -> Result:
 
 
 REQUIRED = {"id", "name_key", "scope", "when", "sources", "status", "tests"}
-# Nguồn của rule (docs/decisions/013-nguon-rule.md): trường bắt buộc theo loại `work`
 SOURCE_WORKS = {"quanshu_vi", "quanshu_zh", "convention", "inference"}
-_SOURCE_FIELDS = {"quanshu_vi": ("loc",), "quanshu_zh": ("quote_zh", "loc"), "convention": ("note",), "inference": ("note",)}
+_REQUIRED_SOURCE_FIELDS = {"quanshu_vi": ("loc",), "quanshu_zh": ("quote_zh", "loc"), "convention": ("note",), "inference": ("note",)}
 
 
 def validate_sources(sources: list[dict]) -> None:
-    """Kiểm cấu trúc `sources`. Trích dẫn Hán có thật trong corpus hay không do test kiểm (classics.find),
-    để engine chạy được cả khi không kèm docs/classics."""
     if not sources:
         raise ValueError("sources rỗng")
     for s in sources:
         work = s.get("work")
         if work not in SOURCE_WORKS:
             raise ValueError(f"sources: work không hợp lệ: {work}")
-        for field in _SOURCE_FIELDS[work]:
+        for field in _REQUIRED_SOURCE_FIELDS[work]:
             if not str(s.get(field, "")).strip():
                 raise ValueError(f"sources: {work} thiếu {field}")
         if work == "quanshu_vi" and not re.fullmatch(r"tr\.\d+(–\d+)?", str(s["loc"])):
@@ -202,7 +198,6 @@ def _validate(rule: dict, source: str) -> dict:
 
 @cache
 def load_rules() -> tuple[tuple[dict, ...], str]:
-    """(rules, rules_version). rules_version = hash nội dung các file rule."""
     folder = files("tuvi_engine").joinpath("rules")
     paths = sorted((p for p in folder.iterdir() if p.name.endswith(".yaml")), key=lambda p: p.name)
     digest = hashlib.sha256()

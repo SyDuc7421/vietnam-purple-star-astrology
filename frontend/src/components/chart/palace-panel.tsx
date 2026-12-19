@@ -54,17 +54,14 @@ function PatternList({ matches, kb }: { matches: RuleMatch[]; kb: KbMap | null }
   );
 }
 
-// So đại hạn của cung với tuổi âm ở năm xem
 function decadeStatus(age: number, [from, to]: [number, number]) {
   if (age < from) return " (chưa tới)";
   if (age > to) return " (đã qua)";
   return ` (đang chạy, ${age} tuổi)`;
 }
 
-// Nội dung KB đang là bản nháp chưa duyệt (docs/open-questions.md K1)
 const DraftNote = () => <p className="text-caption text-ink-soft italic">Nội dung tham khảo, bản nháp chưa được duyệt.</p>;
 
-/** Giải thích một cung (SPEC §3.4): facts → cách cục → ý nghĩa → luận giải AI. */
 export function PalacePanel({
   chart,
   matches,
@@ -82,7 +79,7 @@ export function PalacePanel({
   branch: Branch;
   onSelect?: (branch: Branch) => void;
   hideHeader?: boolean;
-  input?: string; // query string /chart — có thì hiện luận giải AI
+  input?: string;
 }) {
   const f = palaceFacts(chart, branch);
   const { palace } = f;

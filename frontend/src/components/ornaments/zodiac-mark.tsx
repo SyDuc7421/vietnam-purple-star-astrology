@@ -1,7 +1,6 @@
 import type { Branch } from "@/lib/chart/types";
 import { cn } from "@/lib/utils";
 
-// Lá số Việt: Mão = Mèo.
 const ANIMAL_BY_BRANCH: Record<Branch, string> = {
   ty: "mouse",
   suu: "buffalo",
@@ -17,10 +16,6 @@ const ANIMAL_BY_BRANCH: Record<Branch, string> = {
   hoi: "pig",
 };
 
-/**
- * Watermark con giáp trong ô cung (DESIGN.md §5). SVG dùng làm mask nên màu
- * lấy từ `bg-*` và đổi theo theme; mặc định `--ink` 7% (≤ 12% khi dưới chữ).
- */
 export function ZodiacMark({ branch, className }: { branch: Branch; className?: string }) {
   return (
     <span

@@ -22,7 +22,6 @@ scope: menh
 when:
   all:
   - trine_has_all: [thien_phu, thien_tuong]
-  # Phủ, Tướng phải ở hai cung tam hợp (Tài, Quan), không đóng tại Mệnh hay Thiên Di
   - not:
       palace_has_any: [thien_phu, thien_tuong]
   - not:

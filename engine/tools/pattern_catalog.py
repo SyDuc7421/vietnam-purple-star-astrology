@@ -18,7 +18,6 @@ FIELD = re.compile(r"\b(name|source):\s*'([^']*)'")
 
 
 def entries(source_text: str) -> list[dict]:
-    """Mỗi `name: …` mở một mục; `source` gặp sau đó (trước name kế) thuộc mục đó."""
     out = []
     for key, value in FIELD.findall(source_text):
         if key == "name":

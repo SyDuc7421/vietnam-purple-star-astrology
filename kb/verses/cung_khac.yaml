@@ -1,5 +1,3 @@
-# Câu phú về chính tinh ở các cung ngoài Mệnh — Tử Vi Đẩu Số Toàn Thư (bản Vũ Tài Lục). Quy ước như menh.yaml.
-
 - id: duong_xuong_quan_loc
   text: Thái Dương Văn Xương tại Quan Lộc, hoàng điện triều ban
   source: Tử Vi Đẩu Số Toàn Thư, tr. 26
@@ -95,7 +93,6 @@
     all:
     - palace_has: thien_luong
     - count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet, loc_ton, hoa_loc, hoa_quyen, hoa_khoa], min: 2, where: trine}
-  # "gia cát": cần từ hai cát tinh hội về; một sao thì gần như lá số nào cũng có
   gloss: Thiên Lương ở Thiên Di có cát tinh hội chủ ra ngoài gặp nhiều may mắn, hợp buôn bán, giao thương lớn.
   status: draft
   tests:

@@ -5,10 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Trống đồng (DESIGN.md §8): spinner 6s/vòng; hero hiện vào rồi quay rất chậm */
   --animate-drum-spin: drum-spin 6s linear infinite;
   --animate-drum-intro: drum-enter 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, drum-spin 180s linear 1.6s infinite;
-  /* Mây hero: trôi qua lại; thời lượng, độ trễ đặt riêng từng đám */
   --animate-cloud-drift: cloud-drift 22s ease-in-out infinite alternate;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -54,7 +52,6 @@
   --font-serif: var(--font-playfair-display), ui-serif, Georgia, serif;
   --font-reading: var(--font-literata), ui-serif, Georgia, serif;
 
-  /* brand + ngũ hành → bg-paper, text-cinnabar-text, text-el-hoa… */
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
   --color-ink: var(--ink);
@@ -71,7 +68,6 @@
   --color-el-hoa: var(--el-hoa);
   --color-el-tho: var(--el-tho);
 
-  /* type scale — DESIGN.md §4.2 */
   --text-display: 3rem;      --text-display--line-height: 3.5rem;
   --text-h1: 2.25rem;        --text-h1--line-height: 2.75rem;
   --text-h2: 1.75rem;        --text-h2--line-height: 2.25rem;
@@ -106,15 +102,12 @@
   --color-destructive-foreground: var(--destructive-foreground);
 }
 
-/* Tokens theo DESIGN.md §3 (base: tweakcn Elegant Luxury, đã override màu + font) */
 :root {
-  /* brand */
   --paper: #f7f1e3; --paper-raised: #fbf7ee; --ink: #1f1a17; --ink-soft: #5c4f43;
   --cinnabar: #9b2c2c; --cinnabar-text: #9b2c2c; --gilt: #b8893b; --gilt-text: #8a6116;
   --wood: #d9c49a; --jade: #2f6b3a;
   --el-kim: #59636b; --el-moc: #2f6b3a; --el-thuy: #1f3a5f; --el-hoa: #b42318; --el-tho: #8a5a12;
 
-  /* shadcn */
   --background: var(--paper);          --foreground: var(--ink);
   --card: var(--paper-raised);         --card-foreground: var(--ink);
   --popover: var(--paper-raised);      --popover-foreground: var(--ink);
@@ -152,7 +145,6 @@
   --tracking-normal: 0em;
 }
 
-/* Bản in luôn dùng màu sáng */
 @media not print {
   .dark {
     --paper: #16110f; --paper-raised: #221a16; --ink: #f3e9d2; --ink-soft: #b9a990;
@@ -210,7 +202,6 @@
     translate: 24px -6px;
   }
 }
-/* DESIGN.md §8 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -221,7 +212,6 @@
     scroll-behavior: auto !important;
   }
 }
-/* Bản in / PDF (DESIGN.md §9): print-report.tsx dùng lại PalacePanel, mở hết các tab */
 @page {
   margin: 12mm;
 }

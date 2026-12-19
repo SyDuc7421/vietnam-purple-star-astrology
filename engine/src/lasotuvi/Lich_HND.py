@@ -24,10 +24,7 @@ def jdFromDate(dd, mm, yy):
 
 
 def jdToDate(jd):
-    '''def jdToDate(jd): Convert a Julian day number to day/month/year.
-                       jd is an integer.'''
     if (jd > 2299160):
-        # After 5/10/1582, Gregorian calendar
         a = jd + 32044
         b = int((4 * a + 3) / 146097.)
         c = a - int((b * 146097) / 4.)
@@ -49,7 +46,6 @@ def NewMoon(k):
     days since 1/1/4713 BC noon UCT, e.g., 2451545.125 is 1/1/2000 15:00 UTC.
     Returns a floating number, e.g., 2415079.9758617813 for k=2 or
     2414961.935157746 for k=-2.'''
-    # Time in Julian centuries from 1900 January 0.5
     T = k / 1236.85
     T2 = T * T
     T3 = T2 * T
@@ -58,16 +54,12 @@ def NewMoon(k):
         + 0.0001178 * T2 - 0.000000155 * T3
     Jd1 = Jd1 + 0.00033 * math.sin(
         (166.56 + 132.87 * T - 0.009173 * T2) * dr)
-    # Mean new moon
     M = 359.2242 + 29.10535608 * k \
         - 0.0000333 * T2 - 0.00000347 * T3
-    # Sun's mean anomaly
     Mpr = 306.0253 + 385.81691806 * k \
         + 0.0107306 * T2 + 0.00001236 * T3
-    # Moon's mean anomaly
     F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 \
         - 0.00000239 * T3
-    # Moon's argument of latitude
     C1 = (0.1734 - 0.000393 * T) * math.sin(M * dr) \
         + 0.0021 * math.sin(2 * dr * M)
     C1 = C1 - 0.4068 * math.sin(Mpr * dr) \
@@ -88,43 +80,6 @@ def NewMoon(k):
         deltat = -0.000278 + 0.000265 * T + 0.000262 * T2
     JdNew = Jd1 + C1 - deltat
     return JdNew
-
-
-def SunLongitude(jdn):
-    '''def SunLongitude(jdn): Compute the longitude of the sun at any time.
-    Parameter: floating number jdn, the number of days since 1/1/4713 BC noon.
-    '''
-    T = (jdn - 2451545.0) / 36525.
-    # Time in Julian centuries
-    # from 2000-01-01 12:00:00 GMT
-    T2 = T * T
-    dr = math.pi / 180.  # degree to radian
-    M = 357.52910 + 35999.05030 * T \
-        - 0.0001559 * T2 - 0.00000048 * T * T2
-    # mean anomaly, degree
-    L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2
-    # mean longitude, degree
-    DL = (1.914600 - 0.004817 * T - 0.000014 * T2) \
-        * math.sin(dr * M)
-    DL += (0.019993 - 0.000101 * T) * math.sin(dr * 2 * M) \
-        + 0.000290 * math.sin(dr * 3 * M)
-    L = L0 + DL  # true longitude, degree
-    L = L * dr
-    L = L - math.pi * 2 * (float(L / (math.pi * 2)))
-    # Normalize to (0, 2*math.pi)
-    return L
-
-
-def getSunLongitude_OLD(dayNumber, timeZone):
-    '''def getSunLongitude(dayNumber, timeZone):
-Compute sun position at midnight of the day with the given Julian day number.
-The time zone if the time difference between local time, UTC: 7.0 for UTC+7:00
-
-The function returns a number between 0 and 11. From the day after March
-equinox and the 1st major term after March equinox, 0 is returned.
-After that, return 1, 2, 3 ...'''
-    return int(
-        SunLongitude(dayNumber - 0.5 - timeZone / 24.) / math.pi * 6)
 
 
 def getSunLongitude(jdn, timeZone):
@@ -151,26 +106,18 @@ def getNewMoonDay(k, timeZone):
 
 
 def getLunarMonth11(yy, timeZone):
-    '''def getLunarMonth11(yy, timeZone):  Find the day that starts the luner month
-    11of the given year for the given time zone.'''
-    # off = jdFromDate(31, 12, yy) \
-    #            - 2415021.076998695
     off = jdFromDate(31, 12, yy) - 2415021.
     k = int(off / 29.530588853)
     nm = getNewMoonDay(k, timeZone)
     sunLong = getSunLongitude(nm, timeZone)
-    # sun longitude at local midnight
     if (sunLong >= 9):
         nm = getNewMoonDay(k - 1, timeZone)
     return nm
 
-# print getLunarMonth11(1992, 7)
 def getLeapMonthOffset(a11, timeZone):
-    '''def getLeapMonthOffset(a11, timeZone): Find the index of the leap month
-    after the month starting on the day a11.'''
     k = int((a11 - 2415021.076998695) / 29.530588853 + 0.5)
     last = 0
-    i = 1  # start with month following lunar month 11
+    i = 1
     arc = getSunLongitude(
         getNewMoonDay(k + i, timeZone), timeZone)
     while True:
@@ -185,14 +132,11 @@ def getLeapMonthOffset(a11, timeZone):
 
 
 def S2L(dd, mm, yy, timeZone=7):
-    '''def S2L(dd, mm, yy, timeZone = 7): Convert solar date dd/mm/yyyy to
-    the corresponding lunar date.'''
     dayNumber = jdFromDate(dd, mm, yy)
     k = int((dayNumber - 2415021.076998695) / 29.530588853)
     monthStart = getNewMoonDay(k + 1, timeZone)
     if (monthStart > dayNumber):
         monthStart = getNewMoonDay(k, timeZone)
-    # alert(dayNumber + " -> " + monthStart)
     a11 = getLunarMonth11(yy, timeZone)
     b11 = a11
     if (a11 >= monthStart):
@@ -218,14 +162,11 @@ def S2L(dd, mm, yy, timeZone=7):
         lunarMonth = lunarMonth - 12
     if (lunarMonth >= 11 and diff < 4):
         lunarYear -= 1
-    # print [lunarDay, lunarMonth, lunarYear, lunarLeap]
     return \
         [lunarDay, lunarMonth, lunarYear, lunarLeap]
 
 
 def L2S(lunarD, lunarM, lunarY, lunarLeap, tZ=7):
-    '''def L2S(lunarD, lunarM, lunarY, lunarLeap, tZ = 7): Convert a lunar date
-    to the corresponding solar date.'''
     if (lunarM < 11):
         a11 = getLunarMonth11(lunarY - 1, tZ)
         b11 = getLunarMonth11(lunarY, tZ)

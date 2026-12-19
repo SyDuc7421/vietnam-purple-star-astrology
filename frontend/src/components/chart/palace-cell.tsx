@@ -40,7 +40,6 @@ function ariaLabel(palace: Palace, majors: Star[], currentDecade: boolean) {
   return `${name}, ${where}, ${stars}, đại hạn ${palace.decade_start}${currentDecade ? " (đang chạy)" : ""}`;
 }
 
-/** Một ô cung trên bàn lá số (SPEC §3.3, DESIGN.md §7). Kích thước theo em của board. */
 export function PalaceCell({
   palace,
   state,
@@ -52,8 +51,8 @@ export function PalaceCell({
   palace: Palace;
   state: PalaceState;
   currentDecade?: boolean;
-  months?: number[]; // tháng âm lịch của năm xem rơi vào cung (lưu nguyệt)
-  yearlyTransformations?: string[]; // Lưu Tứ Hóa của năm xem nhập cung ("Lưu Lộc"…)
+  months?: number[];
+  yearlyTransformations?: string[];
 } & React.ComponentProps<"button">) {
   const majors = palace.stars.filter((s) => s.kind === "main");
   const good = palace.stars.filter((s) => s.kind === "minor" && s.polarity !== "bad");
@@ -70,7 +69,6 @@ export function PalaceCell({
       )}
       {...props}
     >
-      {/* viền: lớp ngoài tô màu viền, lớp trong tô nền, cùng mask card-mask.svg */}
       <span
         aria-hidden="true"
         className={cn(

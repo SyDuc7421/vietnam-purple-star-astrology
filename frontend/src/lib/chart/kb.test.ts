@@ -31,7 +31,6 @@ describe("starPalaceKeys", () => {
       ...MOCK_CHART,
       palaces: MOCK_CHART.palaces.map((p) => (p.branch === "than" ? { ...p, stars: p.stars.filter((s) => s.kind !== "main") } : p)),
     };
-    // Dần: Tử Vi (M), Thiên Phủ (M)
     expect(starPalaceKeys(chart, "than")).toEqual([
       { star: "tu_vi", key: "tu_vi.menh.mieu_vuong", borrowed: true },
       { star: "thien_phu", key: "thien_phu.menh.mieu_vuong", borrowed: true },
@@ -47,7 +46,6 @@ describe("kbKeysFor", () => {
     expect(keys).toContain("that_sat.menh.mieu_vuong");
     expect(keys).toContain("pattern.sat_pha_tham");
     expect(keys).toContain("pattern.sat_pha_tham.gap_sat");
-    // Tứ Hóa theo cung (fixture: Hóa Kỵ ở Phu Thê, Hóa Khoa/Lộc ở Phụ Mẫu) và hạn
     expect(keys).toContain("hoa_ky.phu_the");
     expect(keys).toContain("hoa_loc.phu_mau");
     expect(keys).toContain("decade.menh");

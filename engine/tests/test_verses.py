@@ -1,5 +1,3 @@
-"""Câu phú cổ thư (kb/phu): test dương/âm khai báo trong YAML, quy tắc ngôn ngữ của gloss, context."""
-
 import re
 from datetime import date
 
@@ -19,7 +17,6 @@ CASES = [(v, i, t) for v in VERSES for i, t in enumerate(v["tests"])]
 
 @pytest.mark.parametrize(("verse", "i", "case"), CASES, ids=[f"{v['id']}-{i}" for v, i, _ in CASES])
 def test_verse_case(verse, i, case):
-    # Mệnh đặt sao cho cung `scope` rơi đúng địa chi `at`
     at = BRANCHES.index(case["at"])
     menh = BRANCHES[(at - PALACE_NAMES.index(verse["scope"])) % 12]
     chart = synth(menh, case.get("stars", {}), tuan=case.get("tuan", ()), triet=case.get("triet", ()))
@@ -42,7 +39,6 @@ def test_gloss_no_literal_translation_no_chinese_chars():
 
 
 def test_context_verses_only_overview_and_palace():
-    # Golden 1994: Mệnh Thân có Thất Sát → "Thất Sát Dần Thân Tí Ngọ…"
     chart = build_chart(ChartInput(dob=date(1994, 4, 23), hour=8, gender="male", view_year=2026))
     ids = [v["id"] for v in build_context(chart, "overview")["verses"]]
     assert "that_sat_tu_chinh" in ids
@@ -51,7 +47,6 @@ def test_context_verses_only_overview_and_palace():
     assert build_context(chart, "yearly")["verses"] == []
 
 
-# --- Đối chiếu Hán văn 全書 (docs/classics) ---
 from tuvi_engine.classics import find  # noqa: E402
 from tuvi_engine.kb import PRIVATE  # noqa: E402
 from tuvi_engine.verses import match_verses  # noqa: E402
@@ -67,7 +62,6 @@ def test_verse_traces_to_chinese_text(verse):
 
 
 def test_variant_characters_are_not_merged():
-    # 卷一 phồn thể, 卷二 giản thể: trích dẫn phải chép đúng ký tự của corpus
     assert find("問紫微所主若何")
     assert find("问紫微所主若何") == []
 

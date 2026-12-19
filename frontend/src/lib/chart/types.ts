@@ -1,6 +1,3 @@
-// Chart JSON canonical — SPEC §5.4. Engine trả ID ASCII; nhãn tiếng Việt ở labels.ts.
-
-// Thứ tự địa chi (ty = Tý, ti = Tỵ)
 export const BRANCHES = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"] as const;
 export type Branch = (typeof BRANCHES)[number];
 
@@ -8,7 +5,6 @@ export const STEMS = ["giap", "at", "binh", "dinh", "mau", "ky", "canh", "tan", 
 export type Stem = (typeof STEMS)[number];
 
 export type Element = "kim" | "moc" | "thuy" | "hoa" | "tho";
-// Đắc tính: Miếu / Vượng / Đắc / Bình / Hãm
 export type Brightness = "M" | "V" | "D" | "B" | "H";
 
 export type Star = {
@@ -18,7 +14,7 @@ export type Star = {
   element: Element;
   polarity: "good" | "bad" | null;
   flowing?: boolean;
-  transforms?: string; // Tứ Hóa: sao mà Hóa đi kèm
+  transforms?: string;
 };
 
 export type Palace = {
@@ -32,7 +28,6 @@ export type Palace = {
   stars: Star[];
 };
 
-// Input engine nhận (không có họ tên — SPEC §9)
 export type ChartInput = {
   dob: string;
   hour: number;
@@ -65,7 +60,6 @@ export type Chart = {
   palaces: Palace[];
 };
 
-// Cách cục khớp (SPEC §6.2)
 export type RuleMatch = {
   rule_id: string;
   name_key: string;
@@ -76,7 +70,6 @@ export type RuleMatch = {
   status: "draft" | "agent_reviewed" | "expert_reviewed";
 };
 
-// Tổ hợp sao khớp tại một cung (kb/combos)
 export type ComboMatch = { key: string; palace: string; branch: Branch };
 
 export type FactsResult = {

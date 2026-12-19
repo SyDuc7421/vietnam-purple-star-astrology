@@ -2,13 +2,11 @@ import { ChartForm } from "@/components/chart-form";
 import { Cloud } from "@/components/ornaments/cloud";
 import { DrumWatermark } from "@/components/ornaments/drum-watermark";
 
-// Tạm ẩn mây ở hero; đổi thành true để hiện lại
 const SHOW_CLOUDS: boolean = false;
 
 export default function HomePage() {
   return (
     <>
-      {/* hero: tràn 100% chiều ngang, cao đủ để trống đồng hiện trọn; núi ở đáy, mây trôi, tiêu đề ở giữa */}
       <section className="relative isolate flex min-h-[clamp(520px,88vh,820px)] w-full items-center justify-center overflow-hidden px-4">
         <div
           aria-hidden="true"
@@ -23,7 +21,6 @@ export default function HomePage() {
             <Cloud variant={4} className="top-[42%] left-[16%] hidden w-32 opacity-35 blur-[1px] md:block" style={{ animationDuration: "18s", animationDelay: "-4s" }} />
           </>
         )}
-        {/* hoà mép dưới hero vào nền trang */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-linear-to-b from-transparent to-paper" />
 
         <header className="-mt-[16vh] text-center">

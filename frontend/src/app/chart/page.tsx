@@ -22,7 +22,7 @@ export default function ChartPage({ searchParams }: PageProps<"/chart">) {
           <SaveChartButton />
         </Suspense>
       </div>
-      {/* URL là nguồn sự thật (SPEC §2); đọc searchParams trong Suspense (cacheComponents) */}
+      {/* đọc searchParams trong Suspense (cacheComponents) */}
       <Suspense fallback={<ChartSkeleton />}>
         <ChartResult searchParams={searchParams} />
       </Suspense>
@@ -44,10 +44,8 @@ async function ChartResult({ searchParams }: Pick<PageProps<"/chart">, "searchPa
   if (!result.ok) {
     return <ChartError title="Không lập được lá số" message={result.error.message} initial={queryToFormValues(query)} />;
   }
-  // Facts lỗi vẫn hiện lá số; phần cách cục báo không tải được
   const matches = facts.ok ? facts.data.matches : null;
   const combos = facts.ok ? facts.data.combos ?? [] : null;
-  // Nội dung knowledge base cho toàn bộ cung + cách cục của lá số, tra một lần (SPEC §7.1)
   const kb = await fetchKb(kbKeysFor(result.data, matches, combos));
   return (
     <>

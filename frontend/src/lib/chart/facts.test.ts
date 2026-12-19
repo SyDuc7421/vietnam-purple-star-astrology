@@ -93,17 +93,14 @@ describe("quickSummary", () => {
 
 describe("periodInfo", () => {
   it("tuổi âm, đại hạn hiện tại, tiểu hạn năm xem", () => {
-    // Fixture: năm âm 2026, năm xem 2026 → 1 tuổi, chưa vào đại hạn đầu (Mệnh khởi 6)
     expect(periodInfo(MOCK_CHART)).toEqual({ age: 1, decade: null, minorLimit: { branch: "thin", yearBranch: "ngo" } });
     const later = { ...MOCK_CHART, center: { ...MOCK_CHART.center, view_year: 2035 } };
-    // 10 tuổi → đại hạn Mệnh (6–15); năm Ất Mão → tiểu hạn cung có tiểu hạn Mão
     expect(periodInfo(later)).toEqual({ age: 10, decade: { branch: "than", range: [6, 15] }, minorLimit: { branch: "suu", yearBranch: "mao" } });
   });
 });
 
 describe("monthlyByBranch, yearlyTransformations", () => {
   it("tháng Giêng tại lưu Đẩu Quân, mỗi cung một tháng", () => {
-    // Fixture: sinh tháng 8 giờ Sửu (1), năm xem 2026 Bính Ngọ: Ngọ − 7 + 1 = Tý là tháng Giêng
     const months = monthlyByBranch(MOCK_CHART);
     expect(months.ty).toEqual([1]);
     expect(months.suu).toEqual([2]);

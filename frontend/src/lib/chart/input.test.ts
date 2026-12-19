@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type ChartFormValues, chartHref, formatDobInput, needsRegion, parseChartQuery, parseDob, queryToFormValues, validateChartForm } from "./input";
 
-const TODAY = new Date(2026, 9, 21); // 21/10/2026
+const TODAY = new Date(2026, 9, 21);
 
 const valid: ChartFormValues = {
   name: "Nguyễn Văn A",

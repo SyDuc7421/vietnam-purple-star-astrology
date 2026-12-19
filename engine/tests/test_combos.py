@@ -1,5 +1,3 @@
-"""Tổ hợp sao tại cung (kb/combos): test dương/âm khai báo trong front-matter, context."""
-
 from datetime import date
 
 import pytest
@@ -18,7 +16,6 @@ CASES = [(c, i, t) for c in COMBOS for i, t in enumerate(c["tests"])]
 
 @pytest.mark.parametrize(("combo", "i", "case"), CASES, ids=[f"{c['key']}-{i}" for c, i, _ in CASES])
 def test_combo_case(combo, i, case):
-    # Mệnh đặt sao cho cung `scope` rơi đúng địa chi `at`
     at = BRANCHES.index(case["at"])
     menh = BRANCHES[(at - PALACE_NAMES.index(combo["scope"])) % 12]
     chart = synth(menh, case.get("stars", {}), tuan=case.get("tuan", ()), triet=case.get("triet", ()))

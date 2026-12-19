@@ -1,8 +1,3 @@
-"""Guard: định danh cấu trúc dùng tiếng Anh (docs/decisions/012).
-
-Mỗi lớp là danh sách tên cũ không được còn trong code. Lớp nào chưa đổi thì xfail(strict=True).
-"""
-
 import re
 from pathlib import Path
 
@@ -28,7 +23,6 @@ LAYERS = {
     "kb": ["cach_cuc", "to_hop", "than_the", "huong_dan", "han_sao", "ToHopMatch", "nghe"],
     "rules": ["tam_phuong_has_any", "tam_phuong_has_all", "doi_cung_has_any", "tuan_triet_on", "is_vcd", "moi_cung_mot", "o_cung"],
     "frontend": ["la-so", "da-luu", "thien-ban"],
-    # camelCase và hằng số tiếng Việt (decision 012, bổ sung 2026-11-17)
     "camel": ["amDuong", "banMenh", "cachLabel", "cachNoteLabel", "canChiLabel", "coThu", "CoThu", "withCoThu", "currentDaiHan",
               "daiHan", "daiHanBranch", "daiHanStatus", "hanInfo", "luuHoa", "luuNguyet", "luuTuHoa", "menhChu", "thanChu",
               "thanPalace", "xungPalace", "tamHop", "tamPhuong", "tieuHan", "tieuEntry", "thuanNghich", "tuHoa", "tuanTriet",
@@ -38,29 +32,23 @@ LAYERS = {
               "NO_DAI_HAN"],
 }
 
-# Tên biến, tham số, hàm Python tiếng Việt (kiểm bằng ast, không dính chuỗi hay docstring)
 VI_PY_NAMES = {"tb", "th1", "th2", "xung", "can", "chi", "gio", "cung", "hoa", "ts", "luu", "dh", "th"}
 
 ALL = {t for tokens in LAYERS.values() for t in tokens}
 
-# Chỗ còn đọc tên cũ có chủ đích: link, lá số lưu và dữ liệu nguồn trước decision 012
 LEGACY_OK = {
     "engine/tools/import_reference.py": {"thuan_ly", "nghich_ly"},
     "engine/tools/review_reports.py": {"ty_muon"},
     "frontend/src/lib/chart/saved.ts": {"ty_muon"},
     "frontend/src/lib/chart/saved.test.ts": {"ty_muon"},
-    # test liệt kê tên cũ để khẳng định chúng không còn
     "engine/tests/test_kb.py": {"han_sao", "nghe", "than_the", "to_hop", "dai_han", "tieu_han"},
     "engine/tests/test_contract.py": ALL,
-    # khóa dict của thư viện lasotuvi (vendored)
     "engine/src/tuvi_engine/chart.py": {"amDuong"},
     "frontend/src/lib/interpret/prompt.test.ts": ALL,
     "frontend/src/lib/chart/input.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
     "frontend/src/lib/chart/input.test.ts": {"ty_muon", "cong_viec", "moi_quan_he"},
-    # note key của rule là id miền (decision 012), trùng chữ với tên cấu trúc cũ
     "engine/src/tuvi_engine/rules/loc_ma_giao_tri.yaml": {"dong_cung"},
     "frontend/src/lib/chart/labels.ts": {"dong_cung", "luc_sat", "tuan_triet", "hinh_hao"},
-    # redirect route cũ
     "frontend/next.config.ts": {"la-so", "da-luu"},
     "frontend/src/lib/routes.test.ts": {"la-so", "da-luu"},
 }
@@ -143,7 +131,6 @@ def _domain_slugs() -> list[str]:
     from tuvi_engine.chart import BRANCHES, PALACE_NAMES, STEMS
     from tuvi_engine.stars import STAR_ID
 
-    # Id miền giữ slug Việt (decision 012), được phép nằm trong tên test
     slugs = set(STAR_ID.values()) | set(BRANCHES) | set(STEMS) | set(PALACE_NAMES) | {"dau_quan", "luu_ha"}
     return sorted(slugs, key=len, reverse=True)
 

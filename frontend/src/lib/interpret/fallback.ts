@@ -1,5 +1,3 @@
-// Bản rule-based khi không gọi được AI hoặc validator trượt sau 2 lần (SPEC §7.5): ghép đoạn KB theo thứ tự ưu tiên,
-// cổ thư luận dùng gloss soạn sẵn của câu phú. Lưu nguyệt ghép 12 tháng từ fact; hỏi đáp không trả lời được câu hỏi.
 import { BRIGHTNESS_LABEL, PALACE_LABEL, STAR_LABEL } from "@/lib/chart/labels";
 import type { Brightness } from "@/lib/chart/types";
 import type { InterpretContext, Paragraph, SectionOutput } from "./types";
@@ -10,7 +8,6 @@ const MAX_VERSES = 3;
 const plain = (body: string) => body.replace(/\*\*/g, "").replace(/\s*\n\s*/g, " ").trim();
 const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0];
 
-// Entry star_palace (`<sao>.<cung>.<nhóm>`) ghi nhãn nhóm như "(miếu, vượng)"; đổi thành đắc tính thật của sao trong lá số
 function actualBrightness(ctx: InterpretContext, key: string, text: string): string {
   const [star, palace] = key.split(".");
   const fact = ctx.facts.find((f) => f.type === "star_in_palace" && f.star === star && f.palace === palace && !f.flowing);
@@ -25,7 +22,6 @@ function kbParagraphs(ctx: InterpretContext): Paragraph[] {
   });
 }
 
-// Mỗi tháng một dòng: cung tháng rơi vào, chính tinh ở đó, câu đầu của KB cung
 function monthParagraphs(ctx: InterpretContext): Paragraph[] {
   const months = ctx.facts.filter((f) => f.type === "monthly").sort((a, b) => (a.month as number) - (b.month as number));
   return months.map((m) => {

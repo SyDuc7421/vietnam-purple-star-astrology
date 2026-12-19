@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 (c) 2016 doanguyen <dungnv2410@gmail.com>.
 """
@@ -38,12 +37,6 @@ class Sao(object):
         self.saoDacTinh = None
 
     def anDacTinh(self, dacTinh):
-        """An Đặc tính cho sao: V, M, Đ, B, H
-        Args: saoDacTinh (str): Đặc tính của sao, Vượng (V), Miếu (M),
-                                Đắc (Đ), Bình (B), Hãm (H)
-        Returns:
-            object: self
-        """
         dt = {
             "V": "vuongDia",
             "M": "mieuDia",
@@ -52,21 +45,13 @@ class Sao(object):
             "H": "hamDia",
         }
         self.saoDacTinh = dacTinh
-        # self.saoTen += " (%s)" % dacTinh
-        # self.cssSao = dt[dacTinh]
         return self
 
     def anCung(self, saoViTriCung):
-        """Summary
-
-        Returns:
-            TYPE: Description
-        """
         self.saoViTriCung = saoViTriCung
         return self
 
 
-# Tử vi tinh hệ
 saoTuVi = Sao(1, u"Tử vi", "O", 1, u"Đế tinh", 1, 0)
 saoLiemTrinh = Sao(2, u"Liêm trinh", "H", 1, u"Bắc đẩu tinh", 1, 0)
 saoThienDong = Sao(3, "Thiên đồng", "T", 1, "Bắc đẩu tinh", 1, 0)
@@ -74,7 +59,6 @@ saoVuKhuc = Sao(4, "Vũ khúc", "K", 1, "Bắc đẩu tinh", -1, 0)
 saoThaiDuong = Sao(5, "Thái Dương", "H", 1, "Nam đẩu tinh", 1, 0)
 saoThienCo = Sao(6, "Thiên cơ", "M", 1, "Nam đẩu tinh", -1, 0)
 
-# Thiên phủ tinh hệ
 saoThienPhu = Sao(7, "Thiên phủ", "O", 1, "Nam đẩu tinh", 1, 0)
 saoThaiAm = Sao(8, "Thái âm", "T", 1, "Bắc đẩu tinh", -1, 0)
 saoThamLang = Sao(9, "Tham lang", "T", 1, "Bắc đẩu tinh", -1, 0)
@@ -84,7 +68,6 @@ saoThienLuong = Sao(12, "Thiên lương", "M", 1, "Nam đẩu tinh", -1, 0)
 saoThatSat = Sao(13, "Thất sát", "K", 1, "Nam đẩu tinh", 1, 0)
 saoPhaQuan = Sao(14, "Phá quân", "T", 1, "Bắc đẩu tinh", -1, 0)
 
-# Vòng Địa chi - Thái tuế
 saoThaiTue = Sao(15, "Thái tuế", "H", 15, "", 0)
 saoThieuDuong = Sao(16, "Thiếu dương", "H", 5)
 saoTangMon = Sao(17, "Tang môn", "M", 12)
@@ -98,7 +81,6 @@ saoPhucDuc = Sao(24, "Phúc đức", "O", 5)
 saoDieuKhach = Sao(25, "Điếu khách", "H", 12)
 saoTrucPhu = Sao(26, "Trực phù", "K", 16)
 
-#  Vòng Thiên can - Lộc tồn
 saoLocTon = Sao(27, "Lộc tồn", "O", 3, "Bắc đẩu tinh")
 saoBacSy = Sao(109, "Bác sỹ", "T", 5, )
 saoLucSi = Sao(28, "Lực sĩ", "H", 2)
@@ -113,7 +95,6 @@ saoDaiHao = Sao(36, "Đại hao", "H", 12)
 saoPhucBinh = Sao(37, "Phục binh", "H", 13)
 saoQuanPhu2 = Sao(38, "Quan phù", "H", 12)
 
-# Vòng Tràng sinh
 saoTrangSinh = Sao(39, "Tràng sinh", "T", 5, vongTrangSinh=1)
 saoMocDuc = Sao(40, "Mộc dục", "T", 14, vongTrangSinh=1)
 saoQuanDoi = Sao(41, "Quan đới", "K", 4, vongTrangSinh=1)
@@ -127,45 +108,33 @@ saoTuyet = Sao(48, "Tuyệt", "O", 12, vongTrangSinh=1)
 saoThai = Sao(49, "Thai", "O", 14, vongTrangSinh=1)
 saoDuong = Sao(50, "Dưỡng", "M", 2, vongTrangSinh=1)
 
-# Lục sát
-#    Kình dương đà la
 saoDaLa = Sao(51, "Đà la", "K", 11)
 saoKinhDuong = Sao(52, "Kình dương", "K", 11)
 
-#    Địa không - Địa kiếp
 saoDiaKhong = Sao(53, "Địa không", "H", 11)
 saoDiaKiep = Sao(54, "Địa kiếp", "H", 11)
 
-#    Hỏa tinh - Linh tinh
 saoLinhTinh = Sao(55, "Linh tinh", "H", 11)
 saoHoaTinh = Sao(56, "Hỏa tinh", "H", 11)
 
-# Sao Âm Dương
-#    Văn xương - Văn khúc
 saoVanXuong = Sao(57, "Văn xương", "K", 6)
 saoVanKhuc = Sao(58, "Văn Khúc", "T", 6)
 
-#    Thiên khôi - Thiên Việt
 saoThienKhoi = Sao(59, "Thiên khôi", "H", 6)
 saoThienViet = Sao(60, "Thiên việt", "H", 6)
 
-#    Tả phù - Hữu bật
 saoTaPhu = Sao(61, "Tả phù", "O", 2)
 saoHuuBat = Sao(62, "Hữu bật", "O", 2)
 
-#    Long trì - Phượng các
 saoLongTri = Sao(63, "Long trì", "T", 3)
 saoPhuongCac = Sao(64, "Phượng các", "O", 3)
 
-#    Tam thai - Bát tọa
 saoTamThai = Sao(65, "Tam thai", "M", 7)
 saoBatToa = Sao(66, "Bát tọa", "T", 7)
 
-#    Ân quang - Thiên quý
 saoAnQuang = Sao(67, "Ân quang", "M", 3)
 saoThienQuy = Sao(68, "Thiên quý", "O", 3)
 
-# Sao đôi khác
 saoThienKhoc = Sao(69, "Thiên khốc", "T", 12)
 saoThienHu = Sao(70, "Thiên hư", "T", 12)
 saoThienDuc = Sao(71, "Thiên đức", "H", 5)

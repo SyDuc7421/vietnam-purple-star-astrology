@@ -9,13 +9,11 @@ import type { InterpretState } from "@/hooks/use-interpretation";
 import { chatHistory, FOLLOW_UPS, STARTERS, type Turn } from "@/lib/interpret/chat";
 import { MAX_QUESTION_LENGTH } from "@/lib/interpret/types";
 
-/** Hỏi đáp nối tiếp về lá số (section "ask"): mỗi câu hỏi một lần gọi AI, kèm vài lượt trước để hiểu câu hỏi tiếp. */
 export function AskChat({ input, onSelectPalace }: { input: string; onSelectPalace: (palace: string) => void }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
 
   const last = turns.at(-1);
-  // Chờ lượt trước xong mới hỏi tiếp: lượt sau cần câu trả lời trước làm ngữ cảnh
   const busy = Boolean(last && !last.result);
 
   const ask = (raw: string) => {
@@ -77,7 +75,6 @@ export function AskChat({ input, onSelectPalace }: { input: string; onSelectPala
           placeholder={last ? "Hỏi tiếp, ví dụ: Vậy nên chuẩn bị gì?" : "Ví dụ: Năm nay có nên đổi việc? Chuyện tình cảm sắp tới ra sao?"}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            // Enter gửi, Shift+Enter xuống dòng
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
               ask(draft);

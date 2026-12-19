@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PATTERN_LABEL, PATTERN_NOTE_LABEL, MISC_LABEL, PALACE_LABEL, STAR_LABEL, LIFE_STAGE_LABEL, comboTitle } from "./labels";
 
-// Mọi id engine trả về trong golden phải có nhãn tiếng Việt
 const GOLDEN = join(__dirname, "../../../../engine/tests/golden");
 const charts = readdirSync(GOLDEN)
   .filter((f) => f.endsWith(".json"))

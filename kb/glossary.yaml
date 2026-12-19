@@ -1,5 +1,3 @@
-# Glossary thuật ngữ Hán Việt (SPEC §7.1): nguồn cho label, prompt và validator.
-# forbidden_literal: cụm dịch nghĩa đen không được xuất hiện trong nội dung (SPEC §1.3, §7.5).
 - id: tu_vi
   kind: star
   label: Tử Vi

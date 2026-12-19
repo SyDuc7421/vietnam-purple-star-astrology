@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { useSavedCharts } from "@/hooks/use-saved-charts";
 import { chartHref, parseChartQuery } from "@/lib/chart/input";
 
-/** Lưu input lá số đang xem (từ URL) vào "Lá số đã lưu". */
 export function SaveChartButton() {
   const query = parseChartQuery(useSearchParams());
   const { list, save } = useSavedCharts();

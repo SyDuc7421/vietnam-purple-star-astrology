@@ -4,20 +4,13 @@ Id: f.<cung>.<sao>[.flowing] · f.<cung>.trine · f.<cung>.malefic_convergence �
     f.<cung>.minor_stars · f.<cung>.tuan · f.<cung>.triet · f.transformation.<loc|quyen|khoa|ky> · f.period.current_decade
     f.period.minor_limit · f.period.yearly_transformation.<loc|quyen|khoa|ky> · f.period.monthly.<1..12>
     f.period.decade.<cung> · f.body_palace
-
-Fact hạn mang sẵn lớp đối chiếu với lá số gốc để luận hạn theo thứ tự gốc → đại hạn → tiểu hạn: tam phương của cung hạn
-(tên cung gốc), `coincides` (hạn rơi vào cung Mệnh/Thân), Tuần Triệt tại cung hạn (`voids`), `phase` đầu/giữa/cuối đại hạn,
-`coincides_decade` (tiểu hạn đồng cung hay trong tam phương đại hạn), Lưu Thái Tuế (`yearly_thai_tue`). Lưu Tứ Hóa an theo can năm xem
-(bảng TRANSFORMATION_BY_STEM), chỉ là fact, không thêm sao vào Chart. Lưu nguyệt: tháng Giêng tại lưu Đẩu Quân (từ Thái Tuế năm xem
-đếm nghịch tới tháng sinh rồi thuận tới giờ sinh, cùng công thức Đẩu Quân gốc), các tháng sau đếm thuận (docs/decisions/010).
 """
 
-from tuvi_engine.chart import BRANCHES
+from tuvi_engine.chart import BRANCHES, year_stem_no
 from tuvi_engine.stars import TRANSFORMATION_BY_STEM
 
 MALEFIC_STARS = ("kinh_duong", "da_la", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh")
 TRANSFORMATION_SUFFIX = {"hoa_loc": "loc", "hoa_quyen": "quyen", "hoa_khoa": "khoa", "hoa_ky": "ky"}
-# Nhóm phụ tinh để luận tác động lên chính tinh (fact star_in_palace.group); sao không có trong bảng → "other"
 STAR_GROUP = {
     **dict.fromkeys(("ta_phu", "huu_bat", "van_xuong", "van_khuc", "thien_khoi", "thien_viet"), "six_auspicious"),
     **dict.fromkeys(MALEFIC_STARS, "six_malefic"),
@@ -36,7 +29,6 @@ STAR_GROUP = {
         "minor_auspicious",
     ),
 }
-# Cặp sao giáp cung (mỗi bên một sao)
 FLANK_PAIRS = {
     "ta_huu": ("ta_phu", "huu_bat"),
     "xuong_khuc": ("van_xuong", "van_khuc"),
@@ -146,8 +138,6 @@ def build_facts(chart: dict) -> dict:
                 }
             )
 
-        # Phụ tinh quanh cung theo vị trí và nhóm, kèm chính tinh (Vô Chính Diệu thì mượn xung chiếu),
-        # để luận phụ tinh tác động lên chính tinh. Nhóm "other" chỉ tính khi đồng cung.
         def minor(branches: list[str], with_other: bool) -> dict[str, list[str]]:
             out: dict[str, list[str]] = {}
             for g in branches:
@@ -194,7 +184,6 @@ def build_facts(chart: dict) -> dict:
                     }
                 )
 
-    # Hạn tại năm xem: tuổi âm = năm xem − năm âm sinh + 1
     age = center["view_year"] - center["lunar"]["y"] + 1
 
     def period_overlay(b: str) -> dict:
@@ -208,7 +197,6 @@ def build_facts(chart: dict) -> dict:
         }
 
     decade = next((p for p in chart["palaces"] if p["decade_start"] <= age <= p["decade_start"] + 9), None)
-    # Bản đồ đại hạn: 12 chặng theo tuổi (overview: "Các chặng đời", câu hỏi nghiệm lý theo mốc đã qua)
     for p in sorted(chart["palaces"], key=lambda p: p["decade_start"]):
         facts.append(
             {
@@ -252,10 +240,8 @@ def build_facts(chart: dict) -> dict:
         }
     )
 
-    # Lưu Tứ Hóa theo can năm xem; cung = cung sao gốc đang đóng. natal_transformations: Hóa gốc đã có trên sao đó (Lộc Kỵ gặp nhau…)
-    stem_no = (center["view_year"] + 6) % 10 + 1
     where = {s["id"]: p for p in chart["palaces"] for s in p["stars"] if not s.get("flowing")}
-    for transformation, star in zip(TRANSFORMATION_SUFFIX, TRANSFORMATION_BY_STEM[stem_no]):
+    for transformation, star in zip(TRANSFORMATION_SUFFIX, TRANSFORMATION_BY_STEM[year_stem_no(center["view_year"])]):
         p = where[star]
         facts.append(
             {
@@ -268,26 +254,22 @@ def build_facts(chart: dict) -> dict:
             }
         )
 
-    # Lưu nguyệt (docs/decisions/010): tháng Giêng = lưu Đẩu Quân = Thái Tuế năm xem − (tháng sinh − 1) + giờ sinh (Tý = 0)
-    start = shift(year_branch, chart["meta"]["input"]["hour"] - (center["lunar"]["m"] - 1))
+    first_month_branch = shift(year_branch, chart["meta"]["input"]["hour"] - (center["lunar"]["m"] - 1))
     for k in range(1, 13):
-        b = shift(start, k - 1)
-        # Tháng rơi đúng cung tiểu hạn hay cung đại hạn là tháng chủ điểm: ghi sẵn để model không tự so cung (eval17 so sai)
-        key = [name for name, pb in (("minor_limit", minor_limit["branch"]), ("decade", decade and decade["branch"])) if pb == b]
-        facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, "key_period": key, **ref(b)})
+        b = shift(first_month_branch, k - 1)
+        key_periods = [name for name, pb in (("minor_limit", minor_limit["branch"]), ("decade", decade and decade["branch"])) if pb == b]
+        facts.append({"id": f"f.period.monthly.{k}", "type": "monthly", "month": k, "key_period": key_periods, **ref(b)})
 
     facts.append({"id": "f.body_palace", "type": "body_palace", **ref(center["body_branch"])})
     facts.append(destiny_base(center))
     return {"facts": facts}
 
 
-# Ngũ hành: A sinh GENERATES[A], A khắc CONTROLS[A]
 GENERATES = {"kim": "thuy", "thuy": "moc", "moc": "hoa", "hoa": "tho", "tho": "kim"}
 CONTROLS = {"kim": "moc", "moc": "tho", "tho": "thuy", "thuy": "hoa", "hoa": "kim"}
 
 
 def destiny_base(center: dict) -> dict:
-    """Tầng nền bản mệnh (tổng quan): nạp âm năm sinh (hành Mệnh), Cục, sinh khắc Mệnh–Cục, Mệnh chủ, Thân chủ (docs/decisions/001)."""
     menh = center["nayin"].rsplit("_", 1)[1]
     cuc = center["cuc"]["id"].split("_")[0]
     relation = (

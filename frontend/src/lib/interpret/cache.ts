@@ -1,4 +1,3 @@
-// Cache luận giải (SPEC §7.6, §9). Có DATABASE_URL → Postgres; không có → bộ nhớ (dev).
 import { createHash } from "node:crypto";
 import postgres from "postgres";
 import { PROMPT_VERSION } from "./prompt";
@@ -29,7 +28,6 @@ function memoryStore(limit = 500): Store {
 
 function postgresStore(url: string): Store {
   const sql = postgres(url, { max: 5, onnotice: () => {} });
-  // Một bảng duy nhất ở MVP (SPEC §9); tạo khi dùng lần đầu, không cần migration riêng
   const ready = sql`
     create table if not exists interpretation_cache (
       key text primary key,
@@ -56,7 +54,6 @@ function postgresStore(url: string): Store {
   };
 }
 
-// Bộ nhớ đứng trước Postgres: Postgres lỗi (vd dev chưa bật DB) thì vẫn không gọi model lặp lại trong cùng tiến trình
 export function layeredStore(memory: Store, durable: Store): Store {
   return {
     async get(key) {

@@ -13,6 +13,7 @@ import os
 import sys
 import urllib.parse
 import urllib.request
+from http.client import HTTPException
 from pathlib import Path
 
 REVIEW_PROMPT_VERSION = "r4"
@@ -146,7 +147,7 @@ def main() -> int:
         try:
             ctx = context_for(args.engine, report)
             r = review(key, args.model, ctx, report)
-        except Exception as e:  # noqa: BLE001 — ghi lỗi rồi chạy tiếp
+        except (OSError, HTTPException, ValueError) as e:
             print(f"{f.name}: LỖI {e}", flush=True)
             continue
         r["report"] = f.name

@@ -1,12 +1,11 @@
-// Nội dung email lá số: server tự dựng từ lá số và luận giải AI đã có trong cache, không nhận nội dung từ client.
 import type { SectionOutput } from "@/lib/interpret/types";
 
 export type EmailReading = { title: string; output: SectionOutput };
 
 export type ChartEmailData = {
   name: string;
-  solar: string; // YYYY-MM-DD
-  link: string; // URL mở lại lá số
+  solar: string;
+  link: string;
   summary: [string, string][];
   patterns: string[];
   readings: EmailReading[];

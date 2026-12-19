@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Ấn triện đỏ son cho Tuần / Triệt (DESIGN.md §5). `vertical` cho biên dọc giữa hai cung. */
 export function SealBadge({ children, vertical, className }: { children: React.ReactNode; vertical?: boolean; className?: string }) {
   return (
     <span
