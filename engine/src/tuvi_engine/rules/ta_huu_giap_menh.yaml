@@ -1,7 +1,8 @@
 id: ta_huu_giap_menh
 name_key: pattern.ta_huu_giap_menh
 definition: >-
-  Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách xếp quý cách (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.45 "Tả Hữu hiệp mệnh vi quí cách"; tr.17 Tả Hữu cần giáp; tr.116 phú nôm giáp Tả giáp Hữu có quý nhân). Theo cách an sao, cách chỉ có ở Mệnh Sửu hoặc Mùi; Tả Hữu đồng cung (chỉ ở Sửu, Mùi) hay hội tam phương không tính là giáp. Sách nói Tả Hữu phải có vua để phò, không vua thì vô dụng, đứng chầu Tử Vi thì tước lộc lớn, đứng bên Nhật Nguyệt cũng tốt (tr.45); tr.155 Nhật Nguyệt thủ Mệnh Sửu Mùi có Xương Khúc, Tả Hữu giáp thì sang quý. Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải). gap_sat_ky: Hán văn quyển một cho Tả Phù gặp Hỏa, Kỵ xung phá thì giàu sang không lâu; rule đọc là Hỏa Tinh, Linh Tinh, Hóa Kỵ ở Mệnh hoặc xung chiếu, áp cho thế giáp là diễn giải. "Nam mệnh" ở tr.155 chưa mô hình hóa. Theo cách an sao, Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá số; khi Tả Hữu giáp thì Xương Khúc luôn đồng cung Mệnh, đồng cung Thiên Di, chia hai cung Tài Bạch và Quan Lộc, hoặc chia Phu Thê và Phúc Đức. Khi Xương Khúc đồng cung Mệnh thì khớp thêm van_que_van_hoa (tr.45 Tả Hữu Văn Xương là bậc tam đài, cùng chiều). Chồng cách: hay đi cùng nhat_nguyet_hiep_menh (hai thế giáp cùng lúc), minh_chau_xuat_hai và menh_vo_chinh_dieu (Mệnh Mùi trống).
+  Tả Phù, Hữu Bật giáp Mệnh: hai cung kề Mệnh (Huynh Đệ, Phụ Mẫu), mỗi cung một sao. Sách xếp quý cách (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.45 "Tả Hữu hiệp mệnh vi quí cách"; tr.17 Tả Hữu cần giáp; tr.116 phú nôm giáp Tả giáp Hữu có quý nhân). Theo cách an sao, cách chỉ có ở Mệnh Sửu hoặc Mùi; Tả Hữu đồng cung (chỉ ở Sửu, Mùi) hay hội tam phương không tính là giáp. Sách nói Tả Hữu phải có vua để phò, không vua thì vô dụng, đứng chầu Tử Vi thì tước lộc lớn, đứng bên Nhật Nguyệt cũng tốt (tr.45); tr.155 Nhật Nguyệt thủ Mệnh Sửu Mùi có Xương Khúc, Tả Hữu giáp thì sang quý. Rule đọc "vua" là chính tinh: Mệnh vô chính diệu thì giảm, Mệnh có Tử Vi hoặc Thái Dương, Thái Âm thì tăng (diễn giải). gap_hoa_tinh_ky: Hán văn quyển một cho Tả Phù gặp Hỏa, Kỵ xung phá thì giàu sang không lâu; rule đọc là Hỏa Tinh, Linh Tinh, Hóa Kỵ ở Mệnh hoặc xung chiếu, áp cho thế giáp là diễn giải. "Nam mệnh" ở tr.155 chưa mô hình hóa. Theo cách an sao, Tả Hữu giáp Mệnh và Xương Khúc giáp Mệnh không bao giờ cùng lá số; khi Tả Hữu giáp thì Xương Khúc luôn đồng cung Mệnh, đồng cung Thiên Di, chia hai cung Tài Bạch và Quan Lộc, hoặc chia Phu Thê và Phúc Đức. Khi Xương Khúc đồng cung Mệnh thì khớp thêm van_que_van_hoa (tr.45 Tả Hữu Văn Xương là bậc tam đài, cùng chiều). Chồng cách: hay đi cùng nhat_nguyet_hiep_menh (hai thế giáp cùng lúc), minh_chau_xuat_hai và menh_vo_chinh_dieu (Mệnh Mùi trống).
+  gap_hoa_tinh_ky chỉ xét Hỏa Tinh, Hóa Kỵ như câu Hán 火忌冲破; tính cả Linh Tinh thì 50% lá có, gần bằng tỉ lệ nền.
 sources:
 - {work: quanshu_vi, loc: tr.45}
 - {work: quanshu_vi, loc: tr.17}
@@ -27,11 +28,11 @@ modifiers:
 - if: {no_main_star: true}
   effect: lower
   note_key: pattern.ta_huu_giap_menh.vo_chinh_dieu
-- if: {any: [{palace_has_any: [hoa_tinh, linh_tinh, hoa_ky]}, {opposite_has_any: [hoa_tinh, linh_tinh, hoa_ky]}]}
+- if: {any: [{palace_has_any: [hoa_tinh, hoa_ky]}, {opposite_has_any: [hoa_tinh, hoa_ky]}]}
   effect: lower
-  note_key: pattern.ta_huu_giap_menh.gap_sat_ky
+  note_key: pattern.ta_huu_giap_menh.gap_hoa_tinh_ky
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (flank, chỉ Mệnh Sửu Mùi), khớp 2,76% lá; raise phò chính tinh 18%, lower Mệnh trống 25% có nguồn tr.45. 9 test đủ dương/âm/biên, lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Giáp đúng (flank, chỉ Mệnh Sửu Mùi), khớp 2,76% lá; raise phò chính tinh 18%, lower Mệnh trống 25% có nguồn tr.45. 9 test đủ dương/âm/biên, lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-01-08', hour: 11, gender: male}
@@ -56,7 +57,7 @@ tests:
     dau: ['hoa_ky:V@thien_dong']
     hoi: ['thai_duong:H', 'linh_tinh:H']
   effects: [lower]
-  notes: [gap_sat_ky]
+  notes: [gap_hoa_tinh_ky]
   note: Mệnh Mùi, đổi bên vẫn là giáp
 - expect: true
   real_chart: {dob: '1942-04-27', hour: 9, gender: male}
@@ -78,7 +79,7 @@ tests:
     thin: ['tu_vi:V']
     hoi: ['linh_tinh:H', 'hoa_ky:M@thien_dong']
   effects: [lower, raise]
-  notes: [gap_sat_ky, phu_chu_tinh]
+  notes: [gap_hoa_tinh_ky, phu_chu_tinh]
   note: Tả Hữu đứng bên Nhật Nguyệt thủ Mệnh
 - expect: true
   real_chart: {dob: '1940-04-22', hour: 9, gender: male}
@@ -90,7 +91,7 @@ tests:
     than: [huu_bat]
     hoi: ['thai_am:M', 'hoa_tinh:H']
   effects: [lower, lower]
-  notes: [gap_sat_ky, vo_chinh_dieu]
+  notes: [gap_hoa_tinh_ky, vo_chinh_dieu]
   note: Mệnh trống, Nhật Nguyệt chỉ chiếu từ tam phương không tính là phò
 - expect: false
   real_chart: {dob: '1940-11-11', hour: 10, gender: male}
@@ -128,6 +129,42 @@ tests:
     ngo: [ta_phu]
     than: [huu_bat]
     hoi: ['hoa_tinh:H']
-  effects: [lower]
-  notes: [gap_sat_ky]
-  note: 'Hỏa, Linh hoặc Hóa Kỵ ở Mệnh hay xung chiếu'
+  effects: []
+  notes: []
+  note: 'biên: Hỏa Tinh, Hóa Kỵ không ở Mệnh, không xung chiếu'
+- expect: true
+  real_chart: {dob: '1944-12-21', hour: 11, gender: female}
+  menh: suu
+  than: hoi
+  stars:
+    ty: ['huu_bat']
+    suu: ['thai_duong:D', 'thai_am:V', 'hoa_ky:D@thai_duong']
+    dan: ['ta_phu']
+    mao: ['hoa_tinh:D']
+    thin: ['tu_vi:V']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: hoi
+  effects: [lower, raise]
+  notes: [gap_hoa_tinh_ky, phu_chu_tinh]
+  note: 'chỉ Hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1944-04-01', hour: 9, gender: female}
+  menh: mui
+  than: suu
+  stars:
+    dan: ['tu_vi:M']
+    mao: ['thai_am:H']
+    ti: ['hoa_tinh:D']
+    ngo: ['ta_phu']
+    mui: ['thien_luong:V']
+    than: ['huu_bat']
+    hoi: ['thai_duong:H', 'hoa_ky:M@thai_duong']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: dau
+  effects: []
+  notes: []
+  note: 'biên: chỉ Linh Tinh, câu Hán không kể'

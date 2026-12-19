@@ -8,7 +8,7 @@ definition: >-
   phẫu thuật, thể thao, kinh doanh ở thị trường gắt) — theo thông lệ. Chưa xét: Kình Dương đồng cung Hỏa Tinh, gặp
   Không Kiếp ở Quan Lộc (không tìm được câu sách riêng cho Quan Lộc trong repo). Chồng cách: combo
   liem_trinh_kinh_duong.quan_loc khi Liêm Trinh cùng cung; combo chung_ta_huu_sat.quan_loc khi có Tả Phù hoặc Hữu Bật.
-  gap_cat: Hán văn quyển hai cho Kình Dương ở Quan Lộc cùng cát tinh thì có quyền quý; rule đọc là một trong sáu cát tinh đồng
+  gap_cat: Hán văn quyển hai cho Kình Dương nhập miếu ở Quan Lộc cùng cát tinh thì có quyền quý (hãm thì chỉ hư danh, nên không xét); rule đọc là một trong sáu cát tinh đồng
   cung (diễn giải).
 sources:
 - {work: quanshu_vi, loc: tr.80}
@@ -28,14 +28,14 @@ modifiers:
     brightness_in: {star: kinh_duong, levels: [H]}
   effect: lower
   note_key: pattern.kinh_duong_quan_loc.ham_dia
-- if: {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet]}
+- if: {all: [{brightness_in: {star: kinh_duong, levels: [M, V, D]}}, {palace_has_any: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet]}]}
   effect: raise
   note_key: pattern.kinh_duong_quan_loc.gap_cat
 status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.80 (miếu lợi võ nghiệp, hãm hư danh)'
+  notes: 'đợt 14: pass; đối chiếu trực tiếp tr.80 (miếu lợi võ nghiệp, hãm hư danh). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26).'
 tests:
 - expect: true
   real_chart: {dob: '1945-02-13', hour: 2, gender: male}
@@ -102,9 +102,9 @@ tests:
     mui: [thien_viet]
     than: [ta_phu]
     hoi: ['van_khuc:D']
-  effects: [lower, raise]
-  notes: [gap_cat, ham_dia]
-  note: 'cát tinh đồng cung Kình Dương'
+  effects: [lower]
+  notes: [ham_dia]
+  note: 'cát tinh đồng cung nhưng Kình Dương hãm, không tính gap_cat'
 - expect: true
   real_chart: {dob: '1944-04-29', hour: 6, gender: male}
   menh: hoi
@@ -120,3 +120,23 @@ tests:
   effects: [lower]
   notes: [ham_dia]
   note: 'biên: Tả Phù chỉ hội về, không đồng cung'
+- expect: true
+  real_chart: {dob: '1945-03-19', hour: 3, gender: female}
+  menh: ty
+  at: thin
+  than: ngo
+  stars:
+    ty: ['thien_khoi']
+    mao: ['thai_am:H', 'hoa_ky:V@thai_am']
+    thin: ['tham_lang:V', 'kinh_duong:D']
+    ti: ['ta_phu']
+    mui: ['van_khuc:D', 'van_xuong:D']
+    than: ['thien_viet']
+    dau: ['huu_bat']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: mao
+  effects: [raise]
+  notes: [dac_dia]
+  note: 'Kình Dương đắc địa, không cát tinh đồng cung'

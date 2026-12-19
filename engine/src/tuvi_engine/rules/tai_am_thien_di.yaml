@@ -5,7 +5,7 @@ definition: >-
   Khúc ở Thiên Di buôn bán lớn; tr.38: Thiên Lương có cát tinh ở Thiên Di cũng buôn bán lớn). Vũ Khúc và Thiên Lương
   không bao giờ đồng cung nên đọc là một trong hai. 'Hội Khoa Quyền Lộc' đọc là từ hai sao ở tam phương Thiên Di (diễn
   giải). gap_loc theo tr.26 (Vũ Khúc rất cần Lộc Tồn), tr.78 (Lộc Tồn ở Thiên Di y lộc như ý); tính cả Hóa Lộc tại
-  cung là diễn giải. gap_sat theo tr.159 (nhiều sát tinh thì bình thường); thêm vế Thiên Lương gặp Kình Dương hoặc Hóa
+  cung là diễn giải. gap_sat_ky theo tr.159 (nhiều sát tinh thì bình thường); thêm vế Thiên Lương gặp Kình Dương hoặc Hóa
   Kỵ đồng cung theo Hán văn quyển ba (Thiên Lương gặp cát ở Thiên Di buôn bán lớn, gặp Hình Kỵ thì bình thường; cùng mục,
   lời chú câu Tử Vi cư Ngọ ghi Hình là Kình Dương; "gặp" đọc là đồng cung như tu_vi_cu_ngo). Hán văn câu gốc chỉ nói Tài Ấm ngồi Thiên Di; vế sáng và Khoa Quyền Lộc là lời
   giảng của bản dịch tr.159, quyển ba cho Vũ Khúc ở Thiên Di cần nhiều cát. Không phải cách Tài Ấm Hiệp Ấn tr.141
@@ -26,7 +26,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '居迁移则佳', loc: 问禄存星所主若何？}
 - {work: inference, note: '"hội Khoa Quyền Lộc" (lời giảng tr.159) đọc là từ hai sao ở tam phương Thiên Di'}
 - {work: inference, note: 'gap_loc tính cả Hóa Lộc tại cung (sách nói Lộc Tồn)'}
-- {work: inference, note: 'gap_sat: "gặp Hình Kỵ" của Thiên Lương đọc là Kình Dương hoặc Hóa Kỵ đồng cung'}
+- {work: inference, note: 'gap_sat_ky: "gặp Hình Kỵ" của Thiên Lương đọc là Kình Dương hoặc Hóa Kỵ đồng cung'}
 scope: thien_di
 when:
   all:
@@ -44,12 +44,12 @@ modifiers:
     - {count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}}
     - all: [{palace_has: thien_luong}, {palace_has_any: [kinh_duong, hoa_ky]}]
   effect: lower
-  note_key: pattern.tai_am_thien_di.gap_sat
+  note_key: pattern.tai_am_thien_di.gap_sat_ky
 status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh Sửa 2026-12-19 theo Hán văn 全書: gap_sat thêm Thiên Lương đồng cung Kình Dương hoặc Hóa Kỵ; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng.'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh Sửa 2026-12-19 theo Hán văn 全書: gap_sat_ky thêm Thiên Lương đồng cung Kình Dương hoặc Hóa Kỵ; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng.. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26).'
 tests:
 - expect: true
   real_chart: {dob: '1944-02-07', hour: 4, gender: male}
@@ -86,8 +86,8 @@ tests:
     dau: ['hoa_tinh:B']
     hoi: ['hoa_loc:H@liem_trinh']
   effects: [lower]
-  notes: [gap_sat]
-  note: 'có ghi chú: gap_sat'
+  notes: [gap_sat_ky]
+  note: 'có ghi chú: gap_sat_ky'
 - expect: true
   real_chart: {dob: '1945-11-05', hour: 7, gender: male}
   menh: thin
@@ -99,8 +99,8 @@ tests:
     ngo: ['dia_kiep:H']
     tuat: ['thien_luong:M', 'hoa_loc:V@thien_co', 'hoa_quyen:V@thien_luong']
   effects: [raise, lower]
-  notes: [gap_loc, gap_sat]
-  note: 'vừa tăng vừa giảm: gap_loc, gap_sat'
+  notes: [gap_loc, gap_sat_ky]
+  note: 'vừa tăng vừa giảm: gap_loc, gap_sat_ky'
 - expect: true
   real_chart: {dob: '1945-02-24', hour: 0, gender: female}
   menh: dan
@@ -125,8 +125,8 @@ tests:
     mao: ['hoa_loc:M@thai_am']
     hoi: ['linh_tinh:H']
   effects: [lower]
-  notes: [gap_sat]
-  note: 'Thiên Lương gặp Kình Dương đồng cung, chưa tới ngưỡng sát chung: gap_sat'
+  notes: [gap_sat_ky]
+  note: 'Thiên Lương gặp Kình Dương đồng cung, chưa tới ngưỡng sát chung: gap_sat_ky'
 - expect: true
   real_chart: {dob: '1947-06-04', hour: 11, gender: male}
   menh: ngo

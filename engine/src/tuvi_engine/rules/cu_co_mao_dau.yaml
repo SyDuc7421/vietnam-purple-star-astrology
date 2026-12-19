@@ -3,6 +3,7 @@ name_key: pattern.cu_co_mao_dau
 definition: >-
   Cự Môn và Thiên Cơ cùng thủ Mệnh tại Mão hoặc Dậu (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.34, tr.144). Ở Dậu sách cho có tài quan nhưng không bền (tr.34), nên modifier dau hạ cách; tr.148 bài bần tiện có tiêu đề "Thân Dậu" nhưng câu viết "Thân cung Cơ Cự vi phá cách" (nghi chép sai), chỉ dùng làm nguồn phụ. Trên lá engine Cự Cơ chỉ đồng cung ở Mão, Dậu (quét lá thật: 816/816 lá), nên rule không cần vế chi; tên cách vẫn giữ Mão Dậu. Câu "Cự Cơ Sửu Mùi vi hạ cách" (tr.34) vì vậy không thể là đồng cung; có thể sách nói thế hội chiếu (Mệnh Sửu, Mùi có Cự Môn cùng Thiên Đồng hoặc Thiên Cơ thủ, sao kia ở tam hợp, cả hai đều hãm), chưa xác minh với bản gốc nên chưa mô hình hóa. Modifier gap_sat là quy ước chung của project (từ 2 sát tinh ở Mệnh hoặc từ 3 ở tam phương), không phải câu sách; chồng với dau khi cả hai đúng (không dedupe). Modifier cu_mon_hoa_ky dựa tr.157 (Cự Môn gặp Hóa Kỵ không cát), chỉ tính Hóa Kỵ của chính Cự Môn đồng cung. Modifier tuoi_hop_cach theo tr.34 (Cự Cơ ở Mão, người tuổi Ất, Tân, Kỷ, Bính làm tới công khanh; tr.144 nói Mệnh Mão có Cự Cơ rất hợp tuổi Tân, Ất): chỉ xét Mệnh Mão như câu sách; ba trong bốn can làm Hóa của chính bộ sao (Ất Thiên Cơ hóa Lộc, Tân Cự Môn hóa Lộc, Bính Thiên Cơ hóa Quyền), tuổi Kỷ không có Hóa ở Mệnh mà sách vẫn kể. Phần cần Hóa Quyền (tr.24) chưa xét.
   thien_co_hoa_ky (tuổi Mậu): suy cùng lý với cu_mon_hoa_ky, hai sao cùng cung nên Kỵ của sao này phạm sao kia.
+  gap_kinh_duong: Hán văn quyển ba cho tuổi Giáp Mệnh Mão là bình thường, vì Kình Dương ở Mão phá cách.
 sources:
 - {work: quanshu_vi, loc: tr.34}
 - {work: quanshu_vi, loc: tr.144}
@@ -20,6 +21,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '巨机丑未为下格', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿', note: 'không thể là đồng cung, chưa mô hình hóa'}
 - {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung, không phải câu sách'}
 - {work: inference, note: 'thien_co_hoa_ky: suy cùng lý với cu_mon_hoa_ky'}
+- {work: quanshu_zh, quote_zh: '甲人平常何也，因甲禄到寅卯宫有擎羊破格耳', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 scope: menh
 when:
   palace_has_all: [cu_mon, thien_co]
@@ -47,8 +49,11 @@ modifiers:
 - if: {transforms: {transformation: hoa_ky, star: thien_co, where: palace}}
   effect: lower
   note_key: pattern.cu_co_mao_dau.thien_co_hoa_ky
+- if: {all: [{branch_in: [mao]}, {palace_has: kinh_duong}]}
+  effect: lower
+  note_key: pattern.cu_co_mao_dau.gap_kinh_duong
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Cơ đồng cung (chỉ Mão, Dậu, Cự miếu); khớp 1,45%; dau 36%, gap_sat 31%, tuoi_hop_cach 25%, cu_mon_hoa_ky 11%. 16 test có lá thật. Cự Cơ Sửu Mùi hạ cách đã chốt không thêm. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Cơ đồng cung (chỉ Mão, Dậu, Cự miếu); khớp 1,45%; dau 36%, gap_sat 31%, tuoi_hop_cach 25%, cu_mon_hoa_ky 11%. 16 test có lá thật. Cự Cơ Sửu Mùi hạ cách đã chốt không thêm. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-09-20', hour: 6, gender: male}
@@ -100,8 +105,8 @@ tests:
   menh: mao
   stars:
     mao: [cu_mon, thien_co, kinh_duong, hoa_tinh]
-  effects: [lower]
-  notes: [gap_sat]
+  effects: [lower, lower]
+  notes: [gap_kinh_duong, gap_sat]
   note: hai sát tinh đồng cung (gap_sat)
 - expect: true
   real_chart: {dob: '1942-04-06', hour: 0, gender: male}
@@ -245,3 +250,37 @@ tests:
   effects: []
   notes: []
   note: 'biên: Hóa Kỵ của sao khác ở tam phương'
+- expect: true
+  real_chart: {dob: '1944-05-15', hour: 2, gender: male}
+  menh: mao
+  than: mui
+  stars:
+    suu: ['thai_duong:D', 'da_la:D', 'dia_kiep:H', 'hoa_ky:D@thai_duong']
+    mao: ['thien_co:M', 'cu_mon:M', 'kinh_duong:H']
+    thin: ['hoa_tinh:D']
+    than: ['linh_tinh:H']
+    dau: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: dan
+  effects: [lower]
+  notes: [gap_kinh_duong]
+  note: 'tuổi Giáp, Kình Dương ở Mão phá cách'
+- expect: true
+  real_chart: {dob: '1950-06-04', hour: 8, gender: female}
+  menh: dau
+  than: suu
+  stars:
+    mao: ['dia_khong:H']
+    ti: ['thien_dong:M', 'hoa_tinh:D', 'hoa_ky:H@thien_dong']
+    mui: ['da_la:D', 'dia_kiep:H']
+    dau: ['thien_co:M', 'cu_mon:M', 'kinh_duong:H']
+    hoi: ['linh_tinh:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: canh
+  hour: than
+  effects: [lower, lower]
+  notes: [dau, gap_sat]
+  note: 'biên: Kình Dương ở Mệnh Dậu, câu sách chỉ nói Mão'

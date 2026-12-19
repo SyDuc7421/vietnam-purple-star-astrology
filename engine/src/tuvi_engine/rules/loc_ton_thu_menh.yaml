@@ -5,7 +5,7 @@ definition: >-
   Thân Mệnh là thượng cách, không sang cũng giàu; một mình ở Mệnh dễ thành người giữ của; có Tử Vi, Thiên Phủ, Thiên
   Đồng hợp thì càng hay (Hán văn kể cả Liêm Trinh, bản dịch bỏ sót); hãm khi gặp Không Vong, Hỏa Tinh, Không Kiếp (Hán văn mục hỏi về sao Lộc Tồn ghi Hỏa Linh Không Kiếp: có cả Linh Tinh, bản dịch bỏ sót); tr.47 có thêm Hóa Lộc là song lộc; tr.73 (Nam
   Mệnh Lộc Tồn ca) Xương Khúc hội thì y lộc, Lộc Tồn thủ Mệnh không nên gặp xung, bị Dương Đà vây, Đà Hỏa cùng đến thì
-  phúc không trọn, rất sợ Thiên Cơ cùng Không Kiếp, Hóa Kỵ; tr.157 Tuần Triệt gặp Lộc Tồn thì gia nghiệp đổ nát.
+  phúc không trọn, rất sợ Thiên Cơ cùng Không Kiếp (忌 trong 天机空劫忌相会 đọc là "kỵ gặp", như bản dịch, không phải Hóa Kỵ); tr.157 Tuần Triệt gặp Lộc Tồn thì gia nghiệp đổ nát.
   Diễn giải: "hợp tác" của Tử, Phủ, Liêm, Đồng đọc là đồng cung (như "phò" ở tr.46); "Xương Khúc hội" đọc là một trong hai sao
   ở tam phương; Hỏa, Linh, Không Kiếp, Kỵ ở tam phương (gồm xung chiếu). Chưa mô hình hóa: cung Thân, "một mình" (sách không
   rõ là không chính tinh hay không cát tinh), Hóa Kỵ xung riêng. Quan hệ cố định: Kình Dương, Đà La luôn
@@ -55,11 +55,11 @@ modifiers:
 - if: {trine_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.loc_ton_thu_menh.gap_khong_kiep
-- if: {all: [{trine_has_any: [thien_co]}, {trine_has_any: [dia_khong, dia_kiep]}, {trine_has_any: [hoa_ky]}]}
+- if: {all: [{trine_has_any: [thien_co]}, {trine_has_any: [dia_khong, dia_kiep]}]}
   effect: lower
-  note_key: pattern.loc_ton_thu_menh.gap_co_khong_kiep_ky
+  note_key: pattern.loc_ton_thu_menh.gap_co_khong_kiep
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; 7 modifier có nguồn tr.46, 47, 73, 157, tối đa 46%; thế Kình Đà kẹp viết trong KB, trái chiều loc_phung_luong_sat có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: ghi chú giảm thêm Linh Tinh, ghi chú tăng thêm Liêm Trinh, đổi hai note_key; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,33%; 7 modifier có nguồn tr.46, 47, 73, 157, tối đa 46%; thế Kình Đà kẹp viết trong KB, trái chiều loc_phung_luong_sat có giải thích. 12 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. Sửa 2026-12-19 theo Hán văn 全書: ghi chú giảm thêm Linh Tinh, ghi chú tăng thêm Liêm Trinh, đổi hai note_key; xem checklist đợt 17–24. Phần sửa có test, chưa có lượt review độc lập riêng. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1978-08-16', hour: 3, gender: male}
@@ -213,8 +213,8 @@ tests:
   tuan: [thin, ti]
   triet: [dan, mao]
   effects: [lower, lower]
-  notes: [gap_co_khong_kiep_ky, gap_khong_kiep]
-  note: tuổi Đinh, Thiên Cơ xung chiếu, Địa Kiếp và Hóa Kỵ (Cự Môn) đồng cung, thêm tổ hợp Cơ Không Kiếp Kỵ
+  notes: [gap_co_khong_kiep, gap_khong_kiep]
+  note: tuổi Đinh, Thiên Cơ xung chiếu, Địa Kiếp và Hóa Kỵ (Cự Môn) đồng cung, thêm tổ hợp Cơ, Không Kiếp
 - expect: false
   real_chart: {dob: '1948-02-16', hour: 3, gender: male}
   menh: hoi
@@ -223,3 +223,43 @@ tests:
   tuan: [ngo, mui]
   triet: [ty, suu]
   note: Lộc Tồn ở Thiên Di xung chiếu, không thủ Mệnh
+- expect: true
+  real_chart: {dob: '1944-09-13', hour: 6, gender: female}
+  menh: dan
+  than: dan
+  stars:
+    dan: ['liem_trinh:V', 'loc_ton:M', 'hoa_loc:V@liem_trinh']
+    thin: ['linh_tinh:D', 'van_xuong:D']
+    ti: ['thien_dong:M', 'dia_kiep:D', 'dia_khong:D']
+    ngo: ['thien_phu:M']
+    mui: ['thai_duong:D', 'hoa_ky:D@thai_duong']
+    than: ['hoa_tinh:H']
+    dau: ['thien_co:M']
+    tuat: ['tu_vi:V', 'van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: ngo
+  effects: [lower, raise, raise, raise]
+  notes: [gap_hoa_linh, gap_hoa_loc, gap_tu_phu_liem_dong, gap_xuong_khuc]
+  note: 'song Lộc đồng cung Mệnh'
+- expect: true
+  real_chart: {dob: '1944-03-21', hour: 1, gender: male}
+  menh: dan
+  than: thin
+  stars:
+    ty: ['thai_duong:H', 'dia_kiep:H', 'hoa_ky:M@thai_duong']
+    suu: ['thien_phu:M']
+    dan: ['thien_co:H', 'thai_am:H', 'loc_ton:M']
+    mao: ['tu_vi:B', 'hoa_tinh:D']
+    ti: ['van_khuc:D']
+    mui: ['liem_trinh:D', 'hoa_loc:B@liem_trinh']
+    dau: ['linh_tinh:H', 'van_xuong:H']
+    tuat: ['thien_dong:H', 'dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: suu
+  effects: [lower, lower]
+  notes: [gap_co_khong_kiep, gap_khong_kiep]
+  note: 'Thiên Cơ cùng Không Kiếp, không cần Hóa Kỵ'

@@ -11,6 +11,8 @@ definition: >-
   đọc là đồng cung; Tuần/Triệt bớt xấu là theo thông lệ. Chưa xét: Hóa Kỵ ở cung Thân (scope Mệnh), Thái Tuế ở hạn.
   nhat_nguyet_sang: chính Thái Dương (Dần đến Ngọ) hoặc Thái Âm (Dậu đến Tý) hóa Kỵ khi đang sáng thì Hán văn quyển hai luận
   là phúc. Quét 57.258 lá (trước khi có nhat_nguyet_sang, 8% lá của cách): khớp 8,65%; 92% lá có ít nhất một điều kiện bớt xấu, 25% có điều kiện xấu thêm.
+  sao_goc_ham: Thái Dương, Thái Âm, Tham Lang hãm hoặc Liêm Trinh ở Hợi hóa Kỵ thì Hán văn quyển hai luận là xấu, nên giảm và không
+  tính dac_dia dù Hóa Kỵ đóng ở cung miếu, vượng. Câu nạp âm thủy mệnh không kỵ (火入泉乡) chưa mô hình hóa.
 sources:
 - {work: quanshu_vi, loc: tr.49}
 - {work: quanshu_vi, loc: tr.49–50}
@@ -27,13 +29,25 @@ sources:
 - {work: convention, note: 'gap_tuan_triet: Tuần/Triệt làm Hóa Kỵ bớt xấu'}
 - {work: inference, note: 'dac_dia: chỉ lấy bậc miếu, vượng ở sáu cung tr.49 nêu, không lấy bậc đắc của bảng engine'}
 - {work: inference, note: 'gap_cat: ngưỡng ba trong sáu sao ở tam phương; gap_long: đọc là đồng cung'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫', note: 'modifier sao_goc_ham'}
+- {work: quanshu_zh, quote_zh: '贪狼破军居陷地，遇吉化忌终不利', loc: '一 命宫'}
 scope: menh
 when: {palace_has: hoa_ky}
 modifiers:
 - if:
-    brightness_in: {star: hoa_ky, levels: [M, V]}
+    all:
+    - brightness_in: {star: hoa_ky, levels: [M, V]}
+    - not: &sao_goc_ham
+        any:
+        - all: [{transforms: {transformation: hoa_ky, star: thai_duong}}, {brightness_in: {star: thai_duong, levels: [H]}}]
+        - all: [{transforms: {transformation: hoa_ky, star: thai_am}}, {brightness_in: {star: thai_am, levels: [H]}}]
+        - all: [{transforms: {transformation: hoa_ky, star: tham_lang}}, {brightness_in: {star: tham_lang, levels: [H]}}]
+        - all: [{transforms: {transformation: hoa_ky, star: liem_trinh}}, {branch_in: [hoi]}]
   effect: raise
   note_key: pattern.hoa_ky_thu_menh.dac_dia
+- if: *sao_goc_ham
+  effect: lower
+  note_key: pattern.hoa_ky_thu_menh.sao_goc_ham
 - if: {void: any}
   effect: raise
   note_key: pattern.hoa_ky_thu_menh.gap_tuan_triet
@@ -63,20 +77,29 @@ modifiers:
   effect: raise
   note_key: pattern.hoa_ky_thu_menh.nhat_nguyet_sang
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,64%; 8 modifier có nguồn tr.49, 50, 157, dac_dia 53% (miếu vượng theo sách). 16 test lá thật (1 âm, nhiều biên). Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Khớp 8,64%; 8 modifier có nguồn tr.49, 50, 157, dac_dia 53% (miếu vượng theo sách). 16 test lá thật (1 âm, nhiều biên). Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1944-06-05', hour: 7, gender: male}
   menh: tuat
+  than: ty
   stars:
+    suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D', 'hoa_quyen:D@pha_quan']
+    mao: ['thien_phu:V', 'long_duc', 'kinh_duong:H', 'linh_tinh:D', 'van_xuong:H']
+    thin: ['thai_am:H', 'thanh_long']
+    ti: ['liem_trinh:H', 'tham_lang:H']
     ngo: ['cu_mon:V']
-    tuat: ['hoa_ky:D@thai_duong']
+    mui: ['ta_phu', 'huu_bat']
+    dau: ['hoa_tinh:B']
+    tuat: ['thai_duong:H', 'hoa_ky:D@thai_duong']
     hoi: ['van_khuc:D']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: []
-  notes: []
-  note: Hóa Kỵ (Thái Dương, tuổi Giáp) ở Tuất bậc đắc của bảng engine — không tính đắc địa; Cự Môn ở tam phương không tính
+  year_stem: giap
+  hour: mui
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'Thái Dương hãm ở Tuất hóa Kỵ, Hóa Kỵ chỉ đắc: giảm vì sao gốc hãm'
 - expect: true
   real_chart: {dob: '1940-07-22', hour: 5, gender: male}
   menh: dan
@@ -92,15 +115,24 @@ tests:
 - expect: true
   real_chart: {dob: '1984-07-23', hour: 9, gender: male}
   menh: tuat
+  than: thin
   stars:
+    suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D', 'linh_tinh:H', 'van_khuc:D', 'van_xuong:D', 'hoa_quyen:D@pha_quan']
+    mao: ['thien_phu:V', 'kinh_duong:H']
+    thin: ['thai_am:H', 'thanh_long']
+    ti: ['liem_trinh:H', 'tham_lang:H', 'huu_bat']
     ngo: ['cu_mon:V']
-    dau: [ta_phu]
-    tuat: ['hoa_ky:D@thai_duong']
+    mui: ['long_duc']
+    dau: ['ta_phu']
+    tuat: ['thai_duong:H', 'hoa_ky:D@thai_duong']
+    hoi: ['hoa_tinh:H']
   tuan: [tuat, hoi]
   triet: [than, dau]
-  effects: [raise]
-  notes: [gap_tuan_triet]
-  note: Mệnh gặp Tuần
+  year_stem: giap
+  hour: dau
+  effects: [raise, lower]
+  notes: [gap_tuan_triet, sao_goc_ham]
+  note: 'Mệnh gặp Tuần, sao gốc hãm'
 - expect: true
   real_chart: {dob: '1940-08-05', hour: 7, gender: female}
   menh: suu
@@ -182,28 +214,45 @@ tests:
 - expect: true
   real_chart: {dob: '1954-08-23', hour: 10, gender: male}
   menh: tuat
+  than: ngo
   stars:
+    ty: ['van_xuong:H']
+    suu: ['tu_vi:V', 'pha_quan:V', 'long_duc', 'da_la:D', 'hoa_quyen:D@pha_quan']
     dan: ['van_khuc:H']
-    thin: [huu_bat]
+    mao: ['thien_phu:V', 'kinh_duong:H']
+    thin: ['thai_am:H', 'thanh_long', 'huu_bat']
+    ti: ['liem_trinh:H', 'tham_lang:H', 'linh_tinh:D']
     ngo: ['cu_mon:V']
-    tuat: [ta_phu, 'hoa_ky:D@thai_duong']
+    tuat: ['thai_duong:H', 'ta_phu', 'hoa_ky:D@thai_duong']
+    hoi: ['hoa_tinh:H']
   tuan: [thin, ti]
   triet: [than, dau]
-  effects: [raise]
-  notes: [gap_cat]
-  note: ba cát tinh Tả Phù, Hữu Bật, Văn Khúc ở tam phương
+  year_stem: giap
+  hour: tuat
+  effects: [raise, lower]
+  notes: [gap_cat, sao_goc_ham]
+  note: 'ba cát tinh ở tam phương, sao gốc hãm'
 - expect: true
   real_chart: {dob: '1945-01-08', hour: 2, gender: male}
   menh: tuat
+  than: dan
   stars:
-    dan: [ta_phu]
+    ty: ['huu_bat']
+    suu: ['tu_vi:V', 'pha_quan:V', 'da_la:D', 'hoa_quyen:D@pha_quan']
+    dan: ['ta_phu']
+    mao: ['thien_phu:V', 'long_duc', 'kinh_duong:H']
+    thin: ['thai_am:H', 'thanh_long', 'hoa_tinh:D']
+    ti: ['liem_trinh:H', 'tham_lang:H']
     ngo: ['cu_mon:V', 'van_khuc:H']
-    tuat: ['hoa_ky:D@thai_duong']
+    than: ['linh_tinh:H', 'van_xuong:H']
+    tuat: ['thai_duong:H', 'hoa_ky:D@thai_duong']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: []
-  notes: []
-  note: biên — mới hai cát tinh ở tam phương
+  year_stem: giap
+  hour: dan
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'biên: mới hai cát tinh ở tam phương, sao gốc hãm'
 - expect: true
   real_chart: {dob: '1966-09-12', hour: 7, gender: male}
   menh: suu
@@ -296,6 +345,111 @@ tests:
     mui: ['hoa_tinh:H', ta_phu, huu_bat]
     tuat: ['thai_duong:H', 'hoa_ky:D@thai_duong']
     hoi: ['van_khuc:D']
-  effects: []
-  notes: []
-  note: 'biên: Thái Dương hãm hóa Kỵ không tính là bớt xấu'
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'Thái Dương hãm hóa Kỵ: giảm, không phải bớt xấu'
+- expect: true
+  real_chart: {dob: '1944-02-28', hour: 3, gender: male}
+  menh: ty
+  than: ngo
+  stars:
+    ty: ['thai_duong:H', 'hoa_ky:M@thai_duong']
+    suu: ['thien_phu:M', 'da_la:D']
+    dan: ['thai_am:H']
+    mao: ['tu_vi:B', 'tham_lang:H', 'long_duc', 'kinh_duong:H']
+    thin: ['cu_mon:H', 'thanh_long']
+    ti: ['hoa_tinh:D', 'ta_phu']
+    mui: ['liem_trinh:D', 'linh_tinh:H', 'van_khuc:D', 'van_xuong:D']
+    dau: ['huu_bat']
+    hoi: ['pha_quan:H', 'hoa_quyen:B@pha_quan']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: mao
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'Thái Dương hãm ở Tý hóa Kỵ: giảm, không tính đắc địa'
+- expect: true
+  real_chart: {dob: '1944-10-27', hour: 11, gender: male}
+  menh: hoi
+  than: dau
+  stars:
+    ty: ['pha_quan:M', 'ta_phu', 'hoa_quyen:H@pha_quan']
+    suu: ['da_la:D', 'hoa_tinh:B']
+    dan: ['tu_vi:M', 'thien_phu:M', 'huu_bat']
+    mao: ['thai_am:H', 'long_duc', 'kinh_duong:H', 'van_khuc:H']
+    thin: ['tham_lang:V', 'thanh_long']
+    ti: ['cu_mon:H']
+    ngo: ['liem_trinh:V']
+    hoi: ['thai_duong:H', 'linh_tinh:H', 'van_xuong:D', 'hoa_ky:M@thai_duong']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: hoi
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'Thái Dương hãm ở Hợi hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1945-03-30', hour: 0, gender: female}
+  menh: mao
+  than: mao
+  stars:
+    dan: ['tu_vi:M', 'thien_phu:M', 'da_la:H']
+    mao: ['thai_am:H', 'hoa_tinh:D', 'hoa_ky:V@thai_am']
+    thin: ['tham_lang:V', 'long_duc', 'kinh_duong:D', 'van_khuc:D']
+    ti: ['cu_mon:H', 'thanh_long', 'ta_phu']
+    ngo: ['liem_trinh:V']
+    mui: ['thien_luong:V', 'hoa_quyen:V@thien_luong']
+    dau: ['huu_bat']
+    tuat: ['linh_tinh:H', 'van_xuong:D']
+    hoi: ['thai_duong:H']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: ty
+  effects: [raise, lower, lower]
+  notes: [gap_quyen, kinh_da_giap, sao_goc_ham]
+  note: 'Thái Âm hãm ở Mão hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1946-04-19', hour: 5, gender: female}
+  menh: hoi
+  than: dau
+  stars:
+    ty: ['cu_mon:V']
+    mao: ['thanh_long']
+    thin: ['thai_duong:V', 'da_la:D']
+    ti: ['long_duc', 'van_xuong:D']
+    ngo: ['thien_co:M', 'kinh_duong:H', 'ta_phu', 'hoa_quyen:B@thien_co']
+    mui: ['tu_vi:V']
+    than: ['hoa_tinh:H', 'linh_tinh:H', 'huu_bat']
+    dau: ['thien_phu:B', 'van_khuc:H']
+    tuat: ['thai_am:M']
+    hoi: ['liem_trinh:H', 'tham_lang:H', 'hoa_ky:M@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  year_stem: binh
+  hour: ti
+  effects: [lower]
+  notes: [sao_goc_ham]
+  note: 'Liêm Trinh ở Hợi hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1953-02-18', hour: 11, gender: male}
+  menh: mao
+  than: suu
+  stars:
+    ty: ['thai_duong:H', 'long_duc']
+    suu: ['thien_phu:M', 'kinh_duong:D']
+    dan: ['thai_am:H']
+    mao: ['tu_vi:B', 'tham_lang:H', 'van_khuc:H', 'hoa_ky:V@tham_lang']
+    thin: ['cu_mon:H', 'hoa_tinh:D', 'ta_phu', 'hoa_quyen:B@cu_mon']
+    mui: ['liem_trinh:D']
+    dau: ['linh_tinh:H']
+    tuat: ['thanh_long', 'huu_bat']
+    hoi: ['da_la:H', 'van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [ty, suu]
+  year_stem: quy
+  hour: hoi
+  effects: [raise, lower]
+  notes: [gap_cat, sao_goc_ham]
+  note: 'Tham Lang hãm hóa Kỵ'

@@ -14,6 +14,7 @@ definition: >-
   một" khớp 80%, không còn phân biệt). Giảm: từ hai sát tinh ở Mệnh hoặc ba ở tam phương (tr.34, tr.69 Cự gặp Kình Dương, Hỏa
   Linh, Dương Đà); Hóa Kỵ đồng cung Mệnh (tr.157 câu "Cự Môn Kị tinh giai bất cát"; 12% lá, gần hết là Cự Môn hóa Kỵ tuổi Đinh,
   lá còn khớp hoa_ky_thu_menh). Quét 57.258 lá: khớp 1,42%.
+  tuoi_binh_mau: Hán văn quyển hai cho tuổi Bính, Mậu ở cách này là khó.
 sources:
 - {work: quanshu_vi, loc: tr.34}
 - {work: quanshu_vi, loc: tr.69}
@@ -29,8 +30,9 @@ sources:
 - {work: quanshu_zh, quote_zh: '巨门子午科权禄石中隐玉福兴隆', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
 - {work: quanshu_zh, quote_zh: '辛癸人上格，丁己人次之，丙戊主男', loc: 论诸星同垣各司所宜分别富贵贫贱夭寿}
 - {work: inference, note: 'Mệnh Ngọ: Cự vượng ở Mệnh nhưng Thái Dương hãm ở Quan Lộc, ngọc lộ chậm hơn Mệnh Tý'}
-- {work: inference, note: 'gap_cat: từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương; can năm (Tân Quý thượng cách, Đinh Kỷ thứ) chưa mô hình hóa'}
+- {work: inference, note: 'gap_cat: từ hai trong Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn ở tam phương; Tân Quý thượng cách, Đinh Kỷ thứ chưa tách riêng'}
 - {work: inference, note: 'gap_ky: Hóa Kỵ đọc là đồng cung Mệnh; sát tinh theo ngưỡng chung'}
+- {work: quanshu_zh, quote_zh: '丙戊生人主困', loc: '一 命宫'}
 scope: menh
 when:
   all:
@@ -46,11 +48,14 @@ modifiers:
     - count_at_least: {stars: [kinh_duong, da_la, dia_khong, dia_kiep, hoa_tinh, linh_tinh], min: 3, where: trine}
   effect: lower
   note_key: pattern.thach_trung_an_ngoc.gap_sat
+- if: {year_stem_in: [binh, mau]}
+  effect: lower
+  note_key: pattern.thach_trung_an_ngoc.tuoi_binh_mau
 - if: {palace_has: hoa_ky}
   effect: lower
   note_key: pattern.thach_trung_an_ngoc.gap_ky
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.34 (Cự Môn Tý Ngọ), khớp 1,41%; gap_cat 42%, gap_sat 34%, gap_ky 13%. 8 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. when đúng tr.34 (Cự Môn Tý Ngọ), khớp 1,41%; gap_cat 42%, gap_sat 34%, gap_ky 13%. 8 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1942-05-04', hour: 4, gender: male}
@@ -146,3 +151,43 @@ tests:
   tuan: [thin, ti]
   triet: [than, dau]
   note: biên — Cự Môn ở Tý xung chiếu Mệnh Ngọ, không thủ Mệnh
+- expect: true
+  real_chart: {dob: '1958-06-30', hour: 6, gender: female}
+  menh: ty
+  than: ty
+  stars:
+    ty: ['cu_mon:V']
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'dia_kiep:D', 'dia_khong:D']
+    ngo: ['thien_co:M', 'kinh_duong:H', 'huu_bat', 'hoa_khoa@huu_bat', 'hoa_ky:H@thien_co']
+    mui: ['hoa_tinh:H']
+    dau: ['linh_tinh:H']
+    tuat: ['thai_am:M', 'hoa_quyen:V@thai_am']
+    hoi: ['tham_lang:H', 'hoa_loc:H@tham_lang']
+  tuan: [thin, ti]
+  triet: [ty, suu]
+  year_stem: mau
+  hour: ngo
+  effects: [lower]
+  notes: [tuoi_binh_mau]
+  note: 'tuổi Bính hoặc Mậu'
+- expect: true
+  real_chart: {dob: '1946-04-19', hour: 4, gender: male}
+  menh: ty
+  than: than
+  stars:
+    ty: ['cu_mon:V']
+    dan: ['thien_dong:M', 'hoa_loc:V@thien_dong']
+    mao: ['dia_kiep:H']
+    thin: ['da_la:D']
+    ti: ['loc_ton:D', 'hoa_tinh:D']
+    ngo: ['thien_co:M', 'kinh_duong:H', 'van_xuong:H', 'hoa_quyen:B@thien_co', 'hoa_khoa@van_xuong']
+    mui: ['dia_khong:H']
+    hoi: ['liem_trinh:H', 'linh_tinh:H', 'hoa_ky:M@liem_trinh']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  year_stem: binh
+  hour: thin
+  effects: [raise, lower]
+  notes: [gap_cat, tuoi_binh_mau]
+  note: 'tuổi Bính vừa gặp Quyền Lộc vừa bị giảm'

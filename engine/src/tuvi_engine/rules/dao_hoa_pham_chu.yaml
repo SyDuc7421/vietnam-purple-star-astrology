@@ -2,7 +2,7 @@ id: dao_hoa_pham_chu
 name_key: pattern.dao_hoa_pham_chu
 definition: >-
   Tử Vi, Tham Lang đồng cung ở Mệnh, chỉ có ở Mão, Dậu (tr.159 câu 95). Sách gồm cả thế chiếu; rule chỉ lấy đồng cung.
-  Có Tả Phù, Hữu Bật thì bớt (tr.159). Gặp Không Kiếp: 'Cực cư Mão Dậu ngộ Kiếp Không' thiên về đời sống tu hành
+  Có đủ cặp Tả Phù, Hữu Bật (tr.159) hoặc đủ cặp Văn Xương, Văn Khúc thì bớt (Hán văn quyển một). Gặp Không Kiếp: 'Cực cư Mão Dậu ngộ Kiếp Không' thiên về đời sống tu hành
   (tr.150), đọc theo nghĩa hiện nay là rút khỏi danh lợi. gap_kinh_duong theo tr.65 (Tử Tham Mão Dậu bị sát vây thì
   phiêu bạt, hay dối); Đà La không bao giờ ở Mão, Dậu, Hỏa Linh để tham_hoa_tuong_phung xử lý vì sách có chỗ khen
   (tr.74, 80, 146). Luôn kèm sat_pha_tham. Chưa xét Hóa Kỵ, Đào Hoa, Hồng Loan (sách không nêu). Khớp 1.4% lá quét.
@@ -18,13 +18,14 @@ sources:
 - {work: quanshu_zh, quote_zh: '极居卯酉遇劫空，十人之命九人僧', loc: '女命骨髓赋'}
 - {work: quanshu_zh, quote_zh: '紫微卯酉劫空四杀多为脱俗之僧', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
 - {work: quanshu_zh, quote_zh: '卯酉不喜逢羊刃', loc: '十二宫诸星失陷贫贱论'}
-- {work: inference, note: 'gap_ta_huu: Tả Hữu làm bớt chỉ có ở bản dịch tr.159, không thấy dòng Hán; xét tam phương là diễn giải'}
+- {work: quanshu_zh, quote_zh: '得輔弼昌曲夾制，則無此論', loc: '問貪狼所主若何？'}
+- {work: inference, note: 'gap_phu_bat_xuong_khuc: 夾制 đọc là đủ cặp Tả Hữu hoặc đủ cặp Xương Khúc ở tam phương; tính lẻ từng sao thì 85% lá có'}
 scope: menh
 when: {palace_has_all: [tu_vi, tham_lang]}
 modifiers:
-- if: {trine_has_any: [ta_phu, huu_bat]}
+- if: {any: [{trine_has_all: [ta_phu, huu_bat]}, {trine_has_all: [van_xuong, van_khuc]}]}
   effect: raise
-  note_key: pattern.dao_hoa_pham_chu.gap_ta_huu
+  note_key: pattern.dao_hoa_pham_chu.gap_phu_bat_xuong_khuc
 - if: {palace_has_any: [dia_khong, dia_kiep]}
   effect: lower
   note_key: pattern.dao_hoa_pham_chu.gap_khong_kiep
@@ -35,18 +36,26 @@ status: agent_reviewed
 review:
   by: agent:tuvi-expert
   at: '2026-12-17'
-  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh'
+  notes: 'đợt 15: review độc lập ra revise, đã sửa theo từng mục, đối chiếu lại trang sách, quét lại, test xanh. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26).'
 tests:
 - expect: true
   real_chart: {dob: '1944-07-12', hour: 9, gender: female}
   menh: dau
   than: mao
   stars:
+    suu: ['van_khuc:D', 'van_xuong:D']
+    dan: ['dia_khong:D']
     mao: ['kinh_duong:H']
+    ngo: ['huu_bat']
+    than: ['dia_kiep:D', 'ta_phu']
     dau: ['tu_vi:B', 'tham_lang:H']
-  effects: []
-  notes: []
-  note: đủ điều kiện, không ghi chú
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: dau
+  effects: [raise]
+  notes: [gap_phu_bat_xuong_khuc]
+  note: 'đủ cặp ở tam phương, không sát tinh'
 - expect: true
   real_chart: {dob: '1945-03-29', hour: 6, gender: male}
   menh: dau
@@ -55,8 +64,8 @@ tests:
     ti: ['dia_kiep:D', 'dia_khong:D', ta_phu]
     dau: ['tu_vi:B', 'tham_lang:H', huu_bat]
   effects: [raise]
-  notes: [gap_ta_huu]
-  note: 'có ghi chú: gap_ta_huu'
+  notes: [gap_phu_bat_xuong_khuc]
+  note: 'có ghi chú: gap_phu_bat_xuong_khuc'
 - expect: true
   real_chart: {dob: '1945-11-18', hour: 8, gender: male}
   menh: mao
@@ -72,10 +81,18 @@ tests:
   menh: mao
   than: suu
   stars:
-    mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H']
-  effects: [lower]
-  notes: [gap_kinh_duong]
-  note: 'có ghi chú: gap_kinh_duong'
+    ty: ['dia_khong:H']
+    mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H', 'van_khuc:H']
+    thin: ['ta_phu']
+    tuat: ['dia_kiep:H', 'huu_bat']
+    hoi: ['van_xuong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: hoi
+  effects: [lower, raise]
+  notes: [gap_kinh_duong, gap_phu_bat_xuong_khuc]
+  note: 'vừa tăng vừa giảm: đủ cặp, Kình Dương ở Mệnh'
 - expect: true
   real_chart: {dob: '1944-09-28', hour: 6, gender: male}
   menh: mao
@@ -84,8 +101,8 @@ tests:
     mao: ['tu_vi:B', 'tham_lang:H', 'kinh_duong:H', huu_bat]
     hoi: [ta_phu]
   effects: [raise, lower]
-  notes: [gap_kinh_duong, gap_ta_huu]
-  note: 'vừa tăng vừa giảm: gap_ta_huu, gap_kinh_duong'
+  notes: [gap_kinh_duong, gap_phu_bat_xuong_khuc]
+  note: 'vừa tăng vừa giảm: gap_phu_bat_xuong_khuc, gap_kinh_duong'
 - expect: true
   real_chart: {dob: '1945-07-24', hour: 10, gender: female}
   menh: dau
@@ -95,7 +112,7 @@ tests:
     ti: [huu_bat]
     dau: ['tu_vi:B', 'tham_lang:H', 'dia_kiep:H', ta_phu]
   effects: [raise, lower]
-  notes: [gap_khong_kiep, gap_ta_huu]
+  notes: [gap_khong_kiep, gap_phu_bat_xuong_khuc]
   note: Tử Tham ở Dậu
 - expect: false
   real_chart: {dob: '1944-01-25', hour: 8, gender: female}
@@ -114,3 +131,57 @@ tests:
     thin: [ta_phu]
     tuat: ['tham_lang:V', huu_bat]
   note: Tham Lang thủ Mệnh không có Tử Vi
+- expect: true
+  real_chart: {dob: '1944-11-07', hour: 1, gender: female}
+  menh: dau
+  than: hoi
+  stars:
+    ty: ['dia_kiep:H', 'ta_phu']
+    dan: ['huu_bat']
+    mao: ['kinh_duong:H']
+    ti: ['van_khuc:D']
+    ngo: ['thai_duong:M', 'hoa_ky:H@thai_duong']
+    dau: ['tu_vi:B', 'tham_lang:H', 'van_xuong:H']
+    tuat: ['dia_khong:H']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: suu
+  effects: [raise]
+  notes: [gap_phu_bat_xuong_khuc]
+  note: 'đủ cặp Xương Khúc ở tam phương'
+- expect: true
+  real_chart: {dob: '1945-09-22', hour: 0, gender: female}
+  menh: dau
+  than: dau
+  stars:
+    mao: ['huu_bat']
+    thin: ['kinh_duong:D', 'van_khuc:D']
+    than: ['thai_am:V', 'hoa_ky:V@thai_am']
+    dau: ['tu_vi:B', 'tham_lang:H']
+    tuat: ['van_xuong:D']
+    hoi: ['dia_kiep:D', 'dia_khong:D', 'ta_phu']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: ty
+  effects: []
+  notes: []
+  note: 'biên: chỉ một trong Tả Hữu, chưa đủ cặp'
+- expect: true
+  real_chart: {dob: '1945-03-30', hour: 6, gender: female}
+  menh: dau
+  than: dau
+  stars:
+    thin: ['kinh_duong:D', 'van_xuong:D']
+    ti: ['dia_kiep:D', 'dia_khong:D', 'ta_phu']
+    than: ['thai_am:V', 'hoa_ky:V@thai_am']
+    dau: ['tu_vi:B', 'tham_lang:H', 'huu_bat']
+    tuat: ['van_khuc:D']
+  tuan: [ngo, mui]
+  triet: [ngo, mui]
+  year_stem: at
+  hour: ngo
+  effects: [raise]
+  notes: [gap_phu_bat_xuong_khuc]
+  note: 'đủ cặp Tả Hữu'

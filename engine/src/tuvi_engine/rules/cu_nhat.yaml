@@ -6,6 +6,7 @@ definition: >-
   ở Thân hãm, nên từ 2026-12-19 rule không còn hạ Mệnh Thân vì độ sáng. Thế Cự Nhật ở Thân chiếu
   Mệnh Dần, sách cũng khen (tr.34), rule này không xét. Mệnh Thân không khớp kèm
   nhat_nguyet_tang_huy (từ 2026-11-28 rule đó đòi Cự Môn không miếu vượng theo tr.26; Cự ở Thân miếu).
+  gap_ky: trừ khi chính Thái Dương ở Dần hóa Kỵ, vì Thái Dương đang vượng thì Hán văn quyển hai luận là phúc.
 sources:
 - {work: quanshu_vi, loc: tr.34}
 - {work: quanshu_vi, loc: tr.26}
@@ -18,6 +19,8 @@ sources:
 - {work: quanshu_zh, quote_zh: '巨门忌星皆不吉', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '此星化暗不宜逢，更会杀星愈肆凶', loc: '一 命宫'}
 - {work: inference, note: 'gap_sat: ngưỡng hai sát tinh ở Mệnh hoặc ba ở tam phương là quy ước chung'}
+- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'gap_ky không áp khi Thái Dương ở Dần hóa Kỵ'}
+- {work: quanshu_zh, quote_zh: '若日月陷地化忌，主大凶', loc: '一 命宫', note: 'gap_ky ở Mệnh Thân'}
 scope: menh
 when:
   palace_has_all: [cu_mon, thai_duong]
@@ -29,11 +32,13 @@ modifiers:
   effect: lower
   note_key: pattern.cu_nhat.gap_sat
 - if:
-    palace_has: hoa_ky
+    all:
+    - palace_has: hoa_ky
+    - not: {all: [{branch_in: [dan]}, {transforms: {transformation: hoa_ky, star: thai_duong}}]}
   effect: lower
   note_key: pattern.cu_nhat.gap_ky
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Nhật đồng cung (chỉ Dần, Thân); khớp 1,38%, nhat_ham 37% (= Mệnh Thân), gap_sat 30%, gap_ky 25%; không chồng trái chiều. 9 test có lá thật. Sửa nhỏ KB gap_sat (Kình Đà không đồng cung). Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Cự Nhật đồng cung (chỉ Dần, Thân); khớp 1,38%, nhat_ham 37% (= Mệnh Thân), gap_sat 30%, gap_ky 25%; không chồng trái chiều. 9 test có lá thật. Sửa nhỏ KB gap_sat (Kình Đà không đồng cung). Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1940-05-26', hour: 3, gender: male}
@@ -117,3 +122,57 @@ tests:
   tuan: [ngo, mui]
   triet: [thin, ti]
   note: Cự Môn thủ Mệnh không có Thái Dương (thiếu vế)
+- expect: true
+  real_chart: {dob: '1944-02-17', hour: 0, gender: male}
+  menh: dan
+  than: dan
+  stars:
+    suu: ['da_la:D']
+    dan: ['thai_duong:V', 'cu_mon:V', 'hoa_tinh:M', 'hoa_ky:V@thai_duong']
+    mao: ['kinh_duong:H']
+    tuat: ['linh_tinh:H']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: ty
+  effects: []
+  notes: []
+  note: 'Thái Dương vượng ở Dần hóa Kỵ, không giảm'
+- expect: true
+  real_chart: {dob: '1944-04-23', hour: 9, gender: female}
+  menh: than
+  than: dan
+  stars:
+    suu: ['da_la:D']
+    dan: ['dia_khong:D']
+    mao: ['kinh_duong:H']
+    ti: ['hoa_tinh:D']
+    mui: ['linh_tinh:H']
+    than: ['thai_duong:H', 'cu_mon:M', 'dia_kiep:D', 'hoa_ky:V@thai_duong']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: dau
+  effects: [lower]
+  notes: [gap_ky]
+  note: 'Thái Dương hãm ở Thân hóa Kỵ'
+- expect: true
+  real_chart: {dob: '1947-05-09', hour: 2, gender: female}
+  menh: dan
+  than: ngo
+  stars:
+    suu: ['dia_kiep:H']
+    dan: ['thai_duong:V', 'cu_mon:V', 'hoa_ky:V@cu_mon']
+    ti: ['da_la:H']
+    mui: ['kinh_duong:D']
+    than: ['linh_tinh:H']
+    dau: ['dia_khong:H']
+    hoi: ['hoa_tinh:H']
+  tuan: [ngo, mui]
+  triet: [dan, mao]
+  year_stem: dinh
+  hour: dan
+  effects: [lower]
+  notes: [gap_ky]
+  note: 'Cự Môn hóa Kỵ ở Dần vẫn giảm'

@@ -1,5 +1,5 @@
 ---
-key: pattern.tai_am_thien_di.gap_sat
+key: pattern.tai_am_thien_di.gap_sat_ky
 version: 2
 status: draft
 sources:

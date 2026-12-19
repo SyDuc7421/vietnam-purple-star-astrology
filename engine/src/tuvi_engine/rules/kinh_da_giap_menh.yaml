@@ -15,6 +15,7 @@ definition: >-
   Trinh, Hỏa Linh giáp Kỵ. Chồng cách: luôn khớp kèm loc_ton_thu_menh và hoa_ky_thu_menh, trong đó hoa_ky_thu_menh luôn
   có modifier kinh_da_giap (cùng điều kiện, cùng chiều giảm): đọc là một dữ kiện, không cộng dồn. Quét 57.258 lá: khớp 0,85% (487 lá; trước khi thu hẹp
   8,33%, 4.772 lá); gap_hoa_linh_khong_kiep 168 lá (34%).
+  gap_cat (bớt xấu): Hán văn quyển ba nói chung cho ba thế giáp Không Kiếp, Hỏa Linh, Kình Đà: cát nhiều hung ít thì tuy xấu cũng thành tốt.
 sources:
 - {work: quanshu_vi, loc: tr.50}
 - {work: quanshu_vi, loc: tr.152}
@@ -26,6 +27,8 @@ sources:
 - {work: quanshu_zh, quote_zh: '夹羊夹陀为乞丐', loc: '斗数骨髓赋'}
 - {work: quanshu_zh, quote_zh: '夹身夹命有陀羊，火铃空劫又来伤', loc: '一 命宫'}
 - {work: inference, note: 'gap_hoa_linh_khong_kiep: ngưỡng hai sao, "xung phá" đọc là tam phương tứ chính'}
+- {work: quanshu_zh, quote_zh: '如吉多凶少虽凶也吉', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: inference, note: 'gap_cat: ngưỡng ba trong sáu cát tinh ở tam phương, như khong_kiep_giap_menh'}
 scope: menh
 when:
   all:
@@ -36,8 +39,12 @@ modifiers:
     count_at_least: {stars: [hoa_tinh, linh_tinh, dia_khong, dia_kiep], min: 2, where: trine}
   effect: lower
   note_key: pattern.kinh_da_giap_menh.gap_hoa_linh_khong_kiep
+- if:
+    count_at_least: {stars: [ta_phu, huu_bat, van_xuong, van_khuc, thien_khoi, thien_viet], min: 3, where: trine}
+  effect: raise
+  note_key: pattern.kinh_da_giap_menh.gap_cat
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Dương Đà giáp Kỵ theo quyết định 2026-11-28, khớp 0,88%; luôn kèm loc_ton_thu_menh, hoa_ky_thu_menh (KB đọc là một dữ kiện). 6 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Dương Đà giáp Kỵ theo quyết định 2026-11-28, khớp 0,88%; luôn kèm loc_ton_thu_menh, hoa_ky_thu_menh (KB đọc là một dữ kiện). 6 test lá thật. Không sửa. Trang sách chưa đối chiếu lần này. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1943-10-18', hour: 10, gender: male}
@@ -107,3 +114,23 @@ tests:
   tuan: [than, dau]
   triet: [dan, mao]
   note: Hóa Kỵ ở Mệnh Tý nhưng Kình Dương tọa Mệnh, Lộc Tồn ở Hợi; không có thế giáp
+- expect: true
+  real_chart: {dob: '1946-06-24', hour: 1, gender: female}
+  menh: ti
+  than: mui
+  stars:
+    ty: ['dia_kiep:H', 'hoa_tinh:H']
+    thin: ['da_la:D', 'linh_tinh:D']
+    ti: ['liem_trinh:H', 'tham_lang:H', 'van_khuc:D', 'hoa_ky:H@liem_trinh']
+    ngo: ['kinh_duong:H', 'huu_bat']
+    than: ['ta_phu']
+    dau: ['van_xuong:H', 'thien_viet']
+    tuat: ['dia_khong:H']
+    hoi: ['thien_khoi']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  year_stem: binh
+  hour: suu
+  effects: [raise]
+  notes: [gap_cat]
+  note: 'từ ba cát tinh ở tam phương'

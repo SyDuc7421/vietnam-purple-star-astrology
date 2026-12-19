@@ -2,6 +2,7 @@ id: loc_ma_giao_tri
 name_key: pattern.loc_ma_giao_tri
 definition: >-
   Thiên Mã đồng cung với Lộc (Lộc Tồn hoặc Hóa Lộc) ở tam phương tứ chính Mệnh, hoặc Mã và Lộc xung chiếu nhau giữa Mệnh và Thiên Di (Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.47, tr.143). Sách tr.47 gọi Mã đồng cung Lộc Tồn là Lộc Mã giao trì; tính cả Hóa Lộc và thế xung chiếu là theo thông lệ (diễn giải). Mã gặp Tuần/Triệt là "Mã lạc Không Vong" (tr.143), Lộc chiếu cũng khó dùng; Mã đồng cung Đà La là ngựa què, đồng cung Hình Sát là xấu, cần Tử Vi, Thiên Phủ, Xương Khúc thủ chiếu (tr.47). Mã đồng cung Hỏa Tinh (chiến mã): Hán văn quyển 1 xếp chung vào nhóm chủ tai bệnh khi hạn gặp, quyển 3 dặn Lộc Mã ngại gặp sát, Kình Dương, Hỏa; vì vậy gap_hoa_tinh giảm (Kình Dương không bao giờ đồng cung Thiên Mã). Theo vòng Trường Sinh engine dựng, Thiên Mã (chỉ ở Dần, Thân, Tỵ, Hợi) luôn ở Trường Sinh, Lâm Quan, Bệnh hoặc Tuyệt, không bao giờ ở Tử (quét 57.258 lá), nên "tử mã" (tr.47, Mã ở nơi Tử huyệt) đọc theo vòng Trường Sinh chỉ còn vế Tuyệt. Modifier ma_dat_tuyet giảm khi cung có Thiên Mã ở Tuyệt (phú nôm tr.162: Mã ở đất Tuyệt là ngựa cùng đường; gộp với "tử mã" tr.47 là diễn giải). Khớp 19% lá của cách. Ghi chú dong_cung (raise) khớp 69% lá: không phải vì quá rộng mà vì phần lớn lá thuộc dạng đúng chữ sách (Mã đồng cung Lộc trong tam phương), còn 31% là dạng xung chiếu theo thông lệ; giữ để thẻ phân biệt hai dạng. Tăng khi tam phương có từ hai trong Tử Vi, Thiên Phủ, Văn Xương, Văn Khúc (tr.47 Mã cần Tử Phủ Xương Khúc thủ chiếu; ngưỡng hai là diễn giải như thach_trung_an_ngoc.gap_cat, vì đọc "có một sao" khớp 65% lá, không phân biệt; ngưỡng hai khớp 40%). Quét 75.144 lá (1940–1999, mỗi 7 ngày, đủ 12 giờ, hai giới): khớp 8,53%. Chồng cách: tuan_triet_an_menh 31%, song_loc 25%, loc_ton_thu_menh 21%; trái chiều ma_lac_khong_vong 10% (Mã ở Mệnh bị Tuần Triệt), khi đó modifier ma_khong_vong cũng bật và cách xấu là lớp chặn của chính cách này.
+  gap_hoa_tinh chỉ xét Hỏa Tinh bình hoặc hãm, như loc_ma_thien_di: tr.162 câu 4 khen Mã gặp Hỏa Linh ở cung miếu.
 sources:
 - {work: quanshu_vi, loc: tr.47}
 - {work: quanshu_vi, loc: tr.143}
@@ -55,12 +56,12 @@ modifiers:
 - if: {life_stage_in: {stages: [tuyet], star: thien_ma}}
   effect: lower
   note_key: pattern.loc_ma_giao_tri.ma_dat_tuyet
-- if: {same_palace: {star: thien_ma, with_any: [hoa_tinh]}}
+- if: {all: [{same_palace: {star: thien_ma, with_any: [hoa_tinh]}}, {brightness_in: {star: hoa_tinh, levels: [B, H], where: trine}}]}
   effect: lower
   note_key: pattern.loc_ma_giao_tri.gap_hoa_tinh
 evidence: [trine]
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi từ một sao (65%) thành từ hai sao ở tam phương (40%, diễn giải như thach_trung_an_ngoc.gap_cat); dong_cung 69% giữ, ghi lý do (chia dạng sách / dạng xung chiếu thông lệ). Thêm 1 test, sửa note 1 test; 14 test lá thật. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19)."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass sau sửa. gap_tu_phu_xuong_khuc đổi từ một sao (65%) thành từ hai sao ở tam phương (40%, diễn giải như thach_trung_an_ngoc.gap_cat); dong_cung 69% giữ, ghi lý do (chia dạng sách / dạng xung chiếu thông lệ). Thêm 1 test, sửa note 1 test; 14 test lá thật. Trang sách chưa đối chiếu lần này. 2026-12-19: sửa theo quyết định ở docs/rule-verify-checklist.md (mục Quyết định 2026-12-19). 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '1998-03-25', hour: 7, gender: female}
@@ -155,9 +156,9 @@ tests:
     thin: ['van_khuc:D']
   tuan: [ngo, mui]
   triet: [than, dau]
-  effects: [lower, raise]
-  notes: [dong_cung, gap_hoa_tinh]
-  note: Lộc Mã ở Thiên Di; Hỏa Tinh đồng cung Mã (chiến mã) giảm; một mình Văn Khúc hội chưa đủ hai sao Tử Phủ Xương Khúc
+  effects: [raise]
+  notes: [dong_cung]
+  note: Lộc Mã ở Thiên Di; Hỏa Tinh miếu đồng cung Mã không giảm; một mình Văn Khúc hội chưa đủ hai sao Tử Phủ Xương Khúc
 - expect: true
   real_chart: {dob: '1940-04-15', hour: 2, gender: female}
   menh: dan
@@ -245,9 +246,9 @@ tests:
     than: ['hoa_loc:D@tham_lang']
     tuat: ['tu_vi:V', 'linh_tinh:H', 'van_xuong:D']
     hoi: ['dia_kiep:D', 'dia_khong:D']
-  effects: [lower]
-  notes: [gap_hoa_tinh]
-  note: 'Hỏa Tinh đồng cung Thiên Mã'
+  effects: []
+  notes: []
+  note: 'Hỏa Tinh miếu đồng cung Thiên Mã, không giảm'
 - expect: true
   real_chart: {dob: '1956-09-02', hour: 6, gender: male}
   menh: dan
@@ -266,3 +267,44 @@ tests:
   effects: []
   notes: []
   note: 'biên: Hỏa Tinh ở tam phương nhưng không cùng cung Thiên Mã'
+- expect: true
+  real_chart: {dob: '1944-01-26', hour: 0, gender: male}
+  menh: dan
+  than: dan
+  stars:
+    suu: ['da_la:D']
+    dan: ['vu_khuc:V', 'thien_tuong:M', 'loc_ton:M', 'hoa_tinh:M', 'thien_ma:D']
+    mao: ['thai_duong:V', 'kinh_duong:H', 'hoa_ky:V@thai_duong']
+    thin: ['van_khuc:D']
+    ngo: ['tu_vi:M']
+    dau: ['thien_hinh:M']
+    tuat: ['liem_trinh:B', 'thien_phu:V', 'linh_tinh:H', 'van_xuong:D', 'hoa_loc:V@liem_trinh']
+    hoi: ['dia_kiep:D', 'dia_khong:D']
+  tuan: [ngo, mui]
+  triet: [than, dau]
+  year_stem: giap
+  hour: ty
+  life_stage: {ty: thai, suu: duong, dan: truong_sinh, mao: moc_duc, thin: quan_doi, ti: lam_quan, ngo: de_vuong, mui: suy, than: benh, dau: tu, tuat: mo, hoi: tuyet}
+  effects: [raise, raise]
+  notes: [dong_cung, gap_tu_phu_xuong_khuc]
+  note: 'Hỏa Tinh miếu đồng cung Thiên Mã, không giảm'
+- expect: true
+  real_chart: {dob: '1946-07-16', hour: 5, gender: female}
+  menh: dan
+  than: ty
+  stars:
+    dan: ['thien_dong:M', 'thien_luong:V', 'thien_hinh:M', 'hoa_loc:V@thien_dong']
+    thin: ['da_la:D', 'dia_kiep:H']
+    ti: ['loc_ton:D', 'van_xuong:D']
+    ngo: ['kinh_duong:H', 'dia_khong:H']
+    mui: ['tu_vi:V']
+    than: ['hoa_tinh:H', 'linh_tinh:H', 'thien_ma:H']
+    dau: ['thien_phu:B', 'van_khuc:H']
+  tuan: [ngo, mui]
+  triet: [thin, ti]
+  year_stem: binh
+  hour: ti
+  life_stage: {ty: duong, suu: thai, dan: tuyet, mao: mo, thin: tu, ti: benh, ngo: suy, mui: de_vuong, than: lam_quan, dau: quan_doi, tuat: moc_duc, hoi: truong_sinh}
+  effects: [lower, lower]
+  notes: [gap_hoa_tinh, gap_sat]
+  note: 'Hỏa Tinh hãm hoặc bình đồng cung Thiên Mã'

@@ -1,7 +1,7 @@
 id: nhat_xuat_phu_tang
 name_key: pattern.nhat_xuat_phu_tang
 definition: >-
-  Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.) tr.154 có cách gần như cùng nghĩa: Thái Dương ở Mão, tam phương có Xương Khúc, Khôi Việt thì quý hiển. Modifier sinh_ban_ngay theo tr.26 (Thái Dương ở Mão là Nhật chiếu lôi môn, người sinh ban ngày phú quý nổi danh): sách không định nghĩa giờ ngày, rule theo thông lệ (ngày: giờ Mão đến giờ Thân; đêm: Dậu đến Dần). Modifier tuoi_hop_cach theo tr.154 (rất hợp tuổi Canh, Tân, Ất; Canh Thái Dương hóa Lộc, Tân Thái Dương hóa Quyền). Hai modifier này tách nửa số lá (50% và 33%) vì là điều kiện năm, giờ sinh, không phải sao. Modifier khác: sát tinh theo tr.25, tr.79; Xương Khúc, Khôi Việt theo tr.25, tr.154; Tả Hữu, Lộc Tồn theo tr.25; Hóa Kỵ đồng cung Thái Dương theo tr.26. Chồng cách: luôn khớp cả nhat_nguyet_tinh_minh (Nhật Mão đi cùng Nguyệt Hợi); Mệnh Hợi còn khớp nguyet_lang_thien_mon.
+  Thái Dương ở Mão thủ Mệnh, hoặc ở Mão tại cung Quan Lộc (Mệnh an Hợi). (Quý cách, Tử Vi Đẩu Số Toàn Thư, Vũ Tài Lục dịch, tr.142.) tr.154 có cách gần như cùng nghĩa: Thái Dương ở Mão, tam phương có Xương Khúc, Khôi Việt thì quý hiển. Modifier sinh_ban_ngay theo tr.26 (Thái Dương ở Mão là Nhật chiếu lôi môn, người sinh ban ngày phú quý nổi danh): sách không định nghĩa giờ ngày, rule theo thông lệ (ngày: giờ Mão đến giờ Thân; đêm: Dậu đến Dần). Modifier tuoi_hop_cach theo tr.154 (rất hợp tuổi Canh, Tân, Ất; Canh Thái Dương hóa Lộc, Tân Thái Dương hóa Quyền). Hai modifier này tách nửa số lá (50% và 33%) vì là điều kiện năm, giờ sinh, không phải sao. Modifier khác: sát tinh theo tr.25, tr.79; Xương Khúc, Khôi Việt theo tr.25, tr.154; Tả Hữu, Lộc Tồn theo tr.25; Thái Dương ở đây luôn vượng nên hóa Kỵ không hạ cách (Hán văn quyển hai: 为福论; câu tr.26 và câu quyển ba 太阳化忌 không theo). Chồng cách: luôn khớp cả nhat_nguyet_tinh_minh (Nhật Mão đi cùng Nguyệt Hợi); Mệnh Hợi còn khớp nguyet_lang_thien_mon.
 sources:
 - {work: quanshu_vi, loc: tr.142}
 - {work: quanshu_vi, loc: tr.154}
@@ -14,7 +14,7 @@ sources:
 - {work: quanshu_zh, quote_zh: '若得左右、昌曲、魁鉺三合拱照財官二宮，富貴極品', loc: '問太陽所主若何？'}
 - {work: quanshu_zh, quote_zh: '以祿存而助福', loc: '問太陽所主若何？'}
 - {work: quanshu_zh, quote_zh: '與羊陀聚則有疾病，與火鈴合其苦楚不少', loc: '問太陽所主若何？'}
-- {work: quanshu_zh, quote_zh: '太阳化忌是非日有目还伤', loc: '论诸星同垣各司所宜分别富贵贫贱夭寿'}
+- {work: quanshu_zh, quote_zh: '若太阳在寅卯辰巳午化忌，太阴在酉戌亥子化忌为福论', loc: '一 命宫', note: 'Thái Dương ở Mão hóa Kỵ không hạ cách'}
 - {work: convention, note: 'giờ ngày của sinh_ban_ngay (giờ Mão đến giờ Thân): Hán "trú sinh" không định nghĩa giờ ngày, rule theo thông lệ'}
 scope: menh
 when:
@@ -49,10 +49,6 @@ modifiers:
   effect: raise
   note_key: pattern.nhat_xuat_phu_tang.gap_loc_ton
 - if:
-    same_palace: {star: thai_duong, with_any: [hoa_ky]}
-  effect: lower
-  note_key: pattern.nhat_xuat_phu_tang.gap_ky
-- if:
     birth_hour_in: [mao, thin, ti, ngo, mui, than]
   effect: raise
   note_key: pattern.nhat_xuat_phu_tang.sinh_ban_ngay
@@ -61,7 +57,7 @@ modifiers:
   effect: raise
   note_key: pattern.nhat_xuat_phu_tang.tuoi_hop_cach
 status: agent_reviewed
-review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Dương Mão thủ Mệnh hoặc ở Quan Lộc Mệnh Hợi; khớp 1,73%, luôn kèm nhat_nguyet_tinh_minh (đã chốt không gộp). Tám modifier đều có nguồn, mỗi cái 10–55%; 98% lá có ít nhất một modifier (nhiều raise), KB đọc theo ghi chú. 18 test có lá thật. Trang sách chưa đối chiếu lần này."}
+review: {by: "agent:tuvi-expert", at: "2026-12-16", notes: "Pass. Thái Dương Mão thủ Mệnh hoặc ở Quan Lộc Mệnh Hợi; khớp 1,73%, luôn kèm nhat_nguyet_tinh_minh (đã chốt không gộp). Tám modifier đều có nguồn, mỗi cái 10–55%; 98% lá có ít nhất một modifier (nhiều raise), KB đọc theo ghi chú. 18 test có lá thật. Trang sách chưa đối chiếu lần này. 2026-12-19 (2): sửa theo lượt verify lại, xem docs/rule-verify-checklist.md (đợt 26)."}
 tests:
 - expect: true
   real_chart: {dob: '2007-01-03', hour: 9, gender: male}
@@ -142,9 +138,9 @@ tests:
   triet: [than, dau]
   year_stem: giap
   hour: dau
-  effects: [lower, raise]
-  notes: [gap_khoi_viet, gap_ky]
-  note: "nhánh Hợi, Hóa Kỵ đồng cung Thái Dương ở Quan Lộc"
+  effects: [raise]
+  notes: [gap_khoi_viet]
+  note: "nhánh Hợi, Thái Dương vượng hóa Kỵ ở Quan Lộc không hạ cách"
 - expect: true
   real_chart: {dob: '1964-04-13', hour: 1, gender: male}
   menh: mao
@@ -157,8 +153,8 @@ tests:
   triet: [than, dau]
   year_stem: giap
   hour: suu
-  effects: [lower, lower, raise, raise]
-  notes: [gap_khoi_viet, gap_ky, gap_sat, gap_xuong_khuc]
+  effects: [raise, lower, raise]
+  notes: [gap_khoi_viet, gap_sat, gap_xuong_khuc]
   note: "hai sát tinh thủ Mệnh"
 - expect: true
   real_chart: {dob: '1940-12-23', hour: 9, gender: male}
@@ -265,8 +261,8 @@ tests:
   triet: [than, dau]
   year_stem: giap
   hour: suu
-  effects: [lower, raise, raise]
-  notes: [gap_khoi_viet, gap_ky, gap_xuong_khuc]
+  effects: [raise, raise]
+  notes: [gap_khoi_viet, gap_xuong_khuc]
   note: "Lộc Tồn ở cung giáp"
 - expect: true
   real_chart: {dob: '1959-02-09', hour: 11, gender: male}
@@ -281,9 +277,9 @@ tests:
   triet: [than, dau]
   year_stem: ky
   hour: hoi
-  effects: [lower, raise]
-  notes: [gap_ky, gap_xuong_khuc]
-  note: "Hóa Kỵ đồng cung Thái Dương ở Mệnh"
+  effects: [raise]
+  notes: [gap_xuong_khuc]
+  note: "Hóa Kỵ của Văn Khúc đồng cung Thái Dương, không hạ cách"
 - expect: true
   real_chart: {dob: '1990-12-17', hour: 9, gender: male}
   menh: mao

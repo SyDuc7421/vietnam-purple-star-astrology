@@ -1,5 +1,5 @@
 ---
-key: pattern.ta_huu_no_boc.gap_sat
+key: pattern.ta_huu_no_boc.gap_sat_hao_ky
 version: 2
 status: draft
 sources:

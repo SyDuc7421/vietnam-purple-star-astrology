@@ -1,6 +1,6 @@
 ---
 key: pattern.kinh_da_giap_menh
-version: 6
+version: 7
 status: draft
 sources: ['tự biên soạn — bản nháp do AI viết, chưa duyệt (docs/open-questions.md K1, K2)', 'tham khảo: Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn, Vũ Tài Lục dịch), tr.50 (Dương Đà hiệp Kị là bại cục: Mệnh có Hóa Kỵ lại giáp Kình giáp Đà; Kình Dương quả quyết, Đà La cương), tr.152 (câu 4: giáp Dương giáp Đà là hạ cách, lời giảng gắn điều kiện Mệnh có Hóa Kỵ), tr.103 (Kình Đà giáp Mệnh, thêm Hỏa Linh, Không Kiếp xung phá thì xấu), tr.49 (Hóa Kỵ ở Mệnh đời nhiều điều không thuận), tr.46–47 (Lộc Tồn ở Mệnh là sao giữ của); vị trí Kình, Đà, Lộc Tồn suy từ cách an sao; phần còn lại theo thông lệ']
 book_notes:
@@ -17,7 +17,7 @@ book_notes:
 - Gia đạo: áp lực lớn nhất đến từ cha mẹ và anh em (hai cung có Kình Đà): kỳ vọng, đòi hỏi, hiểu lầm chuyện tiền.
 - Thời vận: các vận có thêm Hóa Lộc, cát tinh thì gỡ được nút; vận gặp thêm Hóa Kỵ, sát tinh thì dễ vướng tranh chấp, nên giữ hơn là mở rộng.
 
-**Khi nào mạnh, yếu:** Rule giảm thêm khi tam phương có từ hai sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp (tr.103; khoảng một phần ba lá có cách này). Theo thông lệ, Hóa Kỵ miếu vượng, có Hóa Quyền hay nhiều cát tinh hội về thì cái vướng nhẹ đi; phần này xem ở cách Hóa Kỵ thủ Mệnh. Sách còn xét thế giáp ở cung Thân và Lộc Tồn có ở sinh vượng địa không; rule chưa xét.
+**Khi nào mạnh, yếu:** Rule giảm thêm khi tam phương có từ hai sao Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp (tr.103; khoảng một phần ba lá có cách này). Bớt xấu khi tam phương có từ ba cát tinh (ghi chú gặp cát tinh, khoảng 4 trên 10 lá). Theo thông lệ, Hóa Kỵ miếu vượng hoặc có Hóa Quyền thì cái vướng cũng nhẹ đi; phần này xem ở cách Hóa Kỵ thủ Mệnh. Sách còn xét thế giáp ở cung Thân và Lộc Tồn có ở sinh vượng địa không; rule chưa xét.
 
 **Đọc cùng các cách khác:** Lá có cách này luôn có cả Lộc Tồn thủ Mệnh và Hóa Kỵ thủ Mệnh (trong đó có ghi chú giảm "Kình Đà giáp Mệnh"). Đó là cùng một dữ kiện nhìn từ ba phía, không cộng dồn thành ba cái xấu: Lộc Tồn nói phần có của, Hóa Kỵ nói phần vướng, cách này nói cái vướng bị kẹp chặt nên khó xoay.
 
